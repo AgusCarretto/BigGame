@@ -182,4 +182,4 @@ Como con Pozo Profundo: web para probar rápido, testers con la familia y la com
 - Música y sonido: falta elegir (OpenGameArt CC0, como en Pozo Profundo).
 - ¿Mascota que acompaña (en FATE era clave)? Podría pelear, llevar objetos o vender botín.
 - Identidad del encapuchado.
-- Resolución base y tamaño de los personajes en pantalla.
+- Tamaño de los personajes en pantalla (zoom de la cámara). La resolución base ya está fijada (§11).

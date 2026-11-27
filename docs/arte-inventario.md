@@ -5,7 +5,7 @@ Actualizado: 2026-11-27. Acompaña al [GDD](gdd-roguelite.md).
 - [arte-licencias.csv](arte-licencias.csv): registro de cada pieza usada o prevista, con licencia, autores, fuente y prioridad de reemplazo.
 - [arte-catalogo-lpc.md](arte-catalogo-lpc.md): catálogo completo del generador, pieza por pieza.
 
-Las rutas `assets_src/` son locales y no se suben al repositorio. De dónde salió cada cosa: `assets_src/lpc/links.txt`.
+Las rutas `assets_src/` son locales y no se suben al repositorio. De dónde salió cada cosa y cómo reconstruirlas: [arte-fuentes.md](arte-fuentes.md).
 
 ## 0. Fuentes
 
@@ -17,7 +17,7 @@ Las rutas `assets_src/` son locales y no se suben al repositorio. De dónde sali
 | [LPC] Items and game effects | `items-effects/` | CC-BY-SA 3.0 / GPL | **Sin confirmar:** `credits.txt` trae autores, no licencia |
 | [LPC] Dungeon Elements | `dungeon-elements/` | CC-BY 3.0 o 4.0; quizás OGA-BY 3.0 | **Sin confirmar:** `credit.txt` no la nombra y las fuentes difieren |
 
-OpenGameArt rechaza la lectura automática, así que las tres licencias sin confirmar hay que mirarlas a mano en el recuadro "License(s)" de cada página.
+El responsable del proyecto indica que todos los packs son LPC (2026-11-27). "LPC" nombra el proyecto, no una licencia concreta, así que las tres siguen marcadas sin confirmar: OpenGameArt rechaza la lectura automática y hay que mirarlas a mano en el recuadro "License(s)" de cada página.
 
 ## 1. Reglas de licencia del proyecto
 
