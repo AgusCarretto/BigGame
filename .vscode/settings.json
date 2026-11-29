@@ -1,0 +1,12 @@
+{
+  "files.watcherExclude": {
+    "**/assets_src/**": true,
+    "**/.godot/**": true,
+    "**/build/**": true
+  },
+  "search.exclude": {
+    "**/assets_src": true,
+    "**/.godot": true,
+    "**/build": true
+  }
+}

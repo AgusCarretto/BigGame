@@ -1,2 +1,24 @@
 # Arte fuente (LPC y descargas): no se sube a GitHub
 assets_src/
+
+# Godot
+.godot/
+/android/
+
+# Exports (se regeneran con tools/export_web.ps1)
+build/
+
+# Configuración de publicación
+data/online.json
+
+# Trabajo de los planes de Claude
+.superpowers/
+
+# Firmas
+export_credentials.cfg
+*.keystore
+*.jks
+
+*.tmp
+.DS_Store
+Thumbs.db
