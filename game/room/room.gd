@@ -59,7 +59,7 @@ func _build(atlas: Dictionary, rows: PackedStringArray) -> void:
 			var c: String = row[x]
 			var cell := Vector2i(x, y)
 			var center := (Vector2(cell) + Vector2(0.5, 0.5)) * _tile
-			floor_layer.set_cell(cell, 0, _ids["piso_%d%d" % [x % 3, y % 3]])
+			floor_layer.set_cell(cell, 0, _ids["piso_11"])
 			match c:
 				"W":
 					walls.set_cell(cell, 0, _ids["pared_tope"])
