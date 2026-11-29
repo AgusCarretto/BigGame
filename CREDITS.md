@@ -18,6 +18,16 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://opengameart.org/content/shadow-for-lpc-sprite
   - Archivos: 8
 
+## CC0 1.0
+
+- **kenney_interface**: Kenney
+  - Fuente: https://kenney.nl/assets/interface-sounds
+  - Archivos: 1
+
+- **kenney_impact**: Kenney
+  - Fuente: https://kenney.nl/assets/impact-sounds
+  - Archivos: 5
+
 ## OGA-BY 3.0
 
 - **body**: bluecarrot16; Benjamin K. Smith (BenCreating); ElizaWy; MuffinElZangano; Durrani; Nila122; kheftel; Stephen Challener (Redshrike); TheraHedwig; Evert; Pierre Vigier (pvigier); Matthew Krohn (makrohn); Johannes Sjölund (wulax); JaidynReiman; Eliza Wyatt (ElizaWy)
@@ -59,6 +69,16 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **weapon_sword_arming**: ElizaWy; walk and down by JaidynReiman
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more
   - Archivos: 22
+
+## SIL OFL 1.1
+
+- **fuente_pixelify**: The Pixelify Sans Project Authors
+  - Fuente: https://github.com/eifetx/Pixelify-Sans
+  - Archivos: 2
+
+- **fuente_vt323**: The VT323 Project Authors (Peter Hull)
+  - Fuente: https://fonts.google.com/specimen/VT323
+  - Archivos: 2
 
 ## propio
 

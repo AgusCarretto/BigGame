@@ -18,6 +18,8 @@ const FPS: Dictionary = {
 }
 
 static var _parts_cache: Dictionary = {}
+## Lo apaga HitFx con "reducir efectos".
+static var flash_enabled: bool = true
 
 var anim: String = ""
 var facing: int = DOWN
@@ -142,6 +144,8 @@ func _apply_frame() -> void:
 func flash(seconds: float) -> void:
 	if _flash_tween:
 		_flash_tween.kill()
+	if not flash_enabled:
+		return
 	_set_param("flash", 1.0)
 	_flash_tween = create_tween()
 	_flash_tween.tween_method(func(v: float) -> void: _set_param("flash", v), 1.0, 0.0, seconds)
