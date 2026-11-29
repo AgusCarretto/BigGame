@@ -1,0 +1,126 @@
+class_name TouchControls
+extends CanvasLayer
+## Controles táctiles: joystick que aparece donde toca el primer dedo en la mitad izquierda, y botones de
+## ataque, esquive y objeto (TouchScreenButton con su acción: cada dedo va por su lado).
+## Con mouse también andan (project.godot emula toques).
+
+const STICK_RADIUS: float = 34.0
+const ATTACK_RADIUS: float = 36.0
+const SMALL_RADIUS: float = 26.0
+const MARGIN: float = 16.0
+const FILL: Color = Color(1, 1, 1, 0.16)
+const LINE: Color = Color(1, 1, 1, 0.55)
+const READY: Color = Color(1.0, 0.85, 0.45, 0.9)
+const POTION_ICON: Texture2D = preload("res://assets/propio/pocion.png")
+
+var player: Player
+
+var _stick_index: int = -1
+var _stick_base: Vector2
+var _stick_pos: Vector2
+var _buttons: Dictionary = {} # acción -> TouchScreenButton
+@onready var _draw_node: Node2D = $Draw
+
+
+func _ready() -> void:
+	for spec: Array in [[&"attack", ATTACK_RADIUS], [&"dodge", SMALL_RADIUS], [&"item", SMALL_RADIUS]]:
+		var b := TouchScreenButton.new()
+		b.action = spec[0]
+		var shape := CircleShape2D.new()
+		shape.radius = spec[1]
+		b.shape = shape
+		b.passby_press = false
+		add_child(b)
+		_buttons[spec[0]] = b
+	_draw_node.draw.connect(_on_draw)
+	get_viewport().size_changed.connect(_layout)
+	_layout()
+
+
+func attack_button_center() -> Vector2:
+	return _buttons[&"attack"].position
+
+
+func _layout() -> void:
+	var size: Vector2 = get_viewport().get_visible_rect().size
+	var attack: Vector2 = size - Vector2(MARGIN + ATTACK_RADIUS, MARGIN + ATTACK_RADIUS)
+	_buttons[&"attack"].position = attack
+	_buttons[&"dodge"].position = attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 14, 10)
+	_buttons[&"item"].position = attack + Vector2(-6, -ATTACK_RADIUS - SMALL_RADIUS - 14)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var t := event as InputEventScreenTouch
+		if t.pressed and _stick_index == -1 and t.position.x < get_viewport().get_visible_rect().size.x * 0.5:
+			_stick_index = t.index
+			_stick_base = t.position
+			_stick_pos = t.position
+			_update_stick()
+		elif not t.pressed and t.index == _stick_index:
+			_stick_index = -1
+			_update_stick()
+	elif event is InputEventScreenDrag:
+		var d := event as InputEventScreenDrag
+		if d.index == _stick_index:
+			_stick_pos = d.position
+			_update_stick()
+
+
+func _update_stick() -> void:
+	var v: Vector2 = Vector2.ZERO
+	if _stick_index != -1:
+		v = ((_stick_pos - _stick_base) / STICK_RADIUS).limit_length(1.0)
+		if v.length() < 0.15:
+			v = Vector2.ZERO
+	if player:
+		player.move_input = v
+
+
+func _process(_delta: float) -> void:
+	_draw_node.queue_redraw()
+
+
+func _on_draw() -> void:
+	var n := _draw_node
+	if _stick_index != -1:
+		n.draw_circle(_stick_base, STICK_RADIUS, FILL)
+		n.draw_arc(_stick_base, STICK_RADIUS, 0, TAU, 32, LINE, 1.0)
+		var knob: Vector2 = _stick_base + (_stick_pos - _stick_base).limit_length(STICK_RADIUS)
+		n.draw_circle(knob, 12, Color(1, 1, 1, 0.45))
+	for action: StringName in _buttons:
+		var b: TouchScreenButton = _buttons[action]
+		var r: float = (b.shape as CircleShape2D).radius
+		var c: Vector2 = b.position
+		n.draw_circle(c, r, Color(1, 1, 1, 0.3) if b.is_pressed() else FILL)
+		n.draw_arc(c, r, 0, TAU, 40, LINE, 1.0)
+		var progress: float = _cooldown_progress(action)
+		if progress < 1.0:
+			n.draw_arc(c, r - 2, -PI / 2, -PI / 2 + TAU * progress, 40, READY, 2.0)
+		match action:
+			&"attack":
+				_draw_sword(n, c)
+			&"dodge":
+				for dx: float in [-5.0, 3.0]:
+					n.draw_polyline(PackedVector2Array([c + Vector2(dx - 3, -7), c + Vector2(dx + 4, 0), c + Vector2(dx - 3, 7)]), LINE, 2.0)
+			&"item":
+				n.draw_texture_rect(POTION_ICON, Rect2(c - Vector2(16, 16), Vector2(32, 32)), false, Color(1, 1, 1, 0.9 if player == null or player.potions > 0 else 0.3))
+				if player:
+					n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.potions), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+
+
+func _draw_sword(n: Node2D, c: Vector2) -> void:
+	n.draw_line(c + Vector2(-11, 11), c + Vector2(11, -11), Color(0.9, 0.92, 1.0, 0.9), 3.0)
+	n.draw_line(c + Vector2(-10, 3), c + Vector2(-3, 10), Color(0.95, 0.8, 0.4, 0.9), 3.0)
+	n.draw_line(c + Vector2(-14, 14), c + Vector2(-10, 10), Color(0.6, 0.4, 0.25, 0.9), 3.0)
+
+
+func _cooldown_progress(action: StringName) -> float:
+	if player == null:
+		return 1.0
+	match action:
+		&"dodge":
+			return player.dodge_cooldown().progress()
+		&"item":
+			return player.potion_cooldown().progress()
+	return 1.0

@@ -90,6 +90,12 @@ func play(name_: String, dir: Vector2 = Vector2.ZERO, speed_scale: float = 1.0, 
 	_apply_frame()
 
 
+## Reproduce una vez, a la velocidad justa para que dure `seconds`.
+func play_for(name_: String, dir: Vector2, seconds: float) -> void:
+	play(name_, dir, 1.0, false)
+	_speed = frame_count() / (FPS.get(anim, 10.0) * maxf(0.01, seconds))
+
+
 func frame_count() -> int:
 	var most: int = 1
 	for s: Sprite2D in _layers:

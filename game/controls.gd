@@ -1,3 +1,4 @@
+class_name Controls
 extends Node
 ## Acciones de teclado del juego. Se registran en código para no serializar eventos en project.godot.
 
@@ -23,5 +24,5 @@ func _init() -> void:
 
 
 ## Dirección de movimiento por teclado, normalizada.
-func keyboard_vector() -> Vector2:
+static func keyboard_vector() -> Vector2:
 	return Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")

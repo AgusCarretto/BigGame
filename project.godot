@@ -15,7 +15,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 Save="*res://core/save.gd"
 Settings="*res://core/settings.gd"
 Audio="*res://core/audio.gd"
-Controls="*res://game/controls.gd"
+ControlsSetup="*res://game/controls.gd"
 
 [display]
 
