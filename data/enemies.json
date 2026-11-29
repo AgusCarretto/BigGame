@@ -1,0 +1,13 @@
+{
+	"skeleton": {
+		"max_hp": 50,
+		"speed": 45,
+		"damage": 15,
+		"sight": 180,
+		"attack_range": 30,
+		"windup": 0.45,
+		"recover": 0.7,
+		"knockback_resist": 0.4,
+		"count_in_room": 3
+	}
+}

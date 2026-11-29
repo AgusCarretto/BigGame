@@ -1,0 +1,34 @@
+{
+	"player": {
+		"max_hp": 100,
+		"speed": 110,
+		"hurt_invuln": 0.6,
+		"hurt_knockback": 120
+	},
+	"attack": {
+		"damage": [10, 10, 16],
+		"range": 30,
+		"arc_deg": 120,
+		"aim_radius": 90,
+		"chain_window": 0.35,
+		"knockback": 140,
+		"anim_speed": 1.6
+	},
+	"dodge": {
+		"distance": 64,
+		"duration": 0.18,
+		"invuln": 0.3,
+		"cooldown": 0.8
+	},
+	"potion": {
+		"count": 3,
+		"heal": 40,
+		"cooldown": 1.5
+	},
+	"feel": {
+		"hitstop": 0.06,
+		"shake": 2.0,
+		"shake_time": 0.12,
+		"flash_time": 0.1
+	}
+}
