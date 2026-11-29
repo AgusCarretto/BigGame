@@ -1,0 +1,183 @@
+// Copia al juego solo lo elegido en data/art/seleccion.json y genera los créditos.
+//   node tools/arte/importar.js          importa: assets/lpc/**, data/art/parts.json, data/art/tiles.json,
+//                                        data/credits.json y CREDITS.md
+//   node tools/arte/importar.js --check  no copia nada: falla si un asset del juego no tiene crédito o si
+//                                        alguno tiene la licencia sin confirmar (lo corre el export web)
+// La licencia de cada pieza sale de docs/arte-licencias.csv (se edita en tools/arte/registry.js).
+const fs = require('fs'), path = require('path');
+const { decode, encode, canvas, blit } = require('./png.js');
+
+const ROOT = path.resolve(__dirname, '../..');
+const LPC = path.join(ROOT, 'assets_src/lpc');
+const G = path.join(LPC, 'generator'), SS = path.join(G, 'spritesheets');
+const OUT_LPC = 'assets/lpc';
+const FREE = /^(CC0|OGA-BY)/;
+const rel = p => path.relative(ROOT, p).replace(/\\/g, '/');
+const die = msg => { console.error('ERROR: ' + msg); process.exit(1); };
+
+function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+// --- Créditos: chequeo para el export ---
+function check() {
+  const credits = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/credits.json'), 'utf8'));
+  const byFile = new Map(credits.map(c => [c.archivo, c]));
+  const errors = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.(png|ogg|wav|ttf|otf)$/i.test(e.name) && !byFile.has(rel(p))) errors.push(`sin crédito: ${rel(p)}`);
+    }
+  })(path.join(ROOT, 'assets'));
+  for (const c of credits) {
+    if (/^sin confirmar/i.test(c.verificacion)) errors.push(`licencia sin confirmar: ${c.archivo} (${c.pieza}: ${c.verificacion})`);
+    if (!fs.existsSync(path.join(ROOT, c.archivo))) errors.push(`crédito de un archivo que no existe: ${c.archivo}`);
+  }
+  if (errors.length) { errors.forEach(e => console.error('  ' + e)); die(`${errors.length} problema(s) de licencias: no se exporta.`); }
+  console.log(`Licencias OK: ${credits.length} archivos con crédito confirmado.`);
+}
+if (process.argv.includes('--check')) { check(); process.exit(0); }
+
+// --- Registro de licencias ---
+const reg = new Map();
+{
+  const [head, ...rows] = parseCsv(fs.readFileSync(path.join(ROOT, 'docs/arte-licencias.csv'), 'utf8')).filter(r => r[0]);
+  for (const r of rows) reg.set(r[0], Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+}
+const sel = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/seleccion.json'), 'utf8'));
+const credits = [];
+const credit = (archivo, pieza, extra) => {
+  const r = reg.get(pieza);
+  if (!r && !extra) die(`la pieza ${pieza} no está en docs/arte-licencias.csv`);
+  credits.push(extra ? { archivo, pieza, ...extra } : { archivo, pieza, licencia: r.licencia, verificacion: r.verificacion, autores: r.autores, fuentes: r.fuentes });
+};
+const copied = new Map(); // destino -> pieza
+function copy(src, pieza) {
+  const dst = path.join(ROOT, OUT_LPC, path.relative(LPC, src));
+  if (copied.has(dst)) return rel(dst);
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  fs.copyFileSync(src, dst);
+  copied.set(dst, pieza);
+  credit(rel(dst), pieza);
+  return rel(dst);
+}
+
+// --- Definiciones del generador (como compose.js) ---
+if (!fs.existsSync(G)) die('falta assets_src/lpc/generator: ver docs/arte-fuentes.md');
+const defs = {};
+(function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith('.json') && !e.name.startsWith('meta')) defs[e.name.slice(0, -5)] = JSON.parse(fs.readFileSync(p)); } })(path.join(G, 'sheet_definitions'));
+const J = p => JSON.parse(fs.readFileSync(path.join(G, 'palette_definitions', p)));
+const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+function ramp(material, color) {
+  const pal = J(`${material}/${material}_ulpc.json`), base = J(`${material}/meta_${material}.json`).base;
+  if (!pal[color]) die(`color ${color} no existe en ${material}`);
+  return { de: pal[base].map(hex), a: pal[color].map(hex) };
+}
+
+// --- Personajes ---
+const parts = {};
+for (const [id, ch] of Object.entries(sel.personajes)) {
+  const capas = [];
+  for (const item of ch.piezas) {
+    const [name, color] = item.split(':'), d = defs[name];
+    if (!d) die(`no existe la definición ${name}`);
+    const r = reg.get(name);
+    if (!r) die(`${name} no está en docs/arte-licencias.csv`);
+    if (ch.tipo !== 'enemigo' && !FREE.test(r.licencia)) die(`${id}: ${name} es ${r.licencia}; los personajes solo pueden ser CC0 u OGA-BY`);
+    const variant = d.variants?.length ? (color || d.variants[0]).replace(/ /g, '_') : null;
+    const rc = d.recolors && (d.recolors.material ? d.recolors : d.recolors.color_1);
+    const rampa = rc && color && !variant ? ramp(rc.material, color) : null;
+    for (const k of Object.keys(d).filter(k => /^layer_\d+$/.test(k))) {
+      const l = d[k]; let dir = l[ch.cuerpo];
+      if (!dir) continue;
+      dir = dir.replace('${head}', ch.cuerpo === 'female' ? 'female' : 'male');
+      const anims = {};
+      for (const anim of ch.animaciones) {
+        let file, frame = 64;
+        if (l.custom_animation) {
+          const m = /^(\w+?)_(128|192)$/.exec(l.custom_animation);
+          if (!m || m[1] !== anim) continue;
+          frame = Number(m[2]);
+          file = path.join(SS, dir, `${variant || color}.png`);
+        } else {
+          file = variant ? path.join(SS, dir, anim, `${variant}.png`) : path.join(SS, dir, `${anim}.png`);
+        }
+        if (!fs.existsSync(file)) continue;
+        const img = decode(file);
+        anims[anim] = { png: 'res://' + copy(file, name), frame, frames: img.w / frame, filas: img.h / frame };
+      }
+      if (Object.keys(anims).length) capas.push({ id: `${name}_${k}`, z: l.zPos, anims, rampa });
+    }
+  }
+  capas.sort((a, b) => a.z - b.z);
+  const sinCuerpo = ch.animaciones.filter(a => !capas.some(c => c.anims[a]));
+  if (sinCuerpo.length) die(`${id}: ninguna capa tiene ${sinCuerpo.join(', ')}`);
+  parts[id] = { capas };
+}
+
+// --- Recortes de tiles ---
+const tiles = {};
+for (const r of sel.recortes) {
+  const src = decode(path.join(LPC, r.archivo)), names = Object.keys(r.tiles), cols = 8, S = r.tamano;
+  const c = canvas(cols * S, Math.ceil(names.length / cols) * S);
+  const pos = {};
+  names.forEach((n, i) => { const [x, y] = r.tiles[n]; blit(c, src, x, y, S, S, (i % cols) * S, Math.floor(i / cols) * S); pos[n] = [i % cols, Math.floor(i / cols)]; });
+  const out = path.join(ROOT, OUT_LPC, 'tiles', `${r.id}.png`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  encode(out, c);
+  credit(rel(out), r.pieza);
+  tiles[r.id] = { png: 'res://' + rel(out), tamano: S, tiles: pos };
+}
+
+// --- Arte propio y externo (fuentes, sonidos) ---
+for (const p of sel.propios) {
+  if (!fs.existsSync(path.join(ROOT, p.archivo))) die(`falta ${p.archivo}: correr node tools/arte/propio.js`);
+  credit(p.archivo, p.pieza, { licencia: 'propio', verificacion: 'arte propio del proyecto', autores: 'Carretto.Inc', fuentes: p.descripcion });
+}
+for (const e of sel.externos) {
+  const src = path.resolve(ROOT, e.origen);
+  if (!fs.existsSync(src)) die(`falta ${e.origen}`);
+  fs.mkdirSync(path.dirname(path.join(ROOT, e.archivo)), { recursive: true });
+  fs.copyFileSync(src, path.join(ROOT, e.archivo));
+  credit(e.archivo, e.pieza, { licencia: e.licencia, verificacion: e.verificacion, autores: e.autores, fuentes: e.fuentes });
+}
+
+// --- Limpieza: lo que quedó de una selección anterior se borra ---
+(function prune(d) {
+  if (!fs.existsSync(d)) return;
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) { prune(p); if (!fs.readdirSync(p).length) fs.rmdirSync(p); }
+    else if (e.name.endsWith('.png') && !copied.has(p) && !credits.some(c => c.archivo === rel(p))) { fs.unlinkSync(p); if (fs.existsSync(p + '.import')) fs.unlinkSync(p + '.import'); }
+  }
+})(path.join(ROOT, OUT_LPC));
+
+// --- Salidas ---
+const json = (f, o) => fs.writeFileSync(path.join(ROOT, f), JSON.stringify(o, null, '\t') + '\n');
+json('data/art/parts.json', parts);
+json('data/art/tiles.json', tiles);
+credits.sort((a, b) => a.archivo.localeCompare(b.archivo));
+json('data/credits.json', credits);
+const byPiece = new Map();
+for (const c of credits) { if (!byPiece.has(c.pieza)) byPiece.set(c.pieza, { ...c, archivos: [] }); byPiece.get(c.pieza).archivos.push(c.archivo); }
+const byLic = {};
+for (const p of byPiece.values()) (byLic[p.licencia] ||= []).push(p);
+let md = '# Créditos\n\nGenerado por `node tools/arte/importar.js`: no editar a mano.\n';
+for (const lic of Object.keys(byLic).sort()) {
+  md += `\n## ${lic}\n`;
+  for (const p of byLic[lic]) md += `\n- **${p.pieza}**: ${p.autores}${p.fuentes ? `\n  - Fuente: ${p.fuentes}` : ''}${/^sin confirmar/i.test(p.verificacion) ? `\n  - Licencia sin confirmar: ${p.verificacion}` : ''}\n  - Archivos: ${p.archivos.length}\n`;
+}
+fs.writeFileSync(path.join(ROOT, 'CREDITS.md'), md);
+console.log(`Importado: ${Object.keys(parts).length} personajes, ${Object.keys(tiles).length} recortes, ${credits.length} archivos con crédito.`);

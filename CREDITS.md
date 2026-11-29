@@ -1,0 +1,67 @@
+# Créditos
+
+Generado por `node tools/arte/importar.js`: no editar a mano.
+
+## CC-BY-SA 3.0
+
+- **tiles_base_out**: Lanea Zimmerman (Sharm); Daniel Eddeland; Casper Nilsson; Johann CHARLOT; Skyler Robert Colladay; Daniel Armstrong (HughSpectrum); ver Attribution.txt
+  - Fuente: https://opengameart.org/content/lpc-tile-atlas
+  - Archivos: 1
+
+- **tiles_terrain**: Lanea Zimmerman (Sharm); Daniel Eddeland; Casper Nilsson; Johann CHARLOT; Skyler Robert Colladay; Daniel Armstrong (HughSpectrum); ver Attribution.txt
+  - Fuente: https://opengameart.org/content/lpc-tile-atlas
+  - Archivos: 1
+
+## CC0
+
+- **shadow**: drjamgo@hotmail.com; JaidynReiman
+  - Fuente: https://opengameart.org/content/shadow-for-lpc-sprite
+  - Archivos: 8
+
+## OGA-BY 3.0
+
+- **body**: bluecarrot16; Benjamin K. Smith (BenCreating); ElizaWy; MuffinElZangano; Durrani; Nila122; kheftel; Stephen Challener (Redshrike); TheraHedwig; Evert; Pierre Vigier (pvigier); Matthew Krohn (makrohn); Johannes Sjölund (wulax); JaidynReiman; Eliza Wyatt (ElizaWy)
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-child-standing-template https://opengameart.org/content/lpc-children-walk-animation https://opengameart.org/content/lpc-male-jumping-animation-by-durrani https://opengameart.org/content/lpc-jump-expanded https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-ladies https://opengameart.org/content/lpc-7-womens-shirts https://opengameart.org/content/lpc-be-seated https://opengameart.org/content/lpc-revised-character-basics https://gitlab.com/vagabondgame/lpc-characters https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads https://opengameart.org/content/lpc-character-bases https://opengameart.org/content/lpc-teen-unisex-base-clothes
+  - Archivos: 8
+
+- **body_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
+  - Archivos: 4
+
+- **feet_boots_basic**: JaidynReiman; bluecarrot16; Nila122
+  - Fuente: https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes
+  - Archivos: 8
+
+- **hair_parted3**: ElizaWy
+  - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
+  - Archivos: 8
+
+- **face_neutral**: JaidynReiman; ElizaWy; Stephen Challener (Redshrike)
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions
+  - Archivos: 7
+
+- **heads_human_male**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-character-bases
+  - Archivos: 8
+
+- **heads_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
+  - Archivos: 4
+
+- **legs_pants**: bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates
+  - Archivos: 8
+
+- **torso_clothes_longsleeve2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
+  - Fuente: https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
+  - Archivos: 8
+
+- **weapon_sword_arming**: ElizaWy; walk and down by JaidynReiman
+  - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more
+  - Archivos: 22
+
+## propio
+
+- **propio_pocion**: Carretto.Inc
+  - Fuente: icono de poción, dibujado por tools/arte/propio.js
+  - Archivos: 1

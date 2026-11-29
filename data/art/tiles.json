@@ -1,0 +1,78 @@
+{
+	"mazmorra": {
+		"png": "res://assets/lpc/tiles/mazmorra.png",
+		"tamano": 32,
+		"tiles": {
+			"piso_00": [
+				0,
+				0
+			],
+			"piso_10": [
+				1,
+				0
+			],
+			"piso_20": [
+				2,
+				0
+			],
+			"piso_01": [
+				3,
+				0
+			],
+			"piso_11": [
+				4,
+				0
+			],
+			"piso_21": [
+				5,
+				0
+			],
+			"piso_02": [
+				6,
+				0
+			],
+			"piso_12": [
+				7,
+				0
+			],
+			"piso_22": [
+				0,
+				1
+			],
+			"pared_tope": [
+				1,
+				1
+			],
+			"pared_cara_1": [
+				2,
+				1
+			],
+			"pared_cara_2": [
+				3,
+				1
+			],
+			"columna_0": [
+				4,
+				1
+			],
+			"columna_1": [
+				5,
+				1
+			],
+			"columna_2": [
+				6,
+				1
+			]
+		}
+	},
+	"antorcha": {
+		"png": "res://assets/lpc/tiles/antorcha.png",
+		"tamano": 32,
+		"tiles": {
+			"antorcha": [
+				0,
+				0
+			]
+		}
+	}
+}

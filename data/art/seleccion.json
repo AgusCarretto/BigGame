@@ -1,0 +1,45 @@
+{
+	"_comentario": "Lo único que entra al juego desde assets_src/. Después de cambiarlo: node tools/arte/importar.js y luego godot --headless --path . --import",
+	"personajes": {
+		"chico": {
+			"tipo": "protagonista",
+			"cuerpo": "male",
+			"piezas": ["shadow", "body:light", "heads_human_male:light", "face_neutral:light", "hair_parted3:chestnut", "torso_clothes_longsleeve2:forest", "legs_pants:brown", "feet_boots_basic:brown", "weapon_sword_arming:steel"],
+			"animaciones": ["idle", "combat_idle", "walk", "slash", "backslash", "halfslash", "jump", "hurt"]
+		},
+		"esqueleto": {
+			"tipo": "enemigo",
+			"cuerpo": "male",
+			"piezas": ["shadow", "body_skeleton", "heads_skeleton", "weapon_sword_arming:iron"],
+			"animaciones": ["idle", "walk", "slash", "hurt"]
+		}
+	},
+	"recortes": [
+		{
+			"id": "mazmorra",
+			"pieza": "tiles_terrain",
+			"archivo": "tile-atlas/terrain_atlas.png",
+			"tamano": 32,
+			"tiles": {
+				"piso_00": [512, 832], "piso_10": [544, 832], "piso_20": [576, 832],
+				"piso_01": [512, 864], "piso_11": [544, 864], "piso_21": [576, 864],
+				"piso_02": [512, 896], "piso_12": [544, 896], "piso_22": [576, 896],
+				"pared_tope": [544, 736],
+				"pared_cara_1": [544, 768],
+				"pared_cara_2": [544, 800],
+				"columna_0": [768, 736], "columna_1": [768, 768], "columna_2": [768, 800]
+			}
+		},
+		{
+			"id": "antorcha",
+			"pieza": "tiles_base_out",
+			"archivo": "tile-atlas/base_out_atlas.png",
+			"tamano": 32,
+			"tiles": { "antorcha": [896, 704] }
+		}
+	],
+	"propios": [
+		{ "archivo": "assets/propio/pocion.png", "pieza": "propio_pocion", "descripcion": "icono de poción, dibujado por tools/arte/propio.js" }
+	],
+	"externos": []
+}
