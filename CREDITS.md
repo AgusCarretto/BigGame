@@ -4,6 +4,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 ## CC0
 
+- **beards_winter**: bluecarrot16
+  - Fuente: https://opengameart.org/content/lpc-santa
+  - Archivos: 2
+
 - **shadow**: drjamgo@hotmail.com; JaidynReiman
   - Fuente: https://opengameart.org/content/shadow-for-lpc-sprite
   - Archivos: 8
@@ -24,12 +28,20 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 ## OGA-BY 3.0
 
+- **beards_trimmed**: ElizaWy
+  - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
+  - Archivos: 2
+
 - **body**: bluecarrot16; Benjamin K. Smith (BenCreating); ElizaWy; MuffinElZangano; Durrani; Nila122; kheftel; Stephen Challener (Redshrike); TheraHedwig; Evert; Pierre Vigier (pvigier); Matthew Krohn (makrohn); Johannes Sjölund (wulax); JaidynReiman; Eliza Wyatt (ElizaWy)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-child-standing-template https://opengameart.org/content/lpc-children-walk-animation https://opengameart.org/content/lpc-male-jumping-animation-by-durrani https://opengameart.org/content/lpc-jump-expanded https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-ladies https://opengameart.org/content/lpc-7-womens-shirts https://opengameart.org/content/lpc-be-seated https://opengameart.org/content/lpc-revised-character-basics https://gitlab.com/vagabondgame/lpc-characters https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads https://opengameart.org/content/lpc-character-bases https://opengameart.org/content/lpc-teen-unisex-base-clothes
   - Archivos: 10
 
 - **body_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
+  - Archivos: 4
+
+- **cape_solid**: Nila122; JaidynReiman; bluecarrot16
+  - Fuente: https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more https://opengameart.org/content/lpc-roman-armor http://opengameart.org/content/lpc-clothing-updates
   - Archivos: 4
 
 - **feet_boots_basic**: JaidynReiman; bluecarrot16; Nila122
@@ -40,9 +52,17 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://opengameart.org/content/3-hairs-for-lpc https://opengameart.org/content/lpc-hair
   - Archivos: 4
 
+- **hair_buzzcut**: ElizaWy
+  - Fuente: https://opengameart.org/content/lpc-hair
+  - Archivos: 2
+
 - **hair_parted3**: ElizaWy
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
   - Archivos: 8
+
+- **hair_plain**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
+  - Archivos: 2
 
 - **face_neutral**: JaidynReiman; ElizaWy; Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions
@@ -50,6 +70,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **heads_human_female**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/ https://opengameart.org/content/lpc-character-bases
+  - Archivos: 2
+
+- **heads_human_male_elderly**: Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases
   - Archivos: 2
 
 - **heads_human_male**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
@@ -71,6 +95,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **torso_clothes_longsleeve2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
   - Archivos: 10
+
+- **torso_clothes_sleeveless2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
+  - Fuente: http://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
+  - Archivos: 2
 
 - **weapon_sword_arming**: ElizaWy; walk and down by JaidynReiman
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more
@@ -156,8 +184,16 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 ## propio
 
+- **propio_ala**: Carretto.Inc
+  - Fuente: material ala, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
 - **propio_baba**: Carretto.Inc
   - Fuente: baba (quieta, salto y muerte), dibujada por tools/arte/baba.js
+  - Archivos: 1
+
+- **propio_cofre**: Carretto.Inc
+  - Fuente: cofre cerrado y abierto, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
 - **propio_entrada**: Carretto.Inc
@@ -166,6 +202,26 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_escalera**: Carretto.Inc
   - Fuente: hueco con escalones para bajar de piso, dibujada por tools/arte/propio.js
+  - Archivos: 1
+
+- **propio_gelatina**: Carretto.Inc
+  - Fuente: material gelatina, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
+- **propio_hueso**: Carretto.Inc
+  - Fuente: material hueso, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
+- **propio_icono_armadura**: Carretto.Inc
+  - Fuente: icono de armadura, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
+- **propio_icono_espada_osea**: Carretto.Inc
+  - Fuente: icono de espada osea, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
+- **propio_icono_espada**: Carretto.Inc
+  - Fuente: icono de espada, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
 - **propio_moneda**: Carretto.Inc
@@ -190,4 +246,8 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_puerta**: Carretto.Inc
   - Fuente: puerta de madera con marco de piedra, dibujada por tools/arte/propio.js
+  - Archivos: 1
+
+- **propio_yunque**: Carretto.Inc
+  - Fuente: yunque de la herreria, dibujado por tools/arte/iconos.js
   - Archivos: 1

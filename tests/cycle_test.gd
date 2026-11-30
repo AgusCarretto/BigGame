@@ -63,6 +63,22 @@ func _initialize() -> void:
 	main.shop.close()
 	_check(not paused, "al cerrar sigue el juego")
 
+	_section("anciano")
+	var mats: int = 0
+	for id: String in Progress.mats:
+		mats += Progress.mat_count(id)
+	_check(mats > 0, "los materiales de la bajada quedaron guardados (%d)" % mats)
+	_check(not Progress.pending_milestones().is_empty(), "hay hazañas para cobrar")
+	var before: int = Progress.banked
+	await _walk_to(main.room.get_node("ElderZone").global_position)
+	_check(main.choice.is_open(), "el anciano abre su cartel")
+	while not main.choice.option_texts().is_empty():
+		main.choice.press(0)
+	_check(Progress.pending_milestones().is_empty(), "cobra las hazañas")
+	_check_eq(Progress.mat_count("hueso") + Progress.mat_count("ala") + Progress.mat_count("gelatina"), 0, "compra todos los materiales")
+	_check(Progress.banked > before, "y paga en oro (%d → %d)" % [before, Progress.banked])
+	main.choice.close()
+
 	_section("descansar")
 	main.player.get_health().apply_damage(40, Vector2.ZERO)
 	await _walk_to(main.room.get_node("HomeDoor").global_position)

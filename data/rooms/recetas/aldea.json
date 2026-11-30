@@ -1,5 +1,5 @@
 {
-	"_comentario": "Receta de la aldea: tiles de data/art/tiles.json, casas, luz de día y ambiente. Plano en data/rooms/aldea.txt (. pasto, = plaza, A árbol, H casa, T tienda, F fuente, K tendera, c caja, L farol, D entrada, S jugador).",
+	"_comentario": "Receta de la aldea: tiles de data/art/tiles.json, casas, luz de dÃ­a y ambiente. Plano en data/rooms/aldea.txt (. pasto, = plaza, A Ã¡rbol, H casa, T tienda, F fuente, K tendera, V anciano, c caja, L farol, D entrada, S jugador).",
 	"semilla": 7,
 	"pasto": { "recorte": "pasto", "tiles": ["p0", "p1", "p2", "p3", "p4", "p5"], "pesos": [6, 2, 2, 4, 1, 1] },
 	"plaza": { "recorte": "plaza", "tile": "base", "borde": "#6d6356", "borde_luz": "#d9cfbf" },

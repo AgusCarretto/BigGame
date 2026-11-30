@@ -60,6 +60,46 @@
 				"idle",
 				"walk"
 			]
+		},
+		"anciano": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:light",
+				"heads_human_male_elderly:light",
+				"face_neutral:light",
+				"hair_plain:white",
+				"beards_winter:white",
+				"torso_clothes_longsleeve2:blue",
+				"cape_solid:maroon",
+				"legs_pants:navy",
+				"feet_boots_basic:brown"
+			],
+			"animaciones": [
+				"idle",
+				"walk"
+			]
+		},
+		"herrero": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:bronze",
+				"heads_human_male:bronze",
+				"face_neutral:bronze",
+				"hair_buzzcut:black",
+				"beards_trimmed:black",
+				"torso_clothes_sleeveless2:white",
+				"torso_aprons_apron_full:brown",
+				"legs_pants:charcoal",
+				"feet_boots_basic:black"
+			],
+			"animaciones": [
+				"idle",
+				"walk"
+			]
 		}
 	},
 	"recortes": [
@@ -607,6 +647,46 @@
 			"archivo": "assets/propio/musica_mazmorra.wav",
 			"pieza": "propio_musica_mazmorra",
 			"descripcion": "tema de la mazmorra, compuesto y sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/hueso.png",
+			"pieza": "propio_hueso",
+			"descripcion": "material hueso, dibujado por tools/arte/iconos.js"
+		},
+		{
+			"archivo": "assets/propio/ala.png",
+			"pieza": "propio_ala",
+			"descripcion": "material ala, dibujado por tools/arte/iconos.js"
+		},
+		{
+			"archivo": "assets/propio/gelatina.png",
+			"pieza": "propio_gelatina",
+			"descripcion": "material gelatina, dibujado por tools/arte/iconos.js"
+		},
+		{
+			"archivo": "assets/propio/icono_espada.png",
+			"pieza": "propio_icono_espada",
+			"descripcion": "icono de espada, dibujado por tools/arte/iconos.js"
+		},
+		{
+			"archivo": "assets/propio/icono_espada_osea.png",
+			"pieza": "propio_icono_espada_osea",
+			"descripcion": "icono de espada osea, dibujado por tools/arte/iconos.js"
+		},
+		{
+			"archivo": "assets/propio/icono_armadura.png",
+			"pieza": "propio_icono_armadura",
+			"descripcion": "icono de armadura, dibujado por tools/arte/iconos.js"
+		},
+		{
+			"archivo": "assets/propio/cofre.png",
+			"pieza": "propio_cofre",
+			"descripcion": "cofre cerrado y abierto, dibujado por tools/arte/iconos.js"
+		},
+		{
+			"archivo": "assets/propio/yunque.png",
+			"pieza": "propio_yunque",
+			"descripcion": "yunque de la herreria, dibujado por tools/arte/iconos.js"
 		}
 	],
 	"externos": [

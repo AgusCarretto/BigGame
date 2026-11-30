@@ -1,7 +1,7 @@
 class_name Coin
 extends Node2D
 ## Moneda que suelta un enemigo: salta y rebota al caer, gira, y cuando el jugador se acerca la trae un imán suave.
-## Al tocarlo emite `collected(value)` y desaparece con un brillo.
+## Al tocarlo emite `collected(value)` y desaparece con un brillo. Con `icon` es un material: no gira, se mece.
 
 signal collected(value: int)
 
@@ -10,6 +10,8 @@ const GRAVITY: float = 520.0
 const SPIN_FPS: float = 10.0
 
 var value: int = 1
+## Ícono de un material (si es null, es una moneda que gira).
+var icon: Texture2D
 var velocity: Vector2 = Vector2.ZERO
 var player: Node2D
 
@@ -42,8 +44,12 @@ func _ready() -> void:
 	_shadow.alpha = 0.35
 	add_child(_shadow)
 	_sprite = Sprite2D.new()
-	_sprite.texture = TEXTURE
-	_sprite.hframes = 4
+	if icon:
+		_sprite.texture = icon
+		_shadow.size = Vector2(12, 4)
+	else:
+		_sprite.texture = TEXTURE
+		_sprite.hframes = 4
 	add_child(_sprite)
 	_t = randf()
 
@@ -52,7 +58,8 @@ func _physics_process(delta: float) -> void:
 	if _done:
 		return
 	_t += delta
-	_sprite.frame = int(_t * SPIN_FPS) % 4
+	if icon == null:
+		_sprite.frame = int(_t * SPIN_FPS) % 4
 	# Salto y rebote en el piso.
 	if _height > 0.0 or _vz > 0.0:
 		_vz -= GRAVITY * delta
@@ -72,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		if to.length() <= _magnet:
 			velocity = velocity.move_toward(to.normalized() * 260.0, _accel * delta)
 	position += velocity * delta
-	_sprite.position.y = -5.0 - _height
+	_sprite.position.y = (-5.0 if icon == null else -8.0 + roundf(sin(_t * 4.0))) - _height
 	_shadow.scale_factor = clampf(1.0 - _height / 40.0, 0.5, 1.0)
 
 

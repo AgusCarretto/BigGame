@@ -9,6 +9,7 @@ extends Node2D
 signal rest_requested
 signal shop_requested
 signal descend_requested
+signal elder_requested
 
 const TILES_PATH: String = "res://data/art/tiles.json"
 const WALL_LAYER: int = 1
@@ -16,8 +17,9 @@ const PLAYER_LAYER: int = 2
 const DOOR_TEX: Texture2D = preload("res://assets/propio/puerta.png")
 const ENTRANCE_TEX: Texture2D = preload("res://assets/propio/entrada.png")
 const POTION_TEX: Texture2D = preload("res://assets/propio/pocion.png")
+const BONE_TEX: Texture2D = preload("res://assets/propio/hueso.png")
 ## Letras del plano que van sobre empedrado (la plaza y lo que está parado en ella).
-const PAVED: Array[String] = ["=", "S", "F", "K", "c", "D", "L"]
+const PAVED: Array[String] = ["=", "S", "F", "K", "c", "D", "L", "V"]
 
 @export_file("*.txt") var layout_path: String = "res://data/rooms/aldea.txt"
 @export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/aldea.json"
@@ -32,7 +34,7 @@ var _atlas: Dictionary
 var _textures: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _shadows: Array = [] # [polígono, alfa]
-var _bubble: Sprite2D
+var _bubbles: Array[Sprite2D] = []
 var _t: float = 0.0
 var _shopkeeper: CharacterVisual
 
@@ -56,7 +58,8 @@ func _ready() -> void:
 				"F": _solid("fuente", "fuente", base + Vector2(_tile / 2.0, 0), Vector2(54, 26), 30.0)
 				"L": _lamp(base)
 				"c": _solid("cajas", "caja_a", base, Vector2(28, 14), 14.0)
-				"K": _shopkeeper_at(base)
+				"K": _npc(base, "tendera", POTION_TEX, "SIGN_SHOP", func() -> void: shop_requested.emit(), "ShopZone")
+				"V": _npc(base, "anciano", BONE_TEX, "SIGN_ELDER", func() -> void: elder_requested.emit(), "ElderZone")
 				"D": _entrance(base + Vector2(_tile / 2.0, 0))
 	_build_bounds()
 	_build_ambient()
@@ -92,8 +95,8 @@ func vignette() -> Dictionary:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _bubble:
-		_bubble.position.y = -54.0 + round(sin(_t * 3.0) * 2.0)
+	for i: int in _bubbles.size():
+		_bubbles[i].position.y = -54.0 + round(sin(_t * 3.0 + i * 1.7) * 2.0)
 
 
 # --- Plano y piezas ---
@@ -312,19 +315,24 @@ func _light_texture() -> GradientTexture2D:
 
 # --- Tendera y entrada ---
 
-func _shopkeeper_at(base: Vector2) -> void:
+## Un vecino de pie en la plaza (cuadro "de pie" de caminar), con un ícono flotando arriba de lo que ofrece, su
+## cartel y una zona adelante que abre su cartel al pisarla.
+func _npc(base: Vector2, character: String, bubble: Texture2D, sign_key: String, action: Callable, zone: String) -> StaticBody2D:
 	var body := StaticBody2D.new()
-	body.name = "Shopkeeper"
+	body.name = character.capitalize()
 	body.collision_layer = WALL_LAYER
 	body.position = base - Vector2(0, 4)
-	_shopkeeper = CharacterVisual.new()
-	body.add_child(_shopkeeper)
-	_shopkeeper.build("tendera")
-	_shopkeeper.play("walk", Vector2.DOWN, 0.0) # cuadro 0 de caminar: de pie, con el delantal
-	_bubble = Sprite2D.new()
-	_bubble.texture = POTION_TEX
-	_bubble.position = Vector2(0, -54)
-	body.add_child(_bubble)
+	var visual := CharacterVisual.new()
+	body.add_child(visual)
+	visual.build(character)
+	visual.play("walk", Vector2.DOWN, 0.0) # cuadro 0 de caminar: de pie
+	if character == "tendera":
+		_shopkeeper = visual
+	var b := Sprite2D.new()
+	b.texture = bubble
+	b.position = Vector2(0, -54)
+	body.add_child(b)
+	_bubbles.append(b)
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 8
@@ -332,9 +340,9 @@ func _shopkeeper_at(base: Vector2) -> void:
 	shape.position = Vector2(0, -3)
 	body.add_child(shape)
 	add_child(body)
-	_trigger(body.position + Vector2(0, 30), Vector2(80, 26), func() -> void: shop_requested.emit(), "ShopZone")
-	_sign(body.position + Vector2(0, -80), "SIGN_SHOP")
-
+	_trigger(body.position + Vector2(0, 30), Vector2(80 if character == "tendera" else 40, 26), action, zone)
+	_sign(body.position + Vector2(0, -80), sign_key)
+	return body
 
 func _entrance(base: Vector2) -> void:
 	var s := Sprite2D.new()

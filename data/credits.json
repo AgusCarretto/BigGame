@@ -120,6 +120,38 @@
 		"fuentes": "https://fonts.google.com/specimen/VT323"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/beards/beard/trimmed/idle.png",
+		"pieza": "beards_trimmed",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy",
+		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/beards/beard/trimmed/walk.png",
+		"pieza": "beards_trimmed",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy",
+		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/beards/beard/winter/male/idle.png",
+		"pieza": "beards_winter",
+		"licencia": "CC0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-santa"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/beards/beard/winter/male/walk.png",
+		"pieza": "beards_winter",
+		"licencia": "CC0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-santa"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/body/bodies/female/idle.png",
 		"pieza": "body",
 		"licencia": "OGA-BY 3.0",
@@ -230,6 +262,38 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
 		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/cape/solid/bg/idle.png",
+		"pieza": "cape_solid",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Nila122; JaidynReiman; bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more https://opengameart.org/content/lpc-roman-armor http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/cape/solid/bg/walk.png",
+		"pieza": "cape_solid",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Nila122; JaidynReiman; bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more https://opengameart.org/content/lpc-roman-armor http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/cape/solid/fg/idle.png",
+		"pieza": "cape_solid",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Nila122; JaidynReiman; bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more https://opengameart.org/content/lpc-roman-armor http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/cape/solid/fg/walk.png",
+		"pieza": "cape_solid",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Nila122; JaidynReiman; bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more https://opengameart.org/content/lpc-roman-armor http://opengameart.org/content/lpc-clothing-updates"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/feet/boots/basic/male/backslash.png",
@@ -344,6 +408,22 @@
 		"fuentes": "https://opengameart.org/content/3-hairs-for-lpc https://opengameart.org/content/lpc-hair"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/buzzcut/adult/idle.png",
+		"pieza": "hair_buzzcut",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy",
+		"fuentes": "https://opengameart.org/content/lpc-hair"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/buzzcut/adult/walk.png",
+		"pieza": "hair_buzzcut",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy",
+		"fuentes": "https://opengameart.org/content/lpc-hair"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/hair/parted3/adult/backslash.png",
 		"pieza": "hair_parted3",
 		"licencia": "OGA-BY 3.0",
@@ -406,6 +486,22 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "ElizaWy",
 		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/plain/adult/idle.png",
+		"pieza": "hair_plain",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; Manuel Riecke (MrBeast); Joe White",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/plain/adult/walk.png",
+		"pieza": "hair_plain",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; Manuel Riecke (MrBeast); Joe White",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/head/faces/female/neutral/idle.png",
@@ -494,6 +590,22 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)",
 		"fuentes": "https://opengameart.org/content/ https://opengameart.org/content/lpc-character-bases"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/heads/human/male_elderly/idle.png",
+		"pieza": "heads_human_male_elderly",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/heads/human/male_elderly/walk.png",
+		"pieza": "heads_human_male_elderly",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/head/heads/human/male/backslash.png",
@@ -822,6 +934,22 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)",
 		"fuentes": "https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/torso/clothes/sleeveless/sleeveless2/male/idle.png",
+		"pieza": "torso_clothes_sleeveless2",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)",
+		"fuentes": "http://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/torso/clothes/sleeveless/sleeveless2/male/walk.png",
+		"pieza": "torso_clothes_sleeveless2",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)",
+		"fuentes": "http://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/weapon/sword/arming/attack_backslash/bg/steel.png",
@@ -1160,12 +1288,28 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Stone%20Windows%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
 	},
 	{
+		"archivo": "assets/propio/ala.png",
+		"pieza": "propio_ala",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "material ala, dibujado por tools/arte/iconos.js"
+	},
+	{
 		"archivo": "assets/propio/baba.png",
 		"pieza": "propio_baba",
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "baba (quieta, salto y muerte), dibujada por tools/arte/baba.js"
+	},
+	{
+		"archivo": "assets/propio/cofre.png",
+		"pieza": "propio_cofre",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "cofre cerrado y abierto, dibujado por tools/arte/iconos.js"
 	},
 	{
 		"archivo": "assets/propio/entrada.png",
@@ -1182,6 +1326,46 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "hueco con escalones para bajar de piso, dibujada por tools/arte/propio.js"
+	},
+	{
+		"archivo": "assets/propio/gelatina.png",
+		"pieza": "propio_gelatina",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "material gelatina, dibujado por tools/arte/iconos.js"
+	},
+	{
+		"archivo": "assets/propio/hueso.png",
+		"pieza": "propio_hueso",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "material hueso, dibujado por tools/arte/iconos.js"
+	},
+	{
+		"archivo": "assets/propio/icono_armadura.png",
+		"pieza": "propio_icono_armadura",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "icono de armadura, dibujado por tools/arte/iconos.js"
+	},
+	{
+		"archivo": "assets/propio/icono_espada_osea.png",
+		"pieza": "propio_icono_espada_osea",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "icono de espada osea, dibujado por tools/arte/iconos.js"
+	},
+	{
+		"archivo": "assets/propio/icono_espada.png",
+		"pieza": "propio_icono_espada",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "icono de espada, dibujado por tools/arte/iconos.js"
 	},
 	{
 		"archivo": "assets/propio/moneda.png",
@@ -1230,5 +1414,13 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "puerta de madera con marco de piedra, dibujada por tools/arte/propio.js"
+	},
+	{
+		"archivo": "assets/propio/yunque.png",
+		"pieza": "propio_yunque",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "yunque de la herreria, dibujado por tools/arte/iconos.js"
 	}
 ]

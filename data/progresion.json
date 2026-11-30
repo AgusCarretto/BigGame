@@ -1,0 +1,21 @@
+{
+	"_comentario": "Progresión de v0.3: materiales que sueltan los enemigos, lo que paga el anciano y sus hitos. Los nombres son claves de i18n/textos.csv.",
+	"materiales": {
+		"hueso": { "nombre": "MAT_BONE", "icono": "res://assets/propio/hueso.png", "precio": 5 },
+		"ala": { "nombre": "MAT_WING", "icono": "res://assets/propio/ala.png", "precio": 4 },
+		"gelatina": { "nombre": "MAT_JELLY", "icono": "res://assets/propio/gelatina.png", "precio": 4 }
+	},
+	"botin": {
+		"skeleton": { "material": "hueso", "prob": 0.7 },
+		"bat": { "material": "ala", "prob": 0.6 },
+		"slime": { "material": "gelatina", "prob": 0.65 }
+	},
+	"hitos": [
+		{ "id": "primer_esqueleto", "nombre": "MS_FIRST_SKELETON", "matar": "skeleton", "cantidad": 1, "premio": 15 },
+		{ "id": "murcielagos", "nombre": "MS_BATS", "matar": "bat", "cantidad": 10, "premio": 30 },
+		{ "id": "babas", "nombre": "MS_SLIMES", "matar": "slime", "cantidad": 10, "premio": 30 },
+		{ "id": "esqueletos", "nombre": "MS_SKELETONS", "matar": "skeleton", "cantidad": 25, "premio": 60 },
+		{ "id": "piso_2", "nombre": "MS_FLOOR", "piso": 2, "premio": 20 },
+		{ "id": "piso_4", "nombre": "MS_FLOOR", "piso": 4, "premio": 60 }
+	]
+}

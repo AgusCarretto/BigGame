@@ -37,3 +37,18 @@ DESCEND_TITLE,Go down,Bajar
 DESCEND_TEXT,Where do you want to start?,¿Desde dónde querés empezar?
 DESCEND_FLOOR1,Floor 1,Piso 1
 DESCEND_PORTAL,Floor %d (last portal),Piso %d (último portal)
+SIGN_ELDER,Collector,Coleccionista
+ELDER_TITLE,The old collector,El anciano coleccionista
+ELDER_TEXT,"I buy whatever you bring up from below, and I pay well for deeds.","Te compro lo que traigas de abajo, y pago bien las hazañas."
+ELDER_HAVE,%s: %d (%d gold each),%s: %d (%d de oro c/u)
+ELDER_SELL,Sell %s (+%d gold),Vender %s (+%d de oro)
+ELDER_MS,Deed: %s (+%d),Hazaña: %s (+%d)
+ELDER_CLAIM,Collect deeds (+%d gold),Cobrar hazañas (+%d de oro)
+MAT_BONE,Bones,Huesos
+MAT_WING,Wings,Alas
+MAT_JELLY,Jelly,Gelatina
+MS_FIRST_SKELETON,First skeleton,Primer esqueleto
+MS_BATS,10 bats,10 murciélagos
+MS_SLIMES,10 slimes,10 babas
+MS_SKELETONS,25 skeletons,25 esqueletos
+MS_FLOOR,Reach floor %d,Llegar al piso %d

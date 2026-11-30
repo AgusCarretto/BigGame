@@ -120,6 +120,7 @@ func _build() -> void:
 			_sfx("shop")
 			shop.open())
 		v.descend_requested.connect(_on_entrance)
+		v.elder_requested.connect(_open_elder)
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]
@@ -260,6 +261,43 @@ func _rest() -> void:
 	_save()
 
 
+## El anciano: compra los materiales guardados y paga los hitos cumplidos. Se rearma después de cada venta.
+func _open_elder() -> void:
+	var p: Dictionary = Progress.prog()
+	var lines: Array = [tr("ELDER_TEXT")]
+	var options: Array = []
+	for id: String in p["materiales"]:
+		var n: int = Progress.mat_count(id)
+		var name: String = tr(p["materiales"][id]["nombre"])
+		lines.append(tr("ELDER_HAVE") % [name, n, Progress.mat_price(id)])
+		if n > 0:
+			options.append({"text": tr("ELDER_SELL") % [name, n * Progress.mat_price(id)], "action": func() -> void:
+				Progress.sell_mat(id)
+				_after_trade()})
+	var pending: Array = Progress.pending_milestones()
+	if not pending.is_empty():
+		var total: int = 0
+		for m: Dictionary in pending:
+			total += int(m["premio"])
+			lines.append(tr("ELDER_MS") % [milestone_name(m), int(m["premio"])])
+		options.append({"text": tr("ELDER_CLAIM") % total, "action": func() -> void:
+			Progress.claim_milestones()
+			_after_trade()})
+	choice.open(tr("ELDER_TITLE"), lines, options)
+
+
+static func milestone_name(m: Dictionary) -> String:
+	var s: String = TranslationServer.translate(m["nombre"])
+	return s % int(m["piso"]) if m.has("piso") and s.contains("%d") else s
+
+
+func _after_trade() -> void:
+	_sfx("buy")
+	_refresh_hud()
+	_save()
+	_open_elder()
+
+
 # --- Enemigos, oro, muerte ---
 
 func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D) -> void:
@@ -271,6 +309,9 @@ func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D) -> void:
 			_spawn(letter, pos)
 		return
 	_drop_gold(letter, pos)
+	if ENEMY_IDS.has(letter) and Progress.floor_number > 0:
+		Progress.add_kill(ENEMY_IDS[letter])
+		_drop_material(Progress.material_drop(ENEMY_IDS[letter]), pos)
 	_alive_enemies -= 1
 	if _alive_enemies <= 0 and not _ended and Progress.floor_number > 0:
 		room_cleared.emit()
@@ -290,6 +331,21 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 		c.global_position = pos
 		c.launch(Vector2.from_angle(randf() * TAU))
 		c.collected.connect(_on_coin)
+
+
+## Un material que salta como las monedas (lo trae el mismo imán).
+func _drop_material(id: String, pos: Vector2) -> void:
+	if id == "":
+		return
+	var c := Coin.new()
+	c.icon = load(Progress.prog()["materiales"][id]["icono"])
+	c.player = player
+	room.add_child(c)
+	c.global_position = pos
+	c.launch(Vector2.from_angle(randf() * TAU))
+	c.collected.connect(func(_v: int) -> void:
+		Progress.add_run_mat(id)
+		_sfx("coin", 0.8))
 
 
 func _on_coin(value: int) -> void:
