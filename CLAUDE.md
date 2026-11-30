@@ -23,7 +23,7 @@ Se responde en español.
 - **Decisiones chicas:** las toma Claude y las lista al final de la fase.
 - Commits chicos y descriptivos, uno por funcionalidad. Al cerrar una fase: commit, push, captura y lista de decisiones.
 - Después de cada cambio, correr los tests headless que corresponden y revisar errores en la salida.
-- No editar archivos `.import` ni la carpeta `.godot/`.
+- No editar archivos `.import` ni la carpeta `.godot/`. **Excepción:** las imágenes ilustradas grandes (prólogo, título, carga y las que vengan, en `assets/prologo/`) se importan con pérdida (`compress/mode=1`, `compress/lossy_quality=0.8`), después de achicarlas a 1920×1080 como máximo con `tools/achicar_imagenes.gd`. El resto de los `.import` sigue sin tocarse.
 - No agregar dependencias ni plugins sin preguntar.
 - Los valores de balance viven en `data/`, no en el código.
 - `core/` (copiado de Pozo Profundo) no depende de nada de `game/`.
