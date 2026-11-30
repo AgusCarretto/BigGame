@@ -126,6 +126,7 @@ func _build() -> void:
 			shop.open())
 		v.descend_requested.connect(_on_entrance)
 		v.elder_requested.connect(_open_elder)
+		v.smith_requested.connect(_open_smith)
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]
@@ -293,6 +294,45 @@ func _open_elder() -> void:
 static func milestone_name(m: Dictionary) -> String:
 	var s: String = TranslationServer.translate(m["nombre"])
 	return s % int(m["piso"]) if m.has("piso") and s.contains("%d") else s
+
+
+## El herrero: mejora lo que tenés puesto (+1, +2...) con oro y materiales. Dice qué falta si no alcanza.
+func _open_smith() -> void:
+	var options: Array = []
+	for slot: String in ["arma", "armadura"]:
+		var it: Dictionary = Progress.equipped_item(slot)
+		if it.is_empty():
+			continue
+		var cost: Dictionary = Progress.upgrade_cost(slot)
+		if cost.is_empty():
+			options.append({"text": tr("SMITH_MAX") % InventoryPanel.item_title(it), "action": func() -> void: pass, "disabled": true})
+			continue
+		var missing: Dictionary = Progress.upgrade_missing(slot)
+		options.append({
+			"text": tr("SMITH_UPGRADE") % [InventoryPanel.item_title(it), int(it["nivel"]) + 1, _cost_text(cost)],
+			"action": func() -> void:
+				if Progress.upgrade(slot):
+					player.refresh_stats()
+					_sfx("anvil")
+					toast.show_text(tr("UPGRADED") % InventoryPanel.item_title(Progress.equipped_item(slot)), HUD_GOLD)
+					_refresh_hud()
+					_save()
+					_open_smith(),
+			"disabled": not missing.is_empty(),
+			"note": "" if missing.is_empty() else tr("SMITH_MISSING") % _cost_text(missing),
+		})
+	choice.open(tr("SMITH_TITLE"), [tr("SMITH_TEXT")], options)
+
+
+## "30 de oro, 3 huesos, 2 alas"
+func _cost_text(cost: Dictionary) -> String:
+	var parts: Array[String] = []
+	if int(cost.get("oro", 0)) > 0:
+		parts.append(tr("GOLD_N") % int(cost["oro"]))
+	var mats: Dictionary = cost.get("materiales", {})
+	for id: String in mats:
+		parts.append("%d %s" % [int(mats[id]), tr(Progress.prog()["materiales"][id]["nombre"])])
+	return ", ".join(parts)
 
 
 func _after_trade() -> void:

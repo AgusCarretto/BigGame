@@ -824,6 +824,24 @@
 			"verificacion": "License.txt del pack (Kenney)",
 			"autores": "Kenney",
 			"fuentes": "https://kenney.nl/assets/interface-sounds"
+		},
+		{
+			"archivo": "assets/audio/impactMetal_light_002.ogg",
+			"origen": "../pozo-profundo/assets/audio/impact_sounds/impactMetal_light_002.ogg",
+			"pieza": "kenney_impact",
+			"licencia": "CC0 1.0",
+			"verificacion": "License.txt del pack (Kenney)",
+			"autores": "Kenney",
+			"fuentes": "https://kenney.nl/assets/impact-sounds"
+		},
+		{
+			"archivo": "assets/audio/impactBell_heavy_000.ogg",
+			"origen": "../pozo-profundo/assets/audio/impact_sounds/impactBell_heavy_000.ogg",
+			"pieza": "kenney_impact",
+			"licencia": "CC0 1.0",
+			"verificacion": "License.txt del pack (Kenney)",
+			"autores": "Kenney",
+			"fuentes": "https://kenney.nl/assets/impact-sounds"
 		}
 	],
 	"hojas": [

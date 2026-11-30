@@ -92,6 +92,27 @@
 				0.8
 			],
 			"volume_db": -4
+		},
+		"anvil": {
+			"files": [
+				"res://assets/audio/impactMetal_light_001.ogg",
+				"res://assets/audio/impactMetal_light_002.ogg"
+			],
+			"pitch": [
+				0.9,
+				1.05
+			],
+			"volume_db": -3
+		},
+		"levelup": {
+			"files": [
+				"res://assets/audio/impactBell_heavy_000.ogg"
+			],
+			"pitch": [
+				1.2,
+				1.25
+			],
+			"volume_db": -4
 		}
 	},
 	"music": {

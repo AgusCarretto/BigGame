@@ -10,6 +10,7 @@ signal rest_requested
 signal shop_requested
 signal descend_requested
 signal elder_requested
+signal smith_requested
 
 const TILES_PATH: String = "res://data/art/tiles.json"
 const WALL_LAYER: int = 1
@@ -18,8 +19,10 @@ const DOOR_TEX: Texture2D = preload("res://assets/propio/puerta.png")
 const ENTRANCE_TEX: Texture2D = preload("res://assets/propio/entrada.png")
 const POTION_TEX: Texture2D = preload("res://assets/propio/pocion.png")
 const BONE_TEX: Texture2D = preload("res://assets/propio/hueso.png")
+const SWORD_TEX: Texture2D = preload("res://assets/propio/icono_espada.png")
+const ANVIL_TEX: Texture2D = preload("res://assets/propio/yunque.png")
 ## Letras del plano que van sobre empedrado (la plaza y lo que está parado en ella).
-const PAVED: Array[String] = ["=", "S", "F", "K", "c", "D", "L", "V"]
+const PAVED: Array[String] = ["=", "S", "F", "K", "c", "D", "L", "V", "Y", "N"]
 
 @export_file("*.txt") var layout_path: String = "res://data/rooms/aldea.txt"
 @export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/aldea.json"
@@ -37,6 +40,7 @@ var _shadows: Array = [] # [polígono, alfa]
 var _bubbles: Array[Sprite2D] = []
 var _t: float = 0.0
 var _shopkeeper: CharacterVisual
+var _flicker: Array = [] # [luz, energía base]
 
 
 func _ready() -> void:
@@ -54,11 +58,13 @@ func _ready() -> void:
 			match _char(c):
 				"S": _spawn = _cell_center(c)
 				"A": _tree(base)
-				"H", "T": _house(c, _char(c))
+				"H", "T", "R": _house(c, _char(c))
 				"F": _solid("fuente", "fuente", base + Vector2(_tile / 2.0, 0), Vector2(54, 26), 30.0)
 				"L": _lamp(base)
 				"c": _solid("cajas", "caja_a", base, Vector2(28, 14), 14.0)
 				"K": _npc(base, "tendera", POTION_TEX, "SIGN_SHOP", func() -> void: shop_requested.emit(), "ShopZone")
+				"Y": _npc(base, "herrero", SWORD_TEX, "SIGN_SMITH", func() -> void: smith_requested.emit(), "SmithZone")
+				"N": _anvil(base)
 				"V": _npc(base, "anciano", BONE_TEX, "SIGN_ELDER", func() -> void: elder_requested.emit(), "ElderZone")
 				"D": _entrance(base + Vector2(_tile / 2.0, 0))
 	_build_bounds()
@@ -95,6 +101,8 @@ func vignette() -> Dictionary:
 
 func _process(delta: float) -> void:
 	_t += delta
+	for f: Array in _flicker:
+		(f[0] as PointLight2D).energy = float(f[1]) * (0.82 + 0.12 * sin(_t * 11.0) + 0.06 * sin(_t * 23.0 + 1.3))
 	for i: int in _bubbles.size():
 		_bubbles[i].position.y = -54.0 + round(sin(_t * 3.0 + i * 1.7) * 2.0)
 
@@ -235,9 +243,73 @@ func _house(door: Vector2i, kind: String) -> void:
 	var o: Vector2 = body.position + Vector2(w / 2.0 * _tile, 0)
 	var d: Array = recipe["sombras"]["desplazamiento"]
 	_shadows.append(PackedVector2Array([o + Vector2(0, -(roof_h + 3) * _tile + 6), o + Vector2(d[0] + 8, -(roof_h + 3) * _tile + 14), o + Vector2(d[0] + 8, d[1] + 6), o + Vector2(-w * _tile + 10, d[1] + 6), o + Vector2(-w * _tile + 10, 0)]))
+	if cfg["puerta"] == "herreria":
+		_forge(body, w, roof_h)
 	if cfg["puerta"] == "casa":
 		_trigger(body.position + Vector2(0, 14), Vector2(28, 18), func() -> void: rest_requested.emit(), "HomeDoor")
 		_sign(body.position + Vector2(0, -56), "SIGN_HOME")
+
+
+## La herrería: luz de fragua que titila saliendo por la puerta y humo que sube del techo.
+func _forge(body: StaticBody2D, w: int, roof_h: int) -> void:
+	var cfg: Dictionary = recipe["luz"]["fragua"]
+	var light := PointLight2D.new()
+	light.texture = _light_texture()
+	light.color = Color(cfg["color"])
+	light.energy = float(cfg["energia"])
+	light.texture_scale = float(cfg["escala"])
+	light.position = Vector2(0, -16)
+	body.add_child(light)
+	_flicker.append([light, float(cfg["energia"])])
+	var h: Dictionary = recipe["humo"]
+	var p := CPUParticles2D.new()
+	p.name = "Smoke"
+	p.position = Vector2((w / 2.0 - 1.0) * _tile, -(roof_h + 3) * _tile + 6)
+	p.z_index = 30
+	p.amount = int(h["cantidad"])
+	p.lifetime = float(h["vida"])
+	p.preprocess = float(h["vida"])
+	p.direction = Vector2(0.3, -1)
+	p.spread = 12.0
+	p.gravity = Vector2(4, -6)
+	p.initial_velocity_min = 8.0
+	p.initial_velocity_max = 14.0
+	p.scale_amount_min = 2.0
+	p.scale_amount_max = 4.0
+	var sc := Curve.new()
+	sc.add_point(Vector2(0, 0.5))
+	sc.add_point(Vector2(1, 1.6))
+	p.scale_amount_curve = sc
+	var base := Color(h["color"])
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
+	ramp.colors = PackedColorArray([Color(base, 0.0), Color(base, float(h["alfa"])), Color(base, 0.0)])
+	p.color_ramp = ramp
+	body.add_child(p)
+
+
+func _anvil(base: Vector2) -> void:
+	var body := StaticBody2D.new()
+	body.name = "Anvil"
+	body.collision_layer = WALL_LAYER
+	body.position = base - Vector2(0, 2)
+	var s := Sprite2D.new()
+	s.texture = ANVIL_TEX
+	s.centered = false
+	s.position = Vector2(-16, -26)
+	body.add_child(s)
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(20, 8)
+	shape.shape = rect
+	shape.position = Vector2(0, -4)
+	body.add_child(shape)
+	var sh := GroundShadow.new()
+	sh.size = Vector2(22, 6)
+	sh.alpha = float(recipe["sombras"]["alfa"])
+	sh.position = Vector2(3, 0)
+	body.add_child(sh)
+	add_child(body)
 
 
 # --- Árboles, cosas sólidas, faroles ---

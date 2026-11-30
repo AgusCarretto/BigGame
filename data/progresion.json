@@ -100,5 +100,82 @@
 	"inventario_inicial": [
 		"espada_corta",
 		"jubon"
-	]
+	],
+	"herreria": {
+		"_comentario": "Costo de cada mejora por ranura: el primero es para pasar a +1, el segundo a +2... El largo de la lista es el nivel máximo.",
+		"arma": [
+			{
+				"oro": 30,
+				"materiales": {
+					"hueso": 3
+				}
+			},
+			{
+				"oro": 60,
+				"materiales": {
+					"hueso": 5,
+					"ala": 2
+				}
+			},
+			{
+				"oro": 100,
+				"materiales": {
+					"hueso": 8,
+					"gelatina": 4
+				}
+			},
+			{
+				"oro": 160,
+				"materiales": {
+					"hueso": 12,
+					"ala": 6
+				}
+			},
+			{
+				"oro": 240,
+				"materiales": {
+					"hueso": 16,
+					"ala": 8,
+					"gelatina": 8
+				}
+			}
+		],
+		"armadura": [
+			{
+				"oro": 25,
+				"materiales": {
+					"gelatina": 3
+				}
+			},
+			{
+				"oro": 50,
+				"materiales": {
+					"gelatina": 5,
+					"hueso": 2
+				}
+			},
+			{
+				"oro": 90,
+				"materiales": {
+					"gelatina": 8,
+					"ala": 3
+				}
+			},
+			{
+				"oro": 140,
+				"materiales": {
+					"gelatina": 12,
+					"hueso": 6
+				}
+			},
+			{
+				"oro": 220,
+				"materiales": {
+					"gelatina": 16,
+					"ala": 8,
+					"hueso": 8
+				}
+			}
+		]
+	}
 }

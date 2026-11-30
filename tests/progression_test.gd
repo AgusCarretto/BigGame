@@ -59,4 +59,24 @@ func _initialize() -> void:
 	_check(Progress.claimed.has("piso_4"), "hazañas cobradas")
 	Progress.from_dict({"materiales": {"ala": -3}, "hitos": "roto"})
 	_check(Progress.mat_count("ala") == 0 and Progress.claimed.is_empty(), "valores rotos se corrigen")
+
+	_section("herrería")
+	Progress.new_game()
+	var c1: Dictionary = Progress.upgrade_cost("arma")
+	_check(int(c1["oro"]) > 0 and not c1["materiales"].is_empty(), "mejorar la espada cuesta oro y materiales")
+	_check(not Progress.can_upgrade("arma"), "sin nada no alcanza")
+	_check(Progress.upgrade_missing("arma").has("oro"), "dice cuánto oro falta")
+	Progress.banked = 9999
+	Progress.mats = {"hueso": 99, "ala": 99, "gelatina": 99}
+	_check(Progress.upgrade("arma"), "con todo, mejora")
+	_check_eq(int(Progress.equipped_item("arma")["nivel"]), 1, "la espada queda +1")
+	_check_eq(Progress.banked, 9999 - int(c1["oro"]), "cobra el oro")
+	_check_eq(Progress.mat_count("hueso"), 99 - int(c1["materiales"]["hueso"]), "y los materiales")
+	_check(int(Progress.player_stats()["dano"]) > 0, "el jugador pega más")
+	_check_eq(int(Progress.player_stats()["nivel_arma"]), 1, "y la espada se ve mejorada")
+	var max_lv: int = (Progress.prog()["herreria"]["arma"] as Array).size()
+	while Progress.upgrade("arma"):
+		pass
+	_check_eq(int(Progress.equipped_item("arma")["nivel"]), max_lv, "llega al máximo")
+	_check(Progress.upgrade_cost("arma").is_empty(), "y ahí no se puede más")
 	_finish()

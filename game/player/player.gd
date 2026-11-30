@@ -57,8 +57,10 @@ var _ghost_left: float = 0.0
 var _knock: Vector2 = Vector2.ZERO
 var _buffered: Dictionary = {} # acción -> hasta cuándo vale el toque (ms de reloj real)
 var _last_swing_ms: int = -10000
+const WEAPON_GLOW: Color = Color(1.0, 0.78, 0.3)
 ## Lo que suman el equipo y el nivel (Progress.player_stats()).
 var stats: Dictionary = {}
+var _weapon_light: PointLight2D
 
 @onready var _visual: CharacterVisual = $Visual
 
@@ -76,6 +78,7 @@ func _ready() -> void:
 	_health.setup(int(_cfg["player"]["max_hp"]) + int(stats["vida"]))
 	_health.changed.connect(func(hp: int, max_hp: int) -> void: hp_changed.emit(hp, max_hp))
 	potions = int(_cfg["potion"]["count"])
+	_weapon_look()
 	_visual.play("combat_idle", Vector2.DOWN)
 	marker = TargetMarker.new()
 	marker.name = "TargetMarker"
@@ -361,7 +364,35 @@ func refresh_stats() -> void:
 	stats = Progress.player_stats()
 	_health.setup(int(_cfg["player"]["max_hp"]) + int(stats["vida"]))
 	_health.set_hp(maxi(1, _health.max_hp - missing))
+	_weapon_look()
 	stats_changed.emit()
+
+
+## La espada mejorada brilla más cuanto más nivel tiene; la ósea tiene su color aunque no esté mejorada.
+func _weapon_look() -> void:
+	var lv: int = int(stats.get("nivel_arma", 0))
+	var tint: String = str(stats.get("tinte_arma", ""))
+	var amount: float = 0.0 if lv == 0 and tint == "" else clampf(0.25 + 0.15 * lv, 0.0, 1.0)
+	var color: Color = Color(tint) if tint != "" else WEAPON_GLOW
+	_visual.set_glow("weapon", amount, color)
+	# Una luz chica del color del arma: en la mazmorra se nota el resplandor alrededor.
+	if _weapon_light == null:
+		_weapon_light = PointLight2D.new()
+		var grad := Gradient.new()
+		grad.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
+		var tex := GradientTexture2D.new()
+		tex.gradient = grad
+		tex.fill = GradientTexture2D.FILL_RADIAL
+		tex.fill_from = Vector2(0.5, 0.5)
+		tex.fill_to = Vector2(1.0, 0.5)
+		tex.width = 64
+		tex.height = 64
+		_weapon_light.texture = tex
+		_weapon_light.position = Vector2(0, -18)
+		add_child(_weapon_light)
+	_weapon_light.color = color
+	_weapon_light.energy = amount * 0.6
+	_weapon_light.visible = amount > 0.0
 
 
 ## Golpe de un enemigo. Devuelve true si dolió.

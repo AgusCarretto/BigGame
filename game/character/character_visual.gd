@@ -161,6 +161,21 @@ func set_tint(amount: float, color: Color = Color(1.0, 0.25, 0.2)) -> void:
 	_set_param("tint_amount", amount)
 
 
+## Brillo de las capas cuyo nombre empieza con `prefix` (`weapon` = el arma). 0 lo apaga.
+func set_glow(prefix: String, amount: float, color: Color) -> void:
+	for s: Sprite2D in _layers:
+		if String(s.name).begins_with(prefix):
+			(s.material as ShaderMaterial).set_shader_parameter("glow", color)
+			(s.material as ShaderMaterial).set_shader_parameter("glow_amount", amount)
+
+
+func glow_of(prefix: String) -> float:
+	for s: Sprite2D in _layers:
+		if String(s.name).begins_with(prefix):
+			return float((s.material as ShaderMaterial).get_shader_parameter("glow_amount"))
+	return 0.0
+
+
 func _set_param(param: String, value: Variant) -> void:
 	for s: Sprite2D in _layers:
 		(s.material as ShaderMaterial).set_shader_parameter(param, value)

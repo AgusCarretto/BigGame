@@ -60,3 +60,20 @@ Trabajo autónomo desde el 2026-11-30. Cada decisión dice qué elegí y por qu�
     - Se puede abrir también en la mazmorra; el juego queda en pausa.
 15. **Lo que no cambia:** la armadura no cambia la ropa del personaje. El arma se va a ver distinta con las mejoras (hito 3).
 16. **Cartel del anciano:** para que entre en el celular, cada botón dice cuánto vendés ("Vender 7 huesos (+35 de oro)"), en vez de listar las cantidades aparte.
+## v0.3, hito 3: herrero
+
+17. **Herrería:** edificio nuevo entre la casa y la tienda. Tiene fachada clara con techo rojo, una luz de fragua naranja que titila saliendo por la puerta y humo que sube del techo.
+    - Para hacerle lugar saqué dos árboles y moví a la tendera frente a su tienda.
+    - El herrero (generador LPC: delantal, barba, cabeza rapada; todo apto) está en la plaza con un yunque al lado (arte propio) y una espada flotando.
+18. **Mejoras:** +1 a +5 para lo que tenés puesto, arma o armadura. Cada nivel cuesta oro y materiales (`data/progresion.json`, `herreria`):
+    - el arma pide sobre todo huesos;
+    - la armadura pide sobre todo gelatina;
+    - las alas se piden en los niveles altos.
+
+    Si no alcanza, el botón queda gris y debajo dice qué falta ("Te faltan 1 huesos").
+19. **Se ve en el juego:**
+    - La espada mejorada toma un tinte dorado que late, con un destello que recorre la hoja; cuanto más nivel, más fuerte.
+    - El jugador lleva una luz chica del color del arma, que en la mazmorra se nota como un resplandor.
+    - La espada ósea del jefe tiene su propio color violeta aunque no esté mejorada.
+    - Probé un contorno brillante, pero ensuciaba el cuerpo cuando la espada pasa por delante, y lo saqué.
+20. **Sonido:** al mejorar suena un golpe de metal (Kenney Impact, CC0, ya estaba en Pozo).

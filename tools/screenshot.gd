@@ -24,12 +24,12 @@ func _initialize() -> void:
 		if parts.size() > 3 and parts[3] == "abrir":
 			for ex: RoomExit in main.exits:
 				ex.open()
-		if parts.size() > 3 and parts[3] in ["bolsa", "anciano", "herrero"]:
+		if parts.size() > 3 and parts[3] in ["bolsa", "anciano", "herrero", "brillo"]:
 			# Una partida de ejemplo para ver los carteles con contenido.
 			Progress.banked = 240
 			Progress.mats = {"hueso": 7, "ala": 3, "gelatina": 5}
 			Progress.add_kill("skeleton")
-			Progress.items[0]["nivel"] = 2
+			Progress.items[0]["nivel"] = 4 if parts[3] == "brillo" else 2
 			Progress.add_item("espada_osea")
 			main.player.refresh_stats()
 			match parts[3]:

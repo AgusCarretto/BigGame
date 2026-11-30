@@ -65,3 +65,11 @@ STAT_DEFENSE,Defense +%d,Defensa +%d
 IT_SHORT_SWORD,Short sword,Espada corta
 IT_BONE_SWORD,Bone sword,Espada ósea
 IT_JERKIN,Leather jerkin,Jubón de cuero
+SIGN_SMITH,Smithy,Herrería
+SMITH_TITLE,The smithy,La herrería
+SMITH_TEXT,I can make what you wear stronger.,Puedo hacer más fuerte lo que llevás puesto.
+SMITH_UPGRADE,%s → +%d (%s),%s → +%d (%s)
+SMITH_MAX,%s: as good as it gets,%s: no se puede mejorar más
+SMITH_MISSING,You still need %s,Te faltan %s
+UPGRADED,Upgraded: %s!,¡Mejorado: %s!
+GOLD_N,%d gold,%d de oro

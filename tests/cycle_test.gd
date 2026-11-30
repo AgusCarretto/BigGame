@@ -79,6 +79,18 @@ func _initialize() -> void:
 	_check(Progress.banked > before, "y paga en oro (%d → %d)" % [before, Progress.banked])
 	main.choice.close()
 
+	_section("herrero")
+	await _walk_to(main.room.get_node("SmithZone").global_position)
+	_check(main.choice.is_open(), "el herrero abre su cartel")
+	_check_eq(main.choice.option_texts().size(), 2, "ofrece mejorar el arma y la armadura")
+	Progress.banked += 500
+	Progress.mats = {"hueso": 50, "ala": 50, "gelatina": 50}
+	main.call("_open_smith")
+	main.choice.press(0)
+	_check_eq(int(Progress.equipped_item("arma")["nivel"]), 1, "mejora la espada")
+	_check(main.player.get_visual().glow_of("weapon") > 0.0, "y la espada brilla")
+	main.choice.close()
+
 	_section("descansar")
 	main.player.get_health().apply_damage(40, Vector2.ZERO)
 	await _walk_to(main.room.get_node("HomeDoor").global_position)

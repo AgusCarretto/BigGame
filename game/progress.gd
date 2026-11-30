@@ -270,3 +270,47 @@ static func _load_items(d: Dictionary) -> void:
 			var i: int = int(eq.get(slot, -1))
 			if i >= 0 and i < items.size() and item_def(items[i]["id"])["ranura"] == slot:
 				equipped[slot] = i
+
+# --- Herrería ---
+
+## Lo que cuesta subir un nivel lo puesto en esa ranura ({} si ya está al máximo o no hay nada).
+static func upgrade_cost(slot: String) -> Dictionary:
+	var it: Dictionary = equipped_item(slot)
+	var costs: Array = prog()["herreria"][slot]
+	if it.is_empty() or int(it["nivel"]) >= costs.size():
+		return {}
+	return costs[int(it["nivel"])]
+
+
+## Qué falta para pagar esa mejora: {"oro": n, "materiales": {id: n}} (vacío si alcanza).
+static func upgrade_missing(slot: String) -> Dictionary:
+	var cost: Dictionary = upgrade_cost(slot)
+	var out: Dictionary = {}
+	if cost.is_empty():
+		return out
+	if banked < int(cost["oro"]):
+		out["oro"] = int(cost["oro"]) - banked
+	var m: Dictionary = {}
+	for id: String in cost.get("materiales", {}):
+		var need: int = int(cost["materiales"][id]) - mat_count(id)
+		if need > 0:
+			m[id] = need
+	if not m.is_empty():
+		out["materiales"] = m
+	return out
+
+
+static func can_upgrade(slot: String) -> bool:
+	return not upgrade_cost(slot).is_empty() and upgrade_missing(slot).is_empty()
+
+
+## Paga y sube un nivel lo puesto en esa ranura.
+static func upgrade(slot: String) -> bool:
+	if not can_upgrade(slot):
+		return false
+	var cost: Dictionary = upgrade_cost(slot)
+	banked -= int(cost["oro"])
+	for id: String in cost.get("materiales", {}):
+		mats[id] = mat_count(id) - int(cost["materiales"][id])
+	equipped_item(slot)["nivel"] = int(equipped_item(slot)["nivel"]) + 1
+	return true

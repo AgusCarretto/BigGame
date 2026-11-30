@@ -24,7 +24,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **kenney_impact**: Kenney
   - Fuente: https://kenney.nl/assets/impact-sounds
-  - Archivos: 5
+  - Archivos: 7
 
 ## OGA-BY 3.0
 

@@ -1,15 +1,97 @@
 {
-	"_comentario": "Receta de la aldea: tiles de data/art/tiles.json, casas, luz de dÃ­a y ambiente. Plano en data/rooms/aldea.txt (. pasto, = plaza, A Ã¡rbol, H casa, T tienda, F fuente, K tendera, V anciano, c caja, L farol, D entrada, S jugador).",
+	"_comentario": "Receta de la aldea: tiles de data/art/tiles.json, casas, luz de dÃ­a y ambiente. Plano en data/rooms/aldea.txt (. pasto, = plaza, A Ã¡rbol, H casa, T tienda, R herrería, Y herrero, N yunque, F fuente, K tendera, V anciano, c caja, L farol, D entrada, S jugador).",
 	"semilla": 7,
-	"pasto": { "recorte": "pasto", "tiles": ["p0", "p1", "p2", "p3", "p4", "p5"], "pesos": [6, 2, 2, 4, 1, 1] },
-	"plaza": { "recorte": "plaza", "tile": "base", "borde": "#6d6356", "borde_luz": "#d9cfbf" },
-	"casas": {
-		"H": { "fachada": "fachada_casa", "techo": "techo_casa", "ancho": 5, "alto_techo": 3, "puerta": "casa" },
-		"T": { "fachada": "fachada_tienda", "techo": "techo_tienda", "ancho": 5, "alto_techo": 3, "puerta": "tienda" }
+	"pasto": {
+		"recorte": "pasto",
+		"tiles": [
+			"p0",
+			"p1",
+			"p2",
+			"p3",
+			"p4",
+			"p5"
+		],
+		"pesos": [
+			6,
+			2,
+			2,
+			4,
+			1,
+			1
+		]
 	},
-	"arboles": ["a", "b", "c", "d", "a", "b"],
-	"luz": { "ambiente": "#fff3e0", "farol": { "color": "#ffc27a", "energia": 0.35, "escala": 1.2 } },
-	"sombras": { "alfa": 0.28, "desplazamiento": [6, 2] },
-	"polen": { "cantidad": 26, "color": "#fff6c8", "alfa": 0.55, "vida": 8.0, "velocidad": 6.0 },
-	"vineta": { "fuerza": 0.22, "suavidad": 0.7 }
+	"plaza": {
+		"recorte": "plaza",
+		"tile": "base",
+		"borde": "#6d6356",
+		"borde_luz": "#d9cfbf"
+	},
+	"casas": {
+		"H": {
+			"fachada": "fachada_casa",
+			"techo": "techo_casa",
+			"ancho": 5,
+			"alto_techo": 3,
+			"puerta": "casa"
+		},
+		"T": {
+			"fachada": "fachada_tienda",
+			"techo": "techo_tienda",
+			"ancho": 5,
+			"alto_techo": 3,
+			"puerta": "tienda"
+		},
+		"R": {
+			"fachada": "fachada_casa",
+			"techo": "techo_tienda",
+			"ancho": 5,
+			"alto_techo": 3,
+			"puerta": "herreria"
+		}
+	},
+	"arboles": [
+		"a",
+		"b",
+		"c",
+		"d",
+		"a",
+		"b"
+	],
+	"luz": {
+		"ambiente": "#fff3e0",
+		"farol": {
+			"color": "#ffc27a",
+			"energia": 0.35,
+			"escala": 1.2
+		},
+		"fragua": {
+			"color": "#ff8a3a",
+			"energia": 0.9,
+			"escala": 1.1
+		}
+	},
+	"sombras": {
+		"alfa": 0.28,
+		"desplazamiento": [
+			6,
+			2
+		]
+	},
+	"polen": {
+		"cantidad": 26,
+		"color": "#fff6c8",
+		"alfa": 0.55,
+		"vida": 8,
+		"velocidad": 6
+	},
+	"vineta": {
+		"fuerza": 0.22,
+		"suavidad": 0.7
+	},
+	"humo": {
+		"cantidad": 14,
+		"color": "#c8c0c8",
+		"alfa": 0.35,
+		"vida": 3.2
+	}
 }
