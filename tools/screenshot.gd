@@ -28,6 +28,28 @@ func _initialize() -> void:
 		await _wait(3.2)
 		_save_shot(out)
 		return
+	if mode == "mapa":
+		# La región entera, para revisar la distribución (la cámara deja de seguir al jugador).
+		var mm: Main = load("res://game/main.tscn").instantiate()
+		root.add_child(mm)
+		await _wait(1.0)
+		var cam: Camera2D = mm.camera
+		cam.set_process(false)
+		cam.set_physics_process(false)
+		for side: int in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+			cam.set_limit(side, 10000000 if side >= SIDE_RIGHT else -10000000)
+		var b: Rect2 = mm.room.bounds()
+		var view: Vector2 = root.get_visible_rect().size
+		var k: float = minf(view.x / b.size.x, view.y / b.size.y)
+		cam.position_smoothing_enabled = false
+		cam.zoom = Vector2(k, k)
+		cam.global_position = b.get_center()
+		cam.offset = Vector2.ZERO
+		for c: CanvasLayer in mm.find_children("*", "CanvasLayer", true, false):
+			c.visible = false
+		await _wait(0.6)
+		_save_shot(out)
+		return
 	if mode == "despertar":
 		Main.awakening = true
 		Main.fresh_start = false

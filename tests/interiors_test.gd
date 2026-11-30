@@ -1,0 +1,75 @@
+extends "res://tests/test_base.gd"
+## @lento
+## Los nueve interiores (hito 2.5): cada uno se arma, está lleno (muebles, luces cálidas, ventana), tiene a su gente
+## donde corresponde, se entra desde su edificio y se puede caminar desde la puerta hasta cada NPC sin trabarse.
+
+const PLACES: Dictionary = {
+	"casa": "", "tienda": "tendera", "herreria": "herrero", "posada": "marga", "casa_elias": "",
+	"carpinteria": "fermin", "casa_simon": "simon", "casa_ines": "vecina", "cabana": "ramiro",
+}
+
+
+func _initialize() -> void:
+	var rooms: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/rooms/salas.json"))["salas"]
+	for place: String in PLACES:
+		_section(place)
+		_check(rooms.any(func(r: Dictionary) -> bool: return r["id"] == place and r["tipo"] == "interior"), "es un lugar de salas.json")
+		var inside := Interior.new()
+		inside.place = place
+		root.add_child(inside)
+		await physics_frame
+		await physics_frame
+		var furniture: int = inside.get_children().filter(func(n: Node) -> bool: return n is Node2D and not n is Interactable and not n is TileMapLayer).size()
+		_check(furniture >= 18, "lleno: %d cosas" % furniture)
+		var lights: int = inside.find_children("*", "PointLight2D", true, false).size()
+		_check(lights >= 2, "luz cálida: %d luces" % lights)
+		_check(inside.find_child("Dust", true, false) is CPUParticles2D, "polvo en el aire")
+		var amb: Color = (inside.find_children("*", "CanvasModulate", true, false)[0] as CanvasModulate).color
+		_check(amb.r >= amb.b, "ambiente cálido (%s)" % amb.to_html(false))
+		if PLACES[place] != "":
+			var talk: Interactable = inside.find_child("Talk_" + str(PLACES[place]), true, false)
+			_check(talk != null, "está %s" % PLACES[place])
+			if talk:
+				_check(_reachable(inside, inside.player_spawn(), talk.global_position + Vector2(0, 30)), "se llega caminando hasta %s" % PLACES[place])
+		inside.queue_free()
+		await process_frame
+
+	_section("se entra desde cada edificio")
+	var v := Village.new()
+	root.add_child(v)
+	await process_frame
+	for place: String in ["posada", "casa_elias", "carpinteria", "casa_simon", "casa_ines", "cabana"]:
+		_check(v.find_child("Door_" + place, true, false) is Interactable, "puerta de %s" % place)
+	_check(v.find_child("Awning", true, false) != null, "la tienda tiene su toldo")
+	_check(v.find_child("Stilts", true, false) != null and v.find_child("FishNets", true, false) != null, "la cabaña de Ramiro tiene pilotes y redes")
+	v.queue_free()
+	await process_frame
+	_finish()
+
+
+## Si un círculo como el jugador (radio 7) llega de `from` a `to` por el piso libre (búsqueda en grilla de 8 px).
+func _reachable(n: Node2D, from: Vector2, to: Vector2) -> bool:
+	var space: PhysicsDirectSpaceState2D = n.get_world_2d().direct_space_state
+	var circle := CircleShape2D.new()
+	circle.radius = 7.0
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = circle
+	q.collision_mask = 1
+	var step: float = 8.0
+	var start := Vector2i((from / step).round())
+	var goal := Vector2i((to / step).round())
+	var seen: Dictionary = {start: true}
+	var queue: Array[Vector2i] = [start]
+	while not queue.is_empty():
+		var c: Vector2i = queue.pop_front()
+		if (c - goal).length() <= 3.0:
+			return true
+		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var nx: Vector2i = c + d
+			if seen.has(nx) or seen.size() > 20000:
+				continue
+			seen[nx] = true
+			q.transform = Transform2D(0.0, Vector2(nx) * step + Vector2(0, -3))
+			if space.intersect_shape(q, 1).is_empty():
+				queue.append(nx)
+	return false
