@@ -442,6 +442,7 @@ func _add_solid(recorte: String, pieza: String, base: Vector2, hit: Array, occlu
 	var sh := GroundShadow.new()
 	sh.size = Vector2(float(occluder[0]) + 6.0, maxf(6.0, (float(occluder[0]) + 6.0) / 3.5))
 	sh.position = Vector2(2, -1)
+	sh.moves = false
 	body.add_child(sh)
 	add_child(body)
 	return body

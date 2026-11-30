@@ -1,0 +1,328 @@
+{
+	"_comentario": "Receta de la región (la genera tools/mapas/region.js a partir de recetas/aldea.json). Todo lo de la aldea, más el acantilado, la boca de la mazmorra, la cascada, las orillas del lago y el puente de troncos.",
+	"semilla": 7,
+	"terreno": {
+		"recorte": "terreno",
+		"pasto": [
+			"g0",
+			"g1",
+			"g2",
+			"g3",
+			"g4",
+			"g5"
+		],
+		"pesos": [
+			6,
+			2,
+			2,
+			4,
+			1,
+			1
+		],
+		"tierra": [
+			"d0",
+			"d1",
+			"d2",
+			"d3",
+			"d4",
+			"d5"
+		]
+	},
+	"plaza": {
+		"recorte": "plaza",
+		"tile": "base",
+		"borde": "#6d6356",
+		"borde_luz": "#d9cfbf"
+	},
+	"modelos": {
+		"porche": {
+			"recorte": "casa_porche",
+			"puerta": [
+				129,
+				158
+			],
+			"base": 146,
+			"huellas": [
+				[
+					-2,
+					78,
+					162,
+					146
+				],
+				[
+					98,
+					104,
+					162,
+					146
+				]
+			],
+			"partes": [
+				[
+					0,
+					160,
+					146
+				]
+			]
+		},
+		"ladrillo": {
+			"recorte": "casa_ladrillo",
+			"puerta": [
+				112,
+				190
+			],
+			"base": 190,
+			"huellas": [
+				[
+					30,
+					112,
+					162,
+					190
+				]
+			],
+			"partes": [
+				[
+					0,
+					192,
+					190
+				]
+			]
+		},
+		"grande": {
+			"recorte": "casa_grande",
+			"puerta": [
+				80,
+				198
+			],
+			"base": 190,
+			"huellas": [
+				[
+					30,
+					122,
+					162,
+					192
+				],
+				[
+					160,
+					98,
+					230,
+					160
+				]
+			],
+			"partes": [
+				[
+					0,
+					160,
+					192
+				],
+				[
+					160,
+					256,
+					160
+				]
+			],
+			"chimenea": [
+				216,
+				10
+			]
+		}
+	},
+	"casas": {
+		"H": {
+			"modelo": "porche",
+			"uso": "casa",
+			"cartel": "SIGN_HOME"
+		},
+		"R": {
+			"modelo": "grande",
+			"uso": "herreria",
+			"cartel": "SIGN_SMITH"
+		},
+		"T": {
+			"modelo": "ladrillo",
+			"uso": "tienda",
+			"cartel": "SIGN_SHOP"
+		},
+		"C": {
+			"modelo": "ladrillo",
+			"espejo": true,
+			"tinte": "#ece4f6"
+		},
+		"E": {
+			"modelo": "ladrillo",
+			"tinte": "#f3e6d6"
+		},
+		"G": {
+			"modelo": "porche",
+			"espejo": true,
+			"tinte": "#e2f0dc"
+		}
+	},
+	"arboles": [
+		"a",
+		"b",
+		"c",
+		"d",
+		"a",
+		"b"
+	],
+	"arbustos": [
+		"arbusto_a",
+		"arbusto_b",
+		"hojas",
+		"matas"
+	],
+	"flores": [
+		"flor_rosa",
+		"flor_blanca"
+	],
+	"cultivos": [
+		"hojas",
+		"matas"
+	],
+	"aldeanos": [
+		{
+			"id": "granjero",
+			"rutina": "caminar",
+			"puntos": [
+				[
+					46,
+					49
+				],
+				[
+					50,
+					49
+				],
+				[
+					50,
+					51
+				],
+				[
+					46,
+					51
+				]
+			],
+			"pausa": 2.5
+		},
+		{
+			"id": "mozo",
+			"rutina": "caminar",
+			"puntos": [
+				[
+					63,
+					61
+				],
+				[
+					55,
+					60
+				],
+				[
+					55,
+					65
+				],
+				[
+					47,
+					65
+				],
+				[
+					55,
+					66
+				]
+			],
+			"pausa": 3
+		},
+		{
+			"id": "vecina",
+			"rutina": "sentarse",
+			"lugar": [
+				68,
+				51
+			],
+			"mira": [
+				0,
+				1
+			]
+		},
+		{
+			"id": "aldeana",
+			"rutina": "charlar",
+			"lugar": [
+				75,
+				51
+			],
+			"mira": [
+				1,
+				0
+			],
+			"con": "aldeano"
+		},
+		{
+			"id": "aldeano",
+			"rutina": "charlar",
+			"lugar": [
+				76,
+				51
+			],
+			"mira": [
+				-1,
+				0
+			],
+			"con": "aldeana"
+		}
+	],
+	"luz": {
+		"ambiente": "#fff3e0",
+		"farol": {
+			"color": "#ffc27a",
+			"energia": 0.35,
+			"escala": 1.2
+		},
+		"fragua": {
+			"color": "#ff8a3a",
+			"energia": 0.9,
+			"escala": 1.1
+		}
+	},
+	"sombras": {
+		"alfa": 0.28,
+		"desplazamiento": [
+			6,
+			2
+		]
+	},
+	"polen": {
+		"cantidad": 26,
+		"color": "#fff6c8",
+		"alfa": 0.55,
+		"vida": 8,
+		"velocidad": 6
+	},
+	"vineta": {
+		"fuerza": 0.22,
+		"suavidad": 0.7
+	},
+	"humo": {
+		"cantidad": 14,
+		"color": "#c8c0c8",
+		"alfa": 0.35,
+		"vida": 3.2
+	},
+	"acantilado": {
+		"recorte": "acantilado",
+		"cara": [
+			"cara_0",
+			"cara_1",
+			"cara_2"
+		],
+		"boca": "boca"
+	},
+	"cascada": {
+		"recorte": "cascada",
+		"cuadros": [
+			"c0",
+			"c1",
+			"c2",
+			"c3"
+		],
+		"fps": 8
+	}
+}

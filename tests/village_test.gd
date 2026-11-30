@@ -32,7 +32,7 @@ func _initialize() -> void:
 	var no_shadow: Array[String] = []
 	var solids: int = 0
 	for n: Node in v.get_children():
-		if not n is StaticBody2D or String(n.name).begins_with("House") or n.name in ["WaterEdge", "Bounds"] or n.is_in_group(&"fences"):
+		if not n is StaticBody2D or String(n.name).begins_with("House") or n.name in ["WaterEdge", "Bounds", "CliffWall"] or n.is_in_group(&"fences"):
 			continue
 		var shapes: Array = n.get_children().filter(func(c: Node) -> bool: return c is CollisionShape2D)
 		if shapes.is_empty():

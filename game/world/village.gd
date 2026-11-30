@@ -1,6 +1,8 @@
 class_name Village
 extends Node2D
-## La aldea, armada desde un plano (data/rooms/aldea.txt) y una receta (data/rooms/recetas/aldea.json):
+## La región (data/rooms/region.txt y recetas/region.json, que arma tools/mapas/region.js alrededor de la aldea de
+## data/rooms/aldea.txt): bosque al norte con el acantilado, la boca de la mazmorra y la cascada; el arroyo que baja
+## hasta el Lago Espejo; la colina de Don Elías y los campos del sur. La aldea, en el centro:
 ## - piso de pasto con caminos de tierra (los bordes del pasto se eligen según los vecinos), la plaza empedrada con
 ##   cordón, un arroyo de lado a lado con un puente de madera, huerta cercada;
 ## - casas en 3/4 de LPC Revised (techo con caída y alero, muros, zócalo, chimenea), con variantes espejadas y
@@ -26,13 +28,17 @@ const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
 const ENTRANCE_TEX: Texture2D = preload("res://assets/propio/entrada.png")
 const ANVIL_TEX: Texture2D = preload("res://assets/propio/yunque.png")
-const WATER: String = "~nb"
+const WATER: String = "~nbQ"
+## Acantilado (cara de roca de 3 filas), boca de la mazmorra y cascada: no se pisan.
+const ROCK: String = "#MW"
+## Cuadros por segundo de la cascada.
+const FALL_FPS: float = 8.0
 const DIRT: String = "-gD"
 ## Letras de cosas: el piso de su celda sale de sus vecinos (plaza, camino o pasto).
 const THINGS: String = "SLxoKYNVBFHTRCEGwhj"
 
-@export_file("*.txt") var layout_path: String = "res://data/rooms/aldea.txt"
-@export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/aldea.json"
+@export_file("*.txt") var layout_path: String = "res://data/rooms/region.txt"
+@export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/region.json"
 @export var seed_override: int = -1
 
 var recipe: Dictionary
@@ -51,6 +57,8 @@ var _flicker: Array = [] # [luz, energía base]
 var _floor_deco: Node2D
 var _doors: Dictionary = {} # letra de la casa -> pie de la puerta
 var _t: float = 0.0
+var _fall: Sprite2D
+var _fall_frames: Array[Rect2] = []
 
 
 func _ready() -> void:
@@ -95,6 +103,8 @@ func _ready() -> void:
 				"D": _entrance(base + Vector2(_tile / 2.0, 0))
 				"H", "T", "R", "C", "E", "G": _house(c, _char(c))
 	_build_bridge()
+	_build_log_bridge()
+	_build_cliff()
 	_spawn_villagers()
 	_build_bounds()
 	_build_ambient()
@@ -140,6 +150,8 @@ func ground_at(c: Vector2i) -> String:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _fall:
+		_fall.region_rect = _fall_frames[waterfall_frame(_t)]
 	for f: Array in _flicker:
 		(f[0] as PointLight2D).energy = float(f[1]) * (0.82 + 0.12 * sin(_t * 11.0) + 0.06 * sin(_t * 23.0 + 1.3))
 	# Los carteles se desvanecen cuando quedan debajo del HUD.
@@ -237,6 +249,8 @@ func _classify_ground() -> void:
 			var ch: String = _char(c)
 			if WATER.contains(ch):
 				_ground[c] = "agua"
+			elif ROCK.contains(ch):
+				_ground[c] = "roca"
 			elif ch == "=":
 				_ground[c] = "plaza"
 			elif DIRT.contains(ch):
@@ -326,7 +340,12 @@ func _layer(layer_name: String, ts: TileSet, z: int) -> TileMapLayer:
 	return layer
 
 
-## El arroyo: orilla de arriba, agua y orilla de abajo (del bloque "laguna en pasto"). Choca menos en el puente.
+## El agua (arroyo y lago) con su orilla de pasto: borde recto o esquina según qué vecinos son tierra firme, y las
+## esquinas de adentro cuando la tierra está solo en diagonal. Choca menos en la orilla (se ve pasto) y en los puentes.
+## Las colisiones se juntan por tramos de una fila (un lago tiene cientos de celdas).
+const SHORE: Dictionary = {"n": 14.0, "s": 18.0, "w": 12.0, "e": 12.0}
+
+
 func _build_water() -> void:
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(_tile, _tile)
@@ -338,16 +357,67 @@ func _build_water() -> void:
 	body.collision_layer = WALL_LAYER
 	add_child(body)
 	for c: Vector2i in _ground:
-		if _ground[c] != "agua":
-			continue
-		var north_dry: bool = _ground.get(c + Vector2i.UP, "agua") != "agua"
-		var south_dry: bool = _ground.get(c + Vector2i.DOWN, "agua") != "agua"
-		water.set_cell(c, src, _coords(terr, "w_n" if north_dry else ("w_s" if south_dry else "w")))
-		if _char(c) == "b":
-			continue
-		var top: float = c.y * _tile + (14.0 if north_dry else 0.0)
-		var bottom: float = c.y * _tile + (18.0 if south_dry else float(_tile))
-		_rect_shape(body, Rect2(c.x * _tile, top, _tile, bottom - top))
+		if _ground[c] == "agua":
+			water.set_cell(c, src, _coords(terr, water_piece(c)))
+	for y: int in _size.y:
+		var run: Rect2 = Rect2()
+		for x: int in _size.x + 1:
+			var r: Rect2 = _water_hit(Vector2i(x, y)) if x < _size.x else Rect2()
+			if run.has_area() and r.has_area() and is_equal_approx(r.position.y, run.position.y) and is_equal_approx(r.size.y, run.size.y) and is_equal_approx(r.position.x, run.end.x):
+				run = run.merge(r)
+				continue
+			if run.has_area():
+				_rect_shape(body, run)
+			run = r
+
+
+func _dry(c: Vector2i) -> bool:
+	return _ground.get(c, "pasto") != "agua"
+
+
+## Qué pieza de agua va en la celda: centro, borde (w_n, w_s, w_w, w_e), esquina (w_nw...) o esquina de adentro (wi_se:
+## pasto solo en la diagonal de abajo a la derecha...).
+func water_piece(c: Vector2i) -> String:
+	var n: bool = _dry(c + Vector2i.UP)
+	var s: bool = _dry(c + Vector2i.DOWN)
+	var w: bool = _dry(c + Vector2i.LEFT)
+	var e: bool = _dry(c + Vector2i.RIGHT)
+	if n and w:
+		return "w_nw"
+	if n and e:
+		return "w_ne"
+	if s and w:
+		return "w_sw"
+	if s and e:
+		return "w_se"
+	if n:
+		return "w_n"
+	if s:
+		return "w_s"
+	if w:
+		return "w_w"
+	if e:
+		return "w_e"
+	if _dry(c + Vector2i(1, 1)):
+		return "wi_se"
+	if _dry(c + Vector2i(-1, 1)):
+		return "wi_sw"
+	if _dry(c + Vector2i(1, -1)):
+		return "wi_ne"
+	if _dry(c + Vector2i(-1, -1)):
+		return "wi_nw"
+	return "w"
+
+
+## Lo que choca del agua en esa celda (vacío si no es agua o es puente).
+func _water_hit(c: Vector2i) -> Rect2:
+	if _ground.get(c, "") != "agua" or _char(c) in ["b", "Q"]:
+		return Rect2()
+	var x0: float = c.x * _tile + (float(SHORE["w"]) if _dry(c + Vector2i.LEFT) else 0.0)
+	var x1: float = (c.x + 1) * _tile - (float(SHORE["e"]) if _dry(c + Vector2i.RIGHT) else 0.0)
+	var y0: float = c.y * _tile + (float(SHORE["n"]) if _dry(c + Vector2i.UP) else 0.0)
+	var y1: float = (c.y + 1) * _tile - (float(_tile) - float(SHORE["s"]) if _dry(c + Vector2i.DOWN) else 0.0)
+	return Rect2(x0, y0, x1 - x0, y1 - y0)
 
 
 func _rect_shape(body: Node2D, r: Rect2) -> void:
@@ -391,6 +461,95 @@ func _build_bridge() -> void:
 	var edge: Node2D = get_node("WaterEdge")
 	_rect_shape(edge, Rect2(r.position.x, top, left - r.position.x, bottom - top))
 	_rect_shape(edge, Rect2(right, top, r.end.x - right, bottom - top))
+
+
+## El acantilado del norte: cara de roca en sus filas, la boca de la mazmorra (un arco de 3×3 con la entrada abajo al
+## medio) y la cascada animada. Todo choca hasta el pie de la roca.
+func _build_cliff() -> void:
+	if not recipe.has("acantilado"):
+		return
+	var cfg: Dictionary = recipe["acantilado"]
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(_tile, _tile)
+	var src: int = _tile_source(ts, cfg["recorte"], false)
+	var layer := _layer("Cliff", ts, -19)
+	var mouth := Rect2i()
+	var fall := Rect2i()
+	var bottom: int = -1
+	for c: Vector2i in _ground:
+		if _ground[c] != "roca":
+			continue
+		bottom = maxi(bottom, c.y)
+		match _char(c):
+			"M":
+				mouth = Rect2i(c, Vector2i.ONE) if mouth.size == Vector2i.ZERO else mouth.expand(c).expand(c + Vector2i.ONE)
+			"W":
+				fall = Rect2i(c, Vector2i.ONE) if fall.size == Vector2i.ZERO else fall.expand(c).expand(c + Vector2i.ONE)
+		if _char(c) != "M":
+			layer.set_cell(c, src, _coords(cfg["recorte"], cfg["cara"][c.y % (cfg["cara"] as Array).size()]))
+	if bottom < 0:
+		return
+	var body := StaticBody2D.new()
+	body.name = "CliffWall"
+	body.collision_layer = WALL_LAYER
+	add_child(body)
+	_rect_shape(body, Rect2(0, 0, _size.x * _tile, (bottom + 1) * _tile - 6))
+	if mouth.size != Vector2i.ZERO:
+		var arch := _sprite(cfg["recorte"], cfg["boca"])
+		arch.name = "DungeonMouth"
+		arch.position = Vector2(mouth.position * _tile)
+		arch.z_index = -18
+		add_child(arch)
+		var base := Vector2((mouth.position.x + mouth.size.x / 2.0) * _tile, mouth.end.y * _tile)
+		var it := Interactable.new()
+		it.name = "DungeonEntrance"
+		it.verb = Interactable.Verb.ENTER
+		it.reach = 34.0
+		it.position = base
+		it.bubble_offset = Vector2(0, -40)
+		it.used.connect(func() -> void: descend_requested.emit())
+		add_child(it)
+		_sign(base - Vector2(0, 70), "SIGN_DUNGEON")
+	if fall.size != Vector2i.ZERO and recipe.has("cascada"):
+		var fc: Dictionary = recipe["cascada"]
+		for f: String in fc["cuadros"]:
+			_fall_frames.append(_region(fc["recorte"], f))
+		_fall = _sprite(fc["recorte"], fc["cuadros"][0])
+		_fall.name = "Waterfall"
+		_fall.position = Vector2(fall.position * _tile)
+		_fall.z_index = -17
+		add_child(_fall)
+
+
+## Cuadro de la cascada que toca a los t segundos.
+func waterfall_frame(t: float) -> int:
+	return int(t * FALL_FPS) % maxi(1, _fall_frames.size())
+
+
+## Puente de troncos de este a oeste (celdas "Q"): el tablero del puente girado, de orilla a orilla.
+func _build_log_bridge() -> void:
+	var cells: Array[Vector2i] = []
+	for c: Vector2i in _ground:
+		if _char(c) == "Q":
+			cells.append(c)
+	if cells.is_empty():
+		return
+	var r := Rect2(Vector2(cells[0] * _tile), Vector2.ZERO)
+	for c: Vector2i in cells:
+		r = r.merge(Rect2(Vector2(c * _tile), Vector2(_tile, _tile)))
+	var deck := Node2D.new()
+	deck.name = "LogBridge"
+	deck.z_index = -16
+	add_child(deck)
+	var piece: Rect2 = _region("puente", "tablero")
+	var x: float = r.position.x - 10.0 + piece.size.y / 2.0
+	while x - piece.size.y / 2.0 < r.end.x + 10.0 - 4.0:
+		var s := _sprite("puente", "tablero")
+		s.centered = true
+		s.rotation = PI / 2.0
+		s.position = Vector2(minf(x, r.end.x + 10.0 - piece.size.y / 2.0), r.get_center().y).round()
+		deck.add_child(s)
+		x += piece.size.y - 24.0
 
 
 # --- Casas ---
@@ -619,6 +778,7 @@ func _shadow(parent: Node2D, size: Vector2, offset: Vector2) -> void:
 	var sh := GroundShadow.new()
 	sh.size = size
 	sh.alpha = float(recipe["sombras"]["alfa"])
+	sh.moves = false
 	sh.position = offset
 	parent.add_child(sh)
 

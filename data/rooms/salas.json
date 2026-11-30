@@ -4,8 +4,8 @@
 		{
 			"id": "aldea",
 			"tipo": "aldea",
-			"plano": "res://data/rooms/aldea.txt",
-			"receta": "res://data/rooms/recetas/aldea.json",
+			"plano": "res://data/rooms/region.txt",
+			"receta": "res://data/rooms/recetas/region.json",
 			"piso": 0
 		},
 		{
