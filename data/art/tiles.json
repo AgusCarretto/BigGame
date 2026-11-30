@@ -1311,5 +1311,180 @@
 			"c2": 1,
 			"c3": 1
 		}
+	},
+	"herreria_obj": {
+		"png": "res://assets/lpc/tiles/herreria_obj.png",
+		"tamano": 32,
+		"piezas": {
+			"fuelle": [
+				0,
+				0,
+				64,
+				32
+			]
+		},
+		"pie": {
+			"fuelle": 3
+		}
+	},
+	"afilar": {
+		"png": "res://assets/lpc/tiles/afilar.png",
+		"tamano": 32,
+		"piezas": {
+			"piedra": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"piedra": 1
+		}
+	},
+	"herramientas": {
+		"png": "res://assets/lpc/tiles/herramientas.png",
+		"tamano": 32,
+		"piezas": {
+			"soporte": [
+				0,
+				0,
+				64,
+				64
+			]
+		},
+		"pie": {
+			"soporte": 14
+		}
+	},
+	"carbon": {
+		"png": "res://assets/lpc/tiles/carbon.png",
+		"tamano": 32,
+		"piezas": {
+			"pila": [
+				0,
+				0,
+				128,
+				64
+			]
+		},
+		"pie": {
+			"pila": 9
+		}
+	},
+	"cartel_fondo": {
+		"png": "res://assets/lpc/tiles/cartel_fondo.png",
+		"tamano": 32,
+		"piezas": {
+			"fondo": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"fondo": 4
+		}
+	},
+	"cartel_icono": {
+		"png": "res://assets/lpc/tiles/cartel_icono.png",
+		"tamano": 32,
+		"piezas": {
+			"espada": [
+				0,
+				0,
+				32,
+				32
+			],
+			"frasco": [
+				32,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"espada": 10,
+			"frasco": 10
+		}
+	},
+	"macetas": {
+		"png": "res://assets/lpc/tiles/macetas.png",
+		"tamano": 32,
+		"piezas": {
+			"helecho": [
+				0,
+				0,
+				32,
+				64
+			],
+			"flores": [
+				32,
+				0,
+				32,
+				64
+			]
+		},
+		"pie": {
+			"helecho": 12,
+			"flores": 12
+		}
+	},
+	"maderas": {
+		"png": "res://assets/lpc/tiles/maderas.png",
+		"tamano": 32,
+		"piezas": {
+			"pila": [
+				0,
+				0,
+				64,
+				32
+			],
+			"tablas": [
+				64,
+				0,
+				64,
+				32
+			]
+		},
+		"pie": {
+			"pila": 3,
+			"tablas": 4
+		}
+	},
+	"canastas": {
+		"png": "res://assets/lpc/tiles/canastas.png",
+		"tamano": 32,
+		"piezas": {
+			"canasta": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"canasta": 7
+		}
+	},
+	"muelle": {
+		"png": "res://assets/lpc/tiles/muelle.png",
+		"tamano": 32,
+		"piezas": {
+			"tablas": [
+				0,
+				0,
+				96,
+				64
+			],
+			"punta": [
+				96,
+				0,
+				32,
+				64
+			]
+		},
+		"pie": {}
 	}
 }

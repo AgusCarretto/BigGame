@@ -3979,6 +3979,12 @@
 						"frame": 64,
 						"frames": 9,
 						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/slash.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 4
 					}
 				},
 				"rampa": null
@@ -3997,6 +4003,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/body/bodies/male/walk.png",
 						"frame": 64,
 						"frames": 9,
+						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/male/slash.png",
+						"frame": 64,
+						"frames": 6,
 						"filas": 4
 					}
 				},
@@ -4083,6 +4095,12 @@
 						"frame": 64,
 						"frames": 9,
 						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/legs/pants/male/slash.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -4167,6 +4185,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/feet/boots/basic/male/walk.png",
 						"frame": 64,
 						"frames": 9,
+						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/feet/boots/basic/male/slash.png",
+						"frame": 64,
+						"frames": 6,
 						"filas": 4
 					}
 				},
@@ -4253,6 +4277,12 @@
 						"frame": 64,
 						"frames": 9,
 						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/torso/clothes/sleeveless/sleeveless2/male/slash.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -4337,6 +4367,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/head/heads/human/male/walk.png",
 						"frame": 64,
 						"frames": 9,
+						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/human/male/slash.png",
+						"frame": 64,
+						"frames": 6,
 						"filas": 4
 					}
 				},
@@ -4423,6 +4459,12 @@
 						"frame": 64,
 						"frames": 9,
 						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/head/faces/male/neutral/slash.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -4508,6 +4550,12 @@
 						"frame": 64,
 						"frames": 9,
 						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/beards/beard/trimmed/slash.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -4592,6 +4640,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/hair/buzzcut/adult/walk.png",
 						"frame": 64,
 						"frames": 9,
+						"filas": 4
+					},
+					"slash": {
+						"png": "res://assets/lpc/generator/spritesheets/hair/buzzcut/adult/slash.png",
+						"frame": 64,
+						"frames": 6,
 						"filas": 4
 					}
 				},

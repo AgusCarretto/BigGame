@@ -123,7 +123,8 @@
 			],
 			"animaciones": [
 				"idle",
-				"walk"
+				"walk",
+				"slash"
 			]
 		},
 		"granjero": {
@@ -1361,6 +1362,170 @@
 					0,
 					96,
 					160
+				]
+			}
+		},
+		{
+			"id": "herreria_obj",
+			"archivo": "revised/Objects/Furniture/Smithing/Bellows.png",
+			"pieza": "lpcr_objects_furniture_smithing_bellows",
+			"tamano": 32,
+			"piezas": {
+				"fuelle": [
+					0,
+					32,
+					64,
+					32
+				]
+			}
+		},
+		{
+			"id": "afilar",
+			"archivo": "revised/Objects/Furniture/Smithing/Grindstone.png",
+			"pieza": "lpcr_objects_furniture_smithing_grindstone",
+			"tamano": 32,
+			"piezas": {
+				"piedra": [
+					0,
+					32,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "herramientas",
+			"archivo": "revised/Objects/Small Items/Tools, Smithing.png",
+			"pieza": "lpcr_objects_small_items_tools_smithing",
+			"tamano": 32,
+			"piezas": {
+				"soporte": [
+					96,
+					64,
+					64,
+					64
+				]
+			}
+		},
+		{
+			"id": "carbon",
+			"archivo": "revised/Objects/Furniture/Smithing/Coal Piles.png",
+			"pieza": "lpcr_objects_furniture_smithing_coal_piles",
+			"tamano": 32,
+			"piezas": {
+				"pila": [
+					0,
+					0,
+					128,
+					64
+				]
+			}
+		},
+		{
+			"id": "cartel_fondo",
+			"archivo": "revised/Structure/Signs/Sign Backgrounds A.png",
+			"pieza": "lpcr_structure_signs_sign_backgrounds_a",
+			"tamano": 32,
+			"piezas": {
+				"fondo": [
+					0,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "cartel_icono",
+			"archivo": "revised/Structure/Signs/Sign Icons A.png",
+			"pieza": "lpcr_structure_signs_sign_icons_a",
+			"tamano": 32,
+			"piezas": {
+				"espada": [
+					0,
+					0,
+					32,
+					32
+				],
+				"frasco": [
+					64,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "macetas",
+			"archivo": "revised/Objects/Furniture/Planter.png",
+			"pieza": "lpcr_objects_furniture_planter",
+			"tamano": 32,
+			"piezas": {
+				"helecho": [
+					0,
+					32,
+					32,
+					64
+				],
+				"flores": [
+					32,
+					32,
+					32,
+					64
+				]
+			}
+		},
+		{
+			"id": "maderas",
+			"archivo": "revised/Objects/Small Items/Lumber.png",
+			"pieza": "lpcr_objects_small_items_lumber",
+			"tamano": 32,
+			"piezas": {
+				"pila": [
+					0,
+					64,
+					64,
+					32
+				],
+				"tablas": [
+					160,
+					32,
+					64,
+					32
+				]
+			}
+		},
+		{
+			"id": "canastas",
+			"archivo": "revised/Objects/Small Items/Baskets A.png",
+			"pieza": "lpcr_objects_small_items_baskets_a",
+			"tamano": 32,
+			"piezas": {
+				"canasta": [
+					0,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "muelle",
+			"archivo": "revised/Structure/Bridges/Wood Bridge A - No Rails.png",
+			"pieza": "lpcr_structure_bridges_wood_bridge_a_no_rails",
+			"tamano": 32,
+			"piezas": {
+				"tablas": [
+					0,
+					16,
+					96,
+					64
+				],
+				"punta": [
+					96,
+					16,
+					32,
+					64
 				]
 			}
 		}
