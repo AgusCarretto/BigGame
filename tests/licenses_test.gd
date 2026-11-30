@@ -1,5 +1,6 @@
 extends "res://tests/test_base.gd"
-## Cada PNG del juego tiene crédito; el protagonista es solo CC0 u OGA-BY; se detectan licencias sin confirmar.
+## Cada PNG del juego tiene crédito; el protagonista es solo CC0 u OGA-BY; se detectan licencias sin confirmar;
+## los packs comerciales (COMERCIAL-VERIFICADA) tienen su licencia guardada, revisada y con los tres permisos.
 
 
 func _initialize() -> void:
@@ -27,14 +28,47 @@ func _initialize() -> void:
 			_check(Credits.is_free(license), "%s %s: %s" % [capa["id"], anim, license])
 			break
 
-	_section("todo el arte es CC0 u OGA-BY (fuentes OFL y arte propio aparte)")
+	_section("todo el arte es CC0, OGA-BY o COMERCIAL-VERIFICADA (fuentes OFL y arte propio aparte)")
+	var packs: Dictionary = Credits.load_packs()
 	var blocked: Array[String] = []
+	var unverified: Array[String] = []
 	for r: Dictionary in rows:
 		var lic: String = r["licencia"]
 		var font: bool = lic.begins_with("SIL OFL") and str(r["archivo"]).get_extension() in ["ttf", "otf", "txt"]
-		if not (Credits.is_free(lic) or lic == "propio" or font):
+		if lic == Credits.COMMERCIAL:
+			var pack_id: String = str(r.get("pack", ""))
+			for problem: String in Credits.pack_problems(pack_id, packs.get(pack_id)):
+				unverified.append("%s: %s" % [r["archivo"], problem])
+		elif not (Credits.is_free(lic) or lic == "propio" or font):
 			blocked.append("%s (%s)" % [r["archivo"], lic])
 	_check(blocked.is_empty(), "sin CC-BY, CC-BY-SA ni GPL: %s" % [blocked])
+	_check(unverified.is_empty(), "los packs comerciales están verificados: %s" % [unverified])
+
+	_section("packs comerciales: licencia guardada, revisada y con los tres permisos")
+	for pack_id: String in packs:
+		_check_eq(Credits.pack_problems(pack_id, packs[pack_id]).size(), 0, "pack %s" % pack_id)
+	var readme: String = "docs/licencias/README.md"
+	var ok_pack: Dictionary = {
+		"nombre": "Pack de prueba", "autores": "Alguien", "url": "https://example.com",
+		"licencia": readme, "licencia_sha256": FileAccess.get_sha256("res://" + readme),
+		"permite": {"juegos_comerciales": true, "play_store": true, "hecho_con_ia": true},
+		"citas": {"juegos_comerciales": "a", "play_store": "b", "hecho_con_ia": "c"},
+		"revisado_por": "yo", "revisado_el": "2026-11-30",
+	}
+	_check_eq(Credits.pack_problems("ok", ok_pack).size(), 0, "un pack completo pasa")
+	var no_ai: Dictionary = ok_pack.duplicate(true)
+	no_ai["permite"]["hecho_con_ia"] = false
+	_check_eq(Credits.pack_problems("no_ai", no_ai).size(), 1, "si no permite IA, falla")
+	var no_quote: Dictionary = ok_pack.duplicate(true)
+	no_quote["citas"].erase("play_store")
+	_check_eq(Credits.pack_problems("no_quote", no_quote).size(), 1, "sin la cita de un permiso, falla")
+	var changed: Dictionary = ok_pack.duplicate(true)
+	changed["licencia_sha256"] = "0".repeat(64)
+	_check_eq(Credits.pack_problems("changed", changed).size(), 1, "si la licencia cambió (sha256), falla")
+	var outside: Dictionary = ok_pack.duplicate(true)
+	outside["licencia"] = "CLAUDE.md"
+	_check_eq(Credits.pack_problems("outside", outside).size(), 1, "una licencia fuera de docs/licencias/ falla")
+	_check(not Credits.pack_problems("nada", null).is_empty(), "un pack que no está en packs.json falla")
 
 	_section("licencias sin confirmar")
 	var fake: Array = [

@@ -11,10 +11,13 @@ const ROOT = path.resolve(__dirname, '../..');
 const LPC = path.join(ROOT, 'assets_src/lpc');
 const G = path.join(LPC, 'generator'), SS = path.join(G, 'spritesheets');
 const OUT_LPC = 'assets/lpc';
-// Todo el arte y el sonido: solo CC0 u OGA-BY (CC-BY, CC-BY-SA y GPL quedan afuera por la cláusula anti-DRM
-// y Play Store). Las fuentes pueden ser SIL OFL; el arte propio no tiene restricciones.
+// Todo el arte y el sonido: CC0, OGA-BY o COMERCIAL-VERIFICADA (packs comprados o encargados, con la licencia
+// guardada y revisada en docs/licencias/: ver comerciales.js). CC-BY, CC-BY-SA y GPL quedan afuera por la
+// cláusula anti-DRM y Play Store. Las fuentes pueden ser SIL OFL; el arte propio no tiene restricciones.
 const FREE = /^(CC0|OGA-BY)/;
-const allowed = c => FREE.test(c.licencia) || c.licencia === 'propio' || (/^SIL OFL/.test(c.licencia) && /\.(ttf|otf|txt)$/i.test(c.archivo));
+const COM = require('./comerciales.js');
+const comercialOk = (licencia, pack) => licencia === COM.LICENCIA && !!pack && COM.problemas(pack).length === 0;
+const allowed = c => FREE.test(c.licencia) || comercialOk(c.licencia, c.pack) || c.licencia === 'propio' || (/^SIL OFL/.test(c.licencia) && /\.(ttf|otf|txt)$/i.test(c.archivo));
 const rel = p => path.relative(ROOT, p).replace(/\\/g, '/');
 const die = msg => { console.error('ERROR: ' + msg); process.exit(1); };
 
@@ -46,7 +49,8 @@ function check() {
   })(path.join(ROOT, 'assets'));
   for (const c of credits) {
     if (/^sin confirmar/i.test(c.verificacion)) errors.push(`licencia sin confirmar: ${c.archivo} (${c.pieza}: ${c.verificacion})`);
-    if (!allowed(c)) errors.push(`licencia no permitida (${c.licencia}; solo CC0 u OGA-BY): ${c.archivo} (${c.pieza})`);
+    if (c.licencia === COM.LICENCIA) for (const p of c.pack ? COM.problemas(c.pack) : ['sin "pack" en el crédito']) errors.push(`pack comercial: ${p} (${c.archivo})`);
+    else if (!allowed(c)) errors.push(`licencia no permitida (${c.licencia}; solo CC0, OGA-BY o ${COM.LICENCIA}): ${c.archivo} (${c.pieza})`);
     if (!fs.existsSync(path.join(ROOT, c.archivo))) errors.push(`crédito de un archivo que no existe: ${c.archivo}`);
   }
   if (errors.length) { errors.forEach(e => console.error('  ' + e)); die(`${errors.length} problema(s) de licencias: no se exporta.`); }
@@ -59,13 +63,17 @@ const reg = new Map();
 {
   const [head, ...rows] = parseCsv(fs.readFileSync(path.join(ROOT, 'docs/arte-licencias.csv'), 'utf8')).filter(r => r[0]);
   for (const r of rows) reg.set(r[0], Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+  // Los packs comerciales entran directo desde docs/licencias/packs.json (no hace falta regenerar el CSV).
+  for (const [id, p] of Object.entries(COM.packs())) if (!reg.has(id))
+    reg.set(id, { id, licencia: COM.LICENCIA, verificacion: `revisada a mano por ${p.revisado_por} el ${p.revisado_el}: ${p.licencia}`, autores: p.autores || '', fuentes: p.url || '' });
 }
 const sel = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/seleccion.json'), 'utf8'));
 const credits = [];
 const credit = (archivo, pieza, extra) => {
   const r = reg.get(pieza);
   if (!r && !extra) die(`la pieza ${pieza} no está en docs/arte-licencias.csv`);
-  credits.push(extra ? { archivo, pieza, ...extra } : { archivo, pieza, licencia: r.licencia, verificacion: r.verificacion, autores: r.autores, fuentes: r.fuentes });
+  credits.push(extra ? { archivo, pieza, ...extra } : { archivo, pieza, licencia: r.licencia, verificacion: r.verificacion, autores: r.autores, fuentes: r.fuentes,
+    ...(r.licencia === COM.LICENCIA ? { pack: pieza } : {}) });
 };
 const copied = new Map(); // destino -> pieza
 function copy(src, pieza) {
@@ -152,7 +160,10 @@ for (const [grupo, a] of Object.entries(sel.apariencia || {})) {
 const freeOrDie = (pieza, what) => {
   const r = reg.get(pieza);
   if (!r) die(`${what}: la pieza ${pieza} no está en docs/arte-licencias.csv`);
-  if (!FREE.test(r.licencia)) die(`${what}: ${pieza} es ${r.licencia}; todo el arte tiene que ser CC0 u OGA-BY`);
+  if (r.licencia === COM.LICENCIA) {
+    const p = COM.problemas(pieza);
+    if (p.length) die(`${what}: el pack comercial ${pieza} no está verificado:\n  ${p.join('\n  ')}`);
+  } else if (!FREE.test(r.licencia)) die(`${what}: ${pieza} es ${r.licencia}; todo el arte tiene que ser CC0, OGA-BY o ${COM.LICENCIA}`);
 };
 
 // Saca el agua salpicada por fuera de una pileta (la fuente de LPC Revised trae un anillo celeste alrededor): los
@@ -241,7 +252,11 @@ for (const e of sel.externos) {
   } else if (!fs.existsSync(dst)) {
     die(`falta ${e.origen} y no hay copia en ${e.archivo}`);
   } // si no está el origen (otra PC, otra carpeta de Pozo Profundo), se usa la copia que ya está en el repo
-  credit(e.archivo, e.pieza, { licencia: e.licencia, verificacion: e.verificacion, autores: e.autores, fuentes: e.fuentes });
+  if (e.licencia === COM.LICENCIA) {
+    const p = e.pack ? COM.problemas(e.pack) : ['falta "pack"'];
+    if (p.length) die(`${e.archivo}: el pack comercial no está verificado:\n  ${p.join('\n  ')}`);
+  }
+  credit(e.archivo, e.pieza, { licencia: e.licencia, verificacion: e.verificacion, autores: e.autores, fuentes: e.fuentes, ...(e.pack ? { pack: e.pack } : {}) });
 }
 
 // --- Limpieza: lo que quedó de una selección anterior se borra ---

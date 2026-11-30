@@ -35,15 +35,16 @@ Se responde en español.
 
 - `assets_src/` nunca se sube a GitHub; Godot la ignora con `.gdignore`. Se recrea con `tools/arte/bajar_fuentes.ps1` (ver Comandos).
 - `importar.js` copia las fuentes y sonidos de `externos` desde `../pozo-profundo`; si en esa PC no está, usa la copia que ya está en el repo.
-- **Todo el arte y el sonido: solo CC0 u OGA-BY** (decisión del 2026-11-29). CC-BY, CC-BY-SA y GPL quedan bloqueadas por la cláusula anti-DRM y Play Store. Excepciones: fuentes SIL OFL y arte propio. LPC Tile Atlas, LPC Monsters, Items and game effects y el zip de Dungeon Elements ya no se usan.
+- **Todo el arte y el sonido: CC0, OGA-BY o COMERCIAL-VERIFICADA** (decisiones del 2026-11-29 y 2026-11-30). CC-BY, CC-BY-SA y GPL quedan bloqueadas por la cláusula anti-DRM y Play Store. Excepciones: fuentes SIL OFL y arte propio.
+  - **COMERCIAL-VERIFICADA:** packs comprados o encargados. Cada uno va en `docs/licencias/packs.json`, con la licencia guardada en `docs/licencias/<pack>/` (con su sha256), revisada a mano y con una cita que pruebe que permite juegos comerciales, Play Store y productos hechos con IA. Procedimiento: `docs/licencias/README.md`. Lo valida `tools/arte/comerciales.js`. El protagonista sigue siendo solo CC0/OGA-BY. LPC Tile Atlas, LPC Monsters, Items and game effects y el zip de Dungeon Elements ya no se usan.
 - Fuentes de arte libres: el generador LPC (piezas CC0/OGA-BY), **LPC Revised de ElizaWy** (OGA-BY; licencia por archivo en su `Credits.txt`, que lee `tools/arte/revised.js`) y el murciélago de Evert (OGA-BY). Ver `docs/arte-fuentes.md`.
 - **Lo único que entra al juego** se elige en `data/art/seleccion.json`.
   - `node tools/arte/importar.js` copia a `assets/` solo esas capas, animaciones y recortes, más las fuentes y sonidos de `externos`.
   - Genera `data/art/parts.json` (paper doll), `data/art/tiles.json`, `data/credits.json` y `CREDITS.md`.
   - Después hay que correr `godot --headless --path . --import`.
 - El arte propio lo dibuja `node tools/arte/propio.js` (`assets/propio/`).
-- `tests/licenses_test.gd` exige crédito para cada PNG y CC0 u OGA-BY para el protagonista.
-- **El export web falla** si un asset no tiene crédito, tiene la licencia "sin confirmar" o no es CC0/OGA-BY (`importar.js --check`). `importar.js` además se niega a importar piezas que no lo sean.
+- `tests/licenses_test.gd` exige crédito para cada PNG, CC0 u OGA-BY para el protagonista y packs comerciales verificados.
+- **El export web falla** si un asset no tiene crédito, tiene la licencia "sin confirmar", no es CC0/OGA-BY o es de un pack comercial sin verificar (`importar.js --check`). `importar.js` además se niega a importar piezas que no lo sean.
 - Recortes de `seleccion.json`: `[x, y]` (32×32, sirven de tiles) o `[x, y, w, h]`; `hojas` copia hojas enteras (monstruos fuera del generador).
 
 ## Estructura

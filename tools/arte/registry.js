@@ -62,6 +62,14 @@ for (const f of walkR(rev.DIR).filter(f => f.endsWith('.png')).sort()) {
 function lpcrId(relp) { return 'lpcr_' + relp.replace(/\.png$/, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/_+$/, '').toLowerCase(); }
 add('bat_evert', 'enemigo: murciélago', 'bat-evert/bat.png', 'OGA-BY 3.0', 'página de OpenGameArt revisada a mano el 2026-11-29', '', '', 'bagzie; bluecarrot16 ("[LPC] Bat extended"; Evert pide no acreditarlo)', base + 'lpc-bat-combinedextended');
 
+// Packs comprados o encargados (docs/licencias/packs.json): una fila por pack, licencia COMERCIAL-VERIFICADA.
+const com = require('./comerciales.js');
+for (const [id, p] of Object.entries(com.packs()).sort()) {
+  const mal = com.problemas(id);
+  if (mal.length) throw new Error(`pack comercial ${id} sin verificar: ${mal.join('; ')}`);
+  add(id, 'pack comercial', p.archivos || '(ver data/art/seleccion.json)', com.LICENCIA, `revisada a mano por ${p.revisado_por} el ${p.revisado_el}: ${p.licencia}`, '', '', p.autores, p.url);
+}
+
 const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v;
 fs.writeFileSync(OUT, rows.map(r => r.map(q).join(',')).join('\n') + '\n');
 const n = k => rows.slice(1).filter(r => r[5] === k).length;

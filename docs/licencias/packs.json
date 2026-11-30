@@ -1,0 +1,4 @@
+{
+	"_comentario": "Packs comprados o encargados (licencia COMERCIAL-VERIFICADA). Cómo agregar uno: docs/licencias/README.md. Lo validan tools/arte/comerciales.js (importar y export) y tests/licenses_test.gd.",
+	"packs": {}
+}
