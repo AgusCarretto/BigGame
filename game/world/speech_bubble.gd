@@ -49,9 +49,12 @@ func say(text: String, seconds: float = 3.2) -> void:
 	_label.text = text
 	var w: float = minf(WIDTH, UiText.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x + 4)
 	_label.custom_minimum_size.x = w
-	_panel.reset_size()
-	_panel.position = Vector2(-_panel.size.x / 2.0, -_panel.size.y)
+	# Visible antes de medir: oculta, la etiqueta no recalcula sus renglones y el panel se medía con los de antes
+	# (una palabra por renglón): el globo quedaba como un rectángulo claro enorme. Se vuelve a ajustar en el cuadro
+	# siguiente, cuando la etiqueta ya cortó el texto a su ancho.
 	visible = true
+	_fit()
+	_fit.call_deferred()
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
@@ -59,6 +62,14 @@ func say(text: String, seconds: float = 3.2) -> void:
 	_tween.tween_interval(seconds)
 	_tween.tween_property(self, "modulate:a", 0.0, 0.3)
 	_tween.tween_callback(func() -> void: visible = false)
+
+
+## El panel justo del tamaño del texto (un contenedor no se achica solo), apoyado sobre la cabeza.
+func _fit() -> void:
+	_label.size = Vector2(_label.custom_minimum_size.x, 0)
+	_panel.size = Vector2.ZERO
+	_panel.reset_size()
+	_panel.position = Vector2(-_panel.size.x / 2.0, -_panel.size.y)
 
 
 func _process(delta: float) -> void:

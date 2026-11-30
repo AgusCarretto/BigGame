@@ -319,7 +319,8 @@ func _ask_name_web() -> void:
 
 ## Fondo: oscuro, con un halo cálido y el pedestal donde está parado el personaje.
 func _draw_backdrop() -> void:
-	_root.draw_rect(Rect2(Vector2.ZERO, Vector2(640, 360)), BG)
+	# Toda la pantalla (en un celular ancho la vista mide más de 640: antes quedaba una franja del mundo a la derecha).
+	_root.draw_rect(Rect2(Vector2.ZERO, _root.size.max(Vector2(640, 360))), BG)
 	for i: int in range(10, 0, -1):
 		var k: float = float(i) / 10.0
 		_root.draw_circle(PREVIEW_FEET - Vector2(0, 70), 40.0 + 90.0 * k, Color(0.55, 0.38, 0.22, 0.035))
