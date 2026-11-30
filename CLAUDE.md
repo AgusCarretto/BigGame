@@ -6,6 +6,7 @@ Roguelite de aldea y mazmorra, Godot 4.7, celular en horizontal, resolución bas
 - Arte, qué se usa y qué falta: [docs/arte-inventario.md](docs/arte-inventario.md)
 - Licencia de cada pieza: [docs/arte-licencias.csv](docs/arte-licencias.csv) (se edita en `tools/arte/registry.js`)
 - Reconstruir `assets_src/` en otra máquina: [docs/arte-fuentes.md](docs/arte-fuentes.md)
+- Mundo, mazmorra de la zona 1, historia (con el giro final; no mostrar a testers) y assets que faltan: [docs/diseno/](docs/diseno/).
 - v0.1: diseño en [docs/superpowers/specs/2026-11-29-v01-combate-design.md](docs/superpowers/specs/2026-11-29-v01-combate-design.md), plan en `docs/superpowers/plans/`.
 
 Se responde en español.

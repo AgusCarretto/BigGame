@@ -1,0 +1,213 @@
+# Assets para el mundo, la zona 1 y la historia
+
+Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e [historia.md](historia.md), con su estado. Regla del proyecto: **solo CC0 u OGA-BY**, arte propio y fuentes SIL OFL (CLAUDE.md).
+
+❓ = algo que quiero que confirmes.
+
+## Leyenda
+
+| Marca | Quiere decir |
+|---|---|
+| **EN JUEGO** | ya está importado y se usa |
+| **EXISTE** | hay una pieza CC0 u OGA-BY; se agrega a `data/art/seleccion.json` |
+| **VERIFICAR** | existe, pero falta confirmar la licencia archivo por archivo o que encaje con el estilo |
+| **CÓDIGO** | se dibuja con las herramientas de `tools/arte/` (arte propio) |
+| **ENCARGAR** | conviene pagarle a un artista con cesión de derechos (queda como arte propio) |
+
+## Fuentes
+
+- **LR** = LPC Revised de ElizaWy, https://github.com/ElizaWy/LPC (commit `f07f7f5`). Se usa como OGA-BY; la licencia de cada archivo está en el `Credits.txt` de su carpeta y la revisa `tools/arte/revised.js`. Las rutas de abajo son las del repo: revisé que existan, no su licencia.
+- **GEN** = generador LPC, https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator. Solo piezas CC0 u OGA-BY, que `importar.js` ya filtra.
+- **EVERT** = murciélago de Evert, OGA-BY (https://opengameart.org/content/lpc-bat-combinedextended).
+- **KENNEY** = https://kenney.nl/assets, todo CC0 (sonido e interfaz). El juego ya usa sonidos de Kenney.
+- **Bloqueadas** (no CC0/OGA-BY): LPC Tile Atlas, LPC Monsters, Items and game effects y el zip de Dungeon Elements. Lo que el inventario viejo marcaba como "Sí" desde esos packs ya no cuenta.
+
+---
+
+## 1. La región (mundo.md)
+
+### Terreno y naturaleza
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Pasto, tierra, caminos | EN JUEGO | LR `Terrain/terrain_summer.png` |
+| Orillas y agua del lago y el arroyo | VERIFICAR | LR `terrain_summer.png` (revisar que traiga bordes de agua); si no, CÓDIGO sobre la tierra |
+| Reflejos, ondas y salpicaduras | EXISTE | LR `FX/Water Reflections.png`, `FX/WaterRipple.png`, `FX/Splash.png` |
+| Cascada | EXISTE | LR `Terrain/Waterfall.png` |
+| Acantilados del borde y la boca de la mazmorra | EXISTE | LR `Terrain/cliff_summer.png`, `Terrain/Rocks, Cliffs.png` |
+| Árboles, arbustos, plantas | EN JUEGO | LR `trees_summer.png`, `plants_summer.png` |
+| Flores, flores silvestres, hongos | EN JUEGO | LR `flowers.png`, `wildflowers_summer.png`, `mushrooms.png` |
+| Piedras | EN JUEGO | LR `Terrain/Rocks, Grasslands.png` |
+| Tierra arada (huerta) | EXISTE | LR `Terrain/tilled_soil.png` |
+| Cultivos (zapallo, col, maíz, trigo, lino) | VERIFICAR | LR `Small Items/Food/Vegetables A–C.png` y `Grains, Grasses.png` sirven de icono; las plantas en la tierra, CÓDIGO |
+| Juncos, nenúfares, flor de luna | CÓDIGO | 2–3 cuadros de vaivén; la flor de luna con brillo |
+| Troncos caídos, raíz del árbol hueco | CÓDIGO | sobre colores de `trees_summer` |
+| Piedras rúnicas | CÓDIGO | piedra de LR + símbolo y brillo propios |
+| Sombra de copas que se mueve | CÓDIGO | shader sobre una textura de ruido |
+
+### Edificios
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Casas de ladrillo y madera, techos, chimeneas | EN JUEGO | LR `Structure/Structures/*`, `Roofing/*`, `Walls/*` |
+| Paredes laterales en 3/4 (profundidad) | CÓDIGO | recortes de las paredes de LR, oscurecidos |
+| Ventanas que se encienden de noche | EN JUEGO | LR `Windows/Stone Windows A - Emission.png`; también `Ornamental Windows A/B - Emission` |
+| Toldo de la tienda | EN JUEGO | LR `Windows/Window Awnings A.png` |
+| Cartel colgante (frasco, yunque, farol) | EN JUEGO | LR `Signs/Sign Backgrounds A.png` + `Sign Icons A.png` (revisar si hay icono de frasco; si no, CÓDIGO) |
+| Frascos de colores con brillo | CÓDIGO | a partir de `assets/propio/pocion.png` |
+| Fragua, fuelle, yunque, carbón, piedra de afilar | EN JUEGO | LR `Furniture/Smithing/*` (también `Furnace A`, `Smelter`) |
+| Alero sobre postes (fragua afuera) | CÓDIGO | techo de LR recortado + postes |
+| Humo, chispas, vapor, brasas | CÓDIGO | partículas con texturas propias de 2–4 px |
+| Posada: mesas, banquetas, barriles, chimenea | EN JUEGO | LR `Table, Rough Wood`, `Bar Stools`, `Barrel`, `Fireplace` |
+| Farol grande de la posada | CÓDIGO | dibujarlo al doble tomando de modelo LR `Furniture/Lighting, Outdoors.png` (escalarlo rompería el píxel) |
+| Carpintería y aserradero | EXISTE | LR `Sawhorse.png`, `Workbench, Carpentry.png`, `Lumber.png`, `Sawdust.png`, `Tools, Carpentry.png` |
+| Telar de Clara | EXISTE | LR `Sewing & Weaving/Loom.png`, `Spinning Wheel.png` |
+| Tendedero con ropa que flamea | CÓDIGO | soga + rectángulos de tela con vaivén |
+| Muelle de madera | EXISTE | armado con LR `Bridges/Wood Bridge A - No Rails.png` + pilotes CÓDIGO |
+| Bote | CÓDIGO | 1 sprite quieto + balanceo |
+| Cabaña sobre pilotes, redes | CÓDIGO | casa de LR + pilotes y redes propias |
+| Puente colgante roto (salida X) | EXISTE | LR `Bridges/Rope Bridge A - Rails.png` + roto CÓDIGO |
+| Pozo de la plaza | CÓDIGO | anillo de piedra con techito |
+| Fuente de la plaza | EN JUEGO | LR `Misc/Fountain A.png` |
+| Estatua de los Diez | CÓDIGO | diez personajes del GEN en pose quieta con shader de piedra |
+| Lápidas | CÓDIGO | 3 variantes |
+| Telescopio de Elías | CÓDIGO | |
+| Molino (quieto, le falta una pieza) | ENCARGAR o CÓDIGO | no hay en LR; es grande y llamativo ❓ |
+| Colmenas | CÓDIGO | |
+| Tablero de pedidos | CÓDIGO | madera de LR + papelitos |
+
+### Fauna
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Gallinas, perro, gato, patos, ardillas, pájaros, ciervo | VERIFICAR / ENCARGAR | los animales LPC de OpenGameArt suelen ser CC-BY-SA o GPL. Buscar CC0/OGA-BY ❓; si no hay, los chicos (gallina, pájaro, pato, ardilla) por CÓDIGO y el perro, el gato y el ciervo, ENCARGAR |
+| Peces que saltan, mariposas, libélulas, luciérnagas | CÓDIGO | 2–4 cuadros o partículas |
+
+## 2. NPCs (mundo.md §4)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Los 12 NPCs (cuerpo, ropa, pelo) | EN JUEGO / EXISTE | GEN, como los actuales; faltan Ramiro, Fermín, Marga y Simón (ver abajo) |
+| Simón | EXISTE | GEN; tiene que ser lindo y amable a la vista: ropa clara, bolso de mapas. Nada de capucha ni colores oscuros |
+| Animaciones de trabajo: martillar, regar, barrer, pescar, leer, tejer, cortar leña | VERIFICAR | el GEN tiene `slash`, `thrust`, `spellcast` y `sit`. Martillar y cortar = `slash` con herramienta; regar y barrer = `thrust`; leer y tejer = `sit` + objeto en las manos (CÓDIGO) |
+| Herramientas en la mano: martillo, regadera, escoba, hacha, caña, libro | VERIFICAR / CÓDIGO | buscar en el GEN (filtrar CC0/OGA-BY) ❓; lo que falte, CÓDIGO como capa del paper doll |
+| Retratos de diálogo | EN JUEGO | recorte del paper doll (`DialogBox`) |
+
+## 3. Día y noche (mundo.md §8)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Colores por hora | CÓDIGO | `CanvasModulate` + `data/dia.json` |
+| Luces de faroles, ventanas y fragua | EN JUEGO | `PointLight2D` y texturas con emisión |
+| Luciérnagas, estrellas en el agua | CÓDIGO | partículas |
+| Hongos que brillan de noche | CÓDIGO | capa de emisión sobre LR `mushrooms.png` |
+
+## 4. Pesca (mundo.md §9)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Caña en la mano (3 cañas) y línea | CÓDIGO | capa del paper doll + `Line2D` |
+| Animación de lanzar | VERIFICAR | `thrust` o `slash` del GEN + la caña ❓ |
+| Corcho, "!", barra de fuerza, arco de tensión | CÓDIGO | |
+| 12 peces (icono y salto) | CÓDIGO | 3 formas × 4 colores; LR `Small Items/Food/Seafood A.png` puede servir de referencia o de icono (VERIFICAR) |
+| El Viejo Bigotes (más grande) | CÓDIGO | |
+| Registro de pesca | CÓDIGO | `UiKit` |
+
+## 5. Misiones e interfaz (mundo.md §10, mazmorra §4–5)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| "!" sobre los NPCs, diario, marcas en el mapa | CÓDIGO | con `simbolos.fnt` y `UiKit` |
+| Mapa de la región y de la mazmorra | CÓDIGO | dibujado en tiempo real desde los datos de las salas |
+| Iconos: llave chica, llave grande, mapa, brújula, bomba, caña | CÓDIGO | el pack de iconos está bloqueado; la bomba ya tiene borrador (`_previews/borrador-objetos.png`) |
+| Bufanda, corona, martillo (cosméticos) | VERIFICAR / CÓDIGO | buscar en el GEN; la corona es CÓDIGO (la del GEN es CC-BY-SA) |
+
+## 6. Mazmorra (mazmorra-zona1.md)
+
+### Escenario
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Piso, paredes y topes de cueva | EN JUEGO | receta `mazmorra.json` (LR `Gritty Dirt`, `Subfloor`, `Jagged Stone Walls`) |
+| Columnas, barriles, cajas, huesos, antorchas | EN JUEGO | LR `Stone Pillar A`, `Barrel`, `Crate`, `Skeletons A`, `Lighting, Wall` |
+| Variantes por piso: hongos (2), rieles y vigas (3), nichos y velas (4), piedra tallada (5) | CÓDIGO / EXISTE | hongos de LR; rieles, vigas, nichos y tallas por CÓDIGO; velas de LR `Lighting, Table.png` (VERIFICAR) |
+| Rejas | EXISTE | LR `Misc/Prison A.png`, `Doors/32x48px Doors/Barred Prison Door A.png` |
+| Puerta de madera con candado | EN JUEGO + CÓDIGO | `assets/propio/puerta.png` + candado propio |
+| Puerta grande con emblema | EXISTE + CÓDIGO | LR `Doors/64x64px Arched Doors/Arched Double Doors A.png` + emblema y candado grande propios |
+| Arco de puerta abierta | EXISTE | LR `Arched Doorway A.png` |
+| Cofre chico | EN JUEGO | LR `Chest.png` y `assets/propio/cofre.png` |
+| Cofre grande con brillo | CÓDIGO | versión grande de `cofre.png` |
+| Palancas (2 estados, colores) | CÓDIGO | |
+| Placas de presión | CÓDIGO | |
+| Bloques empujables (liviano y pesado) | EXISTE / CÓDIGO | LR `Stone Slab.png` o `Crate.png` como base ❓ |
+| Brasero encendido | EXISTE | LR `Small Items/Fire, Camp.png` sobre una base de piedra (CÓDIGO) |
+| Espada en llamas | CÓDIGO | partículas sobre la estela actual |
+| Cristales giratorios, ojo de piedra, rayo y puentes de luz | CÓDIGO | `Line2D` aditivo |
+| Pared agrietada y muro falso | CÓDIGO | grieta sobre la pared; polvo con partículas |
+| Barril explosivo | CÓDIGO | LR `Barrel.png` recoloreado + marca |
+| Pozo con poste | CÓDIGO | borde sobre el piso de la cueva |
+| Agua honda y pasillo de oscuridad total | CÓDIGO | |
+| Fuente que cura, altar de bendición | EXISTE + CÓDIGO | LR `Platforms/Dias with Steps A.png` para el altar; la fuente, `Fountain A` reducida a mano (CÓDIGO) |
+| Portal | CÓDIGO | ya existe uno en `exits.gd` |
+| Escalera | EN JUEGO | `assets/propio/escalera.png` |
+| Piedra de la boca (partida) y dibujos de los Diez | CÓDIGO | |
+| Easter eggs: nota, leche, firma, caja de música | CÓDIGO | |
+
+### Enemigos y jefe
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Baba | EN JUEGO | propia (`tools/arte/baba.js`) |
+| Murciélago | EN JUEGO | EVERT |
+| Esqueleto | EN JUEGO | GEN |
+| Escudo del esqueleto | VERIFICAR | escudos del GEN, filtrar por licencia (varios son CC-BY-SA) ❓ |
+| Esqueleto arquero (arco y flecha) | VERIFICAR | arcos del GEN ❓; la flecha, CÓDIGO |
+| Gusano de roca | CÓDIGO | como la baba: forma simple, sale del piso, grietas de aviso |
+| Élites (Capitán Esqueleto, Baba Reina, Gusano grande) | CÓDIGO | los mismos sprites + aura, recolor y tamaño; la Baba Reina, dibujada al doble (no escalada) |
+| La Encapuchada | VERIFICAR | GEN: túnica con capucha CC0/OGA-BY ❓; si no hay, ENCARGAR |
+| El Rey Esqueleto (corona, capa, escudo que se parte) | EN JUEGO + CÓDIGO | `SkeletonBoss` actual + corona y escudo propios |
+| Huesos que vuela, piedras del techo, sombras de aviso | CÓDIGO | `hueso.png` ya existe |
+
+## 7. Historia (historia.md)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Prólogo (texto sobre negro) | CÓDIGO | solo letra, con fundidos |
+| Brújula de Alma, nota de Simón, página arrancada, tablilla | CÓDIGO | iconos y una vista grande para leer |
+| Escenas de los momentos lindos | CÓDIGO | con los personajes y emociones del GEN (ya hay caras `happy`, `sad`, `shock`) |
+| Ilustraciones de la leyenda (3 o 4 cuadros) | ENCARGAR | opcional; le darían mucho peso al prólogo y al giro ❓ |
+| Guardianes de las zonas 2 a 10 | ENCARGAR | no hay jefes grandes CC0/OGA-BY; para la zona 2 y 3 (lanzamiento) es lo primero a encargar |
+| El Devorador de Luz | CÓDIGO + ENCARGAR | la "ausencia de luz" puede ser shader; si tiene cuerpo, ENCARGAR |
+
+## 8. Sonido y música
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Música de aldea y mazmorra | EN JUEGO | propia (`tools/arte/musica.js`) |
+| Música de noche, lago, bosque, posada, jefe, giro | CÓDIGO / ENCARGAR | se pueden generar como las actuales; para el jefe y el giro, ENCARGAR a un músico daría otro nivel ❓ |
+| Caja de música (easter egg) | CÓDIGO | la melodía de la aldea en otro timbre |
+| Agua, cascada, pájaros, grillos, ranas, viento | EXISTE | buscar en OpenGameArt filtrando por CC0; también KENNEY |
+| Martillo, fragua, vapor, chapoteo, carrete | EXISTE | KENNEY (`Impact Sounds`, `RPG Audio`) |
+| Palancas, placas, rejas, bloques, cerrojos, cofre, tintineo de la brújula | EXISTE | KENNEY (`Interface Sounds`, `RPG Audio`) |
+| Explosión | EXISTE | KENNEY o OpenGameArt CC0 |
+
+## 9. Resumen
+
+**Ya alcanza con lo que hay** (LR + GEN + propio) para: la región entera salvo los animales, los 12 NPCs, la herrería, la tienda, la posada, el muelle, el día y la noche, toda la mazmorra de la zona 1 y su jefe.
+
+**Por código, en orden de prioridad:**
+1. Piezas de puzzle: palancas, placas, bloques, cristales y rayo, grietas, barril explosivo y brasero.
+2. Iconos: llaves, mapa, brújula, bomba y caña.
+3. Pesca: caña, corcho, 12 peces e interfaz.
+4. Efectos: humo, chispas, vapor, luciérnagas, espada en llamas y sombra de copas.
+5. Región: juncos, pozo, lápidas, estatua de los Diez, tendedero, bote y pilotes.
+6. Enemigos nuevos: gusano de roca y élites.
+
+**A verificar antes de dibujar nada:** bordes de agua en `terrain_summer`, herramientas, escudos, arcos y túnica con capucha en el GEN, y animales CC0/OGA-BY.
+
+**A encargar:**
+- animales grandes (perro, gato, ciervo), si no aparecen libres;
+- guardianes de las zonas 2 y 3;
+- opcional: ilustraciones de la leyenda y música del jefe y del giro.
+
+❓ **Comprar packs con licencia comercial** (itch.io y otros) choca con la regla de solo CC0/OGA-BY, con `importar.js --check` y con `tests/licenses_test.gd`. Mi recomendación: no comprar packs. Encargar con cesión de derechos y registrarlo como arte propio.
