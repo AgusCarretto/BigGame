@@ -24,6 +24,11 @@ static var kills: Dictionary = {}
 static var claimed: Array = []
 ## Objetos que tenés ({"id", "nivel"}) y cuál está puesto en cada ranura (índice en `items`, -1 = nada).
 static var items: Array = []
+## Nivel de cuenta: experiencia hacia el próximo nivel, puntos sin repartir y los repartidos por atributo.
+static var level: int = 1
+static var xp: int = 0
+static var points: int = 0
+static var spent: Dictionary = {"vida": 0, "fuerza": 0, "velocidad": 0}
 static var equipped: Dictionary = {}
 
 static var _econ: Dictionary = {}
@@ -43,6 +48,10 @@ static func prog() -> Dictionary:
 
 
 static func new_game() -> void:
+	level = 1
+	xp = 0
+	points = 0
+	spent = {"vida": 0, "fuerza": 0, "velocidad": 0}
 	items = []
 	equipped = {"arma": -1, "armadura": -1}
 	for id: String in prog()["inventario_inicial"]:
@@ -118,7 +127,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate()}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate()}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -129,6 +138,12 @@ static func from_dict(d: Dictionary) -> void:
 	mats = _counts(d.get("materiales", mats))
 	kills = _counts(d.get("muertes", kills))
 	_load_items(d)
+	level = maxi(1, int(d.get("nivel", level)))
+	xp = clampi(int(d.get("xp", xp)), 0, xp_to_next() - 1)
+	points = maxi(0, int(d.get("puntos", points)))
+	var sp: Dictionary = _counts(d.get("repartidos", spent))
+	for k: String in ["vida", "fuerza", "velocidad"]:
+		spent[k] = mini(int(sp.get(k, 0)), int(prog()["experiencia"]["maximo_por_atributo"]))
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 
@@ -249,6 +264,10 @@ static func player_stats() -> Dictionary:
 		if slot == "arma":
 			st["nivel_arma"] = int(it["nivel"])
 			st["tinte_arma"] = str(item_def(it["id"]).get("tinte", ""))
+	var x: Dictionary = prog()["experiencia"]
+	st["vida"] += int(spent["vida"]) * int(x["vida_por_punto"])
+	st["fuerza"] += int(spent["fuerza"]) * float(x["fuerza_por_punto"])
+	st["velocidad"] += int(spent["velocidad"]) * float(x["velocidad_por_punto"])
 	return st
 
 
@@ -313,4 +332,42 @@ static func upgrade(slot: String) -> bool:
 	for id: String in cost.get("materiales", {}):
 		mats[id] = mat_count(id) - int(cost["materiales"][id])
 	equipped_item(slot)["nivel"] = int(equipped_item(slot)["nivel"]) + 1
+	return true
+
+# --- Nivel de cuenta ---
+
+## Experiencia que da un enemigo en un piso.
+static func xp_for(enemy_id: String, floor_n: int) -> int:
+	var x: Dictionary = prog()["experiencia"]
+	var base: int = int(x["por_enemigo"].get(enemy_id, 0))
+	return roundi(base * (1.0 + float(x["extra_por_piso"]) * maxi(0, floor_n - 1)))
+
+
+static func xp_to_next() -> int:
+	var x: Dictionary = prog()["experiencia"]
+	return roundi(float(x["base"]) * pow(float(x["factor"]), level - 1))
+
+
+## Suma experiencia; devuelve cuántos niveles se subieron (cada uno da puntos).
+static func add_xp(n: int) -> int:
+	var ups: int = 0
+	xp += n
+	while xp >= xp_to_next():
+		xp -= xp_to_next()
+		level += 1
+		points += int(prog()["experiencia"]["puntos_por_nivel"])
+		ups += 1
+	return ups
+
+
+static func can_spend(stat: String) -> bool:
+	return points > 0 and int(spent.get(stat, 0)) < int(prog()["experiencia"]["maximo_por_atributo"])
+
+
+## Pone un punto en "vida", "fuerza" o "velocidad".
+static func spend(stat: String) -> bool:
+	if not can_spend(stat):
+		return false
+	points -= 1
+	spent[stat] = int(spent[stat]) + 1
 	return true

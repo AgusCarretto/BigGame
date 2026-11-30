@@ -177,5 +177,22 @@
 				}
 			}
 		]
+	},
+	"experiencia": {
+		"_comentario": "XP por enemigo vencido en la mazmorra (más en pisos hondos). Para pasar del nivel N al N+1 hacen falta base*factor^(N-1). Cada nivel da puntos para vida, fuerza y velocidad.",
+		"por_enemigo": {
+			"skeleton": 12,
+			"bat": 5,
+			"slime": 7,
+			"boss": 150
+		},
+		"extra_por_piso": 0.2,
+		"base": 40,
+		"factor": 1.35,
+		"puntos_por_nivel": 2,
+		"vida_por_punto": 8,
+		"fuerza_por_punto": 0.05,
+		"velocidad_por_punto": 0.025,
+		"maximo_por_atributo": 10
 	}
 }

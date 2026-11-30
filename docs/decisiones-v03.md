@@ -77,3 +77,22 @@ Trabajo autónomo desde el 2026-11-30. Cada decisión dice qué elegí y por qu�
     - La espada ósea del jefe tiene su propio color violeta aunque no esté mejorada.
     - Probé un contorno brillante, pero ensuciaba el cuerpo cuando la espada pasa por delante, y lo saqué.
 20. **Sonido:** al mejorar suena un golpe de metal (Kenney Impact, CC0, ya estaba en Pozo).
+## v0.3, hito 4: nivel de cuenta
+
+21. **Experiencia:** por cada enemigo vencido en la mazmorra, con un 20% más por cada piso pasando el 1.
+    - Por enemigo: esqueleto 12, murciélago 5, baba 7, jefe 150.
+    - La sala de pruebas no da experiencia: sus enemigos reaparecen.
+    - La experiencia no se pierde al morir; el nivel es de la cuenta.
+22. **Curva:** para pasar del nivel N al N+1 hacen falta 40 × 1,35^(N-1) (40, 54, 73, 98…). Cada nivel da 2 puntos.
+23. **Atributos:** cada uno tiene un tope de 10 puntos. Todo está en `data/progresion.json` (`experiencia`).
+    - **Vida:** +8 de vida máxima por punto.
+    - **Fuerza:** +5% de daño por punto, sobre el daño del tajo más el del arma.
+    - **Velocidad:** +2,5% de velocidad al caminar por punto.
+24. **Dónde se reparten:** en la Bolsa, debajo de lo puesto, con un botón "+" por atributo. El botón "Bolsa" se pone dorado y dice "+N" mientras haya puntos sin repartir.
+25. **HUD:** barra fina celeste de experiencia debajo de la vida y "Nv N" al lado del número de vida. Al subir, la barra destella.
+26. **Festejo:**
+    - columna de luz dorada que sube desde el jugador, dos anillos que se abren en el piso, chispas y una luz dorada alrededor;
+    - el personaje destella en blanco;
+    - suena una campana (Kenney Impact, CC0);
+    - cartel "¡Nivel N! Tenés X puntos para repartir en la Bolsa";
+    - la vida se llena.

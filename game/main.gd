@@ -7,6 +7,7 @@ extends Node2D
 signal death_shown
 signal room_cleared
 signal place_changed(id: String)
+signal level_up(level: int)
 
 const ROOM_SCENE: PackedScene = preload("res://game/room/room.tscn")
 const PLAYER_SCENE: PackedScene = preload("res://game/player/player.tscn")
@@ -66,6 +67,11 @@ func _ready() -> void:
 		player.potions = Progress.potions
 		_refresh_hud()
 		_sfx("buy")
+		_save())
+	inventory.points_spent.connect(func() -> void:
+		player.refresh_stats()
+		_sfx("buy")
+		_refresh_hud()
 		_save())
 	inventory.equipment_changed.connect(func() -> void:
 		player.refresh_stats()
@@ -355,6 +361,7 @@ func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D) -> void:
 	_drop_gold(letter, pos)
 	if ENEMY_IDS.has(letter) and Progress.floor_number > 0:
 		Progress.add_kill(ENEMY_IDS[letter])
+		gain_xp(Progress.xp_for(ENEMY_IDS[letter], Progress.floor_number))
 		_drop_material(Progress.material_drop(ENEMY_IDS[letter]), pos)
 	_alive_enemies -= 1
 	if _alive_enemies <= 0 and not _ended and Progress.floor_number > 0:
@@ -427,7 +434,29 @@ func _on_retry() -> void:
 		restart()
 
 
+## Suma experiencia y festeja si sube de nivel.
+func gain_xp(n: int) -> void:
+	var ups: int = Progress.add_xp(n)
+	_refresh_hud()
+	if ups > 0:
+		_celebrate_level()
+
+
+## Subir de nivel: destello, luz dorada, chispas, sonido, cartel y vida llena.
+func _celebrate_level() -> void:
+	_sfx("levelup")
+	var fx_node := LevelUpFx.new()
+	player.add_child(fx_node)
+	player.get_visual().flash(0.35)
+	player.get_health().setup(player.get_health().max_hp)
+	toast.show_text(tr("LEVEL_UP") % [Progress.level, Progress.points], HUD_GOLD)
+	level_up.emit(Progress.level)
+	_save()
+
+
 func _refresh_hud() -> void:
+	hud.set_xp(Progress.level, float(Progress.xp) / Progress.xp_to_next())
+	inventory.update_badge()
 	hud.set_gold(Progress.banked, Progress.run_gold)
 	hud.set_place(tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)
 

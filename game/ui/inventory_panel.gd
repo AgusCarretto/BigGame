@@ -10,6 +10,7 @@ signal points_spent
 
 const GOLD: Color = Color(1.0, 0.85, 0.35)
 const MUTED: Color = Color(0.75, 0.72, 0.8)
+const STAT_KEYS: Dictionary = {"vida": "STAT_VIDA", "fuerza": "STAT_FUERZA", "velocidad": "STAT_VELOCIDAD"}
 
 var _open_button: Button
 var _dim: ColorRect
@@ -28,7 +29,7 @@ func _ready() -> void:
 	_open_button.add_theme_font_size_override("font_size", 12)
 	_open_button.anchor_left = 1.0
 	_open_button.anchor_right = 1.0
-	_open_button.offset_left = -128
+	_open_button.offset_left = -136
 	_open_button.offset_right = -70
 	_open_button.offset_top = 8
 	_open_button.offset_bottom = 34
@@ -161,10 +162,46 @@ func refresh() -> void:
 	_footer.add_child(gold)
 
 
-## Lugar para el nivel de cuenta (lo llena el hito de niveles).
+## Nivel de cuenta: nivel y experiencia, puntos para repartir y un botón "+" por atributo.
 func _build_level() -> void:
-	pass
+	var sep := HSeparator.new()
+	_level_box.add_child(sep)
+	_level_box.add_child(_label(tr("BAG_LEVEL") % [Progress.level, Progress.xp, Progress.xp_to_next()], 13, Color(0.45, 0.8, 1.0)))
+	_level_box.add_child(_label(tr("BAG_POINTS") % Progress.points, 11, GOLD if Progress.points > 0 else MUTED))
+	var x: Dictionary = Progress.prog()["experiencia"]
+	for stat: String in ["vida", "fuerza", "velocidad"]:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		var n: int = int(Progress.spent[stat])
+		var bonus: String
+		match stat:
+			"vida": bonus = "+%d" % (n * int(x["vida_por_punto"]))
+			"fuerza": bonus = "+%d%%" % roundi(n * float(x["fuerza_por_punto"]) * 100.0)
+			_: bonus = "+%d%%" % roundi(n * float(x["velocidad_por_punto"]) * 100.0)
+		var l := _label(tr(STAT_KEYS[stat]) % [n, bonus], 11)
+		l.custom_minimum_size = Vector2(150, 0)
+		row.add_child(l)
+		var b := Button.new()
+		b.name = "Add_" + stat
+		b.text = "+"
+		b.custom_minimum_size = Vector2(34, 26)
+		b.disabled = not Progress.can_spend(stat)
+		b.pressed.connect(spend.bind(stat))
+		row.add_child(b)
+		_level_box.add_child(row)
 
+
+## Pone un punto en ese atributo.
+func spend(stat: String) -> void:
+	if Progress.spend(stat):
+		points_spent.emit()
+		refresh()
+
+
+## El botón "Bolsa" avisa cuando hay puntos para repartir.
+func update_badge() -> void:
+	_open_button.text = tr("BAG") + (" +%d" % Progress.points if Progress.points > 0 else "")
+	_open_button.add_theme_color_override("font_color", GOLD if Progress.points > 0 else Color.WHITE)
 
 func _item_card(it: Dictionary, slot_name: String) -> Control:
 	var row := HBoxContainer.new()

@@ -24,18 +24,22 @@ func _initialize() -> void:
 		if parts.size() > 3 and parts[3] == "abrir":
 			for ex: RoomExit in main.exits:
 				ex.open()
-		if parts.size() > 3 and parts[3] in ["bolsa", "anciano", "herrero", "brillo"]:
+		if parts.size() > 3 and parts[3] in ["bolsa", "anciano", "herrero", "brillo", "nivel"]:
 			# Una partida de ejemplo para ver los carteles con contenido.
 			Progress.banked = 240
 			Progress.mats = {"hueso": 7, "ala": 3, "gelatina": 5}
 			Progress.add_kill("skeleton")
 			Progress.items[0]["nivel"] = 4 if parts[3] == "brillo" else 2
 			Progress.add_item("espada_osea")
+			Progress.level = 3
+			Progress.points = 2
+			Progress.spent = {"vida": 2, "fuerza": 1, "velocidad": 0}
 			main.player.refresh_stats()
 			match parts[3]:
 				"bolsa": main.inventory.open()
 				"anciano": main.call("_open_elder")
 				"herrero": main.call("_open_smith")
+				"nivel": create_timer(0.72).timeout.connect(func() -> void: main.gain_xp(Progress.xp_to_next()))
 		await _wait(1.0)
 		var img2: Image = root.get_texture().get_image()
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out.get_base_dir()))

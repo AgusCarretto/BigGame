@@ -73,3 +73,10 @@ SMITH_MAX,%s: as good as it gets,%s: no se puede mejorar más
 SMITH_MISSING,You still need %s,Te faltan %s
 UPGRADED,Upgraded: %s!,¡Mejorado: %s!
 GOLD_N,%d gold,%d de oro
+LEVEL_SHORT,Lv %d,Nv %d
+LEVEL_UP,Level %d! You have %d points to spend in the Bag,¡Nivel %d! Tenés %d puntos para repartir en la Bolsa
+BAG_LEVEL,Level %d  ·  %d/%d XP,Nivel %d  ·  %d/%d XP
+BAG_POINTS,Points to spend: %d,Puntos para repartir: %d
+STAT_VIDA,Health %d (%s),Vida %d (%s)
+STAT_FUERZA,Strength %d (%s),Fuerza %d (%s)
+STAT_VELOCIDAD,Speed %d (%s),Velocidad %d (%s)
