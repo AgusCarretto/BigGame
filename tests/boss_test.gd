@@ -17,10 +17,14 @@ func _initialize() -> void:
 	_check_eq(boss.get_visual().scale, Vector2(2, 2), "es el doble de grande")
 
 	_section("aviso y golpe")
-	p.global_position = boss.global_position + Vector2(30, 0)
+	# El jugador aparece lejos y el jefe lo ve: puede haber elegido ya una embestida, que va en línea y pega más
+	# tarde. Este bloque prueba los golpes de cerca: se lo mantiene al lado hasta que empiece el aviso de uno.
+	var end: int = Time.get_ticks_msec() + 5000
+	while Time.get_ticks_msec() < end and not (boss.state == SkeletonBoss.State.WINDUP and boss.attack != SkeletonBoss.Attack.CHARGE):
+		p.global_position = boss.global_position + Vector2(30, 0)
+		await process_frame
 	p.reset_physics_interpolation()
 	var hp: int = p.get_health().hp
-	await _until(func() -> bool: return boss.state == SkeletonBoss.State.WINDUP, 3.0)
 	_check(boss.state == SkeletonBoss.State.WINDUP, "se prepara para pegar")
 	await _real(0.3)
 	_check(boss.progress() > 0.0 and boss.progress() < 1.0, "el aviso se va llenando (%.2f)" % boss.progress())
@@ -56,8 +60,10 @@ func _initialize() -> void:
 	_check(boss.raging(), "con menos de la mitad se enoja")
 
 	_section("victoria")
+	# El vaivén de arriba a veces deja al jugador sobre el portal (está 160 px debajo del jefe): al abrirse no cuenta.
 	boss.apply_hit(999999, boss.global_position + Vector2.LEFT, 0)
 	await _real(0.8)
+	_check_eq(main.room_id, "piso5", "sigue en el piso 5")
 	_check(main.room.get_node_or_null("Chest") != null, "deja un cofre")
 	_check(main.exits.any(func(x: RoomExit) -> bool: return x.kind == RoomExit.Kind.PORTAL and x.is_open), "se abre el portal")
 	_check(main.exits.all(func(x: RoomExit) -> bool: return x.kind != RoomExit.Kind.STAIRS), "no hay escalera (último piso)")
