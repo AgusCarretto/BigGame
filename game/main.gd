@@ -19,10 +19,12 @@ const ENEMY_SCENES: Dictionary = {
 	"B": preload("res://game/enemies/slime.tscn"),
 	"D": preload("res://game/enemies/dummy.tscn"),
 }
-const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime"}
+const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss"}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
+## Lo que trae el cofre del jefe la primera vez.
+const BOSS_PRIZE: String = "espada_osea"
 
 ## La sala actual (Room en la mazmorra, Village en la aldea; las dos responden lo mismo a Main).
 var room: Node2D
@@ -34,6 +36,7 @@ var hitboxes: HitboxDebug
 var exits: Array[RoomExit] = []
 ## Vida que se conserva entre pisos durante una bajada (0 = llena).
 var run_hp: int = 0
+var boss_bar: BossBar
 var _rooms: Array = []
 var _room_cfg: Dictionary
 var _alive_enemies: int = 0
@@ -96,6 +99,8 @@ func go_to(id: String) -> void:
 	# y en ese momento no se puede borrar la sala.
 	restart.call_deferred()
 	toast.reveal()
+	if bool(_room_cfg.get("jefe", false)):
+		toast.show_text(tr("BOSS_WARNING"), Color(1.0, 0.55, 0.5))
 	_music("aldea" if _room_cfg.get("tipo", "") == "aldea" else "mazmorra")
 	place_changed.emit(id)
 
@@ -195,14 +200,68 @@ func _connect_player() -> void:
 
 
 func _spawn(letter: String, pos: Vector2) -> Enemy:
-	var e: Enemy = ENEMY_SCENES[letter].instantiate()
+	var e: Enemy = SkeletonBoss.new() if letter == "J" else ENEMY_SCENES[letter].instantiate()
 	room.add_child(e)
 	e.global_position = pos
 	e.reset_physics_interpolation()
+	if e is SkeletonBoss:
+		_boss_setup(e)
 	if not e is Dummy:
 		_alive_enemies += 1
-		e.defeated.connect(_on_enemy_defeated.bind(letter, pos, room))
+		e.defeated.connect(_on_enemy_defeated.bind(letter, pos, room, e))
 	return e
+
+
+# --- Jefe ---
+
+## Barra de vida arriba y el golpe al piso sacude la cámara y levanta polvo.
+func _boss_setup(b: SkeletonBoss) -> void:
+	var bar := BossBar.new()
+	bar.name = "BossBar"
+	add_child(bar)
+	bar.bind(b)
+	boss_bar = bar
+	b.slammed.connect(func(at: Vector2, radius: float) -> void:
+		camera.shake(5.0, 0.4)
+		_sfx("hit", 0.55)
+		var dust := CPUParticles2D.new()
+		dust.position = at
+		dust.one_shot = true
+		dust.explosiveness = 0.9
+		dust.amount = 26
+		dust.lifetime = 0.6
+		dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE
+		dust.emission_sphere_radius = radius * 0.7
+		dust.scale_amount_min = 2.0
+		dust.scale_amount_max = 4.0
+		dust.gravity = Vector2(0, -20)
+		dust.initial_velocity_min = 10.0
+		dust.initial_velocity_max = 30.0
+		dust.spread = 180.0
+		dust.color = Color(0.7, 0.65, 0.6, 0.6)
+		dust.emitting = true
+		room.add_child(dust)
+		get_tree().create_timer(1.0).timeout.connect(dust.queue_free))
+
+
+## El cofre del jefe: la primera vez trae la espada ósea; después, oro.
+func _drop_chest(at: Vector2) -> void:
+	var has_sword: bool = Progress.items.any(func(it: Dictionary) -> bool: return it["id"] == BOSS_PRIZE)
+	var chest := Chest.new()
+	chest.name = "Chest"
+	chest.prize_icon = load(Progress.item_def(BOSS_PRIZE)["icono"]) if not has_sword else preload("res://assets/propio/pocion.png")
+	room.add_child(chest)
+	chest.global_position = at
+	chest.opened.connect(func() -> void:
+		_sfx("levelup")
+		if not has_sword:
+			Progress.add_item(BOSS_PRIZE)
+			toast.show_text(tr("GOT_ITEM") % InventoryPanel.item_title({"id": BOSS_PRIZE, "nivel": 0}), HUD_GOLD)
+		else:
+			Progress.potions = mini(Progress.potions + 2, int(Progress.econ()["pociones_max"]))
+			player.potions = Progress.potions
+			toast.show_text(tr("GOT_POTIONS"), HUD_GOLD)
+		_save())
 
 
 # --- Salidas de los pisos ---
@@ -350,7 +409,8 @@ func _after_trade() -> void:
 
 # --- Enemigos, oro, muerte ---
 
-func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D) -> void:
+func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D, who: Node2D = null) -> void:
+	var at: Vector2 = who.global_position if is_instance_valid(who) else pos
 	_sfx("bones")
 	if bool(_room_cfg.get("reaparecen", false)):
 		await get_tree().create_timer(float(_room_cfg.get("reaparecer_en", 3.0)), false).timeout
@@ -358,11 +418,13 @@ func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D) -> void:
 			_alive_enemies -= 1
 			_spawn(letter, pos)
 		return
-	_drop_gold(letter, pos)
+	_drop_gold(letter, at)
+	if letter == "J":
+		_drop_chest(at)
 	if ENEMY_IDS.has(letter) and Progress.floor_number > 0:
 		Progress.add_kill(ENEMY_IDS[letter])
 		gain_xp(Progress.xp_for(ENEMY_IDS[letter], Progress.floor_number))
-		_drop_material(Progress.material_drop(ENEMY_IDS[letter]), pos)
+		_drop_material(Progress.material_drop(ENEMY_IDS[letter]), at)
 	_alive_enemies -= 1
 	if _alive_enemies <= 0 and not _ended and Progress.floor_number > 0:
 		room_cleared.emit()

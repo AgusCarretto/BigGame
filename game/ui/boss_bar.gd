@@ -1,0 +1,75 @@
+class_name BossBar
+extends CanvasLayer
+## Barra de vida del jefe arriba al centro: nombre, relleno rojo con franja clara que baja de a poco y marco dorado.
+## Aparece con un fundido al empezar la pelea y se va al vencerlo.
+
+const SIZE: Vector2 = Vector2(260, 8)
+const FILL: Color = Color(0.78, 0.16, 0.22)
+const RAGE: Color = Color(1.0, 0.35, 0.15)
+const TRAIL: Color = Color(1.0, 0.85, 0.75)
+const BACK: Color = Color(0.12, 0.08, 0.14, 0.9)
+const FRAME: Color = Color(0.79, 0.66, 0.42)
+
+var boss: SkeletonBoss
+var _shown: float = 1.0
+var _trail: float = 1.0
+var _alpha: float = 0.0
+var _gone: bool = false
+var _draw: Control
+var _name: Label
+
+
+func _ready() -> void:
+	layer = 5
+	_draw = Control.new()
+	_draw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_draw.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_draw.draw.connect(_on_draw)
+	add_child(_draw)
+	_name = Label.new()
+	_name.text = tr("BOSS_NAME")
+	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_name.add_theme_font_size_override("font_size", 12)
+	_name.add_theme_color_override("font_color", Color(1.0, 0.9, 0.8))
+	_name.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.1))
+	_name.add_theme_constant_override("outline_size", 4)
+	_name.anchor_left = 0.5
+	_name.anchor_right = 0.5
+	_name.offset_left = -SIZE.x / 2.0
+	_name.offset_right = SIZE.x / 2.0
+	_name.offset_top = 6
+	add_child(_name)
+
+
+func bind(b: SkeletonBoss) -> void:
+	boss = b
+	boss.defeated.connect(func() -> void: _gone = true)
+
+
+func fraction() -> float:
+	return _shown
+
+
+func _process(delta: float) -> void:
+	if boss and is_instance_valid(boss):
+		_shown = float(boss.get_health().hp) / maxi(1, boss.get_health().max_hp)
+	elif not _gone:
+		_gone = true
+	_trail = _shown if _trail < _shown else move_toward(_trail, _shown, 0.5 * delta)
+	_alpha = move_toward(_alpha, 0.0 if _gone else 1.0, delta * (1.5 if _gone else 3.0))
+	_name.modulate.a = _alpha
+	_draw.queue_redraw()
+	if _gone and _alpha <= 0.0:
+		queue_free()
+
+
+func _on_draw() -> void:
+	var w: float = _draw.size.x
+	var r := Rect2(Vector2((w - SIZE.x) / 2.0, 26), SIZE)
+	var a: float = _alpha
+	_draw.draw_rect(r.grow(2), Color(FRAME, a))
+	_draw.draw_rect(r.grow(1), Color(BACK, a * BACK.a))
+	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _trail, r.size.y)), Color(TRAIL, a))
+	var fill: Color = RAGE if boss and is_instance_valid(boss) and boss.raging() else FILL
+	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _shown, r.size.y)), Color(fill, a))
+	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _shown, 2)), Color(1, 1, 1, 0.25 * a))

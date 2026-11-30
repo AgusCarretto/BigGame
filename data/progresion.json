@@ -71,6 +71,12 @@
 			"nombre": "MS_FLOOR",
 			"piso": 4,
 			"premio": 60
+		},
+		{
+			"id": "jefe",
+			"nombre": "MS_BOSS",
+			"jefe": "boss",
+			"premio": 150
 		}
 	],
 	"objetos": {

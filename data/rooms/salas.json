@@ -1,11 +1,57 @@
 {
 	"_comentario": "Lugares del juego. aldea: plano de la aldea. Pisos: plano con # pared, . piso, T antorcha, P columna, S jugador, X escalera (se abre al limpiar), O portal a la aldea; enemigos E esqueleto, M murciélago, B baba, D muñeco. reaparecen: los enemigos vuelven al rato de morir (sala de pruebas, que no da oro).",
 	"salas": [
-		{ "id": "aldea", "tipo": "aldea", "plano": "res://data/rooms/aldea.txt", "receta": "res://data/rooms/recetas/aldea.json", "piso": 0 },
-		{ "id": "piso1", "plano": "res://data/rooms/piso1.txt", "receta": "res://data/rooms/recetas/mazmorra.json", "semilla": 101, "piso": 1 },
-		{ "id": "piso2", "plano": "res://data/rooms/piso2.txt", "receta": "res://data/rooms/recetas/mazmorra.json", "semilla": 202, "piso": 2 },
-		{ "id": "piso3", "plano": "res://data/rooms/piso3.txt", "receta": "res://data/rooms/recetas/mazmorra.json", "semilla": 303, "piso": 3 },
-		{ "id": "piso4", "plano": "res://data/rooms/piso4.txt", "receta": "res://data/rooms/recetas/mazmorra.json", "semilla": 404, "piso": 4 },
-		{ "id": "pruebas", "plano": "res://data/rooms/pruebas.txt", "receta": "res://data/rooms/recetas/mazmorra.json", "semilla": 42, "reaparecen": true, "reaparecer_en": 3.0, "piso": -1 }
+		{
+			"id": "aldea",
+			"tipo": "aldea",
+			"plano": "res://data/rooms/aldea.txt",
+			"receta": "res://data/rooms/recetas/aldea.json",
+			"piso": 0
+		},
+		{
+			"id": "piso1",
+			"plano": "res://data/rooms/piso1.txt",
+			"receta": "res://data/rooms/recetas/mazmorra.json",
+			"semilla": 101,
+			"piso": 1
+		},
+		{
+			"id": "piso2",
+			"plano": "res://data/rooms/piso2.txt",
+			"receta": "res://data/rooms/recetas/mazmorra.json",
+			"semilla": 202,
+			"piso": 2
+		},
+		{
+			"id": "piso3",
+			"plano": "res://data/rooms/piso3.txt",
+			"receta": "res://data/rooms/recetas/mazmorra.json",
+			"semilla": 303,
+			"piso": 3
+		},
+		{
+			"id": "piso4",
+			"plano": "res://data/rooms/piso4.txt",
+			"receta": "res://data/rooms/recetas/mazmorra.json",
+			"semilla": 404,
+			"piso": 4
+		},
+		{
+			"id": "piso5",
+			"plano": "res://data/rooms/piso5.txt",
+			"receta": "res://data/rooms/recetas/mazmorra.json",
+			"semilla": 505,
+			"piso": 5,
+			"jefe": true
+		},
+		{
+			"id": "pruebas",
+			"plano": "res://data/rooms/pruebas.txt",
+			"receta": "res://data/rooms/recetas/mazmorra.json",
+			"semilla": 42,
+			"reaparecen": true,
+			"reaparecer_en": 3,
+			"piso": -1
+		}
 	]
 }

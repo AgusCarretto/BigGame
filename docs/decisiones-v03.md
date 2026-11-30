@@ -96,3 +96,25 @@ Trabajo autónomo desde el 2026-11-30. Cada decisión dice qué elegí y por qu�
     - suena una campana (Kenney Impact, CC0);
     - cartel "¡Nivel N! Tenés X puntos para repartir en la Bolsa";
     - la vida se llena.
+## v0.3, hito 5: mini-jefe en el piso 5
+
+27. **El Rey Esqueleto:**
+    - Es el esqueleto del generador al doble de tamaño. El doble entero mantiene el pixel nítido; 1,5× deformaba los píxeles. Tiene un tono lila apenas frío para distinguirlo.
+    - 900 de vida, casi no retrocede al recibir golpes.
+    - Está solo en una sala grande con 4 columnas y antorchas.
+    - Al entrar al piso aparece el aviso "El Rey Esqueleto te espera…".
+28. **Tres ataques**, cada uno con un aviso rojo en el piso que se va llenando hasta el golpe, más el cuerpo teñido de rojo:
+    - **Tajo amplio:** abanico de 150° delante. Aviso de 0,8 s, daño 22.
+    - **Golpe al piso:** círculo alrededor. Aviso de 1,05 s, daño 28; sacude la cámara y levanta polvo.
+    - **Embestida:** franja hacia el jugador. Aviso de 0,85 s; mientras avisa sigue apuntando, pero cada vez más lento, así que se puede esquivar de costado. Después corre por la franja, daño 20.
+    - No repite el mismo ataque tres veces seguidas.
+    - Con menos de la mitad de vida se enoja: avisa y se mueve un 30% más rápido, y su barra se pone naranja.
+    - Todos los números están en `data/enemies.json` (`boss`).
+29. **Barra de vida del jefe:** arriba al centro, con su nombre, franja clara que baja de a poco y marco dorado. Aparece con fundido y se va al vencerlo.
+30. **Cofre:**
+    - Al vencerlo cae un cofre con rebote y brillo. Al tocarlo se abre, sale la espada ósea flotando con chispas y aparece el cartel "¡Conseguiste: Espada ósea! Ponétela desde la Bolsa".
+    - **Espada ósea:** daño +10, +5 por nivel, con brillo violeta propio.
+    - Las veces siguientes el cofre trae 2 pociones, para que no se dupliquen espadas.
+31. **Premios por vencerlo:** oro 80–120, 150 de experiencia y la hazaña "Vencer al Rey Esqueleto" (+150 con el anciano).
+32. **Pisos:** ahora son 5. El piso 4 tiene escalera al 5, y el 5 solo tiene el portal de vuelta.
+33. **Arreglo de paso:** las monedas y materiales caían donde el enemigo había aparecido y no donde murió. Ahora caen donde muere.

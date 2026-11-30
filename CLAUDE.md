@@ -136,6 +136,16 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - `Progress` (estático, sección `partida` de Save) guarda el oro, las pociones y el piso más hondo; el oro de la bajada se suma al volver por el portal y se pierde al morir, junto con el 25% del guardado. Los valores están en `data/economia.json`.
   - Monedas (`game/loot/coin.gd`) con imán; salidas (`game/world/exits.gd`: escalera y portal) que se abren al limpiar el piso; tienda (`ShopPanel`), descanso en la casa y avisos (`Toast`).
   - La prueba de humo del ciclo entero es `tests/cycle_test.gd`.
+- **v0.2.1 y v0.3, progresión (2026-11-30):** decisiones en `docs/decisiones-v03.md`, resumen y cómo seguir en `docs/resumen-noche.md`.
+  - **Hecho:**
+    - carteles en la aldea, música propia (`tools/arte/musica.js`) y bajada desde el último portal (`ChoicePanel`);
+    - materiales y anciano;
+    - inventario (`InventoryPanel`, arma y armadura);
+    - herrería (mejoras +1..+5, brillo del arma en el shader);
+    - nivel de cuenta (`LevelUpFx`);
+    - mini-jefe en el piso 5 (`SkeletonBoss`, letra J, `BossBar`, `Chest`).
+  - **Balance:** en `data/progresion.json`.
+  - **Falta:** el hito 6, creación de personaje; hay notas en `docs/resumen-noche.md`.
 - **Después:** lo que diga la prueba en el celu (`docs/resumen-noche.md`). Pantalla de inicio, intro y tutorial quedan para el final.
 
 ## Pendiente de decidir

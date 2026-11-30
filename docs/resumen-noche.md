@@ -1,44 +1,109 @@
-# Resumen de la noche (v0.2, ciclo completo mínimo)
+# Resumen: v0.2.1 y v0.3 (progresión)
 
-Publicado en https://aguscarretto.itch.io/biggame (canal `html5`, versión 0.2.0). Spec en [superpowers/specs/2026-11-30-v02-ciclo-design.md](superpowers/specs/2026-11-30-v02-ciclo-design.md). Las decisiones que tomé están en [decisiones-ciclo1.md](decisiones-ciclo1.md). Capturas en [capturas-v02/](capturas-v02/).
+Publicado en https://aguscarretto.itch.io/biggame (canal `html5`, versión 0.3.5). Las decisiones que tomé sin consultarte (33) están en [decisiones-v03.md](decisiones-v03.md). Las capturas, en [capturas-v03/](capturas-v03/). El resumen anterior de v0.2 está en el historial de git.
 
 ## Qué quedó hecho
 
-- **Oro y botín:**
-  - los enemigos sueltan monedas que saltan, giran y un imán suave las trae al acercarte;
-  - hay más oro en pisos hondos;
-  - el HUD muestra el oro guardado (dorado), el de la bajada (`+N` en verde) y el lugar.
-- **Aldea** con arte OGA-BY de LPC Revised y luz de día cálida:
-  - pasto con matas, plaza empedrada con cordón y fuente;
-  - faroles, árboles con sombra y polen en el aire;
-  - casa del protagonista y tienda, con techo de tejas, fachada de ladrillo, ventanas iluminadas y sombra.
-- **Casa:** acercarse a la puerta cura toda la vida.
-- **Tienda:** la tendera de la plaza vende pociones a 20 de oro (máximo 6).
-- **Bajada:**
-  - la entrada de piedra de la plaza lleva al piso 1;
-  - hay 4 pisos con la receta de la mazmorra, cada uno con su semilla, y cada vez más enemigos (3, 4, 5 y 7, mezclando esqueletos, murciélagos y babas);
-  - al limpiar un piso se abren la escalera para bajar y el portal de runas para volver (en el piso 4, solo el portal);
-  - la vida se conserva entre pisos.
-- **Volver vivo:** se guarda todo el oro de la bajada.
-- **Morir:** se pierde el oro de la bajada y el 25% del guardado; el cartel dice cuánto, y se vuelve a la aldea con la vida llena.
-- **Guardado:** oro, pociones y piso más hondo, entre partidas.
-- **Menú de debug:** Aldea, Piso 1 a 4, Sala de pruebas, áreas de golpe y contador del muñeco.
-- **Tests:** 17, todos verdes. Entre ellos, `tests/cycle_test.gd` es la **prueba de humo del recorrido completo:** aldea → 4 pisos limpiando y juntando oro → portal → tienda → casa → morir → guardado (40 checks).
+### v0.2.1: los 5 pendientes de v0.2
+
+- **Carteles:** cada lugar de la aldea tiene un cartel flotante ("Casa: descansar", "Pociones", "Mazmorra", "Coleccionista", "Herrería").
+- **Escalera de los pisos:** redibujada, con marco de piedra y escalones que se angostan y oscurecen.
+- **Música propia,** compuesta y sintetizada por código (`tools/arte/musica.js`):
+  - aldea tranquila;
+  - mazmorra oscura.
+
+  Las dos son loops exactos.
+- **Tienda:** dice cuánto oro falta ("Te faltan 12 de oro").
+- **Bajada:** si ya volviste por un portal, la entrada te deja elegir entre el piso 1 y el siguiente al del último portal.
+
+### v0.3: 5 de los 6 hitos
+
+1. **Materiales y anciano:**
+   - Los enemigos sueltan huesos, alas y gelatina, que trae el mismo imán que a las monedas.
+   - El anciano coleccionista de la plaza los compra y paga hazañas: primer esqueleto, 10 murciélagos, 10 babas, 25 esqueletos, llegar a los pisos 2 y 4 y vencer al jefe.
+2. **Inventario y equipo:**
+   - Botón "Bolsa" con ranuras de arma y armadura, objetos con sus números, materiales, pociones y oro. Tocar un objeto lo equipa.
+   - El daño del arma se suma a cada tajo; la defensa de la armadura se resta a cada golpe.
+3. **Herrero:**
+   - Herrería nueva con luz de fragua, humo, yunque y el herrero.
+   - Mejora arma y armadura de +1 a +5 con oro y materiales, y dice qué falta.
+   - La espada mejorada toma un tinte dorado que late y un destello que la recorre, y el jugador lleva una luz suave.
+4. **Nivel de cuenta:**
+   - Experiencia por enemigo vencido y barra celeste en el HUD.
+   - Cada nivel da 2 puntos para vida, fuerza o velocidad, que se reparten en la Bolsa.
+   - Al subir hay festejo: columna de luz, anillos, chispas, campana, cartel y vida llena.
+5. **Mini-jefe en el piso 5:** el Rey Esqueleto.
+   - Es el doble de grande y tiene barra de vida propia arriba.
+   - Tres ataques con aviso rojo en el piso: tajo amplio, golpe al piso y embestida.
+   - Se enoja con poca vida.
+   - Al vencerlo suelta un cofre con la espada ósea.
+
+**Tests:** 21, todos verdes en la última corrida completa. `tests/cycle_test.gd` recorre el juego entero en 64 checks:
+- aldea;
+- 5 pisos, con el jefe y su cofre en el 5;
+- portal;
+- anciano;
+- herrero;
+- tienda;
+- casa;
+- morir;
+- guardado.
 
 ## Qué no quedó o quedó a medias
 
-- **Probado en un celular real:** no. Solo con los tests headless y las capturas en la PC.
-- **Interacción:** se activa al pisar la zona (puerta, tendera, entrada). No hay botón "hablar" ni carteles de "tocá para…".
-- **Escalera de los pisos:** es un hueco con escalones dibujado por código. Funciona, pero es lo más flojo de lo visual.
-- **Música:** todavía no hay. Los sonidos nuevos (monedas, portal, tienda, compra, escalera) son Kenney CC0.
-- **Tienda:** el texto "No te alcanza el oro" aparece aunque no hayas juntado nada todavía.
-- **Fuera de este ciclo, como dice el spec:** el GDD dice que se baja "desde el último portal"; por ahora la entrada siempre lleva al piso 1.
+- **Hito 6, creación de personaje: no lo empecé.** Abajo hay notas para hacerlo.
+- **Probado en un celular real:** no. Solo con tests y capturas en la PC.
+- **Armadura:** mejorarla no cambia la ropa del personaje; solo el número.
+- **Brillo de la espada:** con el personaje quieto se nota poco, porque casi no se ve la hoja. En los tajos sí se ve.
+- **Tests inestables:**
+  - Una vez falló un test en la suite completa y no se repitió; no llegué a ver cuál fue.
+  - Correr `run_tests.ps1` varias veces seguidas dentro del mismo comando a veces se cuelga. Correrlo una vez con `-All` anda bien.
+- **Herramienta de capturas:** `tools/screenshot.gd`, con los modos de ejemplo (`bolsa`, `anciano`, `herrero`, `brillo`, `nivel`), guarda en la partida local. En esta PC la partida quedó con objetos de prueba, por ejemplo dos espadas óseas. En el celu no pasa.
 
 ## Qué probar primero en el celu
 
-1. **El ciclo entero:** bajá por la entrada de la plaza, limpiá el piso 1, juntá las monedas (¿se siente bien el imán?) y fijate que se abran la escalera y el portal.
-2. **Volver por el portal:** el oro tiene que pasar de verde a dorado y aparecer el aviso "+N de oro guardado".
-3. **Comprar una poción** a la tendera y **descansar** en la casa después de un piso.
-4. **Morir en el piso 3 o 4:** fijate si la pérdida de oro se siente justa o demasiado dura.
-5. **La aldea en pantalla chica:** que la casa, la tienda y la entrada se lean, y que el aviso de arriba no tape nada.
-6. **Fluidez al cambiar de lugar:** el negro corto al entrar a cada piso o a la aldea.
+1. **La aldea:** música, carteles, la herrería con su humo y el anciano. ¿Se lee todo en pantalla chica?
+2. **Una bajada:**
+   - ¿se ven y se juntan bien los materiales?
+   - ¿la barra de experiencia y el festejo al subir de nivel se sienten bien?
+3. **Volver y gastar:** vender al anciano y cobrar hazañas, mejorar la espada con el herrero (¿se nota el brillo en los tajos?) y repartir puntos en la Bolsa.
+4. **El Rey Esqueleto (piso 5, o desde Menú → 5):**
+   - ¿los avisos se entienden a tiempo y se pueden esquivar con el dash?
+   - ¿es demasiado difícil o demasiado fácil?
+5. **La Bolsa en el celu:** ¿los botones son cómodos para el dedo?
+
+## Para seguir en la otra PC
+
+1. `git clone https://github.com/AgusCarretto/BigGame` y abrir con **Godot 4.7.2**. La primera vez importa todo solo.
+   - `tools/find_godot.ps1` busca el ejecutable de Godot. Si en esa PC está en otro lado, hay que ajustarlo.
+2. **`assets_src/` no está en GitHub:**
+   - **Para jugar, testear y publicar no hace falta:** todo lo importado está en `assets/`.
+   - **Para importar arte LPC nuevo sí hace falta,** por ejemplo para la creación de personaje, que necesita piezas nuevas del generador. Copiá `assets_src/` de esta PC o volvé a bajar las fuentes.
+   - `importar.js` además lee algunos sonidos de `../pozo-profundo`.
+3. **Comandos:**
+   - **Tests:** `powershell -File tools/run_tests.ps1 -All`
+   - **Arte propio:** se regenera con `node tools/arte/propio.js`, `node tools/arte/iconos.js` y `node tools/arte/musica.js`.
+   - **Publicar:** instalar butler, hacer `butler login` una vez y después `powershell -File tools/publish_itch.ps1`.
+4. **Dónde está cada cosa:**
+   - **Balance:**
+     - `data/progresion.json`: materiales, hazañas, objetos, herrería y experiencia;
+     - `data/enemies.json`: incluye al jefe (`boss`);
+     - `data/economia.json`: precios, oro y pisos.
+   - **Textos:** `i18n/textos.csv`.
+   - **Lógica de la partida:** `game/progress.gd`.
+
+## Próximo paso: hito 6, creación de personaje
+
+Lo que pediste: al empezar una partida nueva, elegir chico o chica, nombre, y color de piel, pelo y ropa con el shader de paleta, solo con piezas OGA-BY o CC0. Lo que ya está y cómo lo encararía:
+
+- **Piezas:** las aptas ya están revisadas en `tools/arte/registry.js`, grupo `protagonista`: cabezas de hombre y mujer, peinados, ropa y pantalones o faldas. Habría que sumar a `data/art/seleccion.json` un personaje `chica` igual al `chico`, con las mismas animaciones de combate. Eso necesita `assets_src/`.
+- **Colores:** el shader `game/character/palette_flash.gdshader` ya cambia rampas de 6 tonos por capa (`ramp_from` → `ramp_to`).
+  - Para elegir colores, guardaría en la partida qué rampa usar en piel, pelo y ropa.
+  - `CharacterVisual` las aplicaría al armar al jugador.
+  - Las rampas posibles salen de `assets_src/lpc/generator/palette_definitions`.
+- **Pantalla:** al no haber partida guardada, antes de la aldea:
+  - chico o chica;
+  - campo de nombre (en la web, el teclado del celu necesita `core/web_text_dialog.gd`, que ya existe);
+  - 3 filas de muestras de color;
+  - el personaje girando en el medio.
+- **Guardado:** nombre, cuerpo y colores en la sección `partida`. El nombre podría aparecer en el HUD o en el cartel de muerte.

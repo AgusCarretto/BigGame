@@ -80,3 +80,8 @@ BAG_POINTS,Points to spend: %d,Puntos para repartir: %d
 STAT_VIDA,Health %d (%s),Vida %d (%s)
 STAT_FUERZA,Strength %d (%s),Fuerza %d (%s)
 STAT_VELOCIDAD,Speed %d (%s),Velocidad %d (%s)
+BOSS_NAME,The Skeleton King,El Rey Esqueleto
+GOT_ITEM,You got: %s! Wear it from the Bag,¡Conseguiste: %s! Ponétela desde la Bolsa
+GOT_POTIONS,The chest had 2 potions,El cofre tenía 2 pociones
+MS_BOSS,Defeat the Skeleton King,Vencer al Rey Esqueleto
+BOSS_WARNING,The Skeleton King awaits…,El Rey Esqueleto te espera…

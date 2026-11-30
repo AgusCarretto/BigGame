@@ -1,0 +1,93 @@
+class_name Chest
+extends Area2D
+## Cofre que deja el jefe: cae con un rebote y un brillo. Al tocarlo se abre, sale el premio flotando hacia arriba
+## con destellos y avisa `opened`. Una sola vez.
+
+signal opened
+
+const TEXTURE: Texture2D = preload("res://assets/propio/cofre.png")
+const PLAYER_LAYER: int = 2
+
+## Ícono de lo que hay adentro (sube al abrirlo).
+var prize_icon: Texture2D
+var is_open: bool = false
+var _sprite: Sprite2D
+var _light: PointLight2D
+
+
+func _ready() -> void:
+	collision_layer = 0
+	collision_mask = PLAYER_LAYER
+	monitorable = false
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(30, 20)
+	shape.shape = rect
+	shape.position = Vector2(0, -6)
+	add_child(shape)
+	var sh := GroundShadow.new()
+	sh.size = Vector2(26, 7)
+	sh.alpha = 0.4
+	add_child(sh)
+	_sprite = Sprite2D.new()
+	_sprite.texture = TEXTURE
+	_sprite.hframes = 2
+	_sprite.position = Vector2(0, -10)
+	add_child(_sprite)
+	_light = PointLight2D.new()
+	var grad := Gradient.new()
+	grad.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 64
+	tex.height = 64
+	_light.texture = tex
+	_light.color = Color(1.0, 0.85, 0.4)
+	_light.energy = 0.7
+	_light.position = Vector2(0, -10)
+	add_child(_light)
+	# Cae desde arriba con un rebote.
+	_sprite.position.y = -50.0
+	var t := create_tween()
+	t.tween_property(_sprite, "position:y", -10.0, 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	t.tween_property(_sprite, "position:y", -16.0, 0.12).set_ease(Tween.EASE_OUT)
+	t.tween_property(_sprite, "position:y", -10.0, 0.12).set_ease(Tween.EASE_IN)
+	body_entered.connect(func(b: Node) -> void:
+		if b is Player:
+			open())
+
+
+func open() -> void:
+	if is_open:
+		return
+	is_open = true
+	_sprite.frame = 1
+	_light.energy = 1.3
+	var sparks := CPUParticles2D.new()
+	sparks.position = Vector2(0, -14)
+	sparks.one_shot = true
+	sparks.explosiveness = 0.8
+	sparks.amount = 20
+	sparks.lifetime = 0.8
+	sparks.direction = Vector2.UP
+	sparks.spread = 50.0
+	sparks.gravity = Vector2(0, 60)
+	sparks.initial_velocity_min = 30.0
+	sparks.initial_velocity_max = 80.0
+	sparks.color = Color(1.0, 0.9, 0.5)
+	sparks.emitting = true
+	add_child(sparks)
+	if prize_icon:
+		var prize := Sprite2D.new()
+		prize.texture = prize_icon
+		prize.position = Vector2(0, -16)
+		prize.z_index = 20
+		add_child(prize)
+		var t := create_tween()
+		t.tween_property(prize, "position:y", -48.0, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+		t.tween_interval(0.9)
+		t.tween_property(prize, "modulate:a", 0.0, 0.4)
+	opened.emit()

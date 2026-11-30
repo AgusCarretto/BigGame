@@ -1,7 +1,7 @@
 extends "res://tests/test_base.gd"
 ## @lento
-## Prueba de humo del ciclo completo, como lo jugaría alguien: aldea → entrada → pisos 1 a 4 (limpiar, juntar el
-## oro, bajar por la escalera) → portal a la aldea (el oro queda) → comprar una poción → descansar → bajar y
+## Prueba de humo del ciclo completo, como lo jugaría alguien: aldea → entrada → pisos 1 a 5 (limpiar, juntar el
+## oro, bajar por la escalera; en el 5, el jefe y su cofre) → portal a la aldea (el oro queda) → comprar una poción → descansar → bajar y
 ## morir (se pierde el oro de la bajada y una parte del guardado) → guardado.
 
 var main: Main
@@ -21,25 +21,38 @@ func _initialize() -> void:
 	await _walk_to(main.room.get_node("DungeonEntrance").global_position)
 	_check_eq(main.room_id, "piso1", "la entrada lleva al piso 1")
 	var counts: Array[int] = []
-	for f in range(1, 5):
+	for f in range(1, 6):
 		_check_eq(main.room_id, "piso%d" % f, "piso %d" % f)
 		var enemies: Array = get_nodes_in_group(&"enemies")
 		counts.append(enemies.size())
 		var gold_before: int = Progress.run_gold
+		if f == 5:
+			_check(enemies.size() == 1 and enemies[0] is SkeletonBoss, "piso 5: el jefe solo")
+			_check(is_instance_valid(main.boss_bar), "con su barra de vida arriba")
+			(enemies[0] as Enemy).apply_hit(100, (enemies[0] as Enemy).global_position + Vector2.LEFT, 0)
+			await _real(0.1)
+			_check(main.boss_bar.fraction() < 1.0, "la barra baja al pegarle")
 		for e: Enemy in enemies:
 			e.apply_hit(999999, e.global_position, 0)
 		await _real(0.6)
 		_check(main.exits.all(func(x: RoomExit) -> bool: return x.is_open), "piso %d: al limpiarlo se abren las salidas" % f)
 		await _collect_coins()
 		_check(Progress.run_gold > gold_before, "piso %d: se junta oro (%d)" % [f, Progress.run_gold])
+		if f == 5:
+			var chest: Chest = main.room.get_node_or_null("Chest")
+			_check(chest != null, "el jefe deja un cofre")
+			if chest:
+				await _walk_to(chest.global_position)
+				_check(chest.is_open, "el cofre se abre al tocarlo")
+			_check(Progress.items.any(func(it: Dictionary) -> bool: return it["id"] == "espada_osea"), "trae la espada ósea")
 		var stairs: Array = main.exits.filter(func(x: RoomExit) -> bool: return x.kind == RoomExit.Kind.STAIRS)
-		if f < 4:
+		if f < 5:
 			_check_eq(stairs.size(), 1, "piso %d: hay escalera" % f)
 			await _walk_to(stairs[0].global_position)
 		else:
 			_check_eq(stairs.size(), 0, "el último piso no tiene escalera")
 	_check(counts[3] > counts[0], "los enemigos aumentan (%s)" % [counts])
-	_check_eq(Progress.deepest, 4, "piso más hondo: 4")
+	_check_eq(Progress.deepest, 5, "piso más hondo: 5")
 
 	_section("volver vivo")
 	var run: int = Progress.run_gold
@@ -100,7 +113,7 @@ func _initialize() -> void:
 	await _walk_to(main.room.get_node("DungeonEntrance").global_position)
 	_check(main.choice.is_open(), "con un portal usado, la entrada pregunta desde dónde")
 	_check_eq(main.choice.option_texts().size(), 2, "piso 1 o el del último portal")
-	_check(main.choice.option_texts()[1].contains("4"), "el último portal es el del piso 4")
+	_check(main.choice.option_texts()[1].contains("5"), "el último portal es el del piso 5")
 	main.choice.press(0)
 	await _real(0.3)
 	_check_eq(main.room_id, "piso1", "vuelve a bajar")
@@ -120,7 +133,7 @@ func _initialize() -> void:
 
 	_section("guardado")
 	var d: Dictionary = Progress.to_dict()
-	_check(d["oro"] == Progress.banked and d["pociones"] == Progress.potions and d["piso_max"] == 4, "oro, pociones y piso más hondo")
+	_check(d["oro"] == Progress.banked and d["pociones"] == Progress.potions and d["piso_max"] == 5, "oro, pociones y piso más hondo")
 	main.queue_free()
 	await process_frame
 	_finish()
