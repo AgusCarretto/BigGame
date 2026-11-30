@@ -37,6 +37,16 @@ func _ready() -> void:
 	_layout()
 
 
+## Lo que ocupa cada botón en pantalla (acción -> Rect2), para que nada se les encime.
+func button_rects() -> Dictionary:
+	var out: Dictionary = {}
+	for action: StringName in _buttons:
+		var b: TouchScreenButton = _buttons[action]
+		var r: float = (b.shape as CircleShape2D).radius
+		out[action] = Rect2(b.position - Vector2(r, r), Vector2(r, r) * 2.0)
+	return out
+
+
 func attack_button_center() -> Vector2:
 	return _buttons[&"attack"].position
 
@@ -106,7 +116,7 @@ func _on_draw() -> void:
 			&"item":
 				n.draw_texture_rect(POTION_ICON, Rect2(c - Vector2(16, 16), Vector2(32, 32)), false, Color(1, 1, 1, 0.9 if player == null or player.potions > 0 else 0.3))
 				if player:
-					n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.potions), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+					n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.potions), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color.WHITE)
 
 
 func _draw_sword(n: Node2D, c: Vector2) -> void:

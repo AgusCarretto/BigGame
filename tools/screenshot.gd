@@ -86,6 +86,9 @@ func _initialize() -> void:
 		print("captura: ", out)
 		quit()
 		return
+	# Combate y norte: en el piso 1 (el juego arranca en la aldea, donde no hay enemigos).
+	main.go_to("piso1")
+	await _wait(0.6)
 	var player: Player = main.player
 	var enemies: Array[Node] = get_nodes_in_group(&"enemies")
 	var a: Node2D = enemies[0]

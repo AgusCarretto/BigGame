@@ -58,6 +58,22 @@ func _initialize() -> void:
 	settings.reduce_effects = false
 	await _real(0.3)
 	_check(CharacterVisual.flash_enabled, "destello de vuelta")
+
+	_section("números de daño sin amontonarse")
+	await _real(0.7)
+	_check_eq(fx.live_numbers(), 0, "los números anteriores ya se fueron")
+	fx.number(target, "12", HitFx.ENEMY_DAMAGE)
+	fx.number(target, "12", HitFx.ENEMY_DAMAGE)
+	_check_eq(fx.live_numbers(), 1, "dos golpes seguidos al mismo blanco: un solo número")
+	var merged: Label = fx.get_children().filter(func(n: Node) -> bool: return n is Label and not n.is_queued_for_deletion())[-1]
+	_check_eq(merged.text, "24", "que suma los dos")
+	var others: Array[Node2D] = []
+	for i: int in 10:
+		var o := Node2D.new()
+		world.add_child(o)
+		others.append(o)
+		fx.number(o, "5", HitFx.ENEMY_DAMAGE)
+	_check_eq(fx.live_numbers(), HitFx.MAX_NUMBERS, "con muchos enemigos, como mucho %d a la vez" % HitFx.MAX_NUMBERS)
 	world.queue_free()
 	await process_frame
 	_finish()

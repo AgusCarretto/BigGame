@@ -26,7 +26,7 @@ func _ready() -> void:
 	_open_button = Button.new()
 	_open_button.name = "BagButton"
 	_open_button.text = tr("BAG")
-	_open_button.add_theme_font_size_override("font_size", 12)
+	_open_button.add_theme_font_size_override("font_size", UiText.SIZE)
 	_open_button.anchor_left = 1.0
 	_open_button.anchor_right = 1.0
 	_open_button.offset_left = -136
@@ -34,6 +34,7 @@ func _ready() -> void:
 	_open_button.offset_top = 8
 	_open_button.offset_bottom = 34
 	_open_button.pressed.connect(open)
+	_open_button.add_to_group(&"top_buttons")
 	add_child(_open_button)
 	_dim = ColorRect.new()
 	_dim.color = Color(0.05, 0.02, 0.08, 0.6)
@@ -52,7 +53,7 @@ func _ready() -> void:
 	panel.add_child(root)
 	var top := HBoxContainer.new()
 	root.add_child(top)
-	var title := _label(tr("BAG_TITLE"), 18, GOLD)
+	var title := _label(tr("BAG_TITLE"), UiText.SIZE, GOLD)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title)
 	var close_b := Button.new()
@@ -69,7 +70,7 @@ func _ready() -> void:
 	left.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	left.add_theme_constant_override("separation", 4)
 	cols.add_child(left)
-	left.add_child(_label(tr("BAG_EQUIPPED"), 12, MUTED))
+	left.add_child(_label(tr("BAG_EQUIPPED"), UiText.SIZE, MUTED))
 	_equipped_box = VBoxContainer.new()
 	_equipped_box.add_theme_constant_override("separation", 4)
 	left.add_child(_equipped_box)
@@ -80,8 +81,8 @@ func _ready() -> void:
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 4)
 	cols.add_child(right)
-	right.add_child(_label(tr("BAG_ITEMS"), 12, MUTED))
-	var hint := _label(tr("BAG_HINT"), 10, MUTED)
+	right.add_child(_label(tr("BAG_ITEMS"), UiText.SIZE, MUTED))
+	var hint := _label(tr("BAG_HINT"), UiText.SIZE, MUTED)
 	right.add_child(hint)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -148,7 +149,7 @@ func refresh() -> void:
 		b.custom_minimum_size = Vector2(0, 40)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", 11)
+		b.add_theme_font_size_override("font_size", UiText.SIZE)
 		b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		if Progress.is_equipped(i):
 			b.add_theme_color_override("font_color", GOLD)
@@ -166,8 +167,8 @@ func refresh() -> void:
 func _build_level() -> void:
 	var sep := HSeparator.new()
 	_level_box.add_child(sep)
-	_level_box.add_child(_label(tr("BAG_LEVEL") % [Progress.level, Progress.xp, Progress.xp_to_next()], 13, Color(0.45, 0.8, 1.0)))
-	_level_box.add_child(_label(tr("BAG_POINTS") % Progress.points, 11, GOLD if Progress.points > 0 else MUTED))
+	_level_box.add_child(_label(tr("BAG_LEVEL") % [Progress.level, Progress.xp, Progress.xp_to_next()], UiText.SIZE, Color(0.45, 0.8, 1.0)))
+	_level_box.add_child(_label(tr("BAG_POINTS") % Progress.points, UiText.SIZE, GOLD if Progress.points > 0 else MUTED))
 	var x: Dictionary = Progress.prog()["experiencia"]
 	for stat: String in ["vida", "fuerza", "velocidad"]:
 		var row := HBoxContainer.new()
@@ -178,7 +179,7 @@ func _build_level() -> void:
 			"vida": bonus = "+%d" % (n * int(x["vida_por_punto"]))
 			"fuerza": bonus = "+%d%%" % roundi(n * float(x["fuerza_por_punto"]) * 100.0)
 			_: bonus = "+%d%%" % roundi(n * float(x["velocidad_por_punto"]) * 100.0)
-		var l := _label(tr(STAT_KEYS[stat]) % [n, bonus], 11)
+		var l := _label(tr(STAT_KEYS[stat]) % [n, bonus], UiText.SIZE)
 		l.custom_minimum_size = Vector2(150, 0)
 		row.add_child(l)
 		var b := Button.new()
@@ -215,13 +216,13 @@ func _item_card(it: Dictionary, slot_name: String) -> Control:
 	var text := VBoxContainer.new()
 	text.add_theme_constant_override("separation", 0)
 	row.add_child(text)
-	text.add_child(_label(slot_name, 10, MUTED))
+	text.add_child(_label(slot_name, UiText.SIZE, MUTED))
 	if it.is_empty():
-		text.add_child(_label(tr("SLOT_EMPTY"), 13))
+		text.add_child(_label(tr("SLOT_EMPTY"), UiText.SIZE))
 		return row
 	icon.texture = load(Progress.item_def(it["id"])["icono"])
-	text.add_child(_label(item_title(it), 13, GOLD if int(it["nivel"]) > 0 else Color.WHITE))
-	text.add_child(_label(item_stats_text(it), 11))
+	text.add_child(_label(item_title(it), UiText.SIZE, GOLD if int(it["nivel"]) > 0 else Color.WHITE))
+	text.add_child(_label(item_stats_text(it), UiText.SIZE))
 	return row
 
 
@@ -239,7 +240,7 @@ func _icon_count(tex: Texture2D, n: int, hframes: int = 1) -> Control:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	row.add_child(icon)
-	row.add_child(_label(str(n), 12))
+	row.add_child(_label(str(n), UiText.SIZE))
 	return row
 
 

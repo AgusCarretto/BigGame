@@ -1,19 +1,28 @@
 class_name Hud
 extends CanvasLayer
-## Arriba a la izquierda: barra de vida (relleno rojo, franja clara que baja de a poco tras el daño y el número),
-## debajo una barra fina de experiencia con el nivel, el oro (guardado y, en verde, el de esta bajada) y el lugar.
+## Arriba a la izquierda, un bloque chico sobre un fondo oscuro suave (se lee encima de cualquier cosa y no tapa
+## la pelea): la vida (relleno rojo, franja clara que baja de a poco tras el daño y el número), el nivel con su
+## barra fina de experiencia y el oro (guardado y, en verde, el de esta bajada). Nada más queda fijo: el nombre
+## del personaje y el lugar aparecen un rato al llegar (arriba al centro) y se van. Los materiales no están en el
+## HUD: se ven en la Bolsa. Todo el texto es de UiText (16 px).
 
-const BAR_POS: Vector2 = Vector2(12, 10)
-const BAR_SIZE: Vector2 = Vector2(120, 10)
+const PAD: Vector2 = Vector2(6, 5)
+const ORIGIN: Vector2 = Vector2(6, 6)
+const BAR_SIZE: Vector2 = Vector2(96, 9)
 const FILL: Color = Color(0.86, 0.22, 0.27)
 const TRAIL: Color = Color(1.0, 0.85, 0.75)
-const BACK: Color = Color(0.12, 0.08, 0.14, 0.85)
+const BACK: Color = Color(0.12, 0.08, 0.14, 0.9)
 const FRAME: Color = Color(0.95, 0.88, 0.75)
+const PANEL: Color = Color(0.05, 0.03, 0.07, 0.55)
 const GOLD: Color = Color(1.0, 0.85, 0.35)
 const RUN_GOLD: Color = Color(0.55, 1.0, 0.55)
 const TRAIL_SPEED: float = 0.6 # fracción de la barra por segundo
 const XP_FILL: Color = Color(0.45, 0.8, 1.0)
 const COIN: Texture2D = preload("res://assets/propio/moneda.png")
+## Cuánto se ve el cartel del lugar al llegar (segundos) y cuánto tarda en irse.
+const PLACE_SHOW: float = 2.6
+const PLACE_FADE: float = 0.6
+const LINE: float = 17.0
 
 var _hp: int = 1
 var _max: int = 1
@@ -22,6 +31,7 @@ var _banked: int = 0
 var _run: int = 0
 var _place: String = ""
 var _hero_name: String = ""
+var _place_t: float = 0.0
 var _gold_pop: float = 0.0
 var _level: int = 1
 var _xp_frac: float = 0.0
@@ -33,14 +43,13 @@ var _font: Font
 
 func _ready() -> void:
 	layer = 4
+	add_to_group(&"hud")
 	_draw = Control.new()
 	_draw.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_draw.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_draw.draw.connect(_on_draw)
 	add_child(_draw)
-	var digits: FontFile = (load("res://assets/fonts/VT323Digits.ttf") as FontFile).duplicate()
-	digits.fallbacks = [load("res://assets/fonts/PixelifySans.ttf")]
-	_font = digits
+	_font = UiText.font()
 
 
 func bind(player: Player) -> void:
@@ -66,10 +75,12 @@ func shown_gold() -> int:
 
 func set_hero_name(text: String) -> void:
 	_hero_name = text
-	_draw.queue_redraw()
 
 
+## El lugar actual; si cambió, aparece el cartel de llegada.
 func set_place(text: String) -> void:
+	if text != _place:
+		_place_t = PLACE_SHOW + PLACE_FADE
 	_place = text
 
 
@@ -93,6 +104,47 @@ func shown_place() -> String:
 	return _place
 
 
+## Si el cartel de llegada ("Agus · Piso 3") se está viendo.
+func place_banner_visible() -> bool:
+	return _place_t > 0.0
+
+
+## Lo que ocupa el bloque fijo en pantalla (para que nada se le encime).
+func screen_rect() -> Rect2:
+	var w: float = BAR_SIZE.x + 8 + _w("%d/%d" % [_max, _max])
+	w = maxf(w, 14 + _w(str(_banked)) + (6 + _w("+%d" % _run) if _run > 0 else 0.0))
+	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2))
+
+
+## Si un rectángulo de pantalla queda debajo de la interfaz fija (el bloque del HUD, el cartel de llegada mientras
+## se ve, los botones de arriba). Los textos del mundo (carteles, frases) se desvanecen ahí para no encimarse.
+func covers(r: Rect2) -> bool:
+	if r.intersects(screen_rect()) or (place_banner_visible() and r.intersects(banner_rect())):
+		return true
+	for b: Control in get_tree().get_nodes_in_group(&"top_buttons"):
+		if b.is_visible_in_tree() and r.intersects(b.get_global_rect()):
+			return true
+	return false
+
+
+## Para textos del mundo: la opacidad que les toca este cuadro (bajan a casi nada debajo de la interfaz fija).
+static func fade_under_ui(item: Control, delta: float) -> void:
+	var hud: Node = item.get_tree().get_first_node_in_group(&"hud")
+	if hud == null:
+		return
+	var xf: Transform2D = item.get_global_transform_with_canvas()
+	var r := Rect2(xf * Vector2.ZERO, item.size * xf.get_scale())
+	var target: float = 0.1 if hud.covers(r) else 1.0
+	item.modulate.a = move_toward(item.modulate.a, target, delta * 6.0)
+
+
+## Lo que ocupa el cartel de llegada mientras se ve.
+func banner_rect() -> Rect2:
+	var t: String = _banner_text()
+	var w: float = _w(t)
+	return Rect2(Vector2(320 - w / 2.0 - 8, 40), Vector2(w + 16, LINE + 8))
+
+
 func _on_hp(hp: int, max_hp: int) -> void:
 	_hp = hp
 	_max = maxi(1, max_hp)
@@ -104,39 +156,61 @@ func _process(delta: float) -> void:
 	_gold_pop = move_toward(_gold_pop, 0.0, delta * 4.0)
 	_level_pop = move_toward(_level_pop, 0.0, delta * 1.5)
 	_xp_shown = move_toward(_xp_shown, _xp_frac, delta * 1.5)
+	_place_t = maxf(0.0, _place_t - delta)
 	_draw.queue_redraw()
 
 
-func _text(pos: Vector2, s: String, size: int, color: Color) -> void:
-	_draw.draw_string_outline(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 3, Color(0.1, 0.05, 0.1))
-	_draw.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+func _w(s: String) -> float:
+	return _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
+
+
+func _text(pos: Vector2, s: String, color: Color) -> void:
+	_draw.draw_string_outline(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, UiText.OUTLINE)
+	_draw.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, color)
+
+
+func _banner_text() -> String:
+	return _place if _hero_name == "" else "%s · %s" % [_hero_name, _place]
 
 
 func _on_draw() -> void:
-	var r := Rect2(BAR_POS, BAR_SIZE)
-	_draw.draw_rect(r.grow(2), FRAME)
-	_draw.draw_rect(r.grow(1), BACK)
+	_draw.draw_rect(screen_rect(), PANEL)
+	var p: Vector2 = ORIGIN + PAD
+	# Vida: barra y número a la derecha.
+	var r := Rect2(p + Vector2(0, 3), BAR_SIZE)
+	_draw.draw_rect(r.grow(1), FRAME)
+	_draw.draw_rect(r, BACK)
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _trail, r.size.y)), TRAIL)
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, r.size.y)), FILL)
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, 2)), Color(1, 1, 1, 0.25))
-	_text(BAR_POS + Vector2(BAR_SIZE.x + 8, 10), "%d/%d" % [_hp, _max], 16, Color.WHITE)
-	# Experiencia: barra fina debajo de la vida; el nivel al lado (destella al subir).
-	var xr := Rect2(BAR_POS + Vector2(0, BAR_SIZE.y + 4), Vector2(BAR_SIZE.x, 3))
+	_text(p + Vector2(BAR_SIZE.x + 8, 12), "%d/%d" % [_hp, _max], Color.WHITE)
+	# Nivel: barra fina de experiencia y "Nv 4" (destella al subir).
+	var y2: float = p.y + LINE
+	var xr := Rect2(Vector2(p.x, y2 + 6), Vector2(BAR_SIZE.x, 3))
 	_draw.draw_rect(xr.grow(1), BACK)
 	_draw.draw_rect(Rect2(xr.position, Vector2(xr.size.x * _xp_shown, xr.size.y)), XP_FILL.lerp(Color.WHITE, _level_pop))
-	_text(BAR_POS + Vector2(BAR_SIZE.x + 8, 24), tr("LEVEL_SHORT") % _level, 12, XP_FILL.lerp(GOLD, _level_pop))
+	_text(Vector2(p.x + BAR_SIZE.x + 8, y2 + 12), tr("LEVEL_SHORT") % _level, XP_FILL.lerp(GOLD, _level_pop))
 	# Oro: moneda, guardado y (si hay) lo de esta bajada en verde. Salta un poco al sumar.
-	var gy: float = BAR_POS.y + 34.0 - _gold_pop * 2.0
-	_draw.draw_texture_rect_region(COIN, Rect2(Vector2(BAR_POS.x, gy - 9), Vector2(10, 10)), Rect2(0, 0, 10, 10))
+	var gy: float = p.y + LINE * 2 + 12 - _gold_pop * 2.0
+	_draw.draw_texture_rect_region(COIN, Rect2(Vector2(p.x, gy - 10), Vector2(10, 10)), Rect2(0, 0, 10, 10))
 	var gold_text := str(_banked)
-	_text(Vector2(BAR_POS.x + 15, gy), gold_text, 16, GOLD)
+	_text(Vector2(p.x + 14, gy), gold_text, GOLD)
 	if _run > 0:
-		_text(Vector2(BAR_POS.x + 20 + _font.get_string_size(gold_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, gy), "+%d" % _run, 16, RUN_GOLD)
-	# Nombre del personaje y lugar: "Agus · Piso 3".
-	var px: float = BAR_POS.x
-	if _hero_name != "":
-		for part: Array in [[_hero_name, GOLD], [" · ", Color(0.7, 0.66, 0.6)]]:
-			_text(Vector2(px, BAR_POS.y + 52.0), part[0], 14, part[1])
-			px += _font.get_string_size(part[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-	if _place != "":
-		_text(Vector2(px, BAR_POS.y + 52.0), _place, 14, Color(0.95, 0.92, 0.85))
+		_text(Vector2(p.x + 20 + _w(gold_text), gy), "+%d" % _run, RUN_GOLD)
+	# Cartel de llegada: nombre y lugar, arriba al centro, y se va solo.
+	if _place_t > 0.0 and _place != "":
+		var a: float = clampf(_place_t / PLACE_FADE, 0.0, 1.0)
+		var br: Rect2 = banner_rect()
+		_draw.draw_rect(br, Color(PANEL, PANEL.a * a))
+		var x: float = br.position.x + 8
+		var by: float = br.position.y + 16
+		if _hero_name != "":
+			for part: Array in [[_hero_name, GOLD], [" · ", Color(0.7, 0.66, 0.6)]]:
+				_text_a(Vector2(x, by), part[0], part[1], a)
+				x += _w(part[0])
+		_text_a(Vector2(x, by), _place, Color(0.95, 0.92, 0.85), a)
+
+
+func _text_a(pos: Vector2, s: String, color: Color, a: float) -> void:
+	_draw.draw_string_outline(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, Color(UiText.OUTLINE, a))
+	_draw.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(color, a))

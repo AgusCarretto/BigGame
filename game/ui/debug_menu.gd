@@ -15,9 +15,11 @@ func _ready() -> void:
 	layer = 8
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_open_button = Button.new()
+	_open_button.name = "MenuButton"
+	_open_button.add_to_group(&"top_buttons")
 	_open_button.text = tr("MENU")
 	_open_button.custom_minimum_size = Vector2(56, 26)
-	_open_button.add_theme_font_size_override("font_size", 12)
+	_open_button.add_theme_font_size_override("font_size", UiText.SIZE)
 	_open_button.anchor_left = 1.0
 	_open_button.anchor_right = 1.0
 	_open_button.offset_left = -64
@@ -59,7 +61,7 @@ func _add(box: VBoxContainer, text: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(180, 34)
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", UiText.SIZE)
 	b.pressed.connect(action)
 	box.add_child(b)
 	return b

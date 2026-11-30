@@ -3,6 +3,9 @@ extends CanvasLayer
 ## Aviso pasajero arriba al centro ("Descansaste", "+40 de oro guardado", "Se abrió el camino") y fundido a negro
 ## breve al cambiar de lugar. Usa reloj real: funciona aunque el juego esté en pausa o en cámara lenta.
 
+const WIDTH: float = 292.0
+const TOP: float = 70.0
+
 var _label: Label
 var _fade: ColorRect
 var _tween: Tween
@@ -18,15 +21,25 @@ func _ready() -> void:
 	_fade.modulate.a = 0.0
 	add_child(_fade)
 	_label = Label.new()
-	_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_label.offset_top = 44
+	# Arriba al centro, entre el HUD (izquierda) y los botones Bolsa y Menú (derecha), debajo de la barra del jefe
+	# y del cartel de llegada; los textos largos bajan de renglón en vez de ensancharse.
+	_label.anchor_left = 0.5
+	_label.anchor_right = 0.5
+	_label.offset_left = -WIDTH / 2.0
+	_label.offset_right = WIDTH / 2.0
+	_label.offset_top = TOP
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.add_theme_font_size_override("font_size", 16)
+	_label.add_theme_font_size_override("font_size", UiText.SIZE)
 	_label.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.1))
 	_label.add_theme_constant_override("outline_size", 5)
 	_label.modulate.a = 0.0
 	add_child(_label)
+
+
+## Lo que ocupa el aviso en pantalla con el texto actual (para que no se encime con el HUD).
+func screen_rect() -> Rect2:
+	return Rect2(Vector2(320 - WIDTH / 2.0, TOP), Vector2(WIDTH, _label.get_minimum_size().y))
 
 
 func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75)) -> void:

@@ -4,7 +4,6 @@ extends Node2D
 ## El destello lo hace cada personaje (CharacterVisual.flash); acá solo se apaga con "reducir efectos".
 ## La pausa se mide con reloj real, porque frena el tiempo del juego. Los valores salen de combat.json (feel).
 
-const NUMBER_FONT: Font = preload("res://assets/fonts/VT323Digits.ttf")
 const ENEMY_DAMAGE: Color = Color(1, 1, 1)
 const PLAYER_DAMAGE: Color = Color(1.0, 0.35, 0.3)
 const HEAL: Color = Color(0.45, 1.0, 0.5)
@@ -42,14 +41,42 @@ func heal_number(target: Node2D, amount: int) -> void:
 	number(target, str(amount), HEAL)
 
 
+## Números a la vista como mucho, y ventana (segundos reales) en la que los golpes al mismo blanco se suman en un
+## solo número: con muchos enemigos en pantalla los textos no tapan la pelea.
+const MAX_NUMBERS: int = 6
+const MERGE_WINDOW: float = 0.25
+
+var _numbers: Array[Label] = []
+
+
+func live_numbers() -> int:
+	_numbers.assign(_numbers.filter(func(l: Variant) -> bool: return is_instance_valid(l) and not (l as Label).is_queued_for_deletion()))
+	return _numbers.size()
+
+
 func number(target: Node2D, text: String, color: Color) -> void:
+	var now: int = Time.get_ticks_msec()
+	live_numbers()
+	if text.is_valid_int():
+		for l: Label in _numbers:
+			var same: bool = int(l.get_meta("target")) == target.get_instance_id() and l.get_meta("color") == color
+			if same and now - int(l.get_meta("t")) < int(MERGE_WINDOW * 1000.0):
+				l.text = str(int(l.text) + int(text))
+				l.set_meta("t", now)
+				return
+	while _numbers.size() >= MAX_NUMBERS:
+		_numbers.pop_front().queue_free()
 	var label := Label.new()
+	label.set_meta("target", target.get_instance_id())
+	label.set_meta("color", color)
+	label.set_meta("t", now)
+	_numbers.append(label)
 	label.text = text
 	var ls := LabelSettings.new()
-	ls.font = NUMBER_FONT
-	ls.font_size = 16
+	ls.font = UiText.font()
+	ls.font_size = UiText.SIZE
 	ls.font_color = color
-	ls.outline_size = 3
+	ls.outline_size = 4
 	ls.outline_color = Color(0.1, 0.05, 0.1)
 	label.label_settings = ls
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

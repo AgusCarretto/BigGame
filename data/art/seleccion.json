@@ -764,44 +764,36 @@
 			"archivo": "assets/propio/yunque.png",
 			"pieza": "propio_yunque",
 			"descripcion": "yunque de la herreria, dibujado por tools/arte/iconos.js"
+		},
+		{
+			"archivo": "assets/propio/simbolos.png",
+			"pieza": "propio_simbolos",
+			"descripcion": "flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js"
+		},
+		{
+			"archivo": "assets/propio/simbolos.fnt",
+			"pieza": "propio_simbolos",
+			"descripcion": "flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js"
 		}
 	],
 	"externos": [
 		{
-			"archivo": "assets/fonts/PixelifySans.ttf",
-			"origen": "../pozo-profundo/assets/fonts/PixelifySans.ttf",
-			"pieza": "fuente_pixelify",
-			"licencia": "SIL OFL 1.1",
-			"verificacion": "OFL.txt junto a la fuente",
-			"autores": "The Pixelify Sans Project Authors",
-			"fuentes": "https://github.com/eifetx/Pixelify-Sans"
+			"archivo": "assets/fonts/PixelOperatorHB.ttf",
+			"origen": "assets_src/lpc/pixel-operator/PixelOperatorHB.ttf",
+			"pieza": "fuente_pixel_operator",
+			"licencia": "CC0 1.0",
+			"autores": "Jayvee Enaguas (HarvettFox96)",
+			"fuentes": "https://www.dafont.com/pixel-operator.font",
+			"verificacion": "LICENSE.txt del zip (CC0 1.0 Universal)"
 		},
 		{
-			"archivo": "assets/fonts/OFL.txt",
-			"origen": "../pozo-profundo/assets/fonts/OFL.txt",
-			"pieza": "fuente_pixelify",
-			"licencia": "SIL OFL 1.1",
-			"verificacion": "texto de la licencia",
-			"autores": "The Pixelify Sans Project Authors",
-			"fuentes": "https://github.com/eifetx/Pixelify-Sans"
-		},
-		{
-			"archivo": "assets/fonts/VT323Digits.ttf",
-			"origen": "../pozo-profundo/assets/fonts/VT323Digits.ttf",
-			"pieza": "fuente_vt323",
-			"licencia": "SIL OFL 1.1",
-			"verificacion": "VT323-OFL.txt junto a la fuente; versión con solo dígitos de Pozo Profundo",
-			"autores": "The VT323 Project Authors (Peter Hull)",
-			"fuentes": "https://fonts.google.com/specimen/VT323"
-		},
-		{
-			"archivo": "assets/fonts/VT323-OFL.txt",
-			"origen": "../pozo-profundo/assets/fonts/VT323-OFL.txt",
-			"pieza": "fuente_vt323",
-			"licencia": "SIL OFL 1.1",
-			"verificacion": "texto de la licencia",
-			"autores": "The VT323 Project Authors (Peter Hull)",
-			"fuentes": "https://fonts.google.com/specimen/VT323"
+			"archivo": "assets/fonts/PixelOperator-LICENSE.txt",
+			"origen": "assets_src/lpc/pixel-operator/LICENSE.txt",
+			"pieza": "fuente_pixel_operator",
+			"licencia": "CC0 1.0",
+			"autores": "Jayvee Enaguas (HarvettFox96)",
+			"fuentes": "https://www.dafont.com/pixel-operator.font",
+			"verificacion": "texto de la licencia"
 		},
 		{
 			"archivo": "assets/audio/impactPunch_heavy_000.ogg",

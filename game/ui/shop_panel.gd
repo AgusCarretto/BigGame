@@ -33,7 +33,7 @@ func _ready() -> void:
 	var title := Label.new()
 	title.text = tr("SHOP_TITLE")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 18)
+	title.add_theme_font_size_override("font_size", UiText.SIZE)
 	title.add_theme_color_override("font_color", Color(1.0, 0.88, 0.55))
 	box.add_child(title)
 	var icon := TextureRect.new()
@@ -43,9 +43,9 @@ func _ready() -> void:
 	icon.custom_minimum_size = Vector2(0, 32) # el ícono de 16 px, al doble
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	box.add_child(icon)
-	_price = _label(box, 14)
-	_owned = _label(box, 12)
-	_reason = _label(box, 12)
+	_price = _label(box, UiText.SIZE)
+	_owned = _label(box, UiText.SIZE)
+	_reason = _label(box, UiText.SIZE)
 	_reason.add_theme_color_override("font_color", Color(1.0, 0.6, 0.55))
 	_buy = Button.new()
 	_buy.text = tr("SHOP_BUY")

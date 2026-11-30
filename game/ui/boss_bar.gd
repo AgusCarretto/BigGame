@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Barra de vida del jefe arriba al centro: nombre, relleno rojo con franja clara que baja de a poco y marco dorado.
 ## Aparece con un fundido al empezar la pelea y se va al vencerlo.
 
-const SIZE: Vector2 = Vector2(260, 8)
+const SIZE: Vector2 = Vector2(232, 8)
 const FILL: Color = Color(0.78, 0.16, 0.22)
 const RAGE: Color = Color(1.0, 0.35, 0.15)
 const TRAIL: Color = Color(1.0, 0.85, 0.75)
@@ -29,7 +29,7 @@ func _ready() -> void:
 	_name = Label.new()
 	_name.text = tr("BOSS_NAME")
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_name.add_theme_font_size_override("font_size", 12)
+	_name.add_theme_font_size_override("font_size", UiText.SIZE)
 	_name.add_theme_color_override("font_color", Color(1.0, 0.9, 0.8))
 	_name.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.1))
 	_name.add_theme_constant_override("outline_size", 4)
@@ -61,6 +61,11 @@ func _process(delta: float) -> void:
 	_draw.queue_redraw()
 	if _gone and _alpha <= 0.0:
 		queue_free()
+
+
+## Lo que ocupa (nombre arriba y barra debajo), arriba al centro.
+func screen_rect() -> Rect2:
+	return Rect2(Vector2(320 - SIZE.x / 2.0 - 2, 4), Vector2(SIZE.x + 4, 26 + SIZE.y + 2 - 4))
 
 
 func _on_draw() -> void:

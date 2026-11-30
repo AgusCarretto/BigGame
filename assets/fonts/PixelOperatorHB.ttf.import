@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dyfoi1m62gxxe"
-path="res://.godot/imported/VT323Digits.ttf-887dfd2908b8157bffbaa762ab3844ad.fontdata"
+uid="uid://4n2ahl1j8fgt"
+path="res://.godot/imported/PixelOperatorHB.ttf-e8796049724f384ee1e233e5c6e25f3a.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/VT323Digits.ttf"
-dest_files=["res://.godot/imported/VT323Digits.ttf-887dfd2908b8157bffbaa762ab3844ad.fontdata"]
+source_file="res://assets/fonts/PixelOperatorHB.ttf"
+dest_files=["res://.godot/imported/PixelOperatorHB.ttf-e8796049724f384ee1e233e5c6e25f3a.fontdata"]
 
 [params]
 

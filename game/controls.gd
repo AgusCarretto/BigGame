@@ -14,6 +14,7 @@ const KEYS: Dictionary = {
 
 
 func _init() -> void:
+	UiText.setup() # la letra sin suavizado, antes de cualquier pantalla
 	for action: StringName in KEYS:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)

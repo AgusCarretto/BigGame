@@ -54,6 +54,7 @@ Rutas relativas a `assets_src/lpc/`. `repo:revised` quiere decir que se baja de 
 | `_descargas/Atlas.zip` | https://opengameart.org/sites/default/files/Atlas_0.zip | `4b8d0030c4e5c18029a0298caf11c74d38eb10273ac44e364ef620b81bcaa5fd` | `tile-atlas/` |
 | `_descargas/dungeon.zip` | https://opengameart.org/sites/default/files/dungeon_0.zip | `bf9c9b4fdc2045107134bd12f9c9ce9cabf2c1f3cd983c2c6c964a7310e712c9` | `dungeon-elements/` |
 | `_descargas/ItemsAndEffects.zip` | https://opengameart.org/sites/default/files/ItemsAndEffects_0.zip | `3e7addbd7c0c8d71654f7f5eef1810c8e7d42709153f5c02145b3e75615b83b1` | `items-effects/` |
+| `_descargas/pixel_operator.zip` | https://dl.dafont.com/dl/?f=pixel_operator | `95b33667e4884f5714db33d8324472df28f9d5ffed49108824c5819c1a217dad` | `pixel-operator/` |
 | `revised/Objects/Furniture/Barrel.png` | repo:revised | `d6416ffdb15762f572a9a850b155207d05d50e2fe6c66bcdbd9a2dfc79df20d2` | — |
 | `revised/Objects/Furniture/Chest.png` | repo:revised | `4a2982eccfdae791240e69125537071cd2d4406d7a516d8e0914c8a0589c1f7e` | — |
 | `revised/Objects/Furniture/Countertop.png` | repo:revised | `d3ff59068bd4aafada8fe162cc3aeefa7ea04ab58093d4be44ac6791ad70a264` | — |
@@ -117,6 +118,7 @@ Rutas relativas a `assets_src/lpc/`. `repo:revised` quiere decir que se baja de 
 ### Páginas de origen
 
 - **Murciélago, "[LPC] Bat combined/extended" (Evert):** https://opengameart.org/content/lpc-bat-combinedextended, licencia **OGA-BY 3.0** (revisada a mano el 2026-11-29). Atribución pedida: *"[LPC] Bat extended" by bagzie and bluecarrot16* (Evert pide no acreditarlo a él). En el servidor se llama `bat_2.png`.
+- **Letra del juego, Pixel Operator (Jayvee Enaguas):** https://www.dafont.com/pixel-operator.font, licencia **CC0 1.0** (el `LICENSE.txt` del zip). Se usa `PixelOperatorHB.ttf`.
 - **Packs que ya no se usan en el juego** (quedan solo como referencia; ver abajo):
   - `lpc-monsters.zip`: https://opengameart.org/content/lpc-monsters
   - `Atlas.zip`: https://opengameart.org/content/lpc-tile-atlas

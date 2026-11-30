@@ -26,6 +26,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://kenney.nl/assets/impact-sounds
   - Archivos: 7
 
+- **fuente_pixel_operator**: Jayvee Enaguas (HarvettFox96)
+  - Fuente: https://www.dafont.com/pixel-operator.font
+  - Archivos: 2
+
 ## OGA-BY 3.0
 
 - **beards_trimmed**: ElizaWy
@@ -176,16 +180,6 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Stone%20Windows%20A.png https://opengameart.org/content/lpc-interior-castle-tiles
   - Archivos: 1
 
-## SIL OFL 1.1
-
-- **fuente_pixelify**: The Pixelify Sans Project Authors
-  - Fuente: https://github.com/eifetx/Pixelify-Sans
-  - Archivos: 2
-
-- **fuente_vt323**: The VT323 Project Authors (Peter Hull)
-  - Fuente: https://fonts.google.com/specimen/VT323
-  - Archivos: 2
-
 ## propio
 
 - **propio_ala**: Carretto.Inc
@@ -251,6 +245,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **propio_puerta**: Carretto.Inc
   - Fuente: puerta de madera con marco de piedra, dibujada por tools/arte/propio.js
   - Archivos: 1
+
+- **propio_simbolos**: Carretto.Inc
+  - Fuente: flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js
+  - Archivos: 2
 
 - **propio_yunque**: Carretto.Inc
   - Fuente: yunque de la herreria, dibujado por tools/arte/iconos.js

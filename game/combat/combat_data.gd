@@ -5,7 +5,7 @@ class_name CombatData
 const COMBAT_PATH: String = "res://data/combat.json"
 const ENEMIES_PATH: String = "res://data/enemies.json"
 
-## Esquema: "num" (número ≥ 0), "nums" (lista no vacía de números ≥ 0), "color" (texto #rrggbb),
+## Esquema: "num" (número >= 0), "nums" (lista no vacía de números >= 0), "color" (texto #rrggbb),
 ## "ranges" (lista de pares [desde, hasta]), "text"; un diccionario es una sección; [esquema] es una lista
 ## no vacía de entradas con ese esquema; la clave "*" se aplica a cada entrada de la sección.
 const STEP_SCHEMA: Dictionary = {
@@ -89,13 +89,13 @@ static func _check(v: Variant, spec: Variant, where: String, errors: Array[Strin
 		match spec:
 			"num":
 				if not _is_valid_number(v):
-					errors.append("%s tiene que ser un número ≥ 0" % where)
+					errors.append("%s tiene que ser un número >= 0" % where)
 			"any_num":
 				if not (v is float or v is int):
 					errors.append("%s tiene que ser un número" % where)
 			"nums":
 				if not v is Array or v.is_empty() or not v.all(_is_valid_number):
-					errors.append("%s tiene que ser una lista de números ≥ 0" % where)
+					errors.append("%s tiene que ser una lista de números >= 0" % where)
 			"ranges":
 				if not v is Array or v.is_empty() or not v.all(func(r: Variant) -> bool: return r is Array and r.size() == 2 and r.all(_is_valid_number) and r[0] <= r[1]):
 					errors.append("%s tiene que ser una lista de pares [desde, hasta]" % where)

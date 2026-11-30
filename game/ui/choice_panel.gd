@@ -44,7 +44,7 @@ func open(title: String, lines: Array, options: Array, icon: Texture2D = null) -
 	var t := Label.new()
 	t.text = title
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.add_theme_font_size_override("font_size", 18)
+	t.add_theme_font_size_override("font_size", UiText.SIZE)
 	t.add_theme_color_override("font_color", Color(1.0, 0.88, 0.55))
 	_box.add_child(t)
 	if icon:
@@ -60,7 +60,7 @@ func open(title: String, lines: Array, options: Array, icon: Texture2D = null) -
 		l.text = str(line)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.add_theme_font_size_override("font_size", 12)
+		l.add_theme_font_size_override("font_size", UiText.SIZE)
 		_box.add_child(l)
 	for o: Dictionary in options:
 		var b := Button.new()
@@ -73,7 +73,7 @@ func open(title: String, lines: Array, options: Array, icon: Texture2D = null) -
 			var n := Label.new()
 			n.text = o["note"]
 			n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			n.add_theme_font_size_override("font_size", 10)
+			n.add_theme_font_size_override("font_size", UiText.SIZE)
 			n.add_theme_color_override("font_color", Color(1.0, 0.6, 0.55))
 			_box.add_child(n)
 	var close_b := Button.new()

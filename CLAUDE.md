@@ -27,6 +27,7 @@ Se responde en español.
 - Los valores de balance viven en `data/`, no en el código.
 - `core/` (copiado de Pozo Profundo) no depende de nada de `game/`.
 - Todo texto visible usa `tr("CLAVE")`, con la clave en `i18n/textos.csv` (columnas `keys,en,es`). `tests/i18n_test.gd` lo exige.
+- **Letra:** Pixel Operator HB (CC0) por `assets/fonts/ui.tres` (1 px entre letras, aire entre líneas), sin suavizado (`UiText.setup()`). Solo dos tamaños, `UiText.SIZE` (16) y `UiText.BIG` (32): otro tamaño reparte los píxeles desparejos. Las flechas, la tilde y la cruz (→ ← ↑ ↓ ✓ ✗) salen de `assets/propio/simbolos.fnt` (`node tools/arte/simbolos.js`). `tests/glyphs_test.gd` falla si un texto usa un carácter que la letra no tiene o un tamaño suelto; `tests/hud_layout_test.gd`, si algo de la interfaz fija se encima.
 - En los tests (`--script`) los autoloads no existen como identificadores al compilar. Lo que el juego necesita desde scripts usa `class_name` (por ejemplo `Controls`, `CombatData`, `HitFx`), y los autoloads se buscan con `get_node("/root/...")`.
 
 ## Arte, créditos y licencias
@@ -58,7 +59,7 @@ game/
   room/          Room: plano (data/rooms/*.txt) + receta (data/rooms/recetas/*.json); WallTops, WallShadows
   fx/            HitFx (pausa, chispas, números), SwordTrail (estela), TargetMarker (marca del blanco)
   view/          GameCamera (suavizado, adelanto, sacudida y empujón), Vignette
-  ui/            Hud, TouchControls, EndPanel, CreationPanel y los carteles de la aldea
+  ui/            UiText (letra), Hud, TouchControls, EndPanel, CreationPanel y los carteles de la aldea
   main.gd        arma la sala y reinicia
 data/        combat.json, enemies.json, sounds.json, rooms/, art/ (seleccion.json, parts.json, tiles.json), credits.json
 i18n/        textos.csv

@@ -42,7 +42,7 @@ func _ready() -> void:
 	_root.draw.connect(_draw_backdrop)
 	add_child(_root)
 
-	var title := _label(tr("CREATE_TITLE"), 20, GOLD)
+	var title := _label(tr("CREATE_TITLE"), UiText.BIG, GOLD)
 	title.position = Vector2(0, 8)
 	title.size = Vector2(640, 26)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -67,7 +67,7 @@ func _ready() -> void:
 	tap.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	tap.pressed.connect(try_sword)
 	_root.add_child(tap)
-	_name_label = _label("", 16, Color.WHITE)
+	_name_label = _label("", UiText.SIZE, Color.WHITE)
 	_name_label.position = Vector2(PREVIEW_FEET.x - 120, PREVIEW_FEET.y + 14)
 	_name_label.size = Vector2(240, 22)
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -90,7 +90,7 @@ func _ready() -> void:
 		b.button_group = group
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(104, 32)
-		b.add_theme_font_size_override("font_size", 16)
+		b.add_theme_font_size_override("font_size", UiText.SIZE)
 		b.pressed.connect(pick_body.bind(id))
 		# El elegido, con borde y letra dorados (como las muestras de color); el otro, apagado.
 		var on := StyleBoxFlat.new()
@@ -111,7 +111,7 @@ func _ready() -> void:
 	_name_edit.max_length = Progress.NAME_MAX
 	_name_edit.placeholder_text = tr("CREATE_NAME_HINT")
 	_name_edit.custom_minimum_size = Vector2(216, 32)
-	_name_edit.add_theme_font_size_override("font_size", 16)
+	_name_edit.add_theme_font_size_override("font_size", UiText.SIZE)
 	_name_edit.text_changed.connect(func(_t: String) -> void: _refresh_name())
 	_name_edit.text_submitted.connect(func(_t: String) -> void: _name_edit.release_focus())
 	if OS.has_feature("web"):
@@ -141,14 +141,14 @@ func _ready() -> void:
 	rnd.text = tr("CREATE_RANDOM")
 	rnd.focus_mode = Control.FOCUS_NONE
 	rnd.custom_minimum_size = Vector2(110, 36)
-	rnd.add_theme_font_size_override("font_size", 16)
+	rnd.add_theme_font_size_override("font_size", UiText.SIZE)
 	rnd.pressed.connect(randomize_look)
 	actions.add_child(rnd)
 	var go := Button.new()
 	go.text = tr("CREATE_START")
 	go.focus_mode = Control.FOCUS_NONE
 	go.custom_minimum_size = Vector2(196, 36)
-	go.add_theme_font_size_override("font_size", 18)
+	go.add_theme_font_size_override("font_size", UiText.SIZE)
 	go.add_theme_color_override("font_color", GOLD)
 	go.pressed.connect(confirm)
 	actions.add_child(go)
@@ -292,7 +292,7 @@ func _style_swatch(b: Button, group: String, color: String, selected: bool) -> v
 func _row(title: String, content: Control) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	var l := _label(title, 14, Color(0.9, 0.86, 0.78))
+	var l := _label(title, UiText.SIZE, Color(0.9, 0.86, 0.78))
 	l.custom_minimum_size = Vector2(64, 0)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(l)

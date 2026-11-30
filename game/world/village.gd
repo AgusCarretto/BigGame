@@ -38,6 +38,7 @@ var _textures: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _shadows: Array = [] # [polígono, alfa]
 var _bubbles: Array[Sprite2D] = []
+var _signs: Array[Label] = []
 var _t: float = 0.0
 var _shopkeeper: CharacterVisual
 var _flicker: Array = [] # [luz, energía base]
@@ -105,6 +106,9 @@ func _process(delta: float) -> void:
 		(f[0] as PointLight2D).energy = float(f[1]) * (0.82 + 0.12 * sin(_t * 11.0) + 0.06 * sin(_t * 23.0 + 1.3))
 	for i: int in _bubbles.size():
 		_bubbles[i].position.y = -54.0 + round(sin(_t * 3.0 + i * 1.7) * 2.0)
+	# Los carteles se desvanecen cuando quedan debajo del HUD.
+	for l: Label in _signs:
+		Hud.fade_under_ui(l, delta)
 
 
 # --- Plano y piezas ---
@@ -432,7 +436,7 @@ func _sign(center: Vector2, key: String) -> Label:
 	var l := Label.new()
 	l.name = "Sign_" + key
 	l.text = tr(key)
-	l.add_theme_font_size_override("font_size", 10)
+	l.add_theme_font_size_override("font_size", UiText.SIZE)
 	l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.82))
 	l.add_theme_color_override("font_outline_color", Color(0.12, 0.07, 0.1))
 	l.add_theme_constant_override("outline_size", 4)
@@ -442,6 +446,7 @@ func _sign(center: Vector2, key: String) -> Label:
 	l.z_index = 40
 	l.z_as_relative = false
 	add_child(l)
+	_signs.append(l)
 	return l
 
 
