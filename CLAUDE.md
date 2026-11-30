@@ -130,7 +130,13 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
 - **Salas:** se listan en `data/rooms/salas.json`. Los enemigos salen de las letras del plano: E esqueleto, M murciélago, B baba, D muñeco.
 - **Golpes perdidos (2026-11-29):** la causa era el retroceso. Cada golpe empujaba al enemigo unos 6 px y, tras dos o tres tajos, quedaba fuera de los 32 px de alcance: 2 de cada 11 tajos fallaban con el enemigo pegado (`tests/combo_input_test.gd`). Los enemigos no tienen invulnerabilidad después de un golpe.
   - Arreglo: retroceso por paso (chico en el combo, fuerte en el remate), seguimiento del blanco en cada corte con paso corto, margen de alcance sobre el blanco del combo (`lock_reach`), buffer de toques en reloj real (`input_buffer`) y cancelar la recuperación desde el cuadro `cancel`.
-- **Después:** ciclo completo mínimo (aldea chica con tienda de pociones, bajada de 3 o 4 salas, volver con oro o morir). Pantalla de inicio, intro y tutorial quedan para el final.
+- **v0.2, ciclo completo mínimo (hecho la noche del 2026-11-30):**
+  - Spec en `docs/superpowers/specs/2026-11-30-v02-ciclo-design.md`, decisiones en `docs/decisiones-ciclo1.md`, resumen en `docs/resumen-noche.md`.
+  - `Main` maneja los lugares de `data/rooms/salas.json`: la aldea (`game/world/village.gd`, plano `aldea.txt` y receta `recetas/aldea.json`), los pisos 1 a 4 (`piso1..4.txt`: X escalera, O portal) y la sala de pruebas. El cambio de lugar se aplica al final del cuadro (`restart.call_deferred`).
+  - `Progress` (estático, sección `partida` de Save) guarda el oro, las pociones y el piso más hondo; el oro de la bajada se suma al volver por el portal y se pierde al morir, junto con el 25% del guardado. Los valores están en `data/economia.json`.
+  - Monedas (`game/loot/coin.gd`) con imán; salidas (`game/world/exits.gd`: escalera y portal) que se abren al limpiar el piso; tienda (`ShopPanel`), descanso en la casa y avisos (`Toast`).
+  - La prueba de humo del ciclo entero es `tests/cycle_test.gd`.
+- **Después:** lo que diga la prueba en el celu (`docs/resumen-noche.md`). Pantalla de inicio, intro y tutorial quedan para el final.
 
 ## Pendiente de decidir
 

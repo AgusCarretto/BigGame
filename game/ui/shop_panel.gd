@@ -24,6 +24,7 @@ func _ready() -> void:
 	panel.set_anchors_preset(Control.PRESET_CENTER)
 	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	panel.add_theme_stylebox_override("panel", panel_style())
 	_dim.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
@@ -37,10 +38,10 @@ func _ready() -> void:
 	box.add_child(title)
 	var icon := TextureRect.new()
 	icon.texture = preload("res://assets/propio/pocion.png")
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	icon.custom_minimum_size = Vector2(0, 34)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(0, 32) # el ícono de 16 px, al doble
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	icon.scale = Vector2.ONE
 	box.add_child(icon)
 	_price = _label(box, 14)
 	_owned = _label(box, 12)
@@ -98,3 +99,14 @@ func _refresh() -> void:
 	var full: bool = Progress.potions >= int(e["pociones_max"])
 	_buy.disabled = not Progress.can_buy_potion()
 	_reason.text = tr("SHOP_FULL") if full else ("" if Progress.can_buy_potion() else tr("SHOP_NO_GOLD"))
+
+
+## Fondo de los carteles: oscuro y opaco, con borde dorado (lo usa también el menú).
+static func panel_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.11, 0.09, 0.15, 0.97)
+	sb.border_color = Color(0.79, 0.66, 0.42)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(4)
+	sb.set_content_margin_all(12)
+	return sb
