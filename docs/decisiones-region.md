@@ -152,3 +152,42 @@ Decisiones que tomé sin consultarte en la etapa de la región. Cada hito suma l
 **Volver de la mazmorra:** ahora se aparece en la plaza, frente a la fuente (por el portal; el pergamino todavía no existe).
 
 **FPS:** botón nuevo en el Menú, "FPS: a la vista / ocultos". Abajo a la izquierda muestra los cuadros por segundo, los milisegundos por cuadro y el peor momento de los últimos 3 segundos. Funciona aunque el juego esté en pausa.
+
+## Hito 2.5: interiores y edificios en profundidad (v0.4.9)
+
+**Nueve interiores**, armados por `node tools/mapas/interiores.js` (genera `data/rooms/interiores.json`):
+- **Posada El Farol** (20×12, la más grande): barra con aparador de platos y botellas, Marga detrás, taburetes, tres mesas con velas, chimenea con fuego animado, reloj de pie, escalera a las habitaciones, candelabros, apliques en la pared y dos clientes sentados (un parroquiano y una viajera, nuevos).
+- **Casa de Don Elías** (16×11, piso de piedra): tres bibliotecas llenas de libros, chimenea de piedra, el retrato, la escalera a la torre y **el Libro de los Diez** abierto en su atril, con un brillo que respira y la página arrancada a la vista. También el gato durmiendo en el sillón (el de "No, ahí no, que está el gato"), mesita con papeles y vela, reloj y biblioteca baja.
+- **Carpintería de Fermín:** bancos de carpintero, tableros de herramientas, caballetes con tablas, pilas de madera, aserrín en el piso, escalera de mano y Fermín trabajando.
+- **Casa de Simón y Fermín** (la casa G, al sur del arroyo): dos camas, chimenea, cuadros, las cañas de pescar y la mesa con **el mapa a medio dibujar** de Simón; él está ahí. Mundo.md juntaba la casa con la carpintería; las separé porque pediste las dos.
+- **Casa de Doña Inés** (la casa E, junto a la plaza): telar, rueca, chimenea, mesa con platos y verduras, ollas colgadas e Inés sentada tejiendo con su canasta.
+- **Cabaña de Ramiro:** redes con flotadores en la pared, **la placa vacía para el Viejo Bigotes**, cañas, cama, baldes y canasta, y Ramiro.
+
+**Los que ya existían**, al mismo nivel:
+- **Tu casa:** ventana con cortinas, el dibujo de los dos chicos, chimenea con fuego, ropero, baúl, mesita con vela, canasta y planta.
+- **La tienda:** frascos de colores en los estantes, hierbas colgadas, caldero burbujeando con luz verde, vitrina, ventanas y plantas.
+- **La herrería:** fuelle, carbón, piedra de afilar, balde, tablero de herramientas, ventana y candelabro.
+
+**Cómo se ven:**
+- Todos tienen luz cálida: fuego animado en las chimeneas, velas, apliques que titilan, ambiente ámbar y polvo flotando en la luz.
+- Lo que no existe en LPC se dibuja por código (`Props`): el Libro, el mapa, las redes, las cañas, el gato, el dibujo de los chicos, las hierbas, la placa y los pilotes.
+
+**Arte nuevo** (LPC Revised, todo OGA-BY 3.0, en el manifiesto con su sha256 y en `arte-licencias.csv`):
+- Muebles: escritorio con espejo, reloj de pie, caballete, banco de carpintero, caldero, espejo, escalera de mano y chimenea de hierro.
+- Asientos y textiles: sillas, sillones, telar y rueca.
+- Objetos chicos: velas, papeles, herramientas de carpintero, aserrín, cosas de cocina, almohadas y atizador.
+- Pared y estructura: cuadros, espejos y la escalera interior.
+- Dos mesas y dos camas del repo no tienen entrada en su `Credits.txt`; no las usé y las borré.
+
+**NPCs nuevos:** Marga, Fermín, Ramiro, un parroquiano y una viajera, con sus frases. Simón tiene frases propias. Simón e Inés ahora tienen la animación de sentarse.
+
+**Lo que faltó del hito 2:**
+- **Toldo de la tienda:** bajé la hoja, pero sus piezas son vistas de costado y no quedaban bien sobre la ventana. Lo dibujé por código a rayas naranja y crema, con el borde festoneado.
+- **Cabaña de Ramiro:** pilotes de madera bajo el porche y redes con flotadores colgadas al costado.
+
+**Distribución:**
+- Saqué una captura de la región entera (`docs/capturas-v05/region_mapa.png`, modo `mapa` de `screenshot.gd`).
+- La cabaña de Ramiro quedaba pegada a la carpintería: la corrí 5 tiles al oeste y le despejé el frente.
+- El resto está bien repartido. El único problema es un vacío grande al sureste, entre el arroyo y la colina: lo lleno con flora en el hito 4 en vez de mover casas.
+
+**Para las rutinas (hito 3):** los lugares quedaron definidos en `salas.json` (`posada`, `casa_elias`, `carpinteria`, `casa_simon`, `casa_ines`, `cabana`), con la posición de cada NPC en su interior.
