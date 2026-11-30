@@ -39,7 +39,7 @@ func _initialize() -> void:
 			var pack_id: String = str(r.get("pack", ""))
 			for problem: String in Credits.pack_problems(pack_id, packs.get(pack_id)):
 				unverified.append("%s: %s" % [r["archivo"], problem])
-		elif not (Credits.is_free(lic) or lic == "propio" or font):
+		elif not (Credits.is_free(lic) or lic == "propio" or font or lic == Credits.PROVISIONAL):
 			blocked.append("%s (%s)" % [r["archivo"], lic])
 	_check(blocked.is_empty(), "sin CC-BY, CC-BY-SA ni GPL: %s" % [blocked])
 	_check(unverified.is_empty(), "los packs comerciales están verificados: %s" % [unverified])
@@ -78,6 +78,19 @@ func _initialize() -> void:
 	var bad: Array = Credits.unconfirmed(fake)
 	_check(bad.size() == 1 and bad[0]["archivo"] == "b.png", "detecta la fila sin confirmar")
 	_check_eq(Credits.unconfirmed(rows).size(), 0, "el juego no usa nada sin confirmar")
+
+	_section("provisorios: solo imágenes generadas y voces TTS, y el export final no los deja pasar")
+	var prov: Array = rows.filter(func(r: Dictionary) -> bool: return r["licencia"] == Credits.PROVISIONAL)
+	var misplaced: Array = prov.filter(func(r: Dictionary) -> bool: return not Credits.PROVISIONAL_DIRS.any(func(d: String) -> bool: return str(r["archivo"]).begins_with(d)))
+	_check_eq(misplaced, [], "los provisorios están en assets/prologo/ o assets/voz/")
+	var jpgs: Array[String] = _files("res://assets", ".jpg")
+	_check(jpgs.all(func(p: String) -> bool: return by_file.has(p)), "cada JPG tiene crédito")
+	var out: Array = []
+	var code: int = OS.execute("node", [ProjectSettings.globalize_path("res://tools/arte/importar.js"), "--check", "--final"], out, true)
+	if code == -1:
+		print("  (sin node: no se prueba el chequeo final)")
+	else:
+		_check_eq(code != 0, not prov.is_empty(), "con %d provisorios, importar.js --check --final %s" % [prov.size(), "falla" if not prov.is_empty() else "pasa"])
 	_finish()
 
 

@@ -5,6 +5,10 @@ const PATH: String = "res://data/credits.json"
 const FREE_PREFIXES: Array[String] = ["CC0", "OGA-BY"]
 ## Packs comprados o encargados, con la licencia guardada y revisada a mano (docs/licencias/README.md).
 const COMMERCIAL: String = "COMERCIAL-VERIFICADA"
+## Imágenes generadas y voces TTS de prueba: valen en itch, nunca en una versión final (export_web.ps1 -Final).
+const PROVISIONAL: String = "PROVISORIA"
+## Las únicas carpetas donde puede haber algo provisorio.
+const PROVISIONAL_DIRS: Array[String] = ["assets/prologo/", "assets/voz/"]
 const PACKS_PATH: String = "res://docs/licencias/packs.json"
 const PACK_FIELDS: Array[String] = ["nombre", "autores", "url", "licencia", "licencia_sha256", "revisado_por", "revisado_el"]
 const PACK_PERMITS: Array[String] = ["juegos_comerciales", "play_store", "hecho_con_ia"]

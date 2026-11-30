@@ -3,6 +3,9 @@
 //                                        data/credits.json y CREDITS.md
 //   node tools/arte/importar.js --check  no copia nada: falla si un asset del juego no tiene crédito o si
 //                                        alguno tiene la licencia sin confirmar (lo corre el export web)
+//   node tools/arte/importar.js --check --final  además falla si queda algo PROVISORIO (export para la tienda)
+// PROVISORIA: imágenes generadas y voces TTS de prueba (data/art/seleccion.json → provisorios). Sirven para probar
+// en itch, pero nunca salen en una versión final: hay que reemplazarlas.
 // La licencia de cada pieza sale de docs/arte-licencias.csv (se edita en tools/arte/registry.js).
 const fs = require('fs'), path = require('path');
 const { decode, encode, canvas, blit } = require('./png.js');
@@ -17,7 +20,9 @@ const OUT_LPC = 'assets/lpc';
 const FREE = /^(CC0|OGA-BY)/;
 const COM = require('./comerciales.js');
 const comercialOk = (licencia, pack) => licencia === COM.LICENCIA && !!pack && COM.problemas(pack).length === 0;
-const allowed = c => FREE.test(c.licencia) || comercialOk(c.licencia, c.pack) || c.licencia === 'propio' || (/^SIL OFL/.test(c.licencia) && /\.(ttf|otf|txt)$/i.test(c.archivo));
+const PROV = 'PROVISORIA';
+const FINAL = process.argv.includes('--final');
+const allowed = c => c.licencia === PROV || FREE.test(c.licencia) || comercialOk(c.licencia, c.pack) || c.licencia === 'propio' || (/^SIL OFL/.test(c.licencia) && /\.(ttf|otf|txt)$/i.test(c.archivo));
 const rel = p => path.relative(ROOT, p).replace(/\\/g, '/');
 const die = msg => { console.error('ERROR: ' + msg); process.exit(1); };
 
@@ -52,7 +57,10 @@ function check() {
     if (c.licencia === COM.LICENCIA) for (const p of c.pack ? COM.problemas(c.pack) : ['sin "pack" en el crédito']) errors.push(`pack comercial: ${p} (${c.archivo})`);
     else if (!allowed(c)) errors.push(`licencia no permitida (${c.licencia}; solo CC0, OGA-BY o ${COM.LICENCIA}): ${c.archivo} (${c.pieza})`);
     if (!fs.existsSync(path.join(ROOT, c.archivo))) errors.push(`crédito de un archivo que no existe: ${c.archivo}`);
+    if (FINAL && c.licencia === PROV) errors.push(`provisorio (hay que reemplazarlo antes de una versión final): ${c.archivo}`);
   }
+  const prov = credits.filter(c => c.licencia === PROV).length;
+  if (prov && !FINAL) console.log(`Aviso: ${prov} archivo(s) PROVISORIOS (imágenes generadas, voces TTS). El export final (--final) no los deja pasar.`);
   if (errors.length) { errors.forEach(e => console.error('  ' + e)); die(`${errors.length} problema(s) de licencias: no se exporta.`); }
   console.log(`Licencias OK: ${credits.length} archivos con crédito confirmado.`);
 }
@@ -257,6 +265,11 @@ for (const e of sel.externos) {
     if (p.length) die(`${e.archivo}: el pack comercial no está verificado:\n  ${p.join('\n  ')}`);
   }
   credit(e.archivo, e.pieza, { licencia: e.licencia, verificacion: e.verificacion, autores: e.autores, fuentes: e.fuentes, ...(e.pack ? { pack: e.pack } : {}) });
+}
+
+for (const p of sel.provisorios || []) {
+  if (!fs.existsSync(path.join(ROOT, p.archivo))) die(`falta ${p.archivo} (provisorio)`);
+  credit(p.archivo, p.pieza, { licencia: PROV, verificacion: 'provisoria: ' + p.origen, autores: p.autores, fuentes: p.descripcion });
 }
 
 // --- Limpieza: lo que quedó de una selección anterior se borra ---

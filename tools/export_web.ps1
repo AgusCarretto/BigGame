@@ -14,10 +14,13 @@
 .EXAMPLE
   powershell -File tools/export_web.ps1
   powershell -File tools/export_web.ps1 -DebugBuild
+  powershell -File tools/export_web.ps1 -Final   (versión final: falla si queda algún archivo PROVISORIO)
 #>
 param(
     [string]$Godot = $(& (Join-Path $PSScriptRoot "find_godot.ps1")),
-    [switch]$DebugBuild
+    [switch]$DebugBuild,
+    # Versión final (tienda): además de las licencias, exige que no quede nada PROVISORIO (imágenes generadas, voces TTS).
+    [switch]$Final
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,9 +31,11 @@ if (-not (Test-Path $Godot)) {
 }
 
 Write-Host "Revisando licencias..."
-& node (Join-Path $project "tools\arte\importar.js") --check
+$checkArgs = @("--check")
+if ($Final) { $checkArgs += "--final" }
+& node (Join-Path $project "tools\arte\importar.js") @checkArgs
 if ($LASTEXITCODE -ne 0) {
-    throw "Hay assets sin crédito o con licencia sin confirmar: no se exporta. Confirmá la licencia en docs/arte-licencias.csv (tools/arte/registry.js) o sacá el asset de data/art/seleccion.json."
+    throw "Hay assets sin crédito, con licencia sin confirmar o (con -Final) provisorios: no se exporta. Confirmá la licencia en docs/arte-licencias.csv (tools/arte/registry.js) o sacá el asset de data/art/seleccion.json."
 }
 
 $build = Join-Path $project "build"
