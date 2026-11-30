@@ -1,6 +1,6 @@
 # Assets para el mundo, la zona 1 y la historia
 
-Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e [historia.md](historia.md), con su estado. Regla del proyecto: **solo CC0 u OGA-BY**, arte propio y fuentes SIL OFL (CLAUDE.md).
+Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e [historia.md](historia.md), con su estado. Regla del proyecto: CC0, OGA-BY, **COMERCIAL-VERIFICADA** (packs comprados o encargados con la licencia revisada en `docs/licencias/`), arte propio y fuentes SIL OFL (CLAUDE.md).
 
 ❓ = algo que quiero que confirmes.
 
@@ -12,7 +12,8 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | **EXISTE** | hay una pieza CC0 u OGA-BY; se agrega a `data/art/seleccion.json` |
 | **VERIFICAR** | existe, pero falta confirmar la licencia archivo por archivo o que encaje con el estilo |
 | **CÓDIGO** | se dibuja con las herramientas de `tools/arte/` (arte propio) |
-| **ENCARGAR** | conviene pagarle a un artista con cesión de derechos (queda como arte propio) |
+| **COMPRAR** | buscar un pack con licencia comercial; entra como COMERCIAL-VERIFICADA si la licencia permite juegos comerciales, Play Store y productos hechos con IA (`docs/licencias/README.md`) |
+| **ENCARGAR** | pagarle a un artista con cesión de derechos; el contrato va en `docs/licencias/` como un pack COMERCIAL-VERIFICADA |
 
 ## Fuentes
 
@@ -72,7 +73,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Estatua de los Diez | CÓDIGO | diez personajes del GEN en pose quieta con shader de piedra |
 | Lápidas | CÓDIGO | 3 variantes |
 | Telescopio de Elías | CÓDIGO | |
-| Molino (quieto, le falta una pieza) | ENCARGAR o CÓDIGO | no hay en LR; es grande y llamativo ❓ |
+| Molino (quieto, le falta una pieza) | COMPRAR o CÓDIGO | no hay en LR; es grande y llamativo |
 | Colmenas | CÓDIGO | |
 | Tablero de pedidos | CÓDIGO | madera de LR + papelitos |
 
@@ -80,7 +81,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 
 | Pieza | Estado | Fuente o cómo |
 |---|---|---|
-| Gallinas, perro, gato, patos, ardillas, pájaros, ciervo | VERIFICAR / ENCARGAR | los animales LPC de OpenGameArt suelen ser CC-BY-SA o GPL. Buscar CC0/OGA-BY ❓; si no hay, los chicos (gallina, pájaro, pato, ardilla) por CÓDIGO y el perro, el gato y el ciervo, ENCARGAR |
+| Gallinas, perro, gato, patos, ardillas, pájaros, ciervo | VERIFICAR / COMPRAR | los animales LPC de OpenGameArt suelen ser CC-BY-SA o GPL. Buscar CC0/OGA-BY; si no hay, COMPRAR un pack de animales en estilo LPC de 32 px (es lo más probable de encontrar), y si tampoco, los chicos por CÓDIGO y los grandes, ENCARGAR |
 | Peces que saltan, mariposas, libélulas, luciérnagas | CÓDIGO | 2–4 cuadros o partículas |
 
 ## 2. NPCs (mundo.md §4)
@@ -164,7 +165,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Esqueleto arquero (arco y flecha) | VERIFICAR | arcos del GEN ❓; la flecha, CÓDIGO |
 | Gusano de roca | CÓDIGO | como la baba: forma simple, sale del piso, grietas de aviso |
 | Élites (Capitán Esqueleto, Baba Reina, Gusano grande) | CÓDIGO | los mismos sprites + aura, recolor y tamaño; la Baba Reina, dibujada al doble (no escalada) |
-| La Encapuchada | VERIFICAR | GEN: túnica con capucha CC0/OGA-BY ❓; si no hay, ENCARGAR |
+| La Encapuchada | VERIFICAR | GEN: túnica con capucha CC0/OGA-BY ❓; si no hay, COMPRAR o ENCARGAR |
 | El Rey Esqueleto (corona, capa, escudo que se parte) | EN JUEGO + CÓDIGO | `SkeletonBoss` actual + corona y escudo propios |
 | Huesos que vuela, piedras del techo, sombras de aviso | CÓDIGO | `hueso.png` ya existe |
 
@@ -176,7 +177,8 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Brújula de Alma, nota de Simón, página arrancada, tablilla | CÓDIGO | iconos y una vista grande para leer |
 | Escenas de los momentos lindos | CÓDIGO | con los personajes y emociones del GEN (ya hay caras `happy`, `sad`, `shock`) |
 | Ilustraciones de la leyenda (3 o 4 cuadros) | ENCARGAR | opcional; le darían mucho peso al prólogo y al giro ❓ |
-| Guardianes de las zonas 2 a 10 | ENCARGAR | no hay jefes grandes CC0/OGA-BY; para la zona 2 y 3 (lanzamiento) es lo primero a encargar |
+| Guardianes de las zonas 2 a 10 | COMPRAR / ENCARGAR | no hay jefes grandes CC0/OGA-BY. Buscar packs de jefes en estilo LPC; lo que no exista, ENCARGAR. Los de las zonas 2 y 3 (lanzamiento) van primero |
+| Simón como jefe (pelea antes del Devorador) | EN JUEGO + CÓDIGO | su paper doll del GEN con espada; la sombra que lo envuelve en la fase 3, CÓDIGO (shader) |
 | El Devorador de Luz | CÓDIGO + ENCARGAR | la "ausencia de luz" puede ser shader; si tiene cuerpo, ENCARGAR |
 
 ## 8. Sonido y música
@@ -184,7 +186,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Pieza | Estado | Fuente o cómo |
 |---|---|---|
 | Música de aldea y mazmorra | EN JUEGO | propia (`tools/arte/musica.js`) |
-| Música de noche, lago, bosque, posada, jefe, giro | CÓDIGO / ENCARGAR | se pueden generar como las actuales; para el jefe y el giro, ENCARGAR a un músico daría otro nivel ❓ |
+| Música de noche, lago, bosque, posada, jefe, giro | CÓDIGO / COMPRAR / ENCARGAR | se pueden generar como las actuales; para los jefes y el giro, COMPRAR un pack de música o ENCARGAR a un músico daría otro nivel |
 | Caja de música (easter egg) | CÓDIGO | la melodía de la aldea en otro timbre |
 | Agua, cascada, pájaros, grillos, ranas, viento | EXISTE | buscar en OpenGameArt filtrando por CC0; también KENNEY |
 | Martillo, fragua, vapor, chapoteo, carrete | EXISTE | KENNEY (`Impact Sounds`, `RPG Audio`) |
@@ -205,9 +207,9 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 
 **A verificar antes de dibujar nada:** bordes de agua en `terrain_summer`, herramientas, escudos, arcos y túnica con capucha en el GEN, y animales CC0/OGA-BY.
 
-**A encargar:**
-- animales grandes (perro, gato, ciervo), si no aparecen libres;
+**A comprar o encargar** (todo como COMERCIAL-VERIFICADA):
+- animales, si no aparecen libres;
 - guardianes de las zonas 2 y 3;
-- opcional: ilustraciones de la leyenda y música del jefe y del giro.
+- opcional: molino, ilustraciones de la leyenda y música de los jefes y del giro.
 
-❓ **Comprar packs con licencia comercial** (itch.io y otros) choca con la regla de solo CC0/OGA-BY, con `importar.js --check` y con `tests/licenses_test.gd`. Mi recomendación: no comprar packs. Encargar con cesión de derechos y registrarlo como arte propio.
+**Comprar y encargar (decidido el 2026-11-30):** se puede, con la categoría COMERCIAL-VERIFICADA. Antes de pagar un pack, leer la licencia y confirmar los tres permisos. Muchos packs de itch.io no dicen nada sobre la IA, y algunos la prohíben (Mana Seed, por ejemplo). Si no lo dice, se le pregunta al autor antes de comprar.

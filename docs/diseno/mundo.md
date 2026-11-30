@@ -53,7 +53,7 @@ Esquema sin escala exacta (norte arriba).
 
 - **El arroyo** nace en la cascada (noreste), baja por el este, cruza la aldea al sur de la plaza (el arroyo actual) y desemboca en el lago. Es la columna vertebral del mapa: siempre que lo seguís, llegás a algún lado.
 - **La aldea actual** (`data/rooms/aldea.txt`, 48 × 34) es el núcleo de la nueva aldea: se conserva la plaza, la huerta y el puente, y se agregan alrededor la posada, el pozo, el lago y el bosque.
-- **La boca de la mazmorra se muda al norte, dentro del bosque.** Ir a la mazmorra es cruzar el bosque: se siente como salir de aventura. Desde el piso 5 hay un atajo (ver §6). ❓ Hoy la entrada está al sur de la aldea.
+- **La boca de la mazmorra se muda al norte, dentro del bosque.** Ir a la mazmorra es cruzar el bosque: se siente como salir de aventura. Desde el piso 5 hay un atajo (ver §6). Hoy la entrada está al sur de la aldea (decidido el 2026-11-30).
 
 ## 3. Zonas
 

@@ -63,7 +63,7 @@ Diseño de los pisos 1 a 5: salas, puertas, llaves, puzzles, secretos y el jefe.
 
 - **Mapa automático:** el menú muestra las salas que ya visitaste, sus puertas y los cofres abiertos.
 - **Mapa de la zona:** en un cofre del piso 1. Muestra todas las salas de los cinco pisos (una página por piso), también las que no visitaste. No muestra las salas secretas.
-- **Brújula de Alma** (regalo de Simón antes de la primera bajada, ver historia.md §10.4): se lleva siempre, en todas las zonas.
+- **Brújula de Alma** (regalo de Simón antes de la primera bajada, ver historia.md §11.4): se lleva siempre, en todas las zonas.
   - En el mapa marca los cofres sin abrir, la llave grande y la sala del élite o el jefe.
   - **Tintinea** al entrar a una sala que tiene un secreto (pared agrietada, muro falso o cofre escondido). No dice dónde, solo que hay algo.
 - El mapa se abre con un botón chico en el HUD (al lado de Menú) y tiene una pestaña por zona.
@@ -125,7 +125,7 @@ La zona 1 muestra caminos que todavía no se pueden usar, para que el jugador se
 - **Se conservan:** el cofre grande (las Bombas), el mapa, la llave grande si ya la tenías, los atajos abiertos de un lado y las paredes rotas.
 - **Se pierde:** el oro y los materiales que juntaste **en ese piso**. Lo de los pisos anteriores de la bajada se conserva.
 - Si morís tres veces en el mismo piso, aparece la opción "Volver a la aldea" (sin castigo extra).
-- ❓ **Esto cambia la regla actual** (hoy, al morir, volvés a la aldea, perdés el oro de la bajada y el 25% del guardado). Recomiendo la nueva: con salas y puzzles fijos, empezar de cero la zona entera sería muy castigador. El "¿sigo o vuelvo?" se mantiene porque volver desde la escalera guarda todo.
+- **Decidido el 2026-11-30.** Reemplaza la regla anterior: al morir volvías a la aldea, perdías el oro de la bajada y el 25% del guardado. El "¿sigo o vuelvo?" se mantiene porque volver desde la escalera guarda todo.
 
 ## 10. Enemigos de la zona 1
 
@@ -279,7 +279,7 @@ Opcional: 3 Palancas → 7 Barriles → 7S Secreta; 6 Pozo (gancho, más adelant
 
 **Piso 4, El Osario (14 salas).** Nichos con huesos, velas y vitrales rotos por donde entra luz.
 - Nuevo: **caminos con luz** (tres salas, de 1 a 3 cristales) y antorchas en el orden que marcan los dibujos de la pared.
-- **La Encapuchada** aparece en la sala anterior a la llave grande: cierra las rejas, llama esqueletos y se desvanece (historia.md §10.8).
+- **La Encapuchada** aparece en la sala anterior a la llave grande: cierra las rejas, llama esqueletos y se desvanece (historia.md §11.8).
 - Agua honda (aletas) y pasillo oscuro (farol).
 - Élite: **dos Capitanes Esqueleto** que se turnan para embestir.
 
@@ -287,10 +287,10 @@ Opcional: 3 Palancas → 7 Barriles → 7S Secreta; 6 Pozo (gancho, más adelant
 - **Puzzles que combinan todo:** bombas para encender antorchas lejos, un rayo de luz que se corta con un bloque, placas con babas.
 - Llave grande del jefe detrás del puzzle de luz más largo (4 cristales).
 - Pozo (gancho): materiales raros.
-- Antes de la puerta del jefe, la nota de Simón en la mochila (historia.md §10.9).
+- Antes de la puerta del jefe, la nota de Simón en la mochila (historia.md §11.9).
 - **El Rey Esqueleto** (sala XL 3 × 2), en tres fases. Los valores van en `data/enemies.json`.
   1. **Espada y escudo:** se cubre de frente, corta en arco y embiste. Las bombas le tiran el escudo por 3 s.
   2. **Huesos (a 66% de vida):** clava la espada en el piso y salen esqueletos de las tumbas de los costados (de a dos). Tira huesos en abanico.
   3. **Sin escudo (a 33%):** el escudo se parte. Más rápido, combo de tres cortes y un salto que hace temblar la sala y tira piedras del techo (con sombra de aviso).
-  - Al morir: su última frase (historia.md §10.10), se apaga una luz al fondo de la sala y se abre el **portal** a la aldea.
+  - Al morir: su última frase (historia.md §11.10), se apaga una luz al fondo de la sala y se abre el **portal** a la aldea.
 - Después: sala de descanso con el portal, el cofre del jefe (pieza de equipo rara y material de jefe) y la escalera a la zona 2 (cerrada hasta la próxima actualización).
