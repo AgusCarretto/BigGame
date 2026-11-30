@@ -280,7 +280,14 @@ func _build_walls() -> void:
 	shadows.setup(_shadow_quads(cfg["sombra"]))
 	add_child(shadows)
 	_build_wall_collision()
-	_build_wall_occluders()
+	if _light_shadows():
+		_build_wall_occluders()
+
+
+## Si las antorchas proyectan sombras de luz (receta → antorcha → luz → sombras). Apagadas por defecto: en 2D se
+## estiran hasta el borde de la luz y con dos antorchas se cruzan en franjas negras. Sin ellas, los oclusores sobran.
+func _light_shadows() -> bool:
+	return bool((recipe.get("antorcha", {}) as Dictionary).get("luz", {}).get("sombras", false))
 
 
 ## Sombra en el piso al pie de la pared norte (alta) y, más corta, al costado de las paredes laterales.
@@ -419,7 +426,9 @@ func _add_solid(recorte: String, pieza: String, base: Vector2, hit: Array, occlu
 	body.position = base
 	var s: Sprite2D = _sprite(recorte, pieza)
 	var r: Rect2 = s.region_rect
-	s.position = Vector2(0, -r.size.y / 2.0 + 2)
+	# Se apoya donde termina el dibujo, no el recorte (las filas vacías de abajo son el "pie" que mide el importador).
+	var pie: int = int((_atlas[recorte].get("pie", {}) as Dictionary).get(pieza, 0))
+	s.position = Vector2(0, -r.size.y / 2.0 + 2 + pie)
 	body.add_child(s)
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -427,7 +436,13 @@ func _add_solid(recorte: String, pieza: String, base: Vector2, hit: Array, occlu
 	shape.shape = rect
 	shape.position = Vector2(0, -float(hit[1]) / 2.0)
 	body.add_child(shape)
-	_add_occluder(Vector2(0, -float(occluder[1]) / 2.0), Vector2(occluder[0], occluder[1]), body)
+	if _light_shadows():
+		_add_occluder(Vector2(0, -float(occluder[1]) / 2.0), Vector2(occluder[0], occluder[1]), body)
+	# Sombra ovalada al pie, del ancho de lo que tapa (la misma que usan las cosas de la aldea).
+	var sh := GroundShadow.new()
+	sh.size = Vector2(float(occluder[0]) + 6.0, maxf(6.0, (float(occluder[0]) + 6.0) / 3.5))
+	sh.position = Vector2(2, -1)
+	body.add_child(sh)
 	add_child(body)
 	return body
 

@@ -11,8 +11,15 @@ func _ready() -> void:
 	z_index = -13
 
 
+## Solo se redibuja cuando cambia (las de las cosas quietas se dibujan una vez; son muchas en la aldea).
+var _drawn: Vector2 = Vector2(-1, -1)
+
+
 func _process(_delta: float) -> void:
-	queue_redraw()
+	var now := Vector2(size * scale_factor)
+	if now != _drawn:
+		_drawn = now
+		queue_redraw()
 
 
 func _draw() -> void:
