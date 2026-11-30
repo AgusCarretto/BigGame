@@ -8,7 +8,7 @@ func _initialize() -> void:
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _frames(3)
-	_check_eq(main.room_id, "combate", "arranca en la sala de combate")
+	_check_eq(main.room_id, "aldea", "arranca en la aldea")
 	_check(not HitboxDebug.enabled, "áreas de golpe apagadas por defecto")
 
 	_section("menú")

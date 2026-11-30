@@ -1,11 +1,12 @@
 class_name Main
 extends Node2D
-## v0.1: salas de combate (data/rooms/salas.json). Arma la sala, el jugador, los enemigos de las letras del plano,
-## la cámara, el HUD y los controles; conecta la sensación de golpe y los sonidos; reinicia al morir o al limpiar.
-## La sala de pruebas tiene enemigos que reaparecen y un muñeco que cuenta toques y aciertos.
+## El ciclo: aldea → piso 1..N → volver por el portal (se guarda el oro) o morir (se pierde) → aldea.
+## Lugares en data/rooms/salas.json. Arma cada lugar con jugador, enemigos de las letras del plano, cámara, HUD y
+## controles; conecta la sensación de golpe, el oro, las salidas, la tienda y el descanso; guarda la partida.
 
 signal death_shown
 signal room_cleared
+signal place_changed(id: String)
 
 const ROOM_SCENE: PackedScene = preload("res://game/room/room.tscn")
 const PLAYER_SCENE: PackedScene = preload("res://game/player/player.tscn")
@@ -17,16 +18,21 @@ const ENEMY_SCENES: Dictionary = {
 	"B": preload("res://game/enemies/slime.tscn"),
 	"D": preload("res://game/enemies/dummy.tscn"),
 }
+const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime"}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
-const CLEAR_PANEL_DELAY: float = 0.9
+const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
 
-var room: Room
+## La sala actual (Room en la mazmorra, Village en la aldea; las dos responden lo mismo a Main).
+var room: Node2D
 var room_id: String = ""
 var player: Player
 var fx: HitFx
 var camera: GameCamera
 var hitboxes: HitboxDebug
+var exits: Array[RoomExit] = []
+## Vida que se conserva entre pisos durante una bajada (0 = llena).
+var run_hp: int = 0
 var _rooms: Array = []
 var _room_cfg: Dictionary
 var _alive_enemies: int = 0
@@ -37,6 +43,8 @@ var _ended: bool = false
 @onready var panel: EndPanel = $EndPanel
 @onready var vignette: Vignette = $Vignette
 @onready var menu: DebugMenu = $DebugMenu
+@onready var shop: ShopPanel = $ShopPanel
+@onready var toast: Toast = $Toast
 
 
 func _ready() -> void:
@@ -45,33 +53,50 @@ func _ready() -> void:
 	if save:
 		save.call("register_section", Progress.SAVE_SECTION, Progress.to_dict, Progress.from_dict)
 	_rooms = JSON.parse_string(FileAccess.get_file_as_string(ROOMS_PATH))["salas"]
-	panel.retry_pressed.connect(restart)
+	panel.retry_pressed.connect(_on_retry)
 	panel.next_pressed.connect(func() -> void: go_to("pruebas"))
 	menu.room_requested.connect(go_to)
 	menu.reset_dummy_requested.connect(func() -> void:
 		for d: Node in get_tree().get_nodes_in_group(&"enemies"):
 			if d is Dummy:
 				d.reset_counts())
-	go_to(_rooms[0]["id"])
+	shop.bought.connect(func() -> void:
+		player.potions = Progress.potions
+		_refresh_hud()
+		_sfx("buy")
+		_save())
+	go_to("aldea")
 
 
-## Arma la sala con ese id desde cero.
+func floors() -> int:
+	return int(Progress.econ()["pisos"])
+
+
+## Arma el lugar con ese id desde cero.
 func go_to(id: String) -> void:
 	for r: Dictionary in _rooms:
 		if r["id"] == id:
 			_room_cfg = r
 			room_id = id
 			Progress.floor_number = int(r.get("piso", 0))
-	restart()
+	if Progress.floor_number > 0:
+		Progress.reach(Progress.floor_number)
+	# Al final del cuadro: muchas veces se llega acá desde una zona que el jugador pisó (detección de física),
+	# y en ese momento no se puede borrar la sala.
+	restart.call_deferred()
+	toast.reveal()
+	place_changed.emit(id)
 
 
 func restart() -> void:
 	panel.hide_panel()
+	shop.close()
 	get_tree().paused = false
 	for n: Node in [room, fx, camera, hitboxes]:
 		if n:
 			n.queue_free()
 			remove_child(n)
+	exits.clear()
 	_build()
 
 
@@ -82,15 +107,29 @@ func panel_visible() -> bool:
 func _build() -> void:
 	_ended = false
 	Engine.time_scale = 1.0
-	room = ROOM_SCENE.instantiate()
-	room.layout_path = _room_cfg["plano"]
-	room.recipe_path = _room_cfg["receta"]
-	room.seed_override = int(_room_cfg.get("semilla", -1))
+	if _room_cfg.get("tipo", "") == "aldea":
+		var v := Village.new()
+		v.layout_path = _room_cfg["plano"]
+		v.recipe_path = _room_cfg["receta"]
+		room = v
+		v.rest_requested.connect(_rest)
+		v.shop_requested.connect(func() -> void:
+			_sfx("shop")
+			shop.open())
+		v.descend_requested.connect(func() -> void: _descend(1))
+	else:
+		var r: Room = ROOM_SCENE.instantiate()
+		r.layout_path = _room_cfg["plano"]
+		r.recipe_path = _room_cfg["receta"]
+		r.seed_override = int(_room_cfg.get("semilla", -1))
+		room = r
 	add_child(room)
 	player = PLAYER_SCENE.instantiate()
 	room.add_child(player)
 	player.global_position = room.player_spawn()
 	player.reset_physics_interpolation()
+	if run_hp > 0 and Progress.floor_number > 0:
+		player.get_health().set_hp(run_hp)
 	camera = GameCamera.new()
 	camera.name = "GameCamera"
 	add_child(camera)
@@ -105,6 +144,22 @@ func _build() -> void:
 	hitboxes = HitboxDebug.new()
 	add_child(hitboxes)
 	_warm_up()
+	_connect_player()
+	hud.bind(player)
+	controls.player = player
+	player.potions = Progress.potions
+	player.potions_changed.connect(func(n: int) -> void: Progress.potions = n)
+	_refresh_hud()
+	_alive_enemies = 0
+	var spawns: Dictionary = room.spawns()
+	for letter: String in spawns:
+		for pos: Vector2 in spawns[letter]:
+			_spawn(letter, pos)
+	if Progress.floor_number > 0:
+		_build_exits()
+
+
+func _connect_player() -> void:
 	player.hit_landed.connect(func(target: Node2D, damage: int, step: Dictionary, aim: Vector2) -> void:
 		fx.impact(target, damage, HitFx.ENEMY_DAMAGE, float(step["hitstop"]))
 		fx.sparks(target.global_position + Vector2(0, -16) - aim * 8.0, aim)
@@ -121,16 +176,6 @@ func _build() -> void:
 			if d is Dummy:
 				d.count_tap(player.global_position))
 	player.died.connect(_on_player_died)
-	hud.bind(player)
-	controls.player = player
-	player.potions = Progress.potions
-	player.potions_changed.connect(func(n: int) -> void: Progress.potions = n)
-	_refresh_hud()
-	_alive_enemies = 0
-	var spawns: Dictionary = room.spawns()
-	for letter: String in spawns:
-		for pos: Vector2 in spawns[letter]:
-			_spawn(letter, pos)
 
 
 func _spawn(letter: String, pos: Vector2) -> Enemy:
@@ -144,44 +189,83 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 	return e
 
 
-func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Room) -> void:
+# --- Salidas de los pisos ---
+
+func _build_exits() -> void:
+	var marks: Dictionary = room.exits()
+	if marks.has("O"):
+		exits.append(_make_exit(RoomExit.Kind.PORTAL, marks["O"], _return_home))
+	if marks.has("X") and Progress.floor_number < floors():
+		exits.append(_make_exit(RoomExit.Kind.STAIRS, marks["X"], func() -> void: _descend(Progress.floor_number + 1)))
+
+
+func _make_exit(kind: RoomExit.Kind, pos: Vector2, action: Callable) -> RoomExit:
+	var ex := RoomExit.new()
+	ex.kind = kind
+	ex.position = pos
+	ex.used.connect(action)
+	room.add_child(ex)
+	return ex
+
+
+func _open_exits() -> void:
+	for ex: RoomExit in exits:
+		ex.open()
+	_sfx("portal")
+	toast.show_text(tr("WAY_OPEN") if Progress.floor_number < floors() else tr("LAST_FLOOR"))
+
+
+func _descend(to_floor: int) -> void:
+	_sfx("stairs")
+	run_hp = player.get_health().hp if Progress.floor_number > 0 else 0
+	go_to("piso%d" % to_floor)
+	_save()
+
+
+func _return_home() -> void:
+	var got: int = Progress.bank_run()
+	run_hp = 0
+	_sfx("portal")
+	go_to("aldea")
+	if got > 0:
+		toast.show_text(tr("BANKED") % got, HUD_GOLD)
+	_save()
+
+
+# --- Aldea ---
+
+func _rest() -> void:
+	if player.get_health().is_full():
+		return
+	player.get_health().setup(player.get_health().max_hp)
+	fx.heal_number(player, player.get_health().max_hp)
+	_sfx("potion")
+	toast.show_text(tr("RESTED"))
+	_save()
+
+
+# --- Enemigos, oro, muerte ---
+
+func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D) -> void:
 	_sfx("bones")
-	if not bool(_room_cfg.get("reaparecen", false)):
-		_drop_gold(letter, pos)
 	if bool(_room_cfg.get("reaparecen", false)):
 		await get_tree().create_timer(float(_room_cfg.get("reaparecer_en", 3.0)), false).timeout
 		if is_instance_valid(in_room) and in_room == room:
 			_alive_enemies -= 1
 			_spawn(letter, pos)
 		return
+	_drop_gold(letter, pos)
 	_alive_enemies -= 1
-	if _alive_enemies <= 0 and not _ended:
-		_ended = true
+	if _alive_enemies <= 0 and not _ended and Progress.floor_number > 0:
 		room_cleared.emit()
-		await get_tree().create_timer(CLEAR_PANEL_DELAY, true, false, true).timeout
-		if is_instance_valid(panel):
-			panel.show_clear(room_id != "pruebas")
-
-
-func _on_player_died() -> void:
-	if _ended:
-		return
-	_ended = true
-	fx.set_base_time_scale(DEATH_SLOWMO)
-	await get_tree().create_timer(DEATH_PANEL_DELAY, true, false, true).timeout
-	if not is_instance_valid(panel) or player == null or player.state != Player.State.DEAD:
-		return
-	fx.set_base_time_scale(1.0)
-	panel.show_death()
-	death_shown.emit()
+		_open_exits()
 
 
 ## Monedas por el oro que suelta un enemigo (más en pisos profundos).
 func _drop_gold(letter: String, pos: Vector2) -> void:
-	var ids: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime"}
-	if not ids.has(letter):
+	if not ENEMY_IDS.has(letter):
 		return
-	var total: int = Progress.gold_for(CombatData.enemy(ids[letter]), maxi(1, Progress.floor_number))
+	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
 	for v: int in Coin.split(total, int(Progress.econ()["monedas_max_por_enemigo"])):
 		var c := Coin.new()
 		c.value = v
@@ -198,9 +282,44 @@ func _on_coin(value: int) -> void:
 	_sfx("coin")
 
 
+func _on_player_died() -> void:
+	if _ended:
+		return
+	_ended = true
+	var subtitle: String = ""
+	var button: String = ""
+	if Progress.floor_number > 0:
+		var lost: Dictionary = Progress.die()
+		subtitle = tr("LOST_GOLD") % [lost["run"] + lost["bank"], lost["bank"]]
+		button = tr("BACK_TO_VILLAGE")
+		run_hp = 0
+		_refresh_hud()
+		_save()
+	fx.set_base_time_scale(DEATH_SLOWMO)
+	await get_tree().create_timer(DEATH_PANEL_DELAY, true, false, true).timeout
+	if not is_instance_valid(panel) or player == null or player.state != Player.State.DEAD:
+		return
+	fx.set_base_time_scale(1.0)
+	panel.show_death(subtitle, button)
+	death_shown.emit()
+
+
+func _on_retry() -> void:
+	if Progress.floor_number > 0:
+		go_to("aldea")
+	else:
+		restart()
+
+
 func _refresh_hud() -> void:
 	hud.set_gold(Progress.banked, Progress.run_gold)
 	hud.set_place(tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)
+
+
+func _save() -> void:
+	var save: Node = get_node_or_null("/root/Save")
+	if save:
+		save.call("save_now")
 
 
 ## Muestra una vez, fuera de la vista, los efectos que usan shaders propios (chispas aditivas, estela), así el

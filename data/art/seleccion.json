@@ -41,6 +41,25 @@
 				"slash",
 				"hurt"
 			]
+		},
+		"tendera": {
+			"tipo": "npc",
+			"cuerpo": "female",
+			"piezas": [
+				"shadow",
+				"body:light",
+				"heads_human_female:light",
+				"face_neutral:light",
+				"hair_braid:dark_brown",
+				"torso_clothes_longsleeve2:yellow",
+				"torso_aprons_apron_full:white",
+				"legs_pants:maroon",
+				"feet_boots_basic:brown"
+			],
+			"animaciones": [
+				"idle",
+				"walk"
+			]
 		}
 	},
 	"recortes": [
@@ -289,6 +308,258 @@
 					32
 				]
 			}
+		},
+		{
+			"id": "pasto",
+			"pieza": "lpcr_terrain_terrain_summer",
+			"archivo": "revised/Terrain/terrain_summer.png",
+			"tamano": 32,
+			"piezas": {
+				"p0": [
+					96,
+					32
+				],
+				"p1": [
+					128,
+					32
+				],
+				"p2": [
+					160,
+					32
+				],
+				"p3": [
+					96,
+					64
+				],
+				"p4": [
+					128,
+					64
+				],
+				"p5": [
+					160,
+					64
+				]
+			}
+		},
+		{
+			"id": "plaza",
+			"pieza": "lpcr_structure_floor_tile_a",
+			"archivo": "revised/Structure/Floor/Tile A.png",
+			"tamano": 32,
+			"piezas": {
+				"base": [
+					0,
+					32
+				]
+			}
+		},
+		{
+			"id": "fachada_casa",
+			"pieza": "lpcr_structure_walls_brick_wall_a",
+			"archivo": "revised/Structure/Walls/Brick Wall A.png",
+			"tamano": 32,
+			"piezas": {
+				"sup": [
+					32,
+					0
+				],
+				"med": [
+					32,
+					32
+				],
+				"inf": [
+					32,
+					64
+				]
+			}
+		},
+		{
+			"id": "fachada_tienda",
+			"pieza": "lpcr_structure_walls_brick_wall_a",
+			"archivo": "revised/Structure/Walls/Brick Wall A.png",
+			"tamano": 32,
+			"piezas": {
+				"sup": [
+					128,
+					96
+				],
+				"med": [
+					128,
+					128
+				],
+				"inf": [
+					128,
+					160
+				]
+			}
+		},
+		{
+			"id": "techo_casa",
+			"pieza": "lpcr_structure_roofing_flat_shingle_roof_a",
+			"archivo": "revised/Structure/Roofing/Flat Shingle Roof A.png",
+			"tamano": 32,
+			"piezas": {
+				"a0": [
+					416,
+					0
+				],
+				"a1": [
+					448,
+					0
+				],
+				"a2": [
+					480,
+					0
+				],
+				"b0": [
+					416,
+					32
+				],
+				"b1": [
+					448,
+					32
+				],
+				"b2": [
+					480,
+					32
+				],
+				"c0": [
+					416,
+					96
+				],
+				"c1": [
+					448,
+					96
+				],
+				"c2": [
+					480,
+					96
+				]
+			}
+		},
+		{
+			"id": "techo_tienda",
+			"pieza": "lpcr_structure_roofing_flat_shingle_roof_a",
+			"archivo": "revised/Structure/Roofing/Flat Shingle Roof A.png",
+			"tamano": 32,
+			"piezas": {
+				"a0": [
+					416,
+					256
+				],
+				"a1": [
+					448,
+					256
+				],
+				"a2": [
+					480,
+					256
+				],
+				"b0": [
+					416,
+					288
+				],
+				"b1": [
+					448,
+					288
+				],
+				"b2": [
+					480,
+					288
+				],
+				"c0": [
+					416,
+					352
+				],
+				"c1": [
+					448,
+					352
+				],
+				"c2": [
+					480,
+					352
+				]
+			}
+		},
+		{
+			"id": "ventana",
+			"pieza": "lpcr_structure_windows_stone_windows_a",
+			"archivo": "revised/Structure/Windows/Stone Windows A.png",
+			"tamano": 32,
+			"piezas": {
+				"ventana": [
+					64,
+					0,
+					32,
+					64
+				]
+			}
+		},
+		{
+			"id": "arboles",
+			"pieza": "lpcr_terrain_trees_summer",
+			"archivo": "revised/Terrain/trees_summer.png",
+			"tamano": 32,
+			"piezas": {
+				"a": [
+					128,
+					0,
+					96,
+					128
+				],
+				"b": [
+					224,
+					0,
+					96,
+					128
+				],
+				"c": [
+					320,
+					0,
+					96,
+					128
+				],
+				"d": [
+					128,
+					256,
+					96,
+					128
+				],
+				"pino": [
+					128,
+					384,
+					96,
+					128
+				]
+			}
+		},
+		{
+			"id": "fuente",
+			"pieza": "lpcr_structure_misc_fountain_a",
+			"archivo": "revised/Structure/Misc/Fountain A.png",
+			"tamano": 32,
+			"piezas": {
+				"fuente": [
+					0,
+					0,
+					64,
+					96
+				]
+			}
+		},
+		{
+			"id": "farol",
+			"pieza": "lpcr_objects_furniture_lighting_outdoors",
+			"archivo": "revised/Objects/Furniture/Lighting, Outdoors.png",
+			"tamano": 32,
+			"piezas": {
+				"farol": [
+					0,
+					0,
+					32,
+					96
+				]
+			}
 		}
 	],
 	"propios": [
@@ -311,6 +582,21 @@
 			"archivo": "assets/propio/moneda.png",
 			"pieza": "propio_moneda",
 			"descripcion": "moneda de oro (4 cuadros), dibujada por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/puerta.png",
+			"pieza": "propio_puerta",
+			"descripcion": "puerta de madera con marco de piedra, dibujada por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/escalera.png",
+			"pieza": "propio_escalera",
+			"descripcion": "hueco con escalones para bajar de piso, dibujada por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/entrada.png",
+			"pieza": "propio_entrada",
+			"descripcion": "arco de entrada a la mazmorra, dibujada por tools/arte/propio.js"
 		}
 	],
 	"externos": [

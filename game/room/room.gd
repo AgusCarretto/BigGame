@@ -9,7 +9,7 @@ extends Node2D
 const WALL_LAYER: int = 1
 const TILES_PATH: String = "res://data/art/tiles.json"
 
-@export_file("*.txt") var layout_path: String = "res://data/rooms/combate.txt"
+@export_file("*.txt") var layout_path: String = "res://data/rooms/piso2.txt"
 @export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/mazmorra.json"
 ## Semilla propia de esta sala (si es -1, la de la receta).
 @export var seed_override: int = -1
@@ -21,6 +21,7 @@ var _size: Vector2i
 var _player_spawn: Vector2
 var _enemy_spawns: Array[Vector2] = []
 var _spawns: Dictionary = {} # letra del plano -> Array[Vector2]
+var _exits: Dictionary = {} # X escalera, O portal -> posición
 var _reserved: Array[Vector2i] = [] # celdas donde no va decoración que choca (spawns, columnas)
 var _occupied: Dictionary = {} # celda -> true (decoración ya puesta)
 var _atlas: Dictionary
@@ -78,6 +79,11 @@ func enemy_spawns() -> Array[Vector2]:
 ## Lugares por letra del plano: E esqueleto, M murciélago, B baba, D muñeco de práctica.
 func spawns() -> Dictionary:
 	return _spawns
+
+
+## Salidas del plano: "X" escalera para bajar, "O" portal a la aldea.
+func exits() -> Dictionary:
+	return _exits
 
 
 ## Barriles, cajas y demás decoración que choca.
@@ -151,6 +157,9 @@ func _read_markers() -> void:
 					(_spawns[_char(c)] as Array[Vector2]).append(_cell_center(c))
 					_reserved.append(c)
 				"P":
+					_reserved.append(c)
+				"X", "O":
+					_exits[_char(c)] = _cell_center(c)
 					_reserved.append(c)
 
 

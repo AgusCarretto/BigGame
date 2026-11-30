@@ -120,6 +120,22 @@
 		"fuentes": "https://fonts.google.com/specimen/VT323"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/body/bodies/female/idle.png",
+		"pieza": "body",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; Benjamin K. Smith (BenCreating); ElizaWy; MuffinElZangano; Durrani; Nila122; kheftel; Stephen Challener (Redshrike); TheraHedwig; Evert; Pierre Vigier (pvigier); Matthew Krohn (makrohn); Johannes Sjölund (wulax); JaidynReiman; Eliza Wyatt (ElizaWy)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-child-standing-template https://opengameart.org/content/lpc-children-walk-animation https://opengameart.org/content/lpc-male-jumping-animation-by-durrani https://opengameart.org/content/lpc-jump-expanded https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-ladies https://opengameart.org/content/lpc-7-womens-shirts https://opengameart.org/content/lpc-be-seated https://opengameart.org/content/lpc-revised-character-basics https://gitlab.com/vagabondgame/lpc-characters https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads https://opengameart.org/content/lpc-character-bases https://opengameart.org/content/lpc-teen-unisex-base-clothes"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/body/bodies/female/walk.png",
+		"pieza": "body",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; Benjamin K. Smith (BenCreating); ElizaWy; MuffinElZangano; Durrani; Nila122; kheftel; Stephen Challener (Redshrike); TheraHedwig; Evert; Pierre Vigier (pvigier); Matthew Krohn (makrohn); Johannes Sjölund (wulax); JaidynReiman; Eliza Wyatt (ElizaWy)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-child-standing-template https://opengameart.org/content/lpc-children-walk-animation https://opengameart.org/content/lpc-male-jumping-animation-by-durrani https://opengameart.org/content/lpc-jump-expanded https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-ladies https://opengameart.org/content/lpc-7-womens-shirts https://opengameart.org/content/lpc-be-seated https://opengameart.org/content/lpc-revised-character-basics https://gitlab.com/vagabondgame/lpc-characters https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads https://opengameart.org/content/lpc-character-bases https://opengameart.org/content/lpc-teen-unisex-base-clothes"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/body/bodies/male/backslash.png",
 		"pieza": "body",
 		"licencia": "OGA-BY 3.0",
@@ -280,6 +296,54 @@
 		"fuentes": "https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/feet/boots/basic/thin/idle.png",
+		"pieza": "feet_boots_basic",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; bluecarrot16; Nila122",
+		"fuentes": "https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/feet/boots/basic/thin/walk.png",
+		"pieza": "feet_boots_basic",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; bluecarrot16; Nila122",
+		"fuentes": "https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/braid/adult/bg/idle.png",
+		"pieza": "hair_braid",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Nila122; ElizaWy",
+		"fuentes": "https://opengameart.org/content/3-hairs-for-lpc https://opengameart.org/content/lpc-hair"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/braid/adult/bg/walk.png",
+		"pieza": "hair_braid",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Nila122; ElizaWy",
+		"fuentes": "https://opengameart.org/content/3-hairs-for-lpc https://opengameart.org/content/lpc-hair"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/braid/adult/fg/idle.png",
+		"pieza": "hair_braid",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Nila122; ElizaWy",
+		"fuentes": "https://opengameart.org/content/3-hairs-for-lpc https://opengameart.org/content/lpc-hair"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/braid/adult/fg/walk.png",
+		"pieza": "hair_braid",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Nila122; ElizaWy",
+		"fuentes": "https://opengameart.org/content/3-hairs-for-lpc https://opengameart.org/content/lpc-hair"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/hair/parted3/adult/backslash.png",
 		"pieza": "hair_parted3",
 		"licencia": "OGA-BY 3.0",
@@ -344,6 +408,22 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/head/faces/female/neutral/idle.png",
+		"pieza": "face_neutral",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; ElizaWy; Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/faces/female/neutral/walk.png",
+		"pieza": "face_neutral",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; ElizaWy; Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/head/faces/male/neutral/backslash.png",
 		"pieza": "face_neutral",
 		"licencia": "OGA-BY 3.0",
@@ -398,6 +478,22 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "JaidynReiman; ElizaWy; Stephen Challener (Redshrike)",
 		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/heads/human/female/idle.png",
+		"pieza": "heads_human_female",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/ https://opengameart.org/content/lpc-character-bases"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/heads/human/female/walk.png",
+		"pieza": "heads_human_female",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/ https://opengameart.org/content/lpc-character-bases"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/head/heads/human/male/backslash.png",
@@ -560,6 +656,22 @@
 		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/legs/pants/thin/idle.png",
+		"pieza": "legs_pants",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/legs/pants/thin/walk.png",
+		"pieza": "legs_pants",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/shadow/adult/backslash.png",
 		"pieza": "shadow",
 		"licencia": "CC0",
@@ -622,6 +734,30 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "drjamgo@hotmail.com; JaidynReiman",
 		"fuentes": "https://opengameart.org/content/shadow-for-lpc-sprite"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/torso/aprons/apron_full/female/walk/white.png",
+		"pieza": "torso_aprons_apron_full",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; bluecarrot16",
+		"fuentes": "http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/female/idle.png",
+		"pieza": "torso_clothes_longsleeve2",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)",
+		"fuentes": "https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/female/walk.png",
+		"pieza": "torso_clothes_longsleeve2",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)",
+		"fuentes": "https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/male/backslash.png",
@@ -880,6 +1016,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Lighting,%20Wall.png https://opengameart.org/content/lpc-modified-base-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/arboles.png",
+		"pieza": "lpcr_terrain_trees_summer",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Trees (all seasons)\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/trees_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/barriles.png",
 		"pieza": "lpcr_objects_furniture_barrel",
 		"licencia": "OGA-BY 3.0",
@@ -904,6 +1048,38 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Pillars/Stone%20Pillar%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/fachada_casa.png",
+		"pieza": "lpcr_structure_walls_brick_wall_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Brick Wall A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Brick%20Wall%20A.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/fachada_tienda.png",
+		"pieza": "lpcr_structure_walls_brick_wall_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Brick Wall A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Brick%20Wall%20A.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/farol.png",
+		"pieza": "lpcr_objects_furniture_lighting_outdoors",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Lighting, Floor\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Lighting,%20Outdoors.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/fuente.png",
+		"pieza": "lpcr_structure_misc_fountain_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Fountain A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Misc/Fountain%20A.png https://opengameart.org/content/lpc-arabic-elements"
+	},
+	{
 		"archivo": "assets/lpc/tiles/huesos.png",
 		"pieza": "lpcr_objects_small_items_skeletons_a",
 		"licencia": "OGA-BY 3.0",
@@ -920,7 +1096,23 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Jagged%20Stone%20Walls.png https://opengameart.org/content/lpc-interior-castle-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/pasto.png",
+		"pieza": "lpcr_terrain_terrain_summer",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Terrain (all seasons)\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/terrain_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/piso.png",
+		"pieza": "lpcr_structure_floor_tile_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Tile A\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Tile%20A.png"
+	},
+	{
+		"archivo": "assets/lpc/tiles/plaza.png",
 		"pieza": "lpcr_structure_floor_tile_a",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Tile A\"), commit f07f7f5",
@@ -936,6 +1128,22 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Dungeon%20Elements.png https://opengameart.org/content/lpc-dungeon-elements"
 	},
 	{
+		"archivo": "assets/lpc/tiles/techo_casa.png",
+		"pieza": "lpcr_structure_roofing_flat_shingle_roof_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Flat Shingle Roof A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (aka Sharm), Eliza Wyatt",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Roofing/Flat%20Shingle%20Roof%20A.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/techo_tienda.png",
+		"pieza": "lpcr_structure_roofing_flat_shingle_roof_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Flat Shingle Roof A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (aka Sharm), Eliza Wyatt",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Roofing/Flat%20Shingle%20Roof%20A.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/tierra.png",
 		"pieza": "lpcr_structure_floor_gritty_dirt",
 		"licencia": "OGA-BY 3.0",
@@ -944,12 +1152,36 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Gritty%20Dirt.png https://opengameart.org/content/lpc-dungeon-elements"
 	},
 	{
+		"archivo": "assets/lpc/tiles/ventana.png",
+		"pieza": "lpcr_structure_windows_stone_windows_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Stone Windows A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Stone%20Windows%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
 		"archivo": "assets/propio/baba.png",
 		"pieza": "propio_baba",
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "baba (quieta, salto y muerte), dibujada por tools/arte/baba.js"
+	},
+	{
+		"archivo": "assets/propio/entrada.png",
+		"pieza": "propio_entrada",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "arco de entrada a la mazmorra, dibujada por tools/arte/propio.js"
+	},
+	{
+		"archivo": "assets/propio/escalera.png",
+		"pieza": "propio_escalera",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "hueco con escalones para bajar de piso, dibujada por tools/arte/propio.js"
 	},
 	{
 		"archivo": "assets/propio/moneda.png",
@@ -974,5 +1206,13 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "icono de poción, dibujado por tools/arte/propio.js"
+	},
+	{
+		"archivo": "assets/propio/puerta.png",
+		"pieza": "propio_puerta",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "puerta de madera con marco de piedra, dibujada por tools/arte/propio.js"
 	}
 ]

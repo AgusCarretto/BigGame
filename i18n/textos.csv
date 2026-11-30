@@ -15,3 +15,18 @@ NEXT_ROOM,Training room,Ir a la sala de pruebas
 VILLAGE,Village,Aldea
 TRAINING,Training room,Sala de pruebas
 FLOOR_N,Floor %d,Piso %d
+BACK_TO_VILLAGE,Back to the village,Volver a la aldea
+LOST_GOLD,"You lost %d gold (%d from your savings)","Perdiste %d de oro (%d de lo guardado)"
+RESTED,Rested: full health,Descansaste: vida completa
+BANKED,+%d gold saved,+%d de oro guardado
+WAY_OPEN,The way is open,Se abrió el camino
+SHOP_TITLE,Potion shop,Tienda de pociones
+SHOP_PRICE,Potion: %d gold,Poción: %d de oro
+SHOP_OWNED,You carry %d (max %d),Llevás %d (máximo %d)
+SHOP_BUY,Buy,Comprar
+SHOP_NO_GOLD,Not enough gold,No te alcanza el oro
+SHOP_FULL,You can't carry more,No podés llevar más
+MENU_VILLAGE,Village,Aldea
+MENU_FLOOR_N,Floor %d,Piso %d
+DEEPEST_FLOOR,Deepest floor: %d,Piso más hondo: %d
+LAST_FLOOR,Last floor: return through the portal,Último piso: volvé por el portal

@@ -9,6 +9,7 @@ var _dim: ColorRect
 var _title: Label
 var _button: Button
 var _next: Button
+var _sub: Label
 
 
 func _ready() -> void:
@@ -31,6 +32,12 @@ func _ready() -> void:
 	_title.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.1))
 	_title.add_theme_constant_override("outline_size", 6)
 	box.add_child(_title)
+	_sub = Label.new()
+	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sub.add_theme_font_size_override("font_size", 14)
+	_sub.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.1))
+	_sub.add_theme_constant_override("outline_size", 4)
+	box.add_child(_sub)
 	_button = Button.new()
 	_button.custom_minimum_size = Vector2(140, 44)
 	_button.add_theme_font_size_override("font_size", 18)
@@ -45,19 +52,27 @@ func _ready() -> void:
 	hide_panel()
 
 
-func show_death() -> void:
+## Muerte: con un subtítulo (por ejemplo el oro perdido) y el texto del botón (Reintentar o Volver a la aldea).
+func show_death(subtitle: String = "", button: String = "") -> void:
 	_next.visible = false
-	_show(tr("DEATH_TITLE"), tr("RETRY"), Color(1.0, 0.55, 0.5))
+	_show(tr("DEATH_TITLE"), button if button != "" else tr("RETRY"), Color(1.0, 0.55, 0.5))
+	_sub.text = subtitle
+	_sub.visible = subtitle != ""
 
 
 ## Con `offer_next`, además de "Jugar de nuevo" ofrece ir a la sala de pruebas.
 func show_clear(offer_next: bool = false) -> void:
 	_next.visible = offer_next
+	_sub.visible = false
 	_show(tr("ROOM_CLEAR"), tr("PLAY_AGAIN"), Color(1.0, 0.9, 0.55))
 
 
 func hide_panel() -> void:
 	_dim.visible = false
+
+
+func subtitle() -> String:
+	return _sub.text if _sub.visible else ""
 
 
 func is_shown() -> bool:

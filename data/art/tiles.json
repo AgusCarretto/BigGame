@@ -286,5 +286,299 @@
 				32
 			]
 		}
+	},
+	"pasto": {
+		"png": "res://assets/lpc/tiles/pasto.png",
+		"tamano": 32,
+		"piezas": {
+			"p0": [
+				0,
+				0,
+				32,
+				32
+			],
+			"p1": [
+				32,
+				0,
+				32,
+				32
+			],
+			"p2": [
+				64,
+				0,
+				32,
+				32
+			],
+			"p3": [
+				96,
+				0,
+				32,
+				32
+			],
+			"p4": [
+				128,
+				0,
+				32,
+				32
+			],
+			"p5": [
+				160,
+				0,
+				32,
+				32
+			]
+		}
+	},
+	"plaza": {
+		"png": "res://assets/lpc/tiles/plaza.png",
+		"tamano": 32,
+		"piezas": {
+			"base": [
+				0,
+				0,
+				32,
+				32
+			]
+		}
+	},
+	"fachada_casa": {
+		"png": "res://assets/lpc/tiles/fachada_casa.png",
+		"tamano": 32,
+		"piezas": {
+			"sup": [
+				0,
+				0,
+				32,
+				32
+			],
+			"med": [
+				32,
+				0,
+				32,
+				32
+			],
+			"inf": [
+				64,
+				0,
+				32,
+				32
+			]
+		}
+	},
+	"fachada_tienda": {
+		"png": "res://assets/lpc/tiles/fachada_tienda.png",
+		"tamano": 32,
+		"piezas": {
+			"sup": [
+				0,
+				0,
+				32,
+				32
+			],
+			"med": [
+				32,
+				0,
+				32,
+				32
+			],
+			"inf": [
+				64,
+				0,
+				32,
+				32
+			]
+		}
+	},
+	"techo_casa": {
+		"png": "res://assets/lpc/tiles/techo_casa.png",
+		"tamano": 32,
+		"piezas": {
+			"a0": [
+				0,
+				0,
+				32,
+				32
+			],
+			"a1": [
+				32,
+				0,
+				32,
+				32
+			],
+			"a2": [
+				64,
+				0,
+				32,
+				32
+			],
+			"b0": [
+				96,
+				0,
+				32,
+				32
+			],
+			"b1": [
+				128,
+				0,
+				32,
+				32
+			],
+			"b2": [
+				160,
+				0,
+				32,
+				32
+			],
+			"c0": [
+				192,
+				0,
+				32,
+				32
+			],
+			"c1": [
+				224,
+				0,
+				32,
+				32
+			],
+			"c2": [
+				0,
+				32,
+				32,
+				32
+			]
+		}
+	},
+	"techo_tienda": {
+		"png": "res://assets/lpc/tiles/techo_tienda.png",
+		"tamano": 32,
+		"piezas": {
+			"a0": [
+				0,
+				0,
+				32,
+				32
+			],
+			"a1": [
+				32,
+				0,
+				32,
+				32
+			],
+			"a2": [
+				64,
+				0,
+				32,
+				32
+			],
+			"b0": [
+				96,
+				0,
+				32,
+				32
+			],
+			"b1": [
+				128,
+				0,
+				32,
+				32
+			],
+			"b2": [
+				160,
+				0,
+				32,
+				32
+			],
+			"c0": [
+				192,
+				0,
+				32,
+				32
+			],
+			"c1": [
+				224,
+				0,
+				32,
+				32
+			],
+			"c2": [
+				0,
+				32,
+				32,
+				32
+			]
+		}
+	},
+	"ventana": {
+		"png": "res://assets/lpc/tiles/ventana.png",
+		"tamano": 32,
+		"piezas": {
+			"ventana": [
+				0,
+				0,
+				32,
+				64
+			]
+		}
+	},
+	"arboles": {
+		"png": "res://assets/lpc/tiles/arboles.png",
+		"tamano": 32,
+		"piezas": {
+			"a": [
+				0,
+				0,
+				96,
+				128
+			],
+			"b": [
+				96,
+				0,
+				96,
+				128
+			],
+			"c": [
+				0,
+				128,
+				96,
+				128
+			],
+			"d": [
+				96,
+				128,
+				96,
+				128
+			],
+			"pino": [
+				0,
+				256,
+				96,
+				128
+			]
+		}
+	},
+	"fuente": {
+		"png": "res://assets/lpc/tiles/fuente.png",
+		"tamano": 32,
+		"piezas": {
+			"fuente": [
+				0,
+				0,
+				64,
+				96
+			]
+		}
+	},
+	"farol": {
+		"png": "res://assets/lpc/tiles/farol.png",
+		"tamano": 32,
+		"piezas": {
+			"farol": [
+				0,
+				0,
+				32,
+				96
+			]
+		}
 	}
 }

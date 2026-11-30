@@ -7,7 +7,7 @@ func _initialize() -> void:
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _real(0.3)
-	main.go_to("combate")
+	main.go_to("piso2")
 	await _real(0.3)
 	Progress.run_gold = 0
 	var player: Player = main.player

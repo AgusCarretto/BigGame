@@ -18,7 +18,7 @@ func _initialize() -> void:
 		_check(not hit.is_empty() and room.bounds().has_point(hit["position"] - dir), "pared hacia %s" % dir)
 	_check(room.bounds().size.x > 640 and room.bounds().size.y > 360, "la sala es más grande que la pantalla")
 	_check(room.bounds().has_point(room.player_spawn()), "el jugador aparece dentro")
-	_check(room.spawns().get("E", []).size() >= 3, "lugares para los esqueletos")
+	_check(room.enemy_spawns().size() >= 3, "lugares para los enemigos")
 
 	_section("luz")
 	var lights: Array[Node] = room.find_children("*", "PointLight2D", true, false)

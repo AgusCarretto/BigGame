@@ -11,6 +11,26 @@ func _initialize() -> void:
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _wait(0.4)
+	if mode.begins_with("lugar:"):
+		# Un lugar cualquiera (lugar:aldea, lugar:piso2...) con el jugador en un punto del plano (x,y en tiles).
+		var parts: PackedStringArray = mode.split(":")
+		main.go_to(parts[1])
+		await _wait(0.6)
+		if parts.size() > 2:
+			var xy: PackedStringArray = parts[2].split(",")
+			main.player.global_position = Vector2(float(xy[0]) * 32 + 16, float(xy[1]) * 32 + 16)
+			main.player.reset_physics_interpolation()
+			main.camera.snap()
+		if parts.size() > 3 and parts[3] == "abrir":
+			for ex: RoomExit in main.exits:
+				ex.open()
+		await _wait(1.0)
+		var img2: Image = root.get_texture().get_image()
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out.get_base_dir()))
+		img2.save_png("res://" + out)
+		print("captura: ", out)
+		quit()
+		return
 	if mode == "pruebas":
 		# Sala de pruebas con las áreas de golpe a la vista, pegándole al muñeco.
 		main.go_to("pruebas")

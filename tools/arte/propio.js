@@ -117,3 +117,81 @@ function moneda(file) {
   console.log('dibujado', file);
 }
 moneda('assets/propio/moneda.png');
+
+// --- Utilidades para piezas propias: pintar con contorno automático ---
+function pieza(W, H) {
+  const paint = new Map();
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).concat(255);
+  return {
+    hex,
+    set: (x, y, col) => { if (x >= 0 && y >= 0 && x < W && y < H) paint.set(x + ',' + y, typeof col === 'string' ? hex(col) : col); },
+    has: (x, y) => paint.has(x + ',' + y),
+    save(file, outline = '#1e140c') {
+      const c = canvas(W, H), o = hex(outline);
+      for (const [k] of paint) {
+        const [x, y] = k.split(',').map(Number);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy;
+          if (!paint.has(nx + ',' + ny) && nx >= 0 && ny >= 0 && nx < W && ny < H) c.px.set(o, (ny * W + nx) * 4);
+        }
+      }
+      for (const [k, col] of paint) { const [x, y] = k.split(',').map(Number); c.px.set(col, (y * W + x) * 4); }
+      encode(path.join(ROOT, file), c);
+      console.log('dibujado', file);
+    },
+  };
+}
+
+// --- Puerta de madera (32×48) con marco de piedra, tablas, herrajes y manija.
+(function puerta() {
+  const p = pieza(32, 48);
+  const stone = ['#5d5866', '#8a8494', '#b4aebd', '#d6d1dc'], wood = ['#4a2a16', '#6e4024', '#8f5a32', '#b07642'];
+  for (let y = 4; y < 48; y++) for (let x = 2; x < 30; x++) {
+    const frame = x < 5 || x > 26 || y < 7;
+    if (frame) p.set(x, y, stone[x < 5 ? 3 : x > 26 ? 1 : (y < 5 ? 3 : 2)]);
+  }
+  for (let x = 4; x < 28; x++) for (let y = 1; y < 7; y++) { const d = Math.abs(x - 15.5); if (y >= 1 + d * d / 40) p.set(x, y, stone[y < 3 ? 3 : 2]); }
+  for (let y = 7; y < 48; y++) for (let x = 5; x < 27; x++) {
+    const plank = (x - 5) % 6, top = y < 9;
+    p.set(x, y, wood[top ? 0 : plank === 0 ? 0 : plank === 1 ? 3 : plank < 4 ? 2 : 1]);
+  }
+  for (const hy of [14, 36]) for (let x = 6; x < 15; x++) p.set(x, hy, '#2b2b33'), p.set(x, hy + 1, '#55555f');
+  p.set(23, 26, '#e0c060'); p.set(23, 27, '#9a7a30'); p.set(22, 26, '#9a7a30');
+  p.save('assets/propio/puerta.png');
+})();
+
+// --- Hueco con escalones que bajan (32×32): borde de piedra y escalones que se pierden en la oscuridad.
+(function escalera() {
+  const p = pieza(32, 32);
+  const stone = ['#3e3a46', '#615b6c', '#8a8494', '#aca6b6'];
+  for (let y = 2; y < 31; y++) for (let x = 2; x < 30; x++) {
+    const rim = x < 5 || x > 26 || y < 5 || y > 27;
+    if (rim) { p.set(x, y, stone[y < 5 ? 3 : x < 5 ? 2 : 1]); continue; }
+    const step = Math.floor((y - 5) / 5), lip = (y - 5) % 5 === 0;
+    const shade = Math.max(0, 3 - step);
+    const cols = ['#0b0910', '#1c1822', '#2e2936', '#46404f', '#5f5868'];
+    p.set(x, y, lip ? cols[Math.min(4, shade + 1)] : cols[shade]);
+  }
+  p.save('assets/propio/escalera.png', '#14111a');
+})();
+
+// --- Entrada a la mazmorra (64×48): arco de piedra con escalones hacia la oscuridad.
+(function entrada() {
+  const p = pieza(64, 48);
+  const stone = ['#4a4552', '#6f6979', '#9a94a3', '#c2bcca'];
+  for (let y = 0; y < 48; y++) for (let x = 2; x < 62; x++) {
+    const cx = 32, inner = Math.abs(x - cx) < 18 && y > 10 - 0 && (y > 18 || (x - cx) ** 2 + ((y - 18) * 1.6) ** 2 < 18 * 18);
+    const outer = Math.abs(x - cx) < 29 && (y > 14 || (x - cx) ** 2 + ((y - 14) * 1.5) ** 2 < 29 * 29);
+    if (!outer) continue;
+    if (inner) {
+      const depth = y < 26 ? 0 : Math.min(4, Math.floor((y - 26) / 5));
+      const cols = ['#07060a', '#141119', '#221e29', '#36313e', '#4e4858'];
+      p.set(x, y, (y - 26) % 5 === 0 && y >= 26 ? cols[Math.min(4, depth + 1)] : cols[depth]);
+    } else {
+      const brick = ((Math.floor(y / 5) % 2) * 4 + x) % 8 === 0 || y % 5 === 0;
+      const v = (x < cx ? 1 : 0) + (y < 20 ? 1 : 0);
+      p.set(x, y, brick ? stone[0] : stone[1 + v]);
+    }
+  }
+  p.save('assets/propio/entrada.png', '#1a1620');
+})();

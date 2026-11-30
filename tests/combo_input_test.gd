@@ -11,6 +11,8 @@ func _initialize() -> void:
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _real(0.3)
+	main.go_to("piso2")
+	await _real(0.3)
 	var player: Player = main.player
 	# Un esqueleto quieto y sin daño, pegado al jugador; los demás, lejos y quietos.
 	var enemies: Array[Node] = get_nodes_in_group(&"enemies")

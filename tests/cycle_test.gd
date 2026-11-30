@@ -1,0 +1,120 @@
+extends "res://tests/test_base.gd"
+## @lento
+## Prueba de humo del ciclo completo, como lo jugaría alguien: aldea → entrada → pisos 1 a 4 (limpiar, juntar el
+## oro, bajar por la escalera) → portal a la aldea (el oro queda) → comprar una poción → descansar → bajar y
+## morir (se pierde el oro de la bajada y una parte del guardado) → guardado.
+
+var main: Main
+
+
+func _initialize() -> void:
+	main = load("res://game/main.tscn").instantiate()
+	root.add_child(main)
+	await _real(0.4)
+	Progress.new_game()
+	main._refresh_hud()
+	_check_eq(main.room_id, "aldea", "arranca en la aldea")
+	_check(main.room is Village, "la aldea es su propia escena")
+	_check_eq(get_nodes_in_group(&"enemies").size(), 0, "en la aldea no hay enemigos")
+
+	_section("bajar")
+	await _walk_to(main.room.get_node("DungeonEntrance").global_position)
+	_check_eq(main.room_id, "piso1", "la entrada lleva al piso 1")
+	var counts: Array[int] = []
+	for f in range(1, 5):
+		_check_eq(main.room_id, "piso%d" % f, "piso %d" % f)
+		var enemies: Array = get_nodes_in_group(&"enemies")
+		counts.append(enemies.size())
+		var gold_before: int = Progress.run_gold
+		for e: Enemy in enemies:
+			e.apply_hit(999999, e.global_position, 0)
+		await _real(0.6)
+		_check(main.exits.all(func(x: RoomExit) -> bool: return x.is_open), "piso %d: al limpiarlo se abren las salidas" % f)
+		await _collect_coins()
+		_check(Progress.run_gold > gold_before, "piso %d: se junta oro (%d)" % [f, Progress.run_gold])
+		var stairs: Array = main.exits.filter(func(x: RoomExit) -> bool: return x.kind == RoomExit.Kind.STAIRS)
+		if f < 4:
+			_check_eq(stairs.size(), 1, "piso %d: hay escalera" % f)
+			await _walk_to(stairs[0].global_position)
+		else:
+			_check_eq(stairs.size(), 0, "el último piso no tiene escalera")
+	_check(counts[3] > counts[0], "los enemigos aumentan (%s)" % [counts])
+	_check_eq(Progress.deepest, 4, "piso más hondo: 4")
+
+	_section("volver vivo")
+	var run: int = Progress.run_gold
+	var portal: RoomExit = main.exits.filter(func(x: RoomExit) -> bool: return x.kind == RoomExit.Kind.PORTAL)[0]
+	await _walk_to(portal.global_position)
+	_check_eq(main.room_id, "aldea", "el portal vuelve a la aldea")
+	_check_eq(Progress.banked, run, "se guarda todo el oro de la bajada")
+	_check_eq(Progress.run_gold, 0, "bajada en cero")
+	_check_eq(main.hud.shown_gold(), Progress.banked, "el HUD lo muestra")
+
+	_section("tienda")
+	var potions: int = Progress.potions
+	var banked: int = Progress.banked
+	await _walk_to(main.room.get_node("ShopZone").global_position)
+	_check(main.shop.is_open(), "la tendera abre la tienda")
+	main.shop._on_buy()
+	if banked >= Progress.potion_price() and potions < int(Progress.econ()["pociones_max"]):
+		_check_eq(Progress.potions, potions + 1, "compra una poción")
+		_check_eq(Progress.banked, banked - Progress.potion_price(), "cobra el precio")
+		_check_eq(main.player.potions, Progress.potions, "el jugador la lleva")
+	main.shop.close()
+	_check(not paused, "al cerrar sigue el juego")
+
+	_section("descansar")
+	main.player.get_health().apply_damage(40, Vector2.ZERO)
+	await _walk_to(main.room.get_node("HomeDoor").global_position)
+	_check(main.player.get_health().is_full(), "la casa cura toda la vida")
+
+	_section("morir")
+	await _walk_to(main.room.get_node("DungeonEntrance").global_position)
+	_check_eq(main.room_id, "piso1", "vuelve a bajar")
+	Progress.run_gold = 30
+	var saved: int = Progress.banked
+	main.player.take_hit(999999, main.player.global_position + Vector2.LEFT)
+	await _real(1.8)
+	_check(main.panel_visible(), "cartel de muerte")
+	_check(main.panel.subtitle() != "", "dice cuánto oro se perdió")
+	_check_eq(Progress.run_gold, 0, "pierde el oro de la bajada")
+	_check_eq(Progress.banked, saved - floori(saved * float(Progress.econ()["perdida_guardado"])), "y una parte del guardado")
+	main.panel.retry_pressed.emit()
+	await _real(0.3)
+	_check_eq(main.room_id, "aldea", "vuelve a la aldea")
+	_check(main.player.get_health().is_full(), "con la vida llena")
+
+	_section("guardado")
+	var d: Dictionary = Progress.to_dict()
+	_check(d["oro"] == Progress.banked and d["pociones"] == Progress.potions and d["piso_max"] == 4, "oro, pociones y piso más hondo")
+	main.queue_free()
+	await process_frame
+	_finish()
+
+
+## Pone al jugador en el lugar y espera a que la zona lo detecte (como si hubiera caminado hasta ahí).
+func _walk_to(pos: Vector2) -> void:
+	var p: Player = main.player
+	p.global_position = pos + Vector2(0, 24)
+	p.reset_physics_interpolation()
+	await _real(0.15)
+	p = main.player
+	p.global_position = pos
+	p.reset_physics_interpolation()
+	await _real(0.35)
+
+
+func _collect_coins() -> void:
+	for i in 40:
+		var coins: Array = main.room.get_children().filter(func(n: Node) -> bool: return n is Coin)
+		if coins.is_empty():
+			return
+		main.player.global_position = coins[0].global_position
+		main.player.reset_physics_interpolation()
+		await _real(0.1)
+
+
+func _real(seconds: float) -> void:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < end:
+		await process_frame
