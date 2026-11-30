@@ -6,12 +6,20 @@
 				"res://assets/audio/impactPunch_heavy_001.ogg",
 				"res://assets/audio/impactPunch_heavy_002.ogg"
 			],
-			"pitch": [1.0, 1.2],
+			"pitch": [
+				1,
+				1.2
+			],
 			"volume_db": -4
 		},
 		"hurt": {
-			"files": ["res://assets/audio/impactPunch_heavy_001.ogg"],
-			"pitch": [0.7, 0.8],
+			"files": [
+				"res://assets/audio/impactPunch_heavy_001.ogg"
+			],
+			"pitch": [
+				0.7,
+				0.8
+			],
 			"volume_db": -2
 		},
 		"bones": {
@@ -19,13 +27,71 @@
 				"res://assets/audio/impactMetal_light_000.ogg",
 				"res://assets/audio/impactMetal_light_001.ogg"
 			],
-			"pitch": [0.6, 0.75],
+			"pitch": [
+				0.6,
+				0.75
+			],
 			"volume_db": -4
 		},
 		"potion": {
-			"files": ["res://assets/audio/bong_001.ogg"],
-			"pitch": [1.1, 1.2],
+			"files": [
+				"res://assets/audio/bong_001.ogg"
+			],
+			"pitch": [
+				1.1,
+				1.2
+			],
 			"volume_db": -6
+		},
+		"coin": {
+			"files": [
+				"res://assets/audio/handleCoins.ogg"
+			],
+			"pitch": [
+				1.15,
+				1.4
+			],
+			"volume_db": -10
+		},
+		"portal": {
+			"files": [
+				"res://assets/audio/glass_001.ogg"
+			],
+			"pitch": [
+				0.8,
+				0.9
+			],
+			"volume_db": -4
+		},
+		"shop": {
+			"files": [
+				"res://assets/audio/open_001.ogg"
+			],
+			"pitch": [
+				1,
+				1.05
+			],
+			"volume_db": -6
+		},
+		"buy": {
+			"files": [
+				"res://assets/audio/confirmation_001.ogg"
+			],
+			"pitch": [
+				1,
+				1.05
+			],
+			"volume_db": -5
+		},
+		"stairs": {
+			"files": [
+				"res://assets/audio/drop_002.ogg"
+			],
+			"pitch": [
+				0.7,
+				0.8
+			],
+			"volume_db": -4
 		}
 	},
 	"music": {}

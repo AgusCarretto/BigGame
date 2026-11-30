@@ -20,9 +20,13 @@ var _last_us: int = 0
 var _ready_pos: bool = false
 
 
+func _init() -> void:
+	# Con interpolación de física la cámara tiene que procesarse en el paso de física (desde antes de entrar al árbol).
+	process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
+
+
 func _ready() -> void:
 	position_smoothing_enabled = false
-	process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	var feel: Dictionary = CombatData.player()["feel"]
 	smoothing = float(feel["camera_smoothing"])
 	lead = float(feel["camera_lead"])

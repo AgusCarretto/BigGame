@@ -1,6 +1,7 @@
 class_name Hud
 extends CanvasLayer
-## Barra de vida arriba a la izquierda: relleno rojo, una franja clara que baja de a poco tras el daño y el número.
+## Arriba a la izquierda: barra de vida (relleno rojo, franja clara que baja de a poco tras el daño y el número),
+## abajo el oro (guardado y, en verde, el de esta bajada) y el lugar (Aldea / Piso N).
 
 const BAR_POS: Vector2 = Vector2(12, 10)
 const BAR_SIZE: Vector2 = Vector2(120, 10)
@@ -8,11 +9,18 @@ const FILL: Color = Color(0.86, 0.22, 0.27)
 const TRAIL: Color = Color(1.0, 0.85, 0.75)
 const BACK: Color = Color(0.12, 0.08, 0.14, 0.85)
 const FRAME: Color = Color(0.95, 0.88, 0.75)
+const GOLD: Color = Color(1.0, 0.85, 0.35)
+const RUN_GOLD: Color = Color(0.55, 1.0, 0.55)
 const TRAIL_SPEED: float = 0.6 # fracción de la barra por segundo
+const COIN: Texture2D = preload("res://assets/propio/moneda.png")
 
 var _hp: int = 1
 var _max: int = 1
 var _trail: float = 1.0
+var _banked: int = 0
+var _run: int = 0
+var _place: String = ""
+var _gold_pop: float = 0.0
 var _draw: Control
 var _font: Font
 
@@ -39,6 +47,25 @@ func shown_hp() -> int:
 	return _hp
 
 
+func set_gold(banked: int, run: int) -> void:
+	if banked + run > _banked + _run:
+		_gold_pop = 1.0
+	_banked = banked
+	_run = run
+
+
+func shown_gold() -> int:
+	return _banked + _run
+
+
+func set_place(text: String) -> void:
+	_place = text
+
+
+func shown_place() -> String:
+	return _place
+
+
 func _on_hp(hp: int, max_hp: int) -> void:
 	_hp = hp
 	_max = maxi(1, max_hp)
@@ -47,7 +74,13 @@ func _on_hp(hp: int, max_hp: int) -> void:
 func _process(delta: float) -> void:
 	var target: float = float(_hp) / _max
 	_trail = target if _trail < target else move_toward(_trail, target, TRAIL_SPEED * delta)
+	_gold_pop = move_toward(_gold_pop, 0.0, delta * 4.0)
 	_draw.queue_redraw()
+
+
+func _text(pos: Vector2, s: String, size: int, color: Color) -> void:
+	_draw.draw_string_outline(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 3, Color(0.1, 0.05, 0.1))
+	_draw.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 
 func _on_draw() -> void:
@@ -57,5 +90,13 @@ func _on_draw() -> void:
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _trail, r.size.y)), TRAIL)
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, r.size.y)), FILL)
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, 2)), Color(1, 1, 1, 0.25))
-	_draw.draw_string_outline(_font, BAR_POS + Vector2(BAR_SIZE.x + 8, 10), "%d/%d" % [_hp, _max], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 3, Color(0.1, 0.05, 0.1))
-	_draw.draw_string(_font, BAR_POS + Vector2(BAR_SIZE.x + 8, 10), "%d/%d" % [_hp, _max], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
+	_text(BAR_POS + Vector2(BAR_SIZE.x + 8, 10), "%d/%d" % [_hp, _max], 16, Color.WHITE)
+	# Oro: moneda, guardado y (si hay) lo de esta bajada en verde. Salta un poco al sumar.
+	var gy: float = BAR_POS.y + 28.0 - _gold_pop * 2.0
+	_draw.draw_texture_rect_region(COIN, Rect2(Vector2(BAR_POS.x, gy - 9), Vector2(10, 10)), Rect2(0, 0, 10, 10))
+	var gold_text := str(_banked)
+	_text(Vector2(BAR_POS.x + 15, gy), gold_text, 16, GOLD)
+	if _run > 0:
+		_text(Vector2(BAR_POS.x + 20 + _font.get_string_size(gold_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, gy), "+%d" % _run, 16, RUN_GOLD)
+	if _place != "":
+		_text(Vector2(BAR_POS.x, BAR_POS.y + 46.0), _place, 14, Color(0.95, 0.92, 0.85))

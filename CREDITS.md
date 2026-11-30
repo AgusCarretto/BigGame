@@ -12,6 +12,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **kenney_interface**: Kenney
   - Fuente: https://kenney.nl/assets/interface-sounds
+  - Archivos: 5
+
+- **kenney_rpg**: Kenney
+  - Fuente: https://kenney.nl/assets/rpg-audio
   - Archivos: 1
 
 - **kenney_impact**: Kenney
@@ -114,6 +118,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_baba**: Carretto.Inc
   - Fuente: baba (quieta, salto y muerte), dibujada por tools/arte/baba.js
+  - Archivos: 1
+
+- **propio_moneda**: Carretto.Inc
+  - Fuente: moneda de oro (4 cuadros), dibujada por tools/arte/propio.js
   - Archivos: 1
 
 - **propio_muneco**: Carretto.Inc

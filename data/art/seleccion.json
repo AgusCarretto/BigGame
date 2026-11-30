@@ -306,6 +306,11 @@
 			"archivo": "assets/propio/muneco.png",
 			"pieza": "propio_muneco",
 			"descripcion": "muñeco de práctica, dibujado por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/moneda.png",
+			"pieza": "propio_moneda",
+			"descripcion": "moneda de oro (4 cuadros), dibujada por tools/arte/propio.js"
 		}
 	],
 	"externos": [
@@ -393,6 +398,51 @@
 		{
 			"archivo": "assets/audio/bong_001.ogg",
 			"origen": "../pozo-profundo/assets/audio/interface_sounds/bong_001.ogg",
+			"pieza": "kenney_interface",
+			"licencia": "CC0 1.0",
+			"verificacion": "License.txt del pack (Kenney)",
+			"autores": "Kenney",
+			"fuentes": "https://kenney.nl/assets/interface-sounds"
+		},
+		{
+			"archivo": "assets/audio/handleCoins.ogg",
+			"origen": "../pozo-profundo/assets/audio/rpg_audio/handleCoins.ogg",
+			"pieza": "kenney_rpg",
+			"licencia": "CC0 1.0",
+			"verificacion": "License.txt del pack (Kenney)",
+			"autores": "Kenney",
+			"fuentes": "https://kenney.nl/assets/rpg-audio"
+		},
+		{
+			"archivo": "assets/audio/glass_001.ogg",
+			"origen": "../pozo-profundo/assets/audio/interface_sounds/glass_001.ogg",
+			"pieza": "kenney_interface",
+			"licencia": "CC0 1.0",
+			"verificacion": "License.txt del pack (Kenney)",
+			"autores": "Kenney",
+			"fuentes": "https://kenney.nl/assets/interface-sounds"
+		},
+		{
+			"archivo": "assets/audio/open_001.ogg",
+			"origen": "../pozo-profundo/assets/audio/interface_sounds/open_001.ogg",
+			"pieza": "kenney_interface",
+			"licencia": "CC0 1.0",
+			"verificacion": "License.txt del pack (Kenney)",
+			"autores": "Kenney",
+			"fuentes": "https://kenney.nl/assets/interface-sounds"
+		},
+		{
+			"archivo": "assets/audio/confirmation_001.ogg",
+			"origen": "../pozo-profundo/assets/audio/interface_sounds/confirmation_001.ogg",
+			"pieza": "kenney_interface",
+			"licencia": "CC0 1.0",
+			"verificacion": "License.txt del pack (Kenney)",
+			"autores": "Kenney",
+			"fuentes": "https://kenney.nl/assets/interface-sounds"
+		},
+		{
+			"archivo": "assets/audio/drop_002.ogg",
+			"origen": "../pozo-profundo/assets/audio/interface_sounds/drop_002.ogg",
 			"pieza": "kenney_interface",
 			"licencia": "CC0 1.0",
 			"verificacion": "License.txt del pack (Kenney)",

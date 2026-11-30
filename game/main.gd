@@ -40,6 +40,10 @@ var _ended: bool = false
 
 
 func _ready() -> void:
+	Progress.new_game()
+	var save: Node = get_node_or_null("/root/Save")
+	if save:
+		save.call("register_section", Progress.SAVE_SECTION, Progress.to_dict, Progress.from_dict)
 	_rooms = JSON.parse_string(FileAccess.get_file_as_string(ROOMS_PATH))["salas"]
 	panel.retry_pressed.connect(restart)
 	panel.next_pressed.connect(func() -> void: go_to("pruebas"))
@@ -57,6 +61,7 @@ func go_to(id: String) -> void:
 		if r["id"] == id:
 			_room_cfg = r
 			room_id = id
+			Progress.floor_number = int(r.get("piso", 0))
 	restart()
 
 
@@ -118,6 +123,9 @@ func _build() -> void:
 	player.died.connect(_on_player_died)
 	hud.bind(player)
 	controls.player = player
+	player.potions = Progress.potions
+	player.potions_changed.connect(func(n: int) -> void: Progress.potions = n)
+	_refresh_hud()
 	_alive_enemies = 0
 	var spawns: Dictionary = room.spawns()
 	for letter: String in spawns:
@@ -138,6 +146,8 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 
 func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Room) -> void:
 	_sfx("bones")
+	if not bool(_room_cfg.get("reaparecen", false)):
+		_drop_gold(letter, pos)
 	if bool(_room_cfg.get("reaparecen", false)):
 		await get_tree().create_timer(float(_room_cfg.get("reaparecer_en", 3.0)), false).timeout
 		if is_instance_valid(in_room) and in_room == room:
@@ -164,6 +174,33 @@ func _on_player_died() -> void:
 	fx.set_base_time_scale(1.0)
 	panel.show_death()
 	death_shown.emit()
+
+
+## Monedas por el oro que suelta un enemigo (más en pisos profundos).
+func _drop_gold(letter: String, pos: Vector2) -> void:
+	var ids: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime"}
+	if not ids.has(letter):
+		return
+	var total: int = Progress.gold_for(CombatData.enemy(ids[letter]), maxi(1, Progress.floor_number))
+	for v: int in Coin.split(total, int(Progress.econ()["monedas_max_por_enemigo"])):
+		var c := Coin.new()
+		c.value = v
+		c.player = player
+		room.add_child(c)
+		c.global_position = pos
+		c.launch(Vector2.from_angle(randf() * TAU))
+		c.collected.connect(_on_coin)
+
+
+func _on_coin(value: int) -> void:
+	Progress.run_gold += value
+	_refresh_hud()
+	_sfx("coin")
+
+
+func _refresh_hud() -> void:
+	hud.set_gold(Progress.banked, Progress.run_gold)
+	hud.set_place(tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)
 
 
 ## Muestra una vez, fuera de la vista, los efectos que usan shaders propios (chispas aditivas, estela), así el

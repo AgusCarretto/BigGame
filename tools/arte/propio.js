@@ -87,3 +87,33 @@ function muneco(file) {
   console.log('dibujado', file);
 }
 muneco('assets/propio/muneco.png');
+
+// --- Moneda de oro: 4 cuadros de 10×10 girando (llena, angosta, de canto, angosta).
+function moneda(file) {
+  const S = 10, c = canvas(S * 4, S);
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).concat(255);
+  const ramp = [hex('#7a4a12'), hex('#c4861c'), hex('#f2c037'), hex('#fff0a0')], outlineC = hex('#3d220a');
+  [4.5, 3.2, 1.2, 3.2].forEach((rx, f) => {
+    const cx = f * S + 5, cy = 5, ry = 4.5, m = new Set();
+    for (let y = 0; y < S; y++) for (let x = f * S; x < f * S + S; x++) {
+      const nx = (x + 0.5 - cx) / rx, ny = (y + 0.5 - cy) / ry;
+      if (nx * nx + ny * ny <= 1) m.add(x + ',' + y);
+    }
+    for (const k of m) {
+      const [x, y] = k.split(',').map(Number), nx = (x + 0.5 - cx) / rx, ny = (y + 0.5 - cy) / ry;
+      const edge = nx * nx + ny * ny > 0.55 && rx > 2;
+      const v = 0.5 - 0.45 * nx - 0.5 * ny;
+      const t = edge ? (v > 0.5 ? 2 : 1) : v > 0.8 ? 3 : v > 0.35 ? 2 : 1;
+      c.px.set(ramp[rx < 2 ? (v > 0.5 ? 2 : 1) : t], (y * c.w + x) * 4);
+    }
+    if (rx > 2) { const sx = Math.round(cx - rx * 0.35), sy = 3; if (m.has(sx + ',' + sy)) c.px.set(ramp[3], (sy * c.w + sx) * 4); }
+    for (const k of m) {
+      const [x, y] = k.split(',').map(Number);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = (x + dx) + ',' + (y + dy); if (!m.has(n) && x + dx >= f * S && x + dx < f * S + S && y + dy >= 0 && y + dy < S) c.px.set(outlineC, ((y + dy) * c.w + x + dx) * 4); }
+    }
+  });
+  const out = path.join(ROOT, file);
+  encode(out, c);
+  console.log('dibujado', file);
+}
+moneda('assets/propio/moneda.png');

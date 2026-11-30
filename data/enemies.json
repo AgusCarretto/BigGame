@@ -7,14 +7,18 @@
 		"attack_range": 30,
 		"windup": 0.45,
 		"recover": 0.7,
-		"knockback_resist": 0.4
+		"knockback_resist": 0.4,
+		"gold": [
+			6,
+			10
+		]
 	},
 	"bat": {
 		"max_hp": 24,
 		"speed": 80,
 		"damage": 8,
 		"sight": 220,
-		"knockback_resist": 0.0,
+		"knockback_resist": 0,
 		"orbit_radius": 60,
 		"windup": 0.35,
 		"dive_speed": 240,
@@ -23,7 +27,11 @@
 		"retreat_speed": 120,
 		"cooldown": 1.1,
 		"hover_height": 18,
-		"contact_radius": 14
+		"contact_radius": 14,
+		"gold": [
+			2,
+			4
+		]
 	},
 	"slime": {
 		"max_hp": 45,
@@ -37,7 +45,11 @@
 		"crouch": 0.18,
 		"rest": 0.65,
 		"rest_jitter": 0.3,
-		"land_radius": 20
+		"land_radius": 20,
+		"gold": [
+			3,
+			6
+		]
 	},
 	"dummy": {
 		"max_hp": 999999,

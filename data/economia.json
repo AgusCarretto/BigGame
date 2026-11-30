@@ -1,0 +1,14 @@
+{
+	"_comentario": "Oro, precios y castigos del ciclo aldea-mazmorra.",
+	"oro_inicial": 0,
+	"pociones_iniciales": 3,
+	"pociones_max": 6,
+	"precio_pocion": 20,
+	"perdida_guardado": 0.25,
+	"oro_extra_por_piso": 0.35,
+	"monedas_max_por_enemigo": 6,
+	"iman_radio": 72,
+	"iman_aceleracion": 900,
+	"recoger_radio": 9,
+	"pisos": 4
+}

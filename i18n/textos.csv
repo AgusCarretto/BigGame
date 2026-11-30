@@ -12,3 +12,6 @@ MENU_HITBOXES_OFF,Hit areas: off,Áreas de golpe: no
 MENU_RESET_DUMMY,Reset counter,Reiniciar contador
 MENU_CLOSE,Close,Cerrar
 NEXT_ROOM,Training room,Ir a la sala de pruebas
+VILLAGE,Village,Aldea
+TRAINING,Training room,Sala de pruebas
+FLOOR_N,Floor %d,Piso %d

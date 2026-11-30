@@ -8,6 +8,38 @@
 		"fuentes": "https://kenney.nl/assets/interface-sounds"
 	},
 	{
+		"archivo": "assets/audio/confirmation_001.ogg",
+		"pieza": "kenney_interface",
+		"licencia": "CC0 1.0",
+		"verificacion": "License.txt del pack (Kenney)",
+		"autores": "Kenney",
+		"fuentes": "https://kenney.nl/assets/interface-sounds"
+	},
+	{
+		"archivo": "assets/audio/drop_002.ogg",
+		"pieza": "kenney_interface",
+		"licencia": "CC0 1.0",
+		"verificacion": "License.txt del pack (Kenney)",
+		"autores": "Kenney",
+		"fuentes": "https://kenney.nl/assets/interface-sounds"
+	},
+	{
+		"archivo": "assets/audio/glass_001.ogg",
+		"pieza": "kenney_interface",
+		"licencia": "CC0 1.0",
+		"verificacion": "License.txt del pack (Kenney)",
+		"autores": "Kenney",
+		"fuentes": "https://kenney.nl/assets/interface-sounds"
+	},
+	{
+		"archivo": "assets/audio/handleCoins.ogg",
+		"pieza": "kenney_rpg",
+		"licencia": "CC0 1.0",
+		"verificacion": "License.txt del pack (Kenney)",
+		"autores": "Kenney",
+		"fuentes": "https://kenney.nl/assets/rpg-audio"
+	},
+	{
 		"archivo": "assets/audio/impactMetal_light_000.ogg",
 		"pieza": "kenney_impact",
 		"licencia": "CC0 1.0",
@@ -46,6 +78,14 @@
 		"verificacion": "License.txt del pack (Kenney)",
 		"autores": "Kenney",
 		"fuentes": "https://kenney.nl/assets/impact-sounds"
+	},
+	{
+		"archivo": "assets/audio/open_001.ogg",
+		"pieza": "kenney_interface",
+		"licencia": "CC0 1.0",
+		"verificacion": "License.txt del pack (Kenney)",
+		"autores": "Kenney",
+		"fuentes": "https://kenney.nl/assets/interface-sounds"
 	},
 	{
 		"archivo": "assets/fonts/OFL.txt",
@@ -910,6 +950,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "baba (quieta, salto y muerte), dibujada por tools/arte/baba.js"
+	},
+	{
+		"archivo": "assets/propio/moneda.png",
+		"pieza": "propio_moneda",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "moneda de oro (4 cuadros), dibujada por tools/arte/propio.js"
 	},
 	{
 		"archivo": "assets/propio/muneco.png",

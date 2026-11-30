@@ -31,15 +31,27 @@ function parse(file) {
 }
 
 // "Tile A.png" → entrada "Tile A" o, si no está, la más larga que sea prefijo ("Tile").
+// Nombres comparables: sin "(all seasons)", sin espacios, guiones ni comas, en minúscula.
+const norm = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '');
+
 function credit(png) {
   const abs = path.isAbsolute(png) ? png : path.join(DIR, png);
-  const creditsFile = path.join(path.dirname(abs), 'Credits.txt');
-  if (!fs.existsSync(creditsFile)) return null;
-  const base = path.basename(abs, '.png').toLowerCase();
+  // El Credits.txt puede estar en la carpeta del PNG o en una de arriba (Doors/32x64px Doors/...).
+  let dir = path.dirname(abs), creditsFile = null;
+  while (dir.startsWith(DIR)) {
+    if (fs.existsSync(path.join(dir, 'Credits.txt'))) { creditsFile = path.join(dir, 'Credits.txt'); break; }
+    dir = path.dirname(dir);
+  }
+  if (!creditsFile) return null;
+  const base = norm(path.basename(abs, '.png'));
   const entries = parse(creditsFile);
-  const hit = entries.find(e => e.name.toLowerCase() === base)
-    || entries.filter(e => base.startsWith(e.name.toLowerCase().replace(/[,\s]+$/, '')) || e.name.toLowerCase().startsWith(base))
-      .sort((a, b) => b.name.length - a.name.length)[0];
+  // Una entrada puede nombrar varias piezas ("12-Panel Door, 15-Panel Door"); gana el nombre más largo que coincida.
+  const cands = [];
+  for (const e of entries) for (const alt of e.name.split(',')) {
+    const n = norm(alt);
+    if (n && (base === n || base.startsWith(n) || n.startsWith(base))) cands.push([n.length, e]);
+  }
+  const hit = cands.sort((a, b) => b[0] - a[0])[0]?.[1];
   if (!hit) return null;
   const rel = path.relative(DIR, abs).replace(/\\/g, '/');
   return {
