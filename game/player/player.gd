@@ -1,13 +1,18 @@
 class_name Player
 extends CharacterBody2D
-## El protagonista: moverse, cadena de espadazos con apuntado automático, esquive con invulnerabilidad y poción.
+## El protagonista. Todo número sale de data/combat.json.
+## - Movimiento con aceleración y frenado; la animación de caminar va a la velocidad del desplazamiento.
+## - Combo de espada (steps): cada paso tiene su animación, cuadros activos (donde pega), avance, pausa de impacto,
+##   tono y empujón de cámara. El blanco se elige en un cono hacia donde mira y se mantiene durante el combo.
+## - Esquive con invulnerabilidad y estela; poción.
 ## Teclado y botones táctiles llegan como acciones (attack, dodge, item); el joystick escribe move_input.
 
 signal hp_changed(hp: int, max_hp: int)
 signal potions_changed(count: int)
 signal potion_used(healed: int)
 signal hurt(amount: int)
-signal hit_landed(target: Node2D, damage: int)
+signal hit_landed(target: Node2D, damage: int, step: Dictionary, aim: Vector2)
+signal swing(step: Dictionary, aim: Vector2)
 signal died
 
 enum State { FREE, ATTACK, DODGE, DEAD }
@@ -15,26 +20,31 @@ enum State { FREE, ATTACK, DODGE, DEAD }
 const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
 const ENEMY_LAYER: int = 4
-const CHAIN: Array[String] = ["slash", "backslash", "halfslash"]
-## Momento del golpe dentro de la animación de ataque (fracción de sus cuadros).
-const HIT_AT: float = 0.45
 const GHOSTS: int = 3
 const KNOCK_FRICTION: float = 900.0
+const CHEST: Vector2 = Vector2(0, -18)
 
 ## Dirección del joystick táctil (largo 0 a 1). El teclado se suma.
 var move_input: Vector2 = Vector2.ZERO
 var potions: int = 0
 var state: State = State.FREE
+var marker: TargetMarker
 
 var _cfg: Dictionary
+var _atk: Dictionary
 var _health := Health.new()
 var _dodge_cd := Cooldown.new()
 var _potion_cd := Cooldown.new()
+var _move_vel: Vector2 = Vector2.ZERO
 var _chain_index: int = 0
 var _chain_left: float = 0.0
 var _queued_attack: bool = false
-var _hit_done: bool = false
+var _step: Dictionary = {}
+var _windows_done: Array[bool] = []
 var _aim: Vector2 = Vector2.DOWN
+var _locked: Node2D
+var _lunge_left: float = 0.0
+var _lunge_speed: float = 0.0
 var _dodge_dir: Vector2 = Vector2.ZERO
 var _dodge_left: float = 0.0
 var _ghost_every: float = 0.0
@@ -47,6 +57,7 @@ var _knock: Vector2 = Vector2.ZERO
 func _ready() -> void:
 	add_to_group(&"player")
 	_cfg = CombatData.player()
+	_atk = _cfg["attack"]
 	collision_layer = PLAYER_LAYER
 	collision_mask = WALL_LAYER | ENEMY_LAYER
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -56,6 +67,9 @@ func _ready() -> void:
 	_health.changed.connect(func(hp: int, max_hp: int) -> void: hp_changed.emit(hp, max_hp))
 	potions = int(_cfg["potion"]["count"])
 	_visual.play("combat_idle", Vector2.DOWN)
+	marker = TargetMarker.new()
+	marker.name = "TargetMarker"
+	get_parent().add_child.call_deferred(marker)
 
 
 func get_health() -> Health:
@@ -74,26 +88,40 @@ func potion_cooldown() -> Cooldown:
 	return _potion_cd
 
 
+## El enemigo que recibiría el próximo golpe (o el del combo en curso).
+func current_target() -> Node2D:
+	return _locked if state == State.ATTACK else _pick_target()
+
+
 func _physics_process(delta: float) -> void:
 	_health.tick(delta)
 	_dodge_cd.tick(delta)
 	_potion_cd.tick(delta)
 	_chain_left = maxf(0.0, _chain_left - delta)
+	if (_chain_left <= 0.0 and state == State.FREE) or not is_instance_valid(_locked):
+		_locked = null
 	if state != State.DEAD:
 		_read_actions()
-	var input: Vector2 = (move_input + Controls.keyboard_vector()).limit_length(1.0)
+	var input: Vector2 = _input_vector()
+	var p: Dictionary = _cfg["player"]
 	match state:
 		State.FREE:
-			velocity = input * float(_cfg["player"]["speed"])
-			if input.length() > 0.1:
-				_visual.play("walk", input)
+			var want: Vector2 = input * float(p["speed"])
+			var rate: float = float(p["accel"]) if input.length() > 0.05 else float(p["decel"])
+			_move_vel = _move_vel.move_toward(want, rate * delta)
+			velocity = _move_vel
+			if _move_vel.length() > 6.0:
+				var look: Vector2 = input if input.length() > 0.1 else _move_vel
+				_visual.play("walk", look, _move_vel.length() / float(p["walk_anim_speed"]))
 			else:
 				_visual.play("combat_idle")
 		State.ATTACK:
+			_move_vel = Vector2.ZERO
 			velocity = Vector2.ZERO
-			if not _hit_done and _visual.frame >= int(_visual.frame_count() * HIT_AT):
-				_hit_done = true
-				_strike()
+			if _lunge_left > 0.0:
+				_lunge_left -= delta
+				velocity = _aim * _lunge_speed
+			_check_active_frames()
 		State.DODGE:
 			_dodge_left -= delta
 			velocity = _dodge_dir * float(_cfg["dodge"]["distance"]) / float(_cfg["dodge"]["duration"])
@@ -104,10 +132,16 @@ func _physics_process(delta: float) -> void:
 			if _dodge_left <= 0.0:
 				_end_dodge()
 		State.DEAD:
+			_move_vel = Vector2.ZERO
 			velocity = Vector2.ZERO
 	velocity += _knock
 	_knock = _knock.move_toward(Vector2.ZERO, KNOCK_FRICTION * delta)
 	move_and_slide()
+	_update_marker()
+
+
+func _input_vector() -> Vector2:
+	return (move_input + Controls.keyboard_vector()).limit_length(1.0)
 
 
 func _read_actions() -> void:
@@ -119,6 +153,8 @@ func _read_actions() -> void:
 		try_attack()
 
 
+# --- Ataque ---
+
 func try_attack() -> void:
 	match state:
 		State.ATTACK:
@@ -127,47 +163,113 @@ func try_attack() -> void:
 			_start_attack(_chain_index if _chain_left > 0.0 else 0)
 
 
+func _steps() -> Array:
+	return _atk["steps"]
+
+
 func _start_attack(index: int) -> void:
 	_chain_index = index
+	_step = _steps()[index]
 	_queued_attack = false
-	_hit_done = false
-	var target: Node2D = Targeting.nearest(global_position, _enemies(), float(_cfg["attack"]["aim_radius"]))
-	_aim = (target.global_position - global_position).normalized() if target else _facing_vector()
+	_windows_done.clear()
+	for w: Array in _step["active"]:
+		_windows_done.append(false)
+	# Mantiene el blanco durante el combo mientras siga vivo y cerca; si no, elige uno nuevo.
+	if not (index > 0 and _valid_lock()):
+		_locked = _pick_target()
+	_aim = (_locked.global_position - global_position).normalized() if _locked else _facing_vector()
 	if _aim == Vector2.ZERO:
 		_aim = _facing_vector()
+	var lunge: float = float(_step["lunge"])
+	if _locked:
+		lunge = clampf(global_position.distance_to(_locked.global_position) - float(_atk["range"]) * 0.6, 0.0, lunge)
+	_lunge_left = float(_atk["lunge_time"])
+	_lunge_speed = lunge / maxf(0.001, _lunge_left)
+	_move_vel = Vector2.ZERO
 	state = State.ATTACK
-	_visual.play(CHAIN[index], _aim, float(_cfg["attack"]["anim_speed"]), false)
+	_visual.play(str(_step["anim"]), _aim, float(_atk["anim_speed"]), false)
+
+
+func _valid_lock() -> bool:
+	return _locked != null and is_instance_valid(_locked) and not _locked.get_health().is_dead() \
+		and global_position.distance_to(_locked.global_position) <= float(_atk["keep_target_radius"])
+
+
+func _pick_target() -> Node2D:
+	var input: Vector2 = _input_vector()
+	var look: Vector2 = input.normalized() if input.length() > 0.2 else _facing_vector()
+	return Targeting.pick(global_position, look, _enemies(), float(_atk["aim_radius"]), float(_atk["cone_deg"]))
+
+
+## El golpe cae en el primer cuadro de cada ventana activa del paso (una vez por ventana).
+func _check_active_frames() -> void:
+	var windows: Array = _step.get("active", [])
+	for i in windows.size():
+		if not _windows_done[i] and _visual.frame >= int(windows[i][0]):
+			_windows_done[i] = true
+			var frames: float = float(windows[i][1]) - float(windows[i][0]) + 1.0
+			swing.emit(_step, _aim)
+			_spawn_trail(frames / (CharacterVisual.FPS.get(str(_step["anim"]), 14.0) * float(_atk["anim_speed"])))
+			_strike()
 
 
 func _strike() -> void:
-	var a: Dictionary = _cfg["attack"]
-	var damage: int = int(a["damage"][mini(_chain_index, a["damage"].size() - 1)])
-	var half_arc: float = deg_to_rad(float(a["arc_deg"])) / 2.0
+	var damage: int = int(_step["damage"])
+	var half_arc: float = deg_to_rad(float(_atk["arc_deg"])) / 2.0
 	for e: Node2D in _enemies():
 		var to: Vector2 = e.global_position - global_position
-		if to.length() > float(a["range"]) or e.get_health().is_dead():
+		if to.length() > float(_atk["range"]) or e.get_health().is_dead():
 			continue
 		if to.length() > 4.0 and absf(_aim.angle_to(to)) > half_arc:
 			continue
-		e.apply_hit(damage, global_position, float(a["knockback"]))
-		hit_landed.emit(e, damage)
+		e.apply_hit(damage, global_position, float(_atk["knockback"]))
+		hit_landed.emit(e, damage, _step, _aim)
 
 
 func _on_anim_finished(anim: String) -> void:
-	if state == State.ATTACK and anim in CHAIN:
-		var next: int = (_chain_index + 1) % CHAIN.size()
+	if state == State.ATTACK and anim == str(_step.get("anim", "")):
+		var next: int = (_chain_index + 1) % _steps().size()
 		if _queued_attack or Input.is_action_pressed(&"attack"):
 			_start_attack(next)
 		else:
 			state = State.FREE
 			_chain_index = next
-			_chain_left = float(_cfg["attack"]["chain_window"])
+			_chain_left = float(_atk["chain_window"])
 
+
+func _spawn_trail(grow_time: float) -> void:
+	var cfg: Dictionary = _cfg["feel"]["trail"]
+	var t := SwordTrail.new()
+	t.aim = _aim
+	t.sweep_dir = float(_step["trail_dir"])
+	t.arc_deg = float(_atk["arc_deg"])
+	t.radius = float(cfg["radius"])
+	t.width = float(cfg["width"])
+	t.alpha = float(cfg["alpha"])
+	t.color = Color(cfg["color"])
+	t.grow_time = grow_time
+	t.fade_time = float(cfg["time"])
+	t.position = CHEST
+	add_child(t)
+
+
+func _update_marker() -> void:
+	if marker == null:
+		return
+	if state == State.DEAD:
+		marker.set_target(null)
+	elif state == State.ATTACK:
+		marker.set_target(_locked)
+	else:
+		marker.set_target(_pick_target())
+
+
+# --- Esquive y poción ---
 
 func try_dodge() -> void:
 	if state == State.DEAD or state == State.DODGE or not _dodge_cd.ready():
 		return
-	var input: Vector2 = (move_input + Controls.keyboard_vector()).limit_length(1.0)
+	var input: Vector2 = _input_vector()
 	_dodge_dir = input.normalized() if input.length() > 0.1 else _facing_vector()
 	var d: Dictionary = _cfg["dodge"]
 	state = State.DODGE
@@ -184,6 +286,8 @@ func try_dodge() -> void:
 func _end_dodge() -> void:
 	state = State.FREE
 	collision_mask = WALL_LAYER | ENEMY_LAYER
+	# Sale del esquive con algo de impulso, así no frena en seco.
+	_move_vel = _dodge_dir * float(_cfg["player"]["speed"]) * 0.6
 	_visual.play("combat_idle")
 
 

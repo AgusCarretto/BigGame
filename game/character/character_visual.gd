@@ -17,6 +17,9 @@ const FPS: Dictionary = {
 	"halfslash": 14.0, "jump": 14.0, "hurt": 9.0,
 }
 
+## Cuadro desde el que vuelve a empezar cada animación en loop.
+const LOOP_FROM: Dictionary = {"walk": 1}
+
 static var _parts_cache: Dictionary = {}
 ## Lo apaga HitFx con "reducir efectos".
 static var flash_enabled: bool = true
@@ -122,7 +125,9 @@ func advance(delta: float) -> void:
 	var n: int = frame_count()
 	var f: int = int(_time * FPS.get(anim, 10.0))
 	if _loop:
-		frame = f % n
+		# El cuadro 0 de walk es "de pie": se muestra al arrancar y el ciclo sigue del 1 al último.
+		var from: int = mini(LOOP_FROM.get(anim, 0), n - 1)
+		frame = f if f < n else from + (f - from) % maxi(1, n - from)
 	elif f >= n:
 		frame = n - 1
 		_finished = true

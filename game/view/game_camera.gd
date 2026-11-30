@@ -1,0 +1,103 @@
+class_name GameCamera
+extends Camera2D
+## Cámara del juego: sigue al blanco con suavizado (usando la posición interpolada de la física, así no tiembla en
+## pantallas de 90/120 Hz), se adelanta un poco hacia donde camina, queda dentro de la sala y suma sacudida y
+## empujones. Mide el tiempo con reloj real: durante la pausa del golpe la cámara sigue viva.
+
+var target: Node2D
+var area: Rect2 = Rect2(-1e6, -1e6, 2e6, 2e6)
+var smoothing: float = 9.0
+var lead: float = 10.0
+var kick_return: float = 14.0
+var reduce_effects: bool = false
+
+var _pos: Vector2
+var _kick: Vector2 = Vector2.ZERO
+var _shake_amount: float = 0.0
+var _shake_until_ms: int = 0
+var _shake_len_ms: int = 1
+var _last_us: int = 0
+var _ready_pos: bool = false
+
+
+func _ready() -> void:
+	position_smoothing_enabled = false
+	process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
+	var feel: Dictionary = CombatData.player()["feel"]
+	smoothing = float(feel["camera_smoothing"])
+	lead = float(feel["camera_lead"])
+	kick_return = float(feel["kick_return"])
+	_last_us = Time.get_ticks_usec()
+
+
+## Salta al blanco sin suavizado (al empezar o reiniciar la sala).
+func snap() -> void:
+	if target:
+		_pos = _target_point()
+		_ready_pos = true
+		_apply(_pos)
+		reset_physics_interpolation()
+
+
+func shake(amount: float, seconds: float) -> void:
+	if reduce_effects:
+		return
+	var now: int = Time.get_ticks_msec()
+	_shake_amount = maxf(_shake_amount if now < _shake_until_ms else 0.0, amount)
+	_shake_len_ms = maxi(1, int(seconds * 1000.0))
+	_shake_until_ms = now + _shake_len_ms
+
+
+## Empujón en una dirección (vuelve solo).
+func kick(v: Vector2) -> void:
+	if reduce_effects:
+		return
+	_kick += v
+
+
+func shake_offset() -> Vector2:
+	return offset
+
+
+## La posición se sigue en el paso de física (como el jugador): la interpolación de física suaviza a los dos
+## juntos, así el personaje no tiembla contra el fondo en pantallas de 90/120 Hz.
+func _physics_process(delta: float) -> void:
+	if target == null or not is_instance_valid(target):
+		return
+	if not _ready_pos:
+		snap()
+	var dt: float = delta if Engine.time_scale > 0.0 else 0.0
+	_pos = _pos.lerp(_target_point(), 1.0 - exp(-smoothing * dt / maxf(0.01, Engine.time_scale)))
+	_apply(_pos)
+
+
+## Sacudida y empujón con reloj real (siguen durante la pausa del golpe).
+func _process(_delta: float) -> void:
+	var now_us: int = Time.get_ticks_usec()
+	var dt: float = clampf((now_us - _last_us) / 1_000_000.0, 0.0, 0.1)
+	_last_us = now_us
+	_kick = _kick.lerp(Vector2.ZERO, 1.0 - exp(-kick_return * dt))
+	var now: int = Time.get_ticks_msec()
+	var shake_v := Vector2.ZERO
+	if now < _shake_until_ms:
+		var k: float = float(_shake_until_ms - now) / _shake_len_ms
+		shake_v = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake_amount * k
+	offset = _kick + shake_v
+
+
+func _target_point() -> Vector2:
+	var p: Vector2 = target.global_position + Vector2(0, -16)
+	if "velocity" in target:
+		# Se adelanta hasta `lead` px hacia donde camina, proporcional a la velocidad (llega al máximo a 110 px/s).
+		var v: Vector2 = target.get("velocity")
+		p += v / maxf(110.0, v.length()) * lead
+	return p
+
+
+func _apply(p: Vector2) -> void:
+	var half: Vector2 = get_viewport_rect().size / 2.0 / zoom
+	var lo: Vector2 = area.position + half
+	var hi: Vector2 = area.end - half
+	var x: float = area.get_center().x if lo.x > hi.x else clampf(p.x, lo.x, hi.x)
+	var y: float = area.get_center().y if lo.y > hi.y else clampf(p.y, lo.y, hi.y)
+	global_position = Vector2(x, y)

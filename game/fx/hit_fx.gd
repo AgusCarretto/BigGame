@@ -1,8 +1,8 @@
 class_name HitFx
 extends Node2D
-## Sensación de golpe: pausa mínima (hitstop), sacudida de cámara y números flotantes.
+## Sensación de golpe: pausa de impacto (hitstop), sacudida y empujón de cámara, chispas y números flotantes.
 ## El destello lo hace cada personaje (CharacterVisual.flash); acá solo se apaga con "reducir efectos".
-## La pausa y la sacudida se miden con reloj real, porque frenan el tiempo del juego.
+## La pausa se mide con reloj real, porque frena el tiempo del juego. Los valores salen de combat.json (feel).
 
 const NUMBER_FONT: Font = preload("res://assets/fonts/VT323Digits.ttf")
 const ENEMY_DAMAGE: Color = Color(1, 1, 1)
@@ -10,16 +10,13 @@ const PLAYER_DAMAGE: Color = Color(1.0, 0.35, 0.3)
 const HEAL: Color = Color(0.45, 1.0, 0.5)
 const STOP_SCALE: float = 0.0
 
-var camera: Camera2D
+var camera: GameCamera
 ## Velocidad del juego fuera de las pausas (la muerte la baja para la cámara lenta).
 var base_time_scale: float = 1.0
 
 var _feel: Dictionary
 var _stop_until_ms: int = 0
 var _stopping: bool = false
-var _shake_amount: float = 0.0
-var _shake_until_ms: int = 0
-var _shake_len_ms: int = 1
 
 
 func _ready() -> void:
@@ -33,10 +30,12 @@ func _exit_tree() -> void:
 	Engine.time_scale = 1.0
 
 
-func impact(target: Node2D, amount: int, color: Color = ENEMY_DAMAGE) -> void:
+## Número, pausa de impacto (la del paso del combo, o la de recibir daño) y sacudida.
+func impact(target: Node2D, amount: int, color: Color = ENEMY_DAMAGE, stop: float = -1.0) -> void:
 	number(target, str(amount), color)
-	hitstop(float(_feel["hitstop"]))
-	shake(float(_feel["shake"]), float(_feel["shake_time"]))
+	hitstop(stop if stop >= 0.0 else float(_feel["hurt_hitstop"]))
+	if camera:
+		camera.shake(float(_feel["shake"]), float(_feel["shake_time"]))
 
 
 func heal_number(target: Node2D, amount: int) -> void:
@@ -63,20 +62,44 @@ func number(target: Node2D, text: String, color: Color) -> void:
 	t.tween_callback(label.queue_free)
 
 
+## Chispas en el punto de impacto, saliendo en la dirección del golpe.
+func sparks(at: Vector2, dir: Vector2) -> void:
+	if _reduce_effects():
+		return
+	var p := CPUParticles2D.new()
+	p.one_shot = true
+	p.explosiveness = 1.0
+	p.amount = int(_feel["sparks"])
+	p.lifetime = 0.22
+	p.direction = dir if dir != Vector2.ZERO else Vector2.UP
+	p.spread = 55.0
+	p.initial_velocity_min = float(_feel["spark_speed"][0])
+	p.initial_velocity_max = float(_feel["spark_speed"][1])
+	p.damping_min = 300.0
+	p.damping_max = 500.0
+	p.gravity = Vector2(0, 120)
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = 2.0
+	var c := Color(_feel["spark_color"])
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	ramp.colors = PackedColorArray([Color(1, 1, 1, 1), c, Color(c, 0.0)])
+	p.color_ramp = ramp
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	p.material = mat
+	p.global_position = at
+	p.emitting = true
+	add_child(p)
+	get_tree().create_timer(0.6, true, false, true).timeout.connect(p.queue_free)
+
+
 func hitstop(seconds: float) -> void:
 	if seconds <= 0.0:
 		return
 	_stop_until_ms = maxi(_stop_until_ms, Time.get_ticks_msec() + int(seconds * 1000.0))
 	_stopping = true
 	Engine.time_scale = STOP_SCALE
-
-
-func shake(amount: float, seconds: float) -> void:
-	if _reduce_effects() or camera == null:
-		return
-	_shake_amount = maxf(_shake_amount if Time.get_ticks_msec() < _shake_until_ms else 0.0, amount)
-	_shake_len_ms = maxi(1, int(seconds * 1000.0))
-	_shake_until_ms = Time.get_ticks_msec() + _shake_len_ms
 
 
 func set_base_time_scale(value: float) -> void:
@@ -86,17 +109,13 @@ func set_base_time_scale(value: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	var now: int = Time.get_ticks_msec()
-	CharacterVisual.flash_enabled = not _reduce_effects()
-	if _stopping and now >= _stop_until_ms:
+	var reduce: bool = _reduce_effects()
+	CharacterVisual.flash_enabled = not reduce
+	if camera:
+		camera.reduce_effects = reduce
+	if _stopping and Time.get_ticks_msec() >= _stop_until_ms:
 		_stopping = false
 		Engine.time_scale = base_time_scale
-	if camera:
-		if now < _shake_until_ms:
-			var k: float = float(_shake_until_ms - now) / _shake_len_ms
-			camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake_amount * k
-		else:
-			camera.offset = Vector2.ZERO
 
 
 func _reduce_effects() -> bool:

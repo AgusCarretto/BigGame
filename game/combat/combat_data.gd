@@ -1,17 +1,31 @@
 class_name CombatData
-## Valores de combate de data/combat.json y data/enemies.json, validados al cargar.
+## Valores de combate y sensación de juego de data/combat.json y data/enemies.json, validados al cargar.
 ## Un archivo inválido da {} y un push_error con cada problema: el juego no arranca con números rotos.
 
 const COMBAT_PATH: String = "res://data/combat.json"
 const ENEMIES_PATH: String = "res://data/enemies.json"
 
-## Sección → clave → "num" (número ≥ 0) o "nums" (lista no vacía de números ≥ 0).
+## Esquema: "num" (número ≥ 0), "nums" (lista no vacía de números ≥ 0), "color" (texto #rrggbb),
+## "ranges" (lista de pares [desde, hasta]), "text"; un diccionario es una sección; [esquema] es una lista
+## no vacía de entradas con ese esquema; la clave "*" se aplica a cada entrada de la sección.
+const STEP_SCHEMA: Dictionary = {
+	"anim": "text", "damage": "num", "active": "ranges", "lunge": "num", "hitstop": "num",
+	"pitch": "num", "camera_kick": "num", "trail_dir": "any_num",
+}
 const COMBAT_SCHEMA: Dictionary = {
-	"player": {"max_hp": "num", "speed": "num", "hurt_invuln": "num", "hurt_knockback": "num"},
-	"attack": {"damage": "nums", "range": "num", "arc_deg": "num", "aim_radius": "num", "chain_window": "num", "knockback": "num", "anim_speed": "num"},
+	"player": {"max_hp": "num", "speed": "num", "accel": "num", "decel": "num", "walk_anim_speed": "num", "hurt_invuln": "num", "hurt_knockback": "num"},
+	"attack": {
+		"aim_radius": "num", "cone_deg": "num", "keep_target_radius": "num", "range": "num", "arc_deg": "num",
+		"chain_window": "num", "knockback": "num", "anim_speed": "num", "lunge_time": "num", "steps": [STEP_SCHEMA],
+	},
 	"dodge": {"distance": "num", "duration": "num", "invuln": "num", "cooldown": "num"},
 	"potion": {"count": "num", "heal": "num", "cooldown": "num"},
-	"feel": {"hitstop": "num", "shake": "num", "shake_time": "num", "flash_time": "num"},
+	"feel": {
+		"hurt_hitstop": "num", "shake": "num", "shake_time": "num", "flash_time": "num", "camera_smoothing": "num",
+		"camera_lead": "num", "kick_return": "num", "sparks": "num", "spark_speed": "nums", "spark_color": "color",
+		"trail": {"radius": "num", "width": "num", "alpha": "num", "time": "num", "color": "color"},
+		"marker": {"color": "color", "alpha": "num", "size": "nums", "fade": "num"},
+	},
 }
 ## Lo que todo enemigo tiene; cada tipo puede sumar claves propias.
 const ENEMY_SCHEMA: Dictionary = {
@@ -45,31 +59,56 @@ static func load_file(path: String, schema: Dictionary) -> Dictionary:
 	return {} if errors else parsed
 
 
-## Devuelve la lista de problemas (vacía si está bien). La sección "*" se aplica a cada entrada.
+## Devuelve la lista de problemas (vacía si está bien).
 static func validate(data: Dictionary, schema: Dictionary) -> Array[String]:
 	var errors: Array[String] = []
-	var sections: Dictionary = {}
-	if schema.has("*"):
-		for id: String in data:
-			sections[id] = schema["*"]
-		if data.is_empty():
-			errors.append("no hay ninguna entrada")
+	_check(data, schema, "", errors)
+	return errors
+
+
+static func _check(v: Variant, spec: Variant, where: String, errors: Array[String]) -> void:
+	if spec is Dictionary:
+		if not v is Dictionary:
+			errors.append("falta la sección %s" % where)
+			return
+		if spec.has("*"):
+			if v.is_empty():
+				errors.append("no hay ninguna entrada en %s" % where)
+			for id: String in v:
+				_check(v[id], spec["*"], _join(where, id), errors)
+			return
+		for key: String in spec:
+			_check(v.get(key), spec[key], _join(where, key), errors)
+	elif spec is Array:
+		if not v is Array or v.is_empty():
+			errors.append("%s tiene que ser una lista no vacía" % where)
+			return
+		for i: int in v.size():
+			_check(v[i], spec[0], "%s[%d]" % [where, i], errors)
 	else:
-		sections = schema
-	for section: String in sections:
-		var values: Variant = data.get(section)
-		if not values is Dictionary:
-			errors.append("falta la sección %s" % section)
-			continue
-		for key: String in sections[section]:
-			var v: Variant = values.get(key)
-			var where: String = "%s.%s" % [section, key]
-			if sections[section][key] == "nums":
+		match spec:
+			"num":
+				if not _is_valid_number(v):
+					errors.append("%s tiene que ser un número ≥ 0" % where)
+			"any_num":
+				if not (v is float or v is int):
+					errors.append("%s tiene que ser un número" % where)
+			"nums":
 				if not v is Array or v.is_empty() or not v.all(_is_valid_number):
 					errors.append("%s tiene que ser una lista de números ≥ 0" % where)
-			elif not _is_valid_number(v):
-				errors.append("%s tiene que ser un número ≥ 0" % where)
-	return errors
+			"ranges":
+				if not v is Array or v.is_empty() or not v.all(func(r: Variant) -> bool: return r is Array and r.size() == 2 and r.all(_is_valid_number) and r[0] <= r[1]):
+					errors.append("%s tiene que ser una lista de pares [desde, hasta]" % where)
+			"color":
+				if not v is String or not Color.html_is_valid(v):
+					errors.append("%s tiene que ser un color #rrggbb" % where)
+			"text":
+				if not v is String or v == "":
+					errors.append("%s tiene que ser un texto" % where)
+
+
+static func _join(a: String, b: String) -> String:
+	return b if a == "" else "%s.%s" % [a, b]
 
 
 static func _is_valid_number(v: Variant) -> bool:

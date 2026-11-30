@@ -16,12 +16,14 @@ const CLEAR_PANEL_DELAY: float = 0.9
 var room: Room
 var player: Player
 var fx: HitFx
+var camera: GameCamera
 var _alive_enemies: int = 0
 var _ended: bool = false
 
 @onready var hud: Hud = $Hud
 @onready var controls: TouchControls = $TouchControls
 @onready var panel: EndPanel = $EndPanel
+@onready var vignette: Vignette = $Vignette
 
 
 func _ready() -> void:
@@ -34,9 +36,10 @@ func restart() -> void:
 	if room:
 		room.queue_free()
 		remove_child(room)
-	if fx:
-		fx.queue_free()
-		remove_child(fx)
+	for n: Node in [fx, camera]:
+		if n:
+			n.queue_free()
+			remove_child(n)
 	_build()
 
 
@@ -52,19 +55,24 @@ func _build() -> void:
 	player = PLAYER_SCENE.instantiate()
 	room.add_child(player)
 	player.global_position = room.player_spawn()
-	var cam: Camera2D = player.get_node("Camera")
-	var b: Rect2 = room.bounds()
-	cam.limit_left = int(b.position.x)
-	cam.limit_top = int(b.position.y)
-	cam.limit_right = int(b.end.x)
-	cam.limit_bottom = int(b.end.y)
-	cam.reset_smoothing()
+	player.reset_physics_interpolation()
+	camera = GameCamera.new()
+	camera.name = "GameCamera"
+	add_child(camera)
+	camera.target = player
+	camera.area = room.bounds()
+	camera.make_current()
+	camera.snap()
+	vignette.configure(room.vignette())
 	fx = HitFx.new()
 	add_child(fx)
-	fx.camera = cam
-	player.hit_landed.connect(func(target: Node2D, damage: int) -> void:
-		fx.impact(target, damage)
-		_sfx("hit"))
+	fx.camera = camera
+	_warm_up()
+	player.hit_landed.connect(func(target: Node2D, damage: int, step: Dictionary, aim: Vector2) -> void:
+		fx.impact(target, damage, HitFx.ENEMY_DAMAGE, float(step["hitstop"]))
+		fx.sparks(target.global_position + Vector2(0, -16) - aim * 8.0, aim)
+		camera.kick(aim * float(step["camera_kick"]))
+		_sfx("hit", float(step["pitch"])))
 	player.hurt.connect(func(amount: int) -> void:
 		fx.impact(player, amount, HitFx.PLAYER_DAMAGE)
 		_sfx("hurt"))
@@ -81,6 +89,7 @@ func _build() -> void:
 		var sk: Skeleton = SKELETON_SCENE.instantiate()
 		room.add_child(sk)
 		sk.global_position = spawns[i]
+		sk.reset_physics_interpolation()
 		sk.defeated.connect(_on_enemy_defeated)
 
 
@@ -108,7 +117,19 @@ func _on_player_died() -> void:
 	death_shown.emit()
 
 
-func _sfx(id: String) -> void:
+## Muestra una vez, fuera de la vista, los efectos que usan shaders propios (chispas aditivas, estela), así el
+## primer golpe no se traba compilándolos (en el celular se nota).
+func _warm_up() -> void:
+	var far := Vector2(-4000, -4000)
+	fx.sparks(far, Vector2.RIGHT)
+	var trail := SwordTrail.new()
+	trail.position = far
+	trail.grow_time = 0.05
+	trail.fade_time = 0.05
+	add_child(trail)
+
+
+func _sfx(id: String, pitch: float = 1.0) -> void:
 	var audio: Node = get_node_or_null("/root/Audio")
 	if audio:
-		audio.call("play_sfx", id)
+		audio.call("play_sfx", id, pitch)

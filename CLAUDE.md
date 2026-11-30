@@ -32,14 +32,16 @@ Se responde en español.
 ## Arte, créditos y licencias
 
 - `assets_src/` nunca se sube a GitHub; Godot la ignora con `.gdignore`.
-- Protagonistas, NPCs y cosméticos: solo CC0 u OGA-BY. Monstruos y tiles: pueden ser CC-BY-SA si no hay alternativa. Nada que sea solo GPL ni sin atribución.
+- **Todo el arte y el sonido: solo CC0 u OGA-BY** (decisión del 2026-11-29). CC-BY, CC-BY-SA y GPL quedan bloqueadas por la cláusula anti-DRM y Play Store. Excepciones: fuentes SIL OFL y arte propio. LPC Tile Atlas, LPC Monsters, Items and game effects y el zip de Dungeon Elements ya no se usan.
+- Fuentes de arte libres: el generador LPC (piezas CC0/OGA-BY), **LPC Revised de ElizaWy** (OGA-BY; licencia por archivo en su `Credits.txt`, que lee `tools/arte/revised.js`) y el murciélago de Evert (OGA-BY). Ver `docs/arte-fuentes.md`.
 - **Lo único que entra al juego** se elige en `data/art/seleccion.json`.
   - `node tools/arte/importar.js` copia a `assets/` solo esas capas, animaciones y recortes, más las fuentes y sonidos de `externos`.
   - Genera `data/art/parts.json` (paper doll), `data/art/tiles.json`, `data/credits.json` y `CREDITS.md`.
   - Después hay que correr `godot --headless --path . --import`.
 - El arte propio lo dibuja `node tools/arte/propio.js` (`assets/propio/`).
 - `tests/licenses_test.gd` exige crédito para cada PNG y CC0 u OGA-BY para el protagonista.
-- **El export web falla** si un asset no tiene crédito o tiene la licencia "sin confirmar" (`importar.js --check`). Hoy están sin confirmar LPC Monsters, Items and game effects y Dungeon Elements: confirmarlas a mano en el recuadro "License(s)" de cada página de OpenGameArt antes de usarlas en un export.
+- **El export web falla** si un asset no tiene crédito, tiene la licencia "sin confirmar" o no es CC0/OGA-BY (`importar.js --check`). `importar.js` además se niega a importar piezas que no lo sean.
+- Recortes de `seleccion.json`: `[x, y]` (32×32, sirven de tiles) o `[x, y, w, h]`; `hojas` copia hojas enteras (monstruos fuera del generador).
 
 ## Estructura
 
@@ -52,8 +54,9 @@ game/
   character/     CharacterVisual (paper doll: un Sprite2D por capa LPC, shader de paleta, tinte y destello)
   player/        Player
   enemies/       Enemy (base) y Skeleton
-  room/          Room (plano de texto en data/rooms/*.txt + tiles) y antorchas
-  fx/            HitFx (pausa del golpe, sacudida, números)
+  room/          Room: plano (data/rooms/*.txt) + receta (data/rooms/recetas/*.json); WallTops, WallShadows
+  fx/            HitFx (pausa, chispas, números), SwordTrail (estela), TargetMarker (marca del blanco)
+  view/          GameCamera (suavizado, adelanto, sacudida y empujón), Vignette
   ui/            Hud, TouchControls, EndPanel
   main.gd        arma la sala y reinicia
 data/        combat.json, enemies.json, sounds.json, rooms/, art/ (seleccion.json, parts.json, tiles.json), credits.json
@@ -72,11 +75,30 @@ tools/       run_tests.ps1, export_web.ps1, serve_web.mjs, find_godot.ps1, scree
 
 ## Combate (v0.1)
 
-- **Movimiento:** con `walk`, porque la espada del generador no tiene hoja de `run`.
-- **Ataque:** la cadena es `slash` → `backslash` → `halfslash`, con los daños de `attack.damage`.
-  - Apunta al enemigo vivo más cercano dentro de `aim_radius`; si no hay ninguno, corta hacia donde mira.
-  - El golpe cae al 45% de la animación.
+La prioridad 1 del juego es que los gráficos y la fluidez de animación y movimiento sean impecables. Todos los valores de sensación de juego están en `data/combat.json`.
+
+- **Pantalla:** stretch `canvas_items` con escala entera (`scale_mode = integer`) y filtro Nearest: el arte queda nítido y el movimiento y la cámara se ven suaves, sin escalones. Las franjas que deja la escala entera son del color oscuro de la mazmorra.
+- **Fluidez:**
+  - Interpolación de física activa: lo que se mueve en `_physics_process` (jugador, enemigos, cámara) se dibuja suave a 90/120 Hz.
+  - Al teletransportar algo, llamar a `reset_physics_interpolation()`.
+  - `Main._warm_up()` muestra una vez, fuera de la vista, las chispas y la estela, para que el primer golpe no se trabe compilando shaders.
+- **Movimiento:**
+  - Aceleración y frenado (`player.accel` / `decel`).
+  - `walk` va a la velocidad del desplazamiento (`walk_anim_speed`) y su ciclo salta el cuadro 0 ("de pie"; `CharacterVisual.LOOP_FROM`).
+  - Se usa `walk` porque la espada no tiene hoja de `run`.
+- **Ataque (`attack.steps`):** `slash` → `backslash` → `halfslash`. Cada paso tiene:
+  - `active`: cuadros donde pega; `backslash` tiene dos ventanas, así que pega dos veces;
+  - `lunge`: avance que frena en paredes y no pasa al enemigo;
+  - `hitstop`: más largo en el tercero;
+  - `pitch` del sonido, `camera_kick` hacia el golpe y `trail_dir` de la estela.
+  
+  El arte de la espada ya trae el barrido. La estela propia es suave y aditiva, y las chispas salen en la dirección del golpe.
+- **Puntería:**
+  - Elige el más cercano dentro de un cono (`cone_deg`) hacia donde mira o camina; si no hay nadie en el cono, el más cercano en `aim_radius`.
+  - Mantiene el blanco durante el combo (`keep_target_radius`).
+  - Marca sutil debajo del elegido (`feel.marker`).
   - Mantener el botón re-ataca solo.
+- **Cámara (`GameCamera`):** sigue con suavizado, se adelanta hacia donde camina y queda dentro de la sala. La sacudida y el empujón usan reloj real.
 - **Esquive:** impulso con los cuadros de `jump`, estela de siluetas e invulnerabilidad. Atraviesa enemigos, nunca paredes.
 - **Poción:** botón de objeto. No se gasta con la vida llena.
 - **Esqueleto:** se acerca, avisa en rojo durante `windup` y pega si el jugador sigue en rango y delante de él. Un golpe no corta el aviso, pero el retroceso sí lo puede sacar de rango.
@@ -89,11 +111,21 @@ tools/       run_tests.ps1, export_web.ps1, serve_web.mjs, find_godot.ps1, scree
 ## Estado (2026-11-29)
 
 - **v0.1, etapa 1 (hecha):** sala, jugador, esqueletos, poción, sensación de golpe, muerte y reinicio, tests y export web.
-- **Siguiente, etapa 2:** murciélago y baba (LPC Monsters), sobre `Enemy`. Su licencia está sin confirmar: el export falla hasta confirmarla. Preguntar antes de empezar.
+- **Pulido (hecho):** escenario por receta con tiles OGA-BY, golpe, puntería, movimiento, cámara y fluidez. Plan en `docs/superpowers/plans/2026-11-29-v01-pulido.md`.
+- **Escenario (receta `data/rooms/recetas/mazmorra.json`):**
+  - piso con losas espejadas, baldosas rotas y manchas;
+  - pared norte de 3 tiles con sombra al pie; topes con borde;
+  - decoración con reglas (pared norte, esquinas, junto a la pared, libre) y semilla fija;
+  - columnas, barriles y cajas que chocan y tapan la luz (`LightOccluder2D`);
+  - antorchas animadas que titilan, polvo y viñeta.
+- **Siguiente, etapa 2 (después de probar el pulido en el celular):**
+  - Murciélago de Evert (OGA-BY, `assets_src/lpc/bat-evert/bat.png`, 4×10 cuadros de 32: vuelo y ataque en 4 direcciones, muerte, colgado).
+  - Baba dibujada por código en estilo LPC: antes de integrarla, mostrar una captura de la baba sola con sus animaciones; si no queda al nivel del resto, se cambia por otro enemigo.
+- **Después:** ciclo completo mínimo (aldea chica con tienda de pociones, bajada de 3 o 4 salas, volver con oro o morir). Pantalla de inicio, intro y tutorial quedan para el final.
 
 ## Pendiente de decidir
 
-1. Iconos de objetos y efectos: parecen CC-BY-SA y no son monstruos ni tiles. ¿Se aceptan o se dibujan?
+1. Iconos de objetos y efectos: el pack es CC-BY-SA, así que con la regla nueva no se usa; se dibujan por código o se buscan CC0/OGA-BY.
 2. Lanza: derivarla del bastón CC0 (todas las armas de asta del generador son CC-BY-SA).
 3. Bomba, gancho y otras piezas chicas dibujadas por código (inventario §6).
 
