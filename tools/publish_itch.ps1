@@ -50,8 +50,9 @@ $butler = if ($env:BUTLER) { $env:BUTLER }
 if (-not (Test-Path $butler)) {
     throw "No encuentro butler en '$butler'. Instalalo (ver CLAUDE.md) o definí la variable BUTLER."
 }
-$creds = Join-Path $env:APPDATA "itch\butler_creds"
-if (-not $DryRun -and -not $env:BUTLER_API_KEY -and -not (Test-Path $creds)) {
+# butler guarda la sesión en %USERPROFILE%\.config\itch (versiones nuevas) o en %APPDATA%\itch (viejas).
+$creds = @((Join-Path $env:USERPROFILE ".config\itch\butler_creds"), (Join-Path $env:APPDATA "itch\butler_creds"))
+if (-not $DryRun -and -not $env:BUTLER_API_KEY -and -not ($creds | Where-Object { Test-Path $_ })) {
     throw "butler no tiene sesión. Abrila una vez con:  & `"$butler`" login"
 }
 
