@@ -292,7 +292,11 @@ El giro no se revela. El cierre de la zona 3 es un gancho: la Encapuchada aparec
 
 Formato: **Quién:** texto. `{nombre}` es el nombre del jugador; `{o/a}` marca las palabras que cambian si es chica. Cada línea va como clave en `i18n/textos.csv` (por ejemplo `STORY_Z1_01`).
 
-### 11.1 Prólogo (pantalla negra, antes de crear el personaje)
+### 11.1 Prólogo (antes de crear el personaje)
+
+Cinco cuadros ilustrados (assets/prologo/, provisorios) con voz en off y subtítulos (data/prologo.json).
+
+**Easter egg de Amparo:** en el cuadro 1 hay **once** viajeros, aunque el texto dice "diez". Es a propósito (§3: los Diez eran once) y no se corrige. Quien lo note antes del final tiene la primera pista de que alguien no fue contado.
 
 > *Hace trescientos años, diez viajeros encerraron a algo que se come la luz.*
 > *Fundaron una aldea encima y prometieron que nadie lo dejaría salir.*

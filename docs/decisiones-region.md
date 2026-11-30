@@ -47,3 +47,50 @@ Decisiones que tomé sin consultarte en la etapa de la región. Cada hito suma l
 - `GroundShadow` se redibuja solo cuando cambia: en la región van a ser cientos.
 
 **Tu lista.** El mensaje traía "[acá agrego mi lista]" sin la lista. Arreglé lo que estaba escrito; si querés sumar algo, mandámelo.
+
+## Hito 0.5: el inicio del juego (v0.4.6)
+
+**Orden:** carga → título → prólogo (solo en partida nueva) → creación de personaje dentro de tu casa → despertar. La escena principal ahora es `game/start/boot.tscn`; Main sigue igual para los tests.
+
+**Carga:** la ilustración de carga, "BigGame" y una barra que sigue a la carga real de Main. Se ve al menos 0,9 s.
+
+**Título:**
+- `titulo_dia` o `titulo_noche` según la hora de la partida guardada: de noche entre las 20 y las 6. La partida nueva arranca de día.
+- La hora se guarda en la partida (`Progress.hour`) y por ahora queda fija en las 8: el ciclo de día y noche llega en el hito 3.
+- Entra con un fundido desde negro; encima, polen de día o luciérnagas que titilan de noche.
+- Continuar aparece solo si hay partida guardada. Nueva partida con una guardada pide confirmación ("Se borra la partida guardada").
+- Música: la de la aldea.
+
+**Opciones:** música y "sonidos y voz" de a 10%, "Reducir efectos" e idioma (español o inglés). El idioma es nuevo en `Settings` y se guarda. Los textos ya abiertos cambian de idioma la próxima vez que se abre la pantalla.
+
+**Prólogo:**
+- Cinco cuadros con fundido de 1,2 s y un acercamiento lento hasta 1,07×. Cada cuadro dura lo que su voz más 1,4 s, con un mínimo de 4,5 s.
+- El subtítulo aparece letra a letra al ritmo de la voz, sobre una franja oscura para que se lea.
+- Música nueva y suave (`musica_prologo.wav`, propia, de `musica.js`).
+- "Saltar" arriba a la derecha todo el tiempo.
+- Valores en `data/prologo.json`.
+
+**Despertar:** tres piedritas contra la ventana (un tintineo corto con una sacudida mínima), después las tres frases de Simón en el cuadro de diálogo, con su retrato. "…" pasa a la siguiente y la última termina en "Dale".
+- Simón es nuevo en `seleccion.json`: ropa clara y pelo castaño, nada oscuro, como pide el diseño.
+
+**Imágenes:**
+- Las achiqué a 1920×1072 (eran de 2752×1536) con `tools/achicar_imagenes.gd`, en JPG calidad 85: de 22 MB pasaron a 2 MB.
+- **Toqué 8 archivos `.import`** (los de `assets/prologo/`): Godot los importaba sin pérdida y sumaban 12 MB al juego web; con pérdida (calidad 0,8) suman 1 MB. Son importaciones nuevas, de fotos y no de pixel art. No toqué ningún otro `.import`.
+
+**Voz (Piper):**
+- Piper 2023.11.14-2 (MIT), en `%LOCALAPPDATA%\piper`. Se usa solo para generar los audios con `node tools/voz/generar.js`; no va dentro del juego.
+- Inglés: `en_US-ljspeech-high`, entrenada con LJ Speech, que es de dominio público.
+- Español: `es_MX-ald-medium`, con dataset Unlicense (dominio público), acento mexicano.
+  - Probé primero `es_ES-davefx` (CC0), pero las fichas nuevas de las voces traen fonemas de dos letras que este Piper no lee. El script los saca de la copia local, porque al español no le sirven.
+  - La voz rioplatense (`es_AR-daniela`) es CC BY-SA y queda afuera por la regla del proyecto, aunque sea provisoria.
+- La narración va un poco más lenta (1,18) y con pausas entre oraciones. Suena en el bus de efectos, así que "Sonidos y voz" la controla.
+
+**PROVISORIA:**
+- Nueva categoría de licencia para las 8 imágenes y las 10 voces (`seleccion.json` → `provisorios`). Solo puede estar en `assets/prologo/` y `assets/voz/`.
+- `importar.js --check` avisa y deja pasar; `--check --final` falla.
+- El export de prueba (itch) sigue andando. **`export_web.ps1 -Final`** es el que falla mientras quede algún provisorio. Interpreté "release" como la versión final para la tienda: si fuera cualquier export, no podría publicar en itch en cada hito.
+- `tests/licenses_test.gd` comprueba que el chequeo final falla mientras haya provisorios.
+
+**Easter egg:** anotado en `historia.md` 11.1 (los once viajeros del cuadro 1).
+
+**De paso:** `assets_src/` estaba incompleta en esta PC; la completé con `bajar_fuentes.ps1`.
