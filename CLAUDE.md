@@ -1,4 +1,4 @@
-# Underlight
+# BigGame (nombre provisorio)
 
 Roguelite de aldea y mazmorra, Godot 4.7, celular en horizontal, resolución base 640×360, pixel art nítido (filtro Nearest).
 

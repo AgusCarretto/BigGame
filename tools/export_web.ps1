@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Exporta Underlight a Web en build/web/ (preset "Web") y arma el zip para itch.io.
+  Exporta BigGame a Web en build/web/ (preset "Web") y arma el zip para itch.io.
 
 .DESCRIPTION
   Antes de exportar revisa las licencias (node tools/arte/importar.js --check): si algún asset del juego
@@ -59,7 +59,7 @@ if (-not $DebugBuild) {
     if ($settings -notmatch 'config/version="([^"]+)"') {
         throw "project.godot no tiene config/version."
     }
-    $zip = Join-Path $build "underlight-web-v$($Matches[1]).zip"
+    $zip = Join-Path $build "biggame-web-v$($Matches[1]).zip"
     $files = Get-ChildItem -File $out
     if (Test-Path $zip) {
         Remove-Item -Force $zip

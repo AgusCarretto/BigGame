@@ -11,7 +11,10 @@ const ROOT = path.resolve(__dirname, '../..');
 const LPC = path.join(ROOT, 'assets_src/lpc');
 const G = path.join(LPC, 'generator'), SS = path.join(G, 'spritesheets');
 const OUT_LPC = 'assets/lpc';
+// Todo el arte y el sonido: solo CC0 u OGA-BY (CC-BY, CC-BY-SA y GPL quedan afuera por la cláusula anti-DRM
+// y Play Store). Las fuentes pueden ser SIL OFL; el arte propio no tiene restricciones.
 const FREE = /^(CC0|OGA-BY)/;
+const allowed = c => FREE.test(c.licencia) || c.licencia === 'propio' || (/^SIL OFL/.test(c.licencia) && /\.(ttf|otf|txt)$/i.test(c.archivo));
 const rel = p => path.relative(ROOT, p).replace(/\\/g, '/');
 const die = msg => { console.error('ERROR: ' + msg); process.exit(1); };
 
@@ -43,6 +46,7 @@ function check() {
   })(path.join(ROOT, 'assets'));
   for (const c of credits) {
     if (/^sin confirmar/i.test(c.verificacion)) errors.push(`licencia sin confirmar: ${c.archivo} (${c.pieza}: ${c.verificacion})`);
+    if (!allowed(c)) errors.push(`licencia no permitida (${c.licencia}; solo CC0 u OGA-BY): ${c.archivo} (${c.pieza})`);
     if (!fs.existsSync(path.join(ROOT, c.archivo))) errors.push(`crédito de un archivo que no existe: ${c.archivo}`);
   }
   if (errors.length) { errors.forEach(e => console.error('  ' + e)); die(`${errors.length} problema(s) de licencias: no se exporta.`); }

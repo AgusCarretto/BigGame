@@ -2,9 +2,11 @@
 //
 //   node tools/serve_web.mjs [puerto]        (por defecto 8060)
 //
-// Sirve build/web/ solo en 127.0.0.1. El export no usa threads, así que no hacen
-// falta los headers COOP/COEP; así se parece más a lo que verá itch.io.
+// Sirve build/web/ en toda la red local (0.0.0.0) para probar desde el celular: imprime la URL con la IP
+// de la PC. El export no usa threads (preset Web: thread_support=false), así que no hacen falta los headers
+// COOP/COEP ni SharedArrayBuffer: anda por HTTP en la red local y en itch.io.
 import { createServer } from "node:http";
+import { networkInterfaces } from "node:os";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,7 +48,13 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(port, "127.0.0.1", () => {
+server.listen(port, "0.0.0.0", () => {
   console.log(`Sirviendo ${root}`);
-  console.log(`Abrí http://127.0.0.1:${port}/  (Ctrl+C para frenar)`);
+  console.log(`En esta PC:   http://127.0.0.1:${port}/`);
+  const ips = Object.values(networkInterfaces()).flat()
+    .filter((a) => a && a.family === "IPv4" && !a.internal)
+    .map((a) => a.address);
+  for (const ip of ips) console.log(`En el celular (misma red Wi-Fi): http://${ip}:${port}/`);
+  if (!ips.length) console.log("No encontré una IP de red local: ¿la PC está conectada a la red?");
+  console.log("Si el celular no conecta, permití Node en el firewall de Windows (red privada). Ctrl+C para frenar.");
 });
