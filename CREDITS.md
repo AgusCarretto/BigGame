@@ -60,6 +60,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more
   - Archivos: 22
 
+- **bat_evert**: bagzie; bluecarrot16 ("[LPC] Bat extended"; Evert pide no acreditarlo)
+  - Fuente: https://opengameart.org/content/lpc-bat-combinedextended
+  - Archivos: 1
+
 - **lpcr_objects_wall_items_lighting_wall**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Lighting,%20Wall.png https://opengameart.org/content/lpc-modified-base-tiles
   - Archivos: 1
@@ -107,6 +111,14 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Archivos: 2
 
 ## propio
+
+- **propio_baba**: Carretto.Inc
+  - Fuente: baba (quieta, salto y muerte), dibujada por tools/arte/baba.js
+  - Archivos: 1
+
+- **propio_muneco**: Carretto.Inc
+  - Fuente: muñeco de práctica, dibujado por tools/arte/propio.js
+  - Archivos: 1
 
 - **propio_pocion**: Carretto.Inc
   - Fuente: icono de poción, dibujado por tools/arte/propio.js

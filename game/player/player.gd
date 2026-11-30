@@ -13,6 +13,8 @@ signal potion_used(healed: int)
 signal hurt(amount: int)
 signal hit_landed(target: Node2D, damage: int, step: Dictionary, aim: Vector2)
 signal swing(step: Dictionary, aim: Vector2)
+## Cada toque de ataque (lo cuenta el muñeco de práctica).
+signal attack_pressed
 signal died
 
 enum State { FREE, ATTACK, DODGE, DEAD }
@@ -52,6 +54,7 @@ var _ghost_every: float = 0.0
 var _ghost_left: float = 0.0
 var _knock: Vector2 = Vector2.ZERO
 var _buffered: Dictionary = {} # acción -> hasta cuándo vale el toque (ms de reloj real)
+var _last_swing_ms: int = -10000
 
 @onready var _visual: CharacterVisual = $Visual
 
@@ -152,6 +155,8 @@ func _input(event: InputEvent) -> void:
 	for action: StringName in BUFFERED:
 		if event.is_action_pressed(action, false, true):
 			_buffered[action] = Time.get_ticks_msec() + int(float(_atk["input_buffer"]) * 1000.0)
+			if action == &"attack" and state != State.DEAD:
+				attack_pressed.emit()
 
 
 func _take_buffered(action: StringName) -> bool:
@@ -228,6 +233,7 @@ func _check_active_frames() -> void:
 			_windows_done[i] = true
 			_track_target(i > 0)
 			var frames: float = float(windows[i][1]) - float(windows[i][0]) + 1.0
+			_last_swing_ms = Time.get_ticks_msec()
 			swing.emit(_step, _aim)
 			_spawn_trail(frames / (CharacterVisual.FPS.get(str(_step["anim"]), 14.0) * float(_atk["anim_speed"])))
 			_strike()
@@ -362,6 +368,24 @@ func _die() -> void:
 	collision_layer = 0
 	_visual.play("hurt", Vector2.DOWN, 1.0, false)
 	died.emit()
+
+
+## Formas para ver las áreas de golpe (HitboxDebug): alcance, cono de puntería, el tajo recién dado y el margen
+## extra sobre el blanco del combo.
+func debug_shapes() -> Array:
+	var shapes: Array = []
+	var reach: float = float(_atk["range"])
+	shapes.append([global_position, reach, Color(1, 1, 1, 0.35)])
+	var input: Vector2 = _input_vector()
+	var look: Vector2 = input.normalized() if input.length() > 0.2 else _facing_vector()
+	var cone: float = deg_to_rad(float(_atk["cone_deg"])) / 2.0
+	shapes.append(["sector", global_position, float(_atk["aim_radius"]), look.angle() - cone, look.angle() + cone, Color(1.0, 0.9, 0.4, 0.25)])
+	if Time.get_ticks_msec() - _last_swing_ms < 160:
+		var arc: float = deg_to_rad(float(_atk["arc_deg"])) / 2.0
+		shapes.append(["sector", global_position, reach, _aim.angle() - arc, _aim.angle() + arc, Color(1.0, 0.25, 0.25, 0.8)])
+	if _valid_lock():
+		shapes.append([global_position, reach * float(_atk["lock_reach"]), Color(1.0, 0.55, 0.2, 0.5)])
+	return shapes
 
 
 func _facing_vector() -> Vector2:

@@ -1,0 +1,7 @@
+{
+	"_comentario": "Salas en orden. plano: # pared, . piso, T antorcha, P columna, S jugador; enemigos: E esqueleto, M murciélago, B baba, D muñeco de práctica. reaparecen: los enemigos vuelven a aparecer al rato de morir (sala de pruebas).",
+	"salas": [
+		{ "id": "combate", "plano": "res://data/rooms/combate.txt", "receta": "res://data/rooms/recetas/mazmorra.json", "semilla": 1337, "reaparecen": false },
+		{ "id": "pruebas", "plano": "res://data/rooms/pruebas.txt", "receta": "res://data/rooms/recetas/mazmorra.json", "semilla": 42, "reaparecen": true, "reaparecer_en": 3.0 }
+	]
+}

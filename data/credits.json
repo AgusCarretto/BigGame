@@ -824,6 +824,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
 	},
 	{
+		"archivo": "assets/lpc/hojas/murcielago.png",
+		"pieza": "bat_evert",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-11-29",
+		"autores": "bagzie; bluecarrot16 (\"[LPC] Bat extended\"; Evert pide no acreditarlo)",
+		"fuentes": "https://opengameart.org/content/lpc-bat-combinedextended"
+	},
+	{
 		"archivo": "assets/lpc/tiles/antorcha.png",
 		"pieza": "lpcr_objects_wall_items_lighting_wall",
 		"licencia": "OGA-BY 3.0",
@@ -894,6 +902,22 @@
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Gritty Dirt\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Gritty%20Dirt.png https://opengameart.org/content/lpc-dungeon-elements"
+	},
+	{
+		"archivo": "assets/propio/baba.png",
+		"pieza": "propio_baba",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "baba (quieta, salto y muerte), dibujada por tools/arte/baba.js"
+	},
+	{
+		"archivo": "assets/propio/muneco.png",
+		"pieza": "propio_muneco",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "muñeco de práctica, dibujado por tools/arte/propio.js"
 	},
 	{
 		"archivo": "assets/propio/pocion.png",

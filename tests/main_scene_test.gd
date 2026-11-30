@@ -6,8 +6,8 @@ func _initialize() -> void:
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _frames(3)
-	var count: int = int(CombatData.enemy("skeleton")["count_in_room"])
-	_check_eq(get_nodes_in_group(&"enemies").size(), count, "esqueletos según data")
+	var count: int = main.room.enemy_spawns().size()
+	_check_eq(get_nodes_in_group(&"enemies").size(), count, "un enemigo por letra del plano")
 	var player: Player = main.player
 
 	_section("barra de vida")

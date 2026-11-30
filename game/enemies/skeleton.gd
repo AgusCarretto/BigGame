@@ -81,3 +81,10 @@ func _flash(seconds: float) -> void:
 func _on_death() -> void:
 	_visual.set_tint(0.0)
 	_visual.play("hurt", Vector2.DOWN, 1.5, false)
+
+
+func debug_shapes() -> Array:
+	var shapes: Array = super()
+	var c := Color(1.0, 0.3, 0.3) if state == State.WINDUP or state == State.ATTACK else Color(1.0, 0.6, 0.3, 0.4)
+	shapes.append([global_position, float(cfg["attack_range"]), c])
+	return shapes

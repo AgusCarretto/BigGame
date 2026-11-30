@@ -3,10 +3,12 @@ extends CanvasLayer
 ## Cartel de fin de sala: "Caíste" con Reintentar, o "¡Sala limpia!" con Jugar de nuevo. Ambos reinician.
 
 signal retry_pressed
+signal next_pressed
 
 var _dim: ColorRect
 var _title: Label
 var _button: Button
+var _next: Button
 
 
 func _ready() -> void:
@@ -34,14 +36,23 @@ func _ready() -> void:
 	_button.add_theme_font_size_override("font_size", 18)
 	_button.pressed.connect(func() -> void: retry_pressed.emit())
 	box.add_child(_button)
+	_next = Button.new()
+	_next.custom_minimum_size = Vector2(140, 44)
+	_next.add_theme_font_size_override("font_size", 18)
+	_next.text = tr("NEXT_ROOM")
+	_next.pressed.connect(func() -> void: next_pressed.emit())
+	box.add_child(_next)
 	hide_panel()
 
 
 func show_death() -> void:
+	_next.visible = false
 	_show(tr("DEATH_TITLE"), tr("RETRY"), Color(1.0, 0.55, 0.5))
 
 
-func show_clear() -> void:
+## Con `offer_next`, además de "Jugar de nuevo" ofrece ir a la sala de pruebas.
+func show_clear(offer_next: bool = false) -> void:
+	_next.visible = offer_next
 	_show(tr("ROOM_CLEAR"), tr("PLAY_AGAIN"), Color(1.0, 0.9, 0.55))
 
 

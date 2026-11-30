@@ -1,1 +1,9 @@
-{}
+{
+	"murcielago": {
+		"png": "res://assets/lpc/hojas/murcielago.png",
+		"cuadro": 32,
+		"columnas": 4,
+		"filas": 10,
+		"animaciones": {}
+	}
+}

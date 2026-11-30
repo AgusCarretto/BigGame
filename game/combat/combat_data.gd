@@ -29,7 +29,7 @@ const COMBAT_SCHEMA: Dictionary = {
 }
 ## Lo que todo enemigo tiene; cada tipo puede sumar claves propias.
 const ENEMY_SCHEMA: Dictionary = {
-	"*": {"max_hp": "num", "speed": "num", "damage": "num", "sight": "num", "knockback_resist": "num", "count_in_room": "num"},
+	"*": {"max_hp": "num", "speed": "num", "damage": "num", "sight": "num", "knockback_resist": "num"},
 }
 
 static var _player: Dictionary = {}

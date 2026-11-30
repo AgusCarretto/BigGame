@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://game/ui/touch_controls.tscn" id="3"]
 [ext_resource type="Script" path="res://game/ui/end_panel.gd" id="4"]
 [ext_resource type="Script" path="res://game/view/vignette.gd" id="5"]
+[ext_resource type="Script" path="res://game/ui/debug_menu.gd" id="6"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
@@ -19,3 +20,6 @@ script = ExtResource("2")
 
 [node name="EndPanel" type="CanvasLayer" parent="."]
 script = ExtResource("4")
+
+[node name="DebugMenu" type="CanvasLayer" parent="."]
+script = ExtResource("6")

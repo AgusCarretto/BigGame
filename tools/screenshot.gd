@@ -11,6 +11,27 @@ func _initialize() -> void:
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _wait(0.4)
+	if mode == "pruebas":
+		# Sala de pruebas con las áreas de golpe a la vista, pegándole al muñeco.
+		main.go_to("pruebas")
+		HitboxDebug.enabled = true
+		await _wait(1.2)
+		var dummy: Node2D = get_nodes_in_group(&"enemies").filter(func(n: Node) -> bool: return n is Dummy)[0]
+		main.player.global_position = dummy.global_position + Vector2(-22, 4)
+		main.player.reset_physics_interpolation()
+		main.player.get_visual().facing = CharacterVisual.RIGHT
+		main.camera.snap()
+		await _wait(0.3)
+		for i in 3:
+			main.player.attack_pressed.emit()
+			main.player.try_attack()
+			await _wait(0.3)
+		var shot: Image = root.get_texture().get_image()
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out.get_base_dir()))
+		shot.save_png("res://" + out)
+		print("captura: ", out)
+		quit()
+		return
 	var player: Player = main.player
 	var enemies: Array[Node] = get_nodes_in_group(&"enemies")
 	var a: Node2D = enemies[0]

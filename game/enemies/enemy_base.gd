@@ -17,6 +17,8 @@ const FADE_TIME: float = 0.4
 
 var cfg: Dictionary
 var knock: Vector2 = Vector2.ZERO
+## Cuánto espera antes de desvanecerse al morir (la baba deja el charco un rato).
+var fade_delay: float = 0.1
 var _health := Health.new()
 var _dead: bool = false
 var _feel: Dictionary
@@ -102,7 +104,7 @@ func _die() -> void:
 	burst.position = Vector2(0, -16)
 	add_child(burst)
 	var t := create_tween()
-	t.tween_interval(0.1)
+	t.tween_interval(fade_delay)
 	t.tween_property(self, "modulate:a", 0.0, FADE_TIME)
 	t.tween_callback(queue_free)
 
@@ -110,3 +112,12 @@ func _die() -> void:
 ## Para que cada tipo cambie su animación al morir.
 func _on_death() -> void:
 	pass
+
+
+## Formas para ver las áreas de golpe (HitboxDebug): [centro, radio, color]. El cuerpo, más lo que agregue cada tipo.
+func debug_shapes() -> Array:
+	var shapes: Array = []
+	var feet: CollisionShape2D = get_node_or_null("Feet")
+	if feet and feet.shape is CircleShape2D:
+		shapes.append([global_position + feet.position, (feet.shape as CircleShape2D).radius, Color(0.4, 0.8, 1.0)])
+	return shapes

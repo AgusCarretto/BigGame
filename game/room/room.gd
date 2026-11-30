@@ -11,6 +11,8 @@ const TILES_PATH: String = "res://data/art/tiles.json"
 
 @export_file("*.txt") var layout_path: String = "res://data/rooms/combate.txt"
 @export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/mazmorra.json"
+## Semilla propia de esta sala (si es -1, la de la receta).
+@export var seed_override: int = -1
 
 var recipe: Dictionary
 var _tile: int = 32
@@ -18,6 +20,7 @@ var _rows: PackedStringArray
 var _size: Vector2i
 var _player_spawn: Vector2
 var _enemy_spawns: Array[Vector2] = []
+var _spawns: Dictionary = {} # letra del plano -> Array[Vector2]
 var _reserved: Array[Vector2i] = [] # celdas donde no va decoración que choca (spawns, columnas)
 var _occupied: Dictionary = {} # celda -> true (decoración ya puesta)
 var _atlas: Dictionary
@@ -35,7 +38,7 @@ func _ready() -> void:
 	for i in _rows.size():
 		_rows[i] = _rows[i].strip_edges()
 	_size = Vector2i(_rows[0].length(), _rows.size())
-	_rng.seed = int(recipe.get("semilla", 1))
+	_rng.seed = seed_override if seed_override >= 0 else int(recipe.get("semilla", 1))
 	_read_markers()
 	_build_floor()
 	_build_walls()
@@ -67,8 +70,14 @@ func player_spawn() -> Vector2:
 	return _player_spawn
 
 
+## Todos los lugares de aparición de enemigos (de cualquier tipo).
 func enemy_spawns() -> Array[Vector2]:
 	return _enemy_spawns
+
+
+## Lugares por letra del plano: E esqueleto, M murciélago, B baba, D muñeco de práctica.
+func spawns() -> Dictionary:
+	return _spawns
 
 
 ## Barriles, cajas y demás decoración que choca.
@@ -135,8 +144,11 @@ func _read_markers() -> void:
 				"S":
 					_player_spawn = _cell_center(c)
 					_reserved.append(c)
-				"E":
+				"E", "M", "B", "D":
 					_enemy_spawns.append(_cell_center(c))
+					if not _spawns.has(_char(c)):
+						_spawns[_char(c)] = [] as Array[Vector2]
+					(_spawns[_char(c)] as Array[Vector2]).append(_cell_center(c))
 					_reserved.append(c)
 				"P":
 					_reserved.append(c)

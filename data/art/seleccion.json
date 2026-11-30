@@ -296,6 +296,16 @@
 			"archivo": "assets/propio/pocion.png",
 			"pieza": "propio_pocion",
 			"descripcion": "icono de poción, dibujado por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/baba.png",
+			"pieza": "propio_baba",
+			"descripcion": "baba (quieta, salto y muerte), dibujada por tools/arte/baba.js"
+		},
+		{
+			"archivo": "assets/propio/muneco.png",
+			"pieza": "propio_muneco",
+			"descripcion": "muñeco de práctica, dibujado por tools/arte/propio.js"
 		}
 	],
 	"externos": [
@@ -390,5 +400,12 @@
 			"fuentes": "https://kenney.nl/assets/interface-sounds"
 		}
 	],
-	"hojas": []
+	"hojas": [
+		{
+			"id": "murcielago",
+			"pieza": "bat_evert",
+			"archivo": "bat-evert/bat.png",
+			"cuadro": 32
+		}
+	]
 }

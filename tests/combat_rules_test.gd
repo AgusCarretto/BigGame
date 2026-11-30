@@ -2,7 +2,7 @@ extends "res://tests/test_base.gd"
 ## Vida, elección del blanco y recargas: reglas puras, sin escena.
 
 
-class Dummy extends Node2D:
+class FakeEnemy extends Node2D:
 	var health := Health.new()
 	func get_health() -> Health:
 		return health
@@ -38,9 +38,9 @@ func _initialize() -> void:
 	_check_eq(h3.hp, 100, "vida llena")
 
 	_section("Targeting")
-	var a := Dummy.new(); a.position = Vector2(50, 0); a.health.setup(10)
-	var b := Dummy.new(); b.position = Vector2(20, 0); b.health.setup(10)
-	var c := Dummy.new(); c.position = Vector2(300, 0); c.health.setup(10)
+	var a := FakeEnemy.new(); a.position = Vector2(50, 0); a.health.setup(10)
+	var b := FakeEnemy.new(); b.position = Vector2(20, 0); b.health.setup(10)
+	var c := FakeEnemy.new(); c.position = Vector2(300, 0); c.health.setup(10)
 	var cands: Array[Node2D] = [a, b, c]
 	_check(Targeting.nearest(Vector2.ZERO, cands, 90.0) == b, "elige el más cercano")
 	b.health.apply_damage(10, Vector2.ZERO)

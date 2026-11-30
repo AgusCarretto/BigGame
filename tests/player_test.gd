@@ -2,7 +2,7 @@ extends "res://tests/test_base.gd"
 ## Jugador: esquive (paredes e invulnerabilidad), poción, ataque con apuntado y dos dedos a la vez.
 
 
-class Dummy extends Node2D:
+class FakeEnemy extends Node2D:
 	var health := Health.new()
 	var hits: Array[int] = []
 	func _init() -> void:
@@ -68,7 +68,7 @@ func _initialize() -> void:
 	var steps: Array = cfg["attack"]["steps"]
 	_section("ataque: apuntado y cuadro activo")
 	player.global_position = room.player_spawn()
-	var dummy := Dummy.new()
+	var dummy := FakeEnemy.new()
 	room.add_child(dummy)
 	dummy.global_position = player.global_position + Vector2(0, 20)
 	player.get_visual().facing = CharacterVisual.UP
@@ -86,8 +86,8 @@ func _initialize() -> void:
 
 	_section("prioridad al de enfrente y blanco fijo en el combo")
 	player.global_position = room.player_spawn()
-	var front := Dummy.new()
-	var back := Dummy.new()
+	var front := FakeEnemy.new()
+	var back := FakeEnemy.new()
 	room.add_child(front)
 	room.add_child(back)
 	front.global_position = player.global_position + Vector2(60, 0)

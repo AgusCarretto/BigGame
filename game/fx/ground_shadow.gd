@@ -1,0 +1,24 @@
+class_name GroundShadow
+extends Node2D
+## Sombra ovalada en el piso (para lo que vuela). `scale_factor` la achica cuando lo que la proyecta sube.
+
+var size: Vector2 = Vector2(16, 5)
+var scale_factor: float = 1.0
+var alpha: float = 0.45
+
+
+func _ready() -> void:
+	z_index = -13
+
+
+func _process(_delta: float) -> void:
+	queue_redraw()
+
+
+func _draw() -> void:
+	var s := size * scale_factor
+	var pts := PackedVector2Array()
+	for i in 20:
+		var a: float = TAU * i / 20.0
+		pts.append(Vector2(cos(a) * s.x / 2.0, sin(a) * s.y / 2.0))
+	draw_colored_polygon(pts, Color(0.03, 0.02, 0.06, alpha))

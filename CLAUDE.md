@@ -102,7 +102,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
 - **Cámara (`GameCamera`):** sigue con suavizado, se adelanta hacia donde camina y queda dentro de la sala. La sacudida y el empujón usan reloj real.
 - **Esquive:** impulso con los cuadros de `jump`, estela de siluetas e invulnerabilidad. Atraviesa enemigos, nunca paredes.
 - **Poción:** botón de objeto. No se gasta con la vida llena.
-- **Esqueleto:** se acerca, avisa en rojo durante `windup` y pega si el jugador sigue en rango y delante de él. Un golpe no corta el aviso, pero el retroceso sí lo puede sacar de rango.
+- **Esqueleto:** 120 de vida. Se acerca, avisa en rojo durante `windup` y pega si el jugador sigue en rango y delante de él. Un golpe no corta el aviso, pero el retroceso del remate lo puede sacar de rango.
 - **Sensación de golpe** (valores en `combat.json` → `feel`):
   - destello blanco, retroceso, pausa del golpe (`time_scale` 0, con reloj real), sacudida de cámara y números (VT323);
   - "Reducir efectos" (Settings) saca la sacudida y el destello.
@@ -119,9 +119,17 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - decoración con reglas (pared norte, esquinas, junto a la pared, libre) y semilla fija;
   - columnas, barriles y cajas que chocan y tapan la luz (`LightOccluder2D`);
   - antorchas animadas que titilan, polvo y viñeta.
-- **Siguiente, etapa 2 (después de probar el pulido en el celular):**
-  - Murciélago de Evert (OGA-BY, `assets_src/lpc/bat-evert/bat.png`, 4×10 cuadros de 32: vuelo y ataque en 4 direcciones, muerte, colgado).
-  - Baba dibujada por código en estilo LPC: antes de integrarla, mostrar una captura de la baba sola con sus animaciones; si no queda al nivel del resto, se cambia por otro enemigo.
+- **Etapa 2 (hecha):**
+  - **Murciélago** (`game/enemies/bat.gd`, hoja de Evert, OGA-BY): duerme colgado, revolotea errático alrededor del jugador, avisa en rojo, se lanza en línea recta, pega al tocarlo y se aleja. Vuela: la sombra queda en el piso (`GroundShadow`).
+  - **Baba** (`game/enemies/slime.gd`, arte propio de `tools/arte/baba.js`, aprobada): descansa, se agacha (aviso), salta en arco hacia el jugador y pega al caer (`land_radius`); muere en un charco que queda un rato.
+  - Las hojas sueltas se animan con `SheetVisual` según `data/art/monstruos.json`.
+- **Sala de pruebas** (`data/rooms/pruebas.txt`), desde el botón **Menú** (arriba a la derecha) o desde "¡Sala limpia!":
+  - esqueleto, 2 murciélagos y 2 babas que reaparecen a los 3 s;
+  - muñeco de práctica (`Dummy`, arte propio) con vida infinita que cuenta toques y aciertos (el backslash suma 2 aciertos por toque);
+  - el menú prende o apaga las **áreas de golpe** (`HitboxDebug`, apagadas por defecto) y reinicia el contador.
+- **Salas:** se listan en `data/rooms/salas.json`. Los enemigos salen de las letras del plano: E esqueleto, M murciélago, B baba, D muñeco.
+- **Golpes perdidos (2026-11-29):** la causa era el retroceso. Cada golpe empujaba al enemigo unos 6 px y, tras dos o tres tajos, quedaba fuera de los 32 px de alcance: 2 de cada 11 tajos fallaban con el enemigo pegado (`tests/combo_input_test.gd`). Los enemigos no tienen invulnerabilidad después de un golpe.
+  - Arreglo: retroceso por paso (chico en el combo, fuerte en el remate), seguimiento del blanco en cada corte con paso corto, margen de alcance sobre el blanco del combo (`lock_reach`), buffer de toques en reloj real (`input_buffer`) y cancelar la recuperación desde el cuadro `cancel`.
 - **Después:** ciclo completo mínimo (aldea chica con tienda de pociones, bajada de 3 o 4 salas, volver con oro o morir). Pantalla de inicio, intro y tutorial quedan para el final.
 
 ## Pendiente de decidir

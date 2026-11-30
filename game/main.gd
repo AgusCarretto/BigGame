@@ -1,22 +1,34 @@
 class_name Main
 extends Node2D
-## v0.1: una sala de combate. Arma la sala, el jugador, los esqueletos de data, el HUD y los controles,
-## conecta la sensación de golpe y los sonidos, y reinicia la sala al morir o al limpiarla.
+## v0.1: salas de combate (data/rooms/salas.json). Arma la sala, el jugador, los enemigos de las letras del plano,
+## la cámara, el HUD y los controles; conecta la sensación de golpe y los sonidos; reinicia al morir o al limpiar.
+## La sala de pruebas tiene enemigos que reaparecen y un muñeco que cuenta toques y aciertos.
 
 signal death_shown
 signal room_cleared
 
 const ROOM_SCENE: PackedScene = preload("res://game/room/room.tscn")
 const PLAYER_SCENE: PackedScene = preload("res://game/player/player.tscn")
-const SKELETON_SCENE: PackedScene = preload("res://game/enemies/skeleton.tscn")
+const ROOMS_PATH: String = "res://data/rooms/salas.json"
+## Qué aparece en cada letra del plano.
+const ENEMY_SCENES: Dictionary = {
+	"E": preload("res://game/enemies/skeleton.tscn"),
+	"M": preload("res://game/enemies/bat.tscn"),
+	"B": preload("res://game/enemies/slime.tscn"),
+	"D": preload("res://game/enemies/dummy.tscn"),
+}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const CLEAR_PANEL_DELAY: float = 0.9
 
 var room: Room
+var room_id: String = ""
 var player: Player
 var fx: HitFx
 var camera: GameCamera
+var hitboxes: HitboxDebug
+var _rooms: Array = []
+var _room_cfg: Dictionary
 var _alive_enemies: int = 0
 var _ended: bool = false
 
@@ -24,19 +36,34 @@ var _ended: bool = false
 @onready var controls: TouchControls = $TouchControls
 @onready var panel: EndPanel = $EndPanel
 @onready var vignette: Vignette = $Vignette
+@onready var menu: DebugMenu = $DebugMenu
 
 
 func _ready() -> void:
+	_rooms = JSON.parse_string(FileAccess.get_file_as_string(ROOMS_PATH))["salas"]
 	panel.retry_pressed.connect(restart)
-	_build()
+	panel.next_pressed.connect(func() -> void: go_to("pruebas"))
+	menu.room_requested.connect(go_to)
+	menu.reset_dummy_requested.connect(func() -> void:
+		for d: Node in get_tree().get_nodes_in_group(&"enemies"):
+			if d is Dummy:
+				d.reset_counts())
+	go_to(_rooms[0]["id"])
+
+
+## Arma la sala con ese id desde cero.
+func go_to(id: String) -> void:
+	for r: Dictionary in _rooms:
+		if r["id"] == id:
+			_room_cfg = r
+			room_id = id
+	restart()
 
 
 func restart() -> void:
 	panel.hide_panel()
-	if room:
-		room.queue_free()
-		remove_child(room)
-	for n: Node in [fx, camera]:
+	get_tree().paused = false
+	for n: Node in [room, fx, camera, hitboxes]:
 		if n:
 			n.queue_free()
 			remove_child(n)
@@ -51,6 +78,9 @@ func _build() -> void:
 	_ended = false
 	Engine.time_scale = 1.0
 	room = ROOM_SCENE.instantiate()
+	room.layout_path = _room_cfg["plano"]
+	room.recipe_path = _room_cfg["receta"]
+	room.seed_override = int(_room_cfg.get("semilla", -1))
 	add_child(room)
 	player = PLAYER_SCENE.instantiate()
 	room.add_child(player)
@@ -67,6 +97,8 @@ func _build() -> void:
 	fx = HitFx.new()
 	add_child(fx)
 	fx.camera = camera
+	hitboxes = HitboxDebug.new()
+	add_child(hitboxes)
 	_warm_up()
 	player.hit_landed.connect(func(target: Node2D, damage: int, step: Dictionary, aim: Vector2) -> void:
 		fx.impact(target, damage, HitFx.ENEMY_DAMAGE, float(step["hitstop"]))
@@ -79,29 +111,46 @@ func _build() -> void:
 	player.potion_used.connect(func(healed: int) -> void:
 		fx.heal_number(player, healed)
 		_sfx("potion"))
+	player.attack_pressed.connect(func() -> void:
+		for d: Node in get_tree().get_nodes_in_group(&"enemies"):
+			if d is Dummy:
+				d.count_tap(player.global_position))
 	player.died.connect(_on_player_died)
 	hud.bind(player)
 	controls.player = player
-	var spawns: Array[Vector2] = room.enemy_spawns()
-	var count: int = mini(int(CombatData.enemy("skeleton")["count_in_room"]), spawns.size())
-	_alive_enemies = count
-	for i in count:
-		var sk: Skeleton = SKELETON_SCENE.instantiate()
-		room.add_child(sk)
-		sk.global_position = spawns[i]
-		sk.reset_physics_interpolation()
-		sk.defeated.connect(_on_enemy_defeated)
+	_alive_enemies = 0
+	var spawns: Dictionary = room.spawns()
+	for letter: String in spawns:
+		for pos: Vector2 in spawns[letter]:
+			_spawn(letter, pos)
 
 
-func _on_enemy_defeated() -> void:
+func _spawn(letter: String, pos: Vector2) -> Enemy:
+	var e: Enemy = ENEMY_SCENES[letter].instantiate()
+	room.add_child(e)
+	e.global_position = pos
+	e.reset_physics_interpolation()
+	if not e is Dummy:
+		_alive_enemies += 1
+		e.defeated.connect(_on_enemy_defeated.bind(letter, pos, room))
+	return e
+
+
+func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Room) -> void:
 	_sfx("bones")
+	if bool(_room_cfg.get("reaparecen", false)):
+		await get_tree().create_timer(float(_room_cfg.get("reaparecer_en", 3.0)), false).timeout
+		if is_instance_valid(in_room) and in_room == room:
+			_alive_enemies -= 1
+			_spawn(letter, pos)
+		return
 	_alive_enemies -= 1
 	if _alive_enemies <= 0 and not _ended:
 		_ended = true
 		room_cleared.emit()
 		await get_tree().create_timer(CLEAR_PANEL_DELAY, true, false, true).timeout
 		if is_instance_valid(panel):
-			panel.show_clear()
+			panel.show_clear(room_id != "pruebas")
 
 
 func _on_player_died() -> void:
