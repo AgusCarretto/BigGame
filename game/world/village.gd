@@ -83,7 +83,8 @@ func _ready() -> void:
 				"h": _deco("fardos", "paja", base - Vector2(0, 30))
 				"w": _solid("bebedero", "bebedero", base, Vector2(56, 14), 56.0)
 				"x": _solid("cajas", "caja_a", base, Vector2(28, 18), 28.0)
-				"o": _solid("barriles", "barril", base, Vector2(22, 12), 22.0)
+				# Fondo del barril: 22 px, para que desde atrás los pies frenen en el borde de su tapa (no adentro).
+				"o": _solid("barriles", "barril", base, Vector2(22, 22), 22.0)
 				"B": _solid("banco", "banco", base, Vector2(56, 12), 58.0)
 				"L": _lamp(base)
 				"F": _solid("fuente", "fuente", base + Vector2(_tile / 2.0, 0), Vector2(56, 24), 62.0)
@@ -380,6 +381,16 @@ func _build_bridge() -> void:
 		s.position = Vector2(r.get_center().x - piece.size.x / 2.0, minf(y, r.end.y + 10.0 - piece.size.y))
 		deck.add_child(s)
 		y += piece.size.y - 24.0
+	# Las celdas del puente son más anchas que el tablero: a los costados queda agua, que frena como la del arroyo
+	# (con la misma orilla arriba y abajo). Los postes del tablero tampoco se pisan.
+	var rail: float = 6.0
+	var left: float = r.get_center().x - piece.size.x / 2.0 + rail
+	var right: float = r.get_center().x + piece.size.x / 2.0 - rail
+	var top: float = r.position.y + 14.0
+	var bottom: float = r.end.y - (float(_tile) - 18.0)
+	var edge: Node2D = get_node("WaterEdge")
+	_rect_shape(edge, Rect2(r.position.x, top, left - r.position.x, bottom - top))
+	_rect_shape(edge, Rect2(right, top, r.end.x - right, bottom - top))
 
 
 # --- Casas ---
