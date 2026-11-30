@@ -931,6 +931,46 @@
 				"w_s": [
 					32,
 					384
+				],
+				"w_nw": [
+					0,
+					320
+				],
+				"w_ne": [
+					64,
+					320
+				],
+				"w_w": [
+					0,
+					352
+				],
+				"w_e": [
+					64,
+					352
+				],
+				"w_sw": [
+					0,
+					384
+				],
+				"w_se": [
+					64,
+					384
+				],
+				"wi_se": [
+					0,
+					416
+				],
+				"wi_sw": [
+					32,
+					416
+				],
+				"wi_ne": [
+					0,
+					448
+				],
+				"wi_nw": [
+					32,
+					448
 				]
 			}
 		},
@@ -1263,6 +1303,64 @@
 					0,
 					64,
 					64
+				]
+			}
+		},
+		{
+			"id": "acantilado",
+			"archivo": "revised/Terrain/cliff_summer.png",
+			"pieza": "lpcr_terrain_cliff_summer",
+			"tamano": 32,
+			"piezas": {
+				"cara_0": [
+					320,
+					288
+				],
+				"cara_1": [
+					320,
+					320
+				],
+				"cara_2": [
+					320,
+					352
+				],
+				"boca": [
+					224,
+					288,
+					96,
+					96
+				]
+			}
+		},
+		{
+			"id": "cascada",
+			"archivo": "revised/Terrain/Waterfall.png",
+			"pieza": "lpcr_terrain_waterfall",
+			"tamano": 32,
+			"piezas": {
+				"c0": [
+					0,
+					0,
+					96,
+					160
+				],
+				"c1": [
+					96,
+					0,
+					96,
+					160
+				],
+				"c2": [
+					192,
+					0,
+					96,
+					160
+				],
+				"c3": [
+					288,
+					0,
+					96,
+					160
 				]
 			}
 		}

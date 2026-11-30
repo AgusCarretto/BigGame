@@ -1880,6 +1880,14 @@
 		"fuentes": "https://opengameart.org/content/lpc-bat-combinedextended"
 	},
 	{
+		"archivo": "assets/lpc/tiles/acantilado.png",
+		"pieza": "lpcr_terrain_cliff_summer",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Cliff (all seasons)\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/cliff_summer.png"
+	},
+	{
 		"archivo": "assets/lpc/tiles/alfombra.png",
 		"pieza": "lpcr_objects_furniture_rugs_swirling_vine_rug",
 		"licencia": "OGA-BY 3.0",
@@ -1966,6 +1974,14 @@
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Paneled House A\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman, Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Structures/Paneled%20House%20A.png"
+	},
+	{
+		"archivo": "assets/lpc/tiles/cascada.png",
+		"pieza": "lpcr_terrain_waterfall",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Waterfall\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/Waterfall.png"
 	},
 	{
 		"archivo": "assets/lpc/tiles/cerca.png",

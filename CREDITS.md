@@ -144,6 +144,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://opengameart.org/content/lpc-bat-combinedextended
   - Archivos: 1
 
+- **lpcr_terrain_cliff_summer**: Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/cliff_summer.png
+  - Archivos: 1
+
 - **lpcr_objects_furniture_rugs_swirling_vine_rug**: Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Rugs/Swirling%20Vine%20Rug.png
   - Archivos: 1
@@ -186,6 +190,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_structure_structures_paneled_house_a**: Lanea Zimmerman, Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Structures/Paneled%20House%20A.png
+  - Archivos: 1
+
+- **lpcr_terrain_waterfall**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/Waterfall.png
   - Archivos: 1
 
 - **lpcr_structure_fences_plain_fence_a**: Eliza Wyatt (DeathsDarling)
