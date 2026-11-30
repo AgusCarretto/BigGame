@@ -46,7 +46,7 @@ func _initialize() -> void:
 		if parts.size() > 3 and parts[3] == "abrir":
 			for ex: RoomExit in main.exits:
 				ex.open()
-		if parts.size() > 3 and parts[3] in ["bolsa", "anciano", "herrero", "brillo", "nivel"]:
+		if parts.size() > 3 and parts[3] in ["bolsa", "anciano", "herrero", "brillo", "nivel", "tienda", "vender", "puntos", "detalle"]:
 			# Una partida de ejemplo para ver los carteles con contenido.
 			Progress.banked = 240
 			Progress.mats = {"hueso": 7, "ala": 3, "gelatina": 5}
@@ -59,6 +59,14 @@ func _initialize() -> void:
 			main.player.refresh_stats()
 			match parts[3]:
 				"bolsa": main.inventory.open()
+				"puntos":
+					main.inventory.open()
+					main.inventory.show_tab("puntos")
+				"detalle":
+					main.inventory.open()
+					main.inventory.tap(1)
+				"tienda": main.shop.open()
+				"vender": main.shop.open("vender")
 				"anciano": main.call("_open_elder")
 				"herrero": main.call("_open_smith")
 				"nivel": create_timer(0.72).timeout.connect(func() -> void: main.gain_xp(Progress.xp_to_next()))

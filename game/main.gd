@@ -46,6 +46,8 @@ var _room_cfg: Dictionary
 var _alive_enemies: int = 0
 var _ended: bool = false
 var creation: CreationPanel
+var smith: SmithPanel
+var elder: ElderPanel
 ## Qué se puede usar ahora (NPC, puerta, salida) y el cuadro de diálogo de los NPCs.
 var interaction: Interaction
 var dialog: DialogBox
@@ -98,6 +100,27 @@ func _ready() -> void:
 	interaction.name = "Interaction"
 	add_child(interaction)
 	interaction.focus_changed.connect(func(t: Interactable) -> void: controls.set_interact(t))
+	smith = SmithPanel.new()
+	smith.name = "SmithPanel"
+	add_child(smith)
+	smith.upgraded.connect(func(slot: String) -> void:
+		player.refresh_stats()
+		_sfx("anvil")
+		toast.show_text(tr("UPGRADED") % InventoryPanel.item_title(Progress.equipped_item(slot)), HUD_GOLD)
+		_refresh_hud()
+		_save())
+	elder = ElderPanel.new()
+	elder.name = "ElderPanel"
+	add_child(elder)
+	elder.claimed.connect(func(_id: String, gold: int) -> void:
+		_sfx("buy")
+		toast.show_text(tr("CLAIMED") % gold, HUD_GOLD)
+		_refresh_hud()
+		_save())
+	shop.sold.connect(func(_gold: int) -> void:
+		_sfx("buy")
+		_refresh_hud()
+		_save())
 	dialog = DialogBox.new()
 	dialog.name = "DialogBox"
 	add_child(dialog)
@@ -191,6 +214,9 @@ func restart() -> void:
 	choice.close()
 	inventory.close()
 	dialog.close()
+	if smith:
+		smith.close()
+		elder.close()
 	get_tree().paused = false
 	for n: Node in [room, fx, camera, hitboxes]:
 		if n:
@@ -434,79 +460,19 @@ func _rest() -> void:
 	_save()
 
 
-## El anciano: compra los materiales guardados y paga los hitos cumplidos. Se rearma después de cada venta.
+## Don Elías: sus encargos (pantalla propia).
 func _open_elder() -> void:
-	var p: Dictionary = Progress.prog()
-	var lines: Array = [tr("ELDER_TEXT")]
-	var options: Array = []
-	for id: String in p["materiales"]:
-		var n: int = Progress.mat_count(id)
-		var name: String = tr(p["materiales"][id]["nombre"])
-		if n > 0:
-			options.append({"text": tr("ELDER_SELL") % [n, name, n * Progress.mat_price(id)], "action": func() -> void:
-				Progress.sell_mat(id)
-				_after_trade()})
-	var pending: Array = Progress.pending_milestones()
-	if not pending.is_empty():
-		var total: int = 0
-		for m: Dictionary in pending:
-			total += int(m["premio"])
-			lines.append(tr("ELDER_MS") % [milestone_name(m), int(m["premio"])])
-		options.append({"text": tr("ELDER_CLAIM") % total, "action": func() -> void:
-			Progress.claim_milestones()
-			_after_trade()})
-	choice.open(tr("ELDER_TITLE"), lines, options)
+	elder.open()
 
 
+## "Llegar al piso 4": el texto del encargo.
 static func milestone_name(m: Dictionary) -> String:
-	var s: String = TranslationServer.translate(m["nombre"])
-	return s % int(m["piso"]) if m.has("piso") and s.contains("%d") else s
+	return Progress.milestone_text(m)
 
 
-## El herrero: mejora lo que tenés puesto (+1, +2...) con oro y materiales. Dice qué falta si no alcanza.
+## Bruno: la pantalla de la herrería.
 func _open_smith() -> void:
-	var options: Array = []
-	for slot: String in ["arma", "armadura"]:
-		var it: Dictionary = Progress.equipped_item(slot)
-		if it.is_empty():
-			continue
-		var cost: Dictionary = Progress.upgrade_cost(slot)
-		if cost.is_empty():
-			options.append({"text": tr("SMITH_MAX") % InventoryPanel.item_title(it), "action": func() -> void: pass, "disabled": true})
-			continue
-		var missing: Dictionary = Progress.upgrade_missing(slot)
-		options.append({
-			"text": tr("SMITH_UPGRADE") % [InventoryPanel.item_title(it), int(it["nivel"]) + 1, _cost_text(cost)],
-			"action": func() -> void:
-				if Progress.upgrade(slot):
-					player.refresh_stats()
-					_sfx("anvil")
-					toast.show_text(tr("UPGRADED") % InventoryPanel.item_title(Progress.equipped_item(slot)), HUD_GOLD)
-					_refresh_hud()
-					_save()
-					_open_smith(),
-			"disabled": not missing.is_empty(),
-			"note": "" if missing.is_empty() else tr("SMITH_MISSING") % _cost_text(missing),
-		})
-	choice.open(tr("SMITH_TITLE"), [tr("SMITH_TEXT")], options)
-
-
-## "30 de oro, 3 huesos, 2 alas"
-func _cost_text(cost: Dictionary) -> String:
-	var parts: Array[String] = []
-	if int(cost.get("oro", 0)) > 0:
-		parts.append(tr("GOLD_N") % int(cost["oro"]))
-	var mats: Dictionary = cost.get("materiales", {})
-	for id: String in mats:
-		parts.append("%d %s" % [int(mats[id]), tr(Progress.prog()["materiales"][id]["nombre"])])
-	return ", ".join(parts)
-
-
-func _after_trade() -> void:
-	_sfx("buy")
-	_refresh_hud()
-	_save()
-	_open_elder()
+	smith.open()
 
 
 # --- Enemigos, oro, muerte ---

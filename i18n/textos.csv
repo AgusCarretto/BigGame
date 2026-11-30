@@ -37,8 +37,8 @@ DESCEND_TITLE,Go down,Bajar
 DESCEND_TEXT,Where do you want to start?,¿Desde dónde querés empezar?
 DESCEND_FLOOR1,Floor 1,Piso 1
 DESCEND_PORTAL,Floor %d (last portal),Piso %d (último portal)
-SIGN_ELDER,Collector,Coleccionista
-ELDER_TITLE,The old collector,El anciano coleccionista
+SIGN_ELDER,Old Elías,Don Elías
+ELDER_TITLE,Old Elías's errands,Los encargos de Don Elías
 ELDER_TEXT,"I buy whatever you bring up from below, and I pay well for deeds.","Te compro lo que traigas de abajo, y pago bien las hazañas."
 ELDER_SELL,Sell %d %s (+%d gold),Vender %d %s (+%d de oro)
 ELDER_MS,Deed: %s (+%d),Hazaña: %s (+%d)
@@ -46,11 +46,11 @@ ELDER_CLAIM,Collect deeds (+%d gold),Cobrar hazañas (+%d de oro)
 MAT_BONE,bones,huesos
 MAT_WING,wings,alas
 MAT_JELLY,jelly,gelatina
-MS_FIRST_SKELETON,First skeleton,Primer esqueleto
-MS_BATS,10 bats,10 murciélagos
-MS_SLIMES,10 slimes,10 babas
-MS_SKELETONS,25 skeletons,25 esqueletos
-MS_FLOOR,Reach floor %d,Llegar al piso %d
+MS_FIRST_SKELETON,Defeat your first skeleton,Vencé a tu primer esqueleto
+MS_BATS,Defeat 10 bats,Vencé a 10 murciélagos
+MS_SLIMES,Defeat 10 slimes,Vencé a 10 babas
+MS_SKELETONS,Defeat 25 skeletons,Vencé a 25 esqueletos
+MS_FLOOR,Reach floor %d,Llegá al piso %d
 BAG,Bag,Bolsa
 BAG_TITLE,Inventory,Inventario
 BAG_EQUIPPED,Equipped,Puesto
@@ -83,7 +83,7 @@ STAT_VELOCIDAD,Speed %d (%s),Velocidad %d (%s)
 BOSS_NAME,The Skeleton King,El Rey Esqueleto
 GOT_ITEM,You got: %s! Wear it from the Bag,¡Conseguiste: %s! Ponétela desde la Bolsa
 GOT_POTIONS,The chest had 2 potions,El cofre tenía 2 pociones
-MS_BOSS,Defeat the Skeleton King,Vencer al Rey Esqueleto
+MS_BOSS,Defeat the Skeleton King,Vencé al Rey Esqueleto
 BOSS_WARNING,The Skeleton King awaits…,El Rey Esqueleto te espera…
 CREATE_TITLE,Create your character,Creá tu personaje
 CREATE_BODY,Body,Cuerpo
@@ -114,9 +114,9 @@ NPC_ELDER,Old Elías,Don Elías
 HELLO_SHOP,"Hi, %s! I've got fresh potions today. What do you need?","¡Hola, %s! Hoy tengo pociones recién hechas. ¿Qué necesitás?"
 HELLO_SMITH,"The forge is hot. Bring me materials and I'll make your gear stronger.",La fragua está caliente. Traeme materiales y te dejo el equipo más fuerte.
 HELLO_ELDER,"Ah, %s. Every bone down there tells a story. Tell me what you found.","Ah, %s. Cada hueso de allá abajo cuenta una historia. Contame qué encontraste."
-OPT_SHOP,Potions,Pociones
+OPT_SHOP,Buy and sell,Comprar y vender
 OPT_SMITH,Upgrade,Mejorar
-OPT_ELDER,Deeds,Hazañas
+OPT_ELDER,Errands,Encargos
 BYE,Bye,Chau
 NPC_FARMER,Tomás,Tomás
 NPC_LAD,Leo,Leo
@@ -143,3 +143,38 @@ VERB_EXIT,Go out,Salir
 PLACE_HOME,Home,Casa
 PLACE_SHOP,Rosa's shop,La tienda de Rosa
 PLACE_SMITHY,Smithy,Herrería
+MS_BRING,Bring me %d %s,Traeme %d %s
+SHOP_TAB_BUY,Buy,Comprar
+SHOP_TAB_SELL,Sell,Vender
+ITEM_POTION,Potion,Poción
+POTION_HEALS,Heals %d health,Cura %d de vida
+SHOP_ASK_BUY,Buy a potion for %d gold?,¿Comprar una poción por %d de oro?
+SHOP_EACH,each,c/u
+SHOP_SELL_ONE,Sell 1,Vender 1
+SHOP_SELL_ALL,Sell all (+%d),Vender todo (+%d)
+SHOP_ASK_SELL,Sell %d %s for %d gold?,¿Vender %d %s por %d de oro?
+SHOP_NOTHING,You haven't brought anything from the dungeon yet.,Todavía no trajiste nada de la mazmorra.
+YES,Yes,Sí
+NO,No,No
+SMITH_DO,Upgrade,Mejorar
+SMITH_MAXED,Maxed out,Al máximo
+SMITH_NEED_MORE,You still need gold or materials,Todavía te falta oro o materiales
+ELDER_ALL_DONE,You've done everything I asked. Thank you!,Hiciste todo lo que te pedí. ¡Gracias!
+ELDER_GIVE,Hand over,Entregar
+ELDER_CLAIM_ONE,Collect,Cobrar
+CLAIMED,+%d gold,+%d de oro
+BAG_TAB_HERO,Character,Personaje
+BAG_TAB_POINTS,Points,Puntos
+BAG_LEVEL_N,Level %d,Nivel %d
+BAG_STAT_HP,Health,Vida
+BAG_STAT_DMG,Damage,Daño
+BAG_STAT_DEF,Defense,Defensa
+BAG_STAT_SPEED,Speed,Velocidad
+BAG_SLOT_WEAPON,Weapon,Arma
+BAG_SLOT_ARMOR,Armor,Armadura
+BAG_WORN,Equipped,Puesto
+BAG_EQUIP,Equip,Equipar
+BAG_MAT_DESC,Sell it to Rosa or use it at the smithy.,Vendéselo a Rosa o usalo en la herrería.
+BAG_PER_POINT_VIDA,+%s health per point,+%s de vida por punto
+BAG_PER_POINT_FUERZA,+%s damage per point,+%s de daño por punto
+BAG_PER_POINT_VELOCIDAD,+%s speed per point,+%s de velocidad por punto

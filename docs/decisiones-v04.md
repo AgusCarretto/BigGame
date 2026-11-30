@@ -98,3 +98,33 @@ La tanda de arreglos después de probar la 0.3.5 en el celular, antes de sumar c
 39. **La vida se conserva** al entrar y salir de las casas. Antes, cambiar de lugar en la aldea rearmaba al jugador con la vida llena y la cama no servía de nada.
 40. **Recortes que corregí:** el yunque traía dos yunques juntos (uso el grande de perfil) y el fuelle quedaba cortado (lo saqué).
 41. **Tests:** `interior_test` (fundido, cartel, NPC o cama y salida frente a la puerta). `cycle_test` entra a la tienda, la herrería y la casa, y duerme en la cama. `interaction_test` usa a Don Elías y a Doña Inés, que siguen en la plaza.
+
+## Hito 5: pantallas y economía (0.4.4)
+
+42. **Base común:** las cuatro pantallas comparten `UiKit`:
+    - panel oscuro con borde dorado y tarjetas (la elegida, con borde dorado);
+    - botones de 36 a 46 px de alto;
+    - pestañas que se marcan en dorado;
+    - íconos al doble o más, la moneda junto a cada precio, y verde para lo que alcanza, rojo para lo que falta.
+43. **Rosa compra los materiales:** Don Elías ya no compra nada. En la pestaña Vender, Rosa paga el mismo precio que pagaba él, de a uno o todos.
+    - **Comprar:** la poción en grande, cuánto cura, cuántas llevás y el precio.
+    - **Confirmación:** antes de comprar o vender pregunta ("¿Comprar una poción por 20 de oro?", "¿Vender 7 huesos por 35 de oro?").
+    - Si no alcanza el oro o ya llevás el máximo, lo dice abajo, en rojo.
+44. **Encargos de Don Elías:**
+    - Sus hazañas pasaron a ser encargos dichos claro: "Vencé a tu primer esqueleto", "Vencé a 10 murciélagos", "Llegá al piso 4", "Vencé al Rey Esqueleto".
+    - **Encargos nuevos de traer:** "Traeme 5 huesos" (+40), "Traeme 4 alas" (+35) y "Traeme 6 gelatina" (+45). Al entregarlos se llevan los materiales.
+    - Cada tarjeta tiene una barra con "3/5", la recompensa y el botón "Cobrar" o "Entregar", que solo se prende cuando está cumplido.
+    - Los cumplidos van primero y los cobrados desaparecen.
+45. **Herrería:**
+    - **Arriba:** el arma y la armadura que llevás puestas, para elegir.
+    - **En el medio:** cómo está y cómo queda, lado a lado, con una flecha grande ("Espada corta +2 / Daño +8 → Espada corta +3 / Daño +12"; lo mejorado en verde).
+    - **Abajo:** el oro (en rojo si no alcanza) y cada material con ✓ en verde o ✗ en rojo y "tenés/pide", junto al botón grande "Mejorar", apagado si falta algo. Al máximo dice "Al máximo".
+46. **Pantalla de personaje** (el botón sigue diciendo "Bolsa"):
+    - **Pestaña Personaje:**
+      - a la izquierda, el personaje con sus colores y el brillo del arma, respirando;
+      - al lado, el nivel, la barra de experiencia y los atributos (vida máxima, daño, defensa, velocidad);
+      - abajo, una grilla de 11×2 casillas con los objetos (lo puesto con borde dorado y "+2" si está mejorado), los materiales y las pociones con su cantidad;
+      - tocar una casilla abre su detalle, con "Equipar", "Puesto" o para qué sirve el material.
+    - **Pestaña Puntos:** cada atributo en su tarjeta, con lo repartido, cuánto da cada punto (sale de los datos) y un "+" grande. Si hay puntos para repartir, la pestaña y el botón Bolsa lo avisan, y la pestaña Personaje tiene un atajo.
+47. **NPCs:** las opciones del diálogo ahora son "Comprar y vender", "Mejorar" y "Encargos", y el cartel de la plaza dice "Don Elías".
+48. **Test nuevo:** `screens_test` cubre las cuatro pantallas. `cycle_test` vende a Rosa, cobra los encargos y mejora con la herrería nueva.

@@ -1,23 +1,35 @@
 class_name InventoryPanel
 extends CanvasLayer
-## Inventario (botón "Bolsa" arriba a la derecha, al lado del menú). Pausa el juego mientras está abierto.
-## Izquierda: lo que tenés puesto (arma y armadura) con sus números, y el nivel de cuenta con sus puntos.
-## Derecha: la bolsa; tocar un objeto lo equipa. Abajo: materiales, pociones y oro.
-## Todo grande y con íconos al doble, pensado para leerse en el celular.
+## Pantalla de personaje (botón "Bolsa" arriba a la derecha, al lado del menú). Pausa el juego mientras está abierta.
+## Dos pestañas:
+## - Personaje: a la izquierda el personaje grande y animado con lo que lleva puesto; al lado su nombre, nivel,
+##   barra de experiencia y atributos; abajo una grilla de casillas con objetos, materiales y pociones. Tocar una
+##   casilla muestra su detalle (con "Equipar" si es un objeto).
+## - Puntos: los puntos para repartir en vida, fuerza y velocidad, con un botón "+" grande por atributo.
 
 signal equipment_changed
 signal points_spent
 
-const GOLD: Color = Color(1.0, 0.85, 0.35)
-const MUTED: Color = Color(0.75, 0.72, 0.8)
+const GOLD: Color = UiKit.GOLD
+const MUTED: Color = UiKit.MUTED
 const STAT_KEYS: Dictionary = {"vida": "STAT_VIDA", "fuerza": "STAT_FUERZA", "velocidad": "STAT_VELOCIDAD"}
+const POTION: Texture2D = preload("res://assets/propio/pocion.png")
+const SLOT: Vector2 = Vector2(48, 48)
+const COLUMNS: int = 11
 
 var _open_button: Button
 var _dim: ColorRect
-var _equipped_box: VBoxContainer
-var _bag: GridContainer
-var _footer: HBoxContainer
-var _level_box: VBoxContainer
+var _tabs: Dictionary = {}
+var _tab: String = "personaje"
+var _hero_page: Control
+var _points_page: VBoxContainer
+var _preview: CharacterVisual
+var _name: Label
+var _info: VBoxContainer
+var _grid: GridContainer
+var _detail: PanelContainer
+var _detail_box: VBoxContainer
+var _cells: Array = [] # lo que hay en cada casilla: {"tipo": "objeto"|"material"|"pocion", ...}
 
 
 func _ready() -> void:
@@ -36,68 +48,32 @@ func _ready() -> void:
 	_open_button.pressed.connect(open)
 	_open_button.add_to_group(&"top_buttons")
 	add_child(_open_button)
-	_dim = ColorRect.new()
-	_dim.color = Color(0.05, 0.02, 0.08, 0.6)
-	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_dim)
-	var panel := PanelContainer.new()
-	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	panel.offset_left = 24
-	panel.offset_right = -24
-	panel.offset_top = 14
-	panel.offset_bottom = -14
-	panel.add_theme_stylebox_override("panel", ShopPanel.panel_style())
-	_dim.add_child(panel)
-	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 6)
-	panel.add_child(root)
-	var top := HBoxContainer.new()
-	root.add_child(top)
-	var title := _label(tr("BAG_TITLE"), UiText.SIZE, GOLD)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(title)
-	var close_b := Button.new()
-	close_b.text = tr("MENU_CLOSE")
-	close_b.custom_minimum_size = Vector2(80, 28)
+	var parts: Array = UiKit.screen(self)
+	_dim = parts[0]
+	var panel: Panel = parts[1]
+	var head := HBoxContainer.new()
+	head.position = Vector2(14, 10)
+	head.size = Vector2(UiKit.SCREEN.size.x - 28, 34)
+	head.add_theme_constant_override("separation", 8)
+	var group := ButtonGroup.new()
+	for id: String in ["personaje", "puntos"]:
+		var t := UiKit.tab("")
+		t.button_group = group
+		t.pressed.connect(show_tab.bind(id))
+		head.add_child(t)
+		_tabs[id] = t
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(spacer)
+	var close_b := UiKit.button(tr("MENU_CLOSE"), Vector2(96, 32))
 	close_b.pressed.connect(close)
-	top.add_child(close_b)
-	var cols := HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 12)
-	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(cols)
-	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(200, 0)
-	left.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	left.add_theme_constant_override("separation", 4)
-	cols.add_child(left)
-	left.add_child(_label(tr("BAG_EQUIPPED"), UiText.SIZE, MUTED))
-	_equipped_box = VBoxContainer.new()
-	_equipped_box.add_theme_constant_override("separation", 4)
-	left.add_child(_equipped_box)
-	_level_box = VBoxContainer.new()
-	_level_box.add_theme_constant_override("separation", 3)
-	left.add_child(_level_box)
-	var right := VBoxContainer.new()
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_theme_constant_override("separation", 4)
-	cols.add_child(right)
-	right.add_child(_label(tr("BAG_ITEMS"), UiText.SIZE, MUTED))
-	var hint := _label(tr("BAG_HINT"), UiText.SIZE, MUTED)
-	right.add_child(hint)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	right.add_child(scroll)
-	_bag = GridContainer.new()
-	_bag.columns = 2
-	_bag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_bag.add_theme_constant_override("h_separation", 4)
-	_bag.add_theme_constant_override("v_separation", 4)
-	scroll.add_child(_bag)
-	_footer = HBoxContainer.new()
-	_footer.add_theme_constant_override("separation", 10)
-	root.add_child(_footer)
+	head.add_child(close_b)
+	panel.add_child(head)
+	_build_hero_page(panel)
+	_build_points_page(panel)
+	_build_detail(panel)
 	_dim.visible = false
+	update_badge()
 
 
 func is_open() -> bool:
@@ -108,7 +84,8 @@ func open() -> void:
 	_dim.visible = true
 	_open_button.visible = false
 	get_tree().paused = true
-	refresh()
+	_detail.visible = false
+	show_tab("puntos" if _tab == "puntos" and Progress.points > 0 else "personaje")
 
 
 func close() -> void:
@@ -119,137 +96,313 @@ func close() -> void:
 	get_tree().paused = false
 
 
-## Toca el objeto `index` de la bolsa (lo equipa).
+func show_tab(tab: String) -> void:
+	_tab = tab
+	for id: String in _tabs:
+		(_tabs[id] as Button).set_pressed_no_signal(id == tab)
+	_hero_page.visible = tab == "personaje"
+	_points_page.visible = tab == "puntos"
+	_detail.visible = false
+	refresh()
+
+
+func current_tab() -> String:
+	return _tab
+
+
+## Equipa el objeto `index` de la bolsa (lo mismo que tocarlo y apretar "Equipar").
 func pick(index: int) -> void:
-	if Progress.is_equipped(index):
+	if index < 0 or index >= Progress.items.size() or Progress.is_equipped(index):
 		return
 	Progress.equip(index)
 	equipment_changed.emit()
 	refresh()
 
 
-func refresh() -> void:
-	for box: Node in [_equipped_box, _bag, _footer, _level_box]:
-		for c: Node in box.get_children():
-			box.remove_child(c)
-			c.queue_free()
-	for slot: String in ["arma", "armadura"]:
-		var it: Dictionary = Progress.equipped_item(slot)
-		_equipped_box.add_child(_item_card(it, tr("SLOT_WEAPON") if slot == "arma" else tr("SLOT_ARMOR")))
-	_build_level()
-	for i: int in Progress.items.size():
-		var it: Dictionary = Progress.items[i]
-		var b := Button.new()
-		b.name = "Item%d" % i
-		b.icon = load(Progress.item_def(it["id"])["icono"])
-		b.expand_icon = true
-		b.add_theme_constant_override("icon_max_width", 32)
-		b.text = item_title(it) + (" " + tr("BAG_ON") if Progress.is_equipped(i) else "")
-		b.tooltip_text = item_stats_text(it)
-		b.custom_minimum_size = Vector2(0, 40)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", UiText.SIZE)
-		b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		if Progress.is_equipped(i):
-			b.add_theme_color_override("font_color", GOLD)
-			b.add_theme_color_override("font_hover_color", GOLD)
-		b.pressed.connect(pick.bind(i))
-		_bag.add_child(b)
-	for id: String in Progress.prog()["materiales"]:
-		_footer.add_child(_icon_count(load(Progress.prog()["materiales"][id]["icono"]), Progress.mat_count(id)))
-	_footer.add_child(_icon_count(preload("res://assets/propio/pocion.png"), Progress.potions))
-	var gold := _icon_count(preload("res://assets/propio/moneda.png"), Progress.banked, 4)
-	_footer.add_child(gold)
-
-
-## Nivel de cuenta: nivel y experiencia, puntos para repartir y un botón "+" por atributo.
-func _build_level() -> void:
-	var sep := HSeparator.new()
-	_level_box.add_child(sep)
-	_level_box.add_child(_label(tr("BAG_LEVEL") % [Progress.level, Progress.xp, Progress.xp_to_next()], UiText.SIZE, Color(0.45, 0.8, 1.0)))
-	_level_box.add_child(_label(tr("BAG_POINTS") % Progress.points, UiText.SIZE, GOLD if Progress.points > 0 else MUTED))
-	var x: Dictionary = Progress.prog()["experiencia"]
-	for stat: String in ["vida", "fuerza", "velocidad"]:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
-		var n: int = int(Progress.spent[stat])
-		var bonus: String
-		match stat:
-			"vida": bonus = "+%d" % (n * int(x["vida_por_punto"]))
-			"fuerza": bonus = "+%d%%" % roundi(n * float(x["fuerza_por_punto"]) * 100.0)
-			_: bonus = "+%d%%" % roundi(n * float(x["velocidad_por_punto"]) * 100.0)
-		var l := _label(tr(STAT_KEYS[stat]) % [n, bonus], UiText.SIZE)
-		l.custom_minimum_size = Vector2(150, 0)
-		row.add_child(l)
-		var b := Button.new()
-		b.name = "Add_" + stat
-		b.text = "+"
-		b.custom_minimum_size = Vector2(34, 26)
-		b.disabled = not Progress.can_spend(stat)
-		b.pressed.connect(spend.bind(stat))
-		row.add_child(b)
-		_level_box.add_child(row)
-
-
-## Pone un punto en ese atributo.
 func spend(stat: String) -> void:
 	if Progress.spend(stat):
 		points_spent.emit()
 		refresh()
 
 
-## El botón "Bolsa" avisa cuando hay puntos para repartir.
 func update_badge() -> void:
 	_open_button.text = tr("BAG") + (" +%d" % Progress.points if Progress.points > 0 else "")
 	_open_button.add_theme_color_override("font_color", GOLD if Progress.points > 0 else Color.WHITE)
 
-func _item_card(it: Dictionary, slot_name: String) -> Control:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	var icon := TextureRect.new()
-	icon.custom_minimum_size = Vector2(32, 32)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	row.add_child(icon)
+
+## Lo que hay en cada casilla de la grilla, en orden (para los tests).
+func cells() -> Array:
+	return _cells
+
+
+## Toca la casilla i: muestra su detalle.
+func tap(i: int) -> void:
+	if i < 0 or i >= _cells.size():
+		return
+	_show_detail(_cells[i])
+
+
+func detail_visible() -> bool:
+	return _detail.visible
+
+
+func refresh() -> void:
+	(_tabs["personaje"] as Button).text = tr("BAG_TAB_HERO")
+	(_tabs["puntos"] as Button).text = tr("BAG_TAB_POINTS") + (" +%d" % Progress.points if Progress.points > 0 else "")
+	update_badge()
+	if _tab == "personaje":
+		_refresh_hero()
+	else:
+		_refresh_points()
+
+
+# --- Pestaña personaje ---
+
+func _build_hero_page(panel: Panel) -> void:
+	_hero_page = Control.new()
+	_hero_page.position = Vector2(14, 52)
+	_hero_page.size = Vector2(UiKit.SCREEN.size.x - 28, UiKit.SCREEN.size.y - 62)
+	panel.add_child(_hero_page)
+	# Izquierda: el personaje en un pedestal.
+	var stage := Panel.new()
+	stage.position = Vector2(0, 0)
+	stage.size = Vector2(150, 156)
+	stage.add_theme_stylebox_override("panel", UiKit.card_style())
+	stage.clip_contents = true
+	_hero_page.add_child(stage)
+	_preview = CharacterVisual.new()
+	_preview.scale = Vector2(2, 2)
+	_preview.position = Vector2(75, 132)
+	stage.add_child(_preview)
+	_name = UiText.label("", UiText.SIZE, GOLD)
+	_name.position = Vector2(0, 134)
+	_name.size = Vector2(150, 18)
+	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stage.add_child(_name)
+	# Derecha: nivel, experiencia y atributos.
+	_info = VBoxContainer.new()
+	_info.position = Vector2(166, 0)
+	_info.size = Vector2(_hero_page.size.x - 166, 156)
+	_info.add_theme_constant_override("separation", 8)
+	_hero_page.add_child(_info)
+	# Abajo: la grilla de casillas.
+	_grid = GridContainer.new()
+	_grid.columns = COLUMNS
+	_grid.position = Vector2(0, 166)
+	_grid.add_theme_constant_override("h_separation", 4)
+	_grid.add_theme_constant_override("v_separation", 4)
+	_hero_page.add_child(_grid)
+
+
+func _refresh_hero() -> void:
+	_preview.build(Progress.hero_body())
+	_preview.apply_look(Progress.hero_look())
+	_preview.play("idle", Vector2.DOWN)
+	var st: Dictionary = Progress.player_stats()
+	var lv: int = int(st.get("nivel_arma", 0))
+	var tint: String = str(st.get("tinte_arma", ""))
+	_preview.set_glow("weapon", 0.0 if lv == 0 and tint == "" else clampf(0.25 + 0.15 * lv, 0.0, 1.0), Color(tint) if tint != "" else Color(1.0, 0.85, 0.5))
+	_name.text = Progress.display_name()
+	UiKit.clear(_info)
+	_info.add_child(UiText.label(tr("BAG_LEVEL_N") % Progress.level, UiText.SIZE, GOLD))
+	var xp_row := HBoxContainer.new()
+	xp_row.add_theme_constant_override("separation", 8)
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(220, 10)
+	bar.max_value = Progress.xp_to_next()
+	bar.value = Progress.xp
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(0.45, 0.8, 1.0)
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(0.08, 0.06, 0.1)
+	bar.add_theme_stylebox_override("fill", fill)
+	bar.add_theme_stylebox_override("background", back)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	xp_row.add_child(bar)
+	xp_row.add_child(UiText.label("%d/%d XP" % [Progress.xp, Progress.xp_to_next()], UiText.SIZE, MUTED))
+	_info.add_child(xp_row)
+	var stats := GridContainer.new()
+	stats.columns = 2
+	stats.add_theme_constant_override("h_separation", 28)
+	stats.add_theme_constant_override("v_separation", 6)
+	var max_hp: int = int(CombatData.player()["player"]["max_hp"]) + int(st["vida"])
+	for pair: Array in [["BAG_STAT_HP", str(max_hp)], ["BAG_STAT_DMG", "+%d" % int(st["dano"])], ["BAG_STAT_DEF", "+%d" % int(st["defensa"])], ["BAG_STAT_SPEED", "%d%%" % roundi(float(st["velocidad"]) * 100.0)]]:
+		var row := HBoxContainer.new()
+		row.custom_minimum_size = Vector2(170, 0)
+		var k := UiText.label(tr(pair[0]), UiText.SIZE, MUTED)
+		k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(k)
+		row.add_child(UiText.label(pair[1], UiText.SIZE, UiKit.TEXT))
+		stats.add_child(row)
+	_info.add_child(stats)
+	if Progress.points > 0:
+		var go := UiKit.button(tr("BAG_POINTS") % Progress.points, Vector2(0, 32), GOLD)
+		go.pressed.connect(show_tab.bind("puntos"))
+		_info.add_child(go)
+	_fill_grid()
+
+
+func _fill_grid() -> void:
+	UiKit.clear(_grid)
+	_cells.clear()
+	for i: int in Progress.items.size():
+		_cells.append({"tipo": "objeto", "indice": i})
+	for id: String in Progress.prog()["materiales"]:
+		if Progress.mat_count(id) > 0:
+			_cells.append({"tipo": "material", "id": id})
+	if Progress.potions > 0:
+		_cells.append({"tipo": "pocion"})
+	var total: int = maxi(_cells.size(), COLUMNS * 2)
+	for i: int in total:
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = SLOT
+		var cell: Dictionary = _cells[i] if i < _cells.size() else {}
+		var worn: bool = cell.get("tipo", "") == "objeto" and Progress.is_equipped(int(cell["indice"]))
+		for st: String in ["normal", "hover", "pressed", "focus", "disabled"]:
+			b.add_theme_stylebox_override(st, UiKit.card_style(worn))
+		if not cell.is_empty():
+			var tex: Texture2D = _cell_icon(cell)
+			var ic := UiKit.icon(tex, 2)
+			ic.position = (SLOT - ic.custom_minimum_size) / 2.0
+			ic.size = ic.custom_minimum_size
+			b.add_child(ic)
+			var n: String = _cell_count(cell)
+			if n != "":
+				var l := UiText.label(n, UiText.SIZE, Color.WHITE)
+				l.position = Vector2(SLOT.x - 4 - UiText.font().get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x - 2, SLOT.y - 20)
+				b.add_child(l)
+			b.pressed.connect(tap.bind(i))
+		else:
+			b.disabled = true
+		_grid.add_child(b)
+
+
+func _cell_icon(cell: Dictionary) -> Texture2D:
+	match cell["tipo"]:
+		"objeto":
+			return load(Progress.item_def(Progress.items[int(cell["indice"])]["id"])["icono"])
+		"material":
+			return load(Progress.prog()["materiales"][cell["id"]]["icono"])
+	return POTION
+
+
+func _cell_count(cell: Dictionary) -> String:
+	match cell["tipo"]:
+		"objeto":
+			var lv: int = int(Progress.items[int(cell["indice"])]["nivel"])
+			return "+%d" % lv if lv > 0 else ""
+		"material":
+			return str(Progress.mat_count(cell["id"]))
+	return str(Progress.potions)
+
+
+# --- Detalle de una casilla ---
+
+func _build_detail(panel: Panel) -> void:
+	_detail = PanelContainer.new()
+	_detail.add_theme_stylebox_override("panel", UiKit.panel_style())
+	_detail.position = Vector2(UiKit.SCREEN.size.x / 2.0 - 170, 54)
+	_detail.custom_minimum_size = Vector2(340, 0)
+	panel.add_child(_detail)
+	_detail_box = VBoxContainer.new()
+	_detail_box.add_theme_constant_override("separation", 10)
+	_detail.add_child(_detail_box)
+	_detail.visible = false
+
+
+func _show_detail(cell: Dictionary) -> void:
+	UiKit.clear(_detail_box)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 12)
+	top.add_child(UiKit.icon(_cell_icon(cell), 3))
 	var text := VBoxContainer.new()
-	text.add_theme_constant_override("separation", 0)
-	row.add_child(text)
-	text.add_child(_label(slot_name, UiText.SIZE, MUTED))
-	if it.is_empty():
-		text.add_child(_label(tr("SLOT_EMPTY"), UiText.SIZE))
-		return row
-	icon.texture = load(Progress.item_def(it["id"])["icono"])
-	text.add_child(_label(item_title(it), UiText.SIZE, GOLD if int(it["nivel"]) > 0 else Color.WHITE))
-	text.add_child(_label(item_stats_text(it), UiText.SIZE))
-	return row
+	text.add_theme_constant_override("separation", 4)
+	top.add_child(text)
+	_detail_box.add_child(top)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_END
+	actions.add_theme_constant_override("separation", 8)
+	match cell["tipo"]:
+		"objeto":
+			var i: int = int(cell["indice"])
+			var it: Dictionary = Progress.items[i]
+			text.add_child(UiText.label(item_title(it), UiText.SIZE, GOLD))
+			text.add_child(UiText.label(item_stats_text(it), UiText.SIZE, UiKit.TEXT))
+			var slot_key: String = "BAG_SLOT_WEAPON" if Progress.item_def(it["id"])["ranura"] == "arma" else "BAG_SLOT_ARMOR"
+			text.add_child(UiText.label(tr(slot_key), UiText.SIZE, MUTED))
+			if Progress.is_equipped(i):
+				actions.add_child(UiText.label(tr("BAG_WORN"), UiText.SIZE, UiKit.GOOD))
+			else:
+				var eq := UiKit.button(tr("BAG_EQUIP"), Vector2(120, 36), GOLD)
+				eq.name = "EquipButton"
+				eq.pressed.connect(func() -> void:
+					pick(i)
+					_detail.visible = false)
+				actions.add_child(eq)
+		"material":
+			var def: Dictionary = Progress.prog()["materiales"][cell["id"]]
+			text.add_child(UiText.label("%s × %d" % [tr(def["nombre"]).capitalize(), Progress.mat_count(cell["id"])], UiText.SIZE, GOLD))
+			var d := UiText.label(tr("BAG_MAT_DESC"), UiText.SIZE, UiKit.TEXT)
+			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			d.custom_minimum_size = Vector2(230, 0)
+			text.add_child(d)
+		"pocion":
+			text.add_child(UiText.label("%s × %d" % [tr("ITEM_POTION"), Progress.potions], UiText.SIZE, GOLD))
+			text.add_child(UiText.label(tr("POTION_HEALS") % int(CombatData.player()["potion"]["heal"]), UiText.SIZE, UiKit.TEXT))
+	var close_b := UiKit.button(tr("MENU_CLOSE"), Vector2(96, 36))
+	close_b.pressed.connect(func() -> void: _detail.visible = false)
+	actions.add_child(close_b)
+	_detail_box.add_child(actions)
+	_detail.reset_size()
+	_detail.visible = true
 
 
-func _icon_count(tex: Texture2D, n: int, hframes: int = 1) -> Control:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 2)
-	var icon := TextureRect.new()
-	if hframes > 1:
-		var a := AtlasTexture.new()
-		a.atlas = tex
-		a.region = Rect2(0, 0, tex.get_width() / hframes, tex.get_height())
-		tex = a
-	icon.texture = tex
-	icon.custom_minimum_size = Vector2(16, 16)
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	row.add_child(icon)
-	row.add_child(_label(str(n), UiText.SIZE))
-	return row
+# --- Pestaña puntos ---
+
+func _build_points_page(panel: Panel) -> void:
+	_points_page = VBoxContainer.new()
+	_points_page.position = Vector2(14, 56)
+	_points_page.size = Vector2(UiKit.SCREEN.size.x - 28, UiKit.SCREEN.size.y - 66)
+	_points_page.add_theme_constant_override("separation", 12)
+	panel.add_child(_points_page)
 
 
-func _label(text: String, size: int, color: Color = Color.WHITE) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", color)
-	return l
+func _refresh_points() -> void:
+	UiKit.clear(_points_page)
+	_points_page.add_child(UiText.label(tr("BAG_POINTS") % Progress.points, UiText.SIZE, GOLD if Progress.points > 0 else MUTED))
+	var x: Dictionary = Progress.prog()["experiencia"]
+	for stat: String in ["vida", "fuerza", "velocidad"]:
+		var n: int = int(Progress.spent[stat])
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", UiKit.card_style())
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		card.add_child(row)
+		var text := VBoxContainer.new()
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var bonus: String
+		var per: String = {"vida": "%d" % int(x["vida_por_punto"]), "fuerza": "%d%%" % roundi(float(x["fuerza_por_punto"]) * 100.0), "velocidad": ("%.1f%%" % (float(x["velocidad_por_punto"]) * 100.0)).replace(".0%", "%")}[stat]
+		if TranslationServer.get_locale().begins_with("es"):
+			per = per.replace(".", ",")
+		match stat:
+			"vida":
+				bonus = "+%d" % (n * int(x["vida_por_punto"]))
+			"fuerza":
+				bonus = "+%d%%" % roundi(n * float(x["fuerza_por_punto"]) * 100.0)
+			_:
+				bonus = "+%d%%" % roundi(n * float(x["velocidad_por_punto"]) * 100.0)
+		text.add_child(UiText.label(tr(STAT_KEYS[stat]) % [n, bonus], UiText.SIZE, UiKit.TEXT))
+		text.add_child(UiText.label(tr({"vida": "BAG_PER_POINT_VIDA", "fuerza": "BAG_PER_POINT_FUERZA", "velocidad": "BAG_PER_POINT_VELOCIDAD"}[stat]) % per, UiText.SIZE, MUTED))
+		row.add_child(text)
+		row.add_child(UiText.label("%d/%d" % [n, int(x["maximo_por_atributo"])], UiText.SIZE, MUTED))
+		var plus := UiKit.button("+", Vector2(52, 40), GOLD)
+		plus.name = "Plus_" + stat
+		plus.disabled = not Progress.can_spend(stat)
+		plus.pressed.connect(spend.bind(stat))
+		row.add_child(plus)
+		_points_page.add_child(card)
 
 
 ## "Espada corta +2"

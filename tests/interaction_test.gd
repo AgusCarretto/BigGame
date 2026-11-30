@@ -50,8 +50,8 @@ func _initialize() -> void:
 	(rosa.get_child(1) as Button).pressed.emit()
 	_check(main.dialog.is_open(), "tocar el globito también abre el diálogo")
 	main.dialog.press(0)
-	_check(main.choice.is_open(), "y Hazañas abre su cartel")
-	main.choice.close()
+	_check(main.elder.is_open(), "y Encargos abre sus encargos")
+	main.elder.close()
 	main.queue_free()
 	await process_frame
 	_finish()

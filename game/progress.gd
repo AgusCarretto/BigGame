@@ -181,10 +181,11 @@ static func mat_price(id: String) -> int:
 	return int(prog()["materiales"][id]["precio"])
 
 
-## Vende todos los guardados de ese material al anciano. Devuelve el oro que dio.
-static func sell_mat(id: String) -> int:
-	var got: int = mat_count(id) * mat_price(id)
-	mats[id] = 0
+## Le vende a Rosa `n` de ese material (todos si n < 0). Devuelve el oro que dio.
+static func sell_mat(id: String, n: int = -1) -> int:
+	var k: int = mat_count(id) if n < 0 else mini(n, mat_count(id))
+	var got: int = k * mat_price(id)
+	mats[id] = mat_count(id) - k
 	banked += got
 	return got
 
@@ -200,6 +201,11 @@ static func milestone_done(m: Dictionary) -> bool:
 		return deepest >= int(m["piso"])
 	if m.has("jefe"):
 		return int(kills.get(m["jefe"], 0)) >= 1
+	if m.has("traer"):
+		for id: String in m["traer"]:
+			if mat_count(id) < int(m["traer"][id]):
+				return false
+		return true
 	return false
 
 
@@ -208,13 +214,57 @@ static func pending_milestones() -> Array:
 	return (prog()["hitos"] as Array).filter(func(m: Dictionary) -> bool: return milestone_done(m) and not claimed.has(m["id"]))
 
 
+## Cuánto lleva de un encargo y cuánto pide: [actual, meta].
+static func milestone_progress(m: Dictionary) -> Vector2i:
+	if m.has("matar"):
+		return Vector2i(mini(int(kills.get(m["matar"], 0)), int(m["cantidad"])), int(m["cantidad"]))
+	if m.has("piso"):
+		return Vector2i(mini(deepest, int(m["piso"])), int(m["piso"]))
+	if m.has("jefe"):
+		return Vector2i(mini(int(kills.get(m["jefe"], 0)), 1), 1)
+	var have: int = 0
+	var need: int = 0
+	for id: String in m.get("traer", {}):
+		need += int(m["traer"][id])
+		have += mini(mat_count(id), int(m["traer"][id]))
+	return Vector2i(have, need)
+
+
+## El encargo dicho por Don Elías: "Vencé a 10 murciélagos", "Llegá al piso 4", "Traeme 5 huesos".
+static func milestone_text(m: Dictionary) -> String:
+	var s: String = TranslationServer.translate(m["nombre"])
+	if m.has("piso"):
+		return s % int(m["piso"])
+	if m.has("traer"):
+		var id: String = (m["traer"] as Dictionary).keys()[0]
+		return s % [int(m["traer"][id]), TranslationServer.translate(prog()["materiales"][id]["nombre"])]
+	return s
+
+
+## Encargos que se muestran: los que no se cobraron, los listos primero.
+static func open_milestones() -> Array:
+	var open: Array = (prog()["hitos"] as Array).filter(func(m: Dictionary) -> bool: return not claimed.has(m["id"]))
+	open.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return milestone_done(a) and not milestone_done(b))
+	return open
+
+
+## Entrega un encargo cumplido (los de traer se llevan los materiales) y cobra. Devuelve el oro (0 si no se pudo).
+static func claim_milestone(id: String) -> int:
+	for m: Dictionary in prog()["hitos"]:
+		if m["id"] == id and milestone_done(m) and not claimed.has(id):
+			for mat: String in m.get("traer", {}):
+				mats[mat] = mat_count(mat) - int(m["traer"][mat])
+			claimed.append(id)
+			banked += int(m["premio"])
+			return int(m["premio"])
+	return 0
+
+
 ## Cobra todos los hitos pendientes. Devuelve el oro.
 static func claim_milestones() -> int:
 	var got: int = 0
 	for m: Dictionary in pending_milestones():
-		got += int(m["premio"])
-		claimed.append(m["id"])
-	banked += got
+		got += claim_milestone(m["id"])
 	return got
 
 # --- Inventario y equipo ---

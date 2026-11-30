@@ -1,5 +1,5 @@
 {
-	"_comentario": "Progresión de v0.3: materiales que sueltan los enemigos, lo que paga el anciano y sus hitos. Los nombres son claves de i18n/textos.csv.",
+	"_comentario": "Progresión: materiales que sueltan los enemigos (se venden a Rosa), encargos de Don Elías (matar, llegar a un piso, vencer al jefe o traer materiales, que se entregan), objetos, herrería y experiencia. Los nombres son claves de i18n/textos.csv.",
 	"materiales": {
 		"hueso": {
 			"nombre": "MAT_BONE",
@@ -40,6 +40,14 @@
 			"premio": 15
 		},
 		{
+			"id": "traer_huesos",
+			"nombre": "MS_BRING",
+			"traer": {
+				"hueso": 5
+			},
+			"premio": 40
+		},
+		{
 			"id": "murcielagos",
 			"nombre": "MS_BATS",
 			"matar": "bat",
@@ -52,6 +60,22 @@
 			"matar": "slime",
 			"cantidad": 10,
 			"premio": 30
+		},
+		{
+			"id": "traer_alas",
+			"nombre": "MS_BRING",
+			"traer": {
+				"ala": 4
+			},
+			"premio": 35
+		},
+		{
+			"id": "traer_gelatina",
+			"nombre": "MS_BRING",
+			"traer": {
+				"gelatina": 6
+			},
+			"premio": 45
 		},
 		{
 			"id": "esqueletos",

@@ -86,6 +86,13 @@ func _initialize() -> void:
 		_check_eq(Progress.potions, potions + 1, "compra una poción")
 		_check_eq(Progress.banked, banked - Progress.potion_price(), "cobra el precio")
 		_check_eq(main.player.potions, Progress.potions, "el jugador la lleva")
+	main.shop.show_tab("vender")
+	var gold_before_sale: int = Progress.banked
+	var wings: int = Progress.mat_count("ala")
+	if wings > 0:
+		main.shop.sell("ala")
+		_check_eq(Progress.mat_count("ala"), 0, "Rosa compra las alas")
+		_check_eq(Progress.banked, gold_before_sale + wings * Progress.mat_price("ala"), "y las paga")
 	main.shop.close()
 	_check(not paused, "al cerrar sigue el juego")
 	await _enter(main.room.get_node("ExitDoor"), "aldea")
@@ -100,28 +107,26 @@ func _initialize() -> void:
 	await _use(main.room.find_child("Talk_anciano", true, false))
 	_check(main.dialog.is_open(), "el anciano saluda")
 	main.dialog.press(0)
-	_check(main.choice.is_open(), "el anciano abre su cartel")
-	while not main.choice.option_texts().is_empty():
-		main.choice.press(0)
-	_check(Progress.pending_milestones().is_empty(), "cobra las hazañas")
-	_check_eq(Progress.mat_count("hueso") + Progress.mat_count("ala") + Progress.mat_count("gelatina"), 0, "compra todos los materiales")
+	_check(main.elder.is_open(), "el anciano muestra sus encargos")
+	for id: String in main.elder.shown().duplicate():
+		main.elder.claim(id)
+	_check(Progress.pending_milestones().is_empty(), "cobra los encargos cumplidos")
 	_check(Progress.banked > before, "y paga en oro (%d → %d)" % [before, Progress.banked])
-	main.choice.close()
+	main.elder.close()
 
 	_section("herrero")
 	await _enter(main.room.get_node("SmithDoor"), "herreria")
 	await _use(main.room.find_child("Talk_herrero", true, false))
 	_check(main.dialog.is_open(), "el herrero saluda")
 	main.dialog.press(0)
-	_check(main.choice.is_open(), "el herrero abre su cartel")
-	_check_eq(main.choice.option_texts().size(), 2, "ofrece mejorar el arma y la armadura")
+	_check(main.smith.is_open(), "el herrero abre su pantalla")
 	Progress.banked += 500
 	Progress.mats = {"hueso": 50, "ala": 50, "gelatina": 50}
-	main.call("_open_smith")
-	main.choice.press(0)
+	main.smith.select("arma")
+	_check(main.smith.upgrade(), "Mejorar sube la espada")
 	_check_eq(int(Progress.equipped_item("arma")["nivel"]), 1, "mejora la espada")
 	_check(main.player.get_visual().glow_of("weapon") > 0.0, "y la espada brilla")
-	main.choice.close()
+	main.smith.close()
 	await _enter(main.room.get_node("ExitDoor"), "aldea")
 
 	_section("descansar")
