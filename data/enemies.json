@@ -1,6 +1,6 @@
 {
 	"skeleton": {
-		"max_hp": 50,
+		"max_hp": 120,
 		"speed": 45,
 		"damage": 15,
 		"sight": 180,

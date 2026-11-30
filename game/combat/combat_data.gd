@@ -10,13 +10,13 @@ const ENEMIES_PATH: String = "res://data/enemies.json"
 ## no vacía de entradas con ese esquema; la clave "*" se aplica a cada entrada de la sección.
 const STEP_SCHEMA: Dictionary = {
 	"anim": "text", "damage": "num", "active": "ranges", "lunge": "num", "hitstop": "num",
-	"pitch": "num", "camera_kick": "num", "trail_dir": "any_num",
+	"pitch": "num", "camera_kick": "num", "trail_dir": "any_num", "knockback": "num", "cancel": "num",
 }
 const COMBAT_SCHEMA: Dictionary = {
 	"player": {"max_hp": "num", "speed": "num", "accel": "num", "decel": "num", "walk_anim_speed": "num", "hurt_invuln": "num", "hurt_knockback": "num"},
 	"attack": {
 		"aim_radius": "num", "cone_deg": "num", "keep_target_radius": "num", "range": "num", "arc_deg": "num",
-		"chain_window": "num", "knockback": "num", "anim_speed": "num", "lunge_time": "num", "steps": [STEP_SCHEMA],
+		"chain_window": "num", "anim_speed": "num", "lunge_time": "num", "input_buffer": "num", "lock_reach": "num", "steps": [STEP_SCHEMA],
 	},
 	"dodge": {"distance": "num", "duration": "num", "invuln": "num", "cooldown": "num"},
 	"potion": {"count": "num", "heal": "num", "cooldown": "num"},

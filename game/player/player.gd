@@ -23,6 +23,7 @@ const ENEMY_LAYER: int = 4
 const GHOSTS: int = 3
 const KNOCK_FRICTION: float = 900.0
 const CHEST: Vector2 = Vector2(0, -18)
+const BUFFERED: Array[StringName] = [&"attack", &"dodge", &"item"]
 
 ## Dirección del joystick táctil (largo 0 a 1). El teclado se suma.
 var move_input: Vector2 = Vector2.ZERO
@@ -50,6 +51,7 @@ var _dodge_left: float = 0.0
 var _ghost_every: float = 0.0
 var _ghost_left: float = 0.0
 var _knock: Vector2 = Vector2.ZERO
+var _buffered: Dictionary = {} # acción -> hasta cuándo vale el toque (ms de reloj real)
 
 @onready var _visual: CharacterVisual = $Visual
 
@@ -144,12 +146,27 @@ func _input_vector() -> Vector2:
 	return (move_input + Controls.keyboard_vector()).limit_length(1.0)
 
 
+## Cada toque queda guardado un rato (attack.input_buffer, en reloj real): ninguno se pierde aunque caiga en la
+## pausa de impacto, cuando el tiempo del juego está frenado.
+func _input(event: InputEvent) -> void:
+	for action: StringName in BUFFERED:
+		if event.is_action_pressed(action, false, true):
+			_buffered[action] = Time.get_ticks_msec() + int(float(_atk["input_buffer"]) * 1000.0)
+
+
+func _take_buffered(action: StringName) -> bool:
+	if Time.get_ticks_msec() < int(_buffered.get(action, 0)):
+		_buffered[action] = 0
+		return true
+	return false
+
+
 func _read_actions() -> void:
-	if Input.is_action_just_pressed(&"dodge"):
+	if _take_buffered(&"dodge"):
 		try_dodge()
-	if Input.is_action_just_pressed(&"item"):
+	if _take_buffered(&"item"):
 		try_potion()
-	if Input.is_action_just_pressed(&"attack") or (Input.is_action_pressed(&"attack") and state == State.FREE):
+	if _take_buffered(&"attack") or (Input.is_action_pressed(&"attack") and state == State.FREE):
 		try_attack()
 
 
@@ -201,28 +218,52 @@ func _pick_target() -> Node2D:
 	return Targeting.pick(global_position, look, _enemies(), float(_atk["aim_radius"]), float(_atk["cone_deg"]))
 
 
-## El golpe cae en el primer cuadro de cada ventana activa del paso (una vez por ventana).
+## El golpe cae en el primer cuadro de cada ventana activa del paso (una vez por ventana). En cada ventana se
+## vuelve a apuntar al blanco del combo y, si quedó un poco lejos, se da un paso corto hacia él. Pasadas las
+## ventanas, desde el cuadro `cancel` un toque guardado arranca el paso siguiente sin esperar la recuperación.
 func _check_active_frames() -> void:
 	var windows: Array = _step.get("active", [])
 	for i in windows.size():
 		if not _windows_done[i] and _visual.frame >= int(windows[i][0]):
 			_windows_done[i] = true
+			_track_target(i > 0)
 			var frames: float = float(windows[i][1]) - float(windows[i][0]) + 1.0
 			swing.emit(_step, _aim)
 			_spawn_trail(frames / (CharacterVisual.FPS.get(str(_step["anim"]), 14.0) * float(_atk["anim_speed"])))
 			_strike()
+	if _queued_attack and not _windows_done.has(false) and _visual.frame >= int(_step["cancel"]):
+		_start_attack((_chain_index + 1) % _steps().size())
+
+
+func _track_target(nudge: bool) -> void:
+	if not _valid_lock():
+		return
+	var to: Vector2 = _locked.global_position - global_position
+	if to.length() > 1.0:
+		_aim = to.normalized()
+	if nudge:
+		var gap: float = to.length() - float(_atk["range"]) * 0.6
+		if gap > 0.0:
+			_lunge_left = float(_atk["lunge_time"])
+			_lunge_speed = minf(gap, float(_step["lunge"]) + 4.0) / _lunge_left
 
 
 func _strike() -> void:
 	var damage: int = int(_step["damage"])
 	var half_arc: float = deg_to_rad(float(_atk["arc_deg"])) / 2.0
+	var reach: float = float(_atk["range"])
 	for e: Node2D in _enemies():
 		var to: Vector2 = e.global_position - global_position
-		if to.length() > float(_atk["range"]) or e.get_health().is_dead():
+		if e.get_health().is_dead():
 			continue
-		if to.length() > 4.0 and absf(_aim.angle_to(to)) > half_arc:
-			continue
-		e.apply_hit(damage, global_position, float(_atk["knockback"]))
+		# El blanco del combo tiene un margen extra de alcance: es a quien el jugador quiere pegarle.
+		var locked: bool = e == _locked and to.length() <= reach * float(_atk["lock_reach"])
+		if not locked:
+			if to.length() > reach:
+				continue
+			if to.length() > 4.0 and absf(_aim.angle_to(to)) > half_arc:
+				continue
+		e.apply_hit(damage, global_position, float(_step["knockback"]))
 		hit_landed.emit(e, damage, _step, _aim)
 
 
