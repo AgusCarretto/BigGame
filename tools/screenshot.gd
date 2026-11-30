@@ -39,6 +39,10 @@ func _initialize() -> void:
 			main.player.global_position = Vector2(float(xy[0]) * 32 + 16, float(xy[1]) * 32 + 16)
 			main.player.reset_physics_interpolation()
 			main.camera.snap()
+		if parts.size() > 3 and parts[3].begins_with("hablar"):
+			# lugar:aldea:x,y:hablar=tendera abre el diálogo de ese NPC.
+			await _wait(0.3)
+			main.talk(parts[3].get_slice("=", 1))
 		if parts.size() > 3 and parts[3] == "abrir":
 			for ex: RoomExit in main.exits:
 				ex.open()

@@ -103,3 +103,18 @@ ACCEPT,OK,Aceptar
 CANCEL,Cancel,Cancelar
 WELCOME_BOY,"Welcome, %s!","¡Bienvenido, %s!"
 WELCOME_GIRL,"Welcome, %s!","¡Bienvenida, %s!"
+VERB_TALK,Talk,Hablar
+VERB_ENTER,Enter,Entrar
+VERB_DOWN,Go down,Bajar
+VERB_BACK,Go back,Volver
+VERB_OPEN,Open,Abrir
+NPC_SHOP,Rosa,Rosa
+NPC_SMITH,Bruno,Bruno
+NPC_ELDER,Old Elías,Don Elías
+HELLO_SHOP,"Hi, %s! I've got fresh potions today. What do you need?","¡Hola, %s! Hoy tengo pociones recién hechas. ¿Qué necesitás?"
+HELLO_SMITH,"The forge is hot. Bring me materials and I'll make your gear stronger.",La fragua está caliente. Traeme materiales y te dejo el equipo más fuerte.
+HELLO_ELDER,"Ah, %s. Every bone down there tells a story. Tell me what you found.","Ah, %s. Cada hueso de allá abajo cuenta una historia. Contame qué encontraste."
+OPT_SHOP,Potions,Pociones
+OPT_SMITH,Upgrade,Mejorar
+OPT_ELDER,Deeds,Hazañas
+BYE,Bye,Chau

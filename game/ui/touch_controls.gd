@@ -19,6 +19,8 @@ var _stick_index: int = -1
 var _stick_base: Vector2
 var _stick_pos: Vector2
 var _buttons: Dictionary = {} # acción -> TouchScreenButton
+## Qué dice el botón de ataque cuando hay algo para usar ("Hablar", "Entrar"...); vacío = la espada.
+var interact_text: String = ""
 @onready var _draw_node: Node2D = $Draw
 
 
@@ -47,6 +49,16 @@ func button_rects() -> Dictionary:
 	return out
 
 
+## Lo que dice el botón de ataque: el verbo de lo que hay para usar, o nada (la espada).
+func set_interact(target: Interactable) -> void:
+	interact_text = target.verb_text() if is_instance_valid(target) else ""
+
+
+func _bubble_hit(pos: Vector2) -> bool:
+	var inter: Node = get_tree().get_first_node_in_group(&"interaction")
+	return inter != null and inter.call("bubble_hit", pos)
+
+
 func attack_button_center() -> Vector2:
 	return _buttons[&"attack"].position
 
@@ -62,7 +74,9 @@ func _layout() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var t := event as InputEventScreenTouch
-		if t.pressed and _stick_index == -1 and t.position.x < get_viewport().get_visible_rect().size.x * 0.5:
+		# Tocar el globito de algo para usar no mueve el joystick (el globito lo atiende solo).
+		var on_bubble: bool = t.pressed and _bubble_hit(t.position)
+		if t.pressed and not on_bubble and _stick_index == -1 and t.position.x < get_viewport().get_visible_rect().size.x * 0.5:
 			_stick_index = t.index
 			_stick_base = t.position
 			_stick_pos = t.position
@@ -109,7 +123,14 @@ func _on_draw() -> void:
 			n.draw_arc(c, r - 2, -PI / 2, -PI / 2 + TAU * progress, 40, READY, 2.0)
 		match action:
 			&"attack":
-				_draw_sword(n, c)
+				if interact_text != "":
+					var font: Font = UiText.font()
+					var w: float = font.get_string_size(interact_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
+					var at: Vector2 = c + Vector2(-w / 2.0, 6)
+					n.draw_string_outline(font, at, interact_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, UiText.OUTLINE)
+					n.draw_string(font, at, interact_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(1.0, 0.95, 0.8))
+				else:
+					_draw_sword(n, c)
 			&"dodge":
 				for dx: float in [-5.0, 3.0]:
 					n.draw_polyline(PackedVector2Array([c + Vector2(dx - 3, -7), c + Vector2(dx + 4, 0), c + Vector2(dx - 3, 7)]), LINE, 2.0)

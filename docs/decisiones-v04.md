@@ -34,3 +34,19 @@ La tanda de arreglos después de probar la 0.3.5 en el celular, antes de sumar c
 10. **Textos del mundo:** los carteles (y después las frases de los NPCs) se desvanecen cuando quedan debajo del HUD, del cartel de llegada o de los botones.
 11. **Números de daño:** como mucho 6 a la vez, y los golpes al mismo enemigo en menos de 0,25 s se suman en un solo número. Con muchos enemigos ya no tapan la pelea.
 12. **Arreglo de paso:** el modo `combate` de `tools/screenshot.gd` buscaba enemigos en la aldea (estaba roto desde la v0.2). Ahora va al piso 1.
+
+## Hito 2: interacción (0.4.1)
+
+13. **Nada se usa al pasar:** ni la tienda, ni el anciano, ni el herrero, ni la puerta de la casa, ni la entrada a la mazmorra. Apliqué la misma regla a la escalera y al portal de los pisos (que ya no te sacan del piso si los pisás sin querer) y al cofre del jefe ("Abrir").
+14. **A tiro:** lo que esté más cerca de los pies del jugador, dentro de su alcance (unos 30 a 40 px según la cosa), mientras el jugador está libre. Solo se ve el globito de eso, para no llenar la pantalla.
+15. **Globito:** blanco, con contorno y cola, sobre la cabeza del NPC o encima de la puerta, con tres dibujos: puntos para hablar, flecha arriba para entrar, volver y abrir, y flecha abajo para bajar. Aparece con un saltito y se mece. Tocarlo es lo mismo que el botón, y tocarlo no mueve el joystick.
+16. **Botón de ataque:** con algo a tiro dice el verbo ("Hablar", "Entrar", "Bajar", "Volver", "Abrir") en vez de la espada. Mantenerlo apretado no ataca ni repite.
+17. **Diálogos:** cuadro abajo de la pantalla.
+    - A la izquierda, el retrato: el NPC respirando (su paper doll a ×3, recortado de los hombros para arriba) en un marco dorado.
+    - Al lado, su nombre en dorado y el texto, que aparece de a poco; tocar el cuadro lo completa.
+    - Abajo a la derecha, las opciones como botones grandes; la última siempre es "Chau".
+    - Pausa el juego.
+18. **Nombres de los NPCs:** la tendera es Rosa, el herrero es Bruno y el anciano es Don Elías. Cada uno saluda (Rosa y Don Elías usan el nombre del personaje) y ofrece lo suyo: "Pociones", "Mejorar" o "Hazañas", que por ahora abren los carteles de antes hasta el hito de pantallas. Los datos están en `data/npcs.json`.
+19. **Íconos fijos sobre las cabezas:** saqué la poción, el hueso y la espada que flotaban sobre los NPCs, porque chocaban con el globito. Los carteles de cada lugar quedan.
+20. **Puerta de la casa:** por ahora "Entrar" descansa directamente, como antes; el interior llega en el hito de interiores.
+21. **Tests:** `cycle_test` ya no teletransporta al jugador sobre zonas: se acerca y aprieta el botón de acción con un evento de entrada de verdad. `interaction_test` cubre el globito, el botón, que mantenerlo no pegue y el diálogo. `exits_test` cubre pisar la salida, que no hace nada, y usarla.

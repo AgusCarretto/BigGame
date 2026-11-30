@@ -1,7 +1,7 @@
 extends "res://tests/test_base.gd"
-## Salidas de los pisos (RoomExit): pararse encima cuando se abre no cuenta, entrar sí, y un toque de la salida
-## cerrada en el paso de física anterior a abrirse no cuenta como entrada (Godot avisa body_entered un paso tarde:
-## antes eso mandaba a la aldea).
+## Salidas de los pisos (RoomExit): nada se usa al pisarlas. Abierta, la salida muestra su globito y el botón de
+## acción dice "Volver" o "Bajar"; recién al apretarlo lleva a la aldea o al piso siguiente. Pararse encima justo
+## cuando se abre tampoco cuenta (antes, por un aviso de física atrasado, eso mandaba a la aldea).
 
 
 func _initialize() -> void:
@@ -13,41 +13,30 @@ func _initialize() -> void:
 	var p: Player = main.player
 	p.get_health().setup(100000)
 	var portal: RoomExit = _portal(main)
-	var away: Vector2 = portal.global_position + Vector2(0, -120)
 
-	_section("tocarla cerrada y abrirla en el mismo cuadro")
+	_section("cerrada y abierta debajo del jugador")
 	_put(p, portal.global_position)
 	await physics_frame
-	await physics_frame
-	_put(p, away)
-	portal.open()
-	for i: int in 4:
-		await physics_frame
-	_check_eq(main.room_id, "piso1", "no lleva a la aldea")
-
-	_section("parado encima al abrirse")
-	main.go_to("piso1")
-	await _frames(3)
-	p = main.player
-	p.get_health().setup(100000)
-	portal = _portal(main)
-	_put(p, portal.global_position)
 	await physics_frame
 	portal.open()
-	for i: int in 4:
+	for i: int in 6:
 		await physics_frame
-	_check_eq(main.room_id, "piso1", "no cuenta")
+	_check_eq(main.room_id, "piso1", "abrirse debajo del jugador no lo lleva a la aldea")
 
-	_section("salir y entrar")
-	_put(p, away)
-	await physics_frame
-	await physics_frame
-	_check_eq(main.room_id, "piso1", "salir no la usa")
+	_section("pisarla")
+	_put(p, portal.global_position + Vector2(0, -120))
+	await _real(0.15)
+	_check(not portal.use_point().is_focused(), "lejos no hay globito")
+	_check_eq(main.controls.interact_text, "", "y el botón es la espada")
 	_put(p, portal.global_position)
-	await physics_frame
-	await _frames(2)
-	_check_eq(main.room_id, "aldea", "entrar lleva a la aldea")
+	await _real(0.2)
+	_check_eq(main.room_id, "piso1", "pisarla no la usa")
+	_check(portal.use_point().bubble_visible(), "aparece el globito")
+	_check_eq(main.controls.interact_text, tr("VERB_BACK"), "el botón dice Volver")
 
+	_section("usarla")
+	await _press()
+	_check_eq(main.room_id, "aldea", "el botón de acción lleva a la aldea")
 	main.queue_free()
 	await _frames(2)
 	_finish()
@@ -62,6 +51,21 @@ func _put(p: Player, at: Vector2) -> void:
 	p.reset_physics_interpolation()
 
 
+func _press() -> void:
+	for pressed: bool in [true, false]:
+		var e := InputEventAction.new()
+		e.action = &"attack"
+		e.pressed = pressed
+		Input.parse_input_event(e)
+		await _real(0.12)
+
+
 func _frames(n: int) -> void:
 	for i: int in n:
+		await process_frame
+
+
+func _real(seconds: float) -> void:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < end:
 		await process_frame

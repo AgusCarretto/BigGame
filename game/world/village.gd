@@ -17,9 +17,6 @@ const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
 const DOOR_TEX: Texture2D = preload("res://assets/propio/puerta.png")
 const ENTRANCE_TEX: Texture2D = preload("res://assets/propio/entrada.png")
-const POTION_TEX: Texture2D = preload("res://assets/propio/pocion.png")
-const BONE_TEX: Texture2D = preload("res://assets/propio/hueso.png")
-const SWORD_TEX: Texture2D = preload("res://assets/propio/icono_espada.png")
 const ANVIL_TEX: Texture2D = preload("res://assets/propio/yunque.png")
 ## Letras del plano que van sobre empedrado (la plaza y lo que está parado en ella).
 const PAVED: Array[String] = ["=", "S", "F", "K", "c", "D", "L", "V", "Y", "N"]
@@ -37,7 +34,6 @@ var _atlas: Dictionary
 var _textures: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _shadows: Array = [] # [polígono, alfa]
-var _bubbles: Array[Sprite2D] = []
 var _signs: Array[Label] = []
 var _t: float = 0.0
 var _shopkeeper: CharacterVisual
@@ -63,10 +59,10 @@ func _ready() -> void:
 				"F": _solid("fuente", "fuente", base + Vector2(_tile / 2.0, 0), Vector2(54, 26), 30.0)
 				"L": _lamp(base)
 				"c": _solid("cajas", "caja_a", base, Vector2(28, 14), 14.0)
-				"K": _npc(base, "tendera", POTION_TEX, "SIGN_SHOP", func() -> void: shop_requested.emit(), "ShopZone")
-				"Y": _npc(base, "herrero", SWORD_TEX, "SIGN_SMITH", func() -> void: smith_requested.emit(), "SmithZone")
+				"K": _npc(base, "tendera", "SIGN_SHOP", func() -> void: shop_requested.emit())
+				"Y": _npc(base, "herrero", "SIGN_SMITH", func() -> void: smith_requested.emit())
 				"N": _anvil(base)
-				"V": _npc(base, "anciano", BONE_TEX, "SIGN_ELDER", func() -> void: elder_requested.emit(), "ElderZone")
+				"V": _npc(base, "anciano", "SIGN_ELDER", func() -> void: elder_requested.emit())
 				"D": _entrance(base + Vector2(_tile / 2.0, 0))
 	_build_bounds()
 	_build_ambient()
@@ -104,8 +100,6 @@ func _process(delta: float) -> void:
 	_t += delta
 	for f: Array in _flicker:
 		(f[0] as PointLight2D).energy = float(f[1]) * (0.82 + 0.12 * sin(_t * 11.0) + 0.06 * sin(_t * 23.0 + 1.3))
-	for i: int in _bubbles.size():
-		_bubbles[i].position.y = -54.0 + round(sin(_t * 3.0 + i * 1.7) * 2.0)
 	# Los carteles se desvanecen cuando quedan debajo del HUD.
 	for l: Label in _signs:
 		Hud.fade_under_ui(l, delta)
@@ -250,7 +244,14 @@ func _house(door: Vector2i, kind: String) -> void:
 	if cfg["puerta"] == "herreria":
 		_forge(body, w, roof_h)
 	if cfg["puerta"] == "casa":
-		_trigger(body.position + Vector2(0, 14), Vector2(28, 18), func() -> void: rest_requested.emit(), "HomeDoor")
+		var it := Interactable.new()
+		it.name = "HomeDoor"
+		it.verb = Interactable.Verb.ENTER
+		it.reach = 30.0
+		it.position = body.position + Vector2(0, 12)
+		it.bubble_offset = Vector2(0, -60)
+		it.used.connect(func() -> void: rest_requested.emit())
+		add_child(it)
 		_sign(body.position + Vector2(0, -56), "SIGN_HOME")
 
 
@@ -393,7 +394,8 @@ func _light_texture() -> GradientTexture2D:
 
 ## Un vecino de pie en la plaza (cuadro "de pie" de caminar), con un ícono flotando arriba de lo que ofrece, su
 ## cartel y una zona adelante que abre su cartel al pisarla.
-func _npc(base: Vector2, character: String, bubble: Texture2D, sign_key: String, action: Callable, zone: String) -> StaticBody2D:
+## Un NPC parado, con su cartel. Se usa de cerca con el botón de acción (hablar): nada se abre solo.
+func _npc(base: Vector2, character: String, sign_key: String, action: Callable) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	body.name = character.capitalize()
 	body.collision_layer = WALL_LAYER
@@ -404,11 +406,6 @@ func _npc(base: Vector2, character: String, bubble: Texture2D, sign_key: String,
 	visual.play("walk", Vector2.DOWN, 0.0) # cuadro 0 de caminar: de pie
 	if character == "tendera":
 		_shopkeeper = visual
-	var b := Sprite2D.new()
-	b.texture = bubble
-	b.position = Vector2(0, -54)
-	body.add_child(b)
-	_bubbles.append(b)
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 8
@@ -416,7 +413,13 @@ func _npc(base: Vector2, character: String, bubble: Texture2D, sign_key: String,
 	shape.position = Vector2(0, -3)
 	body.add_child(shape)
 	add_child(body)
-	_trigger(body.position + Vector2(0, 30), Vector2(80 if character == "tendera" else 40, 26), action, zone)
+	var it := Interactable.new()
+	it.name = "Talk_" + character
+	it.verb = Interactable.Verb.TALK
+	it.reach = 40.0
+	it.position = Vector2(0, 4)
+	it.used.connect(action)
+	body.add_child(it)
 	_sign(body.position + Vector2(0, -80), sign_key)
 	return body
 
@@ -427,7 +430,14 @@ func _entrance(base: Vector2) -> void:
 	s.position = base - Vector2(32, 48)
 	s.z_index = -18
 	add_child(s)
-	_trigger(base - Vector2(0, 18), Vector2(30, 20), func() -> void: descend_requested.emit(), "DungeonEntrance")
+	var it := Interactable.new()
+	it.name = "DungeonEntrance"
+	it.verb = Interactable.Verb.ENTER
+	it.reach = 30.0
+	it.position = base - Vector2(0, 14)
+	it.bubble_offset = Vector2(0, -44)
+	it.used.connect(func() -> void: descend_requested.emit())
+	add_child(it)
 	_sign(base - Vector2(0, 58), "SIGN_DUNGEON")
 
 
@@ -448,26 +458,6 @@ func _sign(center: Vector2, key: String) -> Label:
 	add_child(l)
 	_signs.append(l)
 	return l
-
-
-## Zona que dispara una acción cuando el jugador entra (una vez por entrada).
-func _trigger(center: Vector2, size: Vector2, action: Callable, node_name: String) -> Area2D:
-	var area := Area2D.new()
-	area.name = node_name
-	area.collision_layer = 0
-	area.collision_mask = PLAYER_LAYER
-	area.monitorable = false
-	area.position = center
-	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = size
-	shape.shape = rect
-	area.add_child(shape)
-	area.body_entered.connect(func(b: Node) -> void:
-		if b is Player:
-			action.call())
-	add_child(area)
-	return area
 
 
 # --- Bordes y ambiente ---

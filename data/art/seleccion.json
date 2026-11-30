@@ -774,6 +774,11 @@
 			"archivo": "assets/propio/simbolos.fnt",
 			"pieza": "propio_simbolos",
 			"descripcion": "flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js"
+		},
+		{
+			"archivo": "assets/propio/globos.png",
+			"pieza": "propio_globos",
+			"descripcion": "globitos de interacción (hablar, entrar, bajar), dibujados por tools/arte/propio.js"
 		}
 	],
 	"externos": [

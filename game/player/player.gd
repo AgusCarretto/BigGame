@@ -31,6 +31,8 @@ const BUFFERED: Array[StringName] = [&"attack", &"dodge", &"item"]
 
 ## Dirección del joystick táctil (largo 0 a 1). El teclado se suma.
 var move_input: Vector2 = Vector2.ZERO
+## Lo que se puede usar ahora (lo elige Interaction): el botón de ataque lo usa en vez de pegar.
+var interact_target: Interactable
 var potions: int = 0
 var state: State = State.FREE
 var marker: TargetMarker
@@ -179,6 +181,11 @@ func _read_actions() -> void:
 		try_dodge()
 	if _take_buffered(&"item"):
 		try_potion()
+	# Con algo para usar a tiro (NPC, puerta, salida, cofre), el botón de ataque lo usa; mantenerlo no pega.
+	if is_instance_valid(interact_target) and state == State.FREE:
+		if _take_buffered(&"attack"):
+			interact_target.interact()
+		return
 	if _take_buffered(&"attack") or (Input.is_action_pressed(&"attack") and state == State.FREE):
 		try_attack()
 

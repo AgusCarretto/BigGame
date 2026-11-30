@@ -1744,6 +1744,14 @@
 		"fuentes": "material gelatina, dibujado por tools/arte/iconos.js"
 	},
 	{
+		"archivo": "assets/propio/globos.png",
+		"pieza": "propio_globos",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "globitos de interacción (hablar, entrar, bajar), dibujados por tools/arte/propio.js"
+	},
+	{
 		"archivo": "assets/propio/hueso.png",
 		"pieza": "propio_hueso",
 		"licencia": "propio",

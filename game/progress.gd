@@ -403,6 +403,14 @@ static func hero_name() -> String:
 	return str(hero.get("nombre", ""))
 
 
+## El nombre para mostrar: el elegido, o "Aventurero" / "Aventurera" si todavía no hay.
+static func display_name() -> String:
+	var n: String = hero_name()
+	if n != "":
+		return n
+	return TranslationServer.translate("NAME_DEFAULT_BOY" if hero_body() == "chico" else "NAME_DEFAULT_GIRL")
+
+
 ## Guarda el personaje elegido, corrigiendo lo que no sea válido.
 static func set_hero(body: String, name_: String, look: Dictionary) -> void:
 	var d: Dictionary = look.duplicate()

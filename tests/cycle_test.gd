@@ -1,6 +1,6 @@
 extends "res://tests/test_base.gd"
 ## @lento
-## Prueba de humo del ciclo completo, como lo jugaría alguien: aldea → entrada → pisos 1 a 5 (limpiar, juntar el
+## Prueba de humo del ciclo completo, como lo jugaría alguien (acercarse y apretar el botón de acción): aldea → entrada → pisos 1 a 5 (limpiar, juntar el
 ## oro, bajar por la escalera; en el 5, el jefe y su cofre) → portal a la aldea (el oro queda) → comprar una poción → descansar → bajar y
 ## morir (se pierde el oro de la bajada y una parte del guardado) → guardado.
 
@@ -18,7 +18,7 @@ func _initialize() -> void:
 	_check_eq(get_nodes_in_group(&"enemies").size(), 0, "en la aldea no hay enemigos")
 
 	_section("bajar")
-	await _walk_to(main.room.get_node("DungeonEntrance").global_position)
+	await _use(main.room.get_node("DungeonEntrance"))
 	_check_eq(main.room_id, "piso1", "la entrada lleva al piso 1")
 	var counts: Array[int] = []
 	for f in range(1, 6):
@@ -43,12 +43,16 @@ func _initialize() -> void:
 			_check(chest != null, "el jefe deja un cofre")
 			if chest:
 				await _walk_to(chest.global_position)
-				_check(chest.is_open, "el cofre se abre al tocarlo")
+				_check(not chest.is_open, "el cofre no se abre solo al pisarlo")
+				await _use(chest.get_node("Use"))
+				_check(chest.is_open, "se abre con el botón")
 			_check(Progress.items.any(func(it: Dictionary) -> bool: return it["id"] == "espada_osea"), "trae la espada ósea")
 		var stairs: Array = main.exits.filter(func(x: RoomExit) -> bool: return x.kind == RoomExit.Kind.STAIRS)
 		if f < 5:
 			_check_eq(stairs.size(), 1, "piso %d: hay escalera" % f)
 			await _walk_to(stairs[0].global_position)
+			_check_eq(main.room_id, "piso%d" % f, "piso %d: pisar la escalera no baja" % f)
+			await _use(stairs[0].use_point())
 		else:
 			_check_eq(stairs.size(), 0, "el último piso no tiene escalera")
 	_check(counts[3] > counts[0], "los enemigos aumentan (%s)" % [counts])
@@ -57,7 +61,7 @@ func _initialize() -> void:
 	_section("volver vivo")
 	var run: int = Progress.run_gold
 	var portal: RoomExit = main.exits.filter(func(x: RoomExit) -> bool: return x.kind == RoomExit.Kind.PORTAL)[0]
-	await _walk_to(portal.global_position)
+	await _use(portal.use_point())
 	_check_eq(main.room_id, "aldea", "el portal vuelve a la aldea")
 	_check_eq(Progress.banked, run, "se guarda todo el oro de la bajada")
 	_check_eq(Progress.run_gold, 0, "bajada en cero")
@@ -66,8 +70,16 @@ func _initialize() -> void:
 	_section("tienda")
 	var potions: int = Progress.potions
 	var banked: int = Progress.banked
-	await _walk_to(main.room.get_node("ShopZone").global_position)
-	_check(main.shop.is_open(), "la tendera abre la tienda")
+	var rosa: Interactable = main.room.find_child("Talk_tendera", true, false)
+	await _walk_to(rosa.global_position + Vector2(0, 12))
+	_check(not main.shop.is_open() and not main.dialog.is_open(), "pasar cerca de la tendera no abre nada")
+	_check(rosa.bubble_visible(), "aparece el globito")
+	_check_eq(main.controls.interact_text, tr("VERB_TALK"), "el botón dice Hablar")
+	await _use(rosa)
+	_check(main.dialog.is_open(), "la tendera saluda")
+	_check_eq(main.dialog.speaker(), tr("NPC_SHOP"), "con su nombre")
+	main.dialog.press(0)
+	_check(main.shop.is_open(), "y abre la tienda")
 	main.shop._on_buy()
 	if banked >= Progress.potion_price() and potions < int(Progress.econ()["pociones_max"]):
 		_check_eq(Progress.potions, potions + 1, "compra una poción")
@@ -83,7 +95,9 @@ func _initialize() -> void:
 	_check(mats > 0, "los materiales de la bajada quedaron guardados (%d)" % mats)
 	_check(not Progress.pending_milestones().is_empty(), "hay hazañas para cobrar")
 	var before: int = Progress.banked
-	await _walk_to(main.room.get_node("ElderZone").global_position)
+	await _use(main.room.find_child("Talk_anciano", true, false))
+	_check(main.dialog.is_open(), "el anciano saluda")
+	main.dialog.press(0)
 	_check(main.choice.is_open(), "el anciano abre su cartel")
 	while not main.choice.option_texts().is_empty():
 		main.choice.press(0)
@@ -93,7 +107,9 @@ func _initialize() -> void:
 	main.choice.close()
 
 	_section("herrero")
-	await _walk_to(main.room.get_node("SmithZone").global_position)
+	await _use(main.room.find_child("Talk_herrero", true, false))
+	_check(main.dialog.is_open(), "el herrero saluda")
+	main.dialog.press(0)
 	_check(main.choice.is_open(), "el herrero abre su cartel")
 	_check_eq(main.choice.option_texts().size(), 2, "ofrece mejorar el arma y la armadura")
 	Progress.banked += 500
@@ -107,10 +123,12 @@ func _initialize() -> void:
 	_section("descansar")
 	main.player.get_health().apply_damage(40, Vector2.ZERO)
 	await _walk_to(main.room.get_node("HomeDoor").global_position)
+	_check(not main.player.get_health().is_full(), "pasar por la puerta no hace nada")
+	await _use(main.room.get_node("HomeDoor"))
 	_check(main.player.get_health().is_full(), "la casa cura toda la vida")
 
 	_section("morir")
-	await _walk_to(main.room.get_node("DungeonEntrance").global_position)
+	await _use(main.room.get_node("DungeonEntrance"))
 	_check(main.choice.is_open(), "con un portal usado, la entrada pregunta desde dónde")
 	_check_eq(main.choice.option_texts().size(), 2, "piso 1 o el del último portal")
 	_check(main.choice.option_texts()[1].contains("5"), "el último portal es el del piso 5")
@@ -139,7 +157,7 @@ func _initialize() -> void:
 	_finish()
 
 
-## Pone al jugador en el lugar y espera a que la zona lo detecte (como si hubiera caminado hasta ahí).
+## Pone al jugador en el lugar (como si hubiera caminado hasta ahí) y deja pasar unos pasos de física.
 func _walk_to(pos: Vector2) -> void:
 	var p: Player = main.player
 	p.global_position = pos + Vector2(0, 24)
@@ -149,6 +167,18 @@ func _walk_to(pos: Vector2) -> void:
 	p.global_position = pos
 	p.reset_physics_interpolation()
 	await _real(0.35)
+
+
+## Se acerca a algo para usar y aprieta el botón de acción (el de ataque), como un toque de verdad.
+func _use(it: Interactable) -> void:
+	await _walk_to(it.global_position + Vector2(0, 10))
+	_check(main.interaction.focused == it, "%s queda a tiro" % it.name)
+	for pressed: bool in [true, false]:
+		var e := InputEventAction.new()
+		e.action = &"attack"
+		e.pressed = pressed
+		Input.parse_input_event(e)
+		await _real(0.12)
 
 
 func _collect_coins() -> void:

@@ -55,15 +55,23 @@ func _ready() -> void:
 	t.tween_property(_sprite, "position:y", -10.0, 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	t.tween_property(_sprite, "position:y", -16.0, 0.12).set_ease(Tween.EASE_OUT)
 	t.tween_property(_sprite, "position:y", -10.0, 0.12).set_ease(Tween.EASE_IN)
-	body_entered.connect(func(b: Node) -> void:
-		if b is Player:
-			open())
+	# Se abre con el botón de acción ("Abrir"), no al tocarlo.
+	var it := Interactable.new()
+	it.name = "Use"
+	it.verb = Interactable.Verb.OPEN
+	it.reach = 30.0
+	it.bubble_offset = Vector2(0, -40)
+	it.used.connect(open)
+	add_child(it)
 
 
 func open() -> void:
 	if is_open:
 		return
 	is_open = true
+	var it: Interactable = get_node_or_null("Use")
+	if it:
+		it.enabled = false
 	_sprite.frame = 1
 	_light.energy = 1.3
 	var sparks := CPUParticles2D.new()

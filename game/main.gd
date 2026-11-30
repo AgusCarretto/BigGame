@@ -12,6 +12,7 @@ signal level_up(level: int)
 const ROOM_SCENE: PackedScene = preload("res://game/room/room.tscn")
 const PLAYER_SCENE: PackedScene = preload("res://game/player/player.tscn")
 const ROOMS_PATH: String = "res://data/rooms/salas.json"
+const NPCS_PATH: String = "res://data/npcs.json"
 ## Qué aparece en cada letra del plano.
 const ENEMY_SCENES: Dictionary = {
 	"E": preload("res://game/enemies/skeleton.tscn"),
@@ -45,6 +46,10 @@ var _room_cfg: Dictionary
 var _alive_enemies: int = 0
 var _ended: bool = false
 var creation: CreationPanel
+## Qué se puede usar ahora (NPC, puerta, salida) y el cuadro de diálogo de los NPCs.
+var interaction: Interaction
+var dialog: DialogBox
+var _npcs: Dictionary = {}
 
 @onready var hud: Hud = $Hud
 @onready var controls: TouchControls = $TouchControls
@@ -83,6 +88,14 @@ func _ready() -> void:
 	inventory.equipment_changed.connect(func() -> void:
 		player.refresh_stats()
 		_save())
+	_npcs = JSON.parse_string(FileAccess.get_file_as_string(NPCS_PATH))
+	interaction = Interaction.new()
+	interaction.name = "Interaction"
+	add_child(interaction)
+	interaction.focus_changed.connect(func(t: Interactable) -> void: controls.set_interact(t))
+	dialog = DialogBox.new()
+	dialog.name = "DialogBox"
+	add_child(dialog)
 	creation = CreationPanel.new()
 	creation.name = "CreationPanel"
 	add_child(creation)
@@ -104,6 +117,29 @@ func _on_hero_created() -> void:
 	toast.show_text((tr("WELCOME_BOY") if Progress.hero_body() == "chico" else tr("WELCOME_GIRL")) % Progress.hero_name(), HUD_GOLD)
 	_sfx("levelup")
 	_save()
+
+
+## Hablar con un NPC: su saludo en el cuadro de diálogo, con su retrato, y lo que ofrece (más "Chau").
+func talk(id: String) -> void:
+	var npc: Dictionary = _npcs.get(id, {})
+	if npc.is_empty():
+		return
+	var options: Array = []
+	match id:
+		"tendera":
+			options.append({"text": tr("OPT_SHOP"), "action": func() -> void:
+				_sfx("shop")
+				shop.open()})
+		"herrero":
+			options.append({"text": tr("OPT_SMITH"), "action": _open_smith})
+		"anciano":
+			options.append({"text": tr("OPT_ELDER"), "action": _open_elder})
+	options.append({"text": tr("BYE"), "action": Callable()})
+	var hello: String = tr(npc["saludo"])
+	if hello.contains("%s"):
+		hello = hello % Progress.display_name()
+	_sfx("talk")
+	dialog.open(tr(npc["nombre"]), str(npc["personaje"]), hello, options)
 
 
 func floors() -> int:
@@ -134,6 +170,7 @@ func restart() -> void:
 	shop.close()
 	choice.close()
 	inventory.close()
+	dialog.close()
 	get_tree().paused = false
 	for n: Node in [room, fx, camera, hitboxes]:
 		if n:
@@ -156,12 +193,10 @@ func _build() -> void:
 		v.recipe_path = _room_cfg["receta"]
 		room = v
 		v.rest_requested.connect(_rest)
-		v.shop_requested.connect(func() -> void:
-			_sfx("shop")
-			shop.open())
+		v.shop_requested.connect(talk.bind("tendera"))
 		v.descend_requested.connect(_on_entrance)
-		v.elder_requested.connect(_open_elder)
-		v.smith_requested.connect(_open_smith)
+		v.elder_requested.connect(talk.bind("anciano"))
+		v.smith_requested.connect(talk.bind("herrero"))
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]
@@ -205,6 +240,8 @@ func _build() -> void:
 
 
 func _connect_player() -> void:
+	interaction.player = player
+	interaction.refresh()
 	player.hit_landed.connect(func(target: Node2D, damage: int, step: Dictionary, aim: Vector2) -> void:
 		fx.impact(target, damage, HitFx.ENEMY_DAMAGE, float(step["hitstop"]))
 		fx.sparks(target.global_position + Vector2(0, -16) - aim * 8.0, aim)

@@ -206,6 +206,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: material gelatina, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_globos**: Carretto.Inc
+  - Fuente: globitos de interacción (hablar, entrar, bajar), dibujados por tools/arte/propio.js
+  - Archivos: 1
+
 - **propio_hueso**: Carretto.Inc
   - Fuente: material hueso, dibujado por tools/arte/iconos.js
   - Archivos: 1

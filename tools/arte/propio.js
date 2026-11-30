@@ -210,3 +210,25 @@ function pieza(W, H) {
   }
   p.save('assets/propio/entrada.png', '#1a1620');
 })();
+
+// --- Globitos de interacción (3 de 20×20): blanco con sombra abajo y cola; adentro, puntos (hablar), flecha hacia
+// arriba (entrar o usar) o flecha hacia abajo (bajar). Aparecen sobre la cabeza del NPC o sobre la puerta.
+(function globos() {
+  const p = pieza(66, 20);
+  const white = '#f6f2ea', shade = '#d2cabe', ink = '#2a2230';
+  for (let i = 0; i < 3; i++) {
+    const ox = i * 22 + 1;
+    for (let y = 1; y <= 13; y++) for (let x = 1; x <= 18; x++) {
+      const corner = (x === 1 || x === 18) && (y === 1 || y === 13);
+      if (!corner) p.set(ox + x - 1, y, y >= 11 ? shade : white);
+    }
+    for (const [x, y] of [[8, 14], [9, 14], [10, 14], [9, 15], [10, 15], [10, 16]]) p.set(ox + x - 1, y, shade);
+    const ic = (x, y) => p.set(ox + x - 1, y, ink);
+    if (i === 0) for (const dx of [5, 9, 13]) { ic(dx, 6); ic(dx + 1, 6); ic(dx, 7); ic(dx + 1, 7); }
+    // Flechas con punta llena: hacia arriba (entrar) y hacia abajo (bajar).
+    const tri = (rows) => rows.forEach(([y, x0, x1]) => { for (let x = x0; x <= x1; x++) ic(x, y); });
+    if (i === 1) { tri([[3, 9, 10], [4, 8, 11], [5, 7, 12], [6, 6, 13]]); for (let y = 7; y <= 11; y++) { ic(9, y); ic(10, y); } }
+    if (i === 2) { for (let y = 3; y <= 6; y++) { ic(9, y); ic(10, y); } tri([[7, 6, 13], [8, 7, 12], [9, 8, 11], [10, 9, 10]]); }
+  }
+  p.save('assets/propio/globos.png');
+})();

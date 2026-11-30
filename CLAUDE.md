@@ -155,6 +155,9 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - Colores: `data/art/seleccion.json` → `apariencia` (grupos, prefijos de pieza y colores); `importar.js` genera `data/art/apariencia.json` con las rampas y el color por defecto de cada cuerpo. `CharacterVisual.apply_look()` pisa `ramp_to` de las capas de cada grupo.
     - Se guarda en `Progress.hero` (clave `personaje` de la partida); `Progress.clean_hero()` corrige lo inválido. El nombre aparece en el HUD.
     - Captura: modo `creacion` (o `creacion:chico`) de `tools/screenshot.gd`.
+- **v0.4, tanda de arreglos (2026-11-30):** decisiones en `docs/decisiones-v04.md`.
+  - **Hito 1, letra y HUD:** ver "Letra" en las reglas; HUD chico (vida, nivel y oro), nombre y lugar al llegar, números de daño sin amontonarse.
+  - **Hito 2, interacción:** nada se usa al pasar. `Interactable` (`game/world/interactable.gd`) en NPCs, puertas, la entrada, las salidas de los pisos y el cofre; `Interaction` elige lo más cercano a tiro, muestra su globito (tocable) y el botón de ataque pasa a decir el verbo. `DialogBox`: retrato, nombre y texto, con opciones. NPCs en `data/npcs.json` (`Main.talk(id)`).
 - **Después:** lo que diga la prueba en el celu (`docs/resumen-noche.md`). Pantalla de inicio, intro y tutorial quedan para el final.
 
 ## Pendiente de decidir

@@ -1,0 +1,6 @@
+{
+	"_comentario": "NPCs: nombre y saludo (claves de i18n/textos.csv; %s = el nombre del personaje) y su paper doll (data/art/seleccion.json).",
+	"tendera": {"nombre": "NPC_SHOP", "personaje": "tendera", "saludo": "HELLO_SHOP"},
+	"herrero": {"nombre": "NPC_SMITH", "personaje": "herrero", "saludo": "HELLO_SMITH"},
+	"anciano": {"nombre": "NPC_ELDER", "personaje": "anciano", "saludo": "HELLO_ELDER"}
+}

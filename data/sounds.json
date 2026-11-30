@@ -113,6 +113,16 @@
 				1.25
 			],
 			"volume_db": -4
+		},
+		"talk": {
+			"files": [
+				"res://assets/audio/open_001.ogg"
+			],
+			"pitch": [
+				1.25,
+				1.35
+			],
+			"volume_db": -9
 		}
 	},
 	"music": {
