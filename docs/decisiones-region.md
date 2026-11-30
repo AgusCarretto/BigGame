@@ -124,3 +124,31 @@ Decisiones que tomé sin consultarte en la etapa de la región. Cada hito suma l
 **Letras:** el puente de troncos es "Q" porque "B" ya era el banco de la plaza. El bosque, mientras se genera, se marca con "X": la primera vez usé "F" y se comió la fuente. `tests/region_test.gd` ahora comprueba que la aldea quede igual adentro de la región.
 
 **Al volver de la mazmorra** se sigue apareciendo en la salida de la aldea (frente a tu casa). Lo de aparecer en la plaza va con las reglas nuevas de la mazmorra.
+
+## Hito 2: edificios con identidad (v0.4.8)
+
+**Cómo se arma:** cada edificio se describe en `tools/mapas/edificios.json`, que el generador mete en la receta de la región: modelo, tinte, espejo, cartel, objetos (`decor`) y efectos dibujados por código (`efectos`). Las posiciones van en píxeles desde el pie de la puerta. Lo que se dibuja o se anima por código está en `game/world/props.gd`. Los objetos nuevos salen de hojas de LPC Revised que ya estaban en `assets_src/`, todas OGA-BY 3.0: fuelle, piedra de afilar, herramientas, carbón, carteles, macetas, maderas, canastas y el puente sin baranda para el muelle.
+
+**Herrería de Bruno:**
+- Alero sobre postes entre tu casa y la herrería, con carbón, fuelle, herramientas, yunque, piedra de afilar y pileta.
+- **Bruno trabaja afuera, en el yunque:** cada 0,9 s da un martillazo (animación de golpe, nueva para él), saltan chispas y suena un "tang" que se oye más fuerte de cerca (sonido con posición, hasta unos 520 px). Se habla con él ahí y abre la herrería.
+- Mientras no haya rutinas por horario (hito 3), Bruno también está adentro. Cuando lleguen los horarios, va a estar en un solo lugar según la hora.
+- Vapor en la pileta cada 20 a 30 s y cartel colgante con una espada que se mece. El humo y la luz de la fragua ya estaban.
+
+**Tienda de Rosa:** cartel colgante con un frasco, estante afuera con cinco frascos de colores que destellan cada tanto, macetas y un banco. **Falta el toldo a rayas:** la hoja de toldos no está bajada; lo agrego con la "vida" (hito 4) o lo dibujo por código.
+
+**Posada El Farol** (nueva, al este de la aldea): la casa grande con un tinte más cálido, un farol enorme sobre la puerta que se mece y da luz, faroles a los lados, una mesa con banquetas y barriles.
+
+**Casa de Don Elías** (en la colina): la casa de ladrillo con un tinte de piedra. A la izquierda, una torre de piedra dibujada por código, con ventana iluminada, techo cónico y telescopio. La puse a la izquierda porque a la derecha quedaba contra el borde del mapa y la cámara no llegaba a mostrarla; rehíce el caminito para que la rodee.
+
+**Otros:**
+- **Carpintería de Fermín** (oeste): banco de trabajo, pila de maderas y tablas.
+- **Cabaña de Ramiro**, en la orilla del lago, con canasta y barril. **Los pilotes y las redes quedan para el hito 4**: por ahora está apoyada en la orilla.
+- **Casa de Clara:** tendedero con ropa que flamea.
+- **Muelle:** dos filas de tablones que entran al lago desde el final del camino del oeste, con la punta, un farol y un bote que se mece. Mide 2 de ancho en vez de los 3 del diseño, porque así es la pieza.
+
+**Techos:** el dibujo de una casa se vuelve semitransparente cuando tapa al jugador por completo, al pasar por detrás. Se mira el píxel, no el rectángulo: al costado de una casa no se aclara nada.
+
+**Volver de la mazmorra:** ahora se aparece en la plaza, frente a la fuente (por el portal; el pergamino todavía no existe).
+
+**FPS:** botón nuevo en el Menú, "FPS: a la vista / ocultos". Abajo a la izquierda muestra los cuadros por segundo, los milisegundos por cuadro y el peor momento de los últimos 3 segundos. Funciona aunque el juego esté en pausa.
