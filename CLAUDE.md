@@ -72,7 +72,7 @@ tools/       run_tests.ps1, export_web.ps1, serve_web.mjs, find_godot.ps1, scree
 - Importar arte: `node tools/arte/importar.js` y después `godot --headless --path . --import`.
 - Captura: `godot --path . --windowed --script res://tools/screenshot.gd -- docs/capturas-v01/etapa1.png`.
 - Web: `powershell -File tools/export_web.ps1` y después `node tools/serve_web.mjs` (imprime la URL para el celular en la misma red).
-- itch.io: `powershell -File tools/publish_itch.ps1` exporta y hace `butler push` del zip al canal `html5` (juego en `tools/itch_target.txt`; `-DryRun` para probar). butler 15.32.0 está en `%LOCALAPPDATA%butler` (de https://broth.itch.zone/butler/windows-amd64/15.32.0/archive/default, firmado por itch corp.); la sesión se abre una vez a mano con `butler login`.
+- itch.io: `powershell -File tools/publish_itch.ps1` exporta y hace `butler push` del zip al canal `html5` (juego en `tools/itch_target.txt`; `-DryRun` para probar). butler 15.32.0 está en `%LOCALAPPDATA%\butler` (de https://broth.itch.zone/butler/windows-amd64/15.32.0/archive/default, firmado por itch corp.); la sesión se abre una vez a mano con `butler login`.
 
 ## Combate (v0.1)
 
