@@ -13,7 +13,7 @@ Una sola región, **chica pero densa**: cada pantalla tiene algo que mirar, algu
 - **Tamaño:** 128 × 96 tiles de 32 px (4096 × 3072 px). Con la vista de 20 × 11 tiles son unas 6 × 8 pantallas. Cruzarla de punta a punta caminando lleva unos 45 s.
   - Stardew Valley (Pueblo Pelícano + alrededores) anda por el triple. Esto alcanza para explorar sin que ir a la mazmorra sea un trámite.
 - **Un solo mapa continuo,** sin pantallas de carga entre aldea, lago y bosque. Los interiores siguen siendo lugares aparte con fundido, como ahora.
-- **Nombre:** la Hondonada (en inglés, *Lumen Hollow*, como en el GDD). ❓
+- **Nombre:** la Hondonada (en inglés, *Lumen Hollow*, como en el GDD).
 
 ## 2. Mapa general
 
@@ -59,7 +59,7 @@ Esquema sin escala exacta (norte arriba).
 
 ### 3.1 La aldea
 
-- **Plaza de la fuente:** corazón de la aldea. Fuente con agua animada, bancos, faroles, tablero de pedidos y la estatua de los Diez Fundadores (diez figuras de piedra en ronda, con las manos juntas sobre una llama).
+- **Plaza de la fuente:** corazón de la aldea. Fuente con agua animada, bancos, faroles, tablero de pedidos, el **cofre de la aldea** (cofre de guardado, mazmorra-zona1.md §9) y la estatua de los Diez Fundadores (diez figuras de piedra en ronda, con las manos juntas sobre una llama). Los portales de vuelta (del jefe o del pergamino) dejan al jugador acá.
 - **Calle principal** este-oeste, empedrada; calles de tierra hacia las casas. Los caminos guían: empedrado = lugares importantes, tierra = casas, sendero de pasto pisado = secretos y atajos.
 - **Edificios** (detalle en §5): tu casa, la casa de Simón y Fermín (carpintería), la tienda de Rosa, la herrería de Bruno, la posada El Farol, la casa de Doña Inés, la de Clara (con tendedero) y dos casas de aldeanos.
 - **Huerta de Tomás:** zapallos, coles, maíz y un espantapájaros. Gallinas sueltas.
@@ -79,7 +79,7 @@ Esquema sin escala exacta (norte arriba).
 
 - Árboles grandes y tupidos, con claros. Sombra de copa en el piso (manchas que se mueven despacio).
 - **Senderos:** uno ancho y claro de la aldea a la boca de la mazmorra; varios angostos que serpentean hacia los secretos.
-- **El claro de entrenamiento:** troncos con marcas de espada y un muñeco de paja. Simón practica acá a la tarde. Funciona como la sala de pruebas actual, pero dentro del mundo. ❓
+- **El claro de entrenamiento:** troncos con marcas de espada y un muñeco de paja. Simón practica acá a la tarde. Funciona como la sala de pruebas actual, pero dentro del mundo; la sala de pruebas de desarrollo sigue en el Menú.
 - **El aserradero de Julián:** troncos apilados, caballete, aserrín.
 - **El árbol hueco:** se entra por una raíz grande.
 - **Círculo de hongos** en un claro chico. De noche, los hongos brillan.
@@ -87,14 +87,14 @@ Esquema sin escala exacta (norte arriba).
 - **Piedras rúnicas:** cinco piedras con un símbolo cada una, repartidas por el bosque.
 - **Flora:** helechos, hongos de colores, flores silvestres en los claros, troncos caídos con musgo, arbustos con bayas.
 - **Fauna sin combate:** ardillas, pájaros que se vuelan cuando pasás corriendo, un ciervo que aparece de mañana temprano en el claro grande.
-- **Sin enemigos.** El bosque es para mirar y explorar. ❓ (Alternativa: babas sueltas en el borde, de noche, para usar el combate sin bajar.)
+- **Sin enemigos.** El bosque es para mirar y explorar; el contraste con la mazmorra es parte de la gracia.
 
 ### 3.4 La boca de la mazmorra
 
 - Una abertura en el acantilado norte, con columnas de piedra talladas a medio enterrar, raíces que cuelgan y dos braseros.
 - La piedra de la boca, partida al medio desde la noche sin luz, con el mismo dibujo de la estatua de la plaza (diez figuras en ronda).
 - Escalones que bajan a la oscuridad, con una luz cálida al fondo: luminoso aunque sea una cueva.
-- Interactuar: el `ChoicePanel` actual (bajar desde el piso 1 o desde el último portal).
+- Interactuar: el `ChoicePanel` ofrece bajar al comienzo de cada zona ya alcanzada (piso 1, piso 6, piso 11…; mazmorra-zona1.md §9).
 
 ### 3.5 La colina de Don Elías y el prado
 
@@ -118,7 +118,7 @@ Doce personajes, cada uno con nombre, oficio, casa, rutina y algo que está haci
 | **Rosa** | tendera y herbolaria | abre, barre la vereda y acomoda frascos | atiende; 17 h, junta hierbas en el borde del bosque | en la posada |
 | **Bruno** | herrero | prende la fragua al amanecer, martilla | almuerza en el banco de la herrería; vuelve a la fragua | en la posada, canta |
 | **Tomás** | granjero | riega la huerta | cosecha, espanta gallinas | en su casa |
-| **Leo** | chico de 12, quiere ser aventurero | corre con el perro | pesca con Simón o te sigue un rato | en su casa (su mamá lo llama a las 20) |
+| **Leo** | chico de 14, quiere ser aventurero | corre con el perro | pesca con Simón o te sigue un rato | en su casa (su mamá lo llama a las 20) |
 | **Doña Inés** | vecina; te crio | da de comer a las gallinas | teje en el porche | en su casa |
 | **Clara** | lavandera y tejedora | lava ropa en el arroyo | cuelga ropa; teje en el telar | en la posada con Julián |
 | **Julián** | leñador | hacha en el bosque | lleva leña a la herrería y a la posada | en la posada |
@@ -129,7 +129,7 @@ Doce personajes, cada uno con nombre, oficio, casa, rutina y algo que está haci
 - **Haciendo cosas:** cada rutina tiene una animación de trabajo (martillar, regar, barrer, tejer, pescar, leer) y un objeto en la mano o al lado. Nadie se queda parado mirando la nada.
 - **Charlas espontáneas:** dos NPCs cerca se paran a charlar (globitos de "…", como ahora) y a veces se ve la frase.
 - **Frases según el momento:** cada NPC tiene frases de mañana, tarde, noche y por avance de la historia (por zona vencida).
-- **Lluvia:** no hay lluvia por ahora. ❓
+- **Lluvia:** no hay lluvia por ahora.
 
 ## 5. Edificios con identidad
 
@@ -170,14 +170,15 @@ Las paredes laterales se ven en 3/4 (un tile de costado), así la casa se lee co
 
 - **Carpintería de Fermín:** taller abierto con caballete, tablones y viruta.
 - **Casa de Clara:** tendedero con ropa que flamea y telar en el porche.
-- **Tu casa:** chica, con el baúl, la cama y un dibujo de dos chicos en la pared (Simón y vos).
+- **Tu casa:** chica, con el cofre de guardado, la cama y un dibujo de dos chicos en la pared (Simón y vos). Al morir, despertás acá.
 - **Cabaña de Ramiro:** sobre pilotes, en el muelle.
 
 ## 6. Recorridos y atajos
 
 - Aldea → boca de la mazmorra por el sendero ancho: unos 15 s.
 - **Atajo:** al vencer al jefe de la zona 1, Fermín arregla un **puente de troncos** que cruza el arroyo en el bosque y acorta el camino a 8 s.
-- El portal de la mazmorra (al volver) deja al jugador en la boca. Se puede usar la cama de casa como "volver a dormir" y ahorrar la caminata. ❓
+- **Volver de la mazmorra** por un portal (del jefe o del pergamino) deja al jugador en la plaza: ir caminando es salir de aventura; volver tiene que ser rápido. Volver a pie, por las escaleras de subida, deja en la boca de la mazmorra. No hace falta usar la cama como atajo.
+- El portal del pergamino queda abierto en la plaza para volver al mismo lugar de la mazmorra (mazmorra-zona1.md §9).
 
 ## 7. Secretos de la región
 
@@ -185,11 +186,11 @@ Cada secreto tiene una **pista visible** (una grieta, un sendero de pasto pisado
 
 | # | Secreto | Dónde | Qué hace falta | Premio |
 |---|---|---|---|---|
-| 1 | **Cueva tras la cascada** | noreste | **bombas** (zona 1): roca agrietada detrás del agua | cofre con un amuleto y un mural de diez figuras en ronda alrededor de una luz |
-| 2 | **El árbol hueco** | bosque oeste | nada; hay que ver la raíz por donde se entra | escondite de Simón y vos de chicos: dibujos, una caja con chucherías y 100 de oro |
+| 1 | **Cueva tras la cascada** | noreste | **bombas** (zona 1): roca agrietada detrás del agua | cofre con un amuleto y un mural de diez figuras en ronda alrededor de una luz, más una figura chica afuera de la ronda, de espaldas (historia.md §6) |
+| 2 | **El árbol hueco** | bosque oeste | nada; hay que ver la raíz por donde se entra | escondite de Simón y vos de chicos: una caja con chucherías, 100 de oro y dibujos de tiza (dos chicos, un lago, un pez enorme) con letra de nene: "S y {nombre} estuvieron acá. Algún día vamos a pescar al Viejo Bigotes." Momento lindo, sin diálogo |
 | 3 | **Las piedras rúnicas** | cinco por el bosque | tocarlas en el orden que dibuja la estatua de la plaza | se abre un **estanque escondido** con peces raros |
-| 4 | **La isla del lago** | lago | **gancho** (zona 2): poste en la isla | cofre con una nota de Alma, la mamá de Simón ("Para Simón, cuando aprenda a nadar") y una caña mejor |
-| 5 | **El pozo de la plaza** | aldea | **farol** (zona 3): el fondo está oscuro | túnel que baja hasta el piso 6 de la mazmorra (atajo) |
+| 4 | **La isla del lago** | lago | **gancho** (zona 2): poste en la isla | cofre con una nota de Alma, la mamá de Simón ("Para Simón, cuando aprenda a nadar") y una caña mejor. Al abrirlo salta la escena con Simón (historia.md §8, zona 2) |
+| 5 | **El pozo de la plaza** | aldea | **farol** (zona 3): el fondo está oscuro | túnel que baja a **la Cisterna**, un piso secreto (6 a 8 salas, su propio puzzle y un cofre grande). Su escalera lleva al piso 18, a mitad de la zona 4, y se abre desde abajo la primera vez que llegás al piso 18 por el camino normal: desde ahí es un atajo de verdad. Un tiro del túnel sigue bajando, más hondo de lo que se puede explorar (historia.md §10) |
 | 6 | **La bodega de Don Elías** | colina | **bombas**: pared agrietada al costado de la casa | vino viejo y una página del diario de Elías (historia) |
 | 7 | **El círculo de hongos** | bosque | ir de noche y quedarse quieto en el medio | una bendición que dura la próxima bajada |
 | 8 | **El estanque del ciervo** | bosque norte | **botas de salto** (zona futura): un escalón de roca | el pez legendario del bosque |
@@ -206,9 +207,9 @@ Cada secreto tiene una **pista visible** (una grieta, un sendero de pasto pisado
   - amanecer rosado, día neutro, atardecer naranja y noche azul violácea;
   - la noche **nunca baja del 55% de brillo**: tiene que ser linda, no oscura (pilar 5 del GDD);
   - de noche se prenden los faroles, las ventanas (texturas con emisión), la fragua y las luciérnagas;
-  - las sombras de los árboles se alargan al atardecer. ❓ Si cuesta, se saca.
+  - las sombras de los árboles se alargan al atardecer, solo si no baja los fps en el celu; si baja, se saca.
 - **Qué cambia:** rutinas de los NPCs, peces que se pueden pescar, el círculo de hongos, los sonidos (pájaros de día, grillos y ranas de noche) y la música (aldea de día, versión tranquila de noche).
-- **No hay castigo por la noche:** no te desmayás ni perdés nada por quedarte despierto. ❓
+- **No hay castigo por la noche:** no te desmayás ni perdés nada por quedarte despierto.
 - El largo de la noche se lee de `data/dia.json` y cambia con la historia (ver historia.md §6; no lo menciones a los testers).
 
 ## 9. Minijuego de pesca
@@ -222,8 +223,8 @@ Simple, de un solo botón (el de ataque, que en el agua dice "Pescar").
 5. **El pez sale** saltando del agua, con su nombre, tamaño y un "¡Nuevo!" si es la primera vez.
 
 - **Duración:** de 5 a 20 s por pez. Nunca más.
-- **Peces:** 12 en la zona (4 de orilla, 4 de lago, 2 de arroyo, 1 del estanque escondido y **el Viejo Bigotes**, el bagre legendario que solo pica de noche debajo del muelle).
-- **Uso:** se venden a Ramiro, entran en encargos y algunos se cocinan en la posada (Marga los hace comida que cura en la mazmorra). ❓
+- **Peces:** 12 en la zona (4 de orilla, 4 de lago, 2 de arroyo, 1 del estanque escondido y **el Viejo Bigotes**, el bagre legendario que solo pica de noche debajo del muelle). El Viejo Bigotes corta la línea siempre hasta después del final (misión 2 e historia.md §10).
+- **Uso:** se venden a Ramiro, entran en encargos y algunos se cocinan en la posada (Marga los hace comida que cura en la mazmorra).
 - **Cañas:** la de bambú (Simón te la regala), la de Ramiro (se compra) y la de la isla (secreto 4). Mejor caña = zona verde más grande.
 - **Registro de pesca** en el inventario, con los 12 peces y sus tamaños récord.
 - Valores (ventanas, velocidades y precios) en `data/pesca.json`.
@@ -247,8 +248,9 @@ Simple, de un solo botón (el de ataque, que en el agua dice "Pescar").
 
 **2. El Viejo Bigotes** (Ramiro, después de pescar 5 peces)
 - Ramiro cuenta que hace 30 años un bagre le cortó la línea y nunca más lo vio.
-- Hay que pescarlo de noche debajo del muelle, con la caña de Ramiro y una carnada de gelatina de baba (de la mazmorra).
-- **Premio:** la caña dorada y un lugar en la pared de la cabaña con tu pez.
+- Hay que engancharlo de noche debajo del muelle, con la caña de Ramiro y una carnada de gelatina de baba (de la mazmorra). Pica, pelea y corta la línea, como hace treinta años. Ramiro se ríe: "Treinta años y sigue invicto."
+- **Premio:** la caña dorada, por ser el primero en verlo en treinta años.
+- **Sacarlo** queda para después del final: en el final con perdón pica cuando pescás con Fermín (historia.md §10); en el otro, se puede intentar desde el modo "después del final". Recién ahí va a la pared de la cabaña. Así el deseo de Simón en la zona 9 ("podamos pescar al Viejo Bigotes") nunca queda viejo.
 
 **3. El fuelle de Bruno** (después del piso 3)
 - El fuelle de la fragua se rompió. Fermín lo puede arreglar, pero necesita cuero de murciélago (3, de la mazmorra) y una tabla de roble del aserradero de Julián.
@@ -282,4 +284,4 @@ El mundo tiene que seguir siendo chico. **Como máximo cuatro regiones más,** c
 | **La Montaña** | Z, sur: una pared de roca escalonada | **botas de salto** (zona 5) | monasterio y nieve; la historia de los Fundadores |
 | **Las Ruinas de la Ciudad** | por el lago, en bote | **aletas** (zona 4) + bote de Fermín | la ciudad de donde vinieron los Fundadores; cierre de historia |
 
-Cada región trae su propia mazmorra corta (3 pisos) o una entrada a una zona de la mazmorra grande. ❓
+Si cada región trae su propia mazmorra corta (3 pisos) o una entrada a una zona de la mazmorra grande queda para más adelante.

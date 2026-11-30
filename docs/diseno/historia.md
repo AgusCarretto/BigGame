@@ -48,17 +48,18 @@ Hace diecisiete años, en **la noche sin luz**, se apagaron a la vez todos los f
 ## 3. La verdad (lo que pasó de verdad)
 
 - **Los sellos son los Diez.** No se fueron a descansar: cada fundador bajó a un nivel de la cueva y se ató con un juramento a un sello. Trescientos años después siguen ahí, deformados por el tiempo y la oscuridad: son **los jefes** de cada zona. Atacan a cualquiera que se acerque, porque esa es la promesa: que no pase nadie.
-- **El primer sello** no tenía guardián: era la piedra de la boca, que guardaba Amparo, la menor del grupo, desde afuera.
+- **Los Diez eran once.** Amparo, la menor, era casi una nena, y nadie la contó: no está en la estatua de la plaza ni en la cuenta de la leyenda. Ella se ató al **primer sello**, la piedra de la boca, y lo guardaba desde afuera. Solo aparece en dos lugares: en la página arrancada (que nombra a los once) y en el mural de la cascada, como una figura chica fuera de la ronda (§6).
 - **La noche sin luz:**
   - La mamá del protagonista, Lucía, tenía un parto muy difícil. Alma, herbolaria y su mejor amiga, bajó a la cueva a buscar una raíz que crece en la oscuridad.
   - Ahí abajo, la voz del Devorador le ofreció salvar a su amiga si rompía la piedra. Alma la rompió.
   - El Devorador se la tragó (su cuerpo y su voz), la luz del valle se apagó una hora y Lucía murió igual, dando a luz.
 - **Quién lo sabe:** solo Fermín sabía que Alma bajó por Lucía. Se lo contó a Simón a los diez años y le hizo prometer que nunca te lo diría, "para que no cargue con eso". Simón cumplió. Es verdad que lo hizo por esa promesa, y también es verdad que le convenía.
 - **Amparo**, al romperse su sello, perdió la voz y quedó atada a la cueva como una sombra encapuchada. Intenta frenar al elegido, pero no puede hablar.
-- **El Devorador** necesita que caigan los diez sellos, y después que una mano de la Hondonada abra la Puerta del Fondo. No puede hacer nada de eso solo. La profecía es real y no miente: describe lo que va a pasar, no lo que conviene.
+- **El Devorador** necesita que caigan los once sellos (la piedra de la boca y los diez de abajo), y después que una mano de la Hondonada abra la Puerta del Fondo. No puede hacer nada de eso solo. La profecía es real y no miente: describe lo que va a pasar, no lo que conviene.
 - **El Libro de los Diez:** Don Elías tiene el único ejemplar, heredado de generaciones. Le falta una página desde siempre, o eso cree él.
   - La arrancó Simón a los doce años, cuando la voz se lo pidió.
-  - La página dice que los guardianes son los sellos, cómo se abre la Puerta del Fondo y **qué le hizo el Devorador a la ciudad de los Diez**: no quedó nadie.
+  - La página nombra a los once, dice que los guardianes son los sellos, dibuja la sala de la Puerta del Fondo y cómo se abre, y cuenta **qué le hizo el Devorador a la ciudad de los Diez**: no quedó nadie.
+  - La página es de hace trescientos años: no dice qué fue de Amparo después. Simón no sabe que la Encapuchada es ella.
   - Simón la leyó. Sabe lo que puede pasar.
 
 ## 4. Personajes
@@ -70,7 +71,7 @@ Hace diecisiete años, en **la noche sin luz**, se apagaron a la vez todos los f
 
 ### Simón
 - 18 años, mejor amigo desde siempre. Casi un hermano: cuando eran chicos, dormían en la casa del otro.
-- **Oficio:** aprendiz de cartógrafo y pescador. Dibuja mapas de todo: de la aldea, del bosque y de los primeros pisos de la mazmorra (bajó con Leo de chico, a escondidas, hasta la segunda sala).
+- **Oficio:** aprendiz de cartógrafo y pescador. Dibuja mapas de la aldea, del bosque y del lago. De la mazmorra solo conoce la entrada y la sala de las babas: bajó una vez con Leo, a los once, a escondidas, y no volvió a bajar.
 - **Cómo es:** gracioso, cálido, generoso, un poco payaso. Cuida a Leo como a un hermano menor. Tiene paciencia infinita para enseñar.
 - **Su herida:** su mamá desapareció cuando él tenía un año. No se acuerda de ella; solo le quedan tres cosas: su brújula, una frase ("lo que el lago se lleva, el lago lo devuelve") y que lo llamaba "pescadito" (según Fermín).
 - **Su rencor (nunca dicho):**
@@ -100,8 +101,8 @@ Hace diecisiete años, en **la noche sin luz**, se apagaron a la vez todos los f
 | **Fermín** | carpintero, papá de Simón | ternura; arregla cosas para vos; guarda el secreto de Alma y no sabe nada de lo demás |
 | **Doña Inés** | te crio | el hogar; te reta cuando volvés herido |
 | **Marta** | esposa de Elías, ya fallecida | las frases de Elías sobre el duelo |
-| **Rosa, Bruno, Leo, Clara, Julián, Tomás, Ramiro, Marga** | la aldea | la vida que se pone en juego; Leo admira al protagonista y a Simón |
-| **La Encapuchada (Amparo)** | la guardiana del primer sello, sin voz | pista falsa: aparece antes de cada jefe, levanta barreras y huye; parece la que despierta a los monstruos |
+| **Rosa, Bruno, Leo, Clara, Julián, Tomás, Ramiro, Marga** | la aldea | la vida que se pone en juego; Leo (14 años) admira al protagonista y a Simón |
+| **La Encapuchada (Amparo)** | la undécima de los Diez, la que no contaron; guardiana del primer sello, sin voz | pista falsa: aparece antes de cada jefe, levanta barreras y huye; parece la que despierta a los monstruos |
 | **El Devorador de Luz** | lo que está abajo | casi no se ve hasta el final: es una ausencia de luz con voces prestadas |
 
 ## 5. Los Diez y los sellos por zona
@@ -128,8 +129,8 @@ Cada jefe es un fundador. El jugador los conoce solo por el nombre de monstruo h
 ## 6. Pistas del mundo (no son de Simón)
 
 1. **Los ruidos de la noche.** Al empezar, de noche se oyen golpes lejanos desde la cueva; Clara lo comenta. Son los guardianes peleando contra lo que intenta subir. Al vencer al jefe de cada zona, los ruidos de **esa** zona se apagan, y la aldea lo vive como un alivio ("¡ni un ruido!"). Después de la zona 10 hay silencio total.
-2. **Las noches más largas.** Con cada sello roto, la noche dura 25 minutos más del juego (de 9 h a casi 13 h al final). Lo comenta Tomás como cosa del clima ("este año los días se acortan temprano"). Lo maneja `data/dia.json`.
-3. **El mural de la cascada** (secreto 1 de la región): diez figuras en ronda alrededor de una luz, con las manos juntas. Cada figura tiene un objeto que coincide con su jefe (el escudo de Osorio, la regadera de Hiedra…). Es imposible de leer así antes del final; después, se puede volver a mirarlo. ❓ ¿Demasiado? Se puede dejar solo para la segunda partida.
+2. **Las noches más largas.** Con cada sello roto, la noche dura 24 minutos más del juego: 10 sellos × 24 min = 4 h, así que pasa de 9 h a 13 h al final. Lo comenta Tomás como cosa del clima ("este año los días se acortan temprano"). Lo maneja `data/dia.json`.
+3. **El mural de la cascada** (secreto 1 de la región): diez figuras en ronda alrededor de una luz, con las manos juntas. Cada figura tiene un objeto que coincide con su jefe (el escudo de Osorio, la regadera de Hiedra…). Afuera de la ronda hay una figura chica, de espaldas, mirando hacia afuera: Amparo. Es imposible de leer así antes del final; después, se puede volver a mirarlo. Se deja en la primera partida (decidido el 2026-11-30): si alguien une las figuras con los jefes, descubre lo de los fundadores, no lo de Simón.
 
 ## 7. Las frases de Don Elías, en orden
 
@@ -161,13 +162,14 @@ Uno o dos por zona. Ninguno deja ver el rencor: son lindos porque, en ese moment
 | 1 | Te regala la brújula de su mamá en la boca de la mazmorra ("Nunca la usé. Me da miedo perderme sin ella. Llevala vos"). |
 | 1 | Te enseña a pescar en el muelle y te cuenta que su mamá le decía "pescadito". |
 | 2 | Las marcas de tiza: encuentran juntos el estanque que buscaba de chico. Se ríe de su letra de nene. |
+| 2 | **La nota de Alma** (secreto 4, se abre con el gancho). La escena salta apenas abrís el cofre de la isla, a cualquier hora: Simón te vio cruzar desde el muelle y llega nadando. Lee la nota ("Para Simón, cuando aprenda a nadar") sentado bajo el sauce. Llora. Vos elegís abrazarlo o quedarte al lado. Después, mirando el agua: "Lo que el lago se lleva, el lago lo devuelve. Tenía razón." |
 | 3 | Te dibuja un mapa de la aldea "para que no te pierdas volviendo", con un dibujito tuyo en tu casa. |
 | 4 | Le enseña a nadar a Leo en la orilla; Leo se hunde, Simón se tira vestido. |
 | 5 | **La Vuelta de la Luz:** tu cumpleaños. Simón organiza todo: cuelga los faroles, convence a Marga de hacer la torta (sale torcida) y da el discurso, que es un desastre gracioso. Es el que más se ríe. |
 | 6 | Volvés muy herido: Simón te lleva a lo de Inés y se queda toda la noche. Inés lo reta a él también. |
-| 7 | En la isla (secreto 4), lee la nota de su mamá. Llora. Vos elegís abrazarlo o quedarte al lado. |
+| 7 | **Estrellas fugaces.** Simón te despierta tirando piedritas a la ventana, como el día 1, y te lleva al muelle con Leo. Se tiran en las tablas a mirar el cielo. Simón inventa constelaciones: "Esa es el Viejo Bigotes. Esa es Leo roncando. Esa sos vos esquivando para el mismo lado." Leo se duerme primero; Simón, después. Vos elegís taparlos con tu abrigo o quedarte mirando. |
 | 8 | Fermín se lastima en el taller; Simón termina el bote del papá para que Fermín lo vea en el agua. |
-| 9 | La noche antes de la última bajada, en el muelle: "Ojalá que cuando esto termine podamos pescar al Viejo Bigotes. Vos y yo." (Es un deseo, no una promesa: Simón no promete lo que sabe que no va a cumplir.) |
+| 9 | La noche antes de la última bajada, en el muelle: "Ojalá que cuando esto termine podamos pescar al Viejo Bigotes. Vos y yo." (Es un deseo, no una promesa: Simón no promete lo que sabe que no va a cumplir. El Viejo Bigotes no se puede sacar hasta después del final, ver mundo.md §10.) |
 
 ## 9. El rencor: cómo se esconde y cómo se relee
 
@@ -178,7 +180,9 @@ Uno o dos por zona. Ninguno deja ver el rencor: son lindos porque, en ese moment
 | "Si es para retarte, digo que fue mi culpa. Como siempre." (§11.2) | chiste de amigo | toda la vida cargó con lo tuyo |
 | La brújula: "Siempre señala lo importante" (§11.4) | regalo tierno | señalaba los sellos; y era lo único que le quedaba de su mamá |
 | "Tenía tanto miedo de que no volvieras" (§11.11) | cariño | te necesitaba vivo; y además te quiere: las dos cosas |
-| El brindis "¡Por {nombre}, que bajó donde nadie baja!" (§11.11) | orgullo | el pueblo te celebra otra vez, y él es el que levanta el vaso |
+| El brindis "¡Por {nombre}, que bajó y volvió!" (§11.11) | orgullo | el pueblo te celebra otra vez, y él es el que levanta el vaso; su mamá bajó y no volvió |
+| "Lo que el lago se lleva, el lago lo devuelve. Tenía razón." (§8, zona 2) | la nota que apareció en la isla | ya creía que su mamá iba a volver |
+| "Esa sos vos esquivando para el mismo lado." (§8, zona 7) | una broma | en la pelea final te espera de ese lado |
 | La Vuelta de la Luz (zona 5) | tu cumpleaños, el momento más lindo | organizó durante años la fiesta del día en que perdió a su mamá |
 | Nunca te llama "elegido" | cercanía | nunca pudo decirlo |
 
@@ -191,8 +195,16 @@ Revisé cada escena anterior al giro con las dos pruebas del §1:
 - **Pesca (§11.7):** habla de su mamá con ternura, sin fecha ni relación con la noche sin luz. Sin rencor.
 - **La Encapuchada (§11.8):** especula como cualquiera. Sin rencor.
 - **Nota y fiesta (§11.9, 11.11):** ánimo, festejo y miedo a perderte. Sin rencor.
-- **Momentos lindos (§8):** cambié el de la zona 9 (era una promesa; ahora es un deseo) y el de la zona 5 (ahora es la Vuelta de la Luz, que solo pesa después).
+- **Momentos lindos (§8):** cambié el de la zona 9 (era una promesa; ahora es un deseo) y el de la zona 5 (ahora es la Vuelta de la Luz, que solo pesa después). La nota de Alma pasó a la zona 2 (salta al encontrarla) y la zona 7 tiene las estrellas fugaces: ninguna de las dos tiene a nadie celebrándote.
 - **Frases de Elías (§7):** la 6 ya no usa el dicho del lago; la 9 y la 10 tocan el rencor solo en su lectura posterior.
+
+**Revisión de "Simón nunca miente" (2026-11-30).** Cosas que lo hacían mentir sin querer, ya corregidas:
+- El dibujo "S y {nombre} estuvieron acá" estaba en una sala secreta del piso 1, más allá de "la segunda sala" que Simón dice conocer. Ahora está en el árbol hueco (mundo.md §7, secreto 2), su escondite de chicos.
+- El dibujo en tiza de la entrada del piso 1 es de Simón y Leo (una "S" y una "L"), no de Simón y vos.
+- Simón dibujaba "los primeros pisos" de la mazmorra: ahora solo conoce la entrada y la sala de las babas (§4).
+- En la pelea final, la sala la conoce por la página arrancada, no por sus mapas (§10).
+- El brindis decía "que bajó donde nadie baja", y Simón y Leo habían bajado. Ahora es "que bajó y volvió".
+- El Viejo Bigotes se podía pescar antes del deseo de la zona 9. Ahora corta la línea hasta después del final.
 
 Regla para escribir lo que falta: Simón puede hablar de su mamá con cariño, pero **nunca** en la misma escena en que alguien te celebra.
 
@@ -201,10 +213,11 @@ Regla para escribir lo que falta: Simón puede hablar de su mamá con cariño, p
 ### El giro (zona 10, al vencer a El Primero)
 
 1. El Primero, al morir, dice: "Elegido… mirá… quién está detrás tuyo."
-2. El jugador se da vuelta. Es Simón. Bajó por el túnel del pozo de la plaza (el atajo del secreto 5, que el jugador ya conoce y que sigue mucho más abajo de lo que se puede explorar). Tiene la página arrancada en la mano.
+2. El jugador se da vuelta. Es Simón. Bajó por el túnel del pozo de la plaza: el jugador lo conoce hasta la Cisterna (secreto 5), pero un tiro sigue bajando, más hondo de lo que se puede explorar. Es la primera vez que Simón baja por ahí. Tiene la página arrancada en la mano.
 3. Simón no cambia de cara ni de voz. Habla igual que siempre, tranquilo:
    - "No te mentí nunca. Ni una vez. Fijate."
    - "Los jefes eran los sellos. Estaba en esta página. La arranqué yo, a los doce."
+   - "Los rompiste vos. Yo solo no te dije."
    - "Mi mamá bajó la noche que naciste. Bajó por la tuya. No volvió."
    - "A la mañana, el pueblo festejaba que había nacido el elegido. Diecisiete años festejando. A ella le pusieron una piedra sin nombre."
    - "Sé lo que hay ahí abajo. Lo leí. Sé lo que le hizo a la ciudad de los Diez. Lo hago igual."
@@ -223,7 +236,7 @@ Simón pelea con lo que sabe de vos. No es más fuerte que el jugador, es más *
    - Si esquivás dos veces seguidas para el mismo lado, te espera ahí.
    - Si mantenés apretado el ataque, se aleja justo fuera del alcance.
    - "Siempre esquivás para el mismo lado. Desde los ocho." / "El tercero lo tirás largo. Siempre."
-2. **"Conozco el lugar."** La sala tiene palancas y placas que él dibujó en sus mapas:
+2. **"Conozco el lugar."** La sala tiene palancas y placas que estaban dibujadas en la página arrancada; Simón la estudió seis años:
    - cierra rejas que parten la sala y apaga braseros;
    - tira bombas ("Rosa también me vende a mí");
    - te engancha con la línea de pescar y te arrastra hacia él.
@@ -238,23 +251,38 @@ Simón pelea con lo que sabe de vos. No es más fuerte que el jugador, es más *
 
 Sube el Devorador de Luz: una ausencia con forma, que habla con las voces de todo lo que se tragó (Alma, gente de la ciudad de los Diez). Pelea final. Simón no ayuda ni estorba: mira desde el piso. Al final, el Devorador queda empujado contra la puerta, que no se puede cerrar sin un guardián.
 
+### La culpa del protagonista
+
+El giro tiene dos culpas, no una. Simón sabía y calló; el protagonista no sabía y rompió los diez sellos con su espada: mató a diez personas que cumplían su promesa. El eje del final es ese: **vos lo hiciste sin saber, él sabiendo.** Ninguno de los dos queda limpio.
+
+- En el giro, Simón lo dice sin crueldad, porque es verdad: "Los rompiste vos. Yo solo no te dije."
+- Antes de elegir, alrededor de la Puerta del Fondo hay diez marcas apagadas, una por cada jefe. Al acercarse, se oyen una por una las últimas frases de los jefes (§5), bajito. No acusan: es lo último que dijeron.
+- Los dos finales tratan esa culpa (abajo), y en los dos el protagonista hace algo por los once.
+
 ### El final (con elección)
 
 La tablilla de Ciro lo decía: "quien abra la puerta será quien la guarde". Simón la abrió. El jugador elige:
 
 - **Perdonarlo** (redención):
+  - El protagonista: "Los rompimos entre los dos."
   - Simón: "No me lo merezco." Pausa. "Me quedo yo. Y no porque lo diga la tablilla: porque quiero."
   - Entra por su propia voluntad, y la puerta se cierra con él como guardián, como hicieron los Diez.
   - **Epílogo:** las noches vuelven a acortarse. De noche, en la aldea, se oyen otra vez golpes lejanos desde la cueva. Elías sonríe: "Ahora sé qué eran los ruidos."
   - Por pedido del protagonista, la piedra del cementerio tiene nombre: *Alma*. La fiesta de la Vuelta de la Luz pasa a ser también la de ella.
-  - Pescás con Fermín en el muelle, con la brújula.
+  - Pescás con Fermín en el muelle, con la brújula. Pica el Viejo Bigotes.
 - **No perdonarlo:**
+  - El protagonista no dice nada.
   - Simón: "Está bien. Me lo gané."
   - La puerta lo arrastra adentro contra su voluntad y el sello se cierra sobre él: es un prisionero, no un guardián.
   - **Epílogo:** la oscuridad queda contenida, pero las noches siguen largas. De la cueva no sale ningún ruido.
   - Elías: "Una promesa que no se elige no es una promesa. Es una celda."
   - La piedra de Alma sigue sin nombre. Fermín mira el lago todas las tardes.
-- El modo "después del final" del GDD sale de cualquiera de los dos. Con el sello del final sin perdón, las noches largas lo hacen un poco más difícil. ❓
+- **En los dos finales:**
+  - Al cerrarse la puerta, la Encapuchada recupera la voz un momento: "Éramos once. A mí no me contaron." Y se deshace.
+  - Elías lee la página arrancada y encuentra once nombres: "Siempre contamos diez." Después abre el Libro y encuentra sus doce frases (§7).
+  - Por pedido del protagonista, la estatua de la plaza tiene los once nombres; a Amparo le agregan una figura chica, afuera de la ronda, como en el mural.
+  - **Las salas de los diez jefes quedan con un farol prendido**, que el protagonista bajó a dejar. Elías: "Yo te mandé a bajar. Esto lo cargamos los dos." En el final con perdón lo dice abrazándolo; en el otro, mirando la estatua.
+- El modo "después del final" del GDD sale de cualquiera de los dos. Las noches largas del final sin perdón son solo ambiente: la dificultad no cambia (decidido el 2026-11-30).
 
 ### Lanzamiento con las zonas 1 a 3
 
@@ -294,7 +322,7 @@ Formato: **Quién:** texto. `{nombre}` es el nombre del jugador; `{o/a}` marca l
 ### 11.4 La brújula (boca de la mazmorra, primera bajada)
 
 > **Simón:** Bueno. Acá es.
-> **Simón:** Yo bajé hasta la segunda sala con Leo una vez. Tenía once. Salí corriendo cuando vi una baba. Leo no, Leo le tiró una piedra.
+> **Simón:** Yo bajé hasta la segunda sala con Leo una vez. Yo tenía once y él siete. Salí corriendo cuando vi una baba. Leo no, Leo le tiró una piedra.
 > **Simón:** Tomá. *(te da la brújula)* Era de mi mamá. Papá dice que nunca se perdía con ella.
 > **Simón:** Yo nunca la usé. Me da miedo perderme aunque la tenga. Llevala vos: si la aguja señala algo, andá para ahí. Siempre señala lo importante.
 > **Simón:** Y volvé, eh. Que me debés una pesca.
@@ -348,6 +376,6 @@ Al morir:
 
 > *(Fiesta. Bruno canta mal. Leo imita al Rey Esqueleto con una olla en la cabeza.)*
 > **Clara:** ¿Escuchan? Ni un ruido de la cueva. ¡Por fin una noche tranquila!
-> **Simón:** *(levantando el vaso)* ¡Por {nombre}, que bajó donde nadie baja!
+> **Simón:** *(levantando el vaso)* ¡Por {nombre}, que bajó y volvió!
 > **Simón:** *(más tarde, afuera, bajito)* Tenía tanto miedo de que no volvieras. No le digas a nadie.
 > **Elías** (al día siguiente, en el cementerio, durante "La flor de luna"): Marta roncaba como un oso, ¿sabés? El día que dejó de roncar aprendí lo que vale un ruido en la noche.

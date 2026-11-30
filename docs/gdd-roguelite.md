@@ -1,31 +1,36 @@
-# Documento de diseño — Roguelite de aldea y mazmorra
+# Documento de diseño — Acción y aventura de aldea y mazmorra
+
+> Actualizado el 2026-11-30: ya no es un roguelite (§2, §4, §5 y §6). El detalle del mundo, la mazmorra de la zona 1 y la historia está en [diseno/](diseno/); donde choquen con este documento, mandan ellos.
 
 Título provisorio: **Underlight** (alternativas: *Sealbound*, *Lumen Hollow*, *The Last Lantern*, *Emberdeep*). Verificar que no exista otro juego con el mismo nombre en Play Store.
 Idioma del juego: inglés primero, español después (traducciones preparadas desde el día 1).
-Arte: ecosistema **LPC (Liberated Pixel Cup)**, gratis, con créditos obligatorios (CC-BY-SA, OGA-BY, CC-BY, CC0; nada solo GPL). Personajes por capas con el generador LPC. Motor: Godot 4, en horizontal, para celular.
+Arte: ecosistema **LPC (Liberated Pixel Cup)**, con créditos obligatorios. Solo CC0, OGA-BY o packs comerciales verificados (CLAUDE.md, "Arte, créditos y licencias"); CC-BY, CC-BY-SA y GPL quedan afuera. Personajes por capas con el generador LPC. Motor: Godot 4, en horizontal, para celular.
 
 ---
 
-**Género:** RPG de acción y aventura en la línea de FATE, con mazmorras generadas y elementos de roguelite.
+**Género:** RPG de acción y aventura en la línea de FATE, con bajadas a una mazmorra de pisos hechos a mano (estilo Zelda). No es un roguelite: lo resuelto queda resuelto, y los pisos se pueden repetir para farmear.
 
 ## 1. La idea en una línea
 Un chico de la profecía baja piso por piso a una mazmorra bajo su aldea para volver a sellar a un monstruo legendario. Entre bajada y bajada vuelve a la aldea a mejorar su equipo, cumplir encargos y descubrir la historia.
 
 ## 2. Pilares (lo que nunca se negocia)
 1. **Combate que se siente bien en el celu:** joystick, botón de ataque con apuntado automático, esquivar y un botón de objeto. Cada golpe lo das vos.
-2. **"¿Sigo bajando o vuelvo?":** cada bajada es una apuesta. Seguir da más botín; morir te hace perder lo que llevás encima.
+2. **"¿Sigo bajando o vuelvo?":** cada bajada es una apuesta. Seguir da más botín y bendiciones; morir te devuelve a la aldea sin el botín de la bolsa y con menos oro. Lo que está en los cofres de guardado y el equipo puesto nunca se pierden, y lo resuelto en la mazmorra queda resuelto.
 3. **La aldea crece con vos:** cada vuelta trae algo nuevo (un NPC, una mejora, un pedazo de historia).
 4. **Explorar paga:** cada piso tiene secretos, paredes para volar y alguna sorpresa rara.
-5. **Luminoso:** aunque sea una mazmorra, nunca es oscuro ni deprimente. Luces cálidas, colores vivos.
+5. **Luminoso:** aunque sea una mazmorra, nunca es oscuro ni deprimente. Luces cálidas, colores vivos. En la mazmorra, ambiente ámbar, braseros y antorchas en cada sala (diseno/mazmorra-zona1.md, "Luz").
 
-## 3. Historia (borrador para pulir)
-- **La aldea:** *Lumen Hollow*, construida sobre la entrada de una caverna. Hace 300 años, los fundadores sellaron ahí abajo al **Devorador de Luz** (*The Hollow King*, nombre a definir), un monstruo que se alimenta de la luz del mundo.
-- **El sello:** 10 **Piedras Selladoras**, una en el corazón de cada zona de la caverna, mantienen al monstruo dormido. Cada piedra tiene un **guardián**.
-- **La crisis:** las piedras empezaron a apagarse. Algo corrompió a los guardianes, y del fondo suben criaturas que antes no existían. La luz de la aldea se debilita (se ve: los faroles parpadean más con cada zona que falta).
-- **El protagonista:** un chico o chica de la aldea (el jugador elige y le pone nombre; por defecto, Kay), nacido la noche en que la primera piedra se apagó, como dice la profecía. El anciano lo sabe desde siempre y lo prepara.
-- **El misterio:** una figura encapuchada aparece cada tanto en la caverna, siempre un paso adelante, rompiendo sellos. ¿Quién es y por qué lo hace? (Ideas para el final: un fundador que nunca murió, un aldeano que todos creen desaparecido, o alguien cercano al protagonista.)
-- **Cómo se cuenta:** diálogos cortos con retrato (a armar a partir de los personajes LPC), notas escondidas en la caverna y cambios visibles en la aldea. Nada de cinemáticas largas: en el celu la gente quiere jugar.
-- **Final:** en el piso 50, el Devorador de Luz. Al vencerlo, la aldea se ilumina por completo y se abre un modo "después del final" (pisos infinitos o dificultad mayor).
+## 3. Historia
+
+La historia completa, con el giro final, está en [diseno/historia.md](diseno/historia.md) (documento interno: no se muestra a testers). Lo que sigue es solo lo que sabe el jugador al empezar.
+
+- **La aldea:** la Hondonada (*Lumen Hollow*), construida sobre la entrada de una caverna. Hace 300 años, diez viajeros, los Diez, encerraron ahí abajo con sellos al **Devorador de Luz**, algo que se come la luz y las voces.
+- **La profecía:** "Cuando se rompa el primer sello, va a nacer un elegido que va a salvar al mundo."
+- **La noche sin luz:** hace diecisiete años se apagó toda luz del valle durante una hora, la piedra de la boca de la mazmorra amaneció partida y nació el protagonista. Desde entonces suben bichos de la cueva.
+- **El protagonista:** chico o chica de 17 años (el jugador elige y le pone nombre; por defecto, Kay). Don Elías, el sabio que guarda el Libro de los Diez, lo prepara para bajar. Su mejor amigo, Simón, lo acompaña en la aldea.
+- **El misterio:** una figura encapuchada aparece en la caverna antes de cada jefe, cierra rejas y huye.
+- **Cómo se cuenta:** diálogos cortos con retrato, notas escondidas, frases de los aldeanos y cambios visibles en la aldea. Nada de cinemáticas largas: en el celu la gente quiere jugar.
+- **Final:** en el piso 50, el Devorador de Luz, con una elección. Después se abre un modo "después del final" (pisos infinitos o dificultad mayor).
 
 ## 4. Estructura del mundo
 
@@ -34,12 +39,16 @@ Un chico de la profecía baja piso por piso a una mazmorra bajo su aldea para vo
 - **Cada piso termina con un enemigo élite** (más fuerte, con un ataque especial y buen botín).
 - **Cada 5 pisos, un jefe grande:** el guardián de la Piedra Selladora de esa zona. 10 jefes + el Devorador de Luz.
   - *Por qué no un jefe por piso:* 50 jefes es una montaña de trabajo, y si todo es jefe, nada se siente especial. El élite de cada piso da el pico de tensión; el jefe de zona, el evento.
-- **Portal:** vencer al jefe de una zona activa un portal de ida y vuelta a la aldea. Después podés empezar cualquier bajada desde el último portal activado.
-- **Pisos:** mapas de salas conectadas (estilo mazmorra de Zelda), generados con plantillas a mano + variación al azar. Incluyen:
-  - salas de combate con oleadas, de tesoro, de descanso (fuente que cura) y tienda ambulante (rara);
-  - paredes agrietadas (bombas), puzzles cortos (bloques, interruptores, orbes) y salas secretas;
-  - easter eggs raros: un NPC perdido, un cofre burlón, una sala de otro juego, mensajes del encapuchado.
-- **Bajar al siguiente piso:** escalera que aparece al limpiar la sala del élite. En ese momento, la decisión: **bajar** o **volver a la aldea con lo juntado**. Volver solo se puede desde el portal o con un objeto de regreso (pergamino, caro y escaso).
+- **Portal del jefe:** vencer al jefe de una zona abre un portal a la aldea y deja alcanzada la zona siguiente.
+- **Por dónde se baja:** desde la boca de la mazmorra, directo al comienzo de cada zona ya alcanzada (piso 1, 6, 11…). Los pisos intermedios se recorren caminando desde ahí.
+- **Pisos:** mapas de 10 a 12 salas conectadas (estilo mazmorra de Zelda), hechos a mano con plantillas y con orden fijo, para que los puzzles, las llaves y los secretos estén pensados. Los pisos 2 y 4 de cada zona son más de pelea que de puzzle. Incluyen:
+  - salas de combate con oleadas, de tesoro y de descanso (fuente que cura, altar de bendiciones y escalera);
+  - paredes agrietadas (bombas), puzzles cortos (palancas, placas, bloques, antorchas, caminos de luz) y salas secretas;
+  - easter eggs: uno por piso (detalle de la zona 1 en diseno/mazmorra-zona1.md).
+- **Lo resuelto queda resuelto:** puzzles, puertas, cerrojos y atajos, para siempre. Cada vez que entrás a un piso reaparecen los enemigos y se sortea de nuevo el botín chico, así cualquier piso se puede repetir para farmear.
+- **Bajar al siguiente piso:** la escalera de la sala de descanso, después del élite. Solo baja.
+- **Volver a la aldea:** a pie, por la **escalera de subida** que tiene la entrada de cada piso (lleva al piso de arriba; desde el piso 1, a la aldea): gratis pero lento. O por el portal del jefe, o con el **pergamino de regreso** (se vende en lo de Rosa), que es la forma cómoda. El pergamino se usa en cualquier lugar salvo en pelea o en la sala del jefe, y abre un portal que queda abierto en la plaza para volver al mismo lugar, hasta que lo cruces de vuelta o uses otro pergamino.
+- Reglas completas: diseno/mazmorra-zona1.md §9.
 
 ### Las 10 zonas (arte LPC; el detalle sale del inventario en docs/arte-inventario.md)
 | # | Zona | Idea |
@@ -62,18 +71,20 @@ Un chico de la profecía baja piso por piso a una mazmorra bajo su aldea para vo
 - **Actualizaciones:** 1 zona nueva cada tanto. Además de repartir el trabajo, cada actualización es una excusa para que los jugadores vuelvan (y para avisar en el Discord del bot).
 
 ## 5. Bucle principal
-1. En la aldea: comprar, mejorar, aceptar encargos, descansar.
-2. Bajar desde el último portal.
-3. Explorar el piso: pelear, juntar botín, buscar secretos. Al limpiar cada piso, elegir: bajar o volver.
-4. Volver con todo (si saliste por portal o pergamino) o morir y perder lo de la bajada.
-5. Repetir, cada vez más fuerte y más abajo.
+1. En la aldea: comprar, mejorar, aceptar encargos, guardar en los cofres, descansar.
+2. Bajar al comienzo de una zona alcanzada, o cruzar el portal del pergamino que quedó abierto.
+3. Explorar el piso: pelear, resolver puzzles, juntar botín, buscar secretos. En cada descanso, elegir: seguir bajando o volver (con un pergamino, o a pie por las escaleras de subida).
+4. Volver con todo (a pie, por el portal del jefe o con el pergamino) o morir: volvés a la aldea sin el botín de la bolsa y con menos oro.
+5. Repetir, cada vez más fuerte y más abajo. Los pisos ya resueltos sirven para farmear.
 
 ## 6. Muerte y revivir
-- **Si morís:**
-  - Perdés **todo el botín de la bajada** (objetos y materiales que llevabas encima y no guardaste).
-  - Perdés **una parte del oro** que llevabas (por ejemplo, 50%).
-  - **Conservás** lo permanente: nivel, equipo puesto, mejoras de la herrería, portales activados, lo guardado en el baúl de tu casa.
-- **Revivir:** al morir, una vez por bajada, podés **pagar una suma grande de oro** para levantarte con **25% de la barra de vida**. El costo sube con la profundidad. Es una decisión dolorosa, que es lo que la hace buena.
+- **Si morís, volvés a la aldea** (despertás en tu casa):
+  - Perdés **todo el botín de la bolsa** (objetos y materiales que llevabas encima).
+  - Perdés **un porcentaje del oro** que llevás encima (el valor va en `data/economia.json`).
+  - Perdés las bendiciones de la bajada.
+  - **Conservás** el equipo puesto, el nivel, las mejoras de la herrería, las zonas alcanzadas, todo lo resuelto en la mazmorra y lo guardado en los cofres.
+- **Cofres de guardado:** uno en tu casa y otro en la plaza de la aldea. Lo que está ahí (objetos, materiales y oro) nunca se pierde.
+- **Revivir ahí mismo:** al morir, una vez por bajada, podés **pagar mucho oro** para levantarte en el lugar con **25% de la barra de vida**, sin perder nada. El costo crece con la profundidad. Es una decisión dolorosa, que es lo que la hace buena.
 - **Vida:** barra de vida (no corazones), con buen diseño. Número visible al tocarla.
 
 ## 7. Combate y controles
@@ -107,7 +118,7 @@ Un chico de la profecía baja piso por piso a una mazmorra bajo su aldea para vo
 - **Equipo, 3 ranuras:** **Arma**, **Armadura** y **Amuleto**. Cada pieza tiene rareza (Común, Rara, Épica, Legendaria) y nivel de mejora (+0 a +10). El amuleto es donde viven los efectos especiales (más oro, revivir más barato, explotar al morir...).
 - **Herrería (mejora segura):** sube el nivel de la pieza con oro + materiales de monstruos. A +5 y +10, la pieza gana un efecto especial (por ejemplo, shurikens que queman).
 - **Hechicero (mejora con suerte):** encanta arma, armadura o amuleto pagando oro: un elemento (fuego, hielo, rayo) o un bonus (+daño, +crítico, +vida). Se puede volver a encantar para buscar un resultado mejor; cada intento cuesta más. Es el gran destino del oro durante todo el juego.
-- **Inventario:** mochila limitada en la caverna (ampliable) y **baúl** ilimitado en tu casa. Lo que está en el baúl nunca se pierde.
+- **Inventario:** bolsa limitada en la caverna (ampliable) y dos **cofres de guardado** ilimitados, compartidos: uno en tu casa y otro en la plaza. Lo que está en un cofre nunca se pierde.
 - **Objetos de explorar:** una vez encontrados, son tuyos para siempre.
 
 ### Temporal (bajada)
@@ -118,13 +129,14 @@ Un chico de la profecía baja piso por piso a una mazmorra bajo su aldea para vo
 ## 9. La aldea
 | Lugar | Qué hace |
 |---|---|
-| Tu casa | Descansar (vida completa), guardar partida, baúl, más adelante decorarla |
+| Tu casa | Descansar (vida completa), guardar partida, cofre de guardado, más adelante decorarla. Al morir, despertás acá |
+| Plaza | Cofre de la aldea (el mismo contenido que el de tu casa); ahí llegan los portales de vuelta |
 | Tienda | Pociones, bombas, pergaminos de regreso; stock que rota |
 | Herrería | Mejorar equipo (+1 a +10); más adelante, forjar piezas nuevas con materiales de jefes |
 | Casa del hechicero | Encantar equipo con oro (elementos y bonus, se puede volver a encantar) |
 | Casa del anciano | Historia, profecía y **encargos** |
 | Tablero de pedidos | Encargos de otros aldeanos (aparecen a medida que avanzás) |
-| Entrada de la caverna | Elegir desde qué portal bajar |
+| Entrada de la caverna | Elegir desde el comienzo de qué zona bajar |
 
 **Encargos del anciano y la aldea** (te pagan oro, materiales o equipo):
 - De botín: "Traeme 10 gelatinas de baba".
@@ -141,7 +153,7 @@ Un chico de la profecía baja piso por piso a una mazmorra bajo su aldea para vo
 - **Apariencias (cosméticos):** cada prenda, peinado o accesorio LPC puede ser una apariencia desbloqueable o paga, sin dibujar nada nuevo.
 - Las apariencias nunca cambian las estadísticas.
 - **Créditos:** cada capa usada tiene autor y licencia en el CREDITS.csv del generador; el juego muestra todos los créditos.
-- **Monstruos y tiles:** pueden ser CC-BY-SA si no hay alternativa, con la licencia registrada pieza por pieza para poder reemplazarlas (por ejemplo, para iOS).
+- **Monstruos y tiles:** CC0, OGA-BY o packs comerciales verificados, con la licencia registrada pieza por pieza (`docs/arte-licencias.csv`). CC-BY-SA ya no se usa.
 
 ## 10b. Economía
 - **Oro:** se gana en la caverna y en los encargos; se gasta en tienda, herrería y revivir.
@@ -178,8 +190,8 @@ Un chico de la profecía baja piso por piso a una mazmorra bajo su aldea para vo
 Como con Pozo Profundo: web para probar rápido, testers con la familia y la comunidad del bot, y métricas desde el principio.
 
 ## 13. Preguntas abiertas
-- Nombre definitivo del juego, de la aldea y del monstruo.
-- Música y sonido: falta elegir (OpenGameArt CC0, como en Pozo Profundo).
+- Nombre definitivo del juego. (La aldea es la Hondonada y el monstruo, el Devorador de Luz.)
+- Música: la de la aldea y la mazmorra es propia (`tools/arte/musica.js`); falta decidir si se compra o encarga la de los jefes y el giro.
 - ¿Mascota que acompaña (en FATE era clave)? Podría pelear, llevar objetos o vender botín.
-- Identidad del encapuchado.
+- ~~Identidad del encapuchado.~~ Resuelta en diseno/historia.md.
 - Tamaño de los personajes en pantalla (zoom de la cámara). La resolución base ya está fijada (§11).

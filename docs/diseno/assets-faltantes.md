@@ -176,7 +176,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Prólogo (texto sobre negro) | CÓDIGO | solo letra, con fundidos |
 | Brújula de Alma, nota de Simón, página arrancada, tablilla | CÓDIGO | iconos y una vista grande para leer |
 | Escenas de los momentos lindos | CÓDIGO | con los personajes y emociones del GEN (ya hay caras `happy`, `sad`, `shock`) |
-| Ilustraciones de la leyenda (3 o 4 cuadros) | ENCARGAR | opcional; le darían mucho peso al prólogo y al giro ❓ |
+| Ilustraciones de la leyenda (3 o 4 cuadros) | ENCARGAR | opcional; si hay plata, primero el prólogo y el giro, donde más rinden |
 | Guardianes de las zonas 2 a 10 | COMPRAR / ENCARGAR | no hay jefes grandes CC0/OGA-BY. Buscar packs de jefes en estilo LPC; lo que no exista, ENCARGAR. Los de las zonas 2 y 3 (lanzamiento) van primero |
 | Simón como jefe (pelea antes del Devorador) | EN JUEGO + CÓDIGO | su paper doll del GEN con espada; la sombra que lo envuelve en la fase 3, CÓDIGO (shader) |
 | El Devorador de Luz | CÓDIGO + ENCARGAR | la "ausencia de luz" puede ser shader; si tiene cuerpo, ENCARGAR |

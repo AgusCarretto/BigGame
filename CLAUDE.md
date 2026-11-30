@@ -1,6 +1,6 @@
 # BigGame (nombre provisorio)
 
-Roguelite de aldea y mazmorra, Godot 4.7, celular en horizontal, resolución base 640×360, pixel art nítido (filtro Nearest).
+Acción y aventura de aldea y mazmorra (con bajadas; ya no es roguelite), Godot 4.7, celular en horizontal, resolución base 640×360, pixel art nítido (filtro Nearest).
 
 - Diseño: [docs/gdd-roguelite.md](docs/gdd-roguelite.md)
 - Arte, qué se usa y qué falta: [docs/arte-inventario.md](docs/arte-inventario.md)
