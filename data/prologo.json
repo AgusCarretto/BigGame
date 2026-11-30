@@ -1,0 +1,14 @@
+{
+	"_comentario": "Prólogo (historia.md, 11.1): un cuadro por frase. La voz es assets/voz/<idioma>/<voz>.wav (tools/voz/generar.js). Cada cuadro dura lo que la voz más 'pausa' (como mínimo 'minimo' segundos); la imagen entra con un fundido de 'fundido' segundos y se acerca despacio hasta 'zoom'. El cuadro 1 tiene 11 viajeros a propósito (Amparo, historia.md, sección 3).",
+	"minimo": 4.5,
+	"pausa": 1.4,
+	"fundido": 1.2,
+	"zoom": 1.07,
+	"cuadros": [
+		{"imagen": "res://assets/prologo/prologo_01.jpg", "texto": "PROLOGUE_1", "voz": "prologo_01"},
+		{"imagen": "res://assets/prologo/prologo_02.jpg", "texto": "PROLOGUE_2", "voz": "prologo_02"},
+		{"imagen": "res://assets/prologo/prologo_03.jpg", "texto": "PROLOGUE_3", "voz": "prologo_03"},
+		{"imagen": "res://assets/prologo/prologo_04.jpg", "texto": "PROLOGUE_4", "voz": "prologo_04"},
+		{"imagen": "res://assets/prologo/prologo_05.jpg", "texto": "PROLOGUE_5", "voz": "prologo_05"}
+	]
+}

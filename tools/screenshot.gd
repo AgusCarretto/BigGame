@@ -11,6 +11,35 @@ func _initialize() -> void:
 	var mode: String = args[1] if args.size() > 1 else "combate"
 	# La creación solo se abre en el modo "creacion" (aunque la partida local no tenga personaje).
 	Main.ask_for_hero = false
+	# Inicio del juego: titulo[:noche], prologo[:N] (cuadro N, 1..5).
+	if mode.begins_with("titulo") or mode.begins_with("prologo"):
+		var screen: CanvasLayer
+		if mode.begins_with("titulo"):
+			var t := TitleScreen.new()
+			t.setup(22.0 if mode.ends_with(":noche") else 9.0, true)
+			screen = t
+		else:
+			var p := Prologue.new()
+			screen = p
+		root.add_child(screen)
+		var frame: int = int(mode.get_slice(":", 1)) if mode.contains(":") and mode.begins_with("prologo") else 1
+		for i: int in frame - 1:
+			(screen as Prologue).call("_next")
+		await _wait(3.2)
+		_save_shot(out)
+		return
+	if mode == "despertar":
+		Main.awakening = true
+		Main.fresh_start = false
+		var m: Main = load("res://game/main.tscn").instantiate()
+		root.add_child(m)
+		await _wait(0.6)
+		Progress.hero = {"cuerpo": "chico", "nombre": "Agus"}
+		m.player.refresh_look()
+		m.wake_line(0)
+		await _wait(1.5)
+		_save_shot(out)
+		return
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _wait(0.4)
@@ -132,3 +161,11 @@ func _wait(seconds: float) -> void:
 	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
 	while Time.get_ticks_msec() < end:
 		await process_frame
+
+
+func _save_shot(out: String) -> void:
+	var img: Image = root.get_texture().get_image()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out.get_base_dir()))
+	img.save_png("res://" + out)
+	print("captura: ", out)
+	quit()

@@ -133,6 +133,16 @@
 				0.8
 			],
 			"volume_db": -7
+		},
+		"pebble": {
+			"files": [
+				"res://assets/audio/glass_001.ogg"
+			],
+			"pitch": [
+				1.6,
+				1.9
+			],
+			"volume_db": -12
 		}
 	},
 	"music": {
@@ -141,6 +151,9 @@
 		},
 		"mazmorra": {
 			"file": "res://assets/propio/musica_mazmorra.wav"
+		},
+		"prologo": {
+			"file": "res://assets/propio/musica_prologo.wav"
 		}
 	}
 }

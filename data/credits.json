@@ -624,6 +624,22 @@
 		"fuentes": "https://opengameart.org/content/lpc-hair"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/cowlick/adult/idle.png",
+		"pieza": "hair_cowlick",
+		"licencia": "CC0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/cowlick/adult/walk.png",
+		"pieza": "hair_cowlick",
+		"licencia": "CC0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/hair/long_straight/adult/idle.png",
 		"pieza": "hair_long_straight",
 		"licencia": "CC0",
@@ -2184,6 +2200,70 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Half-Wall%20Paneling%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
 	},
 	{
+		"archivo": "assets/prologo/carga.jpg",
+		"pieza": "provisoria_carga",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: imagen generada con Gemini (Google) para el usuario",
+		"autores": "generada con IA (Gemini)",
+		"fuentes": "ilustración provisoria; se reemplaza antes de una versión final"
+	},
+	{
+		"archivo": "assets/prologo/prologo_01.jpg",
+		"pieza": "provisoria_prologo_01",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: imagen generada con Gemini (Google) para el usuario",
+		"autores": "generada con IA (Gemini)",
+		"fuentes": "ilustración provisoria; se reemplaza antes de una versión final"
+	},
+	{
+		"archivo": "assets/prologo/prologo_02.jpg",
+		"pieza": "provisoria_prologo_02",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: imagen generada con Gemini (Google) para el usuario",
+		"autores": "generada con IA (Gemini)",
+		"fuentes": "ilustración provisoria; se reemplaza antes de una versión final"
+	},
+	{
+		"archivo": "assets/prologo/prologo_03.jpg",
+		"pieza": "provisoria_prologo_03",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: imagen generada con Gemini (Google) para el usuario",
+		"autores": "generada con IA (Gemini)",
+		"fuentes": "ilustración provisoria; se reemplaza antes de una versión final"
+	},
+	{
+		"archivo": "assets/prologo/prologo_04.jpg",
+		"pieza": "provisoria_prologo_04",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: imagen generada con Gemini (Google) para el usuario",
+		"autores": "generada con IA (Gemini)",
+		"fuentes": "ilustración provisoria; se reemplaza antes de una versión final"
+	},
+	{
+		"archivo": "assets/prologo/prologo_05.jpg",
+		"pieza": "provisoria_prologo_05",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: imagen generada con Gemini (Google) para el usuario",
+		"autores": "generada con IA (Gemini)",
+		"fuentes": "ilustración provisoria; se reemplaza antes de una versión final"
+	},
+	{
+		"archivo": "assets/prologo/titulo_dia.jpg",
+		"pieza": "provisoria_titulo_dia",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: imagen generada con Gemini (Google) para el usuario",
+		"autores": "generada con IA (Gemini)",
+		"fuentes": "ilustración provisoria; se reemplaza antes de una versión final"
+	},
+	{
+		"archivo": "assets/prologo/titulo_noche.jpg",
+		"pieza": "provisoria_titulo_noche",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: imagen generada con Gemini (Google) para el usuario",
+		"autores": "generada con IA (Gemini)",
+		"fuentes": "ilustración provisoria; se reemplaza antes de una versión final"
+	},
+	{
 		"archivo": "assets/propio/ala.png",
 		"pieza": "propio_ala",
 		"licencia": "propio",
@@ -2304,6 +2384,14 @@
 		"fuentes": "tema de la mazmorra, compuesto y sintetizado por tools/arte/musica.js"
 	},
 	{
+		"archivo": "assets/propio/musica_prologo.wav",
+		"pieza": "propio_musica_prologo",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "tema del prólogo, compuesto y sintetizado por tools/arte/musica.js"
+	},
+	{
 		"archivo": "assets/propio/pocion.png",
 		"pieza": "propio_pocion",
 		"licencia": "propio",
@@ -2342,5 +2430,85 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "yunque de la herreria, dibujado por tools/arte/iconos.js"
+	},
+	{
+		"archivo": "assets/voz/en/prologo_01.wav",
+		"pieza": "provisoria_voz_en_1",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/en/prologo_02.wav",
+		"pieza": "provisoria_voz_en_2",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/en/prologo_03.wav",
+		"pieza": "provisoria_voz_en_3",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/en/prologo_04.wav",
+		"pieza": "provisoria_voz_en_4",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/en/prologo_05.wav",
+		"pieza": "provisoria_voz_en_5",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/es/prologo_01.wav",
+		"pieza": "provisoria_voz_es_1",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/es/prologo_02.wav",
+		"pieza": "provisoria_voz_es_2",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/es/prologo_03.wav",
+		"pieza": "provisoria_voz_es_3",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/es/prologo_04.wav",
+		"pieza": "provisoria_voz_es_4",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
+	},
+	{
+		"archivo": "assets/voz/es/prologo_05.wav",
+		"pieza": "provisoria_voz_es_5",
+		"licencia": "PROVISORIA",
+		"verificacion": "provisoria: voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+		"autores": "Piper / rhasspy",
+		"fuentes": "voz en off provisoria del prólogo"
 	}
 ]

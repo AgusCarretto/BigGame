@@ -29,6 +29,15 @@ const BOSS_PRIZE: String = "espada_osea"
 ## Si no hay personaje guardado, abrir la creación al empezar. Apagado en los tests headless (como el guardado
 ## de Save); los tests de la creación lo prenden.
 static var ask_for_hero: bool = DisplayServer.get_name() != "headless"
+## Partida nueva desde el título: al arrancar, se descarta la partida guardada (Boot lo prende).
+static var fresh_start: bool = false
+## Después de crear el personaje, el despertar en tu casa con Simón (historia.md §11.2). Boot lo prende en una
+## partida nueva; también hace que se arranque en tu casa y no en la plaza.
+static var awakening: bool = false
+## Las frases del despertar, en orden (la primera depende de si es chico o chica).
+const WAKE_LINES: Array[String] = ["WAKE_1", "WAKE_2", "WAKE_3"]
+## Piedritas contra la ventana antes de que hable Simón.
+const PEBBLES: int = 3
 
 ## La sala actual (Room en la mazmorra, Village en la aldea; las dos responden lo mismo a Main).
 var room: Node2D
@@ -74,6 +83,9 @@ func _ready() -> void:
 	var save: Node = get_node_or_null("/root/Save")
 	if save:
 		save.call("register_section", Progress.SAVE_SECTION, Progress.to_dict, Progress.from_dict)
+	if fresh_start:
+		fresh_start = false
+		Progress.new_game()
 	_rooms = JSON.parse_string(FileAccess.get_file_as_string(ROOMS_PATH))["salas"]
 	panel.retry_pressed.connect(_on_retry)
 	panel.next_pressed.connect(func() -> void: go_to("pruebas"))
@@ -128,7 +140,7 @@ func _ready() -> void:
 	creation.name = "CreationPanel"
 	add_child(creation)
 	creation.done.connect(_on_hero_created)
-	go_to("aldea")
+	go_to("casa" if awakening else "aldea")
 	if ask_for_hero:
 		# Al final del cuadro, después de armar la aldea (restart también va al final del cuadro y despausa).
 		_ask_hero.call_deferred()
@@ -142,9 +154,40 @@ func _ask_hero() -> void:
 func _on_hero_created() -> void:
 	player.refresh_look()
 	_refresh_hud()
+	_save()
+	if awakening:
+		awakening = false
+		wake_up()
+		return
 	toast.show_text((tr("WELCOME_BOY") if Progress.hero_body() == "chico" else tr("WELCOME_GIRL")) % Progress.hero_name(), HUD_GOLD)
 	_sfx("levelup")
 	_save()
+
+
+## El despertar (historia.md §11.2): piedritas contra la ventana y Simón desde afuera, en el cuadro de diálogo.
+func wake_up() -> void:
+	await get_tree().create_timer(0.8).timeout
+	for i: int in PEBBLES:
+		_sfx("pebble", 1.0 + 0.08 * i)
+		if is_instance_valid(camera):
+			camera.shake(1.5, 0.12)
+		await get_tree().create_timer(0.45).timeout
+	await get_tree().create_timer(0.35).timeout
+	wake_line(0)
+
+
+## Una frase de Simón; "…" pasa a la siguiente.
+func wake_line(i: int) -> void:
+	var key: String = WAKE_LINES[i]
+	if i == 0:
+		key += "_BOY" if Progress.hero_body() == "chico" else "_GIRL"
+	var text: String = tr(key)
+	if text.contains("%s"):
+		text = text % Progress.display_name()
+	var last: bool = i == WAKE_LINES.size() - 1
+	var next: Callable = Callable() if last else wake_line.bind(i + 1)
+	_sfx("talk")
+	dialog.open(tr("NPC_SIMON"), "simon", text, [{"text": tr("WAKE_GO") if last else tr("WAKE_NEXT"), "action": next}])
 
 
 ## Hablar con un NPC: su saludo en el cuadro de diálogo, con su retrato, y lo que ofrece (más "Chau").

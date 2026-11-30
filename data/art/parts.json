@@ -7994,5 +7994,623 @@
 				"material": "hair"
 			}
 		]
+	},
+	"simon": {
+		"capas": [
+			{
+				"id": "shadow_layer_1",
+				"z": 0,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					}
+				},
+				"rampa": null
+			},
+			{
+				"id": "body_layer_1",
+				"z": 10,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/male/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/male/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					}
+				},
+				"rampa": {
+					"de": [
+						[
+							39,
+							25,
+							32
+						],
+						[
+							153,
+							66,
+							60
+						],
+						[
+							204,
+							134,
+							101
+						],
+						[
+							228,
+							164,
+							124
+						],
+						[
+							249,
+							213,
+							186
+						],
+						[
+							250,
+							236,
+							231
+						]
+					],
+					"a": [
+						[
+							39,
+							25,
+							32
+						],
+						[
+							153,
+							66,
+							60
+						],
+						[
+							204,
+							134,
+							101
+						],
+						[
+							228,
+							164,
+							124
+						],
+						[
+							249,
+							213,
+							186
+						],
+						[
+							250,
+							236,
+							231
+						]
+					]
+				},
+				"material": "body"
+			},
+			{
+				"id": "legs_pants_layer_1",
+				"z": 20,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/legs/pants/male/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/legs/pants/male/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					}
+				},
+				"rampa": {
+					"de": [
+						[
+							40,
+							24,
+							32
+						],
+						[
+							77,
+							74,
+							93
+						],
+						[
+							149,
+							128,
+							128
+						],
+						[
+							196,
+							181,
+							159
+						],
+						[
+							229,
+							230,
+							199
+						],
+						[
+							255,
+							255,
+							255
+						]
+					],
+					"a": [
+						[
+							24,
+							7,
+							22
+						],
+						[
+							32,
+							16,
+							43
+						],
+						[
+							40,
+							30,
+							65
+						],
+						[
+							50,
+							45,
+							106
+						],
+						[
+							60,
+							73,
+							173
+						],
+						[
+							70,
+							106,
+							201
+						]
+					]
+				},
+				"material": "cloth"
+			},
+			{
+				"id": "feet_boots_basic_layer_1",
+				"z": 25,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/feet/boots/basic/male/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/feet/boots/basic/male/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					}
+				},
+				"rampa": {
+					"de": [
+						[
+							40,
+							24,
+							32
+						],
+						[
+							77,
+							74,
+							93
+						],
+						[
+							149,
+							128,
+							128
+						],
+						[
+							196,
+							181,
+							159
+						],
+						[
+							229,
+							230,
+							199
+						],
+						[
+							255,
+							255,
+							255
+						]
+					],
+					"a": [
+						[
+							29,
+							19,
+							30
+						],
+						[
+							65,
+							30,
+							5
+						],
+						[
+							75,
+							43,
+							19
+						],
+						[
+							98,
+							53,
+							28
+						],
+						[
+							116,
+							75,
+							48
+						],
+						[
+							153,
+							107,
+							74
+						]
+					]
+				},
+				"material": "cloth"
+			},
+			{
+				"id": "torso_clothes_longsleeve2_layer_1",
+				"z": 35,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/male/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/male/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					}
+				},
+				"rampa": {
+					"de": [
+						[
+							40,
+							24,
+							32
+						],
+						[
+							77,
+							74,
+							93
+						],
+						[
+							149,
+							128,
+							128
+						],
+						[
+							196,
+							181,
+							159
+						],
+						[
+							229,
+							230,
+							199
+						],
+						[
+							255,
+							255,
+							255
+						]
+					],
+					"a": [
+						[
+							40,
+							24,
+							32
+						],
+						[
+							77,
+							74,
+							93
+						],
+						[
+							149,
+							128,
+							128
+						],
+						[
+							196,
+							181,
+							159
+						],
+						[
+							229,
+							230,
+							199
+						],
+						[
+							255,
+							255,
+							255
+						]
+					]
+				},
+				"material": "cloth"
+			},
+			{
+				"id": "heads_human_male_layer_1",
+				"z": 100,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/human/male/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/human/male/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					}
+				},
+				"rampa": {
+					"de": [
+						[
+							39,
+							25,
+							32
+						],
+						[
+							153,
+							66,
+							60
+						],
+						[
+							204,
+							134,
+							101
+						],
+						[
+							228,
+							164,
+							124
+						],
+						[
+							249,
+							213,
+							186
+						],
+						[
+							250,
+							236,
+							231
+						]
+					],
+					"a": [
+						[
+							39,
+							25,
+							32
+						],
+						[
+							153,
+							66,
+							60
+						],
+						[
+							204,
+							134,
+							101
+						],
+						[
+							228,
+							164,
+							124
+						],
+						[
+							249,
+							213,
+							186
+						],
+						[
+							250,
+							236,
+							231
+						]
+					]
+				},
+				"material": "body"
+			},
+			{
+				"id": "face_neutral_layer_1",
+				"z": 101,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/head/faces/male/neutral/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/head/faces/male/neutral/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					}
+				},
+				"rampa": {
+					"de": [
+						[
+							39,
+							25,
+							32
+						],
+						[
+							153,
+							66,
+							60
+						],
+						[
+							204,
+							134,
+							101
+						],
+						[
+							228,
+							164,
+							124
+						],
+						[
+							249,
+							213,
+							186
+						],
+						[
+							250,
+							236,
+							231
+						]
+					],
+					"a": [
+						[
+							39,
+							25,
+							32
+						],
+						[
+							153,
+							66,
+							60
+						],
+						[
+							204,
+							134,
+							101
+						],
+						[
+							228,
+							164,
+							124
+						],
+						[
+							249,
+							213,
+							186
+						],
+						[
+							250,
+							236,
+							231
+						]
+					]
+				},
+				"material": "body"
+			},
+			{
+				"id": "hair_cowlick_layer_1",
+				"z": 120,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/hair/cowlick/adult/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/hair/cowlick/adult/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					}
+				},
+				"rampa": {
+					"de": [
+						[
+							38,
+							13,
+							20
+						],
+						[
+							106,
+							17,
+							8
+						],
+						[
+							164,
+							38,
+							0
+						],
+						[
+							191,
+							64,
+							0
+						],
+						[
+							229,
+							86,
+							0
+						],
+						[
+							255,
+							138,
+							0
+						]
+					],
+					"a": [
+						[
+							32,
+							12,
+							13
+						],
+						[
+							58,
+							19,
+							14
+						],
+						[
+							99,
+							32,
+							11
+						],
+						[
+							129,
+							49,
+							10
+						],
+						[
+							182,
+							85,
+							14
+						],
+						[
+							210,
+							129,
+							2
+						]
+					]
+				},
+				"material": "hair"
+			}
+		]
 	}
 }

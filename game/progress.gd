@@ -32,6 +32,9 @@ static var spent: Dictionary = {"vida": 0, "fuerza": 0, "velocidad": 0}
 static var equipped: Dictionary = {}
 ## El personaje elegido al empezar: {"cuerpo", "nombre", "piel", "pelo", "ropa"}. Vacío = todavía no se creó.
 static var hero: Dictionary = {}
+## Hora del día en la región (0..24). Una partida nueva empieza a la mañana. La usa la pantalla de título.
+static var hour: float = 8.0
+const START_HOUR: float = 8.0
 
 static var _econ: Dictionary = {}
 static var _prog: Dictionary = {}
@@ -69,6 +72,7 @@ static func new_game() -> void:
 	deepest = 0
 	portal_floor = 0
 	floor_number = 0
+	hour = START_HOUR
 
 
 static func total_gold() -> int:
@@ -130,7 +134,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate()}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -148,6 +152,7 @@ static func from_dict(d: Dictionary) -> void:
 	for k: String in ["vida", "fuerza", "velocidad"]:
 		spent[k] = mini(int(sp.get(k, 0)), int(prog()["experiencia"]["maximo_por_atributo"]))
 	hero = clean_hero(d.get("personaje", hero))
+	hour = fposmod(float(d.get("hora", hour)), 24.0)
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 
@@ -494,3 +499,8 @@ static func clean_name(s: String) -> String:
 		out += " " if code < 32 or code == 127 else ch
 	var words: PackedStringArray = out.split(" ", false)
 	return " ".join(words).substr(0, NAME_MAX).strip_edges()
+
+
+## De noche: de las 20 a las 6.
+static func is_night(h: float) -> bool:
+	return h >= 20.0 or h < 6.0

@@ -48,6 +48,16 @@ var reduce_effects: bool = false:
 			changed.emit()
 
 
+## Idioma elegido (código de TranslationServer, por ejemplo "es" o "en"); "" = el del sistema.
+var language: String = "":
+	set(value):
+		if value != language:
+			language = value
+			if language != "":
+				TranslationServer.set_locale(language)
+			changed.emit()
+
+
 func _ready() -> void:
 	var save: Node = get_node_or_null("/root/Save")
 	if save != null and save.has_method("register_section"):
@@ -61,6 +71,7 @@ func to_dict() -> Dictionary:
 		"sfx_volume": sfx_volume,
 		"muted": muted,
 		"reduce_effects": reduce_effects,
+		"language": language,
 	}
 
 
@@ -79,6 +90,9 @@ func from_dict(data: Dictionary) -> void:
 	var reduce: Variant = data.get("reduce_effects")
 	if reduce is bool:
 		reduce_effects = reduce
+	var lang: Variant = data.get("language")
+	if lang is String and (lang == "" or TranslationServer.get_loaded_locales().has(lang)):
+		language = lang
 
 
 ## `value` recortado a [0, 1]; si no es un número finito, `current`.

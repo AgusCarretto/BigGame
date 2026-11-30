@@ -179,3 +179,29 @@ BAG_MAT_DESC,Sell it to Rosa or use it at the smithy.,Vendéselo a Rosa o usalo 
 BAG_PER_POINT_VIDA,+%s health per point,+%s de vida por punto
 BAG_PER_POINT_FUERZA,+%s damage per point,+%s de daño por punto
 BAG_PER_POINT_VELOCIDAD,+%s speed per point,+%s de velocidad por punto
+LOADING,Loading…,Cargando…
+TITLE_NEW,New game,Nueva partida
+TITLE_CONTINUE,Continue,Continuar
+TITLE_OPTIONS,Options,Opciones
+TITLE_NEW_CONFIRM,Start over? Your saved game will be erased.,¿Empezar de nuevo? Se borra la partida guardada.
+TITLE_YES_NEW,Start over,Empezar de nuevo
+OPTIONS_MUSIC,Music,Música
+OPTIONS_SFX,Sounds and voice,Sonidos y voz
+OPTIONS_REDUCE,Reduce effects,Reducir efectos
+OPTIONS_LANGUAGE,Language,Idioma
+OPTIONS_ON,On,Sí
+OPTIONS_OFF,Off,No
+OPTIONS_BACK,Back,Volver
+SKIP,Skip,Saltar
+PROLOGUE_1,"Three hundred years ago, ten travelers sealed away something that devours light.","Hace trescientos años, diez viajeros encerraron a algo que se come la luz."
+PROLOGUE_2,They founded a village above it and swore that no one would ever let it out.,Fundaron una aldea encima y prometieron que nadie lo dejaría salir.
+PROLOGUE_3,People say the evil will return.,La gente dice que el mal va a volver.
+PROLOGUE_4,"And that when the first seal breaks, someone will be born to save the world.","Y que cuando se rompa el primer sello, va a nacer alguien que va a salvar al mundo."
+PROLOGUE_5,"Seventeen years ago, there was a night without light.","Hace diecisiete años, hubo una noche sin luz."
+NPC_SIMON,Simón,Simón
+WAKE_1_BOY,%s! Sleepyhead. I've been throwing pebbles at your window for ten minutes.,¡%s! Dormilón. Te estoy tirando piedritas hace diez minutos.
+WAKE_1_GIRL,%s! Sleepyhead. I've been throwing pebbles at your window for ten minutes.,¡%s! Dormilona. Te estoy tirando piedritas hace diez minutos.
+WAKE_2,Old Elías is looking for you. He's making the face he makes before saying something important. The eyebrow one.,Don Elías te está buscando. Puso la cara que pone cuando va a decir algo importante. La de las cejas.
+WAKE_3,"Come on, I'll go with you. If he's going to scold you, I'll say it was my fault. As always.","Dale, te acompaño. Si es para retarte, digo que fue mi culpa. Como siempre."
+WAKE_NEXT,…,…
+WAKE_GO,Let's go,Dale

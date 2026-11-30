@@ -76,6 +76,13 @@ func register_section(section: String, to_dict: Callable, from_dict: Callable, b
 	_deliver(section)
 
 
+## Los datos de una sección tal como se leyeron del archivo ({} si no había), sin registrarla: sirve para mirar
+## la partida guardada antes de cargarla (por ejemplo, en la pantalla de título).
+func loaded_section(section: String) -> Dictionary:
+	var d: Variant = _loaded_sections.get(section, {})
+	return d if d is Dictionary else {}
+
+
 func has_section(section: String) -> bool:
 	return _sections.has(section)
 

@@ -12,6 +12,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
   - Archivos: 3
 
+- **hair_cowlick**: ElizaWy; bluecarrot16
+  - Fuente: https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
+  - Archivos: 2
+
 - **hair_long_straight**: JaidynReiman; thecilekli; bluecarrot16
   - Fuente: https://opengameart.org/content/lpc-long-straight-hair-with-12-colors https://opengameart.org/content/lpc-hair https://opengameart.org/content/lpc-expanded-hair
   - Archivos: 3
@@ -290,6 +294,80 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://opengameart.org/content/lpc-1-hairstyle-2-hair-extensions-3-previously-unofficially-released-hairstyles https://github.com/jrconway3/Universal-LPC-spritesheet/commit/46ddcf05a0e43e7aa6ffd47d350eef0eb529ac24
   - Archivos: 3
 
+## PROVISORIA
+
+- **provisoria_carga**: generada con IA (Gemini)
+  - Fuente: ilustración provisoria; se reemplaza antes de una versión final
+  - Archivos: 1
+
+- **provisoria_prologo_01**: generada con IA (Gemini)
+  - Fuente: ilustración provisoria; se reemplaza antes de una versión final
+  - Archivos: 1
+
+- **provisoria_prologo_02**: generada con IA (Gemini)
+  - Fuente: ilustración provisoria; se reemplaza antes de una versión final
+  - Archivos: 1
+
+- **provisoria_prologo_03**: generada con IA (Gemini)
+  - Fuente: ilustración provisoria; se reemplaza antes de una versión final
+  - Archivos: 1
+
+- **provisoria_prologo_04**: generada con IA (Gemini)
+  - Fuente: ilustración provisoria; se reemplaza antes de una versión final
+  - Archivos: 1
+
+- **provisoria_prologo_05**: generada con IA (Gemini)
+  - Fuente: ilustración provisoria; se reemplaza antes de una versión final
+  - Archivos: 1
+
+- **provisoria_titulo_dia**: generada con IA (Gemini)
+  - Fuente: ilustración provisoria; se reemplaza antes de una versión final
+  - Archivos: 1
+
+- **provisoria_titulo_noche**: generada con IA (Gemini)
+  - Fuente: ilustración provisoria; se reemplaza antes de una versión final
+  - Archivos: 1
+
+- **provisoria_voz_en_1**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_en_2**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_en_3**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_en_4**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_en_5**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_es_1**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_es_2**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_es_3**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_es_4**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
+- **provisoria_voz_es_5**: Piper / rhasspy
+  - Fuente: voz en off provisoria del prólogo
+  - Archivos: 1
+
 ## propio
 
 - **propio_ala**: Carretto.Inc
@@ -350,6 +428,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_musica_mazmorra**: Carretto.Inc
   - Fuente: tema de la mazmorra, compuesto y sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_musica_prologo**: Carretto.Inc
+  - Fuente: tema del prólogo, compuesto y sintetizado por tools/arte/musica.js
   - Archivos: 1
 
 - **propio_pocion**: Carretto.Inc

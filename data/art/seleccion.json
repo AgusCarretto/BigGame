@@ -220,6 +220,24 @@
 				"walk",
 				"sit"
 			]
+		},
+		"simon": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:light",
+				"heads_human_male:light",
+				"face_neutral:light",
+				"hair_cowlick:chestnut",
+				"torso_clothes_longsleeve2:white",
+				"legs_pants:navy",
+				"feet_boots_basic:brown"
+			],
+			"animaciones": [
+				"idle",
+				"walk"
+			]
 		}
 	},
 	"apariencia": {
@@ -1349,6 +1367,11 @@
 			"archivo": "assets/propio/globos.png",
 			"pieza": "propio_globos",
 			"descripcion": "globitos de interacción (hablar, entrar, bajar), dibujados por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/musica_prologo.wav",
+			"pieza": "propio_musica_prologo",
+			"descripcion": "tema del prólogo, compuesto y sintetizado por tools/arte/musica.js"
 		}
 	],
 	"externos": [
@@ -1494,6 +1517,134 @@
 			"pieza": "bat_evert",
 			"archivo": "bat-evert/bat.png",
 			"cuadro": 32
+		}
+	],
+	"provisorios": [
+		{
+			"archivo": "assets/prologo/carga.jpg",
+			"pieza": "provisoria_carga",
+			"origen": "imagen generada con Gemini (Google) para el usuario",
+			"autores": "generada con IA (Gemini)",
+			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
+		},
+		{
+			"archivo": "assets/prologo/titulo_dia.jpg",
+			"pieza": "provisoria_titulo_dia",
+			"origen": "imagen generada con Gemini (Google) para el usuario",
+			"autores": "generada con IA (Gemini)",
+			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
+		},
+		{
+			"archivo": "assets/prologo/titulo_noche.jpg",
+			"pieza": "provisoria_titulo_noche",
+			"origen": "imagen generada con Gemini (Google) para el usuario",
+			"autores": "generada con IA (Gemini)",
+			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
+		},
+		{
+			"archivo": "assets/prologo/prologo_01.jpg",
+			"pieza": "provisoria_prologo_01",
+			"origen": "imagen generada con Gemini (Google) para el usuario",
+			"autores": "generada con IA (Gemini)",
+			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
+		},
+		{
+			"archivo": "assets/prologo/prologo_02.jpg",
+			"pieza": "provisoria_prologo_02",
+			"origen": "imagen generada con Gemini (Google) para el usuario",
+			"autores": "generada con IA (Gemini)",
+			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
+		},
+		{
+			"archivo": "assets/prologo/prologo_03.jpg",
+			"pieza": "provisoria_prologo_03",
+			"origen": "imagen generada con Gemini (Google) para el usuario",
+			"autores": "generada con IA (Gemini)",
+			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
+		},
+		{
+			"archivo": "assets/prologo/prologo_04.jpg",
+			"pieza": "provisoria_prologo_04",
+			"origen": "imagen generada con Gemini (Google) para el usuario",
+			"autores": "generada con IA (Gemini)",
+			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
+		},
+		{
+			"archivo": "assets/prologo/prologo_05.jpg",
+			"pieza": "provisoria_prologo_05",
+			"origen": "imagen generada con Gemini (Google) para el usuario",
+			"autores": "generada con IA (Gemini)",
+			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
+		},
+		{
+			"archivo": "assets/voz/en/prologo_01.wav",
+			"pieza": "provisoria_voz_en_1",
+			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/en/prologo_02.wav",
+			"pieza": "provisoria_voz_en_2",
+			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/en/prologo_03.wav",
+			"pieza": "provisoria_voz_en_3",
+			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/en/prologo_04.wav",
+			"pieza": "provisoria_voz_en_4",
+			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/en/prologo_05.wav",
+			"pieza": "provisoria_voz_en_5",
+			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/es/prologo_01.wav",
+			"pieza": "provisoria_voz_es_1",
+			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/es/prologo_02.wav",
+			"pieza": "provisoria_voz_es_2",
+			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/es/prologo_03.wav",
+			"pieza": "provisoria_voz_es_3",
+			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/es/prologo_04.wav",
+			"pieza": "provisoria_voz_es_4",
+			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
+		},
+		{
+			"archivo": "assets/voz/es/prologo_05.wav",
+			"pieza": "provisoria_voz_es_5",
+			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
+			"autores": "Piper / rhasspy",
+			"descripcion": "voz en off provisoria del prólogo"
 		}
 	]
 }

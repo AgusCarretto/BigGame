@@ -59,5 +59,12 @@
 			"SAY_ALDEANO_2",
 			"SAY_ALDEANO_3"
 		]
+	},
+	"simon": {
+		"nombre": "NPC_SIMON",
+		"personaje": "simon",
+		"frases": [
+			"WAKE_2"
+		]
 	}
 }

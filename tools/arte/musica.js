@@ -124,3 +124,21 @@ function save(file, buf, peak = 0.7) {
   T.echo(beat * 1.5, 0.42, 0.45);
   save('assets/propio/musica_mazmorra.wav', T.buf);
 })();
+
+// --- Prólogo: Re menor, 60 negras por minuto, 8 compases (Dm Bb F C Dm Bb Gm A): colchón de senos, celesta lenta
+// con mucho eco. Suave para que la voz se escuche encima.
+(function prologo() {
+  const beat = 1.0, bar = beat * 4, T = track(bar * 8);
+  const chords = ['Dm', 'Bb', 'F', 'C', 'Dm', 'Bb', 'Gm', 'A'];
+  const tones = { Dm: ['D2', 'A2', 'D3', 'F3'], Bb: ['Bb1', 'F2', 'Bb2', 'D3'], F: ['F2', 'C3', 'F3', 'A3'], C: ['C2', 'G2', 'C3', 'E3'], Gm: ['G1', 'D2', 'G2', 'Bb2'], A: ['A1', 'E2', 'A2', 'C#3'] };
+  const bell = [['A4', 0, 'F4', 2], ['D5', 1], ['C5', 0, 'A4', 2], ['G4', 1], ['A4', 0, 'D5', 2], ['F5', 1], ['D5', 0, 'Bb4', 2], ['C#5', 1]];
+  for (let b = 0; b < 8; b++) {
+    const t0 = b * bar, ch = tones[chords[b]];
+    for (let k = 0; k < 4; k++) T.note(t0, bar * 0.95, freq(ch[k]), { wave: 'sine', vol: [0.26, 0.14, 0.1, 0.08][k], a: 1.2, d: 0.8, s: 0.85, r: 1.4, vib: 0.0015 });
+    const L = bell[b];
+    for (let i = 0; i < L.length; i += 2) T.note(t0 + L[i + 1] * beat, beat * 1.5, freq(L[i]), { wave: 'sine', mix: ['tri', 0.2], vol: 0.09, a: 0.004, d: 1.2, s: 0.0, r: 0.8 });
+  }
+  T.soften(2200);
+  T.echo(beat * 0.75, 0.5, 0.5);
+  save('assets/propio/musica_prologo.wav', T.buf);
+})();
