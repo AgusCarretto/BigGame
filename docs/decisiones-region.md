@@ -94,3 +94,33 @@ Decisiones que tomé sin consultarte en la etapa de la región. Cada hito suma l
 **Easter egg:** anotado en `historia.md` 11.1 (los once viajeros del cuadro 1).
 
 **De paso:** `assets_src/` estaba incompleta en esta PC; la completé con `bajar_fuentes.ps1`.
+
+## Hito 1: mapa base de la región (v0.4.7)
+
+**Cómo se arma:** `node tools/mapas/region.js` genera `data/rooms/region.txt` (128×96) y `recetas/region.json`. Usa una semilla fija, así que siempre sale igual. La aldea de `aldea.txt` queda en el centro, en la celda (40, 34), copiada tal cual salvo su borde de árboles. `Village` arma ahora la región: el lugar sigue llamándose "aldea" en `salas.json` y apunta al plano nuevo. Para cambiar algo del mapa se toca el generador, no el `.txt` a mano.
+
+**Zonas:**
+- **Bosque Viejo** (filas 3 a 33): unos 1.100 árboles y 360 arbustos, sin enemigos.
+  - Camino ancho de la plaza a la boca, con curvas.
+  - Cinco claros para lo que viene: entrenamiento, aserradero, círculo de hongos, árbol hueco y una piedra rúnica.
+- **Acantilado norte:** cara de roca de 3 filas (LPC Revised, `cliff_summer`).
+  - La **boca de la mazmorra** es el arco de cueva de esa misma hoja, en el medio, con su cartel; la entrada vieja de la aldea ya no está.
+  - La **cascada** (`Waterfall`, 4 cuadros a 8 por segundo) cae al noreste a un pozón.
+- **Arroyo:** baja por el este con un par de curvas, cruza la aldea por donde ya cruzaba y desemboca en el lago. Para ir a la colina se cruza por un **puente de troncos** de este a oeste: el tablero del puente girado.
+- **Lago Espejo** (oeste): una elipse de unas 30×42 celdas, con la isla y su sauce en el medio, nenúfares y juncos en la orilla. Un camino lleva desde la aldea hasta la orilla, donde irá el muelle.
+- **Colina de Don Elías** (este): camino en zigzag, cementerio cercado arriba y prado de flores al pie. La casa con torre llega en el hito 2.
+- **Campos del sur:** siete parcelas sembradas con cerca, fardos y un camino de este a oeste. Las tres salidas X, Z e Y llegan al borde del mapa y ahí se cortan.
+
+**Arte nuevo:**
+- `Terrain/cliff_summer.png` y `Terrain/Waterfall.png` de LPC Revised, los dos OGA-BY 3.0 según su `Credits.txt`. Quedaron en el manifiesto de `arte-fuentes.md` con su sha256 y en `arte-licencias.csv`.
+- El agua usa ahora las 9 piezas de orilla y las 4 esquinas de adentro de `terrain_summer`. Antes solo había orillas arriba y abajo.
+
+**Rendimiento:**
+- Unos 8.150 nodos.
+- Las colisiones del agua se juntan por tramos: 162 formas para 1.368 celdas.
+- Las 1.500 sombras de cosas quietas no procesan nada. Godot ya no dibuja lo que queda fuera de pantalla.
+- No lo pude medir en un celular. Si anda pesado, el paso siguiente es pasar los árboles del bosque a un TileMapLayer con orden por profundidad.
+
+**Letras:** el puente de troncos es "Q" porque "B" ya era el banco de la plaza. El bosque, mientras se genera, se marca con "X": la primera vez usé "F" y se comió la fuente. `tests/region_test.gd` ahora comprueba que la aldea quede igual adentro de la región.
+
+**Al volver de la mazmorra** se sigue apareciendo en la salida de la aldea (frente a tu casa). Lo de aparecer en la plaza va con las reglas nuevas de la mazmorra.
