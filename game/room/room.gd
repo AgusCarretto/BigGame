@@ -1,32 +1,66 @@
 class_name Room
 extends Node2D
-## Sala de mazmorra armada desde un plano de texto (data/rooms/*.txt) con los tiles de data/art/tiles.json.
-## Plano: W pared (tope), A/B cara de la pared (arriba y abajo), T antorcha sobre la cara, . piso,
-## P columna (es la base; ocupa también los dos tiles de arriba), S jugador, E enemigo.
+## Sala armada desde un plano de texto (data/rooms/*.txt) y una receta (data/rooms/recetas/*.json).
+## Plano: # pared, . piso, T antorcha (en una pared), P columna (en el piso: es su base), S jugador, E enemigo.
+## La receta dice qué tiles, manchas, decoración, luz, polvo y viñeta usa; la misma receta sirve para otras salas.
+## Capas (de abajo hacia arriba): piso, manchas, sombras de pared, caras de pared, topes, cosas colgadas en la
+## pared; después, ordenados por Y con los personajes, columnas, barriles y cajas; arriba de todo, el polvo.
 
 const WALL_LAYER: int = 1
 const TILES_PATH: String = "res://data/art/tiles.json"
-const AMBIENT: Color = Color(0.62, 0.58, 0.72)
-const TORCH_SCENE: PackedScene = preload("res://game/room/torch.tscn")
 
 @export_file("*.txt") var layout_path: String = "res://data/rooms/combate.txt"
+@export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/mazmorra.json"
 
+var recipe: Dictionary
 var _tile: int = 32
+var _rows: PackedStringArray
 var _size: Vector2i
 var _player_spawn: Vector2
 var _enemy_spawns: Array[Vector2] = []
-var _ids: Dictionary = {} # nombre del tile -> coordenada en el atlas
+var _reserved: Array[Vector2i] = [] # celdas donde no va decoración que choca (spawns, columnas)
+var _occupied: Dictionary = {} # celda -> true (decoración ya puesta)
+var _atlas: Dictionary
+var _textures: Dictionary = {}
+var _rng := RandomNumberGenerator.new()
+var _torches: Array[Dictionary] = [] # {sprite, frames, t}
+var _solid_decor: Array[StaticBody2D] = []
 
 
 func _ready() -> void:
 	y_sort_enabled = true
-	var tiles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
-	var rows: PackedStringArray = FileAccess.get_file_as_string(layout_path).strip_edges().split("\n")
-	_build(tiles["mazmorra"], rows)
+	_atlas = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
+	recipe = JSON.parse_string(FileAccess.get_file_as_string(recipe_path))
+	_rows = FileAccess.get_file_as_string(layout_path).strip_edges().split("\n")
+	for i in _rows.size():
+		_rows[i] = _rows[i].strip_edges()
+	_size = Vector2i(_rows[0].length(), _rows.size())
+	_rng.seed = int(recipe.get("semilla", 1))
+	_read_markers()
+	_build_floor()
+	_build_walls()
+	_build_decals()
+	_build_pillars()
+	_build_torches()
+	_build_decor()
+	_build_ambient()
 
 
 func bounds() -> Rect2:
 	return Rect2(Vector2.ZERO, Vector2(_size * _tile))
+
+
+## Rectángulo del piso caminable (sin paredes): para limitar la cámara y el polvo.
+func floor_bounds() -> Rect2:
+	var r := Rect2()
+	var first := true
+	for y: int in _size.y:
+		for x: int in _size.x:
+			if _is_floor(Vector2i(x, y)):
+				var cell := Rect2(Vector2(x, y) * _tile, Vector2(_tile, _tile))
+				r = cell if first else r.merge(cell)
+				first = false
+	return r
 
 
 func player_spawn() -> Vector2:
@@ -37,70 +71,510 @@ func enemy_spawns() -> Array[Vector2]:
 	return _enemy_spawns
 
 
-func _build(atlas: Dictionary, rows: PackedStringArray) -> void:
-	_tile = int(atlas["tamano"])
-	for n: String in atlas["tiles"]:
-		_ids[n] = Vector2i(atlas["tiles"][n][0], atlas["tiles"][n][1])
-	var tileset := _make_tileset(atlas)
-	var floor_layer := TileMapLayer.new()
-	floor_layer.name = "Floor"
-	floor_layer.tile_set = tileset
-	floor_layer.z_index = -10 # el piso siempre abajo; personajes y paredes se ordenan por Y en la sala
-	var walls := TileMapLayer.new()
-	walls.name = "Walls"
-	walls.tile_set = tileset
-	walls.z_index = -9
-	add_child(floor_layer)
-	add_child(walls)
-	_size = Vector2i(rows[0].strip_edges().length(), rows.size())
-	for y: int in rows.size():
-		var row: String = rows[y].strip_edges()
-		for x: int in row.length():
-			var c: String = row[x]
-			var cell := Vector2i(x, y)
-			var center := (Vector2(cell) + Vector2(0.5, 0.5)) * _tile
-			floor_layer.set_cell(cell, 0, _ids["piso_11"])
-			match c:
-				"W":
-					walls.set_cell(cell, 0, _ids["pared_tope"])
-				"A", "T":
-					walls.set_cell(cell, 0, _ids["pared_cara_1"])
-					if c == "T":
-						var torch: Node2D = TORCH_SCENE.instantiate()
-						torch.position = center
-						add_child(torch)
-				"B":
-					walls.set_cell(cell, 0, _ids["pared_cara_2"])
-				"P":
-					walls.set_cell(cell, 0, _ids["columna_2"])
-					walls.set_cell(cell + Vector2i.UP, 0, _ids["columna_1"])
-					walls.set_cell(cell + Vector2i.UP * 2, 0, _ids["columna_0"])
+## Barriles, cajas y demás decoración que choca.
+func solid_decor() -> Array[StaticBody2D]:
+	return _solid_decor
+
+
+func vignette() -> Dictionary:
+	return recipe.get("vineta", {})
+
+
+func _process(delta: float) -> void:
+	for t: Dictionary in _torches:
+		t["t"] += delta
+		var frames: Array = t["frames"]
+		var f: int = int(t["t"] * float(recipe["antorcha"]["fps"])) % frames.size()
+		(t["sprite"] as Sprite2D).region_rect = frames[f]
+		var light: PointLight2D = t["light"]
+		var noise: FastNoiseLite = t["noise"]
+		var cfg: Dictionary = recipe["antorcha"]["luz"]
+		light.energy = float(cfg["energia"]) * (1.0 + noise.get_noise_1d(t["t"] * 9.0) * float(cfg["titileo"]) * 2.0)
+
+
+# --- Plano ---
+
+func _char(c: Vector2i) -> String:
+	if c.x < 0 or c.y < 0 or c.x >= _size.x or c.y >= _size.y:
+		return "#"
+	return _rows[c.y][c.x]
+
+
+func _is_wall(c: Vector2i) -> bool:
+	var ch: String = _char(c)
+	return ch == "#" or ch == "T"
+
+
+func _is_floor(c: Vector2i) -> bool:
+	return not _is_wall(c)
+
+
+## 0, 1 o 2 si la celda es cara de pared (fila de arriba, del medio o de abajo); -1 si no.
+func _face_row(c: Vector2i) -> int:
+	if not _is_wall(c):
+		return -1
+	for k in 3:
+		var below := c + Vector2i(0, k + 1)
+		var all_wall := true
+		for j in k:
+			all_wall = all_wall and _is_wall(c + Vector2i(0, j + 1))
+		if all_wall and _is_floor(below):
+			return 2 - k
+	return -1
+
+
+func _cell_center(c: Vector2i) -> Vector2:
+	return (Vector2(c) + Vector2(0.5, 0.5)) * _tile
+
+
+func _read_markers() -> void:
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			match _char(c):
 				"S":
-					_player_spawn = center
+					_player_spawn = _cell_center(c)
+					_reserved.append(c)
 				"E":
-					_enemy_spawns.append(center)
-	var ambient := CanvasModulate.new()
-	ambient.color = AMBIENT
-	add_child(ambient)
+					_enemy_spawns.append(_cell_center(c))
+					_reserved.append(c)
+				"P":
+					_reserved.append(c)
 
 
-## Un TileSet con un solo atlas; todo tile que no es piso choca (capa WALL_LAYER).
-func _make_tileset(atlas: Dictionary) -> TileSet:
+# --- Texturas y piezas ---
+
+func _texture(recorte: String) -> Texture2D:
+	if not _textures.has(recorte):
+		_textures[recorte] = load(_atlas[recorte]["png"])
+	return _textures[recorte]
+
+
+func _rect(recorte: String, pieza: String) -> Rect2:
+	var p: Array = _atlas[recorte]["piezas"][pieza]
+	return Rect2(p[0], p[1], p[2], p[3])
+
+
+func _sprite(recorte: String, pieza: String) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = _texture(recorte)
+	s.region_enabled = true
+	s.region_rect = _rect(recorte, pieza)
+	return s
+
+
+# --- Piso ---
+
+func _build_floor() -> void:
+	var cfg: Dictionary = recipe["piso"]
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(_tile, _tile)
-	ts.add_physics_layer()
-	ts.set_physics_layer_collision_layer(0, WALL_LAYER)
-	ts.set_physics_layer_collision_mask(0, 0)
+	var sources: Dictionary = {}
+	for rec: String in [cfg["recorte"], cfg["rotas"]["recorte"]]:
+		if not sources.has(rec):
+			sources[rec] = _add_source(ts, rec)
+	var layer := TileMapLayer.new()
+	layer.name = "Floor"
+	layer.tile_set = ts
+	layer.z_index = -20
+	add_child(layer)
+	var tiles: Array = cfg["tiles"]
+	var weights: Array = cfg["pesos"]
+	var total: float = 0.0
+	for w: float in weights:
+		total += w
+	var broken: Dictionary = cfg["rotas"]
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if not _is_floor(c):
+				continue
+			if _rng.randf() < float(broken["prob"]) and not c in _reserved:
+				var b: String = broken["tiles"][_rng.randi() % broken["tiles"].size()]
+				layer.set_cell(c, sources[broken["recorte"]], _atlas_coords(broken["recorte"], b))
+				continue
+			var roll: float = _rng.randf() * total
+			var pick: int = 0
+			while pick < weights.size() - 1 and roll > float(weights[pick]):
+				roll -= float(weights[pick])
+				pick += 1
+			# Con "voltear", cada losa sale espejada al azar: variedad sin cambiar el tono.
+			var alt: int = _rng.randi() % 4 if cfg.get("voltear", false) else 0
+			layer.set_cell(c, sources[cfg["recorte"]], _atlas_coords(cfg["recorte"], tiles[pick]), alt)
+
+
+func _add_source(ts: TileSet, recorte: String) -> int:
 	var src := TileSetAtlasSource.new()
-	src.texture = load(atlas["png"])
+	src.texture = _texture(recorte)
 	src.texture_region_size = Vector2i(_tile, _tile)
-	ts.add_source(src, 0)
-	var h: float = _tile / 2.0
-	var square := PackedVector2Array([Vector2(-h, -h), Vector2(h, -h), Vector2(h, h), Vector2(-h, h)])
-	for n: String in _ids:
-		src.create_tile(_ids[n])
-		if not n.begins_with("piso"):
-			var data: TileData = src.get_tile_data(_ids[n], 0)
-			data.add_collision_polygon(0)
-			data.set_collision_polygon_points(0, 0, square)
-	return ts
+	for n: String in _atlas[recorte]["piezas"]:
+		var coords := _atlas_coords(recorte, n)
+		var p: Array = _atlas[recorte]["piezas"][n]
+		if int(p[2]) == _tile and int(p[3]) == _tile and not src.has_tile(coords):
+			src.create_tile(coords)
+			# Alternativas 1, 2 y 3: espejada horizontal, vertical y las dos.
+			for flip: int in [1, 2, 3]:
+				var alt: int = src.create_alternative_tile(coords, flip)
+				var data: TileData = src.get_tile_data(coords, alt)
+				data.flip_h = flip & 1 != 0
+				data.flip_v = flip & 2 != 0
+	return ts.add_source(src)
+
+
+func _atlas_coords(recorte: String, pieza: String) -> Vector2i:
+	var p: Array = _atlas[recorte]["piezas"][pieza]
+	return Vector2i(int(p[0]) / _tile, int(p[1]) / _tile)
+
+
+# --- Paredes ---
+
+func _build_walls() -> void:
+	var cfg: Dictionary = recipe["pared"]
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(_tile, _tile)
+	var src_id: int = _add_source(ts, cfg["recorte"])
+	var faces := TileMapLayer.new()
+	faces.name = "WallFaces"
+	faces.tile_set = ts
+	faces.z_index = -17
+	add_child(faces)
+	var tops: Array[Vector2i] = []
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			var row: int = _face_row(c)
+			if row >= 0:
+				var variants: Array = cfg["cara"][row]
+				faces.set_cell(c, src_id, _atlas_coords(cfg["recorte"], variants[x % variants.size()]))
+			elif _is_wall(c):
+				tops.append(c)
+	var top_node := WallTops.new()
+	top_node.name = "WallTops"
+	top_node.z_index = -16
+	top_node.setup(tops, _tile, Color(cfg["tope"]), Color(cfg["borde"]), int(cfg["borde_ancho"]), _is_wall)
+	add_child(top_node)
+	var shadows := WallShadows.new()
+	shadows.name = "WallShadows"
+	shadows.z_index = -18
+	shadows.setup(_shadow_quads(cfg["sombra"]))
+	add_child(shadows)
+	_build_wall_collision()
+	_build_wall_occluders()
+
+
+## Sombra en el piso al pie de la pared norte (alta) y, más corta, al costado de las paredes laterales.
+func _shadow_quads(cfg: Dictionary) -> Array:
+	var quads: Array = []
+	var dark := Color(0, 0, 0, float(cfg["alfa"]))
+	var side_dark := Color(0, 0, 0, float(cfg["alfa_lateral"]))
+	var clear := Color(0, 0, 0, 0)
+	var h: float = float(cfg["alto"])
+	var w: float = float(cfg["lateral"])
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if not _is_floor(c):
+				continue
+			var o := Vector2(c * _tile)
+			if _face_row(c + Vector2i.UP) == 2:
+				quads.append([PackedVector2Array([o, o + Vector2(_tile, 0), o + Vector2(_tile, h), o + Vector2(0, h)]), PackedColorArray([dark, dark, clear, clear])])
+			if _is_wall(c + Vector2i.LEFT):
+				quads.append([PackedVector2Array([o, o + Vector2(w, 0), o + Vector2(w, _tile), o + Vector2(0, _tile)]), PackedColorArray([side_dark, clear, clear, side_dark])])
+			if _is_wall(c + Vector2i.RIGHT):
+				var r := o + Vector2(_tile, 0)
+				quads.append([PackedVector2Array([r - Vector2(w, 0), r, r + Vector2(0, _tile), r + Vector2(-w, _tile)]), PackedColorArray([clear, side_dark, side_dark, clear])])
+	return quads
+
+
+## Una caja de colisión por cada tramo horizontal de pared.
+func _build_wall_collision() -> void:
+	var body := StaticBody2D.new()
+	body.name = "WallBody"
+	body.collision_layer = WALL_LAYER
+	body.collision_mask = 0
+	add_child(body)
+	for y: int in _size.y:
+		var x: int = 0
+		while x < _size.x:
+			if not _is_wall(Vector2i(x, y)):
+				x += 1
+				continue
+			var start: int = x
+			while x < _size.x and _is_wall(Vector2i(x, y)):
+				x += 1
+			var shape := CollisionShape2D.new()
+			var rect := RectangleShape2D.new()
+			rect.size = Vector2((x - start) * _tile, _tile)
+			shape.shape = rect
+			shape.position = Vector2((start + x) * _tile / 2.0, (y + 0.5) * _tile)
+			body.add_child(shape)
+
+
+## Las paredes que no son caras proyectan sombra (las caras tienen antorchas encima).
+func _build_wall_occluders() -> void:
+	for y: int in _size.y:
+		var x: int = 0
+		while x < _size.x:
+			var c := Vector2i(x, y)
+			if not (_is_wall(c) and _face_row(c) == -1 and _touches_floor(c)):
+				x += 1
+				continue
+			var start: int = x
+			while x < _size.x and _is_wall(Vector2i(x, y)) and _face_row(Vector2i(x, y)) == -1 and _touches_floor(Vector2i(x, y)):
+				x += 1
+			_add_occluder(Vector2((start + x) * _tile / 2.0, (y + 0.5) * _tile), Vector2((x - start) * _tile, _tile), self)
+
+
+func _touches_floor(c: Vector2i) -> bool:
+	for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		if _is_floor(c + d):
+			return true
+	return false
+
+
+func _add_occluder(center: Vector2, size: Vector2, parent: Node) -> LightOccluder2D:
+	var occ := LightOccluder2D.new()
+	var poly := OccluderPolygon2D.new()
+	var h := size / 2.0
+	poly.polygon = PackedVector2Array([Vector2(-h.x, -h.y), Vector2(h.x, -h.y), Vector2(h.x, h.y), Vector2(-h.x, h.y)])
+	occ.occluder = poly
+	occ.position = center
+	parent.add_child(occ)
+	return occ
+
+
+# --- Manchas en el piso ---
+
+func _build_decals() -> void:
+	var layer := Node2D.new()
+	layer.name = "Decals"
+	layer.z_index = -19
+	add_child(layer)
+	var taken: Dictionary = {}
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if not _is_floor(c) or taken.has(c):
+				continue
+			for rule: Dictionary in recipe["manchas"]:
+				if rule.get("donde", "") == "junto_pared" and not _next_to_wall(c):
+					continue
+				if _rng.randf() < float(rule["prob"]):
+					var s: Sprite2D = _sprite(rule["recorte"], rule["pieza"])
+					s.position = _cell_center(c) + Vector2(_rng.randi_range(-4, 4), _rng.randi_range(-4, 4))
+					s.flip_h = _rng.randf() < 0.5
+					# Tinte y transparencia opcionales, para que la mancha no grite más que el piso.
+					s.modulate = Color(rule.get("color", "#ffffff"), float(rule.get("alfa", 1.0)))
+					layer.add_child(s)
+					taken[c] = true
+					break
+
+
+func _next_to_wall(c: Vector2i) -> bool:
+	for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		if _is_wall(c + d):
+			return true
+	return false
+
+
+# --- Columnas ---
+
+func _build_pillars() -> void:
+	var cfg: Dictionary = recipe["columna"]
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if _char(c) == "P":
+				_occupied[c] = true
+				_add_solid(cfg["recorte"], cfg["pieza"], _cell_center(c) + Vector2(0, _tile / 2.0 - 2), cfg["choca"], cfg["sombra"], "Pillar")
+
+
+## Algo que choca y se ordena por Y con los personajes: el origen es la base (los pies).
+func _add_solid(recorte: String, pieza: String, base: Vector2, hit: Array, occluder: Array, node_name: String) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.name = node_name
+	body.collision_layer = WALL_LAYER
+	body.collision_mask = 0
+	body.position = base
+	var s: Sprite2D = _sprite(recorte, pieza)
+	var r: Rect2 = s.region_rect
+	s.position = Vector2(0, -r.size.y / 2.0 + 2)
+	body.add_child(s)
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(hit[0], hit[1])
+	shape.shape = rect
+	shape.position = Vector2(0, -float(hit[1]) / 2.0)
+	body.add_child(shape)
+	_add_occluder(Vector2(0, -float(occluder[1]) / 2.0), Vector2(occluder[0], occluder[1]), body)
+	add_child(body)
+	return body
+
+
+# --- Antorchas ---
+
+func _build_torches() -> void:
+	var cfg: Dictionary = recipe["antorcha"]
+	var light_cfg: Dictionary = cfg["luz"]
+	var frames: Array = []
+	for f: String in cfg["cuadros"]:
+		frames.append(_rect(cfg["recorte"], f))
+	var tex := _light_texture()
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if _char(c) != "T":
+				continue
+			_occupied[c] = true
+			var s := Sprite2D.new()
+			s.texture = _texture(cfg["recorte"])
+			s.region_enabled = true
+			s.region_rect = frames[0]
+			s.centered = false
+			s.position = Vector2(c * _tile)
+			s.z_index = -15
+			s.name = "Torch"
+			add_child(s)
+			var light := PointLight2D.new()
+			light.name = "TorchLight"
+			light.texture = tex
+			light.color = Color(light_cfg["color"])
+			light.energy = float(light_cfg["energia"])
+			light.texture_scale = float(light_cfg["escala"])
+			light.shadow_enabled = bool(light_cfg["sombras"])
+			light.shadow_filter = Light2D.SHADOW_FILTER_PCF5
+			light.shadow_filter_smooth = 2.0
+			light.shadow_color = Color(0, 0, 0, 0.75)
+			light.position = Vector2(c * _tile) + Vector2(_tile / 2.0, float(light_cfg["alto"]))
+			add_child(light)
+			var noise := FastNoiseLite.new()
+			noise.seed = _rng.randi()
+			noise.frequency = 1.5
+			_torches.append({"sprite": s, "frames": frames, "t": _rng.randf() * 10.0, "light": light, "noise": noise})
+
+
+func _light_texture() -> GradientTexture2D:
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+	grad.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 256
+	tex.height = 256
+	return tex
+
+
+# --- Decoración ---
+
+func _build_decor() -> void:
+	var wall_layer := Node2D.new()
+	wall_layer.name = "WallDecor"
+	wall_layer.z_index = -15
+	add_child(wall_layer)
+	var floor_layer := Node2D.new()
+	floor_layer.name = "FloorDecor"
+	floor_layer.z_index = -19
+	add_child(floor_layer)
+	for rule: Dictionary in recipe["decoracion"]:
+		var amount: Array = rule["cantidad"]
+		var n: int = _rng.randi_range(int(amount[0]), int(amount[1]))
+		var cells: Array[Vector2i] = _candidates(rule)
+		var r: Rect2 = _rect(rule["recorte"], rule["pieza"])
+		var wide: int = ceili(r.size.x / _tile)
+		for i in n:
+			if cells.is_empty():
+				break
+			var c: Vector2i = cells.pop_at(_rng.randi() % cells.size())
+			if wide > 1 and (_occupied.has(c + Vector2i.RIGHT) or not _is_floor(c + Vector2i.RIGHT) and rule["donde"] != "pared_norte"):
+				continue
+			for k in wide:
+				_occupied[c + Vector2i(k, 0)] = true
+			var center := _cell_center(c) + Vector2((wide - 1) * _tile / 2.0, 0)
+			match str(rule["donde"]):
+				"pared_norte", "esquina":
+					var s: Sprite2D = _sprite(rule["recorte"], rule["pieza"])
+					s.centered = false
+					s.position = Vector2(c * _tile)
+					s.flip_h = rule["donde"] == "esquina" and c.x < _size.x / 2
+					wall_layer.add_child(s)
+				_:
+					if rule.has("choca"):
+						_solid_decor.append(_add_solid(rule["recorte"], rule["pieza"], center + Vector2(0, _tile / 2.0 - 2), rule["choca"], [float(rule["choca"][0]) * 0.8, float(rule["choca"][1]) * 0.8], "Decor"))
+					else:
+						var s: Sprite2D = _sprite(rule["recorte"], rule["pieza"])
+						s.position = center + Vector2(_rng.randi_range(-3, 3), _rng.randi_range(-3, 3))
+						s.flip_h = _rng.randf() < 0.5
+						s.modulate = Color(rule.get("color", "#ffffff"), float(rule.get("alfa", 1.0)))
+						floor_layer.add_child(s)
+
+
+func _candidates(rule: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var margin: int = int(recipe.get("lejos_de_spawn", 3))
+	var torch_cols: Dictionary = {}
+	for y: int in _size.y:
+		for x: int in _size.x:
+			if _char(Vector2i(x, y)) == "T":
+				for dx in [-1, 0, 1]:
+					torch_cols[x + dx] = true
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if _occupied.has(c):
+				continue
+			match str(rule["donde"]):
+				"pared_norte":
+					if _face_row(c) == 1 and not torch_cols.has(x) and _face_row(c + Vector2i.LEFT) >= 0 and _face_row(c + Vector2i.RIGHT) >= 0:
+						out.append(c)
+				"esquina":
+					if _face_row(c) == 2 and (_is_wall(c + Vector2i(-1, 1)) or _is_wall(c + Vector2i(1, 1))):
+						out.append(c)
+				"junto_pared":
+					if _is_floor(c) and _next_to_wall(c) and _far_from_reserved(c, margin):
+						out.append(c)
+				"libre":
+					if _is_floor(c) and not _next_to_wall(c) and _far_from_reserved(c, margin):
+						out.append(c)
+	return out
+
+
+func _far_from_reserved(c: Vector2i, margin: int) -> bool:
+	for r: Vector2i in _reserved:
+		if absi(r.x - c.x) < margin and absi(r.y - c.y) < margin:
+			return false
+	return true
+
+
+# --- Ambiente ---
+
+func _build_ambient() -> void:
+	var ambient := CanvasModulate.new()
+	ambient.color = Color(recipe["luz"]["ambiente"])
+	add_child(ambient)
+	var cfg: Dictionary = recipe["polvo"]
+	var dust := CPUParticles2D.new()
+	dust.name = "Dust"
+	dust.z_index = 50
+	var area: Rect2 = floor_bounds()
+	dust.position = area.get_center()
+	dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	dust.emission_rect_extents = area.size / 2.0
+	dust.amount = int(cfg["cantidad"])
+	dust.lifetime = float(cfg["vida"])
+	dust.preprocess = float(cfg["vida"])
+	dust.direction = Vector2(0.3, -1)
+	dust.spread = 180.0
+	dust.gravity = Vector2(0, -0.6)
+	dust.initial_velocity_min = float(cfg["velocidad"]) * 0.3
+	dust.initial_velocity_max = float(cfg["velocidad"])
+	dust.scale_amount_min = 1.0
+	dust.scale_amount_max = 1.0
+	var base := Color(cfg["color"])
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.3, 0.7, 1.0])
+	ramp.colors = PackedColorArray([Color(base, 0.0), Color(base, float(cfg["alfa"])), Color(base, float(cfg["alfa"])), Color(base, 0.0)])
+	dust.color_ramp = ramp
+	add_child(dust)

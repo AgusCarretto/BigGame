@@ -49,6 +49,19 @@ for (const [id, uso, lic, base_] of [
   ['propio_bomba', 'objeto', 'propia', 'dibujada por código'], ['propio_gancho', 'objeto', 'propia', 'dibujado por código'], ['propio_corona', 'jefe zona 1', 'propia', 'dibujada por código; evita hat_formal_crown, que es CC-BY-SA'],
 ]) add(id, uso, '(por hacer)', lic, base_, '', '', 'proyecto', '');
 
+// LPC Revised (ElizaWy): la licencia de cada PNG sale de su Credits.txt (tools/arte/revised.js).
+const rev = require('./revised.js');
+const pathR = require('path');
+const walkR = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walkR(pathR.join(d, e.name)) : [pathR.join(d, e.name)]) : [];
+for (const f of walkR(rev.DIR).filter(f => f.endsWith('.png')).sort()) {
+  const relp = pathR.relative(rev.DIR, f).replace(/\\/g, '/');
+  const c = rev.credit(f);
+  if (!c) throw new Error('sin entrada en Credits.txt: ' + relp);
+  add(lpcrId(relp), 'escenario', 'revised/' + relp, c.licencia, c.verificacion, '', '', c.autores, c.fuentes);
+}
+function lpcrId(relp) { return 'lpcr_' + relp.replace(/\.png$/, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/_+$/, '').toLowerCase(); }
+add('bat_evert', 'enemigo: murciélago', 'bat-evert/bat.png', 'OGA-BY 3.0', 'página de OpenGameArt revisada a mano el 2026-11-29', '', '', 'bagzie; bluecarrot16 ("[LPC] Bat extended"; Evert pide no acreditarlo)', base + 'lpc-bat-combinedextended');
+
 const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v;
 fs.writeFileSync(OUT, rows.map(r => r.map(q).join(',')).join('\n') + '\n');
 const n = k => rows.slice(1).filter(r => r[5] === k).length;

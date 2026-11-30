@@ -6,7 +6,9 @@ console.log('columnas', h.length, 'filas', rows.length, 'filas mal formadas', ro
 const chars = ['protagonista', 'armadura', 'arma', 'amuleto', 'npc'];
 console.log('personajes con licencia no permitida', rows.filter(r => chars.includes(r[1]) && !/^(CC0|OGA-BY)/.test(r[3])).map(r => r[0]));
 const missing = [];
-for (const r of rows) for (const p of r[2].split(' ').filter(p => /\.png$|\/$/.test(p))) if (!fs.existsSync(path.join(R, 'assets_src/lpc', p))) missing.push(r[0] + ' ' + p);
+// Un archivo con espacios en el nombre (LPC Revised) es una sola ruta; si no existe entera, se separa por espacios.
+const pathsOf = f => fs.existsSync(path.join(R, 'assets_src/lpc', f)) ? [f] : f.split(' ');
+for (const r of rows) for (const p of pathsOf(r[2]).filter(p => /\.png$|\/$/.test(p))) if (!fs.existsSync(path.join(R, 'assets_src/lpc', p))) missing.push(r[0] + ' ' + p);
 console.log('rutas inexistentes', missing);
 const doc = fs.readFileSync(path.join(R, 'docs/arte-inventario.md'), 'utf8');
 console.log('enlaces rotos', [...doc.matchAll(/\]\(([^)#:]+)\)/g)].map(m => m[1]).filter(l => !fs.existsSync(path.join(R, 'docs', l))));

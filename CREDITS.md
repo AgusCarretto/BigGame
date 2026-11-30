@@ -2,16 +2,6 @@
 
 Generado por `node tools/arte/importar.js`: no editar a mano.
 
-## CC-BY-SA 3.0
-
-- **tiles_base_out**: Lanea Zimmerman (Sharm); Daniel Eddeland; Casper Nilsson; Johann CHARLOT; Skyler Robert Colladay; Daniel Armstrong (HughSpectrum); ver Attribution.txt
-  - Fuente: https://opengameart.org/content/lpc-tile-atlas
-  - Archivos: 1
-
-- **tiles_terrain**: Lanea Zimmerman (Sharm); Daniel Eddeland; Casper Nilsson; Johann CHARLOT; Skyler Robert Colladay; Daniel Armstrong (HughSpectrum); ver Attribution.txt
-  - Fuente: https://opengameart.org/content/lpc-tile-atlas
-  - Archivos: 1
-
 ## CC0
 
 - **shadow**: drjamgo@hotmail.com; JaidynReiman
@@ -69,6 +59,42 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **weapon_sword_arming**: ElizaWy; walk and down by JaidynReiman
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more
   - Archivos: 22
+
+- **lpcr_objects_wall_items_lighting_wall**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Lighting,%20Wall.png https://opengameart.org/content/lpc-modified-base-tiles
+  - Archivos: 1
+
+- **lpcr_objects_furniture_barrel**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Barrel.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - Archivos: 1
+
+- **lpcr_objects_furniture_crate**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Crate.png
+  - Archivos: 1
+
+- **lpcr_structure_pillars_stone_pillar_a**: Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Pillars/Stone%20Pillar%20A.png https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
+- **lpcr_objects_small_items_skeletons_a**: Lanea Zimmerman (Sharm)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Skeletons%20A.png https://opengameart.org/content/lpc-dungeon-elements
+  - Archivos: 1
+
+- **lpcr_structure_walls_jagged_stone_walls**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Jagged%20Stone%20Walls.png https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
+- **lpcr_structure_floor_tile_a**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Tile%20A.png
+  - Archivos: 1
+
+- **lpcr_objects_small_items_dungeon_elements**: Lanea Zimmerman (Sharm)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Dungeon%20Elements.png https://opengameart.org/content/lpc-dungeon-elements
+  - Archivos: 1
+
+- **lpcr_structure_floor_gritty_dirt**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Gritty%20Dirt.png https://opengameart.org/content/lpc-dungeon-elements
+  - Archivos: 1
 
 ## SIL OFL 1.1
 

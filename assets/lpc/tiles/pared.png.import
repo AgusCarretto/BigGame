@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oiwibuq4fp4i"
-path="res://.godot/imported/mazmorra.png-86b760b994c041bec0609e3c7f14efba.ctex"
+uid="uid://bk2a73kv6usd0"
+path="res://.godot/imported/pared.png-ebbccf6b9dd7458104af46ea28b4d425.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lpc/tiles/mazmorra.png"
-dest_files=["res://.godot/imported/mazmorra.png-86b760b994c041bec0609e3c7f14efba.ctex"]
+source_file="res://assets/lpc/tiles/pared.png"
+dest_files=["res://.godot/imported/pared.png-ebbccf6b9dd7458104af46ea28b4d425.ctex"]
 
 [params]
 

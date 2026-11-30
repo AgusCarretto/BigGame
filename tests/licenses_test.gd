@@ -27,6 +27,15 @@ func _initialize() -> void:
 			_check(Credits.is_free(license), "%s %s: %s" % [capa["id"], anim, license])
 			break
 
+	_section("todo el arte es CC0 u OGA-BY (fuentes OFL y arte propio aparte)")
+	var blocked: Array[String] = []
+	for r: Dictionary in rows:
+		var lic: String = r["licencia"]
+		var font: bool = lic.begins_with("SIL OFL") and str(r["archivo"]).get_extension() in ["ttf", "otf", "txt"]
+		if not (Credits.is_free(lic) or lic == "propio" or font):
+			blocked.append("%s (%s)" % [r["archivo"], lic])
+	_check(blocked.is_empty(), "sin CC-BY, CC-BY-SA ni GPL: %s" % [blocked])
+
 	_section("licencias sin confirmar")
 	var fake: Array = [
 		{"archivo": "a.png", "verificacion": "archivo por archivo contra CREDITS"},

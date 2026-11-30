@@ -99,7 +99,7 @@ for (const [id, ch] of Object.entries(sel.personajes)) {
     if (!d) die(`no existe la definición ${name}`);
     const r = reg.get(name);
     if (!r) die(`${name} no está en docs/arte-licencias.csv`);
-    if (ch.tipo !== 'enemigo' && !FREE.test(r.licencia)) die(`${id}: ${name} es ${r.licencia}; los personajes solo pueden ser CC0 u OGA-BY`);
+    if (!FREE.test(r.licencia)) die(`${id}: ${name} es ${r.licencia}; todo el arte tiene que ser CC0 u OGA-BY`);
     const variant = d.variants?.length ? (color || d.variants[0]).replace(/ /g, '_') : null;
     const rc = d.recolors && (d.recolors.material ? d.recolors : d.recolors.color_1);
     const rampa = rc && color && !variant ? ramp(rc.material, color) : null;
@@ -131,18 +131,51 @@ for (const [id, ch] of Object.entries(sel.personajes)) {
   parts[id] = { capas };
 }
 
-// --- Recortes de tiles ---
+const freeOrDie = (pieza, what) => {
+  const r = reg.get(pieza);
+  if (!r) die(`${what}: la pieza ${pieza} no está en docs/arte-licencias.csv`);
+  if (!FREE.test(r.licencia)) die(`${what}: ${pieza} es ${r.licencia}; todo el arte tiene que ser CC0 u OGA-BY`);
+};
+
+// --- Recortes: piezas de un PNG fuente, de 32×32 o de cualquier tamaño ([x, y] o [x, y, w, h]) ---
+// Se empaquetan en filas; las piezas de 32×32 quedan alineadas a la grilla (sirven de tiles).
 const tiles = {};
 for (const r of sel.recortes) {
-  const src = decode(path.join(LPC, r.archivo)), names = Object.keys(r.tiles), cols = 8, S = r.tamano;
-  const c = canvas(cols * S, Math.ceil(names.length / cols) * S);
+  freeOrDie(r.pieza, `recorte ${r.id}`);
+  const src = decode(path.join(LPC, r.archivo)), S = r.tamano || 32;
+  const pieces = Object.entries(r.piezas).map(([n, v]) => [n, v.length === 4 ? v : [v[0], v[1], S, S]]);
+  const W = Math.max(8 * S, ...pieces.map(([, p]) => Math.ceil(p[2] / S) * S));
+  let x = 0, y = 0, rowH = 0;
   const pos = {};
-  names.forEach((n, i) => { const [x, y] = r.tiles[n]; blit(c, src, x, y, S, S, (i % cols) * S, Math.floor(i / cols) * S); pos[n] = [i % cols, Math.floor(i / cols)]; });
+  for (const [n, [, , w, h]] of pieces) {
+    if (x + w > W) { x = 0; y += rowH; rowH = 0; }
+    pos[n] = [x, y, w, h];
+    x += Math.ceil(w / S) * S;
+    rowH = Math.max(rowH, Math.ceil(h / S) * S);
+  }
+  const c = canvas(W, y + rowH);
+  for (const [n, [sx, sy, w, h]] of pieces) {
+    if (sx + w > src.w || sy + h > src.h) die(`recorte ${r.id}.${n} se sale de ${r.archivo}`);
+    blit(c, src, sx, sy, w, h, pos[n][0], pos[n][1]);
+  }
   const out = path.join(ROOT, OUT_LPC, 'tiles', `${r.id}.png`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   encode(out, c);
   credit(rel(out), r.pieza);
-  tiles[r.id] = { png: 'res://' + rel(out), tamano: S, tiles: pos };
+  tiles[r.id] = { png: 'res://' + rel(out), tamano: S, piezas: pos };
+}
+
+// --- Hojas sueltas (monstruos que no son del generador): se copian enteras ---
+const hojas = {};
+for (const h of sel.hojas || []) {
+  freeOrDie(h.pieza, `hoja ${h.id}`);
+  const src = path.join(LPC, h.archivo), out = path.join(ROOT, OUT_LPC, 'hojas', `${h.id}.png`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.copyFileSync(src, out);
+  copied.set(out, h.pieza);
+  credit(rel(out), h.pieza);
+  const img = decode(src);
+  hojas[h.id] = { png: 'res://' + rel(out), cuadro: h.cuadro, columnas: img.w / h.cuadro, filas: img.h / h.cuadro, animaciones: h.animaciones || {} };
 }
 
 // --- Arte propio y externo (fuentes, sonidos) ---
@@ -172,6 +205,7 @@ for (const e of sel.externos) {
 const json = (f, o) => fs.writeFileSync(path.join(ROOT, f), JSON.stringify(o, null, '\t') + '\n');
 json('data/art/parts.json', parts);
 json('data/art/tiles.json', tiles);
+json('data/art/hojas.json', hojas);
 credits.sort((a, b) => a.archivo.localeCompare(b.archivo));
 json('data/credits.json', credits);
 const byPiece = new Map();
@@ -184,4 +218,4 @@ for (const lic of Object.keys(byLic).sort()) {
   for (const p of byLic[lic]) md += `\n- **${p.pieza}**: ${p.autores}${p.fuentes ? `\n  - Fuente: ${p.fuentes}` : ''}${/^sin confirmar/i.test(p.verificacion) ? `\n  - Licencia sin confirmar: ${p.verificacion}` : ''}\n  - Archivos: ${p.archivos.length}\n`;
 }
 fs.writeFileSync(path.join(ROOT, 'CREDITS.md'), md);
-console.log(`Importado: ${Object.keys(parts).length} personajes, ${Object.keys(tiles).length} recortes, ${credits.length} archivos con crédito.`);
+console.log(`Importado: ${Object.keys(parts).length} personajes, ${Object.keys(tiles).length} recortes, ${Object.keys(hojas).length} hojas, ${credits.length} archivos con crédito.`);

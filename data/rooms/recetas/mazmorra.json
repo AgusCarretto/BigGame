@@ -1,0 +1,232 @@
+{
+	"_comentario": "Receta de sala: qué tiles, decoración, luz y ambiente usa. Sirve para cualquier plano de data/rooms/*.txt (# pared, . piso, T antorcha en la pared, P columna, S jugador, E enemigo). Las piezas salen de data/art/tiles.json.",
+	"semilla": 1337,
+	"piso": {
+		"recorte": "piso",
+		"tiles": [
+			"base_1"
+		],
+		"pesos": [
+			1
+		],
+		"rotas": {
+			"recorte": "tierra",
+			"tiles": [
+				"roto"
+			],
+			"prob": 0.025
+		},
+		"voltear": true
+	},
+	"pared": {
+		"recorte": "pared",
+		"cara": [
+			[
+				"sup_1"
+			],
+			[
+				"med_1"
+			],
+			[
+				"inf_1"
+			]
+		],
+		"tope": "#16121b",
+		"borde": "#4b4560",
+		"borde_ancho": 2,
+		"sombra": {
+			"alto": 20,
+			"alfa": 0.55,
+			"lateral": 10,
+			"alfa_lateral": 0.35
+		}
+	},
+	"columna": {
+		"recorte": "columna",
+		"pieza": "columna",
+		"choca": [
+			22,
+			12
+		],
+		"sombra": [
+			18,
+			8
+		]
+	},
+	"antorcha": {
+		"recorte": "antorcha",
+		"cuadros": [
+			"f0",
+			"f1",
+			"f2"
+		],
+		"fps": 9,
+		"luz": {
+			"color": "#ffb066",
+			"energia": 1.45,
+			"escala": 2.6,
+			"titileo": 0.16,
+			"sombras": true,
+			"alto": 14
+		}
+	},
+	"manchas": [
+		{
+			"recorte": "suciedad",
+			"pieza": "grieta",
+			"prob": 0.025,
+			"alfa": 0.85
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "mancha",
+			"prob": 0.02,
+			"color": "#5d5466",
+			"alfa": 0.55
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "charco",
+			"prob": 0.008,
+			"alfa": 0.8
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "musgo_a",
+			"prob": 0.14,
+			"donde": "junto_pared"
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "musgo_b",
+			"prob": 0.08,
+			"donde": "junto_pared"
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "hueso",
+			"prob": 0.015
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "calavera",
+			"prob": 0.005
+		}
+	],
+	"decoracion": [
+		{
+			"recorte": "suciedad",
+			"pieza": "telarana_a",
+			"donde": "esquina",
+			"cantidad": [
+				2,
+				2
+			]
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "cadenas",
+			"donde": "pared_norte",
+			"cantidad": [
+				2,
+				3
+			]
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "colgado",
+			"donde": "pared_norte",
+			"cantidad": [
+				1,
+				1
+			]
+		},
+		{
+			"recorte": "barriles",
+			"pieza": "barril",
+			"donde": "junto_pared",
+			"cantidad": [
+				2,
+				3
+			],
+			"choca": [
+				20,
+				10
+			]
+		},
+		{
+			"recorte": "barriles",
+			"pieza": "barriles",
+			"donde": "junto_pared",
+			"cantidad": [
+				1,
+				1
+			],
+			"choca": [
+				50,
+				12
+			]
+		},
+		{
+			"recorte": "cajas",
+			"pieza": "caja_a",
+			"donde": "junto_pared",
+			"cantidad": [
+				1,
+				2
+			],
+			"choca": [
+				28,
+				16
+			]
+		},
+		{
+			"recorte": "cajas",
+			"pieza": "cajita",
+			"donde": "junto_pared",
+			"cantidad": [
+				1,
+				2
+			],
+			"choca": [
+				18,
+				10
+			]
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "huesos",
+			"donde": "libre",
+			"cantidad": [
+				1,
+				2
+			],
+			"color": "#a89c90",
+			"alfa": 0.9
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "calaveras",
+			"donde": "junto_pared",
+			"cantidad": [
+				1,
+				1
+			]
+		}
+	],
+	"lejos_de_spawn": 3,
+	"luz": {
+		"ambiente": "#6e6789"
+	},
+	"polvo": {
+		"cantidad": 40,
+		"color": "#ffe7c4",
+		"alfa": 0.5,
+		"vida": 7,
+		"velocidad": 4
+	},
+	"vineta": {
+		"fuerza": 0.5,
+		"suavidad": 0.6
+	}
+}

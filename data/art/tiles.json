@@ -1,77 +1,289 @@
 {
-	"mazmorra": {
-		"png": "res://assets/lpc/tiles/mazmorra.png",
+	"piso": {
+		"png": "res://assets/lpc/tiles/piso.png",
 		"tamano": 32,
-		"tiles": {
-			"piso_00": [
+		"piezas": {
+			"base_0": [
 				0,
-				0
-			],
-			"piso_10": [
-				1,
-				0
-			],
-			"piso_20": [
-				2,
-				0
-			],
-			"piso_01": [
-				3,
-				0
-			],
-			"piso_11": [
-				4,
-				0
-			],
-			"piso_21": [
-				5,
-				0
-			],
-			"piso_02": [
-				6,
-				0
-			],
-			"piso_12": [
-				7,
-				0
-			],
-			"piso_22": [
 				0,
-				1
+				32,
+				32
 			],
-			"pared_tope": [
-				1,
-				1
+			"base_1": [
+				32,
+				0,
+				32,
+				32
 			],
-			"pared_cara_1": [
-				2,
-				1
+			"base_2": [
+				64,
+				0,
+				32,
+				32
 			],
-			"pared_cara_2": [
-				3,
-				1
+			"base_3": [
+				96,
+				0,
+				32,
+				32
+			]
+		}
+	},
+	"tierra": {
+		"png": "res://assets/lpc/tiles/tierra.png",
+		"tamano": 32,
+		"piezas": {
+			"roto": [
+				0,
+				0,
+				32,
+				32
 			],
-			"columna_0": [
-				4,
-				1
+			"roto_b": [
+				32,
+				0,
+				32,
+				32
+			]
+		}
+	},
+	"pared": {
+		"png": "res://assets/lpc/tiles/pared.png",
+		"tamano": 32,
+		"piezas": {
+			"sup_0": [
+				0,
+				0,
+				32,
+				32
 			],
-			"columna_1": [
-				5,
-				1
+			"sup_1": [
+				32,
+				0,
+				32,
+				32
 			],
-			"columna_2": [
-				6,
-				1
+			"sup_2": [
+				64,
+				0,
+				32,
+				32
+			],
+			"med_0": [
+				96,
+				0,
+				32,
+				32
+			],
+			"med_1": [
+				128,
+				0,
+				32,
+				32
+			],
+			"med_2": [
+				160,
+				0,
+				32,
+				32
+			],
+			"inf_0": [
+				192,
+				0,
+				32,
+				32
+			],
+			"inf_1": [
+				224,
+				0,
+				32,
+				32
+			],
+			"inf_2": [
+				0,
+				32,
+				32,
+				32
+			]
+		}
+	},
+	"columna": {
+		"png": "res://assets/lpc/tiles/columna.png",
+		"tamano": 32,
+		"piezas": {
+			"columna": [
+				0,
+				0,
+				32,
+				96
 			]
 		}
 	},
 	"antorcha": {
 		"png": "res://assets/lpc/tiles/antorcha.png",
 		"tamano": 32,
-		"tiles": {
-			"antorcha": [
+		"piezas": {
+			"f0": [
 				0,
-				0
+				0,
+				32,
+				64
+			],
+			"f1": [
+				32,
+				0,
+				32,
+				64
+			],
+			"f2": [
+				64,
+				0,
+				32,
+				64
+			],
+			"apagada": [
+				96,
+				0,
+				32,
+				64
+			]
+		}
+	},
+	"suciedad": {
+		"png": "res://assets/lpc/tiles/suciedad.png",
+		"tamano": 32,
+		"piezas": {
+			"musgo_a": [
+				0,
+				0,
+				32,
+				32
+			],
+			"musgo_b": [
+				32,
+				0,
+				32,
+				32
+			],
+			"telarana_a": [
+				64,
+				0,
+				32,
+				32
+			],
+			"telarana_b": [
+				96,
+				0,
+				32,
+				32
+			],
+			"charco": [
+				128,
+				0,
+				32,
+				32
+			],
+			"grieta": [
+				160,
+				0,
+				32,
+				32
+			],
+			"mancha": [
+				192,
+				0,
+				32,
+				32
+			],
+			"cadenas": [
+				224,
+				0,
+				32,
+				32
+			]
+		}
+	},
+	"huesos": {
+		"png": "res://assets/lpc/tiles/huesos.png",
+		"tamano": 32,
+		"piezas": {
+			"calavera": [
+				0,
+				0,
+				32,
+				32
+			],
+			"calaveras": [
+				32,
+				0,
+				32,
+				32
+			],
+			"hueso": [
+				64,
+				0,
+				32,
+				32
+			],
+			"huesos": [
+				96,
+				0,
+				32,
+				32
+			],
+			"colgado": [
+				128,
+				0,
+				32,
+				64
+			]
+		}
+	},
+	"barriles": {
+		"png": "res://assets/lpc/tiles/barriles.png",
+		"tamano": 32,
+		"piezas": {
+			"barril": [
+				0,
+				0,
+				32,
+				64
+			],
+			"barril_b": [
+				32,
+				0,
+				32,
+				64
+			],
+			"barriles": [
+				64,
+				0,
+				64,
+				64
+			]
+		}
+	},
+	"cajas": {
+		"png": "res://assets/lpc/tiles/cajas.png",
+		"tamano": 32,
+		"piezas": {
+			"caja_a": [
+				0,
+				0,
+				32,
+				32
+			],
+			"caja_b": [
+				32,
+				0,
+				32,
+				32
+			],
+			"cajita": [
+				64,
+				0,
+				32,
+				32
 			]
 		}
 	}
