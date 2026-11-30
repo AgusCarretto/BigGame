@@ -30,6 +30,48 @@
 			"piso": 0
 		},
 		{
+			"id": "cabana",
+			"tipo": "interior",
+			"interior": "cabana",
+			"nombre": "PLACE_CABIN",
+			"piso": 0
+		},
+		{
+			"id": "casa_ines",
+			"tipo": "interior",
+			"interior": "casa_ines",
+			"nombre": "PLACE_INES",
+			"piso": 0
+		},
+		{
+			"id": "casa_simon",
+			"tipo": "interior",
+			"interior": "casa_simon",
+			"nombre": "PLACE_SIMON",
+			"piso": 0
+		},
+		{
+			"id": "carpinteria",
+			"tipo": "interior",
+			"interior": "carpinteria",
+			"nombre": "PLACE_CARPENTRY",
+			"piso": 0
+		},
+		{
+			"id": "casa_elias",
+			"tipo": "interior",
+			"interior": "casa_elias",
+			"nombre": "PLACE_ELIAS",
+			"piso": 0
+		},
+		{
+			"id": "posada",
+			"tipo": "interior",
+			"interior": "posada",
+			"nombre": "PLACE_INN",
+			"piso": 0
+		},
+		{
 			"id": "piso1",
 			"plano": "res://data/rooms/piso1.txt",
 			"receta": "res://data/rooms/recetas/mazmorra.json",

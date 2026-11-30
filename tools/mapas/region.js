@@ -129,14 +129,15 @@ for (let i = 0; i < 14; i++) { const x = 40 + Math.floor(rand() * 60), y = 70 + 
 const BUILDINGS = {
   P: { door: [93, 44], clear: [89, 36, 99, 44] },   // posada El Farol (casa grande)
   U: { door: [36, 43], clear: [34, 37, 40, 43] },   // carpintería de Fermín (y casa de Simón)
-  Z: { door: [30, 42], clear: [25, 36, 31, 42] },   // cabaña de Ramiro, en la orilla
+  Z: { door: [25, 41], clear: [19, 35, 29, 43] },   // cabaña de Ramiro, en la orilla (separada de la carpintería)
   O: { door: [121, 50], clear: [114, 42, 127, 50] }, // casa de Don Elías, con la torre a la izquierda
 };
 for (const [ch, b] of Object.entries(BUILDINGS)) {
   const [x0, y0, x1, y1] = b.clear;
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (!['~', 'n', 'Q'].includes(get(x, y))) set(x, y, '_');
   set(b.door[0], b.door[1], ch);
-  path_(b.door[0], b.door[1] + 1);
+  // Camino de la puerta hasta el camino más cercano de abajo.
+  for (let y = b.door[1] + 1; y <= b.door[1] + 4 && get(b.door[0], y) !== '-'; y++) path_(b.door[0], y);
 }
 // Caminito de la casa de Elías: baja de la puerta, va al oeste por debajo de la torre y sube al camino del este.
 for (let y = 51; y <= 53; y++) path_(121, y);

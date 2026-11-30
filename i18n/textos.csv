@@ -212,3 +212,32 @@ SIGN_ELDER_HOME,Old Elías's house,Casa de Don Elías
 MENU_FPS_ON,FPS: shown,FPS: a la vista
 MENU_FPS_OFF,FPS: hidden,FPS: ocultos
 FPS_TEXT,%d FPS · %.1f ms · min %d,%d FPS · %.1f ms · mín %d
+PLACE_INN,The Lantern Inn,Posada El Farol
+PLACE_ELIAS,Old Elías's house,Casa de Don Elías
+PLACE_CARPENTRY,Carpentry,Carpintería
+PLACE_SIMON,Simón's house,Casa de Simón
+PLACE_INES,Doña Inés's house,Casa de Doña Inés
+PLACE_CABIN,Ramiro's cabin,Cabaña de Ramiro
+SIGN_SIMON,Fermín & Simón,Fermín y Simón
+SIGN_INES,Doña Inés,Doña Inés
+NPC_INNKEEPER,Marga,Marga
+NPC_CARPENTER,Fermín,Fermín
+NPC_FISHER,Ramiro,Ramiro
+NPC_PATRON,Regular,Parroquiano
+SAY_MARGA_1,"Sit wherever you like, love. The stew's still hot.","Sentate donde quieras, querido. El guiso está caliente."
+SAY_MARGA_2,Bruno sang again last night. The cat hid under the stairs.,Anoche cantó Bruno otra vez. El gato se escondió abajo de la escalera.
+SAY_MARGA_3,"If you bring me fish from the lake, I'll make you something that heals.","Si me traés pescado del lago, te cocino algo que cura."
+SAY_FERMIN_1,"Measure twice, cut once. My father said it, and his father too.","Medí dos veces, cortá una. Lo decía mi padre, y el padre de él."
+SAY_FERMIN_2,Simón left early with his maps. That boy draws everything.,Simón salió temprano con sus mapas. Ese chico dibuja todo.
+SAY_FERMIN_3,"If something breaks, bring it. Wood forgives.","Si algo se rompe, traelo. La madera perdona."
+SAY_RAMIRO_1,Thirty years ago a catfish cut my line. I never saw it again.,Hace treinta años un bagre me cortó la línea. Nunca más lo vi.
+SAY_RAMIRO_2,The lake is quiet today. That's when the big ones think.,El lago está quieto hoy. Ahí es cuando piensan los grandes.
+SAY_RAMIRO_3,That empty plaque on the wall is waiting for someone.,Esa placa vacía de la pared está esperando a alguien.
+SAY_PATRON_1,Marga's stew could wake the dead. Don't tell the skeletons.,El guiso de Marga levanta a los muertos. No les digas a los esqueletos.
+SAY_PATRON_2,"I went down once. Second room. Came back up, ordered a drink.","Yo bajé una vez. Segunda sala. Subí y me pedí algo."
+SAY_SIMON_1,I'm mapping the forest. Want to see? It's almost done. Almost.,Estoy dibujando el mapa del bosque. ¿Querés ver? Ya casi está. Casi.
+SAY_SIMON_2,"Dad says the fishing rods are mine now. Well, one is yours.","Papá dice que las cañas ya son mías. Bueno, una es tuya."
+SAY_SIMON_3,Let's go fishing later. Today they're biting.,Después vamos a pescar. Hoy pican.
+NPC_TRAVELER,Traveler,Viajera
+SAY_TRAVELER_1,"I came for the waterfall. I stayed for the stew.","Vine por la cascada. Me quedé por el guiso."
+SAY_TRAVELER_2,"They say there are ten statues in the square. I counted again, just in case.","Dicen que en la plaza hay diez estatuas. Las conté de nuevo, por las dudas."

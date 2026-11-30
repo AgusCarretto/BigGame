@@ -1,0 +1,208 @@
+// Arma data/rooms/interiores.json: los interiores de la aldea (game/world/interior.gd).
+//   node tools/mapas/interiores.js
+// Posiciones en tiles: x al centro del mueble, y en su base. La pared de atrás ocupa las filas 0 a 2 (su pie es y = 3).
+// m(recorte, pieza, x, y, extras): hit = choque [ancho, fondo]; pared = colgado; piso = chato; luz; cuadros (animado);
+// dibujo = hecho por código (Props.drawing).
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '../..');
+const m = (recorte, pieza, x, y, extra = {}) => Object.assign({ recorte, pieza, en: [x, y] }, extra);
+const dib = (dibujo, x, y, extra = {}) => Object.assign({ dibujo, en: [x, y] }, extra);
+const luz = (color, energia, escala, dy) => ({ color, energia, escala, dy });
+const VELA = luz('#ffb45a', 0.75, 0.9, -18);
+const FUEGO = luz('#ff8a3a', 1.2, 2.0, -24);
+const fuego = (x, y) => m('fuego_hogar', 'f0', x, y, { cuadros: ['f0', 'f1', 'f2'], fps: 9, z: 1, luz: FUEGO });
+const ventana = (x, extra = {}) => m('ventanas', 'encendida', x, 2.95, Object.assign({ pared: true }, extra));
+const aplique = (x) => m('antorcha', 'f0', x, 2.55, { pared: true, cuadros: ['f0', 'f1', 'f2'], fps: 8, luz: luz('#ffb060', 0.8, 1.3, -12) });
+const madera = { recorte: 'piso_madera', piezas: ['m0', 'm1', 'm2'] };
+
+const I = {
+  _comentario: 'Lo genera tools/mapas/interiores.js (no editar a mano). Tamaño en tiles: pared de 3 filas arriba, piso, pared de abajo con la puerta al centro. Cada mueble se apoya en `en` (tiles; x al centro, y en su base): `hit` = choque [ancho, fondo] (sin hit no choca), `piso` = chato debajo de todo, `pared` = colgado en la pared, `cuadros` = animado, `dibujo` = hecho por código.',
+  casa: {
+    tamano: [14, 10], piso: madera, pared: '#e8d9bf', ambiente: '#f4e2c8', polvo: 18,
+    muebles: [
+      m('alfombra', 'alfombra', 7, 6.6, { piso: true }),
+      ventana(3.2), m('cortinas', 'amarillas', 3.2, 2.7, { pared: true }),
+      dib('dibujo_chicos', 5.2, 2.5, { pared: true }),
+      m('cuadros', 'velero', 9.4, 2.2, { pared: true }),
+      m('estante', 'estante', 11.4, 2.1, { pared: true }),
+      m('hogares', 'ladrillo', 7, 3.3, { hit: [70, 12], luz: luz('#ff9a4a', 0.9, 1.7, -20) }), fuego(7, 3.05),
+      m('atizador', 'atizador', 8.5, 3.6),
+      m('camas', 'amarilla', 2.4, 5.9, { hit: [48, 60] }),
+      m('mesita', 'mesita', 4, 4.2, { hit: [24, 10] }), m('velas', 'vela', 4, 3.5, { luz: VELA }),
+      m('baul', 'baul', 2.4, 7.1, { hit: [28, 12] }),
+      m('mesa', 'mesa', 10.5, 6.2, { hit: [92, 20] }),
+      m('mesa', 'banqueta', 9.3, 7.3, { hit: [20, 10] }), m('mesa', 'banqueta', 11.7, 7.3, { hit: [20, 10] }),
+      m('platos', 'cuenco', 10.2, 5.6), m('velas', 'lampara', 11.2, 5.6, { luz: VELA }),
+      m('armarios', 'ropero', 12.8, 3.4, { hit: [30, 12] }),
+      m('barriles', 'barril', 12.6, 8.7, { hit: [22, 18] }),
+      m('macetas_int', 'helecho', 1.6, 9.5),
+      m('canastas', 'canasta', 5.2, 8.8),
+    ],
+    usar: [{ verbo: 'dormir', en: [2.4, 6.6] }],
+  },
+  tienda: {
+    tamano: [14, 10], piso: { recorte: 'plaza', piezas: ['base'] }, pared: '#dfe8d6', ambiente: '#f2ecd8', polvo: 16,
+    muebles: [
+      m('estante', 'estante', 3.4, 2.1, { pared: true }), m('estante', 'estante', 10.6, 2.1, { pared: true }),
+      dib('frascos', 3.4, 2.15, { pared: true }), dib('frascos', 10.6, 2.15, { pared: true }),
+      dib('hierbas', 7, 2.6, { pared: true }),
+      ventana(1.4), ventana(12.6),
+      m('mostrador', 'mostrador', 7, 5.4, { hit: [126, 22], pociones: 3 }),
+      m('cocina', 'frascos', 5.4, 4.9), m('velas', 'lampara', 8.6, 4.9, { luz: VELA }),
+      m('caldero', 'caldero', 11.6, 4.6, { hit: [26, 12], luz: luz('#9cff7a', 0.6, 1.0, -14) }),
+      m('armarios', 'vitrina', 1.6, 3.4, { hit: [30, 12] }),
+      m('barriles', 'barril', 1.6, 6.2, { hit: [22, 18] }), m('barriles', 'barril_b', 12.4, 6.6, { hit: [22, 18] }),
+      m('canastas', 'canasta', 2.6, 8.7), m('cajas', 'caja_a', 1.7, 8.9, { hit: [28, 18] }),
+      m('cajas', 'caja_b', 12.3, 8.9, { hit: [28, 18] }),
+      m('macetas_int', 'flores', 4.4, 9.4), m('macetas_int', 'helecho', 9.6, 9.4),
+      m('alfombra', 'alfombra', 7, 7.6, { piso: true }),
+    ],
+    npcs: [{ id: 'tendera', en: [7, 4.4], frente: 46 }],
+  },
+  herreria: {
+    tamano: [14, 10], piso: { recorte: 'terreno', piezas: ['d0', 'd1', 'd2', 'd3', 'd4', 'd5'] }, pared: '#b9aea3', ambiente: '#ecd4c0', polvo: 26,
+    muebles: [
+      m('fragua', 'hogar', 9.5, 4.6, { hit: [118, 34], luz: luz('#ff7a2a', 1.3, 2.2, -40) }),
+      m('fragua', 'campana', 9.5, 2, { z: 1 }),
+      m('herramientas', 'soporte', 3.4, 2.9, { pared: true }),
+      m('herr_carpintero', 'tablero', 6, 2.3, { pared: true }),
+      ventana(1.4),
+      m('yunque_lpc', 'yunque', 6.2, 6.6, { hit: [46, 12] }),
+      m('mesa_herrero', 'mesa', 2.2, 4.3, { hit: [60, 16] }),
+      m('herreria_obj', 'fuelle', 12.4, 4.4, { hit: [44, 10] }),
+      m('carbon', 'pila', 11.4, 8.8),
+      m('afilar', 'piedra', 2.4, 7.4, { hit: [24, 10] }),
+      m('baldes', 'balde', 7.6, 7.6, { hit: [20, 10] }),
+      m('barriles', 'barril', 12.6, 6.6, { hit: [22, 18] }), m('cajas', 'caja_a', 1.7, 9.1, { hit: [28, 18] }),
+      m('luz_pie', 'candelabro', 4.2, 9.2, { luz: VELA }),
+      aplique(7.6),
+    ],
+    npcs: [{ id: 'herrero', en: [4.8, 6.6], frente: 0, mira: [1, 0] }],
+  },
+  posada: {
+    tamano: [20, 12], piso: madera, pared: '#ead2b0', ambiente: '#f8dfba', polvo: 34,
+    muebles: [
+      m('alfombra', 'alfombra', 12, 8, { piso: true }),
+      m('barra', 'estante_platos', 4.4, 2.5, { pared: true }), m('barra', 'alacena', 4.4, 2.95, { pared: true }),
+      m('cocina', 'botellas', 2.6, 2.4, { pared: true }), m('cocina', 'botellas', 6.2, 2.4, { pared: true }),
+      m('barra', 'barra', 4.4, 5.3, { hit: [92, 18] }),
+      m('cocina', 'bandeja', 3.6, 4.6), m('velas', 'vela', 5.6, 4.6, { luz: VELA }),
+      m('barriles', 'barriles', 1.6, 4.0, { hit: [46, 20] }), m('barriles', 'barril', 7.4, 3.7, { hit: [22, 18] }),
+      m('taburetes', 'taburete', 3, 6.5, { hit: [18, 8] }), m('taburetes', 'taburete', 4.4, 6.5, { hit: [18, 8] }), m('taburetes', 'taburete', 5.8, 6.5, { hit: [18, 8] }),
+      ventana(9), m('cortinas', 'rojas', 9, 2.7, { pared: true }),
+      m('cuadros', 'granja', 11.6, 2.2, { pared: true }), m('naturaleza', 'flores', 13.6, 2.4, { pared: true }),
+      m('hogares', 'ladrillo', 16, 3.3, { hit: [70, 12], luz: luz('#ff9a4a', 1.1, 2.2, -20) }), fuego(16, 3.05),
+      m('atizador', 'atizador', 17.5, 3.6),
+      m('reloj', 'reloj', 14.6, 3.4, { hit: [26, 10] }),
+      m('escalera_int', 'sube', 18.6, 4.4, { hit: [60, 40] }),
+      m('mesa', 'mesa', 11, 6.4, { hit: [92, 20] }), m('velas', 'vela', 11, 5.8, { luz: VELA }), m('platos', 'plato', 10.2, 5.9),
+      m('sillas', 'silla', 9.6, 7.4, { hit: [20, 8] }), m('sillas', 'silla', 12.4, 7.4, { hit: [20, 8] }),
+      m('mesa', 'mesa', 16, 7.4, { hit: [92, 20] }), m('velas', 'vela', 16, 6.8, { luz: VELA }), m('platos', 'cuenco', 16.8, 6.9),
+      m('sillas', 'silla', 17.4, 8.4, { hit: [20, 8] }),
+      m('mesa', 'mesa', 7, 9.4, { hit: [92, 20] }), m('velas', 'lampara', 7.6, 8.8, { luz: VELA }),
+      m('mesa', 'banqueta', 5.6, 10.4, { hit: [20, 10] }), m('mesa', 'banqueta', 8.4, 10.4, { hit: [20, 10] }),
+      m('luz_pie', 'candelabro', 1.6, 10.6, { luz: VELA }), m('luz_pie', 'candelabro', 18.4, 10.6, { luz: VELA }),
+      m('macetas_int', 'arbolito', 13.2, 11.2),
+      aplique(7.6), aplique(14.6),
+    ],
+    npcs: [
+      { id: 'marga', en: [4.4, 4.2], frente: 36 },
+      { id: 'parroquiano', en: [12.4, 6.9], mira: [-1, 0], pose: 'sit' },
+      { id: 'viajera', en: [14.6, 8.5], mira: [1, 0], pose: 'sit' },
+    ],
+  },
+  casa_elias: {
+    tamano: [16, 11], piso: { recorte: 'plaza', piezas: ['base'] }, pared: '#d8d0c2', ambiente: '#f2e0c6', polvo: 30,
+    muebles: [
+      m('alfombra', 'alfombra', 8, 7.4, { piso: true }),
+      m('armarios', 'biblioteca', 2.2, 3.3, { hit: [62, 12] }), m('armarios', 'biblioteca_b', 3.8, 3.3, { hit: [30, 12] }),
+      m('armarios', 'biblioteca', 5.4, 3.3, { hit: [62, 12] }),
+      m('hogares', 'piedra', 9.2, 3.3, { hit: [76, 12], luz: luz('#ff9a4a', 1.0, 2.0, -24) }), fuego(9.2, 3.0),
+      m('retratos', 'rey', 11.4, 2.5, { pared: true }),
+      ventana(12.6), m('cortinas', 'amarillas', 12.6, 2.7, { pared: true }),
+      m('escalera_int', 'sube', 14.6, 4.4, { hit: [60, 40] }),
+      dib('libro', 8, 6.6, { hit: [26, 10], luz: luz('#ffd58a', 0.8, 1.2, -40) }),
+      m('mesita', 'mesita_b', 4.4, 6.6, { hit: [24, 10] }), m('papeles', 'pila', 4.4, 5.9), m('velas', 'vela', 3.8, 6.0, { luz: VELA }),
+      m('sillones', 'sillon', 11.6, 6.6, { hit: [26, 10] }), dib('gato', 11.6, 6.2, { z: 1 }),
+      m('reloj', 'reloj', 1.4, 7.2, { hit: [26, 10] }),
+      m('armarios', 'biblioteca_baja', 1.8, 10.4, { hit: [60, 12] }),
+      m('baul', 'baul_b', 14.4, 10.4, { hit: [28, 12] }),
+      m('papeles', 'hoja', 6.4, 8.4, { piso: true }), m('papeles', 'hoja', 9.6, 9.2, { piso: true }),
+      m('luz_pie', 'candelabro', 14.8, 7.8, { luz: VELA }),
+      m('macetas_int', 'arbolito', 11.8, 10.6),
+      aplique(7.2), aplique(11.2),
+    ],
+  },
+  carpinteria: {
+    tamano: [16, 10], piso: madera, pared: '#e2cfae', ambiente: '#f3dec0', polvo: 40,
+    muebles: [
+      m('herr_carpintero', 'tablero', 3.2, 2.3, { pared: true }), m('herr_carpintero', 'tablero_b', 6.2, 2.3, { pared: true }),
+      ventana(9), ventana(12.4),
+      m('carpinteria', 'banco', 4.6, 4.6, { hit: [92, 18] }), m('herr_carpintero', 'sierra', 3.6, 3.9),
+      m('carpinteria', 'banco_alto', 14.4, 5.2, { hit: [44, 20] }),
+      m('caballete', 'caballete', 8.6, 6.6, { hit: [24, 8] }), m('caballete', 'caballete', 11, 6.6, { hit: [24, 8] }),
+      m('maderas', 'tablas', 9.8, 6.0, { z: 1 }),
+      m('maderas', 'pila', 2.4, 8.8, { hit: [56, 14] }), m('maderas', 'tablas', 6, 9.2, { hit: [56, 12] }),
+      m('herr_carpintero', 'caja', 12.6, 8.9, { hit: [56, 12] }),
+      m('escalera_mano', 'escalera', 1.4, 4.4),
+      m('aserrin', 'aserrin', 5, 6, { piso: true }), m('aserrin', 'aserrin', 9.6, 7.6, { piso: true }), m('aserrin', 'aserrin', 13.4, 6.6, { piso: true }),
+      m('barriles', 'barril', 14.6, 9.2, { hit: [22, 18] }),
+      m('luz_pie', 'lampara', 7.2, 3.6, { luz: VELA }),
+      aplique(10.7), m('velas', 'vela', 5.8, 3.9, { luz: VELA }),
+    ],
+    npcs: [{ id: 'fermin', en: [5.6, 5.8], mira: [0, -1] }],
+  },
+  casa_simon: {
+    tamano: [14, 10], piso: madera, pared: '#e4d6bc', ambiente: '#f2e0c4', polvo: 18,
+    muebles: [
+      m('alfombra', 'alfombra', 7, 7, { piso: true }),
+      ventana(3.8), m('cuadros', 'cascada', 6, 2.2, { pared: true }), m('cuadros', 'montanas', 10.4, 2.3, { pared: true }),
+      m('hogares', 'ladrillo', 8.2, 3.3, { hit: [70, 12], luz: luz('#ff9a4a', 0.9, 1.7, -20) }), fuego(8.2, 3.05),
+      dib('canas', 12.6, 3.4),
+      m('camas', 'roja', 1.8, 5.9, { hit: [48, 60] }), m('camas', 'azul', 4, 5.9, { hit: [48, 60] }),
+      m('baul', 'baul', 1.8, 7.2, { hit: [28, 12] }),
+      m('mesa', 'mesa', 10.2, 6.4, { hit: [92, 20] }), dib('mapa', 10, 5.9), m('papeles', 'pila', 11.4, 5.8), m('velas', 'vela', 8.9, 5.8, { luz: VELA }),
+      m('mesa', 'banqueta', 10.2, 7.6, { hit: [20, 10] }),
+      m('comoda', 'comoda', 12, 9.4, { hit: [60, 14] }),
+      m('herr_carpintero', 'caja', 4.4, 9.2, { hit: [56, 12] }),
+      m('macetas_int', 'helecho', 1.4, 9.5),
+    ],
+    npcs: [{ id: 'simon', en: [10.2, 7.9], mira: [0, -1] }],
+  },
+  casa_ines: {
+    tamano: [14, 10], piso: madera, pared: '#efdcc6', ambiente: '#f6e3cc', polvo: 16,
+    muebles: [
+      m('alfombra', 'alfombra', 7.4, 6.8, { piso: true }),
+      ventana(2.2), m('cortinas', 'rojas', 2.2, 2.7, { pared: true }),
+      m('naturaleza', 'flores', 4.4, 2.4, { pared: true }), m('naturaleza', 'azul', 10.6, 2.3, { pared: true }),
+      m('cocina', 'ollas', 12.4, 2.6, { pared: true }),
+      m('hogares', 'blanco', 7.4, 3.3, { hit: [86, 12], luz: luz('#ff9a4a', 0.9, 1.8, -24) }), fuego(7.4, 3.0),
+      m('telar', 'telar', 2.2, 4.8, { hit: [44, 12] }), m('rueca', 'rueca', 4.2, 4.9, { hit: [30, 10] }),
+      m('sillones', 'sillon_verde', 8.8, 6.4, { hit: [26, 10] }),
+      m('canastas', 'canasta', 7.6, 7.2),
+      m('mesa', 'mesa', 11.4, 5.4, { hit: [92, 20] }), m('platos', 'plato', 10.8, 4.8), m('platos', 'cuenco', 12, 4.8),
+      m('cocina', 'verduras', 11.6, 4.9),
+      m('mesa', 'banqueta', 10.4, 6.6, { hit: [20, 10] }), m('mesa', 'banqueta', 12.4, 6.6, { hit: [20, 10] }),
+      m('camas', 'verde', 12.4, 9.2, { hit: [48, 60] }),
+      m('comoda', 'comoda_oscura', 2.4, 9.2, { hit: [60, 14] }),
+      m('macetas_int', 'flores', 5.4, 9.5), m('velas', 'lampara', 2.4, 8.4, { luz: VELA }),
+    ],
+    npcs: [{ id: 'vecina', en: [8.8, 7.2], mira: [0, 1], pose: 'sit' }],
+  },
+  cabana: {
+    tamano: [12, 9], piso: madera, pared: '#cfd8de', ambiente: '#eee2cc', polvo: 14,
+    muebles: [
+      dib('redes', 3, 2.6, { pared: true }), dib('placa_pez', 7, 2.4, { pared: true }),
+      ventana(9.4), dib('canas', 10.6, 3.4),
+      m('camas', 'marron', 1.8, 5.8, { hit: [48, 60] }),
+      m('mesa', 'mesa', 6.4, 5.4, { hit: [92, 20] }), m('platos', 'plato', 6, 4.8), m('velas', 'vela', 7.2, 4.8, { luz: VELA }),
+      m('mesa', 'banqueta', 5.4, 6.6, { hit: [20, 10] }),
+      m('baldes', 'balde', 9.4, 5, { hit: [20, 10] }), m('canastas', 'canasta', 10.4, 5.4),
+      m('barriles', 'barril', 10.6, 7.6, { hit: [22, 18] }), m('baul', 'baul', 1.6, 8.1, { hit: [28, 12] }),
+      m('luz_pie', 'lampara', 4, 7.9, { luz: VELA }),
+    ],
+    npcs: [{ id: 'ramiro', en: [8.2, 6.4], mira: [-1, 0] }],
+  },
+};
+fs.writeFileSync(path.join(ROOT, 'data/rooms/interiores.json'), JSON.stringify(I, null, '\t') + '\n');
+console.log('interiores:', Object.keys(I).filter(k => !k.startsWith('_')).join(', '));

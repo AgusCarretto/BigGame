@@ -64,7 +64,52 @@
 		"nombre": "NPC_SIMON",
 		"personaje": "simon",
 		"frases": [
-			"WAKE_2"
+			"SAY_SIMON_1",
+			"SAY_SIMON_2",
+			"SAY_SIMON_3"
+		]
+	},
+	"marga": {
+		"nombre": "NPC_INNKEEPER",
+		"personaje": "marga",
+		"frases": [
+			"SAY_MARGA_1",
+			"SAY_MARGA_2",
+			"SAY_MARGA_3"
+		]
+	},
+	"fermin": {
+		"nombre": "NPC_CARPENTER",
+		"personaje": "fermin",
+		"frases": [
+			"SAY_FERMIN_1",
+			"SAY_FERMIN_2",
+			"SAY_FERMIN_3"
+		]
+	},
+	"ramiro": {
+		"nombre": "NPC_FISHER",
+		"personaje": "ramiro",
+		"frases": [
+			"SAY_RAMIRO_1",
+			"SAY_RAMIRO_2",
+			"SAY_RAMIRO_3"
+		]
+	},
+	"parroquiano": {
+		"nombre": "NPC_PATRON",
+		"personaje": "parroquiano",
+		"frases": [
+			"SAY_PATRON_1",
+			"SAY_PATRON_2"
+		]
+	},
+	"viajera": {
+		"nombre": "NPC_TRAVELER",
+		"personaje": "viajera",
+		"frases": [
+			"SAY_TRAVELER_1",
+			"SAY_TRAVELER_2"
 		]
 	}
 }

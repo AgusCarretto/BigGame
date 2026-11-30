@@ -302,6 +302,14 @@
 			],
 			"efectos": [
 				{
+					"tipo": "toldo",
+					"en": [
+						-52,
+						-58
+					],
+					"ancho": 60
+				},
+				{
 					"tipo": "frascos",
 					"en": [
 						106,
@@ -336,12 +344,18 @@
 		},
 		"E": {
 			"modelo": "ladrillo",
-			"tinte": "#f3e6d6"
+			"tinte": "#f3e6d6",
+			"_comentario": "Casa de Doña Inés.",
+			"uso": "casa_ines",
+			"cartel": "SIGN_INES"
 		},
 		"G": {
 			"modelo": "porche",
 			"espejo": true,
-			"tinte": "#e2f0dc"
+			"tinte": "#e2f0dc",
+			"_comentario": "Casa de Simón y Fermín.",
+			"uso": "casa_simon",
+			"cartel": "SIGN_SIMON"
 		},
 		"P": {
 			"_comentario": "Posada El Farol: casa grande con un farol enorme sobre la puerta, faroles a los lados, mesas afuera y barriles.",
@@ -432,7 +446,8 @@
 						-74
 					]
 				}
-			]
+			],
+			"uso": "posada"
 		},
 		"U": {
 			"_comentario": "Carpintería de Fermín (y casa de Simón): taller abierto con tablones, maderas y el banco de trabajo.",
@@ -477,7 +492,8 @@
 						12
 					]
 				}
-			]
+			],
+			"uso": "carpinteria"
 		},
 		"Z": {
 			"_comentario": "Cabaña de Ramiro, en la orilla del lago: canastas de pescado y barriles.",
@@ -509,6 +525,24 @@
 						22
 					]
 				}
+			],
+			"uso": "cabana",
+			"efectos": [
+				{
+					"tipo": "pilotes",
+					"en": [
+						-50,
+						14
+					],
+					"ancho": 140
+				},
+				{
+					"tipo": "redes",
+					"en": [
+						62,
+						-4
+					]
+				}
 			]
 		},
 		"O": {
@@ -526,7 +560,8 @@
 					"ancho": 72,
 					"alto": 176
 				}
-			]
+			],
+			"uso": "casa_elias"
 		}
 	},
 	"arboles": [

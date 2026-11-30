@@ -27,6 +27,8 @@ var _textures: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _flicker: Array = []
 var _t: float = 0.0
+## Piezas animadas: [sprite, cuadros, fps] (el fuego de las chimeneas).
+var _anims: Array = []
 
 
 func _ready() -> void:
@@ -59,6 +61,8 @@ func _ready() -> void:
 	door.bubble_offset = Vector2(0, -40)
 	door.used.connect(func() -> void: exit_requested.emit())
 	add_child(door)
+	if cfg.has("polvo"):
+		_dust(cfg["polvo"])
 	var ambient := CanvasModulate.new()
 	ambient.color = Color(cfg.get("ambiente", "#ffffff"))
 	add_child(ambient)
@@ -100,6 +104,9 @@ func vignette() -> Dictionary:
 
 func _process(delta: float) -> void:
 	_t += delta
+	for a: Array in _anims:
+		var frames: Array = a[1]
+		(a[0] as Sprite2D).region_rect = frames[int(_t * float(a[2])) % frames.size()]
 	for f: Array in _flicker:
 		(f[0] as PointLight2D).energy = float(f[1]) * (0.85 + 0.1 * sin(_t * 9.0) + 0.05 * sin(_t * 21.0 + 0.7))
 
@@ -254,13 +261,24 @@ func _furniture(m: Dictionary) -> void:
 		node = body
 	else:
 		node = Node2D.new()
-	node.name = String(m["pieza"]).capitalize()
+	node.name = String(m.get("pieza", m.get("dibujo", "Mueble"))).capitalize()
 	node.position = at
 	if bool(m.get("pared", false)):
 		node.z_index = -18
 	if m.has("z"):
 		node.z_index = int(m["z"])
-	node.add_child(_standing(m["recorte"], m["pieza"]))
+	if m.has("dibujo"):
+		node.add_child(Props.drawing(str(m["dibujo"])))
+	else:
+		var spr := _standing(m["recorte"], m["pieza"])
+		spr.flip_h = bool(m.get("espejo", false))
+		node.add_child(spr)
+		if m.has("cuadros"):
+			var frames: Array[Rect2] = []
+			for f: String in m["cuadros"]:
+				var fp: Array = _atlas[m["recorte"]]["piezas"][f]
+				frames.append(Rect2(fp[0], fp[1], fp[2], fp[3]))
+			_anims.append([spr, frames, float(m.get("fps", 8))])
 	for e: Dictionary in m.get("encima", []):
 		var top := _standing(m["recorte"], e["pieza"])
 		top.position.y += float(e["dy"])
@@ -293,7 +311,8 @@ func _npc(n: Dictionary) -> void:
 	var visual := CharacterVisual.new()
 	body.add_child(visual)
 	visual.build(str((npcs.get(id, {}) as Dictionary).get("personaje", id)))
-	visual.play("idle", Vector2.DOWN)
+	var look: Vector2 = Vector2(n["mira"][0], n["mira"][1]) if n.has("mira") else Vector2.DOWN
+	visual.play(str(n.get("pose", "idle")) if visual.has_anim(str(n.get("pose", "idle"))) else "idle", look)
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(16, 8)
@@ -311,6 +330,31 @@ func _npc(n: Dictionary) -> void:
 	it.used.connect(func() -> void: talk_requested.emit(id))
 	body.add_child(it)
 	add_child(body)
+
+
+## Motas de polvo que flotan en la luz (dan aire y calidez a la habitación).
+func _dust(amount: int) -> void:
+	var p := CPUParticles2D.new()
+	p.name = "Dust"
+	p.z_index = 40
+	var area := Rect2(Vector2(_tile, WALL_ROWS * _tile - 40), Vector2((_size.x - 2) * _tile, (_size.y - WALL_ROWS) * _tile))
+	p.position = area.get_center()
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = area.size / 2.0
+	p.amount = amount
+	p.lifetime = 8.0
+	p.preprocess = 8.0
+	p.direction = Vector2(1, -0.4)
+	p.spread = 80.0
+	p.gravity = Vector2(0, -1.0)
+	p.initial_velocity_min = 1.5
+	p.initial_velocity_max = 5.0
+	var c := Color(1.0, 0.92, 0.7)
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.3, 0.7, 1.0])
+	ramp.colors = PackedColorArray([Color(c, 0), Color(c, 0.45), Color(c, 0.45), Color(c, 0)])
+	p.color_ramp = ramp
+	add_child(p)
 
 
 func _light_texture() -> GradientTexture2D:

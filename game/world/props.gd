@@ -279,3 +279,185 @@ class Shed extends Node2D:
 			var y: float = top - depth + 4 + k * (depth + 8) / 6.0
 			draw_line(Vector2(-width / 2.0 - 10, y), Vector2(width / 2.0 + 10, y), Color(0.38, 0.24, 0.15), 1.0)
 		draw_line(Vector2(-width / 2.0 - 12, top + 8), Vector2(width / 2.0 + 12, top + 8), Color(0.28, 0.17, 0.1), 2.0)
+
+
+## Dibujo hecho por código para los interiores ("dibujo" en data/rooms/interiores.json). El origen es su base.
+static func drawing(kind: String) -> Node2D:
+	match kind:
+		"libro": return BookOfTen.new()
+		"mapa": return MapSheet.new()
+		"redes": return FishNet.new()
+		"canas": return FishingRods.new()
+		"gato": return Cat.new()
+		"dibujo_chicos": return KidsDrawing.new()
+		"hierbas": return HerbBundles.new()
+		"placa_pez": return FishPlaque.new()
+		"pilotes": return Stilts.new()
+		"frascos": return FlaskShelf.new()
+	return Node2D.new()
+
+
+## El Libro de los Diez: abierto en un atril, con un brillo cálido que respira.
+class BookOfTen extends Node2D:
+	var _t: float = 0.0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var wood := Color(0.36, 0.22, 0.13)
+		draw_rect(Rect2(-3, -30, 6, 30), wood)
+		draw_rect(Rect2(-12, -2, 24, 3), wood.darkened(0.2))
+		draw_colored_polygon(PackedVector2Array([Vector2(-20, -34), Vector2(20, -34), Vector2(16, -28), Vector2(-16, -28)]), wood.lightened(0.1))
+		var glow: float = 0.18 + 0.08 * sin(_t * 1.6)
+		draw_circle(Vector2(0, -40), 22.0, Color(1.0, 0.85, 0.45, glow * 0.5))
+		var page := Color(0.96, 0.92, 0.8)
+		draw_colored_polygon(PackedVector2Array([Vector2(-18, -36), Vector2(-1, -38), Vector2(-1, -46), Vector2(-17, -45)]), page)
+		draw_colored_polygon(PackedVector2Array([Vector2(1, -38), Vector2(18, -36), Vector2(17, -45), Vector2(1, -46)]), page.darkened(0.05))
+		draw_line(Vector2(0, -46), Vector2(0, -37), Color(0.5, 0.35, 0.2), 1.0)
+		for i: int in 3:
+			draw_line(Vector2(-15, -43 + i * 2), Vector2(-4, -43.5 + i * 2), Color(0.3, 0.25, 0.25, 0.7), 1.0)
+			draw_line(Vector2(4, -43.5 + i * 2), Vector2(15, -43 + i * 2), Color(0.3, 0.25, 0.25, 0.7), 1.0)
+		# La página que falta: un borde roto en el medio.
+		draw_line(Vector2(2, -45), Vector2(4, -40), Color(0.75, 0.68, 0.55), 1.0)
+		draw_rect(Rect2(-19, -35, 38, 2), Color(0.45, 0.12, 0.1))
+
+
+## Mapa a medio dibujar sobre la mesa de Simón (aldea, lago y bosque), con un tintero.
+class MapSheet extends Node2D:
+	func _draw() -> void:
+		var paper := Color(0.93, 0.87, 0.72)
+		draw_colored_polygon(PackedVector2Array([Vector2(-26, -30), Vector2(24, -32), Vector2(27, -8), Vector2(-24, -6)]), paper)
+		draw_arc(Vector2(-12, -18), 7.0, 0.0, TAU, 14, Color(0.35, 0.55, 0.75), 2.0)
+		draw_line(Vector2(-4, -20), Vector2(14, -24), Color(0.5, 0.35, 0.2), 1.0)
+		draw_line(Vector2(14, -24), Vector2(18, -12), Color(0.5, 0.35, 0.2), 1.0)
+		for p: Vector2 in [Vector2(6, -26), Vector2(10, -27), Vector2(16, -28), Vector2(20, -26)]:
+			draw_circle(p, 2.0, Color(0.3, 0.5, 0.3))
+		draw_rect(Rect2(2, -16, 4, 3), Color(0.6, 0.2, 0.15))
+		draw_rect(Rect2(20, -14, 5, 6), Color(0.12, 0.1, 0.14))
+		draw_line(Vector2(22, -14), Vector2(28, -24), Color(0.95, 0.95, 0.9), 1.0)
+
+
+## Red de pesca colgada en la pared, con flotadores.
+class FishNet extends Node2D:
+	func _draw() -> void:
+		var rope := Color(0.78, 0.7, 0.52, 0.9)
+		var w: float = 60.0
+		var h: float = 40.0
+		for i: int in 7:
+			var x: float = -w / 2.0 + i * w / 6.0
+			draw_line(Vector2(x, -h), Vector2(x * 0.8, 0), rope, 1.0)
+		for j: int in 5:
+			var y: float = -h + j * h / 4.0
+			var k: float = 1.0 - 0.2 * (j / 4.0)
+			draw_line(Vector2(-w / 2.0 * k, y), Vector2(w / 2.0 * k, y + sin(j) * 2.0), rope, 1.0)
+		draw_line(Vector2(-w / 2.0 - 2, -h), Vector2(w / 2.0 + 2, -h), Color(0.4, 0.28, 0.16), 2.0)
+		for p: Vector2 in [Vector2(-18, -h + 2), Vector2(4, -h + 2), Vector2(22, -h + 2)]:
+			draw_circle(p, 3.0, Color(0.9, 0.35, 0.25))
+
+
+## Dos cañas de pescar apoyadas en la pared.
+class FishingRods extends Node2D:
+	func _draw() -> void:
+		for i: int in 2:
+			var x: float = -8.0 + i * 14.0
+			draw_line(Vector2(x, 0), Vector2(x + 10, -78), Color(0.55, 0.4, 0.22) if i == 0 else Color(0.72, 0.6, 0.35), 2.0)
+			draw_circle(Vector2(x + 2, -14), 3.0, Color(0.25, 0.25, 0.3))
+			draw_line(Vector2(x + 10, -78), Vector2(x + 12, -50), Color(0.9, 0.9, 0.9, 0.5), 1.0)
+
+
+## El gato de Don Elías, enroscado y respirando.
+class Cat extends Node2D:
+	var _t: float = 0.0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var fur := Color(0.92, 0.6, 0.3)
+		var breath: float = 1.0 + 0.05 * sin(_t * 2.2)
+		draw_set_transform(Vector2(0, -5), 0.0, Vector2(breath, 1.0))
+		draw_circle(Vector2.ZERO, 8.0, fur)
+		draw_circle(Vector2(-3, -1), 5.0, fur.lightened(0.1))
+		draw_set_transform(Vector2.ZERO)
+		draw_circle(Vector2(6, -8), 4.5, fur)
+		draw_colored_polygon(PackedVector2Array([Vector2(3, -11), Vector2(5, -15), Vector2(7, -11)]), fur.darkened(0.15))
+		draw_colored_polygon(PackedVector2Array([Vector2(7, -11), Vector2(9, -15), Vector2(10, -10)]), fur.darkened(0.15))
+		draw_line(Vector2(5, -8), Vector2(7, -8), Color(0.2, 0.12, 0.1), 1.0)
+		draw_arc(Vector2(-6, -2), 6.0, 0.5, 2.6, 8, fur.darkened(0.25), 2.0)
+
+
+## El dibujo de dos chicos con espadas de palo (Simón y vos), pegado en la pared.
+class KidsDrawing extends Node2D:
+	func _draw() -> void:
+		draw_rect(Rect2(-14, -22, 28, 20), Color(0.96, 0.94, 0.86))
+		var ink := Color(0.25, 0.3, 0.55)
+		for x: float in [-6.0, 6.0]:
+			draw_arc(Vector2(x, -16), 2.5, 0, TAU, 8, ink, 1.0)
+			draw_line(Vector2(x, -13), Vector2(x, -8), ink, 1.0)
+			draw_line(Vector2(x, -8), Vector2(x - 2, -4), ink, 1.0)
+			draw_line(Vector2(x, -8), Vector2(x + 2, -4), ink, 1.0)
+		draw_line(Vector2(-4, -11), Vector2(0, -16), Color(0.6, 0.35, 0.15), 1.0)
+		draw_line(Vector2(4, -11), Vector2(0, -15), Color(0.6, 0.35, 0.15), 1.0)
+		draw_circle(Vector2(10, -19), 2.0, Color(1.0, 0.8, 0.2))
+		draw_rect(Rect2(-2, -23, 4, 2), Color(0.8, 0.7, 0.5, 0.8))
+
+
+## Ramos de hierbas secándose, colgados de un palo.
+class HerbBundles extends Node2D:
+	func _draw() -> void:
+		draw_line(Vector2(-36, -40), Vector2(36, -40), Color(0.4, 0.28, 0.16), 2.0)
+		var greens: Array[Color] = [Color(0.45, 0.6, 0.3), Color(0.6, 0.55, 0.3), Color(0.5, 0.45, 0.6), Color(0.35, 0.5, 0.3)]
+		for i: int in 4:
+			var x: float = -27.0 + i * 18.0
+			draw_line(Vector2(x, -40), Vector2(x, -36), Color(0.7, 0.6, 0.4), 1.0)
+			draw_colored_polygon(PackedVector2Array([Vector2(x - 3, -36), Vector2(x + 3, -36), Vector2(x + 6, -22), Vector2(x - 6, -22)]), greens[i])
+			draw_line(Vector2(x - 4, -24), Vector2(x + 4, -24), greens[i].darkened(0.25), 1.0)
+
+
+## La placa de madera de Ramiro, con el lugar vacío para el Viejo Bigotes.
+class FishPlaque extends Node2D:
+	func _draw() -> void:
+		draw_rect(Rect2(-26, -26, 52, 22), Color(0.45, 0.3, 0.18))
+		draw_rect(Rect2(-26, -26, 52, 22), Color(0.25, 0.16, 0.1), false, 2.0)
+		draw_rect(Rect2(-18, -20, 36, 10), Color(0.36, 0.24, 0.15))
+		draw_circle(Vector2(-22, -15), 1.5, Color(0.8, 0.75, 0.6))
+		draw_circle(Vector2(22, -15), 1.5, Color(0.8, 0.75, 0.6))
+
+
+## Pilotes de madera debajo de la cabaña de Ramiro.
+class Stilts extends Node2D:
+	var width: float = 150.0
+
+	func _draw() -> void:
+		var wood := Color(0.36, 0.24, 0.15)
+		var n: int = 5
+		for i: int in n:
+			var x: float = -width / 2.0 + i * width / (n - 1)
+			draw_rect(Rect2(x - 3, -6, 6, 16), wood)
+			draw_rect(Rect2(x - 3, -6, 2, 16), wood.lightened(0.15))
+			draw_line(Vector2(x - 6, 10), Vector2(x + 6, 10), Color(0.7, 0.85, 1.0, 0.35), 1.0)
+		draw_line(Vector2(-width / 2.0, -2), Vector2(width / 2.0, -2), wood.darkened(0.2), 2.0)
+
+
+## Toldo a rayas sobre una ventana, con el borde festoneado y una sombra debajo.
+class Awning extends Node2D:
+	var width: float = 64.0
+	var colors: Array[Color] = [Color(0.92, 0.45, 0.2), Color(0.98, 0.9, 0.75)]
+
+	func _draw() -> void:
+		var w: float = width
+		var top: float = -26.0
+		var bottom: float = -6.0
+		var stripes: int = 8
+		for i: int in stripes:
+			var x0: float = -w / 2.0 + i * w / stripes
+			var x1: float = x0 + w / stripes
+			var spread: float = 4.0
+			var pts := PackedVector2Array([Vector2(x0 + 2, top), Vector2(x1 + 2, top), Vector2(x1 + (x1 / (w / 2.0)) * spread, bottom), Vector2(x0 + (x0 / (w / 2.0)) * spread, bottom)])
+			draw_colored_polygon(pts, colors[i % 2])
+			draw_circle(Vector2((x0 + x1) / 2.0 + ((x0 + x1) / w) * spread, bottom), w / stripes / 2.0, colors[i % 2])
+		draw_line(Vector2(-w / 2.0 + 2, top), Vector2(w / 2.0 + 2, top), Color(0.35, 0.2, 0.15), 2.0)
+		draw_rect(Rect2(-w / 2.0 - 2, bottom + 4, w + 8, 3), Color(0, 0, 0, 0.18))

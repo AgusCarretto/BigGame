@@ -580,6 +580,8 @@ func _decorate(door: Vector2, cfg: Dictionary) -> void:
 			node.add_child(_standing(d["recorte"], d["pieza"]))
 			add_child(node)
 		node.name = "Decor_" + str(d["pieza"])
+		if d.has("z"):
+			node.z_index = int(d["z"])
 		if bool(d.get("luz", false)):
 			_add_lamp_light(node, Vector2(0, -70))
 	for e: Dictionary in cfg.get("efectos", []):
@@ -638,6 +640,25 @@ func _decorate(door: Vector2, cfg: Dictionary) -> void:
 				bl.z_index = 3
 				add_child(bl)
 				bl.light = _add_lamp_light(bl, Vector2(0, 14))
+			"toldo":
+				var aw := Props.Awning.new()
+				aw.name = "Awning"
+				aw.width = float(e.get("ancho", 64))
+				aw.position = at
+				aw.z_index = 2
+				add_child(aw)
+			"pilotes":
+				var st2 := Props.Stilts.new()
+				st2.name = "Stilts"
+				st2.width = float(e.get("ancho", 150))
+				st2.position = at
+				st2.z_index = 1
+				add_child(st2)
+			"redes":
+				var net := Props.FishNet.new()
+				net.name = "FishNets"
+				net.position = at
+				add_child(net)
 			"torre":
 				var body := StaticBody2D.new()
 				body.name = "Tower"
@@ -797,7 +818,7 @@ func _house(door: Vector2i, letter: String) -> void:
 	var place: String = str(cfg.get("uso", ""))
 	if place != "":
 		var it := Interactable.new()
-		it.name = {"casa": "HomeDoor", "tienda": "ShopDoor", "herreria": "SmithDoor"}.get(place, "Door")
+		it.name = {"casa": "HomeDoor", "tienda": "ShopDoor", "herreria": "SmithDoor"}.get(place, "Door_" + place)
 		it.verb = Interactable.Verb.ENTER
 		it.reach = 30.0
 		it.position = door_world - Vector2(0, 6)
