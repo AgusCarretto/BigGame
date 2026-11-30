@@ -135,7 +135,9 @@ func talk(id: String) -> void:
 		"anciano":
 			options.append({"text": tr("OPT_ELDER"), "action": _open_elder})
 	options.append({"text": tr("BYE"), "action": Callable()})
-	var hello: String = tr(npc["saludo"])
+	# Los aldeanos no venden nada: dicen una de sus frases.
+	var lines: Array = npc.get("frases", [])
+	var hello: String = tr(npc["saludo"]) if npc.has("saludo") else tr(str(lines[randi() % lines.size()]))
 	if hello.contains("%s"):
 		hello = hello % Progress.display_name()
 	_sfx("talk")
@@ -197,6 +199,7 @@ func _build() -> void:
 		v.descend_requested.connect(_on_entrance)
 		v.elder_requested.connect(talk.bind("anciano"))
 		v.smith_requested.connect(talk.bind("herrero"))
+		v.talk_requested.connect(talk)
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]

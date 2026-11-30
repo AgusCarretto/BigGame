@@ -1,6 +1,63 @@
 {
-	"_comentario": "NPCs: nombre y saludo (claves de i18n/textos.csv; %s = el nombre del personaje) y su paper doll (data/art/seleccion.json).",
-	"tendera": {"nombre": "NPC_SHOP", "personaje": "tendera", "saludo": "HELLO_SHOP"},
-	"herrero": {"nombre": "NPC_SMITH", "personaje": "herrero", "saludo": "HELLO_SMITH"},
-	"anciano": {"nombre": "NPC_ELDER", "personaje": "anciano", "saludo": "HELLO_ELDER"}
+	"_comentario": "NPCs: nombre y saludo o frases (claves de i18n/textos.csv; %s = el nombre del personaje) y su paper doll (data/art/seleccion.json). Las rutinas de los aldeanos están en data/rooms/recetas/aldea.json.",
+	"tendera": {
+		"nombre": "NPC_SHOP",
+		"personaje": "tendera",
+		"saludo": "HELLO_SHOP"
+	},
+	"herrero": {
+		"nombre": "NPC_SMITH",
+		"personaje": "herrero",
+		"saludo": "HELLO_SMITH"
+	},
+	"anciano": {
+		"nombre": "NPC_ELDER",
+		"personaje": "anciano",
+		"saludo": "HELLO_ELDER"
+	},
+	"granjero": {
+		"nombre": "NPC_FARMER",
+		"personaje": "granjero",
+		"frases": [
+			"SAY_GRANJERO_1",
+			"SAY_GRANJERO_2",
+			"SAY_GRANJERO_3"
+		]
+	},
+	"mozo": {
+		"nombre": "NPC_LAD",
+		"personaje": "mozo",
+		"frases": [
+			"SAY_MOZO_1",
+			"SAY_MOZO_2",
+			"SAY_MOZO_3"
+		]
+	},
+	"vecina": {
+		"nombre": "NPC_NEIGHBOR",
+		"personaje": "vecina",
+		"frases": [
+			"SAY_VECINA_1",
+			"SAY_VECINA_2",
+			"SAY_VECINA_3"
+		]
+	},
+	"aldeana": {
+		"nombre": "NPC_VILLAGER_F",
+		"personaje": "aldeana",
+		"frases": [
+			"SAY_ALDEANA_1",
+			"SAY_ALDEANA_2",
+			"SAY_ALDEANA_3"
+		]
+	},
+	"aldeano": {
+		"nombre": "NPC_VILLAGER_M",
+		"personaje": "aldeano",
+		"frases": [
+			"SAY_ALDEANO_1",
+			"SAY_ALDEANO_2",
+			"SAY_ALDEANO_3"
+		]
+	}
 }

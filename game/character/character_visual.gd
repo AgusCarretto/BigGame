@@ -19,6 +19,10 @@ const FPS: Dictionary = {
 	"halfslash": 14.0, "jump": 14.0, "hurt": 9.0,
 }
 
+## Animaciones de estar quieto: una capa que no las tiene (el delantal de la tendera) muestra el primer cuadro de
+## caminar, que es la pose de pie, en vez de desaparecer.
+const STILL: Array[String] = ["idle", "combat_idle"]
+
 ## Cuadro desde el que vuelve a empezar cada animación en loop.
 const LOOP_FROM: Dictionary = {"walk": 1}
 
@@ -104,12 +108,14 @@ func play(name_: String, dir: Vector2 = Vector2.ZERO, speed_scale: float = 1.0, 
 		_finished = false
 		for s: Sprite2D in _layers:
 			var anims: Dictionary = s.get_meta("anims")
-			if anims.has(name_):
-				var a: Dictionary = anims[name_]
+			var still: bool = not anims.has(name_) and name_ in STILL and anims.has("walk")
+			if anims.has(name_) or still:
+				var a: Dictionary = anims["walk" if still else name_]
 				s.texture = load(a["png"])
 				s.hframes = int(a["frames"])
 				s.vframes = int(a["filas"])
 				s.visible = true
+				s.set_meta("still", still)
 			else:
 				s.visible = false
 	_apply_frame()
@@ -163,7 +169,7 @@ func _apply_frame() -> void:
 	for s: Sprite2D in _layers:
 		if s.visible:
 			var row: int = facing if s.vframes >= 4 else 0
-			s.frame = row * s.hframes + mini(frame, s.hframes - 1)
+			s.frame = row * s.hframes + (0 if s.get_meta("still", false) else mini(frame, s.hframes - 1))
 
 
 func flash(seconds: float) -> void:

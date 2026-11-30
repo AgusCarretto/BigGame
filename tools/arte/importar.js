@@ -155,6 +155,25 @@ const freeOrDie = (pieza, what) => {
   if (!FREE.test(r.licencia)) die(`${what}: ${pieza} es ${r.licencia}; todo el arte tiene que ser CC0 u OGA-BY`);
 };
 
+// Saca el agua salpicada por fuera de una pileta (la fuente de LPC Revised trae un anillo celeste alrededor): los
+// píxeles celestes que quedan a los costados del borde, en cada fila, o debajo de él, en cada columna.
+function cleanSplash(c, [px, py, w, h]) {
+  const at = (x, y) => (y * c.w + x) * 4;
+  const cyan = (x, y) => { const i = at(x, y), r = c.px[i], g = c.px[i + 1], b = c.px[i + 2]; return c.px[i + 3] > 0 && b > r + 30 && g > r + 10; };
+  const solid = (x, y) => c.px[at(x, y) + 3] > 0 && !cyan(x, y);
+  const clear = (x, y) => c.px.fill(0, at(x, y), at(x, y) + 4);
+  for (let y = py; y < py + h; y++) {
+    let l = -1, rr = -1;
+    for (let x = px; x < px + w; x++) if (solid(x, y)) { if (l < 0) l = x; rr = x; }
+    for (let x = px; x < px + w; x++) if (cyan(x, y) && (l < 0 || x < l || x > rr)) clear(x, y);
+  }
+  for (let x = px; x < px + w; x++) {
+    let bottom = -1;
+    for (let y = py; y < py + h; y++) if (solid(x, y)) bottom = y;
+    for (let y = bottom + 1; y < py + h; y++) if (cyan(x, y)) clear(x, y);
+  }
+}
+
 // --- Recortes: piezas de un PNG fuente, de 32×32 o de cualquier tamaño ([x, y] o [x, y, w, h]) ---
 // Se empaquetan en filas; las piezas de 32×32 quedan alineadas a la grilla (sirven de tiles).
 const tiles = {};
@@ -176,11 +195,24 @@ for (const r of sel.recortes) {
     if (sx + w > src.w || sy + h > src.h) die(`recorte ${r.id}.${n} se sale de ${r.archivo}`);
     blit(c, src, sx, sy, w, h, pos[n][0], pos[n][1]);
   }
+  if (r.limpiar === 'salpicaduras') for (const n of Object.keys(pos)) cleanSplash(c, pos[n]);
   const out = path.join(ROOT, OUT_LPC, 'tiles', `${r.id}.png`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   encode(out, c);
   credit(rel(out), r.pieza);
-  tiles[r.id] = { png: 'res://' + rel(out), tamano: S, piezas: pos };
+  // pie: filas vacías debajo del dibujo de cada pieza (para apoyar el objeto donde termina el dibujo, no el recorte).
+  const pie = {};
+  for (const [n, [px, py, w, h]] of Object.entries(pos)) {
+    let empty = 0;
+    for (let yy = py + h - 1; yy >= py; yy--) {
+      let any = false;
+      for (let xx = px; xx < px + w && !any; xx++) any = c.px[(yy * c.w + xx) * 4 + 3] > 0;
+      if (any) break;
+      empty++;
+    }
+    if (empty > 0) pie[n] = empty;
+  }
+  tiles[r.id] = { png: 'res://' + rel(out), tamano: S, piezas: pos, pie };
 }
 
 // --- Hojas sueltas (monstruos que no son del generador): se copian enteras ---

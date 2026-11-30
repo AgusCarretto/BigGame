@@ -114,6 +114,65 @@ Rutas relativas a `assets_src/lpc/`. `repo:revised` quiere decir que se baja de 
 | `revised/Terrain/terrain_summer.png` | repo:revised | `1251a6ea556330190ccb1e3af166eb69fbec4b7a3f7d51c1f54728abd75bd752` | — |
 | `revised/Terrain/trees_summer.png` | repo:revised | `c00e3728ea975c05b77972e3bff1162ddb7eebcaf626046d1f0c81c6824af674` | — |
 | `revised/Terrain/wildflowers_summer.png` | repo:revised | `ec0774429f514ae192f25466ccfd5cbaa3426f23e4533df7621e2d42e3de9f3a` | — |
+| `revised/Objects/Furniture/Beds/Beds, Single  A.png` | repo:revised | `d58e55afc4abbe8782bfd28116bbf4b63e9f1e1c088209fd2bff4f26c6c6a84c` | — |
+| `revised/Objects/Furniture/Beds/Beds, Single B.png` | repo:revised | `f49959d936a85bc424f183e2ba650f5a9e6d98bd362163fbf2e63afe6966856d` | — |
+| `revised/Objects/Furniture/Beds/Credits.txt` | repo:revised | `48ae51a076a0016e533e829de641d2254799b610490ba2e00868fdd4a62d02b0` | — |
+| `revised/Objects/Furniture/Cabinet.png` | repo:revised | `1d3e959626365e288bb7e0b7b89dd65a6b422fe8d17e9f8599c5a1a8e0f2935a` | — |
+| `revised/Objects/Furniture/Dresser.png` | repo:revised | `a2ba85b9b3e478711f07c07c4040c71d3864f46d06d22d56d56b30f3e809db2f` | — |
+| `revised/Objects/Furniture/End Table.png` | repo:revised | `9aa5ffd054cd65915e758ec6b9da4e46af035ad210c5c2c5cd3cf1674c41b57d` | — |
+| `revised/Objects/Furniture/Fireplace.png` | repo:revised | `8536955ed50a551b8417c620b387f32fcfd5bb9a26acdef18fe159379f71144b` | — |
+| `revised/Objects/Furniture/Rugs/Credits.txt` | repo:revised | `154ff81f52441afe43d722f7ebd8d19f0fd1a2af363e5d712157cf33c8d603c0` | — |
+| `revised/Objects/Furniture/Rugs/Swirling Vine Rug.png` | repo:revised | `40255017b36b59fbd08166dd77195df7b12397d69912a6f8395ece3dfebcef1d` | — |
+| `revised/Objects/Furniture/Seating/Bar Stools.png` | repo:revised | `b9b98695eb5fbdf14ee4108b0c34bf7245954510447d65b23e2bb5b503f2b42c` | — |
+| `revised/Objects/Furniture/Seating/Chair, Dining A.png` | repo:revised | `af76ce09777e65143f89201648a023ef68587ea1db5a248b06beb2581c381c33` | — |
+| `revised/Objects/Furniture/Seating/Credits.txt` | repo:revised | `25d3bc8e9a150d05735617381208687eef992e34a9d2f2859678fe88d7e781f0` | — |
+| `revised/Objects/Furniture/Seating/Ottoman, Long A.png` | repo:revised | `892ce2bdffa9cf82f459c4f19266a70e79679384d10a6c193cc61dd637c2dd3e` | — |
+| `revised/Objects/Furniture/Smithing/Anvils.png` | repo:revised | `0c6062c22bf63691b3f2698b46963a57f1b479dff343e871d6b331be78052afc` | — |
+| `revised/Objects/Furniture/Smithing/Bellows.png` | repo:revised | `8b289d1453b44fdbcbcb84e8279391c44be57d8367390cd05856138a2f42c74b` | — |
+| `revised/Objects/Furniture/Smithing/Coal Piles.png` | repo:revised | `6bdbc01d9c2bb231328a9c4ab33ffc4479e6facb5c8a13be321d7f1853d7d32e` | — |
+| `revised/Objects/Furniture/Smithing/Credits.txt` | repo:revised | `23f9c8ceb65f5b7291840d9dc83f7352f88eca9b9465b7c1fc1c198b490e40fa` | — |
+| `revised/Objects/Furniture/Smithing/Forge A.png` | repo:revised | `2c5b0ae2abcb811ed3f96e8d85b9f6f210ab81104536dae09ee7c1fe98eeaeb0` | — |
+| `revised/Objects/Furniture/Smithing/Grindstone.png` | repo:revised | `b4ac0fd6cdcf9813e1c36a1844bf8080d2cbda413cc5ef193d98d1230e115028` | — |
+| `revised/Objects/Furniture/Smithing/Workbench, Smith.png` | repo:revised | `2b6a6381ee3b0c15c84144eec77ead9dac1701ea6a745433c110258650c16b8b` | — |
+| `revised/Objects/Furniture/Stone Slab.png` | repo:revised | `e608c2e98d8d5f6e1fedfa349826eed6d408beaf56b91afd036b9825d5491279` | — |
+| `revised/Objects/Furniture/Table, Rough Wood.png` | repo:revised | `bb1a846dbab420a3d2670937f4892265eb5f33814f9b556a486fa307977c7590` | — |
+| `revised/Objects/Furniture/Trough.png` | repo:revised | `96a8ccc78d38631e554170ddccb119a0c7f9d487edd4150f3be268302e5fd954` | — |
+| `revised/Objects/Small Items/Baskets A.png` | repo:revised | `4530ed48a053ad3221e896d8c743e035948b911fd19c3948c4b66e577116003e` | — |
+| `revised/Objects/Small Items/Buckets.png` | repo:revised | `dc35c4e1cc69494b45aec6cfaa1613d6692cd69626fab0177e56e37d1fe88af4` | — |
+| `revised/Objects/Small Items/Dishes A.png` | repo:revised | `88221d8d7b8b710c3929d3557caa7585cdd5af12f5108a4c008b83cde9098f34` | — |
+| `revised/Objects/Small Items/Fire, Fireplace.png` | repo:revised | `df74ef7d2b60a0d7dd1029ef2f10cf1d2caccfb3e4bbb97b9e87ad22c0aa4240` | — |
+| `revised/Objects/Small Items/Flowers.png` | repo:revised | `e5e54d428557c50e779695747834e66e5c0d34c9f0472767ed69585579f26c63` | — |
+| `revised/Objects/Small Items/Hay & Straw.png` | repo:revised | `fc7c37215c369b501c63e2bad54b8380cdff4cfc013d95a09235d2979730d230` | — |
+| `revised/Objects/Small Items/Lumber.png` | repo:revised | `9c703031e6e8c03d596244980cad2aec6688c83b38bf5449d09dd5deba6dba76` | — |
+| `revised/Objects/Small Items/Tools, Smithing.png` | repo:revised | `74f07b16d6c4874cbe7166250c03fccfa30ed404e5cd60269e66f87623050062` | — |
+| `revised/Objects/Wall Items/Curtains.png` | repo:revised | `6eccf8ce365aa56fb7c1397a7608c592a57efc102fec83c5c0a6e333a8a94963` | — |
+| `revised/Objects/Wall Items/Paintings, Landscape.png` | repo:revised | `93c6e7a4f1bb3365e4a5ef60ccf8dcacc0bf19d27a2cbd578f1aff1b631735c8` | — |
+| `revised/Structure/Bridges/Credits.txt` | repo:revised | `7a304cfac3df7f7e81285a714a3b81ba67e7df22edce2a8f9ba66c890ef54d9e` | — |
+| `revised/Structure/Bridges/Wood Bridge A - No Rails.png` | repo:revised | `f514822ea07fad29cdcf53c3e819f3c38fd49c20d9f74962cef806ed53425093` | — |
+| `revised/Structure/Bridges/Wood Bridge A - Rails.png` | repo:revised | `e390086ef0a6c02799006cc0a63ad6554e1fd90cb9f2c623bfd0c6c1b33fad1a` | — |
+| `revised/Structure/Doors/32x64px Doors/Doorframe A Shadows.png` | repo:revised | `e9ba645bdbf2b7bc61b9c22fdacb298afa914b7569920a19da14688c10f66ba6` | — |
+| `revised/Structure/Fences/Credits.txt` | repo:revised | `25395ff1df8d6cf395a481b4d41b7e31bfe0887a39e64850d8142a5c0ebd962c` | — |
+| `revised/Structure/Fences/Ornamental Fence A.png` | repo:revised | `5bd584f915d4d52ddaefae9775947aff50c0619fdd252ed80182d23400b5d711` | — |
+| `revised/Structure/Fences/Plain Fence A.png` | repo:revised | `75c4675199e3bac5f60ebab6092b64f05b285dc68397595d80be119635599c2f` | — |
+| `revised/Structure/Floor/Herringbone A.png` | repo:revised | `250375b18208e694102b855ab0a9da65e288f52d8bf4a5bf12a2955cbd451e6b` | — |
+| `revised/Structure/Floor/Wood Floor A.png` | repo:revised | `dbce22679bc0469c4063c626504d98b469b2fdf279e9630b7021ffbcfb113f9d` | — |
+| `revised/Structure/Floor/Wood Floor B.png` | repo:revised | `0c9e5393b22c3fb63f498d41b7ec6b61d441ca5b750f9f249635420943f498f0` | — |
+| `revised/Structure/Misc/Trellis A.png` | repo:revised | `f27ba58b3363914db58dbefcf7e967cd59f64d21564a62a1912cd8d3bc216b9a` | — |
+| `revised/Structure/Roofing/Brick Chimney A.png` | repo:revised | `5b428207b5aacbea65ca7b462049ee85b035b336affcb8ad7db91deacc7abdb3` | — |
+| `revised/Structure/Roofing/Hipped Shingle Roof A.png` | repo:revised | `fbc3b32a439f1906cc567a5da2540fd76e4825a7f496abb99b4a2ce38b060fa5` | — |
+| `revised/Structure/Structures/Brick House A.png` | repo:revised | `6396c0c396fec2956ff5617df20a2061fc1650c4f585ac41962f12634c9150c1` | — |
+| `revised/Structure/Structures/Brick House B.png` | repo:revised | `bfac6cbb375bcd775b3e184f5ba31bae03287e58a26b97af72b386bbbfba0259` | — |
+| `revised/Structure/Structures/Credits.txt` | repo:revised | `1315c96f1e19b7ca02b1af58609fbfe6c1c7dc491fd70c0b94a0088693c715ed` | — |
+| `revised/Structure/Structures/Paneled House A.png` | repo:revised | `576434a3c3079259e8a503827e54a2eed1bd9ee8beae48f060c634d13ea2cdac` | — |
+| `revised/Structure/Walls/Half-Wall Paneling A.png` | repo:revised | `a6c37e99959ae16d3df731b04d7af245a72767130e696b08b6475aa883675c91` | — |
+| `revised/Structure/Walls/Molding.png` | repo:revised | `7c9713c1a320bd1c7f816deb23b1cb45a0e041e2f43c3184d19f69a9878f262e` | — |
+| `revised/Structure/Walls/Painted Walls.png` | repo:revised | `93303c755db676a7010d2b40ae9d050e12541494e5734a3019c0b608145c9ce3` | — |
+| `revised/Structure/Walls/Panels A.png` | repo:revised | `3c61ce8ff88fd4bc97a3e3bd5af40b361afc697a06602024e9c7a14c131203e5` | — |
+| `revised/Structure/Walls/Siding, Plain.png` | repo:revised | `1f09561bbaf8d21da6b12f9b178540e7249b3c9a675ca5f2b27ad8bd6c921c19` | — |
+| `revised/Structure/Windows/Stone Windows A - Emission.png` | repo:revised | `574d5aecd57cb4c1345e2886f9d91dbd22c12669622ee5e22b8821af121664e4` | — |
+| `revised/Structure/Windows/Window Awnings A.png` | repo:revised | `f8f9f3acc2165d371bb0e1861c1e7b42f342b6484eff079379af0e8cf6ca3b62` | — |
+| `revised/Terrain/Rocks, Grasslands.png` | repo:revised | `615a67744c0c57d14d009ced1ea4fab34b24560ad9c08812da7eb01f80082c1b` | — |
+| `revised/Terrain/mushrooms.png` | repo:revised | `b83d21f0ffbbe5d21963d4ccc1f28baae6cca6bedc901cd54924f9a3c370354a` | — |
 
 ### Páginas de origen
 

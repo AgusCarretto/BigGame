@@ -27,7 +27,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"tierra": {
 		"png": "res://assets/lpc/tiles/tierra.png",
@@ -45,7 +46,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"pared": {
 		"png": "res://assets/lpc/tiles/pared.png",
@@ -105,7 +107,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"columna": {
 		"png": "res://assets/lpc/tiles/columna.png",
@@ -117,7 +120,8 @@
 				32,
 				96
 			]
-		}
+		},
+		"pie": {}
 	},
 	"antorcha": {
 		"png": "res://assets/lpc/tiles/antorcha.png",
@@ -147,7 +151,8 @@
 				32,
 				64
 			]
-		}
+		},
+		"pie": {}
 	},
 	"suciedad": {
 		"png": "res://assets/lpc/tiles/suciedad.png",
@@ -201,6 +206,12 @@
 				32,
 				32
 			]
+		},
+		"pie": {
+			"musgo_b": 2,
+			"telarana_b": 1,
+			"charco": 7,
+			"cadenas": 8
 		}
 	},
 	"huesos": {
@@ -237,6 +248,11 @@
 				32,
 				64
 			]
+		},
+		"pie": {
+			"calavera": 9,
+			"hueso": 16,
+			"colgado": 3
 		}
 	},
 	"barriles": {
@@ -261,6 +277,11 @@
 				64,
 				64
 			]
+		},
+		"pie": {
+			"barril": 17,
+			"barril_b": 16,
+			"barriles": 1
 		}
 	},
 	"cajas": {
@@ -285,6 +306,9 @@
 				32,
 				32
 			]
+		},
+		"pie": {
+			"cajita": 3
 		}
 	},
 	"pasto": {
@@ -327,7 +351,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"plaza": {
 		"png": "res://assets/lpc/tiles/plaza.png",
@@ -339,7 +364,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"fachada_casa": {
 		"png": "res://assets/lpc/tiles/fachada_casa.png",
@@ -363,7 +389,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"fachada_tienda": {
 		"png": "res://assets/lpc/tiles/fachada_tienda.png",
@@ -387,7 +414,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"techo_casa": {
 		"png": "res://assets/lpc/tiles/techo_casa.png",
@@ -447,7 +475,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"techo_tienda": {
 		"png": "res://assets/lpc/tiles/techo_tienda.png",
@@ -507,7 +536,8 @@
 				32,
 				32
 			]
-		}
+		},
+		"pie": {}
 	},
 	"ventana": {
 		"png": "res://assets/lpc/tiles/ventana.png",
@@ -519,7 +549,8 @@
 				32,
 				64
 			]
-		}
+		},
+		"pie": {}
 	},
 	"arboles": {
 		"png": "res://assets/lpc/tiles/arboles.png",
@@ -555,6 +586,12 @@
 				96,
 				128
 			]
+		},
+		"pie": {
+			"a": 19,
+			"b": 12,
+			"d": 19,
+			"pino": 19
 		}
 	},
 	"fuente": {
@@ -567,6 +604,9 @@
 				64,
 				96
 			]
+		},
+		"pie": {
+			"fuente": 20
 		}
 	},
 	"farol": {
@@ -579,6 +619,377 @@
 				32,
 				96
 			]
+		},
+		"pie": {
+			"farol": 12
 		}
+	},
+	"casa_porche": {
+		"png": "res://assets/lpc/tiles/casa_porche.png",
+		"tamano": 32,
+		"piezas": {
+			"casa": [
+				0,
+				0,
+				160,
+				160
+			]
+		},
+		"pie": {}
+	},
+	"casa_ladrillo": {
+		"png": "res://assets/lpc/tiles/casa_ladrillo.png",
+		"tamano": 32,
+		"piezas": {
+			"casa": [
+				0,
+				0,
+				192,
+				192
+			]
+		},
+		"pie": {}
+	},
+	"casa_grande": {
+		"png": "res://assets/lpc/tiles/casa_grande.png",
+		"tamano": 32,
+		"piezas": {
+			"casa": [
+				0,
+				0,
+				256,
+				224
+			]
+		},
+		"pie": {
+			"casa": 23
+		}
+	},
+	"terreno": {
+		"png": "res://assets/lpc/tiles/terreno.png",
+		"tamano": 32,
+		"piezas": {
+			"g0": [
+				0,
+				0,
+				32,
+				32
+			],
+			"g1": [
+				32,
+				0,
+				32,
+				32
+			],
+			"g2": [
+				64,
+				0,
+				32,
+				32
+			],
+			"g3": [
+				96,
+				0,
+				32,
+				32
+			],
+			"g4": [
+				128,
+				0,
+				32,
+				32
+			],
+			"g5": [
+				160,
+				0,
+				32,
+				32
+			],
+			"d0": [
+				192,
+				0,
+				32,
+				32
+			],
+			"d1": [
+				224,
+				0,
+				32,
+				32
+			],
+			"d2": [
+				0,
+				32,
+				32,
+				32
+			],
+			"d3": [
+				32,
+				32,
+				32,
+				32
+			],
+			"d4": [
+				64,
+				32,
+				32,
+				32
+			],
+			"d5": [
+				96,
+				32,
+				32,
+				32
+			],
+			"e_tl": [
+				128,
+				32,
+				32,
+				32
+			],
+			"e_t": [
+				160,
+				32,
+				32,
+				32
+			],
+			"e_tr": [
+				192,
+				32,
+				32,
+				32
+			],
+			"e_l": [
+				224,
+				32,
+				32,
+				32
+			],
+			"e_r": [
+				0,
+				64,
+				32,
+				32
+			],
+			"e_bl": [
+				32,
+				64,
+				32,
+				32
+			],
+			"e_b": [
+				64,
+				64,
+				32,
+				32
+			],
+			"e_br": [
+				96,
+				64,
+				32,
+				32
+			],
+			"w_n": [
+				128,
+				64,
+				32,
+				32
+			],
+			"w": [
+				160,
+				64,
+				32,
+				32
+			],
+			"w_s": [
+				192,
+				64,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"e_bl": 15,
+			"e_b": 16,
+			"e_br": 15
+		}
+	},
+	"plantas": {
+		"png": "res://assets/lpc/tiles/plantas.png",
+		"tamano": 32,
+		"piezas": {
+			"arbusto_a": [
+				0,
+				0,
+				32,
+				32
+			],
+			"arbusto_b": [
+				32,
+				0,
+				32,
+				32
+			],
+			"hojas": [
+				64,
+				0,
+				32,
+				32
+			],
+			"matas": [
+				96,
+				0,
+				32,
+				32
+			],
+			"conifera": [
+				128,
+				0,
+				32,
+				64
+			],
+			"helecho": [
+				160,
+				0,
+				64,
+				64
+			],
+			"juncos": [
+				224,
+				0,
+				32,
+				64
+			],
+			"nenufar": [
+				0,
+				64,
+				32,
+				32
+			],
+			"nenufar_b": [
+				32,
+				64,
+				32,
+				32
+			],
+			"flor_rosa": [
+				64,
+				64,
+				32,
+				32
+			],
+			"flor_blanca": [
+				96,
+				64,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"arbusto_b": 1,
+			"conifera": 1,
+			"juncos": 11,
+			"nenufar": 6,
+			"nenufar_b": 6,
+			"flor_rosa": 15,
+			"flor_blanca": 15
+		}
+	},
+	"banco": {
+		"png": "res://assets/lpc/tiles/banco.png",
+		"tamano": 32,
+		"piezas": {
+			"banco": [
+				0,
+				0,
+				64,
+				40
+			]
+		},
+		"pie": {
+			"banco": 5
+		}
+	},
+	"fardos": {
+		"png": "res://assets/lpc/tiles/fardos.png",
+		"tamano": 32,
+		"piezas": {
+			"heno": [
+				0,
+				0,
+				64,
+				64
+			],
+			"paja": [
+				64,
+				0,
+				64,
+				64
+			]
+		},
+		"pie": {}
+	},
+	"bebedero": {
+		"png": "res://assets/lpc/tiles/bebedero.png",
+		"tamano": 32,
+		"piezas": {
+			"bebedero": [
+				0,
+				0,
+				64,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"cerca": {
+		"png": "res://assets/lpc/tiles/cerca.png",
+		"tamano": 32,
+		"piezas": {
+			"h_izq": [
+				0,
+				0,
+				32,
+				32
+			],
+			"h_med": [
+				32,
+				0,
+				32,
+				32
+			],
+			"h_der": [
+				64,
+				0,
+				32,
+				32
+			],
+			"v_poste": [
+				96,
+				0,
+				32,
+				32
+			],
+			"v_riel": [
+				128,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"puente": {
+		"png": "res://assets/lpc/tiles/puente.png",
+		"tamano": 32,
+		"piezas": {
+			"tablero": [
+				0,
+				0,
+				96,
+				80
+			]
+		},
+		"pie": {}
 	}
 }

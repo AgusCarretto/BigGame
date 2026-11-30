@@ -34,6 +34,14 @@ function parse(file) {
 // Nombres comparables: sin "(all seasons)", sin espacios, guiones ni comas, en minúscula.
 const norm = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '');
 
+// Archivos cuyo nombre no coincide con su entrada del Credits.txt (revisados a mano el 2026-11-30, todos OGA-BY 3.0).
+const ALIAS = {
+  'Beds, Single  A': 'Single Beds A',
+  'Beds, Single B': 'Single Beds B',
+  'Table, Rough Wood': 'Tables, Rough Wood',
+  'Wood Bridge A - No Rails': 'Wood Bridge A (rails, no rails)',
+};
+
 function credit(png) {
   const abs = path.isAbsolute(png) ? png : path.join(DIR, png);
   // El Credits.txt puede estar en la carpeta del PNG o en una de arriba (Doors/32x64px Doors/...).
@@ -43,7 +51,8 @@ function credit(png) {
     dir = path.dirname(dir);
   }
   if (!creditsFile) return null;
-  const base = norm(path.basename(abs, '.png'));
+  const file = path.basename(abs, '.png');
+  const base = norm(ALIAS[file] || file);
   const entries = parse(creditsFile);
   // Una entrada puede nombrar varias piezas ("12-Panel Door, 15-Panel Door"); gana el nombre más largo que coincida.
   const cands = [];

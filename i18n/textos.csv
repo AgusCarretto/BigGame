@@ -118,3 +118,23 @@ OPT_SHOP,Potions,Pociones
 OPT_SMITH,Upgrade,Mejorar
 OPT_ELDER,Deeds,Hazañas
 BYE,Bye,Chau
+NPC_FARMER,Tomás,Tomás
+NPC_LAD,Leo,Leo
+NPC_NEIGHBOR,Doña Inés,Doña Inés
+NPC_VILLAGER_F,Clara,Clara
+NPC_VILLAGER_M,Julián,Julián
+SAY_GRANJERO_1,"The squash is coming in nicely this year.",Este año los zapallos vienen lindos.
+SAY_GRANJERO_2,"If you see slimes near the garden, squash them for me!","Si ves babas cerca de la huerta, ¡aplastalas!"
+SAY_GRANJERO_3,"Sun, water and patience. That's the whole secret.","Sol, agua y paciencia. Ese es todo el secreto."
+SAY_MOZO_1,"One day I'll go down to the deepest floor too.",Algún día yo también voy a bajar hasta el último piso.
+SAY_MOZO_2,"They say the Skeleton King hears every footstep.",Dicen que el Rey Esqueleto escucha cada paso.
+SAY_MOZO_3,"The bridge creaks, but it holds.","El puente cruje, pero aguanta."
+SAY_VECINA_1,"Sit for a while, child. The plaza doesn't go anywhere.","Sentate un rato, querida. La plaza no se va a ningún lado."
+SAY_VECINA_2,"In my day the fountain had fish.",En mis tiempos la fuente tenía peces.
+SAY_VECINA_3,"Rosa's potions saved my husband twice.",Las pociones de Rosa le salvaron la vida a mi marido dos veces.
+SAY_ALDEANA_1,"Did you hear the noises from the dungeon last night?",¿Escuchaste los ruidos de la mazmorra anoche?
+SAY_ALDEANA_2,"Bruno hasn't put out the forge in three days.",Bruno no apaga la fragua hace tres días.
+SAY_ALDEANA_3,"The stream is colder than usual.",El arroyo está más frío que de costumbre.
+SAY_ALDEANO_1,"Old Elías knows more than he lets on.",Don Elías sabe más de lo que cuenta.
+SAY_ALDEANO_2,"Someone else going down there… I hope they come back.",Otra vez alguien bajando… ojalá que vuelva.
+SAY_ALDEANO_3,"Bats at night, slimes by day. Lovely place.","Murciélagos de noche, babas de día. Lindo lugar."

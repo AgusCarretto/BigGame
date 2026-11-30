@@ -1,31 +1,40 @@
 class_name Village
 extends Node2D
 ## La aldea, armada desde un plano (data/rooms/aldea.txt) y una receta (data/rooms/recetas/aldea.json):
-## pasto con matas, plaza empedrada con cordón, casa del protagonista y tienda (techo de tejas, fachada de
-## ladrillo, ventanas iluminadas y puerta), árboles, fuente, faroles, la tendera con su puesto y la entrada a la
-## mazmorra. Luz de día cálida, sombras suaves hacia abajo a la derecha (sol arriba a la izquierda) y polen.
-## Misma forma de uso que Room para Main (bounds, player_spawn, spawns...), más tres señales de lugares.
+## - piso de pasto con caminos de tierra (los bordes del pasto se eligen según los vecinos), la plaza empedrada con
+##   cordón, un arroyo de lado a lado con un puente de madera, huerta cercada;
+## - casas en 3/4 de LPC Revised (techo con caída y alero, muros, zócalo, chimenea), con variantes espejadas y
+##   teñidas; la de la casa, la tienda y la herrería tienen uso;
+## - árboles, arbustos, flores, juncos, nenúfares, fardos, bebedero, cajas, barriles, bancos, faroles y la fuente;
+## - la tendera, el herrero, el anciano y aldeanos con rutinas (caminar, sentarse, charlar) y frases.
+## Todo lo que se para en el piso se ordena por profundidad (Y-sort) desde su base, con su sombra debajo y una
+## colisión del tamaño de su base: no se puede quedar a medias detrás de una caja.
+## Misma forma de uso que Room para Main (bounds, player_spawn, spawns...), más las señales de cada lugar.
 
 signal rest_requested
 signal shop_requested
 signal descend_requested
 signal elder_requested
 signal smith_requested
+signal talk_requested(id: String)
 
 const TILES_PATH: String = "res://data/art/tiles.json"
+const NPCS_PATH: String = "res://data/npcs.json"
 const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
-const DOOR_TEX: Texture2D = preload("res://assets/propio/puerta.png")
 const ENTRANCE_TEX: Texture2D = preload("res://assets/propio/entrada.png")
 const ANVIL_TEX: Texture2D = preload("res://assets/propio/yunque.png")
-## Letras del plano que van sobre empedrado (la plaza y lo que está parado en ella).
-const PAVED: Array[String] = ["=", "S", "F", "K", "c", "D", "L", "V", "Y", "N"]
+const WATER: String = "~nb"
+const DIRT: String = "-gD"
+## Letras de cosas: el piso de su celda sale de sus vecinos (plaza, camino o pasto).
+const THINGS: String = "SLxoKYNVBFHTRCEGwhj"
 
 @export_file("*.txt") var layout_path: String = "res://data/rooms/aldea.txt"
 @export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/aldea.json"
 @export var seed_override: int = -1
 
 var recipe: Dictionary
+var villagers: Array[Villager] = []
 var _tile: int = 32
 var _rows: PackedStringArray
 var _size: Vector2i
@@ -33,11 +42,12 @@ var _spawn: Vector2
 var _atlas: Dictionary
 var _textures: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
-var _shadows: Array = [] # [polígono, alfa]
+var _ground: Dictionary = {} # celda -> "pasto" | "tierra" | "plaza" | "agua"
+var _shadows: Array = [] # polígonos de sombra en el piso
 var _signs: Array[Label] = []
-var _t: float = 0.0
-var _shopkeeper: CharacterVisual
 var _flicker: Array = [] # [luz, energía base]
+var _floor_deco: Node2D
+var _t: float = 0.0
 
 
 func _ready() -> void:
@@ -47,7 +57,13 @@ func _ready() -> void:
 	_rows = FileAccess.get_file_as_string(layout_path).strip_edges().split("\n")
 	_size = Vector2i(_rows[0].length(), _rows.size())
 	_rng.seed = seed_override if seed_override >= 0 else int(recipe.get("semilla", 1))
+	_floor_deco = Node2D.new()
+	_floor_deco.name = "FloorDeco"
+	_floor_deco.z_index = -15
+	add_child(_floor_deco)
+	_classify_ground()
 	_build_ground()
+	_build_water()
 	for y: int in _size.y:
 		for x: int in _size.x:
 			var c := Vector2i(x, y)
@@ -55,15 +71,27 @@ func _ready() -> void:
 			match _char(c):
 				"S": _spawn = _cell_center(c)
 				"A": _tree(base)
-				"H", "T", "R": _house(c, _char(c))
-				"F": _solid("fuente", "fuente", base + Vector2(_tile / 2.0, 0), Vector2(54, 26), 30.0)
+				"a": _bush(base)
+				",": _deco("plantas", recipe["flores"][_rng.randi() % recipe["flores"].size()], _cell_center(c) + Vector2(_rng.randi_range(-6, 6), _rng.randi_range(-4, 8)))
+				"j": _plant_tall("juncos", base)
+				"n": _deco("plantas", "nenufar" if _rng.randf() < 0.5 else "nenufar_b", _cell_center(c), -14)
+				"f": _fence(c)
+				"g": _crop(c)
+				"h": _deco("fardos", "paja", base - Vector2(0, 30))
+				"w": _solid("bebedero", "bebedero", base, Vector2(56, 14), 56.0)
+				"x": _solid("cajas", "caja_a", base, Vector2(28, 18), 28.0)
+				"o": _solid("barriles", "barril", base, Vector2(22, 12), 22.0)
+				"B": _solid("banco", "banco", base, Vector2(56, 12), 58.0)
 				"L": _lamp(base)
-				"c": _solid("cajas", "caja_a", base, Vector2(28, 14), 14.0)
-				"K": _npc(base, "tendera", "SIGN_SHOP", func() -> void: shop_requested.emit())
-				"Y": _npc(base, "herrero", "SIGN_SMITH", func() -> void: smith_requested.emit())
+				"F": _solid("fuente", "fuente", base + Vector2(_tile / 2.0, 0), Vector2(56, 24), 62.0)
+				"K": _npc(base, "tendera", "", func() -> void: shop_requested.emit())
+				"Y": _npc(base, "herrero", "", func() -> void: smith_requested.emit())
 				"N": _anvil(base)
 				"V": _npc(base, "anciano", "SIGN_ELDER", func() -> void: elder_requested.emit())
 				"D": _entrance(base + Vector2(_tile / 2.0, 0))
+				"H", "T", "R", "C", "E", "G": _house(c, _char(c))
+	_build_bridge()
+	_spawn_villagers()
 	_build_bounds()
 	_build_ambient()
 
@@ -96,6 +124,11 @@ func vignette() -> Dictionary:
 	return recipe.get("vineta", {})
 
 
+## Qué piso tiene una celda ("pasto", "tierra", "plaza" o "agua").
+func ground_at(c: Vector2i) -> String:
+	return _ground.get(c, "pasto")
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	for f: Array in _flicker:
@@ -123,30 +156,49 @@ func _texture(recorte: String) -> Texture2D:
 	return _textures[recorte]
 
 
+func _region(recorte: String, pieza: String) -> Rect2:
+	var p: Array = _atlas[recorte]["piezas"][pieza]
+	return Rect2(p[0], p[1], p[2], p[3])
+
+
+## Filas vacías debajo del dibujo de la pieza: el objeto se apoya donde termina el dibujo, no el recorte.
+func _pie(recorte: String, pieza: String) -> int:
+	return int((_atlas[recorte].get("pie", {}) as Dictionary).get(pieza, 0))
+
+
 func _sprite(recorte: String, pieza: String) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = _texture(recorte)
 	s.region_enabled = true
-	var p: Array = _atlas[recorte]["piezas"][pieza]
-	s.region_rect = Rect2(p[0], p[1], p[2], p[3])
+	s.region_rect = _region(recorte, pieza)
 	s.centered = false
 	return s
 
 
-func _tile_source(ts: TileSet, recorte: String) -> int:
+## Sprite apoyado: su base (donde termina el dibujo) queda en el origen del nodo, centrado en x.
+func _standing(recorte: String, pieza: String) -> Sprite2D:
+	var s := _sprite(recorte, pieza)
+	s.position = Vector2(-s.region_rect.size.x / 2.0, -s.region_rect.size.y + _pie(recorte, pieza))
+	return s
+
+
+func _tile_source(ts: TileSet, recorte: String, flips: bool) -> int:
 	var src := TileSetAtlasSource.new()
 	src.texture = _texture(recorte)
 	src.texture_region_size = Vector2i(_tile, _tile)
 	for n: String in _atlas[recorte]["piezas"]:
 		var p: Array = _atlas[recorte]["piezas"][n]
+		if int(p[2]) != _tile or int(p[3]) != _tile:
+			continue
 		var coords := Vector2i(int(p[0]) / _tile, int(p[1]) / _tile)
 		if not src.has_tile(coords):
 			src.create_tile(coords)
-			for flip: int in [1, 2, 3]:
-				var alt: int = src.create_alternative_tile(coords, flip)
-				var data: TileData = src.get_tile_data(coords, alt)
-				data.flip_h = flip & 1 != 0
-				data.flip_v = flip & 2 != 0
+			if flips:
+				for flip: int in [1, 2, 3]:
+					var alt: int = src.create_alternative_tile(coords, flip)
+					var data: TileData = src.get_tile_data(coords, alt)
+					data.flip_h = flip & 1 != 0
+					data.flip_v = flip & 2 != 0
 	return ts.add_source(src)
 
 
@@ -155,121 +207,259 @@ func _coords(recorte: String, pieza: String) -> Vector2i:
 	return Vector2i(int(p[0]) / _tile, int(p[1]) / _tile)
 
 
-# --- Piso: pasto y plaza con cordón ---
+func _weighted(list: Array, weights: Array) -> String:
+	var total: float = 0.0
+	for w: float in weights:
+		total += w
+	var roll: float = _rng.randf() * total
+	var i: int = 0
+	while i < list.size() - 1 and roll > float(weights[i]):
+		roll -= float(weights[i])
+		i += 1
+	return list[i]
+
+
+# --- Piso: pasto con bordes, tierra, plaza con cordón y arroyo ---
+
+func _classify_ground() -> void:
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			var ch: String = _char(c)
+			if WATER.contains(ch):
+				_ground[c] = "agua"
+			elif ch == "=":
+				_ground[c] = "plaza"
+			elif DIRT.contains(ch):
+				_ground[c] = "tierra"
+			elif THINGS.contains(ch):
+				_ground[c] = "" # se decide por los vecinos
+			else:
+				_ground[c] = "pasto"
+	# Las cosas se paran sobre el piso que más las rodea (la plaza gana: los puestos y faroles de la plaza).
+	for c: Vector2i in _ground.keys():
+		if _ground[c] != "":
+			continue
+		var count: Dictionary = {"plaza": 0, "tierra": 0, "pasto": 0}
+		for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var k: String = _ground.get(c + d, "pasto")
+			if count.has(k):
+				count[k] += 1
+		_ground[c] = "plaza" if count["plaza"] >= 2 else ("tierra" if count["tierra"] >= 2 else "pasto")
+
+
+func _is_dirt(c: Vector2i) -> bool:
+	return _ground.get(c, "pasto") == "tierra"
+
 
 func _build_ground() -> void:
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(_tile, _tile)
-	var grass: Dictionary = recipe["pasto"]
+	var terr: Dictionary = recipe["terreno"]
+	var src: int = _tile_source(ts, terr["recorte"], true)
 	var plaza: Dictionary = recipe["plaza"]
-	var g_src: int = _tile_source(ts, grass["recorte"])
-	var p_src: int = _tile_source(ts, plaza["recorte"])
-	var layer := TileMapLayer.new()
-	layer.name = "Ground"
-	layer.tile_set = ts
-	layer.z_index = -20
-	add_child(layer)
-	var weights: Array = grass["pesos"]
-	var total: float = 0.0
-	for w: float in weights:
-		total += w
+	var p_src: int = _tile_source(ts, plaza["recorte"], true)
+	var dirt := _layer("Dirt", ts, -22)
+	var grass := _layer("Grass", ts, -21)
+	var paved_layer := _layer("Plaza", ts, -20)
 	var paved: Array[Vector2i] = []
-	for y: int in _size.y:
-		for x: int in _size.x:
-			var c := Vector2i(x, y)
-			if _char(c) in PAVED:
-				layer.set_cell(c, p_src, _coords(plaza["recorte"], plaza["tile"]), _rng.randi() % 4)
-				paved.append(c)
-				continue
-			var roll: float = _rng.randf() * total
-			var pick: int = 0
-			while pick < weights.size() - 1 and roll > float(weights[pick]):
-				roll -= float(weights[pick])
-				pick += 1
-			layer.set_cell(c, g_src, _coords(grass["recorte"], grass["tiles"][pick]), _rng.randi() % 4)
+	for c: Vector2i in _ground:
+		var kind: String = _ground[c]
+		if kind != "agua":
+			dirt.set_cell(c, src, _coords(terr["recorte"], terr["tierra"][_rng.randi() % terr["tierra"].size()]), _rng.randi() % 4)
+		if kind == "plaza":
+			paved_layer.set_cell(c, p_src, _coords(plaza["recorte"], plaza["tile"]), _rng.randi() % 4)
+			paved.append(c)
+		elif kind == "pasto":
+			var edge: String = _grass_edge(c)
+			if edge == "":
+				grass.set_cell(c, src, _coords(terr["recorte"], _weighted(terr["pasto"], terr["pesos"])), _rng.randi() % 4)
+			else:
+				grass.set_cell(c, src, _coords(terr["recorte"], edge))
 	var curb := PlazaCurb.new()
 	curb.z_index = -19
 	curb.setup(paved, _tile, Color(plaza["borde"]), Color(plaza["borde_luz"]))
 	add_child(curb)
 
 
-# --- Casas ---
+## Pieza de pasto según los vecinos de tierra: borde recto o esquina de afuera (pasto entero si no toca tierra).
+func _grass_edge(c: Vector2i) -> String:
+	var n: bool = _is_dirt(c + Vector2i.UP)
+	var s: bool = _is_dirt(c + Vector2i.DOWN)
+	var w: bool = _is_dirt(c + Vector2i.LEFT)
+	var e: bool = _is_dirt(c + Vector2i.RIGHT)
+	if n and w:
+		return "e_tl"
+	if n and e:
+		return "e_tr"
+	if s and w:
+		return "e_bl"
+	if s and e:
+		return "e_br"
+	if n:
+		return "e_t"
+	if s:
+		return "e_b"
+	if w:
+		return "e_l"
+	if e:
+		return "e_r"
+	# Con tierra solo en diagonal queda pasto entero: la esquina de adentro la forman los bordes de los vecinos.
+	return ""
 
-## Casa con la puerta en `door` (abajo al centro): techo de tejas arriba y fachada de 3 filas abajo.
-func _house(door: Vector2i, kind: String) -> void:
-	var cfg: Dictionary = recipe["casas"][kind]
-	var w: int = int(cfg["ancho"])
-	var roof_h: int = int(cfg["alto_techo"])
-	var left: int = door.x - w / 2
-	var top: int = door.y - 2 - roof_h
+
+func _layer(layer_name: String, ts: TileSet, z: int) -> TileMapLayer:
+	var layer := TileMapLayer.new()
+	layer.name = layer_name
+	layer.tile_set = ts
+	layer.z_index = z
+	add_child(layer)
+	return layer
+
+
+## El arroyo: orilla de arriba, agua y orilla de abajo (del bloque "laguna en pasto"). Choca menos en el puente.
+func _build_water() -> void:
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(_tile, _tile)
+	var terr: String = recipe["terreno"]["recorte"]
+	var src: int = _tile_source(ts, terr, false)
+	var water := _layer("Water", ts, -21)
 	var body := StaticBody2D.new()
-	body.name = "House" + kind
+	body.name = "WaterEdge"
 	body.collision_layer = WALL_LAYER
-	body.collision_mask = 0
-	body.position = Vector2((left + w / 2.0) * _tile, (door.y + 1) * _tile) # base de la fachada (orden por Y)
 	add_child(body)
-	var origin := Vector2(-w / 2.0 * _tile, -(roof_h + 3) * _tile)
-	for ry in roof_h:
-		var row: String = "a" if ry == 0 else ("c" if ry == roof_h - 1 else "b")
-		for rx in w:
-			var col: String = "0" if rx == 0 else ("2" if rx == w - 1 else "1")
-			var s := _sprite(cfg["techo"], row + col)
-			s.position = origin + Vector2(rx * _tile, ry * _tile)
-			body.add_child(s)
-	for fy in 3:
-		var piece: String = ["sup", "med", "inf"][fy]
-		for fx in w:
-			var s := _sprite(cfg["fachada"], piece)
-			s.position = origin + Vector2(fx * _tile, (roof_h + fy) * _tile)
-			body.add_child(s)
-	for wx: int in [0, w - 1]:
-		var win := _sprite("ventana", "ventana")
-		win.position = origin + Vector2(wx * _tile, roof_h * _tile + 6)
-		body.add_child(win)
-	var door_s := Sprite2D.new()
-	door_s.texture = DOOR_TEX
-	door_s.centered = false
-	door_s.position = Vector2(-_tile / 2.0, -48)
-	body.add_child(door_s)
+	for c: Vector2i in _ground:
+		if _ground[c] != "agua":
+			continue
+		var north_dry: bool = _ground.get(c + Vector2i.UP, "agua") != "agua"
+		var south_dry: bool = _ground.get(c + Vector2i.DOWN, "agua") != "agua"
+		water.set_cell(c, src, _coords(terr, "w_n" if north_dry else ("w_s" if south_dry else "w")))
+		if _char(c) == "b":
+			continue
+		var top: float = c.y * _tile + (14.0 if north_dry else 0.0)
+		var bottom: float = c.y * _tile + (18.0 if south_dry else float(_tile))
+		_rect_shape(body, Rect2(c.x * _tile, top, _tile, bottom - top))
+
+
+func _rect_shape(body: Node2D, r: Rect2) -> void:
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(w * _tile, (roof_h + 3) * _tile - 6)
+	rect.size = r.size
 	shape.shape = rect
-	shape.position = Vector2(0, -rect.size.y / 2.0 - 3)
+	shape.position = r.get_center() - body.position
 	body.add_child(shape)
-	# Sombra de la casa en el piso, hacia abajo a la derecha.
-	var o: Vector2 = body.position + Vector2(w / 2.0 * _tile, 0)
-	var d: Array = recipe["sombras"]["desplazamiento"]
-	_shadows.append(PackedVector2Array([o + Vector2(0, -(roof_h + 3) * _tile + 6), o + Vector2(d[0] + 8, -(roof_h + 3) * _tile + 14), o + Vector2(d[0] + 8, d[1] + 6), o + Vector2(-w * _tile + 10, d[1] + 6), o + Vector2(-w * _tile + 10, 0)]))
-	if cfg["puerta"] == "herreria":
-		_forge(body, w, roof_h)
-	if cfg["puerta"] == "casa":
-		var it := Interactable.new()
-		it.name = "HomeDoor"
-		it.verb = Interactable.Verb.ENTER
-		it.reach = 30.0
-		it.position = body.position + Vector2(0, 12)
-		it.bubble_offset = Vector2(0, -60)
-		it.used.connect(func() -> void: rest_requested.emit())
-		add_child(it)
-		_sign(body.position + Vector2(0, -56), "SIGN_HOME")
 
 
-## La herrería: luz de fragua que titila saliendo por la puerta y humo que sube del techo.
-func _forge(body: StaticBody2D, w: int, roof_h: int) -> void:
+## El puente: el tablero de madera con sus postes, encimado de orilla a orilla sobre las celdas "b".
+func _build_bridge() -> void:
+	var cells: Array[Vector2i] = []
+	for c: Vector2i in _ground:
+		if _char(c) == "b":
+			cells.append(c)
+	if cells.is_empty():
+		return
+	var r := Rect2(Vector2(cells[0] * _tile), Vector2.ZERO)
+	for c: Vector2i in cells:
+		r = r.merge(Rect2(Vector2(c * _tile), Vector2(_tile, _tile)))
+	var deck := Node2D.new()
+	deck.name = "Bridge"
+	deck.z_index = -16
+	add_child(deck)
+	var piece: Rect2 = _region("puente", "tablero")
+	var y: float = r.position.y - 10.0
+	while y < r.end.y + 10.0 - 4.0:
+		var s := _sprite("puente", "tablero")
+		s.position = Vector2(r.get_center().x - piece.size.x / 2.0, minf(y, r.end.y + 10.0 - piece.size.y))
+		deck.add_child(s)
+		y += piece.size.y - 24.0
+
+
+# --- Casas ---
+
+## Casa del modelo de la receta con la puerta en la celda `door`. Cada parte del dibujo se ordena por profundidad
+## desde su línea de apoyo (la casa grande en L tiene el ala de la derecha más atrás); choca con la huella de sus
+## muros. Las de la casa, la tienda y la herrería tienen cartel y uso.
+func _house(door: Vector2i, letter: String) -> void:
+	var cfg: Dictionary = recipe["casas"][letter]
+	var m: Dictionary = recipe["modelos"][cfg["modelo"]]
+	var full: Rect2 = _region(m["recorte"], "casa")
+	var w: float = full.size.x
+	var flip: bool = bool(cfg.get("espejo", false))
+	var dx: float = float(m["puerta"][0])
+	if flip:
+		dx = w - dx
+	var door_world := Vector2((door.x + 0.5) * _tile, (door.y + 1) * _tile)
+	var origin: Vector2 = door_world - Vector2(dx, float(m["puerta"][1]))
+	var tint: Color = Color(cfg.get("tinte", "#ffffff"))
+	for part: Array in m["partes"]:
+		var x0: float = float(part[0])
+		var x1: float = float(part[1])
+		var base_y: float = float(part[2])
+		var node := Node2D.new()
+		node.name = "House%s_%d" % [letter, int(x0)]
+		var s := Sprite2D.new()
+		s.texture = _texture(m["recorte"])
+		s.region_enabled = true
+		s.centered = false
+		s.modulate = tint
+		if flip:
+			s.region_rect = Rect2(full.position.x + x0, full.position.y, x1 - x0, full.size.y)
+			s.flip_h = true
+			x0 = w - float(part[1])
+		else:
+			s.region_rect = Rect2(full.position.x + x0, full.position.y, x1 - x0, full.size.y)
+		node.position = origin + Vector2(x0, base_y)
+		s.position = Vector2(0, -base_y)
+		node.add_child(s)
+		add_child(node)
+	var body := StaticBody2D.new()
+	body.name = "House" + letter
+	body.collision_layer = WALL_LAYER
+	body.collision_mask = 0
+	add_child(body)
+	for h: Array in m["huellas"]:
+		var hx0: float = w - float(h[2]) if flip else float(h[0])
+		var hx1: float = w - float(h[0]) if flip else float(h[2])
+		_rect_shape(body, Rect2(origin + Vector2(hx0, float(h[1])), Vector2(hx1 - hx0, float(h[3]) - float(h[1]))))
+		# Sombra de contacto al pie de los muros, corrida hacia el sol (abajo a la derecha).
+		var y: float = origin.y + float(h[3])
+		_shadows.append(PackedVector2Array([Vector2(origin.x + hx0 + 4, y), Vector2(origin.x + hx1 + 6, y), Vector2(origin.x + hx1 + 6, y + 7), Vector2(origin.x + hx0 + 10, y + 7)]))
+	if cfg.has("cartel"):
+		_sign(door_world - Vector2(0, 84), cfg["cartel"])
+	match str(cfg.get("uso", "")):
+		"casa":
+			var it := Interactable.new()
+			it.name = "HomeDoor"
+			it.verb = Interactable.Verb.ENTER
+			it.reach = 30.0
+			it.position = door_world - Vector2(0, 6)
+			it.bubble_offset = Vector2(0, -62)
+			it.used.connect(func() -> void: rest_requested.emit())
+			add_child(it)
+		"herreria":
+			_forge(door_world, origin, m, flip, w)
+
+
+## La herrería: luz de fragua que titila saliendo por la puerta y humo de la chimenea.
+func _forge(door_world: Vector2, origin: Vector2, m: Dictionary, flip: bool, w: float) -> void:
 	var cfg: Dictionary = recipe["luz"]["fragua"]
 	var light := PointLight2D.new()
 	light.texture = _light_texture()
 	light.color = Color(cfg["color"])
 	light.energy = float(cfg["energia"])
 	light.texture_scale = float(cfg["escala"])
-	light.position = Vector2(0, -16)
-	body.add_child(light)
+	light.position = door_world - Vector2(0, 20)
+	add_child(light)
 	_flicker.append([light, float(cfg["energia"])])
+	if not m.has("chimenea"):
+		return
+	var cx: float = float(m["chimenea"][0])
+	if flip:
+		cx = w - cx
 	var h: Dictionary = recipe["humo"]
 	var p := CPUParticles2D.new()
 	p.name = "Smoke"
-	p.position = Vector2((w / 2.0 - 1.0) * _tile, -(roof_h + 3) * _tile + 6)
+	p.position = origin + Vector2(cx, float(m["chimenea"][1]))
 	p.z_index = 30
 	p.amount = int(h["cantidad"])
 	p.lifetime = float(h["vida"])
@@ -290,91 +480,155 @@ func _forge(body: StaticBody2D, w: int, roof_h: int) -> void:
 	ramp.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
 	ramp.colors = PackedColorArray([Color(base, 0.0), Color(base, float(h["alfa"])), Color(base, 0.0)])
 	p.color_ramp = ramp
-	body.add_child(p)
+	add_child(p)
 
 
-func _anvil(base: Vector2) -> void:
-	var body := StaticBody2D.new()
-	body.name = "Anvil"
-	body.collision_layer = WALL_LAYER
-	body.position = base - Vector2(0, 2)
-	var s := Sprite2D.new()
-	s.texture = ANVIL_TEX
-	s.centered = false
-	s.position = Vector2(-16, -26)
-	body.add_child(s)
+# --- Cerca, huerta y decoración del piso ---
+
+func _is_fence(c: Vector2i) -> bool:
+	return _char(c) == "f"
+
+
+## Tramo de cerca: horizontal (punta izquierda, medio, punta derecha) o vertical (riel y poste); en las esquinas,
+## solo el poste. Choca como una tabla fina.
+func _fence(c: Vector2i) -> void:
+	var h: bool = _is_fence(c + Vector2i.LEFT) or _is_fence(c + Vector2i.RIGHT)
+	var v: bool = _is_fence(c + Vector2i.UP) or _is_fence(c + Vector2i.DOWN)
+	var node := StaticBody2D.new()
+	node.name = "Fence"
+	node.add_to_group(&"fences")
+	node.collision_layer = WALL_LAYER
+	node.position = _cell_center(c) + Vector2(0, _tile / 2.0 - 4)
+	var pieces: Array[String] = []
+	var hit: Rect2
+	if h and not v:
+		var piece: String = "h_med"
+		if not _is_fence(c + Vector2i.LEFT):
+			piece = "h_izq"
+		elif not _is_fence(c + Vector2i.RIGHT):
+			piece = "h_der"
+		pieces.append(piece)
+		hit = Rect2(-16, -8, 32, 8)
+	elif v and not h:
+		pieces.append_array(["v_riel", "v_poste"])
+		hit = Rect2(-4, -32, 8, 32)
+	else:
+		pieces.append("v_poste")
+		hit = Rect2(-5, -8, 10, 8)
+	for piece: String in pieces:
+		var s := _sprite("cerca", piece)
+		s.position = Vector2(-_tile / 2.0, -_tile + 4)
+		node.add_child(s)
+	_rect_shape_local(node, hit)
+	add_child(node)
+
+
+func _rect_shape_local(body: Node2D, r: Rect2) -> void:
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(20, 8)
+	rect.size = r.size
 	shape.shape = rect
-	shape.position = Vector2(0, -4)
+	shape.position = r.get_center()
 	body.add_child(shape)
-	var sh := GroundShadow.new()
-	sh.size = Vector2(22, 6)
-	sh.alpha = float(recipe["sombras"]["alfa"])
-	sh.position = Vector2(3, 0)
-	body.add_child(sh)
-	add_child(body)
 
 
-# --- Árboles, cosas sólidas, faroles ---
+## Huerta: surcos de tierra con plantas en hileras (una celda sí, una no).
+func _crop(c: Vector2i) -> void:
+	if (c.x + c.y) % 2 != 0:
+		return
+	var crops: Array = recipe["cultivos"]
+	var s := _standing("plantas", crops[(c.x / 2 + c.y) % crops.size()])
+	var node := Node2D.new()
+	node.position = _cell_center(c) + Vector2(0, 10)
+	node.add_child(s)
+	add_child(node)
+
+
+## Decoración chata del piso (flores, fardos, nenúfares): no choca y queda debajo de todo lo que se para.
+func _deco(recorte: String, pieza: String, center: Vector2, z: int = 0) -> void:
+	var s := _sprite(recorte, pieza)
+	s.position = (center - s.region_rect.size / 2.0).round()
+	s.z_index = z
+	_floor_deco.add_child(s)
+
+
+## Planta alta (juncos) parada en su base: se ordena por profundidad pero no choca.
+func _plant_tall(pieza: String, base: Vector2) -> void:
+	var node := Node2D.new()
+	node.position = base - Vector2(0, 4)
+	node.add_child(_standing("plantas", pieza))
+	add_child(node)
+
+
+# --- Árboles, arbustos, cosas sólidas, faroles ---
 
 func _tree(base: Vector2) -> void:
 	var kinds: Array = recipe["arboles"]
+	var pieza: String = kinds[_rng.randi() % kinds.size()]
 	var body := StaticBody2D.new()
 	body.name = "Tree"
 	body.collision_layer = WALL_LAYER
 	body.position = base - Vector2(0, 6)
-	var s := _sprite("arboles", kinds[_rng.randi() % kinds.size()])
-	s.position = Vector2(-48, -122)
+	var s := _standing("arboles", pieza)
 	s.flip_h = _rng.randf() < 0.5
 	body.add_child(s)
-	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(18, 10)
-	shape.shape = rect
-	shape.position = Vector2(0, -4)
-	body.add_child(shape)
-	var sh := GroundShadow.new()
-	sh.size = Vector2(56, 16)
-	sh.alpha = float(recipe["sombras"]["alfa"])
-	sh.position = Vector2(8, 0)
-	body.add_child(sh)
+	_rect_shape_local(body, Rect2(-9, -10, 18, 10))
+	_shadow(body, Vector2(52, 14), Vector2(6, -2))
 	add_child(body)
 
 
+func _bush(base: Vector2) -> void:
+	var kinds: Array = recipe["arbustos"]
+	var body := _solid("plantas", kinds[_rng.randi() % kinds.size()], base, Vector2(20, 8), 26.0)
+	body.name = "Bush"
+
+
+## Algo que se para en el piso y choca con toda su base (`hit`: ancho y fondo), con su sombra debajo.
 func _solid(recorte: String, pieza: String, base: Vector2, hit: Vector2, shadow_w: float) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	body.collision_layer = WALL_LAYER
-	body.position = base - Vector2(0, 2)
-	var s := _sprite(recorte, pieza)
-	s.position = Vector2(-s.region_rect.size.x / 2.0, -s.region_rect.size.y + 2)
-	body.add_child(s)
-	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = hit
-	shape.shape = rect
-	shape.position = Vector2(0, -hit.y / 2.0)
-	body.add_child(shape)
-	var sh := GroundShadow.new()
-	sh.size = Vector2(shadow_w, shadow_w / 3.5)
-	sh.alpha = float(recipe["sombras"]["alfa"])
-	sh.position = Vector2(4, 0)
-	body.add_child(sh)
+	body.position = base - Vector2(0, 4)
+	body.add_child(_standing(recorte, pieza))
+	_rect_shape_local(body, Rect2(-hit.x / 2.0, -hit.y, hit.x, hit.y))
+	_shadow(body, Vector2(shadow_w, maxf(6.0, shadow_w / 3.5)), Vector2(3, -1))
 	add_child(body)
 	return body
 
 
+func _shadow(parent: Node2D, size: Vector2, offset: Vector2) -> void:
+	var sh := GroundShadow.new()
+	sh.size = size
+	sh.alpha = float(recipe["sombras"]["alfa"])
+	sh.position = offset
+	parent.add_child(sh)
+
+
 func _lamp(base: Vector2) -> void:
 	var body := _solid("farol", "farol", base, Vector2(10, 8), 16.0)
+	body.name = "Lamp"
 	var cfg: Dictionary = recipe["luz"]["farol"]
 	var light := PointLight2D.new()
 	light.texture = _light_texture()
 	light.color = Color(cfg["color"])
 	light.energy = float(cfg["energia"])
 	light.texture_scale = float(cfg["escala"])
-	light.position = Vector2(0, -78)
+	light.position = Vector2(0, -70)
 	body.add_child(light)
+
+
+func _anvil(base: Vector2) -> void:
+	var body := StaticBody2D.new()
+	body.name = "Anvil"
+	body.collision_layer = WALL_LAYER
+	body.position = base - Vector2(0, 4)
+	var s := Sprite2D.new()
+	s.texture = ANVIL_TEX
+	s.centered = false
+	s.position = Vector2(-16, -24)
+	body.add_child(s)
+	_rect_shape_local(body, Rect2(-10, -8, 20, 8))
+	_shadow(body, Vector2(22, 6), Vector2(3, -1))
+	add_child(body)
 
 
 func _light_texture() -> GradientTexture2D:
@@ -390,11 +644,9 @@ func _light_texture() -> GradientTexture2D:
 	return tex
 
 
-# --- Tendera y entrada ---
+# --- Gente ---
 
-## Un vecino de pie en la plaza (cuadro "de pie" de caminar), con un ícono flotando arriba de lo que ofrece, su
-## cartel y una zona adelante que abre su cartel al pisarla.
-## Un NPC parado, con su cartel. Se usa de cerca con el botón de acción (hablar): nada se abre solo.
+## Un NPC parado, con su cartel (si tiene; los de la tienda y la herrería ya están sobre sus casas). Se usa de cerca con el botón de acción (hablar): nada se abre solo.
 func _npc(base: Vector2, character: String, sign_key: String, action: Callable) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	body.name = character.capitalize()
@@ -403,16 +655,8 @@ func _npc(base: Vector2, character: String, sign_key: String, action: Callable) 
 	var visual := CharacterVisual.new()
 	body.add_child(visual)
 	visual.build(character)
-	visual.play("walk", Vector2.DOWN, 0.0) # cuadro 0 de caminar: de pie
-	if character == "tendera":
-		_shopkeeper = visual
-	var shape := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 8
-	shape.shape = circle
-	shape.position = Vector2(0, -3)
-	body.add_child(shape)
-	add_child(body)
+	visual.play("idle", Vector2.DOWN)
+	_rect_shape_local(body, Rect2(-8, -8, 16, 8))
 	var it := Interactable.new()
 	it.name = "Talk_" + character
 	it.verb = Interactable.Verb.TALK
@@ -420,8 +664,47 @@ func _npc(base: Vector2, character: String, sign_key: String, action: Callable) 
 	it.position = Vector2(0, 4)
 	it.used.connect(action)
 	body.add_child(it)
-	_sign(body.position + Vector2(0, -80), sign_key)
+	add_child(body)
+	if sign_key != "":
+		_sign(body.position + Vector2(0, -84), sign_key)
 	return body
+
+
+## Los aldeanos de la receta, con su rutina, sus frases (data/npcs.json) y sus compañeros de charla.
+func _spawn_villagers() -> void:
+	var npcs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NPCS_PATH))
+	var by_id: Dictionary = {}
+	for cfg: Dictionary in recipe.get("aldeanos", []):
+		var v := Villager.new()
+		v.id = cfg["id"]
+		v.name = "Villager_" + v.id
+		v.character = (npcs.get(v.id, {}) as Dictionary).get("personaje", v.id)
+		v.routine = cfg["rutina"]
+		v.phrases = (npcs.get(v.id, {}) as Dictionary).get("frases", [])
+		v.pause = float(cfg.get("pausa", 2.5))
+		if cfg.has("mira"):
+			v.look = Vector2(cfg["mira"][0], cfg["mira"][1])
+		var pts: Array[Vector2] = []
+		for p: Array in cfg.get("puntos", []):
+			pts.append(_feet(Vector2i(int(p[0]), int(p[1]))))
+		v.points = pts
+		var at: Vector2i = Vector2i(int(cfg["lugar"][0]), int(cfg["lugar"][1])) if cfg.has("lugar") else Vector2i(int(cfg["puntos"][0][0]), int(cfg["puntos"][0][1]))
+		v.position = _feet(at)
+		if v.routine == "sentarse":
+			# Sentado en el banco: un poco más abajo que su base, para quedar delante del banco.
+			v.position = _cell_center(at) + Vector2(0, _tile / 2.0 - 2)
+		v.talk_requested.connect(func(id: String) -> void: talk_requested.emit(id))
+		add_child(v)
+		villagers.append(v)
+		by_id[v.id] = v
+	for cfg: Dictionary in recipe.get("aldeanos", []):
+		if cfg.has("con") and by_id.has(cfg["con"]):
+			(by_id[cfg["id"]] as Villager).partner = by_id[cfg["con"]]
+
+
+func _feet(c: Vector2i) -> Vector2:
+	return _cell_center(c) + Vector2(0, 10)
+
 
 func _entrance(base: Vector2) -> void:
 	var s := Sprite2D.new()
@@ -443,16 +726,11 @@ func _entrance(base: Vector2) -> void:
 
 ## Cartel flotante con el nombre del lugar (texto claro con contorno oscuro, siempre arriba de todo).
 func _sign(center: Vector2, key: String) -> Label:
-	var l := Label.new()
+	var l := UiText.label(tr(key), UiText.SIZE, Color(1.0, 0.95, 0.82))
 	l.name = "Sign_" + key
-	l.text = tr(key)
-	l.add_theme_font_size_override("font_size", UiText.SIZE)
-	l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.82))
-	l.add_theme_color_override("font_outline_color", Color(0.12, 0.07, 0.1))
-	l.add_theme_constant_override("outline_size", 4)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.size = Vector2(120, 14)
-	l.position = (center - Vector2(60, 7)).round()
+	l.size = Vector2(140, 16)
+	l.position = (center - Vector2(70, 8)).round()
 	l.z_index = 40
 	l.z_as_relative = false
 	add_child(l)
@@ -464,16 +742,12 @@ func _sign(center: Vector2, key: String) -> Label:
 
 func _build_bounds() -> void:
 	var body := StaticBody2D.new()
+	body.name = "Bounds"
 	body.collision_layer = WALL_LAYER
 	add_child(body)
 	var b: Rect2 = bounds()
-	for r: Rect2 in [Rect2(b.position.x - 32, b.position.y - 32, b.size.x + 64, 32 + 64), Rect2(b.position.x - 32, b.end.y - 8, b.size.x + 64, 40), Rect2(b.position.x - 32, b.position.y, 40, b.size.y), Rect2(b.end.x - 8, b.position.y, 40, b.size.y)]:
-		var shape := CollisionShape2D.new()
-		var rect := RectangleShape2D.new()
-		rect.size = r.size
-		shape.shape = rect
-		shape.position = r.get_center()
-		body.add_child(shape)
+	for r: Rect2 in [Rect2(b.position.x - 32, b.position.y - 32, b.size.x + 64, 32 + 40), Rect2(b.position.x - 32, b.end.y - 8, b.size.x + 64, 40), Rect2(b.position.x - 32, b.position.y, 40, b.size.y), Rect2(b.end.x - 8, b.position.y, 40, b.size.y)]:
+		_rect_shape(body, r)
 
 
 func _build_ambient() -> void:

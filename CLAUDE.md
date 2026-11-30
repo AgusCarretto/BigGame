@@ -158,6 +158,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
 - **v0.4, tanda de arreglos (2026-11-30):** decisiones en `docs/decisiones-v04.md`.
   - **Hito 1, letra y HUD:** ver "Letra" en las reglas; HUD chico (vida, nivel y oro), nombre y lugar al llegar, números de daño sin amontonarse.
   - **Hito 2, interacción:** nada se usa al pasar. `Interactable` (`game/world/interactable.gd`) en NPCs, puertas, la entrada, las salidas de los pisos y el cofre; `Interaction` elige lo más cercano a tiro, muestra su globito (tocable) y el botón de ataque pasa a decir el verbo. `DialogBox`: retrato, nombre y texto, con opciones. NPCs en `data/npcs.json` (`Main.talk(id)`).
+  - **Hito 3, aldea grande:** `game/world/village.gd` arma la aldea de 48×34 desde `data/rooms/aldea.txt` y `recetas/aldea.json` (leyenda, modelos de casa con puerta, huellas y partes para el orden por profundidad, aldeanos con rutina). Aldeanos: `Villager` (caminar, sentarse, charlar; frases en `data/npcs.json`), `SpeechBubble`. El importador mide el aire al pie de cada recorte (`pie`) y limpia la fuente (`limpiar`). `tests/village_test.gd`.
 - **Después:** lo que diga la prueba en el celu (`docs/resumen-noche.md`). Pantalla de inicio, intro y tutorial quedan para el final.
 
 ## Pendiente de decidir

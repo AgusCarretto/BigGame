@@ -125,6 +125,101 @@
 				"idle",
 				"walk"
 			]
+		},
+		"granjero": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:light",
+				"heads_human_male:light",
+				"face_neutral:light",
+				"hair_plain:ginger",
+				"torso_clothes_longsleeve2:tan",
+				"legs_pants:brown",
+				"feet_boots_basic:brown"
+			],
+			"animaciones": [
+				"idle",
+				"walk",
+				"sit"
+			]
+		},
+		"aldeano": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:bronze",
+				"heads_human_male:bronze",
+				"face_neutral:bronze",
+				"hair_buzzcut:black",
+				"torso_clothes_tshirt:white",
+				"legs_pants:navy",
+				"feet_shoes_basic:brown"
+			],
+			"animaciones": [
+				"idle",
+				"walk",
+				"sit"
+			]
+		},
+		"aldeana": {
+			"tipo": "npc",
+			"cuerpo": "female",
+			"piezas": [
+				"shadow",
+				"body:olive",
+				"heads_human_female:olive",
+				"face_neutral:olive",
+				"hair_long_straight:black",
+				"torso_clothes_sleeveless2:teal",
+				"legs_skirts_plain:navy",
+				"feet_shoes_basic:brown"
+			],
+			"animaciones": [
+				"idle",
+				"walk",
+				"sit"
+			]
+		},
+		"vecina": {
+			"tipo": "npc",
+			"cuerpo": "female",
+			"piezas": [
+				"shadow",
+				"body:taupe",
+				"heads_human_female_elderly:taupe",
+				"face_neutral:taupe",
+				"hair_bob:gray",
+				"torso_clothes_longsleeve2:lavender",
+				"legs_skirts_plain:purple",
+				"feet_shoes_basic:black"
+			],
+			"animaciones": [
+				"idle",
+				"walk",
+				"sit"
+			]
+		},
+		"mozo": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:amber",
+				"heads_human_male:amber",
+				"face_neutral:amber",
+				"hair_swoop_side:blonde",
+				"torso_clothes_longsleeve2:sky",
+				"legs_pants:charcoal",
+				"feet_boots_basic:black"
+			],
+			"animaciones": [
+				"idle",
+				"walk",
+				"sit"
+			]
 		}
 	},
 	"apariencia": {
@@ -662,7 +757,8 @@
 					64,
 					96
 				]
-			}
+			},
+			"limpiar": "salpicaduras"
 		},
 		{
 			"id": "farol",
@@ -675,6 +771,296 @@
 					0,
 					32,
 					96
+				]
+			}
+		},
+		{
+			"id": "casa_porche",
+			"archivo": "revised/Structure/Structures/Paneled House A.png",
+			"pieza": "lpcr_structure_structures_paneled_house_a",
+			"tamano": 32,
+			"piezas": {
+				"casa": [
+					0,
+					0,
+					160,
+					160
+				]
+			}
+		},
+		{
+			"id": "casa_ladrillo",
+			"archivo": "revised/Structure/Structures/Brick House B.png",
+			"pieza": "lpcr_structure_structures_brick_house_b",
+			"tamano": 32,
+			"piezas": {
+				"casa": [
+					0,
+					0,
+					192,
+					192
+				]
+			}
+		},
+		{
+			"id": "casa_grande",
+			"archivo": "revised/Structure/Structures/Brick House A.png",
+			"pieza": "lpcr_structure_structures_brick_house_a",
+			"tamano": 32,
+			"piezas": {
+				"casa": [
+					0,
+					0,
+					256,
+					224
+				]
+			}
+		},
+		{
+			"id": "terreno",
+			"archivo": "revised/Terrain/terrain_summer.png",
+			"pieza": "lpcr_terrain_terrain_summer",
+			"tamano": 32,
+			"piezas": {
+				"g0": [
+					96,
+					32
+				],
+				"g1": [
+					128,
+					32
+				],
+				"g2": [
+					160,
+					32
+				],
+				"g3": [
+					96,
+					64
+				],
+				"g4": [
+					128,
+					64
+				],
+				"g5": [
+					160,
+					64
+				],
+				"d0": [
+					96,
+					96
+				],
+				"d1": [
+					128,
+					96
+				],
+				"d2": [
+					160,
+					96
+				],
+				"d3": [
+					96,
+					128
+				],
+				"d4": [
+					128,
+					128
+				],
+				"d5": [
+					160,
+					128
+				],
+				"e_tl": [
+					0,
+					0
+				],
+				"e_t": [
+					32,
+					0
+				],
+				"e_tr": [
+					64,
+					0
+				],
+				"e_l": [
+					0,
+					32
+				],
+				"e_r": [
+					64,
+					32
+				],
+				"e_bl": [
+					0,
+					64
+				],
+				"e_b": [
+					32,
+					64
+				],
+				"e_br": [
+					64,
+					64
+				],
+				"w_n": [
+					32,
+					320
+				],
+				"w": [
+					32,
+					352
+				],
+				"w_s": [
+					32,
+					384
+				]
+			}
+		},
+		{
+			"id": "plantas",
+			"archivo": "revised/Terrain/plants_summer.png",
+			"pieza": "lpcr_terrain_plants_summer",
+			"tamano": 32,
+			"piezas": {
+				"arbusto_a": [
+					0,
+					0
+				],
+				"arbusto_b": [
+					64,
+					0
+				],
+				"hojas": [
+					96,
+					0
+				],
+				"matas": [
+					192,
+					0
+				],
+				"conifera": [
+					0,
+					64,
+					32,
+					64
+				],
+				"helecho": [
+					96,
+					64,
+					64,
+					64
+				],
+				"juncos": [
+					352,
+					0,
+					32,
+					64
+				],
+				"nenufar": [
+					384,
+					64
+				],
+				"nenufar_b": [
+					416,
+					128
+				],
+				"flor_rosa": [
+					448,
+					0
+				],
+				"flor_blanca": [
+					448,
+					32
+				]
+			}
+		},
+		{
+			"id": "banco",
+			"archivo": "revised/Objects/Furniture/Stone Slab.png",
+			"pieza": "lpcr_objects_furniture_stone_slab",
+			"tamano": 32,
+			"piezas": {
+				"banco": [
+					64,
+					8,
+					64,
+					40
+				]
+			}
+		},
+		{
+			"id": "fardos",
+			"archivo": "revised/Objects/Small Items/Hay & Straw.png",
+			"pieza": "lpcr_objects_small_items_hay_straw",
+			"tamano": 32,
+			"piezas": {
+				"heno": [
+					0,
+					0,
+					64,
+					64
+				],
+				"paja": [
+					64,
+					0,
+					64,
+					64
+				]
+			}
+		},
+		{
+			"id": "bebedero",
+			"archivo": "revised/Objects/Furniture/Trough.png",
+			"pieza": "lpcr_objects_furniture_trough",
+			"tamano": 32,
+			"piezas": {
+				"bebedero": [
+					192,
+					64,
+					64,
+					32
+				]
+			}
+		},
+		{
+			"id": "cerca",
+			"archivo": "revised/Structure/Fences/Plain Fence A.png",
+			"pieza": "lpcr_structure_fences_plain_fence_a",
+			"tamano": 32,
+			"piezas": {
+				"h_izq": [
+					0,
+					64
+				],
+				"h_med": [
+					32,
+					64
+				],
+				"h_der": [
+					64,
+					64
+				],
+				"v_poste": [
+					96,
+					64
+				],
+				"v_riel": [
+					96,
+					32
+				]
+			}
+		},
+		{
+			"id": "puente",
+			"archivo": "revised/Structure/Bridges/Wood Bridge A - Rails.png",
+			"pieza": "lpcr_structure_bridges_wood_bridge_a_rails",
+			"tamano": 32,
+			"piezas": {
+				"tablero": [
+					0,
+					0,
+					96,
+					80
 				]
 			}
 		}

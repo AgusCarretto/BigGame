@@ -1,15 +1,15 @@
 {
-	"_comentario": "Receta de la aldea: tiles de data/art/tiles.json, casas, luz de día y ambiente. Plano en data/rooms/aldea.txt (. pasto, = plaza, A árbol, H casa, T tienda, R herrería, Y herrero, N yunque, F fuente, K tendera, V anciano, c caja, L farol, D entrada, S jugador).",
+	"_comentario": "Receta de la aldea (plano en data/rooms/aldea.txt, lo genera un script; piezas en data/art/tiles.json). Letras: . pasto, , flores, a arbusto, A árbol, j juncos, - camino de tierra, = plaza, ~ arroyo, n nenúfar, b puente, f cerca, g huerta, h fardo, w bebedero, x caja, o barril, B banco, L farol, F fuente, D entrada a la mazmorra, S jugador, K tendera, Y herrero, N yunque, V anciano; H T R C E G casas (la letra es la celda de la puerta).",
 	"semilla": 7,
-	"pasto": {
-		"recorte": "pasto",
-		"tiles": [
-			"p0",
-			"p1",
-			"p2",
-			"p3",
-			"p4",
-			"p5"
+	"terreno": {
+		"recorte": "terreno",
+		"pasto": [
+			"g0",
+			"g1",
+			"g2",
+			"g3",
+			"g4",
+			"g5"
 		],
 		"pesos": [
 			6,
@@ -18,6 +18,14 @@
 			4,
 			1,
 			1
+		],
+		"tierra": [
+			"d0",
+			"d1",
+			"d2",
+			"d3",
+			"d4",
+			"d5"
 		]
 	},
 	"plaza": {
@@ -26,27 +34,127 @@
 		"borde": "#6d6356",
 		"borde_luz": "#d9cfbf"
 	},
+	"modelos": {
+		"porche": {
+			"recorte": "casa_porche",
+			"puerta": [
+				129,
+				158
+			],
+			"base": 146,
+			"huellas": [
+				[
+					2,
+					78,
+					158,
+					134
+				],
+				[
+					98,
+					104,
+					158,
+					140
+				]
+			],
+			"partes": [
+				[
+					0,
+					160,
+					146
+				]
+			]
+		},
+		"ladrillo": {
+			"recorte": "casa_ladrillo",
+			"puerta": [
+				112,
+				190
+			],
+			"base": 190,
+			"huellas": [
+				[
+					30,
+					112,
+					162,
+					188
+				]
+			],
+			"partes": [
+				[
+					0,
+					192,
+					190
+				]
+			]
+		},
+		"grande": {
+			"recorte": "casa_grande",
+			"puerta": [
+				80,
+				198
+			],
+			"base": 190,
+			"huellas": [
+				[
+					30,
+					122,
+					162,
+					188
+				],
+				[
+					160,
+					98,
+					230,
+					158
+				]
+			],
+			"partes": [
+				[
+					0,
+					160,
+					192
+				],
+				[
+					160,
+					256,
+					160
+				]
+			],
+			"chimenea": [
+				216,
+				10
+			]
+		}
+	},
 	"casas": {
 		"H": {
-			"fachada": "fachada_casa",
-			"techo": "techo_casa",
-			"ancho": 5,
-			"alto_techo": 3,
-			"puerta": "casa"
-		},
-		"T": {
-			"fachada": "fachada_tienda",
-			"techo": "techo_tienda",
-			"ancho": 5,
-			"alto_techo": 3,
-			"puerta": "tienda"
+			"modelo": "porche",
+			"uso": "casa",
+			"cartel": "SIGN_HOME"
 		},
 		"R": {
-			"fachada": "fachada_casa",
-			"techo": "techo_tienda",
-			"ancho": 5,
-			"alto_techo": 3,
-			"puerta": "herreria"
+			"modelo": "grande",
+			"uso": "herreria",
+			"cartel": "SIGN_SMITH"
+		},
+		"T": {
+			"modelo": "ladrillo",
+			"uso": "tienda",
+			"cartel": "SIGN_SHOP"
+		},
+		"C": {
+			"modelo": "ladrillo",
+			"espejo": true,
+			"tinte": "#ece4f6"
+		},
+		"E": {
+			"modelo": "ladrillo",
+			"tinte": "#f3e6d6"
+		},
+		"G": {
+			"modelo": "porche",
+			"espejo": true,
+			"tinte": "#e2f0dc"
 		}
 	},
 	"arboles": [
@@ -56,6 +164,106 @@
 		"d",
 		"a",
 		"b"
+	],
+	"arbustos": [
+		"arbusto_a",
+		"arbusto_b",
+		"hojas",
+		"matas"
+	],
+	"flores": [
+		"flor_rosa",
+		"flor_blanca"
+	],
+	"cultivos": [
+		"hojas",
+		"matas"
+	],
+	"aldeanos": [
+		{
+			"id": "granjero",
+			"rutina": "caminar",
+			"puntos": [
+				[
+					6,
+					15
+				],
+				[
+					10,
+					15
+				],
+				[
+					10,
+					17
+				],
+				[
+					6,
+					17
+				]
+			],
+			"pausa": 2.5
+		},
+		{
+			"id": "mozo",
+			"rutina": "caminar",
+			"puntos": [
+				[
+					23,
+					27
+				],
+				[
+					13,
+					26
+				],
+				[
+					12,
+					30
+				],
+				[
+					7,
+					31
+				]
+			],
+			"pausa": 3
+		},
+		{
+			"id": "vecina",
+			"rutina": "sentarse",
+			"lugar": [
+				28,
+				17
+			],
+			"mira": [
+				0,
+				1
+			]
+		},
+		{
+			"id": "aldeana",
+			"rutina": "charlar",
+			"lugar": [
+				35,
+				17
+			],
+			"mira": [
+				1,
+				0
+			],
+			"con": "aldeano"
+		},
+		{
+			"id": "aldeano",
+			"rutina": "charlar",
+			"lugar": [
+				36,
+				17
+			],
+			"mira": [
+				-1,
+				0
+			],
+			"con": "aldeana"
+		}
 	],
 	"luz": {
 		"ambiente": "#fff3e0",

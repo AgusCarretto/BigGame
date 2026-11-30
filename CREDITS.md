@@ -8,9 +8,17 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://opengameart.org/content/lpc-santa
   - Archivos: 2
 
+- **hair_bob**: ElizaWy; bluecarrot16
+  - Fuente: https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
+  - Archivos: 3
+
+- **hair_long_straight**: JaidynReiman; thecilekli; bluecarrot16
+  - Fuente: https://opengameart.org/content/lpc-long-straight-hair-with-12-colors https://opengameart.org/content/lpc-hair https://opengameart.org/content/lpc-expanded-hair
+  - Archivos: 3
+
 - **shadow**: drjamgo@hotmail.com; JaidynReiman
   - Fuente: https://opengameart.org/content/shadow-for-lpc-sprite
-  - Archivos: 8
+  - Archivos: 9
 
 ## CC0 1.0
 
@@ -38,7 +46,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **body**: bluecarrot16; Benjamin K. Smith (BenCreating); ElizaWy; MuffinElZangano; Durrani; Nila122; kheftel; Stephen Challener (Redshrike); TheraHedwig; Evert; Pierre Vigier (pvigier); Matthew Krohn (makrohn); Johannes Sjölund (wulax); JaidynReiman; Eliza Wyatt (ElizaWy)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-child-standing-template https://opengameart.org/content/lpc-children-walk-animation https://opengameart.org/content/lpc-male-jumping-animation-by-durrani https://opengameart.org/content/lpc-jump-expanded https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-ladies https://opengameart.org/content/lpc-7-womens-shirts https://opengameart.org/content/lpc-be-seated https://opengameart.org/content/lpc-revised-character-basics https://gitlab.com/vagabondgame/lpc-characters https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads https://opengameart.org/content/lpc-character-bases https://opengameart.org/content/lpc-teen-unisex-base-clothes
-  - Archivos: 16
+  - Archivos: 18
 
 - **body_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
@@ -50,7 +58,11 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **feet_boots_basic**: JaidynReiman; bluecarrot16; Nila122
   - Fuente: https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes
-  - Archivos: 16
+  - Archivos: 17
+
+- **feet_shoes_basic**: JaidynReiman; bluecarrot16; Johannes Sjölund (wulax); Joe White
+  - Fuente: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites http://opengameart.org/content/lpc-clothing-updates https://opengameart.org/content/lpc-expanded-socks-shoes
+  - Archivos: 6
 
 - **hair_braid**: Nila122; ElizaWy
   - Fuente: https://opengameart.org/content/3-hairs-for-lpc https://opengameart.org/content/lpc-hair
@@ -58,7 +70,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **hair_buzzcut**: ElizaWy
   - Fuente: https://opengameart.org/content/lpc-hair
-  - Archivos: 2
+  - Archivos: 3
 
 - **hair_parted3**: ElizaWy
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
@@ -66,7 +78,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **hair_plain**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
-  - Archivos: 2
+  - Archivos: 3
 
 - **hair_ponytail2**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
@@ -74,11 +86,15 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **face_neutral**: JaidynReiman; ElizaWy; Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions
-  - Archivos: 14
+  - Archivos: 16
+
+- **heads_human_female_elderly**: Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases
+  - Archivos: 3
 
 - **heads_human_female**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/ https://opengameart.org/content/lpc-character-bases
-  - Archivos: 8
+  - Archivos: 9
 
 - **heads_human_male_elderly**: Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases
@@ -86,7 +102,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **heads_human_male**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-character-bases
-  - Archivos: 8
+  - Archivos: 9
 
 - **heads_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
@@ -94,7 +110,11 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **legs_pants**: bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates
-  - Archivos: 16
+  - Archivos: 17
+
+- **legs_skirts_plain**: bluecarrot16; Pierre Vigier (pvigier); Johannes Sjölund (wulax); Ahmad3366; JaidynReiman
+  - Fuente: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - Archivos: 3
 
 - **torso_aprons_apron_full**: ElizaWy; bluecarrot16
   - Fuente: http://opengameart.org/content/lpc-clothing-updates
@@ -102,11 +122,15 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **torso_clothes_longsleeve2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
-  - Archivos: 16
+  - Archivos: 18
+
+- **torso_clothes_tshirt**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
+  - Fuente: https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
+  - Archivos: 3
 
 - **torso_clothes_sleeveless2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: http://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
-  - Archivos: 2
+  - Archivos: 5
 
 - **weapon_sword_arming**: ElizaWy; walk and down by JaidynReiman
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more
@@ -124,12 +148,36 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/trees_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 1
 
+- **lpcr_objects_furniture_stone_slab**: BlueCarrot16
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Stone%20Slab.png https://opengameart.org/content/lpc-blacksmith
+  - Archivos: 1
+
 - **lpcr_objects_furniture_barrel**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Barrel.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 1
 
+- **lpcr_objects_furniture_trough**: BlueCarrot16, Eliza Wyatt (DeathsDarling), YuriNikolai
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Trough.png https://opengameart.org/content/lpc-blacksmith https://opengameart.org/content/lpc-troughs-expanded
+  - Archivos: 1
+
 - **lpcr_objects_furniture_crate**: Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Crate.png
+  - Archivos: 1
+
+- **lpcr_structure_structures_brick_house_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Structures/Brick%20House%20A.png
+  - Archivos: 1
+
+- **lpcr_structure_structures_brick_house_b**: Lanea Zimmerman, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Structures/Brick%20House%20B.png
+  - Archivos: 1
+
+- **lpcr_structure_structures_paneled_house_a**: Lanea Zimmerman, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Structures/Paneled%20House%20A.png
+  - Archivos: 1
+
+- **lpcr_structure_fences_plain_fence_a**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Fences/Plain%20Fence%20A.png
   - Archivos: 1
 
 - **lpcr_structure_pillars_stone_pillar_a**: Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)
@@ -139,6 +187,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **lpcr_structure_walls_brick_wall_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Brick%20Wall%20A.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 2
+
+- **lpcr_objects_small_items_hay_straw**: Lanea Zimmerman (Sharm)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Hay%20&%20Straw.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - Archivos: 1
 
 - **lpcr_objects_furniture_lighting_outdoors**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Lighting,%20Outdoors.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles
@@ -158,11 +210,19 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_terrain_terrain_summer**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/terrain_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
-  - Archivos: 1
+  - Archivos: 2
 
 - **lpcr_structure_floor_tile_a**: Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Tile%20A.png
   - Archivos: 2
+
+- **lpcr_terrain_plants_summer**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling), Hyptosis
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/plants_summer.png https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis
+  - Archivos: 1
+
+- **lpcr_structure_bridges_wood_bridge_a_rails**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Bridges/Wood%20Bridge%20A%20-%20Rails.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - Archivos: 1
 
 - **lpcr_objects_small_items_dungeon_elements**: Lanea Zimmerman (Sharm)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Dungeon%20Elements.png https://opengameart.org/content/lpc-dungeon-elements
@@ -179,6 +239,12 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **lpcr_structure_windows_stone_windows_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Stone%20Windows%20A.png https://opengameart.org/content/lpc-interior-castle-tiles
   - Archivos: 1
+
+## OGA-BY 3.0+
+
+- **hair_swoop_side**: JaidynReiman
+  - Fuente: https://opengameart.org/content/lpc-1-hairstyle-2-hair-extensions-3-previously-unofficially-released-hairstyles https://github.com/jrconway3/Universal-LPC-spritesheet/commit/46ddcf05a0e43e7aa6ffd47d350eef0eb529ac24
+  - Archivos: 3
 
 ## propio
 

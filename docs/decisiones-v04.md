@@ -50,3 +50,36 @@ La tanda de arreglos después de probar la 0.3.5 en el celular, antes de sumar c
 19. **Íconos fijos sobre las cabezas:** saqué la poción, el hueso y la espada que flotaban sobre los NPCs, porque chocaban con el globito. Los carteles de cada lugar quedan.
 20. **Puerta de la casa:** por ahora "Entrar" descansa directamente, como antes; el interior llega en el hito de interiores.
 21. **Tests:** `cycle_test` ya no teletransporta al jugador sobre zonas: se acerca y aprieta el botón de acción con un evento de entrada de verdad. `interaction_test` cubre el globito, el botón, que mantenerlo no pegue y el diálogo. `exits_test` cubre pisar la salida, que no hace nada, y usarla.
+
+## Hito 3: la aldea grande (0.4.2)
+
+22. **Tamaño:** de 32×22 a 48×34 tiles, unas 2,4 pantallas de ancho por 3 de alto. El plano lo genera un script (está en el historial de esta sesión, no en el repo) y se puede editar a mano: la leyenda está en la receta.
+23. **Lugares:**
+    - **Arriba:** casas en fila sobre un camino de tierra (casa del protagonista, herrería, tienda y una casa de vecinos).
+    - **Centro:** la plaza con la fuente, faroles, bancos, Don Elías, Bruno con su yunque y Rosa con su puesto.
+    - **Oeste:** una huerta cercada con surcos, fardo de paja y bebedero.
+    - **Este:** otra casa con un claro donde charla la gente.
+    - **Abajo:** un arroyo de lado a lado con un puente de madera y un prado con otra casa y el camino a la mazmorra.
+    - Árboles en los bordes y sueltos, arbustos, flores, juncos en las orillas y nenúfares en el agua.
+24. **Casas en 3/4:** uso las tres casas armadas de LPC Revised (OGA-BY), que ya traen techo con caída y alero, muros, zócalo y la casa grande también chimenea, en vez de armarlas pieza por pieza:
+    - **la del protagonista:** de madera con porche;
+    - **la herrería:** la grande en L, de ladrillo con esquinas de piedra, chimenea con humo y resplandor de fragua en la puerta;
+    - **la tienda:** de ladrillo, a dos aguas.
+
+    Las otras tres son variantes espejadas o con otro tinte. Cada parte del dibujo se ordena por profundidad desde su propia línea de apoyo: el ala derecha de la herrería está más atrás que el frente.
+25. **Colisiones:** las casas chocan con la huella de sus muros, así que se puede pasar por detrás, tapado por el techo, donde hay lugar. Cajas, barriles, bancos, bebedero, fuente, faroles, árboles y arbustos chocan con toda su base: no se puede quedar a medias detrás. `village_test` exige que la colisión de cada cosa termine justo en su línea de orden por profundidad.
+26. **Sombras debajo de todo:** cada cosa apoyada tiene su sombra pegada a la base; los NPCs, la del paper doll. Arreglé la causa de las sombras despegadas: varios recortes (faroles, fuente, árboles) tenían filas transparentes al pie. El importador ahora mide ese aire (`pie` en `tiles.json`) y cada objeto se apoya donde termina su dibujo.
+27. **Brillo de la fuente:** era un anillo de agua salpicada dibujado alrededor de la pileta, no un efecto. El importador lo borra (`limpiar: "salpicaduras"`: el celeste por fuera del borde de la pileta) y la fuente queda con agua solo adentro.
+28. **Caminos:** tierra con el borde del pasto irregular. Las esquinas de adentro quedan en ángulo, porque las piezas de esquina del atlas también cortan por afuera.
+29. **Arroyo:** el bloque "laguna en pasto" del atlas: orilla, agua y orilla. Choca desde la mitad de cada orilla y se cruza solo por el puente, que tiene faroles a los costados.
+30. **Aldeanos nuevos**, todos con piezas OGA-BY o CC0 y sus animaciones de caminar, quieto y sentado:
+    - **Tomás:** recorre la huerta.
+    - **Leo:** camina el sendero del sur.
+    - **Doña Inés:** sentada en un banco de la plaza.
+    - **Clara y Julián:** charlan frente a la casa del este.
+
+    Cada uno tiene tres frases de ambientación: las dicen en un globo cuando el jugador anda cerca (y los que charlan se turnan), y al hablarles responden con una de ellas, con "Chau" como única opción. Se frenan si el jugador les corta el paso.
+31. **Don Elías sigue parado** en la plaza: su capa no tiene la animación de sentarse.
+32. **Delantal de Rosa:** su capa de delantal no tenía la animación de estar quieta y desaparecía (también en el retrato). `CharacterVisual` ahora usa el primer cuadro de caminar, que es la pose de pie, para las capas a las que les falta.
+33. **Carteles:** uno por lugar, sobre la casa ("Casa: descansar", "Herrería", "Pociones"), y sacados de encima de Rosa y Bruno.
+34. **Piezas nuevas de ElizaWy:** bajé 59 archivos más (casas, cercas, puentes, muebles y herrería para los interiores) con su `Credits.txt`; todos son OGA-BY 3.0. Cuatro tenían otro nombre en el `Credits.txt` y los revisé a mano (`revised.js`). Están en el manifiesto de `bajar_fuentes.ps1`.
