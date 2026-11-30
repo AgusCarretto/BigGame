@@ -1,0 +1,380 @@
+{
+	"R": {
+		"_comentario": "Herrería de Bruno: alero abierto al costado izquierdo, entre la casa y la herrería, con la fragua de afuera, el yunque (chispas y martillazos), el fuelle, la piedra de afilar, la pileta (vapor), el carbón y las herramientas.",
+		"decor": [
+			{
+				"recorte": "carbon",
+				"pieza": "pila",
+				"en": [
+					-214,
+					-38
+				]
+			},
+			{
+				"recorte": "herramientas",
+				"pieza": "soporte",
+				"en": [
+					-118,
+					-36
+				],
+				"choca": [
+					56,
+					8
+				]
+			},
+			{
+				"recorte": "herreria_obj",
+				"pieza": "fuelle",
+				"en": [
+					-236,
+					-10
+				],
+				"choca": [
+					44,
+					10
+				]
+			},
+			{
+				"recorte": "yunque_lpc",
+				"pieza": "yunque",
+				"en": [
+					-158,
+					-6
+				],
+				"choca": [
+					40,
+					12
+				]
+			},
+			{
+				"recorte": "afilar",
+				"pieza": "piedra",
+				"en": [
+					-108,
+					-4
+				],
+				"choca": [
+					24,
+					10
+				]
+			},
+			{
+				"recorte": "bebedero",
+				"pieza": "bebedero",
+				"en": [
+					-222,
+					22
+				],
+				"choca": [
+					56,
+					14
+				]
+			}
+		],
+		"efectos": [
+			{
+				"tipo": "alero",
+				"en": [
+					-170,
+					6
+				],
+				"ancho": 150
+			},
+			{
+				"tipo": "chispas",
+				"en": [
+					-158,
+					-22
+				],
+				"cada": 0.9,
+				"herrero": [
+					-188,
+					4
+				]
+			},
+			{
+				"tipo": "vapor",
+				"en": [
+					-222,
+					10
+				]
+			},
+			{
+				"tipo": "cartel_colgante",
+				"en": [
+					46,
+					-66
+				],
+				"icono": "espada"
+			}
+		]
+	},
+	"T": {
+		"_comentario": "Tienda de Rosa: cartel colgante con un frasco, estante afuera con frascos de colores que brillan, macetas con hierbas y un banco.",
+		"decor": [
+			{
+				"recorte": "macetas",
+				"pieza": "helecho",
+				"en": [
+					-60,
+					6
+				],
+				"choca": [
+					20,
+					10
+				]
+			},
+			{
+				"recorte": "macetas",
+				"pieza": "flores",
+				"en": [
+					-84,
+					6
+				],
+				"choca": [
+					20,
+					10
+				]
+			},
+			{
+				"recorte": "estante",
+				"pieza": "estante",
+				"en": [
+					106,
+					6
+				],
+				"choca": [
+					84,
+					12
+				]
+			},
+			{
+				"recorte": "banco",
+				"pieza": "banco",
+				"en": [
+					52,
+					30
+				],
+				"choca": [
+					56,
+					12
+				]
+			}
+		],
+		"efectos": [
+			{
+				"tipo": "frascos",
+				"en": [
+					106,
+					6
+				]
+			},
+			{
+				"tipo": "cartel_colgante",
+				"en": [
+					-40,
+					-60
+				],
+				"icono": "frasco"
+			}
+		]
+	},
+	"C": {
+		"_comentario": "Casa de Clara: tendedero con ropa que flamea al costado.",
+		"efectos": [
+			{
+				"tipo": "tendedero",
+				"en": [
+					100,
+					10
+				],
+				"ancho": 84
+			}
+		]
+	},
+	"P": {
+		"_comentario": "Posada El Farol: casa grande con un farol enorme sobre la puerta, faroles a los lados, mesas afuera y barriles.",
+		"modelo": "grande",
+		"tinte": "#f7e7cf",
+		"cartel": "SIGN_INN",
+		"decor": [
+			{
+				"recorte": "farol",
+				"pieza": "farol",
+				"en": [
+					-34,
+					8
+				],
+				"choca": [
+					10,
+					8
+				],
+				"luz": true
+			},
+			{
+				"recorte": "farol",
+				"pieza": "farol",
+				"en": [
+					34,
+					8
+				],
+				"choca": [
+					10,
+					8
+				],
+				"luz": true
+			},
+			{
+				"recorte": "mesa",
+				"pieza": "mesa",
+				"en": [
+					118,
+					40
+				],
+				"choca": [
+					88,
+					16
+				]
+			},
+			{
+				"recorte": "mesa",
+				"pieza": "banqueta",
+				"en": [
+					62,
+					44
+				],
+				"choca": [
+					20,
+					10
+				]
+			},
+			{
+				"recorte": "mesa",
+				"pieza": "banqueta",
+				"en": [
+					176,
+					44
+				],
+				"choca": [
+					20,
+					10
+				]
+			},
+			{
+				"recorte": "barriles",
+				"pieza": "barriles",
+				"en": [
+					-62,
+					6
+				],
+				"choca": [
+					50,
+					20
+				]
+			}
+		],
+		"efectos": [
+			{
+				"tipo": "farol_grande",
+				"en": [
+					0,
+					-74
+				]
+			}
+		]
+	},
+	"U": {
+		"_comentario": "Carpintería de Fermín (y casa de Simón): taller abierto con tablones, maderas y el banco de trabajo.",
+		"modelo": "porche",
+		"espejo": true,
+		"tinte": "#f2dcc2",
+		"cartel": "SIGN_CARPENTER",
+		"decor": [
+			{
+				"recorte": "mesa_herrero",
+				"pieza": "mesa",
+				"en": [
+					-70,
+					8
+				],
+				"choca": [
+					56,
+					14
+				]
+			},
+			{
+				"recorte": "maderas",
+				"pieza": "pila",
+				"en": [
+					-120,
+					10
+				],
+				"choca": [
+					56,
+					12
+				]
+			},
+			{
+				"recorte": "maderas",
+				"pieza": "tablas",
+				"en": [
+					-112,
+					46
+				],
+				"choca": [
+					56,
+					12
+				]
+			}
+		]
+	},
+	"Z": {
+		"_comentario": "Cabaña de Ramiro, en la orilla del lago: canastas de pescado y barriles.",
+		"modelo": "porche",
+		"tinte": "#d9e6f0",
+		"cartel": "SIGN_FISHER",
+		"decor": [
+			{
+				"recorte": "canastas",
+				"pieza": "canasta",
+				"en": [
+					48,
+					8
+				],
+				"choca": [
+					22,
+					10
+				]
+			},
+			{
+				"recorte": "barriles",
+				"pieza": "barril",
+				"en": [
+					74,
+					4
+				],
+				"choca": [
+					22,
+					22
+				]
+			}
+		]
+	},
+	"O": {
+		"_comentario": "Casa de Don Elías en la colina: de piedra, con la torre y el telescopio a la izquierda.",
+		"modelo": "ladrillo",
+		"tinte": "#d6d4de",
+		"cartel": "SIGN_ELDER_HOME",
+		"efectos": [
+			{
+				"tipo": "torre",
+				"en": [
+					-150,
+					-2
+				],
+				"ancho": 72,
+				"alto": 176
+			}
+		]
+	}
+}

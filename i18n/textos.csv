@@ -205,3 +205,10 @@ WAKE_2,Old Elías is looking for you. He's making the face he makes before sayin
 WAKE_3,"Come on, I'll go with you. If he's going to scold you, I'll say it was my fault. As always.","Dale, te acompaño. Si es para retarte, digo que fue mi culpa. Como siempre."
 WAKE_NEXT,…,…
 WAKE_GO,Let's go,Dale
+SIGN_INN,The Lantern Inn,Posada El Farol
+SIGN_CARPENTER,Carpentry,Carpintería
+SIGN_FISHER,Ramiro's cabin,Cabaña de Ramiro
+SIGN_ELDER_HOME,Old Elías's house,Casa de Don Elías
+MENU_FPS_ON,FPS: shown,FPS: a la vista
+MENU_FPS_OFF,FPS: hidden,FPS: ocultos
+FPS_TEXT,%d FPS · %.1f ms · min %d,%d FPS · %.1f ms · mín %d

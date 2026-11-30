@@ -28,14 +28,14 @@ const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
 const ENTRANCE_TEX: Texture2D = preload("res://assets/propio/entrada.png")
 const ANVIL_TEX: Texture2D = preload("res://assets/propio/yunque.png")
-const WATER: String = "~nbQ"
+const WATER: String = "~nbQm"
 ## Acantilado (cara de roca de 3 filas), boca de la mazmorra y cascada: no se pisan.
 const ROCK: String = "#MW"
 ## Cuadros por segundo de la cascada.
 const FALL_FPS: float = 8.0
 const DIRT: String = "-gD"
 ## Letras de cosas: el piso de su celda sale de sus vecinos (plaza, camino o pasto).
-const THINGS: String = "SLxoKYNVBFHTRCEGwhj"
+const THINGS: String = "SLxoKYNVBFHTRCEGwhjPUZO"
 
 @export_file("*.txt") var layout_path: String = "res://data/rooms/region.txt"
 @export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/region.json"
@@ -58,6 +58,10 @@ var _floor_deco: Node2D
 var _doors: Dictionary = {} # letra de la casa -> pie de la puerta
 var _t: float = 0.0
 var _fall: Sprite2D
+## Partes dibujadas de las casas: [nodo, sprite]. El techo se vuelve semitransparente si tapa al jugador.
+var _roofs: Array = []
+var _images: Dictionary = {} # textura -> Image (para saber qué píxel tapa al jugador)
+var _plaza: Vector2 = Vector2.ZERO
 var _fall_frames: Array[Rect2] = []
 
 
@@ -95,15 +99,18 @@ func _ready() -> void:
 				"o": _solid("barriles", "barril", base, Vector2(22, 22), 22.0)
 				"B": _solid("banco", "banco", base, Vector2(56, 12), 58.0)
 				"L": _lamp(base)
-				"F": _solid("fuente", "fuente", base + Vector2(_tile / 2.0, 0), Vector2(56, 24), 62.0)
+				"F":
+					_plaza = _cell_center(c) + Vector2(_tile / 2.0, 70)
+					_solid("fuente", "fuente", base + Vector2(_tile / 2.0, 0), Vector2(56, 24), 62.0)
 				"K": _npc(base, "tendera", "", func() -> void: shop_requested.emit())
 				"Y": _npc(base, "herrero", "", func() -> void: smith_requested.emit())
 				"N": _anvil(base)
 				"V": _npc(base, "anciano", "SIGN_ELDER", func() -> void: elder_requested.emit())
 				"D": _entrance(base + Vector2(_tile / 2.0, 0))
-				"H", "T", "R", "C", "E", "G": _house(c, _char(c))
+				"H", "T", "R", "C", "E", "G", "P", "U", "Z", "O": _house(c, _char(c))
 	_build_bridge()
 	_build_log_bridge()
+	_build_dock()
 	_build_cliff()
 	_spawn_villagers()
 	_build_bounds()
@@ -157,6 +164,7 @@ func _process(delta: float) -> void:
 	# Los carteles se desvanecen cuando quedan debajo del HUD.
 	for l: Label in _signs:
 		Hud.fade_under_ui(l, delta)
+	_fade_roofs(delta)
 
 
 # --- Plano y piezas ---
@@ -411,7 +419,7 @@ func water_piece(c: Vector2i) -> String:
 
 ## Lo que choca del agua en esa celda (vacío si no es agua o es puente).
 func _water_hit(c: Vector2i) -> Rect2:
-	if _ground.get(c, "") != "agua" or _char(c) in ["b", "Q"]:
+	if _ground.get(c, "") != "agua" or _char(c) in ["b", "Q", "m"]:
 		return Rect2()
 	var x0: float = c.x * _tile + (float(SHORE["w"]) if _dry(c + Vector2i.LEFT) else 0.0)
 	var x1: float = (c.x + 1) * _tile - (float(SHORE["e"]) if _dry(c + Vector2i.RIGHT) else 0.0)
@@ -552,6 +560,185 @@ func _build_log_bridge() -> void:
 		x += piece.size.y - 24.0
 
 
+## Dónde aparece el jugador al volver de la mazmorra: la plaza, frente a la fuente.
+func plaza_spawn() -> Vector2:
+	return _plaza if _plaza != Vector2.ZERO else _spawn
+
+
+## Lo que rodea a un edificio (tools/mapas/edificios.json → receta): objetos que se paran en su base y efectos
+## dibujados por código (alero, chispas, vapor, carteles colgantes, frascos, tendedero, farol grande, torre).
+## Las posiciones ("en") son en píxeles desde el pie de la puerta.
+func _decorate(door: Vector2, cfg: Dictionary) -> void:
+	for d: Dictionary in cfg.get("decor", []):
+		var at: Vector2 = door + Vector2(d["en"][0], d["en"][1])
+		var node: Node2D
+		if d.has("choca"):
+			node = _solid(d["recorte"], d["pieza"], at + Vector2(0, 4), Vector2(d["choca"][0], d["choca"][1]), float(d["choca"][0]))
+		else:
+			node = Node2D.new()
+			node.position = at
+			node.add_child(_standing(d["recorte"], d["pieza"]))
+			add_child(node)
+		node.name = "Decor_" + str(d["pieza"])
+		if bool(d.get("luz", false)):
+			_add_lamp_light(node, Vector2(0, -70))
+	for e: Dictionary in cfg.get("efectos", []):
+		var at: Vector2 = door + Vector2(e["en"][0], e["en"][1])
+		match str(e["tipo"]):
+			"alero":
+				var shed := Props.Shed.new()
+				shed.name = "Shed"
+				shed.width = float(e.get("ancho", 140))
+				shed.position = at
+				add_child(shed)
+			"chispas":
+				var sp := Props.Sparks.new()
+				sp.name = "AnvilSparks"
+				sp.every = float(e.get("cada", 0.9))
+				sp.sound = _sfx_stream("anvil")
+				sp.position = at
+				add_child(sp)
+				if e.has("herrero"):
+					var smith: StaticBody2D = _npc(door + Vector2(e["herrero"][0], e["herrero"][1]), "herrero", "", func() -> void: smith_requested.emit())
+					smith.name = "SmithAtForge"
+					var vis: CharacterVisual = smith.get_child(0)
+					vis.play("idle", Vector2.RIGHT)
+					sp.hit.connect(func() -> void:
+						if vis.has_anim("slash"):
+							vis.play("slash", Vector2.RIGHT, 1.0, false))
+					vis.anim_finished.connect(func(_a: String) -> void: vis.play("idle", Vector2.RIGHT))
+			"vapor":
+				var st := Props.Steam.new()
+				st.name = "Steam"
+				st.position = at
+				add_child(st)
+			"cartel_colgante":
+				var hs := Props.HangingSign.new()
+				hs.name = "HangingSign" + str(e["icono"]).capitalize()
+				hs.back = _sprite("cartel_fondo", "fondo")
+				hs.icon = _sprite("cartel_icono", str(e["icono"]))
+				hs.position = at
+				hs.z_index = 2
+				add_child(hs)
+			"frascos":
+				var fl := Props.FlaskShelf.new()
+				fl.name = "FlaskShelf"
+				fl.position = at + Vector2(0, 1)
+				add_child(fl)
+			"tendedero":
+				var cl := Props.Clothesline.new()
+				cl.name = "Clothesline"
+				cl.width = float(e.get("ancho", 90))
+				cl.position = at
+				add_child(cl)
+			"farol_grande":
+				var bl := Props.BigLantern.new()
+				bl.name = "BigLantern"
+				bl.position = at
+				bl.z_index = 3
+				add_child(bl)
+				bl.light = _add_lamp_light(bl, Vector2(0, 14))
+			"torre":
+				var body := StaticBody2D.new()
+				body.name = "Tower"
+				body.collision_layer = WALL_LAYER
+				body.position = at
+				var tw := Props.Tower.new()
+				tw.width = float(e.get("ancho", 72))
+				tw.height = float(e.get("alto", 176))
+				body.add_child(tw)
+				_rect_shape_local(body, Rect2(-tw.width / 2.0, -26, tw.width, 26))
+				_shadow(body, Vector2(tw.width + 10, 16), Vector2(6, -2))
+				add_child(body)
+
+
+## Luz cálida de farol (la misma de los faroles de la calle).
+func _add_lamp_light(parent: Node2D, offset: Vector2) -> PointLight2D:
+	var cfg: Dictionary = recipe["luz"]["farol"]
+	var light := PointLight2D.new()
+	light.texture = _light_texture()
+	light.color = Color(cfg["color"])
+	light.energy = float(cfg["energia"])
+	light.texture_scale = float(cfg["escala"])
+	light.position = offset
+	parent.add_child(light)
+	return light
+
+
+## El sonido de un efecto del catálogo (data/sounds.json), para reproducirlo con posición.
+func _sfx_stream(id: String) -> AudioStream:
+	var cat: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sounds.json"))
+	var files: Array = cat.get("sfx", {}).get(id, {}).get("files", [])
+	return load(files[0]) if not files.is_empty() else null
+
+
+## El muelle (celdas "m" sobre el agua): tablones de este a oeste, la punta, un farol al final y el bote atado.
+func _build_dock() -> void:
+	var cells: Array[Vector2i] = []
+	for c: Vector2i in _ground:
+		if _char(c) == "m":
+			cells.append(c)
+	if cells.is_empty():
+		return
+	var r := Rect2(Vector2(cells[0] * _tile), Vector2.ZERO)
+	for c: Vector2i in cells:
+		r = r.merge(Rect2(Vector2(c * _tile), Vector2(_tile, _tile)))
+	var deck := Node2D.new()
+	deck.name = "Dock"
+	deck.z_index = -16
+	add_child(deck)
+	var piece: Rect2 = _region("muelle", "tablas")
+	var tip := _sprite("muelle", "punta")
+	tip.position = Vector2(r.position.x - tip.region_rect.size.x + 8, r.position.y)
+	deck.add_child(tip)
+	var x: float = r.position.x
+	while x < r.end.x + 16.0:
+		var s := _sprite("muelle", "tablas")
+		s.position = Vector2(x, r.position.y)
+		deck.add_child(s)
+		x += piece.size.x
+	var lamp := _solid("farol", "farol", Vector2(r.position.x + 6, r.position.y + 14), Vector2(10, 6), 10.0)
+	lamp.name = "DockLamp"
+	_add_lamp_light(lamp, Vector2(0, -70))
+	var boat := Props.Boat.new()
+	boat.name = "Boat"
+	boat.position = Vector2(r.position.x + 70, r.end.y + 22)
+	boat.z_index = -15
+	add_child(boat)
+
+
+## El techo que tapa al jugador por completo (cuando pasa por detrás de una casa) se vuelve semitransparente.
+func _fade_roofs(delta: float) -> void:
+	var p: Node2D = get_tree().get_first_node_in_group(&"player") as Node2D
+	if p == null:
+		return
+	for pair: Array in _roofs:
+		var node: Node2D = pair[0]
+		var s: Sprite2D = pair[1]
+		var hidden: bool = p.global_position.y < node.global_position.y - 2.0 and covers(s, p.global_position + Vector2(0, -18))
+		s.modulate.a = move_toward(s.modulate.a, 0.45 if hidden else 1.0, delta * 4.0)
+
+
+## Si el dibujo del sprite tapa ese punto del mundo (mira el píxel, no el rectángulo: al costado de una casa no se
+## aclara nada).
+func covers(s: Sprite2D, world: Vector2) -> bool:
+	var local: Vector2 = world - s.global_position
+	if local.x < 0 or local.y < 0 or local.x >= s.region_rect.size.x or local.y >= s.region_rect.size.y:
+		return false
+	if s.flip_h:
+		local.x = s.region_rect.size.x - 1 - local.x
+	var img: Image = _images.get(s.texture)
+	if img == null:
+		img = s.texture.get_image()
+		_images[s.texture] = img
+	return img.get_pixelv(Vector2i(s.region_rect.position + local)).a > 0.5
+
+
+## Si el techo de alguna casa está semitransparente (para los tests).
+func roof_faded() -> bool:
+	return _roofs.any(func(pair: Array) -> bool: return (pair[1] as Sprite2D).modulate.a < 0.99)
+
+
 # --- Casas ---
 
 ## Casa del modelo de la receta con la puerta en la celda `door`. Cada parte del dibujo se ordena por profundidad
@@ -590,6 +777,7 @@ func _house(door: Vector2i, letter: String) -> void:
 		s.position = Vector2(0, -base_y)
 		node.add_child(s)
 		add_child(node)
+		_roofs.append([node, s])
 	var body := StaticBody2D.new()
 	body.name = "House" + letter
 	body.collision_layer = WALL_LAYER
@@ -604,6 +792,7 @@ func _house(door: Vector2i, letter: String) -> void:
 		_shadows.append(PackedVector2Array([Vector2(origin.x + hx0 + 4, y), Vector2(origin.x + hx1 + 6, y), Vector2(origin.x + hx1 + 6, y + 7), Vector2(origin.x + hx0 + 10, y + 7)]))
 	if cfg.has("cartel"):
 		_sign(door_world - Vector2(0, 84), cfg["cartel"])
+	_decorate(door_world, cfg)
 	_doors[letter] = door_world
 	var place: String = str(cfg.get("uso", ""))
 	if place != "":

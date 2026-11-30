@@ -77,7 +77,7 @@ for (let y = 0; y < H; y++) for (let x = 0; x < 40; x++) {
 }
 
 // --- Caminos ---
-const path_ = (x, y) => { const c = get(x, y); if (c === '.' || c === 'X' || c === ',' || c === 'j') set(x, y, '-'); };
+const path_ = (x, y) => { const c = get(x, y); if (c === '.' || c === 'X' || c === ',' || c === 'j' || c === '_') set(x, y, '-'); };
 // De la plaza al norte, por el bosque, hasta la boca (con alguna curva).
 let px = MOUTH.x + 1;
 for (let y = VILLAGE_AT.y + 1; y >= 3; y--) {
@@ -87,7 +87,7 @@ for (let y = VILLAGE_AT.y + 1; y >= 3; y--) {
 for (let y = 3; y <= 5; y++) { path_(MOUTH.x + 1, y); path_(MOUTH.x + 2, y); }
 // Al este: de la calle de la aldea a la colina, cruzando el arroyo por un puente de troncos.
 const EAST_ROW = VILLAGE_AT.y + 11;
-for (let x = VILLAGE_AT.x + VW - 2; x < 122; x++) {
+for (let x = VILLAGE_AT.x + VW - 2; x <= 116; x++) {
   if (get(x, EAST_ROW) === '~') { set(x, EAST_ROW, 'Q'); set(x, EAST_ROW + 1, 'Q'); continue; }
   path_(x, EAST_ROW); path_(x, EAST_ROW + 1);
 }
@@ -101,10 +101,10 @@ for (let y = 84; y < H; y++) { path_(12, y); path_(118, y); }
 
 // --- Colina de Don Elías (este): camino en zigzag, cementerio cercado y prado de flores ---
 const HILL = { x0: 110, y0: VILLAGE_AT.y, x1: 126, y1: 76 };
-let zx = 120;
+let zx = 116;
 for (let y = EAST_ROW - 1; y >= HILL.y0 + 2; y--) {
   path_(zx, y);
-  if ((EAST_ROW - y) % 3 === 0) { const nx = zx === 120 ? 116 : 120; for (let x = Math.min(zx, nx); x <= Math.max(zx, nx); x++) path_(x, y); zx = nx; }
+  if ((EAST_ROW - y) % 3 === 0) { const nx = zx === 116 ? 112 : 116; for (let x = Math.min(zx, nx); x <= Math.max(zx, nx); x++) path_(x, y); zx = nx; }
 }
 // Cementerio: cerca alrededor, con una abertura al sur.
 for (let x = 112; x <= 120; x++) { set(x, HILL.y0 + 1, 'f'); set(x, HILL.y0 + 6, x === 116 ? '-' : 'f'); }
@@ -123,6 +123,31 @@ for (const [x0, y0] of [[44, 72], [56, 72], [70, 72], [82, 72], [44, 86], [70, 8
 }
 // Fardos en los campos.
 for (let i = 0; i < 14; i++) { const x = 40 + Math.floor(rand() * 60), y = 70 + Math.floor(rand() * 24); if (get(x, y) === '.') set(x, y, 'h'); }
+
+// --- Edificios nuevos (mundo.md §5): la letra va en la celda de la puerta; el dibujo y la huella salen de la receta.
+// Se despeja el lugar de cada uno (para que no caigan árboles encima) con "_", que al final vuelve a ser pasto.
+const BUILDINGS = {
+  P: { door: [93, 44], clear: [89, 36, 99, 44] },   // posada El Farol (casa grande)
+  U: { door: [36, 43], clear: [34, 37, 40, 43] },   // carpintería de Fermín (y casa de Simón)
+  Z: { door: [30, 42], clear: [25, 36, 31, 42] },   // cabaña de Ramiro, en la orilla
+  O: { door: [121, 50], clear: [114, 42, 127, 50] }, // casa de Don Elías, con la torre a la izquierda
+};
+for (const [ch, b] of Object.entries(BUILDINGS)) {
+  const [x0, y0, x1, y1] = b.clear;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (!['~', 'n', 'Q'].includes(get(x, y))) set(x, y, '_');
+  set(b.door[0], b.door[1], ch);
+  path_(b.door[0], b.door[1] + 1);
+}
+// Caminito de la casa de Elías: baja de la puerta, va al oeste por debajo de la torre y sube al camino del este.
+for (let y = 51; y <= 53; y++) path_(121, y);
+for (let x = 112; x <= 121; x++) path_(x, 53);
+for (let y = 47; y <= 53; y++) path_(112, y);
+// Muelle: dos filas de tablones que entran al lago desde el final del camino del oeste ("m" sobre el agua).
+const DOCK = { x0: 18, x1: 29, y0: EAST_ROW + 1, y1: EAST_ROW + 2 };
+for (let y = DOCK.y0; y <= DOCK.y1; y++) for (let x = DOCK.x0; x <= DOCK.x1; x++) {
+  const c = get(x, y);
+  set(x, y, ['~', 'n', 'j'].includes(c) ? 'm' : '-');
+}
 
 // --- Claros del bosque (para los secretos y el entrenamiento, más adelante) ---
 const clearing = (cx, cy, r) => { for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r && get(x, y) === 'X') set(x, y, 'k'); };
@@ -151,6 +176,7 @@ for (let y = FOREST_END + 1; y < H; y++) for (let x = 1; x < W - 1; x++) {
   else if (outsideVillage && get(x, y) === '.' && rand() < 0.03) set(x, y, ',');
 }
 
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (get(x, y) === '_') set(x, y, '.');
 const txt = g.map(r => r.join('')).join('\n') + '\n';
 fs.writeFileSync(path.join(ROOT, 'data/rooms/region.txt'), txt);
 
@@ -163,6 +189,7 @@ for (const a of recipe.aldeanos) {
 }
 recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca' };
 recipe.cascada = { recorte: 'cascada', cuadros: ['c0', 'c1', 'c2', 'c3'], fps: 8 };
+for (const [k, def] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, 'edificios.json'), 'utf8')))) recipe.casas[k] = Object.assign(recipe.casas[k] || {}, def);
 fs.writeFileSync(path.join(ROOT, 'data/rooms/recetas/region.json'), JSON.stringify(recipe, null, '\t') + '\n');
 const count = ch => txt.split(ch).length - 1;
 console.log(`region.txt ${W}×${H}: árboles ${count('A')}, arbustos ${count('a')}, agua ${count('~') + count('n')}, caminos ${count('-')}`);
