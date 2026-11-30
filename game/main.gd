@@ -64,6 +64,8 @@ var _npcs: Dictionary = {}
 ## La casa por la que se entró (letra del plano de la aldea): al salir, el jugador queda frente a su puerta.
 var _door_back: String = ""
 var _traveling: bool = false
+## Al volver de la mazmorra (portal o pergamino), aparecer en la plaza y no en la salida de casa.
+var _arrive_at_plaza: bool = false
 ## Vida que se conserva al entrar y salir de las casas (la cama es la que cura).
 var _carry_hp: int = 0
 
@@ -312,6 +314,10 @@ func _build() -> void:
 		player.global_position = (room as Village).door_front(_door_back)
 		player.get_visual().facing = CharacterVisual.DOWN
 		_door_back = ""
+	elif room is Village and _arrive_at_plaza:
+		player.global_position = (room as Village).plaza_spawn()
+		player.get_visual().facing = CharacterVisual.DOWN
+	_arrive_at_plaza = false
 	player.reset_physics_interpolation()
 	if _carry_hp > 0 and Progress.floor_number == 0:
 		player.get_health().set_hp(_carry_hp)
@@ -471,6 +477,7 @@ func _return_home() -> void:
 	Progress.portal_floor = maxi(Progress.portal_floor, Progress.floor_number)
 	run_hp = 0
 	_sfx("portal")
+	_arrive_at_plaza = true
 	go_to("aldea")
 	if got > 0:
 		toast.show_text(tr("BANKED") % got, HUD_GOLD)

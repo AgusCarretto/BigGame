@@ -10,6 +10,9 @@ var _open_button: Button
 var _panel: PanelContainer
 var _hitbox_button: Button
 var _screen_info: Label
+var _fps_button: Button
+## Contador de FPS en pantalla (abajo a la izquierda): para medir el rendimiento en el celu.
+var fps: FpsCounter
 
 
 func _ready() -> void:
@@ -53,6 +56,10 @@ func _ready() -> void:
 	_add(box, tr("MENU_TRAINING_ROOM"), func() -> void: _go("pruebas"))
 	_hitbox_button = _add(box, "", toggle_hitboxes)
 	_add(box, tr("MENU_RESET_DUMMY"), func() -> void: reset_dummy_requested.emit())
+	_fps_button = _add(box, "", toggle_fps)
+	fps = FpsCounter.new()
+	fps.name = "Fps"
+	add_child(fps)
 	_add(box, tr("MENU_CLOSE"), close)
 	# Datos de la pantalla, para ver en el celular si el navegador escala el juego por un factor que no es entero
 	# (eso deforma la letra: "Maznorra").
@@ -110,5 +117,11 @@ func screen_text() -> String:
 	return tr("MENU_SCREEN") % [win.x, win.y, snappedf(k, 0.01), tr("YES") if one_to_one else tr("NO")]
 
 
+func toggle_fps() -> void:
+	fps.visible = not fps.visible
+	_refresh()
+
+
 func _refresh() -> void:
+	_fps_button.text = tr("MENU_FPS_ON") if fps.visible else tr("MENU_FPS_OFF")
 	_hitbox_button.text = tr("MENU_HITBOXES_ON") if HitboxDebug.enabled else tr("MENU_HITBOXES_OFF")
