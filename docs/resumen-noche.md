@@ -1,102 +1,73 @@
-# Resumen: v0.2.1 y v0.3 (progresión)
+# Resumen: v0.4, la tanda de arreglos después de probar la 0.3.5
 
-Publicado en https://aguscarretto.itch.io/biggame (canal `html5`, versión 0.3.5). Las decisiones que tomé sin consultarte (33) están en [decisiones-v03.md](decisiones-v03.md). Las capturas, en [capturas-v03/](capturas-v03/). El resumen anterior de v0.2 está en el historial de git.
+Publicado en https://aguscarretto.itch.io/biggame (canal `html5`, versión 0.4.4). Las decisiones que tomé sin consultarte están en [decisiones-v04.md](decisiones-v04.md) (las de la otra PC y el hito 6, en [decisiones-v03.md](decisiones-v03.md)). Las capturas, en [capturas-v04/](capturas-v04/). El resumen de la v0.3 está en el historial de git.
 
 ## Qué quedó hecho
 
-### v0.2.1: los 5 pendientes de v0.2
+1. **Letra y HUD (0.4.0):**
+   - Pixel Operator HB (CC0), nítida a 16 y 32 px, sin suavizado, con más aire entre letras y renglones. El 0 lleva barra, el 1 tiene base y el 3 y el 5 no se confunden.
+   - Flechas, ✓ y ✗ dibujados en la misma grilla de píxeles, así que la flecha de la herrería ya se ve.
+   - Un test falla si un texto usa un carácter que la letra no tiene o un tamaño suelto, y otro, si algo de la interfaz fija se encima.
+   - **HUD:** vida, nivel y oro en un bloque chico. El nombre y el lugar aparecen al llegar y se van. Los números de daño no se amontonan.
+2. **Interacción (0.4.1):**
+   - Nada se abre al pasar. Cerca de un NPC, una puerta, una salida o un cofre aparece un globito blanco que se puede tocar, y el botón de ataque dice "Hablar", "Entrar", "Bajar", "Volver" o "Abrir".
+   - Los diálogos van en un cuadro con el retrato del NPC, su nombre y el texto que aparece de a poco.
+3. **Aldea grande (0.4.2):**
+   - 48×34 tiles, con casas en 3/4 (techo con alero, muros, zócalo y chimenea), caminos, huerta cercada, arroyo con puente, árboles, flores, juncos y nenúfares.
+   - Todo tiene sombra debajo y choca desde su base, con orden por profundidad.
+   - La fuente ya no tiene el anillo celeste.
+   - Cinco aldeanos caminan, se sientan, charlan y dicen frases.
+4. **Interiores (0.4.3):**
+   - La casa (con cama para dormir), la tienda (Rosa detrás del mostrador) y la herrería (Bruno, yunque y fragua encendida).
+   - Fundido al entrar y al salir.
+   - Don Elías se quedó en la plaza.
+5. **Pantallas (0.4.4):**
+   - **Tienda:** Comprar y Vender, con confirmación. Rosa compra los materiales.
+   - **Herrería:** el antes y el después lado a lado, los materiales con ✓ o ✗ y el botón "Mejorar".
+   - **Encargos de Don Elías:** "Traeme 5 huesos", "Llegá al piso 4", con barra de avance y recompensa.
+   - **Bolsa:** pantalla de personaje, con el personaje animado, atributos, la grilla con detalle y "Equipar", y los puntos en su propia pestaña.
 
-- **Carteles:** cada lugar de la aldea tiene un cartel flotante ("Casa: descansar", "Pociones", "Mazmorra", "Coleccionista", "Herrería").
-- **Escalera de los pisos:** redibujada, con marco de piedra y escalones que se angostan y oscurecen.
-- **Música propia,** compuesta y sintetizada por código (`tools/arte/musica.js`):
-  - aldea tranquila;
-  - mazmorra oscura.
-
-  Las dos son loops exactos.
-- **Tienda:** dice cuánto oro falta ("Te faltan 12 de oro").
-- **Bajada:** si ya volviste por un portal, la entrada te deja elegir entre el piso 1 y el siguiente al del último portal.
-
-### v0.3: 5 de los 6 hitos
-
-1. **Materiales y anciano:**
-   - Los enemigos sueltan huesos, alas y gelatina, que trae el mismo imán que a las monedas.
-   - El anciano coleccionista de la plaza los compra y paga hazañas: primer esqueleto, 10 murciélagos, 10 babas, 25 esqueletos, llegar a los pisos 2 y 4 y vencer al jefe.
-2. **Inventario y equipo:**
-   - Botón "Bolsa" con ranuras de arma y armadura, objetos con sus números, materiales, pociones y oro. Tocar un objeto lo equipa.
-   - El daño del arma se suma a cada tajo; la defensa de la armadura se resta a cada golpe.
-3. **Herrero:**
-   - Herrería nueva con luz de fragua, humo, yunque y el herrero.
-   - Mejora arma y armadura de +1 a +5 con oro y materiales, y dice qué falta.
-   - La espada mejorada toma un tinte dorado que late y un destello que la recorre, y el jugador lleva una luz suave.
-4. **Nivel de cuenta:**
-   - Experiencia por enemigo vencido y barra celeste en el HUD.
-   - Cada nivel da 2 puntos para vida, fuerza o velocidad, que se reparten en la Bolsa.
-   - Al subir hay festejo: columna de luz, anillos, chispas, campana, cartel y vida llena.
-5. **Mini-jefe en el piso 5:** el Rey Esqueleto.
-   - Es el doble de grande y tiene barra de vida propia arriba.
-   - Tres ataques con aviso rojo en el piso: tajo amplio, golpe al piso y embestida.
-   - Se enoja con poca vida.
-   - Al vencerlo suelta un cofre con la espada ósea.
-
-**Tests:** 21, todos verdes en la última corrida completa. `tests/cycle_test.gd` recorre el juego entero en 64 checks:
-- aldea;
-- 5 pisos, con el jefe y su cofre en el 5;
-- portal;
-- anciano;
-- herrero;
-- tienda;
-- casa;
-- morir;
-- guardado.
+**Tests:** 29, todos verdes.
 
 ## Qué no quedó o quedó a medias
 
-- **Hito 6, creación de personaje:** hecho después, en la otra PC (ver abajo).
-- **Probado en un celular real:** no. Solo con tests y capturas en la PC.
-- **Armadura:** mejorarla no cambia la ropa del personaje; solo el número.
-- **Brillo de la espada:** con el personaje quieto se nota poco, porque casi no se ve la hoja. En los tajos sí se ve.
-- **Tests inestables:** resuelto en la otra PC. Era `boss_test`, por una suposición del test y por un error real de las salidas (decisión 40 de [decisiones-v03.md](decisiones-v03.md)). Tres corridas seguidas de `run_tests.ps1 -All` dentro de un mismo comando anduvieron bien.
-- **Herramienta de capturas:** `tools/screenshot.gd`, con los modos de ejemplo (`bolsa`, `anciano`, `herrero`, `brillo`, `nivel`), guarda en la partida local. En esta PC la partida quedó con objetos de prueba, por ejemplo dos espadas óseas. En el celu no pasa.
+- **No lo probé en un celular.** Solo con tests y capturas en la PC.
+- **Esquinas de los caminos:** las de adentro quedan en ángulo, porque las piezas de esquina del atlas también cortan por afuera.
+- **Casas con tinte:** las espejadas tienen la luz del otro lado. Las variantes salen de espejar y teñir las tres casas; no hay más modelos.
+- **Interiores sin ventanas,** y la herrería sin fuelle (el recorte venía cortado).
+- **Aldeanos:** no esquivan al jugador, lo esperan si les corta el paso. Don Elías no se sienta, porque su capa no tiene esa animación.
 
 ## Qué probar primero en el celu
 
-1. **La aldea:** música, carteles, la herrería con su humo y el anciano. ¿Se lee todo en pantalla chica?
-2. **Una bajada:**
-   - ¿se ven y se juntan bien los materiales?
-   - ¿la barra de experiencia y el festejo al subir de nivel se sienten bien?
-3. **Volver y gastar:** vender al anciano y cobrar hazañas, mejorar la espada con el herrero (¿se nota el brillo en los tajos?) y repartir puntos en la Bolsa.
-4. **El Rey Esqueleto (piso 5, o desde Menú → 5):**
-   - ¿los avisos se entienden a tiempo y se pueden esquivar con el dash?
-   - ¿es demasiado difícil o demasiado fácil?
-5. **La Bolsa en el celu:** ¿los botones son cómodos para el dedo?
+1. **La letra:** ¿se leen bien los números del HUD y del daño, los diálogos y las pantallas? ¿El tamaño es cómodo?
+2. **Interacción:** acercate a Rosa, Bruno, Don Elías, una puerta o una salida.
+   - ¿Se entiende el globito?
+   - ¿Es cómodo tocarlo o usar el botón que dice "Hablar" o "Entrar"?
+   - ¿Pasa algo que no querías al acercarte?
+3. **La aldea:**
+   - ¿Se siente viva y fácil de recorrer?
+   - ¿Hay algún lugar donde te trabás, o donde quedás detrás de algo cuando deberías verte delante?
+4. **Entrar y salir de las casas:** ¿el fundido se siente bien? ¿Dormir en la cama es claro?
+5. **Pantallas:**
+   - ¿Comprar y vender en la tienda es rápido?
+   - ¿La herrería se entiende sin leer?
+   - ¿Los encargos dicen claro qué hacer?
+   - ¿La grilla de la Bolsa es cómoda para el dedo?
+6. **Una bajada completa:** que el ciclo siga bien con los cambios: la escalera y el portal ahora se usan con el botón.
 
-## Para seguir en la otra PC
+## Para seguir en otra PC
 
-1. `git clone https://github.com/AgusCarretto/BigGame` y abrir con **Godot 4.7.2**. La primera vez importa todo solo.
-   - `tools/find_godot.ps1` busca el ejecutable de Godot. Si en esa PC está en otro lado, hay que ajustarlo.
-2. **`assets_src/` no está en GitHub:**
-   - **Para jugar, testear y publicar no hace falta:** todo lo importado está en `assets/`.
-   - **Para importar arte LPC nuevo sí hace falta,** por ejemplo para la creación de personaje, que necesita piezas nuevas del generador. Copiá `assets_src/` de esta PC o volvé a bajar las fuentes.
-   - `importar.js` además lee algunos sonidos de `../pozo-profundo`.
+1. `git clone https://github.com/AgusCarretto/BigGame` y `godot --headless --path . --import` antes de los tests.
+2. `assets_src/` no está en GitHub; la recrea `powershell -File tools/arte/bajar_fuentes.ps1` (unos 2 minutos). Solo hace falta para importar arte nuevo.
 3. **Comandos:**
    - **Tests:** `powershell -File tools/run_tests.ps1 -All`
-   - **Arte propio:** se regenera con `node tools/arte/propio.js`, `node tools/arte/iconos.js` y `node tools/arte/musica.js`.
-   - **Publicar:** instalar butler, hacer `butler login` una vez y después `powershell -File tools/publish_itch.ps1`.
+   - **Publicar:** `powershell -File tools/publish_itch.ps1` (butler con sesión abierta)
 4. **Dónde está cada cosa:**
-   - **Balance:**
-     - `data/progresion.json`: materiales, hazañas, objetos, herrería y experiencia;
-     - `data/enemies.json`: incluye al jefe (`boss`);
-     - `data/economia.json`: precios, oro y pisos.
-   - **Textos:** `i18n/textos.csv`.
-   - **Lógica de la partida:** `game/progress.gd`.
+   - **Aldea:** `data/rooms/aldea.txt` y `recetas/aldea.json`.
+   - **Interiores:** `data/rooms/interiores.json`.
+   - **NPCs y frases:** `data/npcs.json`.
+   - **Encargos y economía:** `data/progresion.json` y `data/economia.json`.
 
-## Hito 6, creación de personaje (hecho en la otra PC)
+## Lo que sigue
 
-- Al empezar sin personaje, antes de la aldea: chico o chica, nombre y color de piel, pelo y ropa, con el personaje girando en un pedestal. Tocarlo prueba la espada, y hay un botón "Al azar". Las partidas viejas también la ven una vez.
-- Solo piezas OGA-BY 3.0; la chica tiene todas las animaciones de combate.
-- Se guarda en la partida (`personaje`), y el nombre aparece en el HUD.
-- Capturas: [creacion-chica.png](capturas-v03/creacion-chica.png) y [creacion-chico.png](capturas-v03/creacion-chico.png).
-- Decisiones: 41 en [decisiones-v03.md](decisiones-v03.md).
-- **Para probar en el celu:**
-  - ¿se leen los textos y se tocan bien las muestras de color?
-  - ¿el campo de nombre abre el teclado (en la web, con el cuadro del navegador)?
+Diseñar con vos la mazmorra estilo Zelda/FATE de los pisos 1 a 5 (caminos, salas conectadas, puzzles, llaves, ítems, habitaciones secretas) y escribir el spec, sin programarla hasta que lo apruebes.
