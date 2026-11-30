@@ -90,9 +90,7 @@ func _ready() -> void:
 		_voices.append(_make_player("Sfx%d" % index, SFX_BUS))
 	for index: int in range(2):
 		var player: AudioStreamPlayer = _make_player("Music%d" % index, MUSIC_BUS)
-		# La música se mezcla en modo stream también en la web: el modo "sample" (el de por defecto ahí) no respeta
-		# loop_offset y decodifica cada tema entero en memoria. Los efectos quedan en sample, con menos demora.
-		player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+		player.playback_type = music_playback_type(OS.has_feature("web"))
 		player.finished.connect(_on_music_finished.bind(player))
 		_music_players.append(player)
 	if settings == null:
@@ -103,6 +101,14 @@ func _ready() -> void:
 	if catalog_path != "" and FileAccess.file_exists(catalog_path):
 		if not load_catalog_file(catalog_path):
 			push_error("Audio: no se pudo cargar %s (%s)" % [catalog_path, last_error])
+
+
+## Cómo se reproduce la música. En la web, "sample": el navegador toca el tema ya decodificado, así que un cuadro
+## lento no la corta. El export web no usa hilos y en modo stream la mezcla corre en el hilo principal: cuando un
+## cuadro tarda (armar la aldea, cambiar de lugar), el audio se queda sin datos y la música se corta en el celular.
+## Lo que se pierde en sample es `loop_offset` (ningún tema lo usa). En el resto, stream (respeta loop_offset).
+static func music_playback_type(is_web: bool) -> AudioServer.PlaybackType:
+	return AudioServer.PLAYBACK_TYPE_SAMPLE if is_web else AudioServer.PLAYBACK_TYPE_STREAM
 
 
 func _exit_tree() -> void:
