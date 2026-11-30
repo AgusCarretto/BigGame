@@ -9,6 +9,7 @@ signal reset_dummy_requested
 var _open_button: Button
 var _panel: PanelContainer
 var _hitbox_button: Button
+var _screen_info: Label
 
 
 func _ready() -> void:
@@ -53,6 +54,10 @@ func _ready() -> void:
 	_hitbox_button = _add(box, "", toggle_hitboxes)
 	_add(box, tr("MENU_RESET_DUMMY"), func() -> void: reset_dummy_requested.emit())
 	_add(box, tr("MENU_CLOSE"), close)
+	# Datos de la pantalla, para ver en el celular si el navegador escala el juego por un factor que no es entero
+	# (eso deforma la letra: "Maznorra").
+	_screen_info = UiText.label("", UiText.SIZE, Color(0.8, 0.76, 0.7))
+	box.add_child(_screen_info)
 	_refresh()
 	_panel.visible = false
 
@@ -72,6 +77,7 @@ func is_open() -> bool:
 
 
 func open() -> void:
+	_screen_info.text = screen_text()
 	_panel.visible = true
 	get_tree().paused = true
 
@@ -89,6 +95,19 @@ func toggle_hitboxes() -> void:
 func _go(id: String) -> void:
 	close()
 	room_requested.emit(id)
+
+
+## "Pantalla 2340x1080 · escala 3 · 1:1 sí": tamaño real de la ventana, escala entera del juego y si el navegador
+## muestra el lienzo píxel por píxel (en la web: ancho del lienzo = ancho en pantalla × devicePixelRatio).
+func screen_text() -> String:
+	var win: Vector2i = get_window().size
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var k: float = float(win.y) / maxf(1.0, view.y)
+	var one_to_one: bool = true
+	if OS.has_feature("web"):
+		var r: Variant = JavaScriptBridge.eval("(function(){var c=document.querySelector('canvas');return c.width/(c.getBoundingClientRect().width*window.devicePixelRatio);})()")
+		one_to_one = r != null and absf(float(r) - 1.0) < 0.01
+	return tr("MENU_SCREEN") % [win.x, win.y, snappedf(k, 0.01), tr("YES") if one_to_one else tr("NO")]
 
 
 func _refresh() -> void:
