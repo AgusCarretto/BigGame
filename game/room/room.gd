@@ -588,7 +588,10 @@ func _far_from_reserved(c: Vector2i, margin: int) -> bool:
 
 func _build_ambient() -> void:
 	var ambient := CanvasModulate.new()
-	ambient.color = Color(recipe["luz"]["ambiente"])
+	# "brillo" > 1 aclara además de teñir: el piso de piedra es oscuro y multiplicarlo solo lo apagaba (pilar Luminoso).
+	var amb := Color(recipe["luz"]["ambiente"]) * float(recipe["luz"].get("brillo", 1.0))
+	amb.a = 1.0
+	ambient.color = amb
 	add_child(ambient)
 	var cfg: Dictionary = recipe["polvo"]
 	var dust := CPUParticles2D.new()
