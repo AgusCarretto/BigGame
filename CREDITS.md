@@ -6,7 +6,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **beards_winter**: bluecarrot16
   - Fuente: https://opengameart.org/content/lpc-santa
-  - Archivos: 2
+  - Archivos: 3
 
 - **hair_bob**: ElizaWy; bluecarrot16
   - Fuente: https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
@@ -14,7 +14,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **hair_cowlick**: ElizaWy; bluecarrot16
   - Fuente: https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
-  - Archivos: 2
+  - Archivos: 3
 
 - **hair_long_straight**: JaidynReiman; thecilekli; bluecarrot16
   - Fuente: https://opengameart.org/content/lpc-long-straight-hair-with-12-colors https://opengameart.org/content/lpc-hair https://opengameart.org/content/lpc-expanded-hair
@@ -62,7 +62,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **feet_boots_basic**: JaidynReiman; bluecarrot16; Nila122
   - Fuente: https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes
-  - Archivos: 17
+  - Archivos: 18
 
 - **feet_shoes_basic**: JaidynReiman; bluecarrot16; Johannes Sjölund (wulax); Joe White
   - Fuente: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites http://opengameart.org/content/lpc-clothing-updates https://opengameart.org/content/lpc-expanded-socks-shoes
@@ -78,7 +78,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **hair_parted3**: ElizaWy
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
-  - Archivos: 8
+  - Archivos: 9
 
 - **hair_plain**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
@@ -87,6 +87,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **hair_ponytail2**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
   - Archivos: 16
+
+- **face_happy**: JaidynReiman; ElizaWy; Stephen Challener (Redshrike)
+  - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions
+  - Archivos: 4
 
 - **face_neutral**: JaidynReiman; ElizaWy; Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions
@@ -102,7 +106,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **heads_human_male_elderly**: Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases
-  - Archivos: 2
+  - Archivos: 3
 
 - **heads_human_male**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-character-bases
@@ -114,7 +118,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **legs_pants**: bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates
-  - Archivos: 17
+  - Archivos: 18
 
 - **legs_skirts_plain**: bluecarrot16; Pierre Vigier (pvigier); Johannes Sjölund (wulax); Ahmad3366; JaidynReiman
   - Fuente: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
@@ -123,6 +127,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **torso_aprons_apron_full**: ElizaWy; bluecarrot16
   - Fuente: http://opengameart.org/content/lpc-clothing-updates
   - Archivos: 1
+
+- **torso_aprons_overalls**: ElizaWy; bluecarrot16; JaidynReiman
+  - Fuente: https://opengameart.org/content/lpc-revised-character-basics http://opengameart.org/content/lpc-clothing-updates
+  - Archivos: 3
 
 - **torso_clothes_longsleeve2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
@@ -164,24 +172,64 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/trees_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 1
 
+- **lpcr_objects_furniture_cabinet**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Cabinet.png https://opengameart.org/content/lpc-modified-base-tiles
+  - Archivos: 1
+
+- **lpcr_objects_small_items_sawdust**: BlueCarrot16
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Sawdust.png https://opengameart.org/content/lpc-woodshop
+  - Archivos: 1
+
+- **lpcr_objects_small_items_fireplace_accessories_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Fireplace,%20Accessories%20A.png https://opengameart.org/content/lpc-fireplace
+  - Archivos: 1
+
+- **lpcr_objects_small_items_buckets**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Buckets.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - Archivos: 1
+
 - **lpcr_objects_furniture_stone_slab**: BlueCarrot16
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Stone%20Slab.png https://opengameart.org/content/lpc-blacksmith
   - Archivos: 1
 
+- **lpcr_objects_furniture_countertop**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Countertop.png https://opengameart.org/content/lpc-modified-base-tiles
+  - Archivos: 2
+
 - **lpcr_objects_furniture_barrel**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Barrel.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - Archivos: 1
+
+- **lpcr_objects_furniture_chest**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Chest.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 1
 
 - **lpcr_objects_furniture_trough**: BlueCarrot16, Eliza Wyatt (DeathsDarling), YuriNikolai
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Trough.png https://opengameart.org/content/lpc-blacksmith https://opengameart.org/content/lpc-troughs-expanded
   - Archivos: 1
 
+- **lpcr_objects_furniture_sawhorse**: BlueCarrot16
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sawhorse.png https://opengameart.org/content/lpc-woodshop
+  - Archivos: 1
+
+- **lpcr_objects_small_items_boxes**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Boxes.png
+  - Archivos: 1
+
 - **lpcr_objects_furniture_crate**: Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Crate.png
   - Archivos: 1
 
+- **lpcr_objects_furniture_cauldron**: Lanea Zimmerman (Sharm)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Cauldron.png https://opengameart.org/content/lpc-dungeon-elements
+  - Archivos: 1
+
 - **lpcr_objects_furniture_beds_beds_single_a**: Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Beds/Beds,%20Single%20%20A.png https://opengameart.org/content/lpc-upholstery
+  - Archivos: 1
+
+- **lpcr_objects_furniture_beds_beds_single_b**: Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Beds/Beds,%20Single%20B.png https://opengameart.org/content/lpc-upholstery
   - Archivos: 1
 
 - **lpcr_objects_small_items_baskets_a**: BlueCarrot16, Eliza Wyatt (DeathsDarling)
@@ -190,6 +238,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_objects_furniture_smithing_coal_piles**: BlueCarrot16
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Coal%20Piles.png https://opengameart.org/content/lpc-blacksmith
+  - Archivos: 1
+
+- **lpcr_objects_furniture_workbench_carpentry**: BlueCarrot16
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Workbench,%20Carpentry.png https://opengameart.org/content/lpc-woodshop
   - Archivos: 1
 
 - **lpcr_structure_signs_sign_backgrounds_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
@@ -222,10 +274,38 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_objects_furniture_fireplace**: Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Fireplace.png https://opengameart.org/content/lpc-modified-base-tiles
+  - Archivos: 2
+
+- **lpcr_objects_small_items_kitchen_clutter_a**: Lanea Zimmerman (Sharm), Hyptosis, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Kitchen%20Clutter%20A.png https://opengameart.org/content/lpc-interior-castle-tiles https://opengameart.org/content/mage-city-arcanos
   - Archivos: 1
 
 - **lpcr_structure_pillars_stone_pillar_a**: Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Pillars/Stone%20Pillar%20A.png https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
+- **lpcr_objects_furniture_dresser**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Dresser.png https://opengameart.org/content/lpc-modified-base-tiles
+  - Archivos: 1
+
+- **lpcr_objects_wall_items_curtains**: Lanea Zimmerman (Sharm), BlueCarrot16
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Curtains.png https://opengameart.org/content/lpc-upholstery
+  - Archivos: 1
+
+- **lpcr_objects_wall_items_paintings_landscape**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Paintings,%20Landscape.png
+  - Archivos: 1
+
+- **lpcr_structure_stairs_wood_interior_stairs_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Stairs/Wood%20Interior%20Stairs%20A.png https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
+- **lpcr_objects_furniture_ladder**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Ladder.png https://opengameart.org/content/lpc-modified-base-tiles
+  - Archivos: 1
+
+- **lpcr_objects_furniture_mirror_standing**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Mirror,%20Standing.png
   - Archivos: 1
 
 - **lpcr_objects_furniture_shelf**: Eliza Wyatt (DeathsDarling)
@@ -248,8 +328,16 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Forge%20A.png https://opengameart.org/content/lpc-blacksmith
   - Archivos: 1
 
+- **lpcr_objects_small_items_fire_fireplace**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Fire,%20Fireplace.png https://opengameart.org/content/lpc-dungeon-elements
+  - Archivos: 1
+
 - **lpcr_structure_misc_fountain_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Misc/Fountain%20A.png https://opengameart.org/content/lpc-arabic-elements
+  - Archivos: 1
+
+- **lpcr_objects_small_items_tools_carpentry**: BlueCarrot16
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Tools,%20Carpentry.png https://opengameart.org/content/lpc-woodshop
   - Archivos: 1
 
 - **lpcr_objects_small_items_tools_smithing**: BlueCarrot16
@@ -264,9 +352,13 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Skeletons%20A.png https://opengameart.org/content/lpc-dungeon-elements
   - Archivos: 1
 
+- **lpcr_objects_furniture_lighting_floor**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Lighting,%20Floor.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
 - **lpcr_objects_furniture_planter**: Lanea Zimmerman (Sharm)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Planter.png https://opengameart.org/content/lpc-interior-castle-tiles
-  - Archivos: 1
+  - Archivos: 2
 
 - **lpcr_objects_small_items_lumber**: BlueCarrot16
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Lumber.png https://opengameart.org/content/lpc-woodshop
@@ -280,12 +372,20 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Table,%20Rough%20Wood.png
   - Archivos: 1
 
-- **lpcr_objects_furniture_countertop**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
-  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Countertop.png https://opengameart.org/content/lpc-modified-base-tiles
+- **lpcr_objects_furniture_end_table**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/End%20Table.png
   - Archivos: 1
 
 - **lpcr_structure_bridges_wood_bridge_a_no_rails**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Bridges/Wood%20Bridge%20A%20-%20No%20Rails.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - Archivos: 1
+
+- **lpcr_objects_wall_items_paintings_still_life**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Paintings,%20Still%20Life.png
+  - Archivos: 1
+
+- **lpcr_objects_small_items_loose_paper**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Loose%20Paper.png
   - Archivos: 1
 
 - **lpcr_structure_walls_jagged_stone_walls**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
@@ -312,21 +412,61 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Bridges/Wood%20Bridge%20A%20-%20Rails.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 1
 
+- **lpcr_objects_furniture_clock_grandfather**: Lanea Zimmerman (Sharm)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Clock,%20Grandfather.png https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
+- **lpcr_objects_wall_items_paintings_portraits**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Paintings,%20Portraits.png
+  - Archivos: 1
+
+- **lpcr_objects_furniture_sewing_weaving_spinning_wheel**: BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sewing%20&%20Weaving/Spinning%20Wheel.png https://opengameart.org/content/lpc-tailor
+  - Archivos: 1
+
+- **lpcr_objects_furniture_seating_chair_dining_b**: Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Seating/Chair,%20Dining%20B.png https://opengameart.org/content/lpc-upholstery
+  - Archivos: 1
+
+- **lpcr_objects_furniture_seating_chair_sofa_a**: Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Seating/Chair,%20Sofa%20A.png https://opengameart.org/content/lpc-upholstery
+  - Archivos: 1
+
 - **lpcr_objects_small_items_dungeon_elements**: Lanea Zimmerman (Sharm)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Dungeon%20Elements.png https://opengameart.org/content/lpc-dungeon-elements
+  - Archivos: 1
+
+- **lpcr_objects_furniture_seating_bar_stools**: Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Seating/Bar%20Stools.png https://opengameart.org/content/lpc-upholstery
   - Archivos: 1
 
 - **lpcr_structure_roofing_flat_shingle_roof_a**: Lanea Zimmerman (aka Sharm), Eliza Wyatt
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Roofing/Flat%20Shingle%20Roof%20A.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 2
 
+- **lpcr_objects_furniture_sewing_weaving_loom**: BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sewing%20&%20Weaving/Loom.png https://opengameart.org/content/lpc-tailor
+  - Archivos: 1
+
 - **lpcr_structure_floor_gritty_dirt**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Gritty%20Dirt.png https://opengameart.org/content/lpc-dungeon-elements
   - Archivos: 1
 
+- **lpcr_objects_furniture_desk_vanity**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Desk,%20Vanity.png https://opengameart.org/content/lpc-modified-base-tiles
+  - Archivos: 1
+
+- **lpcr_structure_windows_window_awnings_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Window%20Awnings%20A.png https://opengameart.org/content/lpc-adobe-building-set
+  - Archivos: 1
+
+- **lpcr_objects_small_items_lighting_table**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Lighting,%20Table.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
 - **lpcr_structure_windows_stone_windows_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Stone%20Windows%20A.png https://opengameart.org/content/lpc-interior-castle-tiles
-  - Archivos: 1
+  - Archivos: 2
 
 - **lpcr_objects_furniture_smithing_anvils**: BlueCarrot16
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Anvils.png https://opengameart.org/content/lpc-blacksmith
@@ -334,6 +474,12 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_structure_walls_half_wall_paneling_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Half-Wall%20Paneling%20A.png https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
+## OGA-BY 3.0 (Original art CC0)
+
+- **lpcr_objects_small_items_dishes_a**: Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Dishes%20A.png https://opengameart.org/content/rpg-item-set https://opengameart.org/content/lpc-meals
   - Archivos: 1
 
 ## OGA-BY 3.0+

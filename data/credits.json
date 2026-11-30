@@ -152,6 +152,14 @@
 		"fuentes": "https://opengameart.org/content/lpc-santa"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/beards/beard/winter/male/sit.png",
+		"pieza": "beards_winter",
+		"licencia": "CC0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-santa"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/beards/beard/winter/male/walk.png",
 		"pieza": "beards_winter",
 		"licencia": "CC0",
@@ -488,6 +496,14 @@
 		"fuentes": "https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/feet/boots/basic/thin/sit.png",
+		"pieza": "feet_boots_basic",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; bluecarrot16; Nila122",
+		"fuentes": "https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/feet/boots/basic/thin/slash.png",
 		"pieza": "feet_boots_basic",
 		"licencia": "OGA-BY 3.0",
@@ -648,6 +664,14 @@
 		"fuentes": "https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/cowlick/adult/sit.png",
+		"pieza": "hair_cowlick",
+		"licencia": "CC0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; bluecarrot16",
+		"fuentes": "https://opengameart.org/content/lpc-hair https://github.com/ElizaWy/LPC/blob/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/hair/cowlick/adult/walk.png",
 		"pieza": "hair_cowlick",
 		"licencia": "CC0",
@@ -721,6 +745,14 @@
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/hair/parted3/adult/jump.png",
+		"pieza": "hair_parted3",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy",
+		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/parted3/adult/sit.png",
 		"pieza": "hair_parted3",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "archivo por archivo contra CREDITS",
@@ -920,6 +952,22 @@
 		"fuentes": "https://opengameart.org/content/lpc-1-hairstyle-2-hair-extensions-3-previously-unofficially-released-hairstyles https://github.com/jrconway3/Universal-LPC-spritesheet/commit/46ddcf05a0e43e7aa6ffd47d350eef0eb529ac24"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/head/faces/female/happy/idle.png",
+		"pieza": "face_happy",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; ElizaWy; Stephen Challener (Redshrike)",
+		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/faces/female/happy/walk.png",
+		"pieza": "face_happy",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; ElizaWy; Stephen Challener (Redshrike)",
+		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/head/faces/female/neutral/backslash.png",
 		"pieza": "face_neutral",
 		"licencia": "OGA-BY 3.0",
@@ -982,6 +1030,22 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "JaidynReiman; ElizaWy; Stephen Challener (Redshrike)",
 		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/faces/male/happy/idle.png",
+		"pieza": "face_happy",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; ElizaWy; Stephen Challener (Redshrike)",
+		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/faces/male/happy/sit.png",
+		"pieza": "face_happy",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; ElizaWy; Stephen Challener (Redshrike)",
+		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/head/faces/male/neutral/backslash.png",
@@ -1145,6 +1209,14 @@
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/head/heads/human/male_elderly/idle.png",
+		"pieza": "heads_human_male_elderly",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/head/heads/human/male_elderly/sit.png",
 		"pieza": "heads_human_male_elderly",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "archivo por archivo contra CREDITS",
@@ -1384,6 +1456,14 @@
 		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/legs/pants/thin/sit.png",
+		"pieza": "legs_pants",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/legs/pants/thin/slash.png",
 		"pieza": "legs_pants",
 		"licencia": "OGA-BY 3.0",
@@ -1502,6 +1582,30 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "ElizaWy; bluecarrot16",
 		"fuentes": "http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/torso/aprons/overalls/male/idle/brown.png",
+		"pieza": "torso_aprons_overalls",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; bluecarrot16; JaidynReiman",
+		"fuentes": "https://opengameart.org/content/lpc-revised-character-basics http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/torso/aprons/overalls/male/slash/brown.png",
+		"pieza": "torso_aprons_overalls",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; bluecarrot16; JaidynReiman",
+		"fuentes": "https://opengameart.org/content/lpc-revised-character-basics http://opengameart.org/content/lpc-clothing-updates"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/torso/aprons/overalls/male/walk/brown.png",
+		"pieza": "torso_aprons_overalls",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "ElizaWy; bluecarrot16; JaidynReiman",
+		"fuentes": "https://opengameart.org/content/lpc-revised-character-basics http://opengameart.org/content/lpc-clothing-updates"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/female/backslash.png",
@@ -1944,12 +2048,52 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/trees_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/armarios.png",
+		"pieza": "lpcr_objects_furniture_cabinet",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Cabinet\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Cabinet.png https://opengameart.org/content/lpc-modified-base-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/aserrin.png",
+		"pieza": "lpcr_objects_small_items_sawdust",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Sawdust\"), commit f07f7f5",
+		"autores": "BlueCarrot16",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Sawdust.png https://opengameart.org/content/lpc-woodshop"
+	},
+	{
+		"archivo": "assets/lpc/tiles/atizador.png",
+		"pieza": "lpcr_objects_small_items_fireplace_accessories_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Fireplace Accessories\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Fireplace,%20Accessories%20A.png https://opengameart.org/content/lpc-fireplace"
+	},
+	{
+		"archivo": "assets/lpc/tiles/baldes.png",
+		"pieza": "lpcr_objects_small_items_buckets",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Buckets\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Buckets.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/banco.png",
 		"pieza": "lpcr_objects_furniture_stone_slab",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Stone Slabs\"), commit f07f7f5",
 		"autores": "BlueCarrot16",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Stone%20Slab.png https://opengameart.org/content/lpc-blacksmith"
+	},
+	{
+		"archivo": "assets/lpc/tiles/barra.png",
+		"pieza": "lpcr_objects_furniture_countertop",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Countertop\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Countertop.png https://opengameart.org/content/lpc-modified-base-tiles"
 	},
 	{
 		"archivo": "assets/lpc/tiles/barriles.png",
@@ -1960,12 +2104,36 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Barrel.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/baul.png",
+		"pieza": "lpcr_objects_furniture_chest",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Chest\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Chest.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/bebedero.png",
 		"pieza": "lpcr_objects_furniture_trough",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Trough\"), commit f07f7f5",
 		"autores": "BlueCarrot16, Eliza Wyatt (DeathsDarling), YuriNikolai",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Trough.png https://opengameart.org/content/lpc-blacksmith https://opengameart.org/content/lpc-troughs-expanded"
+	},
+	{
+		"archivo": "assets/lpc/tiles/caballete.png",
+		"pieza": "lpcr_objects_furniture_sawhorse",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Sawhorse\"), commit f07f7f5",
+		"autores": "BlueCarrot16",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sawhorse.png https://opengameart.org/content/lpc-woodshop"
+	},
+	{
+		"archivo": "assets/lpc/tiles/cajas_chicas.png",
+		"pieza": "lpcr_objects_small_items_boxes",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Boxes\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Boxes.png"
 	},
 	{
 		"archivo": "assets/lpc/tiles/cajas.png",
@@ -1976,12 +2144,28 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Crate.png"
 	},
 	{
+		"archivo": "assets/lpc/tiles/caldero.png",
+		"pieza": "lpcr_objects_furniture_cauldron",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Cauldron\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Cauldron.png https://opengameart.org/content/lpc-dungeon-elements"
+	},
+	{
 		"archivo": "assets/lpc/tiles/cama.png",
 		"pieza": "lpcr_objects_furniture_beds_beds_single_a",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Single Beds A\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Beds/Beds,%20Single%20%20A.png https://opengameart.org/content/lpc-upholstery"
+	},
+	{
+		"archivo": "assets/lpc/tiles/camas.png",
+		"pieza": "lpcr_objects_furniture_beds_beds_single_b",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Single Beds B\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Beds/Beds,%20Single%20B.png https://opengameart.org/content/lpc-upholstery"
 	},
 	{
 		"archivo": "assets/lpc/tiles/canastas.png",
@@ -1998,6 +2182,14 @@
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Coal Pile\"), commit f07f7f5",
 		"autores": "BlueCarrot16",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Coal%20Piles.png https://opengameart.org/content/lpc-blacksmith"
+	},
+	{
+		"archivo": "assets/lpc/tiles/carpinteria.png",
+		"pieza": "lpcr_objects_furniture_workbench_carpentry",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Workbench, Carpentry\"), commit f07f7f5",
+		"autores": "BlueCarrot16",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Workbench,%20Carpentry.png https://opengameart.org/content/lpc-woodshop"
 	},
 	{
 		"archivo": "assets/lpc/tiles/cartel_fondo.png",
@@ -2064,12 +2256,68 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Fireplace.png https://opengameart.org/content/lpc-modified-base-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/cocina.png",
+		"pieza": "lpcr_objects_small_items_kitchen_clutter_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Kitchen Clutter\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Hyptosis, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Kitchen%20Clutter%20A.png https://opengameart.org/content/lpc-interior-castle-tiles https://opengameart.org/content/mage-city-arcanos"
+	},
+	{
 		"archivo": "assets/lpc/tiles/columna.png",
 		"pieza": "lpcr_structure_pillars_stone_pillar_a",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Stone Pillar A\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Pillars/Stone%20Pillar%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/comoda.png",
+		"pieza": "lpcr_objects_furniture_dresser",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Dresser\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Dresser.png https://opengameart.org/content/lpc-modified-base-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/cortinas.png",
+		"pieza": "lpcr_objects_wall_items_curtains",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Curtains\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), BlueCarrot16",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Curtains.png https://opengameart.org/content/lpc-upholstery"
+	},
+	{
+		"archivo": "assets/lpc/tiles/cuadros.png",
+		"pieza": "lpcr_objects_wall_items_paintings_landscape",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Paintings, Abstract\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Paintings,%20Landscape.png"
+	},
+	{
+		"archivo": "assets/lpc/tiles/escalera_int.png",
+		"pieza": "lpcr_structure_stairs_wood_interior_stairs_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Wood Interior Stairs A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Stairs/Wood%20Interior%20Stairs%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/escalera_mano.png",
+		"pieza": "lpcr_objects_furniture_ladder",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Ladder\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Ladder.png https://opengameart.org/content/lpc-modified-base-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/espejo.png",
+		"pieza": "lpcr_objects_furniture_mirror_standing",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Mirror, Standing\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Mirror,%20Standing.png"
 	},
 	{
 		"archivo": "assets/lpc/tiles/estante.png",
@@ -2120,12 +2368,28 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Forge%20A.png https://opengameart.org/content/lpc-blacksmith"
 	},
 	{
+		"archivo": "assets/lpc/tiles/fuego_hogar.png",
+		"pieza": "lpcr_objects_small_items_fire_fireplace",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Fire, Camp\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Fire,%20Fireplace.png https://opengameart.org/content/lpc-dungeon-elements"
+	},
+	{
 		"archivo": "assets/lpc/tiles/fuente.png",
 		"pieza": "lpcr_structure_misc_fountain_a",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Fountain A\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Misc/Fountain%20A.png https://opengameart.org/content/lpc-arabic-elements"
+	},
+	{
+		"archivo": "assets/lpc/tiles/herr_carpintero.png",
+		"pieza": "lpcr_objects_small_items_tools_carpentry",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Tools, Carpentry\"), commit f07f7f5",
+		"autores": "BlueCarrot16",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Tools,%20Carpentry.png https://opengameart.org/content/lpc-woodshop"
 	},
 	{
 		"archivo": "assets/lpc/tiles/herramientas.png",
@@ -2144,12 +2408,36 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Bellows.png https://opengameart.org/content/lpc-blacksmith"
 	},
 	{
+		"archivo": "assets/lpc/tiles/hogares.png",
+		"pieza": "lpcr_objects_furniture_fireplace",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Fireplace, Cast Iron\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Fireplace.png https://opengameart.org/content/lpc-modified-base-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/huesos.png",
 		"pieza": "lpcr_objects_small_items_skeletons_a",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Skeletons\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Skeletons%20A.png https://opengameart.org/content/lpc-dungeon-elements"
+	},
+	{
+		"archivo": "assets/lpc/tiles/luz_pie.png",
+		"pieza": "lpcr_objects_furniture_lighting_floor",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Lighting, Floor\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Lighting,%20Floor.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/macetas_int.png",
+		"pieza": "lpcr_objects_furniture_planter",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Planter\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Planter.png https://opengameart.org/content/lpc-interior-castle-tiles"
 	},
 	{
 		"archivo": "assets/lpc/tiles/macetas.png",
@@ -2184,6 +2472,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Table,%20Rough%20Wood.png"
 	},
 	{
+		"archivo": "assets/lpc/tiles/mesita.png",
+		"pieza": "lpcr_objects_furniture_end_table",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"End Table\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/End%20Table.png"
+	},
+	{
 		"archivo": "assets/lpc/tiles/mostrador.png",
 		"pieza": "lpcr_objects_furniture_countertop",
 		"licencia": "OGA-BY 3.0",
@@ -2198,6 +2494,22 @@
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Wood Bridge A (rails, no rails)\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Bridges/Wood%20Bridge%20A%20-%20No%20Rails.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/naturaleza.png",
+		"pieza": "lpcr_objects_wall_items_paintings_still_life",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Paintings, Abstract\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Paintings,%20Still%20Life.png"
+	},
+	{
+		"archivo": "assets/lpc/tiles/papeles.png",
+		"pieza": "lpcr_objects_small_items_loose_paper",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Loose Paper\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Loose%20Paper.png"
 	},
 	{
 		"archivo": "assets/lpc/tiles/pared.png",
@@ -2240,6 +2552,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/plants_summer.png https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis"
 	},
 	{
+		"archivo": "assets/lpc/tiles/platos.png",
+		"pieza": "lpcr_objects_small_items_dishes_a",
+		"licencia": "OGA-BY 3.0 (Original art CC0)",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Dishes\"), commit f07f7f5",
+		"autores": "Richard Kettering (Jetrel), BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Dishes%20A.png https://opengameart.org/content/rpg-item-set https://opengameart.org/content/lpc-meals"
+	},
+	{
 		"archivo": "assets/lpc/tiles/plaza.png",
 		"pieza": "lpcr_structure_floor_tile_a",
 		"licencia": "OGA-BY 3.0",
@@ -2256,12 +2576,60 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Bridges/Wood%20Bridge%20A%20-%20Rails.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/reloj.png",
+		"pieza": "lpcr_objects_furniture_clock_grandfather",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Clock, Grandfather\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Clock,%20Grandfather.png https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/retratos.png",
+		"pieza": "lpcr_objects_wall_items_paintings_portraits",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Paintings, Abstract\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Paintings,%20Portraits.png"
+	},
+	{
+		"archivo": "assets/lpc/tiles/rueca.png",
+		"pieza": "lpcr_objects_furniture_sewing_weaving_spinning_wheel",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Spinning Wheel\"), commit f07f7f5",
+		"autores": "BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sewing%20&%20Weaving/Spinning%20Wheel.png https://opengameart.org/content/lpc-tailor"
+	},
+	{
+		"archivo": "assets/lpc/tiles/sillas.png",
+		"pieza": "lpcr_objects_furniture_seating_chair_dining_b",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Chair, Dining (all)\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Seating/Chair,%20Dining%20B.png https://opengameart.org/content/lpc-upholstery"
+	},
+	{
+		"archivo": "assets/lpc/tiles/sillones.png",
+		"pieza": "lpcr_objects_furniture_seating_chair_sofa_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Chair, Dining (all)\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Seating/Chair,%20Sofa%20A.png https://opengameart.org/content/lpc-upholstery"
+	},
+	{
 		"archivo": "assets/lpc/tiles/suciedad.png",
 		"pieza": "lpcr_objects_small_items_dungeon_elements",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Dungeon Elements\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Dungeon%20Elements.png https://opengameart.org/content/lpc-dungeon-elements"
+	},
+	{
+		"archivo": "assets/lpc/tiles/taburetes.png",
+		"pieza": "lpcr_objects_furniture_seating_bar_stools",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Bar Stools\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Seating/Bar%20Stools.png https://opengameart.org/content/lpc-upholstery"
 	},
 	{
 		"archivo": "assets/lpc/tiles/techo_casa.png",
@@ -2280,6 +2648,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Roofing/Flat%20Shingle%20Roof%20A.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/telar.png",
+		"pieza": "lpcr_objects_furniture_sewing_weaving_loom",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Loom\"), commit f07f7f5",
+		"autores": "BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sewing%20&%20Weaving/Loom.png https://opengameart.org/content/lpc-tailor"
+	},
+	{
 		"archivo": "assets/lpc/tiles/terreno.png",
 		"pieza": "lpcr_terrain_terrain_summer",
 		"licencia": "OGA-BY 3.0",
@@ -2296,7 +2672,39 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Gritty%20Dirt.png https://opengameart.org/content/lpc-dungeon-elements"
 	},
 	{
+		"archivo": "assets/lpc/tiles/tocador.png",
+		"pieza": "lpcr_objects_furniture_desk_vanity",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Desk, Office\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Desk,%20Vanity.png https://opengameart.org/content/lpc-modified-base-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/toldo.png",
+		"pieza": "lpcr_structure_windows_window_awnings_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Window Awnings A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Window%20Awnings%20A.png https://opengameart.org/content/lpc-adobe-building-set"
+	},
+	{
+		"archivo": "assets/lpc/tiles/velas.png",
+		"pieza": "lpcr_objects_small_items_lighting_table",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Lighting, Tabletop\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Lighting,%20Table.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/ventana.png",
+		"pieza": "lpcr_structure_windows_stone_windows_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Stone Windows A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Stone%20Windows%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/ventanas.png",
 		"pieza": "lpcr_structure_windows_stone_windows_a",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Stone Windows A\"), commit f07f7f5",

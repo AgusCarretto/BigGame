@@ -175,6 +175,30 @@ Rutas relativas a `assets_src/lpc/`. `repo:revised` quiere decir que se baja de 
 | `revised/Structure/Windows/Window Awnings A.png` | repo:revised | `f8f9f3acc2165d371bb0e1861c1e7b42f342b6484eff079379af0e8cf6ca3b62` | — |
 | `revised/Terrain/Rocks, Grasslands.png` | repo:revised | `615a67744c0c57d14d009ced1ea4fab34b24560ad9c08812da7eb01f80082c1b` | — |
 | `revised/Terrain/mushrooms.png` | repo:revised | `b83d21f0ffbbe5d21963d4ccc1f28baae6cca6bedc901cd54924f9a3c370354a` | — |
+| `revised/Objects/Furniture/Desk, Vanity.png` | repo:revised | `8c59b2b64c1f244eb79b8b5a07893a8de4f5b23a3d6567c1d485e64a79d29120` | — |
+| `revised/Objects/Furniture/Clock, Grandfather.png` | repo:revised | `2e48831aa80bc7600dd7e827745e001debd5cea06f09071652e8f45b472ab80a` | — |
+| `revised/Objects/Furniture/Sawhorse.png` | repo:revised | `a76bd9d529159a34b9f8120b78f2c99b732a31ee762419a7f9448c823178c8ac` | — |
+| `revised/Objects/Furniture/Workbench, Carpentry.png` | repo:revised | `82c237c507c40855642ce947008e42fbd7b609ebeb62c23eb363a35eca860298` | — |
+| `revised/Objects/Furniture/Cauldron.png` | repo:revised | `561a383053ffea228f764317af77f0d3834b549ec147660fc835255282a230e4` | — |
+| `revised/Objects/Furniture/Mirror, Standing.png` | repo:revised | `3a431606ee7cbffe19168ad67f82d5124112a9c223bd08dc6fbe7910c82cf932` | — |
+| `revised/Objects/Furniture/Ladder.png` | repo:revised | `8ad361399f0170fd0ce233804d8676b79fbdbee151cda0675553ec43d498e3b2` | — |
+| `revised/Objects/Furniture/Fireplace, Cast Iron.png` | repo:revised | `36c9be7277b56b1bb5f871ea40d4bb58b6aa9256acb723239d475a5b470db7e2` | — |
+| `revised/Objects/Furniture/Seating/Chair, Dining B.png` | repo:revised | `4e8183d8150eea93105b348676dd16a446a4a2e11d3b3986a8a383356f46673e` | — |
+| `revised/Objects/Furniture/Seating/Chair, Sofa A.png` | repo:revised | `705f377ebaf24a583fb618202a800c9c6488d541d3b612fac3f5f9bf33fd4201` | — |
+| `revised/Objects/Furniture/Sewing & Weaving/Loom.png` | repo:revised | `6d74da58994db8bea2d02c953847db1e779fdd7e8187f6a981d1ec35b6b51d36` | — |
+| `revised/Objects/Furniture/Sewing & Weaving/Spinning Wheel.png` | repo:revised | `d45580649bd8453cb8d9440dbd2bd969d9124838e047f2eac85eb4cd5e2f525d` | — |
+| `revised/Objects/Furniture/Sewing & Weaving/Credits.txt` | repo:revised | `b70cab1a415cd79c2785d2c35f6ad503d6e4ef8c8e2b1ee4b2c75c2f5559c641` | — |
+| `revised/Objects/Small Items/Lighting, Table.png` | repo:revised | `16a90021cabee1a5878fd5b6f23ce9d10fea461496062b1b62a1b983706e18ad` | — |
+| `revised/Objects/Small Items/Loose Paper.png` | repo:revised | `3da8463b310f8e71175b69ec3aac64c2f45efe7f89c783eaa94c24f60b7bb9ba` | — |
+| `revised/Objects/Small Items/Tools, Carpentry.png` | repo:revised | `5bd5ce07ad8e632aa23b10f5f1a7c9588eaea84a1bf66a68bc37c62afd730ff1` | — |
+| `revised/Objects/Small Items/Sawdust.png` | repo:revised | `dedc9fecdbb48223c94378584026eae7e943f0eb7363ff586a6abc1aa098d850` | — |
+| `revised/Objects/Small Items/Kitchen Clutter A.png` | repo:revised | `6b4d0b97b9498bf733943de00b6c3a307d5be2a6794e7c9b4287399e21f6c6e2` | — |
+| `revised/Objects/Small Items/Pillows.png` | repo:revised | `e91b0993e38bb8cd906b57024dbc0cc8d0fd5b579973e185dbdede544658a6f4` | — |
+| `revised/Objects/Small Items/Fireplace, Accessories A.png` | repo:revised | `fc24919ca5b275c1547325900fd2963444b0106f2fafa1e0a4d78dfd0e18d74a` | — |
+| `revised/Objects/Wall Items/Paintings, Portraits.png` | repo:revised | `833056185812f382a17b28da1aab35390fed64b8886e3bc48a5c52bc58b30e17` | — |
+| `revised/Objects/Wall Items/Paintings, Still Life.png` | repo:revised | `953b5bc48a01b121bcab3eb79dee8637f06a2f324dd25531d8ceaa25c7787004` | — |
+| `revised/Objects/Wall Items/Mirrors.png` | repo:revised | `96083be6e683de8cc2a9fa5277010daf1af739603b26e6f477c43cb0336e7e12` | — |
+| `revised/Structure/Stairs/Wood Interior Stairs A.png` | repo:revised | `e770327488445c7257ebeeb55364e46ba5751e74f1a3917d377ed843cdfd30eb` | — |
 
 ### Páginas de origen
 

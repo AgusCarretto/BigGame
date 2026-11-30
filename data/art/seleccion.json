@@ -237,7 +237,105 @@
 			],
 			"animaciones": [
 				"idle",
+				"walk",
+				"sit"
+			]
+		},
+		"marga": {
+			"tipo": "npc",
+			"cuerpo": "female",
+			"piezas": [
+				"shadow",
+				"body:light",
+				"heads_human_female:light",
+				"face_happy:light",
+				"hair_bob:ginger",
+				"torso_clothes_longsleeve2:maroon",
+				"torso_aprons_apron_full:white",
+				"legs_skirts_plain:navy",
+				"feet_shoes_basic:brown"
+			],
+			"animaciones": [
+				"idle",
 				"walk"
+			]
+		},
+		"fermin": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:amber",
+				"heads_human_male:amber",
+				"face_neutral:amber",
+				"hair_buzzcut:dark_brown",
+				"beards_trimmed:dark_brown",
+				"torso_clothes_sleeveless2:white",
+				"torso_aprons_overalls:brown",
+				"legs_pants:brown",
+				"feet_boots_basic:black"
+			],
+			"animaciones": [
+				"idle",
+				"walk",
+				"slash"
+			]
+		},
+		"ramiro": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:light",
+				"heads_human_male_elderly:light",
+				"face_neutral:light",
+				"hair_plain:white",
+				"beards_winter:white",
+				"torso_clothes_longsleeve2:navy",
+				"legs_pants:charcoal",
+				"feet_boots_basic:black"
+			],
+			"animaciones": [
+				"idle",
+				"walk",
+				"sit"
+			]
+		},
+		"parroquiano": {
+			"tipo": "npc",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body:olive",
+				"heads_human_male:olive",
+				"face_happy:olive",
+				"hair_parted3:black",
+				"torso_clothes_tshirt:red",
+				"legs_pants:navy",
+				"feet_shoes_basic:brown"
+			],
+			"animaciones": [
+				"idle",
+				"sit"
+			]
+		},
+		"viajera": {
+			"tipo": "npc",
+			"cuerpo": "female",
+			"piezas": [
+				"shadow",
+				"body:amber",
+				"heads_human_female:amber",
+				"face_neutral:amber",
+				"hair_long_straight:black",
+				"torso_clothes_longsleeve2:sky",
+				"cape_solid:maroon",
+				"legs_pants:charcoal",
+				"feet_boots_basic:brown"
+			],
+			"animaciones": [
+				"idle",
+				"sit"
 			]
 		}
 	},
@@ -1526,6 +1624,856 @@
 					16,
 					32,
 					64
+				]
+			}
+		},
+		{
+			"id": "armarios",
+			"archivo": "revised/Objects/Furniture/Cabinet.png",
+			"pieza": "lpcr_objects_furniture_cabinet",
+			"tamano": 32,
+			"piezas": {
+				"biblioteca": [
+					64,
+					96,
+					64,
+					80
+				],
+				"biblioteca_b": [
+					96,
+					96,
+					32,
+					80
+				],
+				"biblioteca_baja": [
+					160,
+					128,
+					64,
+					48
+				],
+				"aparador": [
+					32,
+					96,
+					32,
+					80
+				],
+				"ropero": [
+					0,
+					0,
+					32,
+					80
+				],
+				"ropero_b": [
+					32,
+					0,
+					32,
+					80
+				],
+				"cajones": [
+					96,
+					0,
+					32,
+					80
+				],
+				"vitrina": [
+					0,
+					208,
+					32,
+					80
+				]
+			}
+		},
+		{
+			"id": "barra",
+			"archivo": "revised/Objects/Furniture/Countertop.png",
+			"pieza": "lpcr_objects_furniture_countertop",
+			"tamano": 32,
+			"piezas": {
+				"barra": [
+					96,
+					144,
+					96,
+					40
+				],
+				"estante_platos": [
+					64,
+					192,
+					96,
+					24
+				],
+				"alacena": [
+					16,
+					192,
+					48,
+					24
+				],
+				"barra_alta": [
+					0,
+					0,
+					64,
+					176
+				]
+			}
+		},
+		{
+			"id": "escalera_int",
+			"archivo": "revised/Structure/Stairs/Wood Interior Stairs A.png",
+			"pieza": "lpcr_structure_stairs_wood_interior_stairs_a",
+			"tamano": 32,
+			"piezas": {
+				"sube": [
+					32,
+					264,
+					64,
+					88
+				],
+				"sube_der": [
+					0,
+					16,
+					64,
+					80
+				]
+			}
+		},
+		{
+			"id": "toldo",
+			"archivo": "revised/Structure/Windows/Window Awnings A.png",
+			"pieza": "lpcr_structure_windows_window_awnings_a",
+			"tamano": 32,
+			"piezas": {
+				"naranja": [
+					192,
+					16,
+					96,
+					48
+				],
+				"verde": [
+					224,
+					112,
+					64,
+					48
+				]
+			}
+		},
+		{
+			"id": "carpinteria",
+			"archivo": "revised/Objects/Furniture/Workbench, Carpentry.png",
+			"pieza": "lpcr_objects_furniture_workbench_carpentry",
+			"tamano": 32,
+			"piezas": {
+				"banco": [
+					16,
+					16,
+					96,
+					48
+				],
+				"banco_alto": [
+					0,
+					64,
+					48,
+					96
+				]
+			}
+		},
+		{
+			"id": "caballete",
+			"archivo": "revised/Objects/Furniture/Sawhorse.png",
+			"pieza": "lpcr_objects_furniture_sawhorse",
+			"tamano": 32,
+			"piezas": {
+				"caballete": [
+					0,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "telar",
+			"archivo": "revised/Objects/Furniture/Sewing & Weaving/Loom.png",
+			"pieza": "lpcr_objects_furniture_sewing_weaving_loom",
+			"tamano": 32,
+			"piezas": {
+				"telar": [
+					0,
+					0,
+					48,
+					48
+				]
+			}
+		},
+		{
+			"id": "rueca",
+			"archivo": "revised/Objects/Furniture/Sewing & Weaving/Spinning Wheel.png",
+			"pieza": "lpcr_objects_furniture_sewing_weaving_spinning_wheel",
+			"tamano": 32,
+			"piezas": {
+				"rueca": [
+					64,
+					0,
+					64,
+					64
+				]
+			}
+		},
+		{
+			"id": "fuego_hogar",
+			"archivo": "revised/Objects/Small Items/Fire, Fireplace.png",
+			"pieza": "lpcr_objects_small_items_fire_fireplace",
+			"tamano": 32,
+			"piezas": {
+				"f0": [
+					0,
+					72,
+					32,
+					40
+				],
+				"f1": [
+					32,
+					72,
+					32,
+					40
+				],
+				"f2": [
+					64,
+					72,
+					32,
+					40
+				]
+			}
+		},
+		{
+			"id": "cuadros",
+			"archivo": "revised/Objects/Wall Items/Paintings, Landscape.png",
+			"pieza": "lpcr_objects_wall_items_paintings_landscape",
+			"tamano": 32,
+			"piezas": {
+				"cascada": [
+					0,
+					0,
+					32,
+					32
+				],
+				"velero": [
+					0,
+					32,
+					32,
+					32
+				],
+				"granja": [
+					0,
+					64,
+					64,
+					32
+				],
+				"montanas": [
+					0,
+					96,
+					64,
+					32
+				]
+			}
+		},
+		{
+			"id": "retratos",
+			"archivo": "revised/Objects/Wall Items/Paintings, Portraits.png",
+			"pieza": "lpcr_objects_wall_items_paintings_portraits",
+			"tamano": 32,
+			"piezas": {
+				"rey": [
+					0,
+					0,
+					32,
+					64
+				],
+				"reina": [
+					32,
+					0,
+					32,
+					64
+				],
+				"chico": [
+					96,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "naturaleza",
+			"archivo": "revised/Objects/Wall Items/Paintings, Still Life.png",
+			"pieza": "lpcr_objects_wall_items_paintings_still_life",
+			"tamano": 32,
+			"piezas": {
+				"azul": [
+					0,
+					0,
+					48,
+					32
+				],
+				"flores": [
+					64,
+					0,
+					32,
+					48
+				],
+				"blancas": [
+					96,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "cortinas",
+			"archivo": "revised/Objects/Wall Items/Curtains.png",
+			"pieza": "lpcr_objects_wall_items_curtains",
+			"tamano": 32,
+			"piezas": {
+				"amarillas": [
+					96,
+					32,
+					48,
+					64
+				],
+				"rojas": [
+					96,
+					160,
+					48,
+					64
+				],
+				"cenefa": [
+					0,
+					32,
+					96,
+					64
+				]
+			}
+		},
+		{
+			"id": "velas",
+			"archivo": "revised/Objects/Small Items/Lighting, Table.png",
+			"pieza": "lpcr_objects_small_items_lighting_table",
+			"tamano": 32,
+			"piezas": {
+				"lampara": [
+					0,
+					0,
+					32,
+					32
+				],
+				"vela": [
+					128,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "luz_pie",
+			"archivo": "revised/Objects/Furniture/Lighting, Floor.png",
+			"pieza": "lpcr_objects_furniture_lighting_floor",
+			"tamano": 32,
+			"piezas": {
+				"lampara": [
+					0,
+					0,
+					32,
+					64
+				],
+				"candelabro": [
+					64,
+					0,
+					32,
+					64
+				]
+			}
+		},
+		{
+			"id": "comoda",
+			"archivo": "revised/Objects/Furniture/Dresser.png",
+			"pieza": "lpcr_objects_furniture_dresser",
+			"tamano": 32,
+			"piezas": {
+				"comoda": [
+					32,
+					0,
+					64,
+					48
+				],
+				"comoda_oscura": [
+					32,
+					256,
+					64,
+					48
+				]
+			}
+		},
+		{
+			"id": "baul",
+			"archivo": "revised/Objects/Furniture/Chest.png",
+			"pieza": "lpcr_objects_furniture_chest",
+			"tamano": 32,
+			"piezas": {
+				"baul": [
+					0,
+					0,
+					32,
+					32
+				],
+				"baul_b": [
+					64,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "mesita",
+			"archivo": "revised/Objects/Furniture/End Table.png",
+			"pieza": "lpcr_objects_furniture_end_table",
+			"tamano": 32,
+			"piezas": {
+				"mesita": [
+					0,
+					0,
+					32,
+					32
+				],
+				"mesita_b": [
+					0,
+					96,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "tocador",
+			"archivo": "revised/Objects/Furniture/Desk, Vanity.png",
+			"pieza": "lpcr_objects_furniture_desk_vanity",
+			"tamano": 32,
+			"piezas": {
+				"tocador": [
+					0,
+					0,
+					64,
+					64
+				]
+			}
+		},
+		{
+			"id": "reloj",
+			"archivo": "revised/Objects/Furniture/Clock, Grandfather.png",
+			"pieza": "lpcr_objects_furniture_clock_grandfather",
+			"tamano": 32,
+			"piezas": {
+				"reloj": [
+					0,
+					0,
+					32,
+					96
+				]
+			}
+		},
+		{
+			"id": "escalera_mano",
+			"archivo": "revised/Objects/Furniture/Ladder.png",
+			"pieza": "lpcr_objects_furniture_ladder",
+			"tamano": 32,
+			"piezas": {
+				"escalera": [
+					0,
+					0,
+					48,
+					96
+				]
+			}
+		},
+		{
+			"id": "caldero",
+			"archivo": "revised/Objects/Furniture/Cauldron.png",
+			"pieza": "lpcr_objects_furniture_cauldron",
+			"tamano": 32,
+			"piezas": {
+				"caldero": [
+					0,
+					32,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "sillas",
+			"archivo": "revised/Objects/Furniture/Seating/Chair, Dining B.png",
+			"pieza": "lpcr_objects_furniture_seating_chair_dining_b",
+			"tamano": 32,
+			"piezas": {
+				"silla": [
+					0,
+					128,
+					32,
+					32
+				],
+				"silla_lado": [
+					32,
+					128,
+					32,
+					32
+				],
+				"silla_atras": [
+					192,
+					128,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "sillones",
+			"archivo": "revised/Objects/Furniture/Seating/Chair, Sofa A.png",
+			"pieza": "lpcr_objects_furniture_seating_chair_sofa_a",
+			"tamano": 32,
+			"piezas": {
+				"sillon": [
+					0,
+					128,
+					32,
+					32
+				],
+				"sillon_verde": [
+					0,
+					96,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "taburetes",
+			"archivo": "revised/Objects/Furniture/Seating/Bar Stools.png",
+			"pieza": "lpcr_objects_furniture_seating_bar_stools",
+			"tamano": 32,
+			"piezas": {
+				"taburete": [
+					128,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "cocina",
+			"archivo": "revised/Objects/Small Items/Kitchen Clutter A.png",
+			"pieza": "lpcr_objects_small_items_kitchen_clutter_a",
+			"tamano": 32,
+			"piezas": {
+				"verduras": [
+					32,
+					64,
+					32,
+					32
+				],
+				"frascos": [
+					128,
+					64,
+					32,
+					32
+				],
+				"botellas": [
+					0,
+					128,
+					32,
+					32
+				],
+				"ollas": [
+					128,
+					32,
+					32,
+					32
+				],
+				"bolsa": [
+					32,
+					96,
+					32,
+					32
+				],
+				"bandeja": [
+					64,
+					32,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "platos",
+			"archivo": "revised/Objects/Small Items/Dishes A.png",
+			"pieza": "lpcr_objects_small_items_dishes_a",
+			"tamano": 32,
+			"piezas": {
+				"plato": [
+					0,
+					0,
+					32,
+					32
+				],
+				"cuenco": [
+					96,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "camas",
+			"archivo": "revised/Objects/Furniture/Beds/Beds, Single B.png",
+			"pieza": "lpcr_objects_furniture_beds_beds_single_b",
+			"tamano": 32,
+			"piezas": {
+				"amarilla": [
+					0,
+					0,
+					64,
+					80
+				],
+				"roja": [
+					64,
+					0,
+					64,
+					80
+				],
+				"azul": [
+					128,
+					0,
+					64,
+					80
+				],
+				"verde": [
+					192,
+					0,
+					64,
+					80
+				],
+				"marron": [
+					0,
+					240,
+					64,
+					80
+				]
+			}
+		},
+		{
+			"id": "ventanas",
+			"archivo": "revised/Structure/Windows/Stone Windows A.png",
+			"pieza": "lpcr_structure_windows_stone_windows_a",
+			"tamano": 32,
+			"piezas": {
+				"oscura": [
+					0,
+					0,
+					32,
+					96
+				],
+				"dia": [
+					32,
+					0,
+					32,
+					96
+				],
+				"encendida": [
+					64,
+					0,
+					32,
+					96
+				]
+			}
+		},
+		{
+			"id": "herr_carpintero",
+			"archivo": "revised/Objects/Small Items/Tools, Carpentry.png",
+			"pieza": "lpcr_objects_small_items_tools_carpentry",
+			"tamano": 32,
+			"piezas": {
+				"tablero": [
+					0,
+					0,
+					64,
+					32
+				],
+				"tablero_b": [
+					64,
+					0,
+					64,
+					32
+				],
+				"caja": [
+					288,
+					96,
+					64,
+					32
+				],
+				"sierra": [
+					96,
+					32,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "papeles",
+			"archivo": "revised/Objects/Small Items/Loose Paper.png",
+			"pieza": "lpcr_objects_small_items_loose_paper",
+			"tamano": 32,
+			"piezas": {
+				"hoja": [
+					32,
+					0,
+					32,
+					32
+				],
+				"pila": [
+					64,
+					64,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "aserrin",
+			"archivo": "revised/Objects/Small Items/Sawdust.png",
+			"pieza": "lpcr_objects_small_items_sawdust",
+			"tamano": 32,
+			"piezas": {
+				"aserrin": [
+					0,
+					32,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "atizador",
+			"archivo": "revised/Objects/Small Items/Fireplace, Accessories A.png",
+			"pieza": "lpcr_objects_small_items_fireplace_accessories_a",
+			"tamano": 32,
+			"piezas": {
+				"atizador": [
+					0,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "cajas_chicas",
+			"archivo": "revised/Objects/Small Items/Boxes.png",
+			"pieza": "lpcr_objects_small_items_boxes",
+			"tamano": 32,
+			"piezas": {
+				"libro": [
+					0,
+					0,
+					32,
+					32
+				],
+				"abierta": [
+					32,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "baldes",
+			"archivo": "revised/Objects/Small Items/Buckets.png",
+			"pieza": "lpcr_objects_small_items_buckets",
+			"tamano": 32,
+			"piezas": {
+				"balde": [
+					0,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "espejo",
+			"archivo": "revised/Objects/Furniture/Mirror, Standing.png",
+			"pieza": "lpcr_objects_furniture_mirror_standing",
+			"tamano": 32,
+			"piezas": {
+				"espejo": [
+					0,
+					0,
+					64,
+					64
+				]
+			}
+		},
+		{
+			"id": "hogares",
+			"archivo": "revised/Objects/Furniture/Fireplace.png",
+			"pieza": "lpcr_objects_furniture_fireplace",
+			"tamano": 32,
+			"piezas": {
+				"blanco": [
+					0,
+					16,
+					96,
+					80
+				],
+				"ladrillo": [
+					112,
+					16,
+					72,
+					72
+				],
+				"piedra": [
+					16,
+					112,
+					80,
+					80
+				]
+			}
+		},
+		{
+			"id": "macetas_int",
+			"archivo": "revised/Objects/Furniture/Planter.png",
+			"pieza": "lpcr_objects_furniture_planter",
+			"tamano": 32,
+			"piezas": {
+				"helecho": [
+					0,
+					32,
+					32,
+					64
+				],
+				"flores": [
+					32,
+					32,
+					32,
+					64
+				],
+				"arbolito": [
+					64,
+					0,
+					32,
+					96
 				]
 			}
 		}

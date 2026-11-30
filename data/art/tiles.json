@@ -1486,5 +1486,900 @@
 			]
 		},
 		"pie": {}
+	},
+	"armarios": {
+		"png": "res://assets/lpc/tiles/armarios.png",
+		"tamano": 32,
+		"piezas": {
+			"biblioteca": [
+				0,
+				0,
+				64,
+				80
+			],
+			"biblioteca_b": [
+				64,
+				0,
+				32,
+				80
+			],
+			"biblioteca_baja": [
+				96,
+				0,
+				64,
+				48
+			],
+			"aparador": [
+				160,
+				0,
+				32,
+				80
+			],
+			"ropero": [
+				192,
+				0,
+				32,
+				80
+			],
+			"ropero_b": [
+				224,
+				0,
+				32,
+				80
+			],
+			"cajones": [
+				0,
+				96,
+				32,
+				80
+			],
+			"vitrina": [
+				32,
+				96,
+				32,
+				80
+			]
+		},
+		"pie": {
+			"biblioteca": 6,
+			"biblioteca_b": 6,
+			"biblioteca_baja": 6,
+			"aparador": 6,
+			"ropero": 6,
+			"ropero_b": 6,
+			"cajones": 6,
+			"vitrina": 24
+		}
+	},
+	"barra": {
+		"png": "res://assets/lpc/tiles/barra.png",
+		"tamano": 32,
+		"piezas": {
+			"barra": [
+				0,
+				0,
+				96,
+				40
+			],
+			"estante_platos": [
+				96,
+				0,
+				96,
+				24
+			],
+			"alacena": [
+				192,
+				0,
+				48,
+				24
+			],
+			"barra_alta": [
+				0,
+				64,
+				64,
+				176
+			]
+		},
+		"pie": {
+			"estante_platos": 6,
+			"alacena": 6
+		}
+	},
+	"escalera_int": {
+		"png": "res://assets/lpc/tiles/escalera_int.png",
+		"tamano": 32,
+		"piezas": {
+			"sube": [
+				0,
+				0,
+				64,
+				88
+			],
+			"sube_der": [
+				64,
+				0,
+				64,
+				80
+			]
+		},
+		"pie": {}
+	},
+	"toldo": {
+		"png": "res://assets/lpc/tiles/toldo.png",
+		"tamano": 32,
+		"piezas": {
+			"naranja": [
+				0,
+				0,
+				96,
+				48
+			],
+			"verde": [
+				96,
+				0,
+				64,
+				48
+			]
+		},
+		"pie": {}
+	},
+	"carpinteria": {
+		"png": "res://assets/lpc/tiles/carpinteria.png",
+		"tamano": 32,
+		"piezas": {
+			"banco": [
+				0,
+				0,
+				96,
+				48
+			],
+			"banco_alto": [
+				96,
+				0,
+				48,
+				96
+			]
+		},
+		"pie": {
+			"banco": 2,
+			"banco_alto": 5
+		}
+	},
+	"caballete": {
+		"png": "res://assets/lpc/tiles/caballete.png",
+		"tamano": 32,
+		"piezas": {
+			"caballete": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"telar": {
+		"png": "res://assets/lpc/tiles/telar.png",
+		"tamano": 32,
+		"piezas": {
+			"telar": [
+				0,
+				0,
+				48,
+				48
+			]
+		},
+		"pie": {}
+	},
+	"rueca": {
+		"png": "res://assets/lpc/tiles/rueca.png",
+		"tamano": 32,
+		"piezas": {
+			"rueca": [
+				0,
+				0,
+				64,
+				64
+			]
+		},
+		"pie": {}
+	},
+	"fuego_hogar": {
+		"png": "res://assets/lpc/tiles/fuego_hogar.png",
+		"tamano": 32,
+		"piezas": {
+			"f0": [
+				0,
+				0,
+				32,
+				40
+			],
+			"f1": [
+				32,
+				0,
+				32,
+				40
+			],
+			"f2": [
+				64,
+				0,
+				32,
+				40
+			]
+		},
+		"pie": {
+			"f0": 13,
+			"f1": 13,
+			"f2": 13
+		}
+	},
+	"cuadros": {
+		"png": "res://assets/lpc/tiles/cuadros.png",
+		"tamano": 32,
+		"piezas": {
+			"cascada": [
+				0,
+				0,
+				32,
+				32
+			],
+			"velero": [
+				32,
+				0,
+				32,
+				32
+			],
+			"granja": [
+				64,
+				0,
+				64,
+				32
+			],
+			"montanas": [
+				128,
+				0,
+				64,
+				32
+			]
+		},
+		"pie": {
+			"cascada": 1,
+			"granja": 2,
+			"montanas": 2
+		}
+	},
+	"retratos": {
+		"png": "res://assets/lpc/tiles/retratos.png",
+		"tamano": 32,
+		"piezas": {
+			"rey": [
+				0,
+				0,
+				32,
+				64
+			],
+			"reina": [
+				32,
+				0,
+				32,
+				64
+			],
+			"chico": [
+				64,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"rey": 7,
+			"reina": 7,
+			"chico": 6
+		}
+	},
+	"naturaleza": {
+		"png": "res://assets/lpc/tiles/naturaleza.png",
+		"tamano": 32,
+		"piezas": {
+			"azul": [
+				0,
+				0,
+				48,
+				32
+			],
+			"flores": [
+				64,
+				0,
+				32,
+				48
+			],
+			"blancas": [
+				96,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"cortinas": {
+		"png": "res://assets/lpc/tiles/cortinas.png",
+		"tamano": 32,
+		"piezas": {
+			"amarillas": [
+				0,
+				0,
+				48,
+				64
+			],
+			"rojas": [
+				64,
+				0,
+				48,
+				64
+			],
+			"cenefa": [
+				128,
+				0,
+				96,
+				64
+			]
+		},
+		"pie": {
+			"amarillas": 1,
+			"rojas": 33
+		}
+	},
+	"velas": {
+		"png": "res://assets/lpc/tiles/velas.png",
+		"tamano": 32,
+		"piezas": {
+			"lampara": [
+				0,
+				0,
+				32,
+				32
+			],
+			"vela": [
+				32,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"lampara": 1,
+			"vela": 10
+		}
+	},
+	"luz_pie": {
+		"png": "res://assets/lpc/tiles/luz_pie.png",
+		"tamano": 32,
+		"piezas": {
+			"lampara": [
+				0,
+				0,
+				32,
+				64
+			],
+			"candelabro": [
+				32,
+				0,
+				32,
+				64
+			]
+		},
+		"pie": {
+			"lampara": 13,
+			"candelabro": 7
+		}
+	},
+	"comoda": {
+		"png": "res://assets/lpc/tiles/comoda.png",
+		"tamano": 32,
+		"piezas": {
+			"comoda": [
+				0,
+				0,
+				64,
+				48
+			],
+			"comoda_oscura": [
+				64,
+				0,
+				64,
+				48
+			]
+		},
+		"pie": {
+			"comoda": 2,
+			"comoda_oscura": 2
+		}
+	},
+	"baul": {
+		"png": "res://assets/lpc/tiles/baul.png",
+		"tamano": 32,
+		"piezas": {
+			"baul": [
+				0,
+				0,
+				32,
+				32
+			],
+			"baul_b": [
+				32,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"baul_b": 5
+		}
+	},
+	"mesita": {
+		"png": "res://assets/lpc/tiles/mesita.png",
+		"tamano": 32,
+		"piezas": {
+			"mesita": [
+				0,
+				0,
+				32,
+				32
+			],
+			"mesita_b": [
+				32,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"mesita": 5,
+			"mesita_b": 5
+		}
+	},
+	"tocador": {
+		"png": "res://assets/lpc/tiles/tocador.png",
+		"tamano": 32,
+		"piezas": {
+			"tocador": [
+				0,
+				0,
+				64,
+				64
+			]
+		},
+		"pie": {}
+	},
+	"reloj": {
+		"png": "res://assets/lpc/tiles/reloj.png",
+		"tamano": 32,
+		"piezas": {
+			"reloj": [
+				0,
+				0,
+				32,
+				96
+			]
+		},
+		"pie": {
+			"reloj": 3
+		}
+	},
+	"escalera_mano": {
+		"png": "res://assets/lpc/tiles/escalera_mano.png",
+		"tamano": 32,
+		"piezas": {
+			"escalera": [
+				0,
+				0,
+				48,
+				96
+			]
+		},
+		"pie": {
+			"escalera": 6
+		}
+	},
+	"caldero": {
+		"png": "res://assets/lpc/tiles/caldero.png",
+		"tamano": 32,
+		"piezas": {
+			"caldero": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"sillas": {
+		"png": "res://assets/lpc/tiles/sillas.png",
+		"tamano": 32,
+		"piezas": {
+			"silla": [
+				0,
+				0,
+				32,
+				32
+			],
+			"silla_lado": [
+				32,
+				0,
+				32,
+				32
+			],
+			"silla_atras": [
+				64,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"silla_atras": 7
+		}
+	},
+	"sillones": {
+		"png": "res://assets/lpc/tiles/sillones.png",
+		"tamano": 32,
+		"piezas": {
+			"sillon": [
+				0,
+				0,
+				32,
+				32
+			],
+			"sillon_verde": [
+				32,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"taburetes": {
+		"png": "res://assets/lpc/tiles/taburetes.png",
+		"tamano": 32,
+		"piezas": {
+			"taburete": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"cocina": {
+		"png": "res://assets/lpc/tiles/cocina.png",
+		"tamano": 32,
+		"piezas": {
+			"verduras": [
+				0,
+				0,
+				32,
+				32
+			],
+			"frascos": [
+				32,
+				0,
+				32,
+				32
+			],
+			"botellas": [
+				64,
+				0,
+				32,
+				32
+			],
+			"ollas": [
+				96,
+				0,
+				32,
+				32
+			],
+			"bolsa": [
+				128,
+				0,
+				32,
+				32
+			],
+			"bandeja": [
+				160,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"verduras": 9,
+			"frascos": 10,
+			"botellas": 8,
+			"ollas": 5,
+			"bolsa": 4,
+			"bandeja": 14
+		}
+	},
+	"platos": {
+		"png": "res://assets/lpc/tiles/platos.png",
+		"tamano": 32,
+		"piezas": {
+			"plato": [
+				0,
+				0,
+				32,
+				32
+			],
+			"cuenco": [
+				32,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"plato": 9,
+			"cuenco": 7
+		}
+	},
+	"camas": {
+		"png": "res://assets/lpc/tiles/camas.png",
+		"tamano": 32,
+		"piezas": {
+			"amarilla": [
+				0,
+				0,
+				64,
+				80
+			],
+			"roja": [
+				64,
+				0,
+				64,
+				80
+			],
+			"azul": [
+				128,
+				0,
+				64,
+				80
+			],
+			"verde": [
+				192,
+				0,
+				64,
+				80
+			],
+			"marron": [
+				0,
+				96,
+				64,
+				80
+			]
+		},
+		"pie": {}
+	},
+	"ventanas": {
+		"png": "res://assets/lpc/tiles/ventanas.png",
+		"tamano": 32,
+		"piezas": {
+			"oscura": [
+				0,
+				0,
+				32,
+				96
+			],
+			"dia": [
+				32,
+				0,
+				32,
+				96
+			],
+			"encendida": [
+				64,
+				0,
+				32,
+				96
+			]
+		},
+		"pie": {}
+	},
+	"herr_carpintero": {
+		"png": "res://assets/lpc/tiles/herr_carpintero.png",
+		"tamano": 32,
+		"piezas": {
+			"tablero": [
+				0,
+				0,
+				64,
+				32
+			],
+			"tablero_b": [
+				64,
+				0,
+				64,
+				32
+			],
+			"caja": [
+				128,
+				0,
+				64,
+				32
+			],
+			"sierra": [
+				192,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"tablero": 1,
+			"tablero_b": 1,
+			"caja": 1,
+			"sierra": 3
+		}
+	},
+	"papeles": {
+		"png": "res://assets/lpc/tiles/papeles.png",
+		"tamano": 32,
+		"piezas": {
+			"hoja": [
+				0,
+				0,
+				32,
+				32
+			],
+			"pila": [
+				32,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"hoja": 11,
+			"pila": 10
+		}
+	},
+	"aserrin": {
+		"png": "res://assets/lpc/tiles/aserrin.png",
+		"tamano": 32,
+		"piezas": {
+			"aserrin": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"atizador": {
+		"png": "res://assets/lpc/tiles/atizador.png",
+		"tamano": 32,
+		"piezas": {
+			"atizador": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"atizador": 3
+		}
+	},
+	"cajas_chicas": {
+		"png": "res://assets/lpc/tiles/cajas_chicas.png",
+		"tamano": 32,
+		"piezas": {
+			"libro": [
+				0,
+				0,
+				32,
+				32
+			],
+			"abierta": [
+				32,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"libro": 8,
+			"abierta": 6
+		}
+	},
+	"baldes": {
+		"png": "res://assets/lpc/tiles/baldes.png",
+		"tamano": 32,
+		"piezas": {
+			"balde": [
+				0,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"balde": 3
+		}
+	},
+	"espejo": {
+		"png": "res://assets/lpc/tiles/espejo.png",
+		"tamano": 32,
+		"piezas": {
+			"espejo": [
+				0,
+				0,
+				64,
+				64
+			]
+		},
+		"pie": {}
+	},
+	"hogares": {
+		"png": "res://assets/lpc/tiles/hogares.png",
+		"tamano": 32,
+		"piezas": {
+			"blanco": [
+				0,
+				0,
+				96,
+				80
+			],
+			"ladrillo": [
+				96,
+				0,
+				72,
+				72
+			],
+			"piedra": [
+				0,
+				96,
+				80,
+				80
+			]
+		},
+		"pie": {
+			"blanco": 8,
+			"ladrillo": 3,
+			"piedra": 4
+		}
+	},
+	"macetas_int": {
+		"png": "res://assets/lpc/tiles/macetas_int.png",
+		"tamano": 32,
+		"piezas": {
+			"helecho": [
+				0,
+				0,
+				32,
+				64
+			],
+			"flores": [
+				32,
+				0,
+				32,
+				64
+			],
+			"arbolito": [
+				64,
+				0,
+				32,
+				96
+			]
+		},
+		"pie": {
+			"helecho": 12,
+			"flores": 12,
+			"arbolito": 12
+		}
 	}
 }
