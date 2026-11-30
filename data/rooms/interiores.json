@@ -1,0 +1,355 @@
+{
+	"_comentario": "Interiores (game/world/interior.gd). Tamaño en tiles: pared de 3 filas arriba, piso, pared de abajo con la puerta al centro. Cada mueble se apoya en `en` (tiles; x al centro, y en su base): `hit` = choque [ancho, fondo] (sin hit no choca), `piso` = chato debajo de todo, `pared` = colgado en la pared, `encima` = piezas sobre él (dy en px). `usar` = algo para usar con el botón. NPCs: id de data/npcs.json, `frente` = cuánto más adelante se lo alcanza (detrás de un mostrador).",
+	"casa": {
+		"tamano": [
+			14,
+			10
+		],
+		"piso": {
+			"recorte": "piso_madera",
+			"piezas": [
+				"m0",
+				"m1",
+				"m2"
+			]
+		},
+		"pared": "#e6d7bd",
+		"ambiente": "#f2e2cc",
+		"muebles": [
+			{
+				"recorte": "alfombra",
+				"pieza": "alfombra",
+				"en": [
+					7,
+					6.6
+				],
+				"piso": true
+			},
+			{
+				"recorte": "cama",
+				"pieza": "manta",
+				"en": [
+					2.6,
+					5.7
+				],
+				"hit": [
+					60,
+					58
+				],
+				"encima": [
+					{
+						"pieza": "almohada",
+						"dy": -52
+					}
+				]
+			},
+			{
+				"recorte": "chimenea",
+				"pieza": "chimenea",
+				"en": [
+					7,
+					3.2
+				],
+				"hit": [
+					76,
+					10
+				],
+				"luz": {
+					"color": "#ff9a4a",
+					"energia": 0.9,
+					"escala": 1.6,
+					"dy": -20
+				}
+			},
+			{
+				"recorte": "mesa",
+				"pieza": "mesa",
+				"en": [
+					10.5,
+					6.2
+				],
+				"hit": [
+					92,
+					20
+				]
+			},
+			{
+				"recorte": "mesa",
+				"pieza": "banqueta",
+				"en": [
+					9.3,
+					7.3
+				],
+				"hit": [
+					20,
+					10
+				]
+			},
+			{
+				"recorte": "mesa",
+				"pieza": "banqueta",
+				"en": [
+					11.7,
+					7.3
+				],
+				"hit": [
+					20,
+					10
+				]
+			},
+			{
+				"recorte": "estante",
+				"pieza": "estante",
+				"en": [
+					11.4,
+					2.1
+				],
+				"pared": true
+			},
+			{
+				"recorte": "barriles",
+				"pieza": "barril",
+				"en": [
+					12.4,
+					4.4
+				],
+				"hit": [
+					22,
+					12
+				]
+			}
+		],
+		"usar": [
+			{
+				"verbo": "dormir",
+				"en": [
+					2.6,
+					6.3
+				]
+			}
+		]
+	},
+	"tienda": {
+		"tamano": [
+			14,
+			10
+		],
+		"piso": {
+			"recorte": "plaza",
+			"piezas": [
+				"base"
+			]
+		},
+		"pared": "#dfe6d6",
+		"ambiente": "#f0ead8",
+		"muebles": [
+			{
+				"recorte": "estante",
+				"pieza": "estante",
+				"en": [
+					3.4,
+					2.1
+				],
+				"pared": true
+			},
+			{
+				"recorte": "estante",
+				"pieza": "estante",
+				"en": [
+					10.6,
+					2.1
+				],
+				"pared": true
+			},
+			{
+				"recorte": "mostrador",
+				"pieza": "mostrador",
+				"en": [
+					7,
+					5.4
+				],
+				"hit": [
+					126,
+					22
+				],
+				"pociones": 3
+			},
+			{
+				"recorte": "barriles",
+				"pieza": "barril",
+				"en": [
+					1.6,
+					4.3
+				],
+				"hit": [
+					22,
+					12
+				]
+			},
+			{
+				"recorte": "barriles",
+				"pieza": "barril_b",
+				"en": [
+					12.4,
+					4.3
+				],
+				"hit": [
+					22,
+					12
+				]
+			},
+			{
+				"recorte": "cajas",
+				"pieza": "caja_a",
+				"en": [
+					1.7,
+					8.6
+				],
+				"hit": [
+					28,
+					18
+				]
+			},
+			{
+				"recorte": "cajas",
+				"pieza": "caja_b",
+				"en": [
+					12.3,
+					8.6
+				],
+				"hit": [
+					28,
+					18
+				]
+			}
+		],
+		"npcs": [
+			{
+				"id": "tendera",
+				"en": [
+					7,
+					4.4
+				],
+				"frente": 46
+			}
+		]
+	},
+	"herreria": {
+		"tamano": [
+			14,
+			10
+		],
+		"piso": {
+			"recorte": "terreno",
+			"piezas": [
+				"d0",
+				"d1",
+				"d2",
+				"d3",
+				"d4",
+				"d5"
+			]
+		},
+		"pared": "#b9aea3",
+		"ambiente": "#e8d4c4",
+		"muebles": [
+			{
+				"recorte": "fragua",
+				"pieza": "hogar",
+				"en": [
+					9.5,
+					4.6
+				],
+				"hit": [
+					118,
+					34
+				],
+				"luz": {
+					"color": "#ff7a2a",
+					"energia": 1.3,
+					"escala": 2.2,
+					"dy": -40
+				}
+			},
+			{
+				"recorte": "fragua",
+				"pieza": "campana",
+				"en": [
+					9.5,
+					2
+				],
+				"z": 1
+			},
+			{
+				"recorte": "yunque_lpc",
+				"pieza": "yunque",
+				"en": [
+					6.2,
+					6.6
+				],
+				"hit": [
+					46,
+					12
+				]
+			},
+			{
+				"recorte": "mesa_herrero",
+				"pieza": "mesa",
+				"en": [
+					2.2,
+					4.3
+				],
+				"hit": [
+					60,
+					16
+				]
+			},
+			{
+				"recorte": "barriles",
+				"pieza": "barril",
+				"en": [
+					12.4,
+					8.5
+				],
+				"hit": [
+					22,
+					12
+				]
+			},
+			{
+				"recorte": "cajas",
+				"pieza": "caja_a",
+				"en": [
+					1.7,
+					8.6
+				],
+				"hit": [
+					28,
+					18
+				]
+			},
+			{
+				"recorte": "barriles",
+				"pieza": "barril_b",
+				"en": [
+					12.4,
+					5.6
+				],
+				"hit": [
+					22,
+					12
+				]
+			}
+		],
+		"npcs": [
+			{
+				"id": "herrero",
+				"en": [
+					4.8,
+					6.6
+				],
+				"frente": 0
+			}
+		]
+	}
+}

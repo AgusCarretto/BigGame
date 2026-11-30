@@ -1864,6 +1864,14 @@
 		"fuentes": "https://opengameart.org/content/lpc-bat-combinedextended"
 	},
 	{
+		"archivo": "assets/lpc/tiles/alfombra.png",
+		"pieza": "lpcr_objects_furniture_rugs_swirling_vine_rug",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Swirling Vine\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Rugs/Swirling%20Vine%20Rug.png"
+	},
+	{
 		"archivo": "assets/lpc/tiles/antorcha.png",
 		"pieza": "lpcr_objects_wall_items_lighting_wall",
 		"licencia": "OGA-BY 3.0",
@@ -1912,6 +1920,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Crate.png"
 	},
 	{
+		"archivo": "assets/lpc/tiles/cama.png",
+		"pieza": "lpcr_objects_furniture_beds_beds_single_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Single Beds A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Beds/Beds,%20Single%20%20A.png https://opengameart.org/content/lpc-upholstery"
+	},
+	{
 		"archivo": "assets/lpc/tiles/casa_grande.png",
 		"pieza": "lpcr_structure_structures_brick_house_a",
 		"licencia": "OGA-BY 3.0",
@@ -1944,12 +1960,28 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Fences/Plain%20Fence%20A.png"
 	},
 	{
+		"archivo": "assets/lpc/tiles/chimenea.png",
+		"pieza": "lpcr_objects_furniture_fireplace",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Fireplace, Cast Iron\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Fireplace.png https://opengameart.org/content/lpc-modified-base-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/columna.png",
 		"pieza": "lpcr_structure_pillars_stone_pillar_a",
 		"licencia": "OGA-BY 3.0",
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Stone Pillar A\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Pillars/Stone%20Pillar%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/estante.png",
+		"pieza": "lpcr_objects_furniture_shelf",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Shelf\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Shelf.png"
 	},
 	{
 		"archivo": "assets/lpc/tiles/fachada_casa.png",
@@ -1984,6 +2016,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Lighting,%20Outdoors.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/fragua.png",
+		"pieza": "lpcr_objects_furniture_smithing_forge_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Forge\"), commit f07f7f5",
+		"autores": "BlueCarrot16, Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Forge%20A.png https://opengameart.org/content/lpc-blacksmith"
+	},
+	{
 		"archivo": "assets/lpc/tiles/fuente.png",
 		"pieza": "lpcr_structure_misc_fountain_a",
 		"licencia": "OGA-BY 3.0",
@@ -2000,6 +2040,30 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Skeletons%20A.png https://opengameart.org/content/lpc-dungeon-elements"
 	},
 	{
+		"archivo": "assets/lpc/tiles/mesa_herrero.png",
+		"pieza": "lpcr_objects_furniture_smithing_workbench_smith",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Workbench, Smith\"), commit f07f7f5",
+		"autores": "BlueCarrot16",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Workbench,%20Smith.png https://opengameart.org/content/lpc-blacksmith"
+	},
+	{
+		"archivo": "assets/lpc/tiles/mesa.png",
+		"pieza": "lpcr_objects_furniture_table_rough_wood",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Tables, Card\"), commit f07f7f5",
+		"autores": "Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Table,%20Rough%20Wood.png"
+	},
+	{
+		"archivo": "assets/lpc/tiles/mostrador.png",
+		"pieza": "lpcr_objects_furniture_countertop",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Countertop\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Countertop.png https://opengameart.org/content/lpc-modified-base-tiles"
+	},
+	{
 		"archivo": "assets/lpc/tiles/pared.png",
 		"pieza": "lpcr_structure_walls_jagged_stone_walls",
 		"licencia": "OGA-BY 3.0",
@@ -2014,6 +2078,14 @@
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Terrain (all seasons)\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/terrain_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/piso_madera.png",
+		"pieza": "lpcr_structure_floor_wood_floor_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Wood Floor A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Wood%20Floor%20A.png https://opengameart.org/content/lpc-modified-base-tiles"
 	},
 	{
 		"archivo": "assets/lpc/tiles/piso.png",
@@ -2094,6 +2166,22 @@
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Stone Windows A\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Windows/Stone%20Windows%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
+	},
+	{
+		"archivo": "assets/lpc/tiles/yunque_lpc.png",
+		"pieza": "lpcr_objects_furniture_smithing_anvils",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Anvil\"), commit f07f7f5",
+		"autores": "BlueCarrot16",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Anvils.png https://opengameart.org/content/lpc-blacksmith"
+	},
+	{
+		"archivo": "assets/lpc/tiles/zocalo.png",
+		"pieza": "lpcr_structure_walls_half_wall_paneling_a",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Half-Wall Paneling A\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Half-Wall%20Paneling%20A.png https://opengameart.org/content/lpc-interior-castle-tiles"
 	},
 	{
 		"archivo": "assets/propio/ala.png",

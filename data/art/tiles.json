@@ -991,5 +991,198 @@
 			]
 		},
 		"pie": {}
+	},
+	"piso_madera": {
+		"png": "res://assets/lpc/tiles/piso_madera.png",
+		"tamano": 32,
+		"piezas": {
+			"m0": [
+				0,
+				0,
+				32,
+				32
+			],
+			"m1": [
+				32,
+				0,
+				32,
+				32
+			],
+			"m2": [
+				64,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"zocalo": {
+		"png": "res://assets/lpc/tiles/zocalo.png",
+		"tamano": 32,
+		"piezas": {
+			"izq": [
+				0,
+				0,
+				32,
+				32
+			],
+			"med": [
+				32,
+				0,
+				32,
+				32
+			],
+			"der": [
+				64,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"cama": {
+		"png": "res://assets/lpc/tiles/cama.png",
+		"tamano": 32,
+		"piezas": {
+			"almohada": [
+				0,
+				0,
+				64,
+				24
+			],
+			"manta": [
+				64,
+				0,
+				64,
+				64
+			]
+		},
+		"pie": {
+			"almohada": 3
+		}
+	},
+	"chimenea": {
+		"png": "res://assets/lpc/tiles/chimenea.png",
+		"tamano": 32,
+		"piezas": {
+			"chimenea": [
+				0,
+				0,
+				80,
+				76
+			]
+		},
+		"pie": {
+			"chimenea": 3
+		}
+	},
+	"mesa": {
+		"png": "res://assets/lpc/tiles/mesa.png",
+		"tamano": 32,
+		"piezas": {
+			"mesa": [
+				0,
+				0,
+				96,
+				48
+			],
+			"banqueta": [
+				96,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
+	"mostrador": {
+		"png": "res://assets/lpc/tiles/mostrador.png",
+		"tamano": 32,
+		"piezas": {
+			"mostrador": [
+				0,
+				0,
+				128,
+				44
+			]
+		},
+		"pie": {}
+	},
+	"estante": {
+		"png": "res://assets/lpc/tiles/estante.png",
+		"tamano": 32,
+		"piezas": {
+			"estante": [
+				0,
+				0,
+				96,
+				32
+			]
+		},
+		"pie": {
+			"estante": 1
+		}
+	},
+	"alfombra": {
+		"png": "res://assets/lpc/tiles/alfombra.png",
+		"tamano": 32,
+		"piezas": {
+			"alfombra": [
+				0,
+				0,
+				160,
+				64
+			]
+		},
+		"pie": {}
+	},
+	"fragua": {
+		"png": "res://assets/lpc/tiles/fragua.png",
+		"tamano": 32,
+		"piezas": {
+			"campana": [
+				0,
+				0,
+				128,
+				96
+			],
+			"hogar": [
+				128,
+				0,
+				128,
+				128
+			]
+		},
+		"pie": {}
+	},
+	"yunque_lpc": {
+		"png": "res://assets/lpc/tiles/yunque_lpc.png",
+		"tamano": 32,
+		"piezas": {
+			"yunque": [
+				0,
+				0,
+				56,
+				32
+			]
+		},
+		"pie": {
+			"yunque": 2
+		}
+	},
+	"mesa_herrero": {
+		"png": "res://assets/lpc/tiles/mesa_herrero.png",
+		"tamano": 32,
+		"piezas": {
+			"mesa": [
+				0,
+				0,
+				64,
+				64
+			]
+		},
+		"pie": {}
 	}
 }

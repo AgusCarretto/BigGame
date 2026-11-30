@@ -123,6 +123,16 @@
 				1.35
 			],
 			"volume_db": -9
+		},
+		"door": {
+			"files": [
+				"res://assets/audio/open_001.ogg"
+			],
+			"pitch": [
+				0.75,
+				0.8
+			],
+			"volume_db": -7
 		}
 	},
 	"music": {

@@ -50,6 +50,11 @@ var creation: CreationPanel
 var interaction: Interaction
 var dialog: DialogBox
 var _npcs: Dictionary = {}
+## La casa por la que se entró (letra del plano de la aldea): al salir, el jugador queda frente a su puerta.
+var _door_back: String = ""
+var _traveling: bool = false
+## Vida que se conserva al entrar y salir de las casas (la cama es la que cura).
+var _carry_hp: int = 0
 
 @onready var hud: Hud = $Hud
 @onready var controls: TouchControls = $TouchControls
@@ -144,6 +149,19 @@ func talk(id: String) -> void:
 	dialog.open(tr(npc["nombre"]), str(npc["personaje"]), hello, options)
 
 
+## Ir a otro lugar con fundido: la pantalla se oscurece, se arma el lugar y se aclara.
+func travel(id: String) -> void:
+	if _traveling:
+		return
+	_traveling = true
+	_carry_hp = player.get_health().hp if is_instance_valid(player) else 0
+	get_tree().paused = true
+	_sfx("door")
+	await toast.darken(0.22)
+	_traveling = false
+	go_to(id)
+
+
 func floors() -> int:
 	return int(Progress.econ()["pisos"])
 
@@ -163,7 +181,7 @@ func go_to(id: String) -> void:
 	toast.reveal()
 	if bool(_room_cfg.get("jefe", false)):
 		toast.show_text(tr("BOSS_WARNING"), Color(1.0, 0.55, 0.5))
-	_music("aldea" if _room_cfg.get("tipo", "") == "aldea" else "mazmorra")
+	_music("mazmorra" if Progress.floor_number > 0 else "aldea")
 	place_changed.emit(id)
 
 
@@ -189,7 +207,14 @@ func panel_visible() -> bool:
 func _build() -> void:
 	_ended = false
 	Engine.time_scale = 1.0
-	if _room_cfg.get("tipo", "") == "aldea":
+	if _room_cfg.get("tipo", "") == "interior":
+		var inside := Interior.new()
+		inside.place = _room_cfg["interior"]
+		room = inside
+		inside.rest_requested.connect(_rest)
+		inside.talk_requested.connect(talk)
+		inside.exit_requested.connect(func() -> void: travel("aldea"))
+	elif _room_cfg.get("tipo", "") == "aldea":
 		var v := Village.new()
 		v.layout_path = _room_cfg["plano"]
 		v.recipe_path = _room_cfg["receta"]
@@ -200,6 +225,9 @@ func _build() -> void:
 		v.elder_requested.connect(talk.bind("anciano"))
 		v.smith_requested.connect(talk.bind("herrero"))
 		v.talk_requested.connect(talk)
+		v.enter_requested.connect(func(place: String, letter: String) -> void:
+			_door_back = letter
+			travel(place))
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]
@@ -210,7 +238,15 @@ func _build() -> void:
 	player = PLAYER_SCENE.instantiate()
 	room.add_child(player)
 	player.global_position = room.player_spawn()
+	if room is Village and _door_back != "":
+		# Saliendo de una casa: frente a su puerta.
+		player.global_position = (room as Village).door_front(_door_back)
+		player.get_visual().facing = CharacterVisual.DOWN
+		_door_back = ""
 	player.reset_physics_interpolation()
+	if _carry_hp > 0 and Progress.floor_number == 0:
+		player.get_health().set_hp(_carry_hp)
+	_carry_hp = 0
 	if run_hp > 0 and Progress.floor_number > 0:
 		player.get_health().set_hp(run_hp)
 	camera = GameCamera.new()
@@ -386,11 +422,13 @@ func _on_entrance() -> void:
 	])
 
 
+## Dormir en la cama: fundido a negro, vida llena y se guarda.
 func _rest() -> void:
-	if player.get_health().is_full():
-		return
+	get_tree().paused = true
+	await toast.darken(0.35)
 	player.get_health().setup(player.get_health().max_hp)
-	fx.heal_number(player, player.get_health().max_hp)
+	get_tree().paused = false
+	toast.reveal()
 	_sfx("potion")
 	toast.show_text(tr("RESTED"))
 	_save()
@@ -585,7 +623,7 @@ func _refresh_hud() -> void:
 	hud.set_hero_name(Progress.hero_name())
 	inventory.update_badge()
 	hud.set_gold(Progress.banked, Progress.run_gold)
-	hud.set_place(tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)
+	hud.set_place(tr(str(_room_cfg["nombre"])) if _room_cfg.has("nombre") else tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)
 
 
 func _save() -> void:

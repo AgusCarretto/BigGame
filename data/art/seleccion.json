@@ -1063,6 +1063,190 @@
 					80
 				]
 			}
+		},
+		{
+			"id": "piso_madera",
+			"archivo": "revised/Structure/Floor/Wood Floor A.png",
+			"pieza": "lpcr_structure_floor_wood_floor_a",
+			"tamano": 32,
+			"piezas": {
+				"m0": [
+					32,
+					0
+				],
+				"m1": [
+					32,
+					32
+				],
+				"m2": [
+					32,
+					64
+				]
+			}
+		},
+		{
+			"id": "zocalo",
+			"archivo": "revised/Structure/Walls/Half-Wall Paneling A.png",
+			"pieza": "lpcr_structure_walls_half_wall_paneling_a",
+			"tamano": 32,
+			"piezas": {
+				"izq": [
+					0,
+					0
+				],
+				"med": [
+					32,
+					0
+				],
+				"der": [
+					64,
+					0
+				]
+			}
+		},
+		{
+			"id": "cama",
+			"archivo": "revised/Objects/Furniture/Beds/Beds, Single  A.png",
+			"pieza": "lpcr_objects_furniture_beds_beds_single_a",
+			"tamano": 32,
+			"piezas": {
+				"almohada": [
+					0,
+					16,
+					64,
+					24
+				],
+				"manta": [
+					0,
+					64,
+					64,
+					64
+				]
+			}
+		},
+		{
+			"id": "chimenea",
+			"archivo": "revised/Objects/Furniture/Fireplace.png",
+			"pieza": "lpcr_objects_furniture_fireplace",
+			"tamano": 32,
+			"piezas": {
+				"chimenea": [
+					104,
+					12,
+					80,
+					76
+				]
+			}
+		},
+		{
+			"id": "mesa",
+			"archivo": "revised/Objects/Furniture/Table, Rough Wood.png",
+			"pieza": "lpcr_objects_furniture_table_rough_wood",
+			"tamano": 32,
+			"piezas": {
+				"mesa": [
+					0,
+					16,
+					96,
+					48
+				],
+				"banqueta": [
+					96,
+					32,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "mostrador",
+			"archivo": "revised/Objects/Furniture/Countertop.png",
+			"pieza": "lpcr_objects_furniture_countertop",
+			"tamano": 32,
+			"piezas": {
+				"mostrador": [
+					64,
+					140,
+					128,
+					44
+				]
+			}
+		},
+		{
+			"id": "estante",
+			"archivo": "revised/Objects/Furniture/Shelf.png",
+			"pieza": "lpcr_objects_furniture_shelf",
+			"tamano": 32,
+			"piezas": {
+				"estante": [
+					0,
+					0,
+					96,
+					32
+				]
+			}
+		},
+		{
+			"id": "alfombra",
+			"archivo": "revised/Objects/Furniture/Rugs/Swirling Vine Rug.png",
+			"pieza": "lpcr_objects_furniture_rugs_swirling_vine_rug",
+			"tamano": 32,
+			"piezas": {
+				"alfombra": [
+					0,
+					64,
+					160,
+					64
+				]
+			}
+		},
+		{
+			"id": "fragua",
+			"archivo": "revised/Objects/Furniture/Smithing/Forge A.png",
+			"pieza": "lpcr_objects_furniture_smithing_forge_a",
+			"tamano": 32,
+			"piezas": {
+				"campana": [
+					0,
+					0,
+					128,
+					96
+				],
+				"hogar": [
+					256,
+					128,
+					128,
+					128
+				]
+			}
+		},
+		{
+			"id": "yunque_lpc",
+			"archivo": "revised/Objects/Furniture/Smithing/Anvils.png",
+			"pieza": "lpcr_objects_furniture_smithing_anvils",
+			"tamano": 32,
+			"piezas": {
+				"yunque": [
+					72,
+					0,
+					56,
+					32
+				]
+			}
+		},
+		{
+			"id": "mesa_herrero",
+			"archivo": "revised/Objects/Furniture/Smithing/Workbench, Smith.png",
+			"pieza": "lpcr_objects_furniture_smithing_workbench_smith",
+			"tamano": 32,
+			"piezas": {
+				"mesa": [
+					64,
+					0,
+					64,
+					64
+				]
+			}
 		}
 	],
 	"propios": [

@@ -83,3 +83,18 @@ La tanda de arreglos después de probar la 0.3.5 en el celular, antes de sumar c
 32. **Delantal de Rosa:** su capa de delantal no tenía la animación de estar quieta y desaparecía (también en el retrato). `CharacterVisual` ahora usa el primer cuadro de caminar, que es la pose de pie, para las capas a las que les falta.
 33. **Carteles:** uno por lugar, sobre la casa ("Casa: descansar", "Herrería", "Pociones"), y sacados de encima de Rosa y Bruno.
 34. **Piezas nuevas de ElizaWy:** bajé 59 archivos más (casas, cercas, puentes, muebles y herrería para los interiores) con su `Credits.txt`; todos son OGA-BY 3.0. Cuatro tenían otro nombre en el `Credits.txt` y los revisé a mano (`revised.js`). Están en el manifiesto de `bajar_fuentes.ps1`.
+
+## Hito 4: interiores (0.4.3)
+
+35. **Tres interiores** de 14×10 tiles, sobre fondo oscuro. Los tres tienen pared de atrás de revoque con moldura y zócalo de madera, paredes de los costados y la puerta abajo al centro con un felpudo iluminado:
+    - **Casa:** piso de madera, cama, chimenea de ladrillo con fuego que titila, alfombra, mesa con dos banquetas, estante y barril.
+    - **Tienda ("La tienda de Rosa"):** piso de baldosas, dos estantes, el mostrador con tres pociones arriba, barriles y cajas; Rosa detrás del mostrador.
+    - **Herrería:** piso de tierra, la fragua encendida con su campana y luz naranja que titila, el banco de herramientas, el yunque, barriles y una caja; Bruno junto al yunque.
+
+    Todo es de LPC Revised (OGA-BY). Se arman desde `data/rooms/interiores.json`.
+36. **Entrar y salir:** con el botón ("Entrar" en la puerta de cada casa, "Salir" en la puerta de adentro), con un fundido a negro de 0,22 s y el aclarado de siempre al llegar. Al salir, el jugador queda frente a la misma puerta, mirando hacia abajo. El cartel de llegada dice "Casa", "La tienda de Rosa" o "Herrería".
+37. **Rosa y Bruno** se mudaron adentro: la plaza quedó con sus cajones y barriles, y Don Elías sigue ahí. A Rosa se le habla desde adelante del mostrador: el punto para usarla está 46 px más adelante que ella y su globito sigue sobre su cabeza.
+38. **Dormir:** en la cama ("Dormir"), con un fundido a negro más largo; cura toda la vida y guarda la partida.
+39. **La vida se conserva** al entrar y salir de las casas. Antes, cambiar de lugar en la aldea rearmaba al jugador con la vida llena y la cama no servía de nada.
+40. **Recortes que corregí:** el yunque traía dos yunques juntos (uso el grande de perfil) y el fuelle quedaba cortado (lo saqué).
+41. **Tests:** `interior_test` (fundido, cartel, NPC o cama y salida frente a la puerta). `cycle_test` entra a la tienda, la herrería y la casa, y duerme en la cama. `interaction_test` usa a Don Elías y a Doña Inés, que siguen en la plaza.

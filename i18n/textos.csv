@@ -138,3 +138,8 @@ SAY_ALDEANA_3,"The stream is colder than usual.",El arroyo está más frío que 
 SAY_ALDEANO_1,"Old Elías knows more than he lets on.",Don Elías sabe más de lo que cuenta.
 SAY_ALDEANO_2,"Someone else going down there… I hope they come back.",Otra vez alguien bajando… ojalá que vuelva.
 SAY_ALDEANO_3,"Bats at night, slimes by day. Lovely place.","Murciélagos de noche, babas de día. Lindo lugar."
+VERB_REST,Sleep,Dormir
+VERB_EXIT,Go out,Salir
+PLACE_HOME,Home,Casa
+PLACE_SHOP,Rosa's shop,La tienda de Rosa
+PLACE_SMITHY,Smithy,Herrería

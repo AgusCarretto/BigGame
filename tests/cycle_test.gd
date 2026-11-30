@@ -70,6 +70,7 @@ func _initialize() -> void:
 	_section("tienda")
 	var potions: int = Progress.potions
 	var banked: int = Progress.banked
+	await _enter(main.room.get_node("ShopDoor"), "tienda")
 	var rosa: Interactable = main.room.find_child("Talk_tendera", true, false)
 	await _walk_to(rosa.global_position + Vector2(0, 12))
 	_check(not main.shop.is_open() and not main.dialog.is_open(), "pasar cerca de la tendera no abre nada")
@@ -87,6 +88,7 @@ func _initialize() -> void:
 		_check_eq(main.player.potions, Progress.potions, "el jugador la lleva")
 	main.shop.close()
 	_check(not paused, "al cerrar sigue el juego")
+	await _enter(main.room.get_node("ExitDoor"), "aldea")
 
 	_section("anciano")
 	var mats: int = 0
@@ -107,6 +109,7 @@ func _initialize() -> void:
 	main.choice.close()
 
 	_section("herrero")
+	await _enter(main.room.get_node("SmithDoor"), "herreria")
 	await _use(main.room.find_child("Talk_herrero", true, false))
 	_check(main.dialog.is_open(), "el herrero saluda")
 	main.dialog.press(0)
@@ -119,13 +122,18 @@ func _initialize() -> void:
 	_check_eq(int(Progress.equipped_item("arma")["nivel"]), 1, "mejora la espada")
 	_check(main.player.get_visual().glow_of("weapon") > 0.0, "y la espada brilla")
 	main.choice.close()
+	await _enter(main.room.get_node("ExitDoor"), "aldea")
 
 	_section("descansar")
 	main.player.get_health().apply_damage(40, Vector2.ZERO)
 	await _walk_to(main.room.get_node("HomeDoor").global_position)
-	_check(not main.player.get_health().is_full(), "pasar por la puerta no hace nada")
-	await _use(main.room.get_node("HomeDoor"))
-	_check(main.player.get_health().is_full(), "la casa cura toda la vida")
+	_check_eq(main.room_id, "aldea", "pasar por la puerta no entra")
+	await _enter(main.room.get_node("HomeDoor"), "casa")
+	_check(not main.player.get_health().is_full(), "entrar no cura")
+	await _use(main.room.get_node("Bed"))
+	await _real(0.6)
+	_check(main.player.get_health().is_full(), "dormir en la cama cura toda la vida")
+	await _enter(main.room.get_node("ExitDoor"), "aldea")
 
 	_section("morir")
 	await _use(main.room.get_node("DungeonEntrance"))
@@ -179,6 +187,13 @@ func _use(it: Interactable) -> void:
 		e.pressed = pressed
 		Input.parse_input_event(e)
 		await _real(0.12)
+
+
+## Usa una puerta y espera el fundido hasta estar en el lugar nuevo.
+func _enter(door: Interactable, to: String) -> void:
+	await _use(door)
+	await _real(0.5)
+	_check_eq(main.room_id, to, "la puerta lleva a %s" % to)
 
 
 func _collect_coins() -> void:

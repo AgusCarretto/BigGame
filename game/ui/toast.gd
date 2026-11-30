@@ -57,6 +57,13 @@ func current_text() -> String:
 	return _label.text if _label.modulate.a > 0.0 else ""
 
 
+## Oscurece la pantalla en `seconds` (antes de cambiar de lugar o al dormir). Se espera con await.
+func darken(seconds: float) -> void:
+	var t := create_tween().set_ignore_time_scale()
+	t.tween_property(_fade, "modulate:a", 1.0, seconds)
+	await t.finished
+
+
 ## Pantalla negra que se aclara (al llegar a un lugar nuevo).
 func reveal() -> void:
 	_fade.modulate.a = 1.0

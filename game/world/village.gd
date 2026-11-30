@@ -17,6 +17,8 @@ signal descend_requested
 signal elder_requested
 signal smith_requested
 signal talk_requested(id: String)
+## Entrar a un interior por la puerta de una casa (`letter`: la letra de la casa en el plano).
+signal enter_requested(place: String, letter: String)
 
 const TILES_PATH: String = "res://data/art/tiles.json"
 const NPCS_PATH: String = "res://data/npcs.json"
@@ -47,6 +49,7 @@ var _shadows: Array = [] # polígonos de sombra en el piso
 var _signs: Array[Label] = []
 var _flicker: Array = [] # [luz, energía base]
 var _floor_deco: Node2D
+var _doors: Dictionary = {} # letra de la casa -> pie de la puerta
 var _t: float = 0.0
 
 
@@ -122,6 +125,11 @@ func exits() -> Dictionary:
 
 func vignette() -> Dictionary:
 	return recipe.get("vineta", {})
+
+
+## Frente a la puerta de una casa (donde queda el jugador al salir de adentro).
+func door_front(letter: String) -> Vector2:
+	return (_doors.get(letter, _spawn) as Vector2) + Vector2(0, 14)
 
 
 ## Qué piso tiene una celda ("pasto", "tierra", "plaza" o "agua").
@@ -426,18 +434,19 @@ func _house(door: Vector2i, letter: String) -> void:
 		_shadows.append(PackedVector2Array([Vector2(origin.x + hx0 + 4, y), Vector2(origin.x + hx1 + 6, y), Vector2(origin.x + hx1 + 6, y + 7), Vector2(origin.x + hx0 + 10, y + 7)]))
 	if cfg.has("cartel"):
 		_sign(door_world - Vector2(0, 84), cfg["cartel"])
-	match str(cfg.get("uso", "")):
-		"casa":
-			var it := Interactable.new()
-			it.name = "HomeDoor"
-			it.verb = Interactable.Verb.ENTER
-			it.reach = 30.0
-			it.position = door_world - Vector2(0, 6)
-			it.bubble_offset = Vector2(0, -62)
-			it.used.connect(func() -> void: rest_requested.emit())
-			add_child(it)
-		"herreria":
-			_forge(door_world, origin, m, flip, w)
+	_doors[letter] = door_world
+	var place: String = str(cfg.get("uso", ""))
+	if place != "":
+		var it := Interactable.new()
+		it.name = {"casa": "HomeDoor", "tienda": "ShopDoor", "herreria": "SmithDoor"}.get(place, "Door")
+		it.verb = Interactable.Verb.ENTER
+		it.reach = 30.0
+		it.position = door_world - Vector2(0, 6)
+		it.bubble_offset = Vector2(0, -62)
+		it.used.connect(func() -> void: enter_requested.emit(place, letter))
+		add_child(it)
+	if place == "herreria":
+		_forge(door_world, origin, m, flip, w)
 
 
 ## La herrería: luz de fragua que titila saliendo por la puerta y humo de la chimenea.

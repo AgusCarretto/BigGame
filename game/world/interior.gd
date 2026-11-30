@@ -1,0 +1,326 @@
+class_name Interior
+extends Node2D
+## Un interior de la aldea (la casa, la tienda, la herrería), armado desde data/rooms/interiores.json:
+## - pared de atrás de 3 filas (revoque con moldura y zócalo de madera), paredes de los costados y la de abajo con
+##   la puerta al centro, piso de tiles, fondo oscuro alrededor;
+## - muebles apoyados en su base, con su sombra, su colisión y luces que titilan (chimenea, fragua);
+## - el NPC del lugar (la tendera detrás del mostrador, el herrero junto al yunque) y lo que se usa (la cama).
+## Se sale por la puerta con el botón de acción ("Salir"). Misma forma de uso que Room y Village para Main.
+
+signal rest_requested
+signal exit_requested
+signal talk_requested(id: String)
+
+const DATA_PATH: String = "res://data/rooms/interiores.json"
+const TILES_PATH: String = "res://data/art/tiles.json"
+const WALL_LAYER: int = 1
+const POTION_TEX: Texture2D = preload("res://assets/propio/pocion.png")
+const WALL_ROWS: int = 3
+const DARK: Color = Color(0.07, 0.05, 0.08)
+
+var place: String = "casa"
+var cfg: Dictionary
+var _tile: int = 32
+var _size: Vector2i
+var _atlas: Dictionary
+var _textures: Dictionary = {}
+var _rng := RandomNumberGenerator.new()
+var _flicker: Array = []
+var _t: float = 0.0
+
+
+func _ready() -> void:
+	y_sort_enabled = true
+	cfg = (JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH)) as Dictionary)[place]
+	_atlas = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
+	_size = Vector2i(int(cfg["tamano"][0]), int(cfg["tamano"][1]))
+	_rng.seed = hash(place)
+	_build_backdrop()
+	_build_floor()
+	_build_walls()
+	for m: Dictionary in cfg.get("muebles", []):
+		_furniture(m)
+	for n: Dictionary in cfg.get("npcs", []):
+		_npc(n)
+	for u: Dictionary in cfg.get("usar", []):
+		var it := Interactable.new()
+		it.name = "Bed"
+		it.verb = Interactable.Verb.REST
+		it.reach = 34.0
+		it.position = _at(u["en"])
+		it.bubble_offset = Vector2(0, -56)
+		it.used.connect(func() -> void: rest_requested.emit())
+		add_child(it)
+	var door := Interactable.new()
+	door.name = "ExitDoor"
+	door.verb = Interactable.Verb.EXIT
+	door.reach = 34.0
+	door.position = door_spot() + Vector2(0, 10)
+	door.bubble_offset = Vector2(0, -40)
+	door.used.connect(func() -> void: exit_requested.emit())
+	add_child(door)
+	var ambient := CanvasModulate.new()
+	ambient.color = Color(cfg.get("ambiente", "#ffffff"))
+	add_child(ambient)
+
+
+func bounds() -> Rect2:
+	return Rect2(Vector2.ZERO, Vector2(_size * _tile))
+
+
+func floor_bounds() -> Rect2:
+	return bounds()
+
+
+## Donde aparece el jugador al entrar: adentro, frente a la puerta.
+func player_spawn() -> Vector2:
+	return door_spot() - Vector2(0, 26)
+
+
+## El centro de la puerta, en la pared de abajo.
+func door_spot() -> Vector2:
+	return Vector2(_size.x * _tile / 2.0, (_size.y - 1) * _tile + 6)
+
+
+func spawns() -> Dictionary:
+	return {}
+
+
+func enemy_spawns() -> Array[Vector2]:
+	return []
+
+
+func exits() -> Dictionary:
+	return {}
+
+
+func vignette() -> Dictionary:
+	return {"fuerza": 0.3, "suavidad": 0.6}
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	for f: Array in _flicker:
+		(f[0] as PointLight2D).energy = float(f[1]) * (0.85 + 0.1 * sin(_t * 9.0) + 0.05 * sin(_t * 21.0 + 0.7))
+
+
+func _at(v: Array) -> Vector2:
+	return Vector2(float(v[0]), float(v[1])) * _tile
+
+
+func _texture(recorte: String) -> Texture2D:
+	if not _textures.has(recorte):
+		_textures[recorte] = load(_atlas[recorte]["png"])
+	return _textures[recorte]
+
+
+func _sprite(recorte: String, pieza: String) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = _texture(recorte)
+	s.region_enabled = true
+	var p: Array = _atlas[recorte]["piezas"][pieza]
+	s.region_rect = Rect2(p[0], p[1], p[2], p[3])
+	s.centered = false
+	return s
+
+
+## Apoyado: la base del dibujo (sin el aire de abajo del recorte) queda en el origen, centrado en x.
+func _standing(recorte: String, pieza: String) -> Sprite2D:
+	var s := _sprite(recorte, pieza)
+	var pie: int = int((_atlas[recorte].get("pie", {}) as Dictionary).get(pieza, 0))
+	s.position = Vector2(-s.region_rect.size.x / 2.0, -s.region_rect.size.y + pie)
+	return s
+
+
+# --- Fondo, piso y paredes ---
+
+func _build_backdrop() -> void:
+	var bg := Node2D.new()
+	bg.z_index = -30
+	var r := Rect2(-800, -500, _size.x * _tile + 1600, _size.y * _tile + 1000)
+	bg.draw.connect(func() -> void: bg.draw_rect(r, DARK))
+	add_child(bg)
+
+
+func _build_floor() -> void:
+	var f: Dictionary = cfg["piso"]
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(_tile, _tile)
+	var src := TileSetAtlasSource.new()
+	src.texture = _texture(f["recorte"])
+	src.texture_region_size = Vector2i(_tile, _tile)
+	for n: String in f["piezas"]:
+		var p: Array = _atlas[f["recorte"]]["piezas"][n]
+		var c := Vector2i(int(p[0]) / _tile, int(p[1]) / _tile)
+		if not src.has_tile(c):
+			src.create_tile(c)
+	var id: int = ts.add_source(src)
+	var layer := TileMapLayer.new()
+	layer.name = "Floor"
+	layer.tile_set = ts
+	layer.z_index = -20
+	add_child(layer)
+	for y: int in range(WALL_ROWS, _size.y):
+		for x: int in range(1, _size.x - 1):
+			var p: Array = _atlas[f["recorte"]]["piezas"][f["piezas"][_rng.randi() % f["piezas"].size()]]
+			layer.set_cell(Vector2i(x, y), id, Vector2i(int(p[0]) / _tile, int(p[1]) / _tile))
+
+
+## Pared de atrás (revoque con moldura arriba, zócalo de madera abajo y una sombra al pie), paredes de los costados
+## y la de abajo (con el hueco de la puerta), todas con colisión.
+func _build_walls() -> void:
+	var w: float = _size.x * _tile
+	var h: float = _size.y * _tile
+	var back := Node2D.new()
+	back.name = "BackWall"
+	back.z_index = -19
+	var plaster := Color(cfg.get("pared", "#e6d7bd"))
+	back.draw.connect(func() -> void:
+		var top := Rect2(_tile, 0, w - _tile * 2, (WALL_ROWS - 1) * _tile)
+		back.draw_rect(top, plaster)
+		back.draw_rect(Rect2(top.position, Vector2(top.size.x, 10)), plaster.darkened(0.35))
+		back.draw_rect(Rect2(top.position + Vector2(0, 10), Vector2(top.size.x, 3)), plaster.lightened(0.25))
+		back.draw_rect(Rect2(_tile, WALL_ROWS * _tile, w - _tile * 2, 6), Color(0, 0, 0, 0.22)))
+	add_child(back)
+	var y: float = (WALL_ROWS - 1) * _tile
+	for x: int in range(1, _size.x - 1):
+		var piece: String = "izq" if x == 1 else ("der" if x == _size.x - 2 else "med")
+		var s := _sprite("zocalo", piece)
+		s.position = Vector2(x * _tile, y)
+		s.z_index = -19
+		add_child(s)
+	var frame := Node2D.new()
+	frame.name = "SideWalls"
+	frame.z_index = 40
+	var door: Vector2 = door_spot()
+	frame.draw.connect(func() -> void:
+		var edge := Color(0.36, 0.28, 0.26)
+		frame.draw_rect(Rect2(0, 0, _tile, h), DARK.lightened(0.08))
+		frame.draw_rect(Rect2(w - _tile, 0, _tile, h), DARK.lightened(0.08))
+		frame.draw_rect(Rect2(_tile - 3, WALL_ROWS * _tile - 20, 3, h - WALL_ROWS * _tile + 20), edge)
+		frame.draw_rect(Rect2(w - _tile, WALL_ROWS * _tile - 20, 3, h - WALL_ROWS * _tile + 20), edge)
+		frame.draw_rect(Rect2(0, h - _tile + 12, door.x - 26, _tile - 12), DARK.lightened(0.08))
+		frame.draw_rect(Rect2(door.x + 26, h - _tile + 12, w - door.x - 26, _tile - 12), DARK.lightened(0.08))
+		frame.draw_rect(Rect2(_tile, h - _tile + 12, door.x - 26 - _tile, 3), edge)
+		frame.draw_rect(Rect2(door.x + 26, h - _tile + 12, w - door.x - 26 - _tile, 3), edge)
+		# Felpudo de la puerta, con la luz de afuera.
+		frame.draw_rect(Rect2(door.x - 24, h - _tile + 12, 48, _tile - 12), Color(0.95, 0.85, 0.55, 0.35)))
+	add_child(frame)
+	var body := StaticBody2D.new()
+	body.name = "Walls"
+	body.collision_layer = WALL_LAYER
+	add_child(body)
+	for r: Rect2 in [
+		Rect2(0, -40, w, WALL_ROWS * _tile + 40 - 4),
+		Rect2(-40, 0, _tile + 40 - 2, h),
+		Rect2(w - _tile + 2, 0, _tile + 40, h),
+		Rect2(0, h - _tile + 14, door.x - 22, _tile + 40),
+		Rect2(door.x + 22, h - _tile + 14, w, _tile + 40),
+		Rect2(door.x - 30, h + 10, 60, 40),
+	]:
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = r.size
+		shape.shape = rect
+		shape.position = r.get_center()
+		body.add_child(shape)
+
+
+# --- Muebles y gente ---
+
+func _furniture(m: Dictionary) -> void:
+	var at: Vector2 = _at(m["en"])
+	if bool(m.get("piso", false)):
+		var s := _sprite(m["recorte"], m["pieza"])
+		s.position = (at - s.region_rect.size / 2.0).round()
+		s.z_index = -15
+		add_child(s)
+		return
+	var node: Node2D
+	if m.has("hit"):
+		var body := StaticBody2D.new()
+		body.collision_layer = WALL_LAYER
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(float(m["hit"][0]), float(m["hit"][1]))
+		shape.shape = rect
+		shape.position = Vector2(0, -rect.size.y / 2.0)
+		body.add_child(shape)
+		var sh := GroundShadow.new()
+		sh.size = Vector2(rect.size.x + 4, maxf(6.0, rect.size.x / 3.5))
+		sh.alpha = 0.3
+		sh.position = Vector2(3, -1)
+		body.add_child(sh)
+		node = body
+	else:
+		node = Node2D.new()
+	node.name = String(m["pieza"]).capitalize()
+	node.position = at
+	if bool(m.get("pared", false)):
+		node.z_index = -18
+	if m.has("z"):
+		node.z_index = int(m["z"])
+	node.add_child(_standing(m["recorte"], m["pieza"]))
+	for e: Dictionary in m.get("encima", []):
+		var top := _standing(m["recorte"], e["pieza"])
+		top.position.y += float(e["dy"])
+		node.add_child(top)
+	for i: int in int(m.get("pociones", 0)):
+		var p := Sprite2D.new()
+		p.texture = POTION_TEX
+		p.position = Vector2(-30 + i * 24, -34)
+		node.add_child(p)
+	if m.has("luz"):
+		var l: Dictionary = m["luz"]
+		var light := PointLight2D.new()
+		light.texture = _light_texture()
+		light.color = Color(l["color"])
+		light.energy = float(l["energia"])
+		light.texture_scale = float(l["escala"])
+		light.position = Vector2(0, float(l.get("dy", 0)))
+		node.add_child(light)
+		_flicker.append([light, float(l["energia"])])
+	add_child(node)
+
+
+func _npc(n: Dictionary) -> void:
+	var npcs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/npcs.json"))
+	var id: String = n["id"]
+	var body := StaticBody2D.new()
+	body.name = id.capitalize()
+	body.collision_layer = WALL_LAYER
+	body.position = _at(n["en"])
+	var visual := CharacterVisual.new()
+	body.add_child(visual)
+	visual.build(str((npcs.get(id, {}) as Dictionary).get("personaje", id)))
+	visual.play("idle", Vector2.DOWN)
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(16, 8)
+	shape.shape = rect
+	shape.position = Vector2(0, -4)
+	body.add_child(shape)
+	# Se la alcanza desde adelante del mostrador: el punto de uso va `frente` px más abajo, el globito sobre su cabeza.
+	var front: float = float(n.get("frente", 0))
+	var it := Interactable.new()
+	it.name = "Talk_" + id
+	it.verb = Interactable.Verb.TALK
+	it.reach = 40.0
+	it.position = Vector2(0, 4 + front)
+	it.bubble_offset = Vector2(0, -66 - front)
+	it.used.connect(func() -> void: talk_requested.emit(id))
+	body.add_child(it)
+	add_child(body)
+
+
+func _light_texture() -> GradientTexture2D:
+	var grad := Gradient.new()
+	grad.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 128
+	tex.height = 128
+	return tex
