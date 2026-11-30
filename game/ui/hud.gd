@@ -124,17 +124,23 @@ func covers(r: Rect2) -> bool:
 	for b: Control in get_tree().get_nodes_in_group(&"top_buttons"):
 		if b.is_visible_in_tree() and r.intersects(b.get_global_rect()):
 			return true
+	for tc: Node in get_tree().get_nodes_in_group(&"touch_controls"):
+		if (tc as CanvasLayer).visible:
+			for br: Rect2 in (tc as TouchControls).button_rects().values():
+				if r.intersects(br):
+					return true
 	return false
 
 
-## Para textos del mundo: la opacidad que les toca este cuadro (bajan a casi nada debajo de la interfaz fija).
+## Para textos del mundo: la opacidad que les toca este cuadro (desaparecen del todo debajo de la interfaz fija:
+## el HUD, el cartel de llegada, Bolsa, Menú y los botones táctiles).
 static func fade_under_ui(item: Control, delta: float) -> void:
 	var hud: Node = item.get_tree().get_first_node_in_group(&"hud")
 	if hud == null:
 		return
 	var xf: Transform2D = item.get_global_transform_with_canvas()
 	var r := Rect2(xf * Vector2.ZERO, item.size * xf.get_scale())
-	var target: float = 0.1 if hud.covers(r) else 1.0
+	var target: float = 0.0 if hud.covers(r) else 1.0
 	item.modulate.a = move_toward(item.modulate.a, target, delta * 6.0)
 
 

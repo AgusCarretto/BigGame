@@ -25,6 +25,7 @@ var interact_text: String = ""
 
 
 func _ready() -> void:
+	add_to_group(&"touch_controls")
 	for spec: Array in [[&"attack", ATTACK_RADIUS], [&"dodge", SMALL_RADIUS], [&"item", SMALL_RADIUS]]:
 		var b := TouchScreenButton.new()
 		b.action = spec[0]

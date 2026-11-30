@@ -39,6 +39,26 @@ func _initialize() -> void:
 			var b: Rect2 = rects[names[j]]
 			_check(not a.intersects(b), "%s no se encima con %s" % [names[i], names[j]])
 	_check(main.hud.place_banner_visible(), "el cartel de llegada se ve al llegar")
+
+	_section("los textos del mundo se esconden debajo de los botones")
+	var spots: Dictionary = {
+		"Menú": (main.menu.get_node("MenuButton") as Control).get_global_rect(),
+		"botón de ataque": touch[&"attack"],
+		"lejos de todo": Rect2(Vector2(250, 200), Vector2(60, 16)),
+	}
+	for spot: String in spots:
+		var l := UiText.label("Mazmorra")
+		l.size = Vector2(60, 16)
+		# Los carteles están en el mundo: se lo pone donde la cámara lo muestra en ese punto de la pantalla.
+		var screen_pos: Vector2 = (spots[spot] as Rect2).get_center() - l.size / 2.0
+		l.position = main.get_viewport().get_canvas_transform().affine_inverse() * screen_pos
+		main.add_child(l)
+		for i: int in 30:
+			Hud.fade_under_ui(l, 0.1)
+		var hidden: bool = spot != "lejos de todo"
+		_check_eq(l.modulate.a, 0.0 if hidden else 1.0, "un cartel sobre %s %s" % [spot, "desaparece del todo" if hidden else "se ve entero"])
+		l.queue_free()
+
 	await _real(3.5)
 	_check(not main.hud.place_banner_visible(), "y se va solo")
 	main.queue_free()
