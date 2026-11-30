@@ -184,10 +184,13 @@ for (const p of sel.propios) {
   credit(p.archivo, p.pieza, { licencia: 'propio', verificacion: 'arte propio del proyecto', autores: 'Carretto.Inc', fuentes: p.descripcion });
 }
 for (const e of sel.externos) {
-  const src = path.resolve(ROOT, e.origen);
-  if (!fs.existsSync(src)) die(`falta ${e.origen}`);
-  fs.mkdirSync(path.dirname(path.join(ROOT, e.archivo)), { recursive: true });
-  fs.copyFileSync(src, path.join(ROOT, e.archivo));
+  const src = path.resolve(ROOT, e.origen), dst = path.join(ROOT, e.archivo);
+  if (fs.existsSync(src)) {
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(src, dst);
+  } else if (!fs.existsSync(dst)) {
+    die(`falta ${e.origen} y no hay copia en ${e.archivo}`);
+  } // si no está el origen (otra PC, otra carpeta de Pozo Profundo), se usa la copia que ya está en el repo
   credit(e.archivo, e.pieza, { licencia: e.licencia, verificacion: e.verificacion, autores: e.autores, fuentes: e.fuentes });
 }
 

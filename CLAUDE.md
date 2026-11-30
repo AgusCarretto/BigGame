@@ -31,7 +31,8 @@ Se responde en español.
 
 ## Arte, créditos y licencias
 
-- `assets_src/` nunca se sube a GitHub; Godot la ignora con `.gdignore`.
+- `assets_src/` nunca se sube a GitHub; Godot la ignora con `.gdignore`. Se recrea con `tools/arte/bajar_fuentes.ps1` (ver Comandos).
+- `importar.js` copia las fuentes y sonidos de `externos` desde `../pozo-profundo`; si en esa PC no está, usa la copia que ya está en el repo.
 - **Todo el arte y el sonido: solo CC0 u OGA-BY** (decisión del 2026-11-29). CC-BY, CC-BY-SA y GPL quedan bloqueadas por la cláusula anti-DRM y Play Store. Excepciones: fuentes SIL OFL y arte propio. LPC Tile Atlas, LPC Monsters, Items and game effects y el zip de Dungeon Elements ya no se usan.
 - Fuentes de arte libres: el generador LPC (piezas CC0/OGA-BY), **LPC Revised de ElizaWy** (OGA-BY; licencia por archivo en su `Credits.txt`, que lee `tools/arte/revised.js`) y el murciélago de Evert (OGA-BY). Ver `docs/arte-fuentes.md`.
 - **Lo único que entra al juego** se elige en `data/art/seleccion.json`.
@@ -70,6 +71,8 @@ tools/       run_tests.ps1, export_web.ps1, serve_web.mjs, find_godot.ps1, scree
 - Godot: `$env:GODOT`, si no `C:\Godot`, si no el de Descargas (`tools/find_godot.ps1`).
 - Tests rápidos: `powershell -File tools/run_tests.ps1`; todos (antes de cada commit de fase): `-All`; uno solo: `-Filter "player*"`.
 - Importar arte: `node tools/arte/importar.js` y después `godot --headless --path . --import`.
+- Fuentes de arte (`assets_src/`): `powershell -File tools/arte/bajar_fuentes.ps1` la recrea desde cero o completa lo que falte (unos 100 s desde cero; saltea lo que ya está bien). Lee el manifiesto de `docs/arte-fuentes.md`: generador LPC y ElizaWy fijados a su commit, archivos de OpenGameArt y de ElizaWy con su sha256, y los zips con su carpeta. `-SoloVerificar` solo informa (sale con 1 si algo falta o difiere); `-Destino` usa otra carpeta. Si cambia una fuente, se actualiza el manifiesto, no el script. Las vistas previas (`_previews/`) las genera `node tools/arte/generar.js`.
+- Primera vez en una PC: `godot --headless --path . --import` antes de los tests (sin `.godot/` fallan todos por no encontrar las clases).
 - Captura: `godot --path . --windowed --script res://tools/screenshot.gd -- docs/capturas-v01/etapa1.png`.
 - Web: `powershell -File tools/export_web.ps1` y después `node tools/serve_web.mjs` (imprime la URL para el celular en la misma red).
 - itch.io: `powershell -File tools/publish_itch.ps1` exporta y hace `butler push` del zip al canal `html5` (juego en `tools/itch_target.txt`; `-DryRun` para probar). butler 15.32.0 está en `%LOCALAPPDATA%\butler` (de https://broth.itch.zone/butler/windows-amd64/15.32.0/archive/default, firmado por itch corp.); la sesión se abre una vez a mano con `butler login`.

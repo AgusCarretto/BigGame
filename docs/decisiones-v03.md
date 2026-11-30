@@ -118,3 +118,16 @@ Trabajo autónomo desde el 2026-11-30. Cada decisión dice qué elegí y por qu�
 31. **Premios por vencerlo:** oro 80–120, 150 de experiencia y la hazaña "Vencer al Rey Esqueleto" (+150 con el anciano).
 32. **Pisos:** ahora son 5. El piso 4 tiene escalera al 5, y el 5 solo tiene el portal de vuelta.
 33. **Arreglo de paso:** las monedas y materiales caían donde el enemigo había aparecido y no donde murió. Ahora caen donde muere.
+## Otra PC: entorno, fuentes de arte y creación de personaje (2026-11-30)
+
+34. **`assets_src` de la otra PC:** la copia traída (`assets_src_otra`) tenía todo lo de la de esta PC más 62 archivos (`revised/` de ElizaWy, `bat-evert/`, vistas previas de la baba y `links.txt` actualizado), con el generador en el mismo commit. Quedó como `assets_src/`. La vieja no la borré: la moví a `../assets_src_vieja`, fuera del repo.
+35. **Tests en una PC nueva:** fallaban los 21 porque Godot nunca había importado el proyecto (no había `.godot/`). Con `godot --headless --path . --import` pasan. Lo anoté en CLAUDE.md.
+36. **butler:** instalé la 15.32.0 de la URL del CLAUDE.md en `%LOCALAPPDATA%\butler` y verifiqué la firma (itch corp.).
+37. **Publicar "al terminar cada punto":** publico cuando el juego cambia. Los puntos del entorno y de `bajar_fuentes.ps1` no tocan el juego, así que no subo una versión igual a la anterior.
+38. **`bajar_fuentes.ps1`:**
+    - El manifiesto (repositorios con su commit y archivos con su sha256) vive en `docs/arte-fuentes.md` y el script lo lee de ahí, para que haya una sola lista.
+    - OpenGameArt sí deja bajar los archivos directos; el documento decía que no. Tres zips tienen otro nombre en el servidor (`Atlas_0.zip`, `dungeon_0.zip`, `ItemsAndEffects_0.zip`); los que se llaman igual que los nuestros son otros archivos. Los sha256 coinciden con los de antes.
+    - La lista de ElizaWy del documento tenía 33 archivos; la carpeta real tiene 59 (se sumaron los de la aldea). El manifiesto lista los 59.
+    - Bajar todo a un temporal, verificar y recién ahí mover; si lo bajado no coincide, no se usa.
+    - No borra archivos de más, no recrea `_previews/` (las genera `generar.js`) ni `links.txt` (lo reemplaza el manifiesto), y no mueve de commit un generador con cambios locales.
+39. **`importar.js` en otra PC:** acá Pozo Profundo está en `../Pozo Profundo` y no en `../pozo-profundo`. Si no encuentra el origen de una fuente o un sonido, usa la copia que ya está en el repo (son los mismos archivos), en vez de cortarse.
