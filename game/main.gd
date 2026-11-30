@@ -45,6 +45,7 @@ var _ended: bool = false
 @onready var menu: DebugMenu = $DebugMenu
 @onready var shop: ShopPanel = $ShopPanel
 @onready var toast: Toast = $Toast
+@onready var choice: ChoicePanel = $ChoicePanel
 
 
 func _ready() -> void:
@@ -85,12 +86,14 @@ func go_to(id: String) -> void:
 	# y en ese momento no se puede borrar la sala.
 	restart.call_deferred()
 	toast.reveal()
+	_music("aldea" if _room_cfg.get("tipo", "") == "aldea" else "mazmorra")
 	place_changed.emit(id)
 
 
 func restart() -> void:
 	panel.hide_panel()
 	shop.close()
+	choice.close()
 	get_tree().paused = false
 	for n: Node in [room, fx, camera, hitboxes]:
 		if n:
@@ -116,7 +119,7 @@ func _build() -> void:
 		v.shop_requested.connect(func() -> void:
 			_sfx("shop")
 			shop.open())
-		v.descend_requested.connect(func() -> void: _descend(1))
+		v.descend_requested.connect(_on_entrance)
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]
@@ -224,6 +227,7 @@ func _descend(to_floor: int) -> void:
 
 func _return_home() -> void:
 	var got: int = Progress.bank_run()
+	Progress.portal_floor = maxi(Progress.portal_floor, Progress.floor_number)
 	run_hp = 0
 	_sfx("portal")
 	go_to("aldea")
@@ -233,6 +237,18 @@ func _return_home() -> void:
 
 
 # --- Aldea ---
+
+## La entrada: si ya se volvió por un portal, deja elegir entre el piso 1 y el siguiente al último portal.
+func _on_entrance() -> void:
+	var from: int = Progress.portal_start(floors())
+	if from == 0:
+		_descend(1)
+		return
+	choice.open(tr("DESCEND_TITLE"), [tr("DESCEND_TEXT")], [
+		{"text": tr("DESCEND_FLOOR1"), "action": func() -> void: _descend(1)},
+		{"text": tr("DESCEND_PORTAL") % from, "action": func() -> void: _descend(from)},
+	])
+
 
 func _rest() -> void:
 	if player.get_health().is_full():
@@ -332,6 +348,12 @@ func _warm_up() -> void:
 	trail.grow_time = 0.05
 	trail.fade_time = 0.05
 	add_child(trail)
+
+
+func _music(id: String) -> void:
+	var audio: Node = get_node_or_null("/root/Audio")
+	if audio:
+		audio.call("play_music", id)
 
 
 func _sfx(id: String, pitch: float = 1.0) -> void:

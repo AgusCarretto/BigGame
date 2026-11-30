@@ -160,21 +160,36 @@ function pieza(W, H) {
   p.save('assets/propio/puerta.png');
 })();
 
-// --- Hueco con escalones que bajan (32×32): borde de piedra y escalones que se pierden en la oscuridad.
+// --- Bajada (32×32): marco de bloques de piedra con junta, paredes laterales en sombra y 5 escalones que se
+// angostan y oscurecen hacia abajo, cada uno con su borde iluminado (luz arriba a la izquierda).
 (function escalera() {
   const p = pieza(32, 32);
-  const stone = ['#3e3a46', '#615b6c', '#8a8494', '#aca6b6'];
-  for (let y = 2; y < 31; y++) for (let x = 2; x < 30; x++) {
-    const rim = x < 5 || x > 26 || y < 5 || y > 27;
-    if (rim) { p.set(x, y, stone[y < 5 ? 3 : x < 5 ? 2 : 1]); continue; }
-    const step = Math.floor((y - 5) / 5), lip = (y - 5) % 5 === 0;
-    const shade = Math.max(0, 3 - step);
-    const cols = ['#0b0910', '#1c1822', '#2e2936', '#46404f', '#5f5868'];
-    p.set(x, y, lip ? cols[Math.min(4, shade + 1)] : cols[shade]);
+  const stone = ['#3a3542', '#5a5464', '#7d7789', '#a59fb0', '#c9c3d3'];
+  // marco: bloques de 7×4 con junta, más claros arriba y a la izquierda
+  for (let y = 1; y < 31; y++) for (let x = 1; x < 31; x++) {
+    const rim = x < 5 || x > 26 || y < 5 || y > 26;
+    if (!rim) continue;
+    const row = Math.floor((y - 1) / 4), joint = (y - 1) % 4 === 3 || ((x - 1 + (row % 2) * 3) % 7 === 6);
+    let v = 2 + (y < 5 ? 1 : 0) + (x < 5 ? 1 : 0) - (y > 26 ? 1 : 0) - (x > 26 ? 1 : 0);
+    if ((y - 1) % 4 === 0 && !joint) v += 1; // canto superior de cada bloque
+    p.set(x, y, joint ? stone[0] : stone[Math.max(1, Math.min(4, v))]);
   }
-  p.save('assets/propio/escalera.png', '#14111a');
+  // hueco: escalones de 4 px; el ancho se cierra 1 px por lado en cada escalón
+  const steps = ['#4e4858', '#3a3543', '#2a2631', '#1b1820', '#0e0c12'];
+  const lips = ['#8a8396', '#6c6578', '#504a5a', '#37323f', '#221e28'];
+  for (let y = 5; y < 27; y++) {
+    const i = Math.min(4, Math.floor((y - 5) / 4.4)), inset = i;
+    for (let x = 5; x < 27; x++) {
+      const side = x < 5 + inset || x > 26 - inset;
+      if (side) { p.set(x, y, x < 16 ? '#25212b' : '#18151d'); continue; }
+      const lip = Math.floor((y - 5) % 4.4) === 0;
+      p.set(x, y, lip ? lips[i] : steps[i]);
+    }
+  }
+  // sombra que tira el borde de arriba sobre el primer escalón
+  for (let x = 5; x < 27; x++) p.set(x, 5, '#1d1a22');
+  p.save('assets/propio/escalera.png', '#110e15');
 })();
-
 // --- Entrada a la mazmorra (64×48): arco de piedra con escalones hacia la oscuridad.
 (function entrada() {
   const p = pieza(64, 48);

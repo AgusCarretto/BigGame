@@ -94,5 +94,12 @@
 			"volume_db": -4
 		}
 	},
-	"music": {}
+	"music": {
+		"aldea": {
+			"file": "res://assets/propio/musica_aldea.wav"
+		},
+		"mazmorra": {
+			"file": "res://assets/propio/musica_mazmorra.wav"
+		}
+	}
 }

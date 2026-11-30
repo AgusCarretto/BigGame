@@ -234,6 +234,7 @@ func _house(door: Vector2i, kind: String) -> void:
 	_shadows.append(PackedVector2Array([o + Vector2(0, -(roof_h + 3) * _tile + 6), o + Vector2(d[0] + 8, -(roof_h + 3) * _tile + 14), o + Vector2(d[0] + 8, d[1] + 6), o + Vector2(-w * _tile + 10, d[1] + 6), o + Vector2(-w * _tile + 10, 0)]))
 	if cfg["puerta"] == "casa":
 		_trigger(body.position + Vector2(0, 14), Vector2(28, 18), func() -> void: rest_requested.emit(), "HomeDoor")
+		_sign(body.position + Vector2(0, -56), "SIGN_HOME")
 
 
 # --- Árboles, cosas sólidas, faroles ---
@@ -332,6 +333,7 @@ func _shopkeeper_at(base: Vector2) -> void:
 	body.add_child(shape)
 	add_child(body)
 	_trigger(body.position + Vector2(0, 30), Vector2(80, 26), func() -> void: shop_requested.emit(), "ShopZone")
+	_sign(body.position + Vector2(0, -80), "SIGN_SHOP")
 
 
 func _entrance(base: Vector2) -> void:
@@ -342,6 +344,25 @@ func _entrance(base: Vector2) -> void:
 	s.z_index = -18
 	add_child(s)
 	_trigger(base - Vector2(0, 18), Vector2(30, 20), func() -> void: descend_requested.emit(), "DungeonEntrance")
+	_sign(base - Vector2(0, 58), "SIGN_DUNGEON")
+
+
+## Cartel flotante con el nombre del lugar (texto claro con contorno oscuro, siempre arriba de todo).
+func _sign(center: Vector2, key: String) -> Label:
+	var l := Label.new()
+	l.name = "Sign_" + key
+	l.text = tr(key)
+	l.add_theme_font_size_override("font_size", 10)
+	l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.82))
+	l.add_theme_color_override("font_outline_color", Color(0.12, 0.07, 0.1))
+	l.add_theme_constant_override("outline_size", 4)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(120, 14)
+	l.position = (center - Vector2(60, 7)).round()
+	l.z_index = 40
+	l.z_as_relative = false
+	add_child(l)
+	return l
 
 
 ## Zona que dispara una acción cuando el jugador entra (una vez por entrada).

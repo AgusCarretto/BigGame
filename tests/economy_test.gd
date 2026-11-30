@@ -56,4 +56,14 @@ func _initialize() -> void:
 	_check_eq(parts.size(), 6, "hasta 6 monedas")
 	_check_eq(parts.reduce(func(a: int, b: int) -> int: return a + b, 0), 23, "suman el total")
 	_check_eq(Coin.split(0, 6).size(), 0, "sin oro, sin monedas")
+
+	_section("desde el último portal")
+	Progress.new_game()
+	_check_eq(Progress.portal_start(4), 0, "sin portal: solo el piso 1")
+	Progress.portal_floor = 2
+	_check_eq(Progress.portal_start(4), 3, "volviste del 2: podés empezar en el 3")
+	Progress.portal_floor = 4
+	_check_eq(Progress.portal_start(4), 4, "nunca más hondo que el último piso")
+	Progress.from_dict(Progress.to_dict())
+	_check_eq(Progress.portal_floor, 4, "se guarda")
 	_finish()

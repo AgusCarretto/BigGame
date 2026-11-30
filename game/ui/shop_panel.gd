@@ -98,7 +98,7 @@ func _refresh() -> void:
 	_owned.text = tr("SHOP_OWNED") % [Progress.potions, int(e["pociones_max"])]
 	var full: bool = Progress.potions >= int(e["pociones_max"])
 	_buy.disabled = not Progress.can_buy_potion()
-	_reason.text = tr("SHOP_FULL") if full else ("" if Progress.can_buy_potion() else tr("SHOP_NO_GOLD"))
+	_reason.text = tr("SHOP_FULL") if full else ("" if Progress.can_buy_potion() else tr("SHOP_NO_GOLD") % (Progress.potion_price() - Progress.banked))
 
 
 ## Fondo de los carteles: oscuro y opaco, con borde dorado (lo usa también el menú).

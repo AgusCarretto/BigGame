@@ -1200,6 +1200,22 @@
 		"fuentes": "muñeco de práctica, dibujado por tools/arte/propio.js"
 	},
 	{
+		"archivo": "assets/propio/musica_aldea.wav",
+		"pieza": "propio_musica_aldea",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "tema de la aldea, compuesto y sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/musica_mazmorra.wav",
+		"pieza": "propio_musica_mazmorra",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "tema de la mazmorra, compuesto y sintetizado por tools/arte/musica.js"
+	},
+	{
 		"archivo": "assets/propio/pocion.png",
 		"pieza": "propio_pocion",
 		"licencia": "propio",

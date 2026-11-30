@@ -70,7 +70,13 @@ func _initialize() -> void:
 
 	_section("morir")
 	await _walk_to(main.room.get_node("DungeonEntrance").global_position)
+	_check(main.choice.is_open(), "con un portal usado, la entrada pregunta desde dónde")
+	_check_eq(main.choice.option_texts().size(), 2, "piso 1 o el del último portal")
+	_check(main.choice.option_texts()[1].contains("4"), "el último portal es el del piso 4")
+	main.choice.press(0)
+	await _real(0.3)
 	_check_eq(main.room_id, "piso1", "vuelve a bajar")
+	_check(not paused, "al bajar sigue el juego")
 	Progress.run_gold = 30
 	var saved: int = Progress.banked
 	main.player.take_hit(999999, main.player.global_position + Vector2.LEFT)

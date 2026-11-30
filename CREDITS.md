@@ -176,6 +176,14 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: muñeco de práctica, dibujado por tools/arte/propio.js
   - Archivos: 1
 
+- **propio_musica_aldea**: Carretto.Inc
+  - Fuente: tema de la aldea, compuesto y sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_musica_mazmorra**: Carretto.Inc
+  - Fuente: tema de la mazmorra, compuesto y sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
 - **propio_pocion**: Carretto.Inc
   - Fuente: icono de poción, dibujado por tools/arte/propio.js
   - Archivos: 1

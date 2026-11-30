@@ -10,6 +10,8 @@ static var banked: int = 0
 static var run_gold: int = 0
 static var potions: int = 3
 static var deepest: int = 0
+## Piso más hondo desde el que se volvió vivo por el portal: la entrada deja empezar en el siguiente.
+static var portal_floor: int = 0
 ## 0 = aldea; 1..N = piso de la mazmorra; -1 = sala de pruebas.
 static var floor_number: int = 0
 
@@ -27,6 +29,7 @@ static func new_game() -> void:
 	run_gold = 0
 	potions = int(econ()["pociones_iniciales"])
 	deepest = 0
+	portal_floor = 0
 	floor_number = 0
 
 
@@ -49,6 +52,12 @@ static func die() -> Dictionary:
 	banked -= lost_bank
 	run_gold = 0
 	return lost
+
+
+## Piso donde se puede empezar la bajada además del 1 (0 si todavía no hay portal).
+static func portal_start(floors: int) -> int:
+	var f: int = mini(portal_floor + 1, floors)
+	return f if f > 1 else 0
 
 
 static func reach(floor_n: int) -> void:
@@ -79,10 +88,11 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor}
 
 
 static func from_dict(d: Dictionary) -> void:
 	banked = maxi(0, int(d.get("oro", banked)))
 	potions = clampi(int(d.get("pociones", potions)), 0, int(econ()["pociones_max"]))
 	deepest = maxi(0, int(d.get("piso_max", deepest)))
+	portal_floor = maxi(0, int(d.get("portal", portal_floor)))

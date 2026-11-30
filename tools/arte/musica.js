@@ -1,0 +1,126 @@
+// Música propia sintetizada por código (siempre igual): un tema tranquilo para la aldea y uno oscuro para la
+// mazmorra. Cada tema es un loop exacto: lo que suena pasado el final (ecos, colas) se suma al principio.
+// uso: node tools/arte/musica.js → assets/propio/musica_aldea.wav, assets/propio/musica_mazmorra.wav
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '../..');
+const RATE = 22050;
+
+const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function freq(name) { // "A4", "F#3", "Bb2"
+  const m = /^([A-G])([#b]?)(\d)$/.exec(name);
+  const semi = NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (Number(m[3]) + 1) * 12;
+  return 440 * Math.pow(2, (semi - 69) / 12);
+}
+
+// Generador pseudoaleatorio con semilla (mismo archivo siempre).
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+const WAVES = {
+  sine: ph => Math.sin(ph * 2 * Math.PI),
+  tri: ph => 1 - 4 * Math.abs(Math.round(ph - 0.25) - (ph - 0.25)),
+  pulse: ph => ((ph % 1) < 0.25 ? 0.6 : -0.6),
+};
+
+function track(seconds) {
+  const buf = new Float32Array(Math.round(seconds * RATE));
+  return {
+    buf,
+    // nota con envolvente ataque/caída/sostén/liberación; todo lo que pase del final vuelve al principio
+    note(t, dur, f, { wave = 'tri', vol = 0.2, a = 0.01, d = 0.2, s = 0.5, r = 0.2, vib = 0, mix = null } = {}) {
+      const start = Math.round(t * RATE), n = Math.round((dur + r) * RATE);
+      let ph = 0;
+      for (let i = 0; i < n; i++) {
+        const tt = i / RATE;
+        let env = tt < a ? tt / a : tt < a + d ? 1 - (1 - s) * (tt - a) / d : s;
+        if (tt > dur) env *= Math.max(0, 1 - (tt - dur) / r);
+        ph += (f * (1 + vib * Math.sin(tt * 2 * Math.PI * 5))) / RATE;
+        let v = WAVES[wave](ph % 1);
+        if (mix) v = v * (1 - mix[1]) + WAVES[mix[0]](ph % 1) * mix[1];
+        buf[(start + i) % buf.length] += v * env * vol;
+      }
+    },
+    // eco circular (dos vueltas, así el loop queda continuo)
+    echo(delay, feedback, wet) {
+      const dn = Math.round(delay * RATE), out = Float32Array.from(buf), len = buf.length;
+      for (let pass = 0; pass < 2; pass++)
+        for (let i = 0; i < len; i++) out[i] = buf[i] + out[(i - dn + len) % len] * feedback;
+      for (let i = 0; i < len; i++) buf[i] = buf[i] * (1 - wet) + out[i] * wet;
+    },
+    // pasa bajos de un polo (suaviza las ondas cuadradas)
+    soften(cut) {
+      const k = 1 - Math.exp(-2 * Math.PI * cut / RATE); let y = buf[buf.length - 1];
+      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < buf.length; i++) { y += k * (buf[i] - y); if (pass) buf[i] = y; }
+    },
+  };
+}
+
+function save(file, buf, peak = 0.7) {
+  let max = 0; for (const v of buf) max = Math.max(max, Math.abs(v));
+  const g = peak / (max || 1), data = Buffer.alloc(buf.length * 2);
+  for (let i = 0; i < buf.length; i++) data.writeInt16LE(Math.round(Math.max(-1, Math.min(1, buf[i] * g)) * 32767), i * 2);
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + data.length, 4); h.write('WAVE', 8); h.write('fmt ', 12);
+  h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(RATE, 24);
+  h.writeUInt32LE(RATE * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(data.length, 40);
+  fs.writeFileSync(path.join(ROOT, file), Buffer.concat([h, data]));
+  console.log('compuesto', file, (buf.length / RATE).toFixed(1) + ' s');
+}
+
+// --- Aldea: Re mayor, 92 negras por minuto, 16 compases (D Bm G A ×2, G A F#m Bm, G A D D).
+(function aldea() {
+  const beat = 60 / 92, bar = beat * 4, T = track(bar * 16);
+  const chords = ['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A', 'G', 'A', 'F#m', 'Bm', 'G', 'A', 'D', 'D'];
+  const tones = { D: ['D3', 'F#3', 'A3'], Bm: ['B2', 'D3', 'F#3'], G: ['G2', 'B2', 'D3'], A: ['A2', 'C#3', 'E3'], 'F#m': ['F#2', 'A2', 'C#3'] };
+  // melodía: corcheas; '-' alarga la nota anterior, '.' silencio
+  const mel = [
+    'F#4 - A4 - B4 A4 F#4 -', 'D4 - - - F#4 - E4 -', 'D4 - B3 - D4 E4 F#4 -', 'E4 - - - . . A3 -',
+    'F#4 - A4 - D5 - C#5 B4', 'A4 - F#4 - . . F#4 G4', 'A4 - G4 F#4 E4 - D4 -', 'E4 - - - - - . .',
+    'D4 - G4 - B4 - A4 G4', 'A4 - - - E4 - C#4 -', 'F#4 - A4 - C#5 - B4 A4', 'B4 - - - . . F#4 -',
+    'G4 - B4 - D5 - B4 -', 'C#5 - B4 - A4 - G4 -', 'F#4 - - - E4 - D4 -', 'D4 - - - - - . .',
+  ];
+  for (let b = 0; b < 16; b++) {
+    const t0 = b * bar, ch = tones[chords[b]];
+    // bajo: fundamental en 1 y 3, quinta en 2 y 4 más suave
+    T.note(t0, beat * 1.6, freq(ch[0].replace(/\d/, d => d - 1)), { wave: 'tri', vol: 0.34, d: 0.3, s: 0.6, r: 0.15 });
+    T.note(t0 + beat * 2, beat * 1.6, freq(ch[0].replace(/\d/, d => d - 1)), { wave: 'tri', vol: 0.3, d: 0.3, s: 0.6, r: 0.15 });
+    // arpegio suave en corcheas
+    for (let i = 0; i < 8; i++) T.note(t0 + i * beat / 2, beat / 2, freq(ch[[0, 1, 2, 1][i % 4]].replace(/\d/, d => +d + 1)), { wave: 'sine', vol: 0.07, a: 0.005, d: 0.25, s: 0.0, r: 0.1 });
+    // melodía (pulso suavizado con un poco de triángulo y vibrato)
+    const toks = mel[b].split(' ');
+    for (let i = 0; i < 8; i++) {
+      if (toks[i] === '-' || toks[i] === '.') continue;
+      let len = 1; while (i + len < 8 && toks[i + len] === '-') len++;
+      T.note(t0 + i * beat / 2, len * beat / 2 * 0.92, freq(toks[i]), { wave: 'tri', mix: ['pulse', 0.35], vol: 0.2, a: 0.012, d: 0.18, s: 0.55, r: 0.12, vib: 0.004 });
+    }
+  }
+  T.soften(3800);
+  T.echo(beat * 0.75, 0.28, 0.35);
+  save('assets/propio/musica_aldea.wav', T.buf);
+})();
+
+// --- Mazmorra: La menor, 66 negras por minuto, 8 compases (Am F Dm E ×2): bordón grave, punteo con eco y gotas.
+(function mazmorra() {
+  const beat = 60 / 66, bar = beat * 4, T = track(bar * 8), rand = rng(7);
+  const chords = ['Am', 'F', 'Dm', 'E', 'Am', 'F', 'Dm', 'E'];
+  const tones = { Am: ['A1', 'E2', 'A2', 'C3'], F: ['F1', 'C2', 'F2', 'A2'], Dm: ['D2', 'A2', 'D3', 'F3'], E: ['E1', 'B1', 'E2', 'G#2'] };
+  const lead = [
+    ['A3', 0, 'C4', 1.5, 'B3', 2, 'E3', 3], ['A3', 0, 'F3', 1, 'C4', 2.5], ['D4', 0, 'C4', 1, 'A3', 1.5, 'F3', 3], ['G#3', 0, 'B3', 2],
+    ['E4', 0, 'C4', 1.5, 'B3', 2, 'A3', 3], ['C4', 0, 'A3', 1, 'F3', 2.5], ['F3', 0, 'A3', 1, 'D4', 2, 'C4', 3], ['B3', 0, 'G#3', 1.5, 'E3', 3],
+  ];
+  for (let b = 0; b < 8; b++) {
+    const t0 = b * bar, ch = tones[chords[b]];
+    // bordón: fundamental y quinta, largos, con un poco de vibrato
+    T.note(t0, bar, freq(ch[0]), { wave: 'tri', vol: 0.32, a: 0.4, d: 0.5, s: 0.8, r: 0.6, vib: 0.002 });
+    T.note(t0, bar, freq(ch[1]), { wave: 'sine', vol: 0.14, a: 0.6, d: 0.5, s: 0.8, r: 0.6 });
+    // pulso grave en el tiempo 1 y 3
+    for (const k of [0, 2]) T.note(t0 + k * beat, 0.25, freq(ch[2]), { wave: 'tri', vol: 0.12, a: 0.004, d: 0.2, s: 0.0, r: 0.1 });
+    // punteo
+    const L = lead[b];
+    for (let i = 0; i < L.length; i += 2) T.note(t0 + L[i + 1] * beat, beat * 0.7, freq(L[i]), { wave: 'pulse', mix: ['sine', 0.6], vol: 0.12, a: 0.005, d: 0.4, s: 0.15, r: 0.4 });
+    // gotas agudas al azar (fijas por la semilla)
+    for (let k = 0; k < 2; k++) if (rand() < 0.7) T.note(t0 + Math.floor(rand() * 8) * beat / 2, 0.05, freq(['E6', 'A5', 'C6', 'B5'][Math.floor(rand() * 4)]), { wave: 'sine', vol: 0.05, a: 0.002, d: 0.08, s: 0, r: 0.05 });
+  }
+  T.soften(2600);
+  T.echo(beat * 1.5, 0.42, 0.45);
+  save('assets/propio/musica_mazmorra.wav', T.buf);
+})();
