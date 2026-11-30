@@ -8,6 +8,8 @@ signal anim_finished(anim: String)
 enum { UP, LEFT, DOWN, RIGHT }
 
 const PARTS_PATH: String = "res://data/art/parts.json"
+## Colores que se eligen al crear el personaje (lo genera tools/arte/importar.js).
+const LOOK_PATH: String = "res://data/art/apariencia.json"
 const SHADER: Shader = preload("res://game/character/palette_flash.gdshader")
 ## Distancia del centro del cuadro de 64 px a los pies.
 const FEET_OFFSET: float = 28.0
@@ -21,6 +23,7 @@ const FPS: Dictionary = {
 const LOOP_FROM: Dictionary = {"walk": 1}
 
 static var _parts_cache: Dictionary = {}
+static var _look_cache: Dictionary = {}
 ## Lo apaga HitFx con "reducir efectos".
 static var flash_enabled: bool = true
 
@@ -37,8 +40,10 @@ var _flash_tween: Tween
 
 func build(character_id: String) -> void:
 	for s: Sprite2D in _layers:
+		remove_child(s) # ya, para que las capas nuevas puedan usar el mismo nombre
 		s.queue_free()
 	_layers.clear()
+	anim = "" # las capas nuevas no tienen textura: el próximo play() las carga
 	var parts: Dictionary = _load_parts()
 	if not parts.has(character_id):
 		push_error("parts.json no tiene el personaje %s" % character_id)
@@ -59,6 +64,21 @@ func build(character_id: String) -> void:
 		s.material = mat
 		add_child(s)
 		_layers.append(s)
+
+
+## Cambia los colores de piel, pelo y ropa: {"piel": "olive", "pelo": "blonde", ...}. Cada grupo de
+## data/art/apariencia.json pisa la rampa destino de las capas cuyas piezas empiezan con sus prefijos.
+func apply_look(look: Dictionary) -> void:
+	var groups: Dictionary = appearance()["grupos"]
+	for g: String in look:
+		if not groups.has(g):
+			continue
+		var ramp: Array = look_ramp(g, str(look[g]))
+		if ramp.is_empty():
+			continue
+		for s: Sprite2D in _layers:
+			if (groups[g]["piezas"] as Array).any(func(p: String) -> bool: return String(s.name).begins_with(p)):
+				(s.material as ShaderMaterial).set_shader_parameter("ramp_to", _colors(ramp))
 
 
 func layers() -> Array[Sprite2D]:
@@ -185,6 +205,22 @@ static func dir_to_facing(dir: Vector2) -> int:
 	if absf(dir.x) >= absf(dir.y):
 		return RIGHT if dir.x > 0 else LEFT
 	return DOWN if dir.y > 0 else UP
+
+
+static func appearance() -> Dictionary:
+	if _look_cache.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(LOOK_PATH))
+		_look_cache = parsed if parsed is Dictionary else {"cuerpos": [], "por_defecto": {}, "grupos": {}}
+	return _look_cache
+
+
+## Los 6 tonos de ese color ([[r, g, b], ...] de 0 a 255), o [] si no existe.
+static func look_ramp(group: String, color: String) -> Array:
+	var g: Dictionary = appearance()["grupos"].get(group, {})
+	for c: Dictionary in g.get("colores", []):
+		if c["id"] == color:
+			return c["rampa"]
+	return []
 
 
 static func _load_parts() -> Dictionary:

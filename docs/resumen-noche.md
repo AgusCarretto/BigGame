@@ -51,13 +51,11 @@ Publicado en https://aguscarretto.itch.io/biggame (canal `html5`, versión 0.3.5
 
 ## Qué no quedó o quedó a medias
 
-- **Hito 6, creación de personaje: no lo empecé.** Abajo hay notas para hacerlo.
+- **Hito 6, creación de personaje:** hecho después, en la otra PC (ver abajo).
 - **Probado en un celular real:** no. Solo con tests y capturas en la PC.
 - **Armadura:** mejorarla no cambia la ropa del personaje; solo el número.
 - **Brillo de la espada:** con el personaje quieto se nota poco, porque casi no se ve la hoja. En los tajos sí se ve.
-- **Tests inestables:**
-  - Una vez falló un test en la suite completa y no se repitió; no llegué a ver cuál fue.
-  - Correr `run_tests.ps1` varias veces seguidas dentro del mismo comando a veces se cuelga. Correrlo una vez con `-All` anda bien.
+- **Tests inestables:** resuelto en la otra PC. Era `boss_test`, por una suposición del test y por un error real de las salidas (decisión 40 de [decisiones-v03.md](decisiones-v03.md)). Tres corridas seguidas de `run_tests.ps1 -All` dentro de un mismo comando anduvieron bien.
 - **Herramienta de capturas:** `tools/screenshot.gd`, con los modos de ejemplo (`bolsa`, `anciano`, `herrero`, `brillo`, `nivel`), guarda en la partida local. En esta PC la partida quedó con objetos de prueba, por ejemplo dos espadas óseas. En el celu no pasa.
 
 ## Qué probar primero en el celu
@@ -92,18 +90,13 @@ Publicado en https://aguscarretto.itch.io/biggame (canal `html5`, versión 0.3.5
    - **Textos:** `i18n/textos.csv`.
    - **Lógica de la partida:** `game/progress.gd`.
 
-## Próximo paso: hito 6, creación de personaje
+## Hito 6, creación de personaje (hecho en la otra PC)
 
-Lo que pediste: al empezar una partida nueva, elegir chico o chica, nombre, y color de piel, pelo y ropa con el shader de paleta, solo con piezas OGA-BY o CC0. Lo que ya está y cómo lo encararía:
-
-- **Piezas:** las aptas ya están revisadas en `tools/arte/registry.js`, grupo `protagonista`: cabezas de hombre y mujer, peinados, ropa y pantalones o faldas. Habría que sumar a `data/art/seleccion.json` un personaje `chica` igual al `chico`, con las mismas animaciones de combate. Eso necesita `assets_src/`.
-- **Colores:** el shader `game/character/palette_flash.gdshader` ya cambia rampas de 6 tonos por capa (`ramp_from` → `ramp_to`).
-  - Para elegir colores, guardaría en la partida qué rampa usar en piel, pelo y ropa.
-  - `CharacterVisual` las aplicaría al armar al jugador.
-  - Las rampas posibles salen de `assets_src/lpc/generator/palette_definitions`.
-- **Pantalla:** al no haber partida guardada, antes de la aldea:
-  - chico o chica;
-  - campo de nombre (en la web, el teclado del celu necesita `core/web_text_dialog.gd`, que ya existe);
-  - 3 filas de muestras de color;
-  - el personaje girando en el medio.
-- **Guardado:** nombre, cuerpo y colores en la sección `partida`. El nombre podría aparecer en el HUD o en el cartel de muerte.
+- Al empezar sin personaje, antes de la aldea: chico o chica, nombre y color de piel, pelo y ropa, con el personaje girando en un pedestal. Tocarlo prueba la espada, y hay un botón "Al azar". Las partidas viejas también la ven una vez.
+- Solo piezas OGA-BY 3.0; la chica tiene todas las animaciones de combate.
+- Se guarda en la partida (`personaje`), y el nombre aparece en el HUD.
+- Capturas: [creacion-chica.png](capturas-v03/creacion-chica.png) y [creacion-chico.png](capturas-v03/creacion-chico.png).
+- Decisiones: 41 en [decisiones-v03.md](decisiones-v03.md).
+- **Para probar en el celu:**
+  - ¿se leen los textos y se tocan bien las muestras de color?
+  - ¿el campo de nombre abre el teclado (en la web, con el cuadro del navegador)?

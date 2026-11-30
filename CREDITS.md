@@ -34,7 +34,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **body**: bluecarrot16; Benjamin K. Smith (BenCreating); ElizaWy; MuffinElZangano; Durrani; Nila122; kheftel; Stephen Challener (Redshrike); TheraHedwig; Evert; Pierre Vigier (pvigier); Matthew Krohn (makrohn); Johannes Sjölund (wulax); JaidynReiman; Eliza Wyatt (ElizaWy)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-child-standing-template https://opengameart.org/content/lpc-children-walk-animation https://opengameart.org/content/lpc-male-jumping-animation-by-durrani https://opengameart.org/content/lpc-jump-expanded https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-ladies https://opengameart.org/content/lpc-7-womens-shirts https://opengameart.org/content/lpc-be-seated https://opengameart.org/content/lpc-revised-character-basics https://gitlab.com/vagabondgame/lpc-characters https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads https://opengameart.org/content/lpc-character-bases https://opengameart.org/content/lpc-teen-unisex-base-clothes
-  - Archivos: 10
+  - Archivos: 16
 
 - **body_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
@@ -46,7 +46,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **feet_boots_basic**: JaidynReiman; bluecarrot16; Nila122
   - Fuente: https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes
-  - Archivos: 10
+  - Archivos: 16
 
 - **hair_braid**: Nila122; ElizaWy
   - Fuente: https://opengameart.org/content/3-hairs-for-lpc https://opengameart.org/content/lpc-hair
@@ -64,13 +64,17 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
   - Archivos: 2
 
+- **hair_ponytail2**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
+  - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
+  - Archivos: 16
+
 - **face_neutral**: JaidynReiman; ElizaWy; Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions
-  - Archivos: 9
+  - Archivos: 14
 
 - **heads_human_female**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/ https://opengameart.org/content/lpc-character-bases
-  - Archivos: 2
+  - Archivos: 8
 
 - **heads_human_male_elderly**: Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases
@@ -86,7 +90,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **legs_pants**: bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates
-  - Archivos: 10
+  - Archivos: 16
 
 - **torso_aprons_apron_full**: ElizaWy; bluecarrot16
   - Fuente: http://opengameart.org/content/lpc-clothing-updates
@@ -94,7 +98,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **torso_clothes_longsleeve2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
-  - Archivos: 10
+  - Archivos: 16
 
 - **torso_clothes_sleeveless2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: http://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts

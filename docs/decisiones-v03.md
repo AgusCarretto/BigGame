@@ -136,3 +136,15 @@ Trabajo autónomo desde el 2026-11-30. Cada decisión dice qué elegí y por qu�
     - **"Deja un cofre" y "se abre el portal" (error del juego):** el jugador terminaba en la aldea. Godot avisa `body_entered` un paso de física después de detectar la superposición. Si el jugador tocaba el portal cerrado y el portal se abría antes del paso siguiente, el aviso llegaba con el portal ya abierto y contaba como entrada. En el test pasaba seguido, porque el vaivén lleva al jugador justo encima del portal (está 160 px debajo del jefe). En el juego pasaba al pisar una salida cerrada justo en el cuadro en que moría el último enemigo, aunque el código decía que pararse encima al abrirse no cuenta.
     - **Arreglo:** `RoomExit` ya no usa `body_entered`. En cada paso de física mira si los pies del jugador tocan la salida (`Shape2D.collide` con las posiciones de ese momento), y cuenta solo el paso de afuera a adentro con la salida abierta. Al abrirse anota si el jugador ya estaba encima. `tests/exits_test.gd` reproduce el caso: con el código viejo falla, con el nuevo pasa.
     - Después del arreglo: `boss_test` y `exits_test` 25 veces cada uno y `cycle_test` 6 veces, sin fallas. No agregué reintentos ni esperas.
+41. **Creación de personaje:**
+    - **Piezas:** la chica usa las mismas que el chico en versión femenina (cuerpo, cabeza, cara, camisa de manga larga, pantalón, botas y espada), con cola de caballo (`hair_ponytail2`). Todas son OGA-BY 3.0 y tienen todas las animaciones de combate. Pantalón y no pollera, porque es para pelear.
+    - **No se elige peinado:** el pedido era cuerpo, nombre y colores. Cada cuerpo tiene un peinado.
+    - **Colores:**
+      - piel: 7 tonos humanos del generador;
+      - pelo: 8 (negro, castaño oscuro, castaño, castaño claro, rubio, colorado, blanco y azul);
+      - ropa: 8.
+      La ropa cambia solo la camisa; pantalón y botas quedan marrones. Al cambiar de chico a chica se conservan los colores.
+    - **Pantalla:** antes de la aldea, de fondo oscuro con un halo cálido. A la izquierda, el personaje en un pedestal a escala ×3, caminando en el lugar y girando un cuarto de vuelta cada 0,9 s; tocarlo hace un tajo. A la derecha, una fila por cosa, con botones de 30 px como mínimo y letra de 14 a 18 (unos 9 pt en un celular común). Botón "Al azar" para cuerpo y colores.
+    - **Nombre:** hasta 12 letras, sin saltos de línea ni espacios de más. Si queda vacío, "Aventurero" o "Aventurera". En la web el campo abre el cuadro del navegador, porque el teclado del celular no aparece con el de Godot. Se ve en el HUD, antes del lugar ("Agus · Piso 3"), y al confirmar aparece "¡Bienvenida, Agus!".
+    - **Partidas de antes del hito 6:** como no tienen personaje, al abrirlas se pide crearlo, una vez. El resto de la partida no cambia.
+    - **Tests:** la creación no se abre en los tests headless (`Main.ask_for_hero`, igual que Save no guarda en headless), para no tener que cerrarla en todos; `creation_test.gd` la prende.

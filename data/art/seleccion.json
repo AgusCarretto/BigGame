@@ -26,6 +26,31 @@
 				"hurt"
 			]
 		},
+		"chica": {
+			"tipo": "protagonista",
+			"cuerpo": "female",
+			"piezas": [
+				"shadow",
+				"body:light",
+				"heads_human_female:light",
+				"face_neutral:light",
+				"hair_ponytail2:dark_brown",
+				"torso_clothes_longsleeve2:maroon",
+				"legs_pants:brown",
+				"feet_boots_basic:brown",
+				"weapon_sword_arming:steel"
+			],
+			"animaciones": [
+				"idle",
+				"combat_idle",
+				"walk",
+				"slash",
+				"backslash",
+				"halfslash",
+				"jump",
+				"hurt"
+			]
+		},
 		"esqueleto": {
 			"tipo": "enemigo",
 			"cuerpo": "male",
@@ -99,6 +124,58 @@
 			"animaciones": [
 				"idle",
 				"walk"
+			]
+		}
+	},
+	"apariencia": {
+		"_comentario": "Colores que se eligen al crear el personaje. Cada grupo cambia la rampa de las capas cuyas piezas empiezan con estos prefijos (material de data/art/apariencia.json).",
+		"piel": {
+			"material": "body",
+			"piezas": [
+				"body",
+				"heads_",
+				"face_"
+			],
+			"colores": [
+				"light",
+				"amber",
+				"olive",
+				"taupe",
+				"bronze",
+				"brown",
+				"black"
+			]
+		},
+		"pelo": {
+			"material": "hair",
+			"piezas": [
+				"hair_"
+			],
+			"colores": [
+				"black",
+				"dark_brown",
+				"chestnut",
+				"light_brown",
+				"blonde",
+				"ginger",
+				"white",
+				"blue"
+			]
+		},
+		"ropa": {
+			"material": "cloth",
+			"piezas": [
+				"torso_"
+			],
+			"colores": [
+				"forest",
+				"maroon",
+				"red",
+				"blue",
+				"navy",
+				"purple",
+				"yellow",
+				"slate"
 			]
 		}
 	},

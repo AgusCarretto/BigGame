@@ -72,7 +72,7 @@ func _ready() -> void:
 	collision_layer = PLAYER_LAYER
 	collision_mask = WALL_LAYER | ENEMY_LAYER
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	_visual.build("chico")
+	_build_look()
 	_visual.anim_finished.connect(_on_anim_finished)
 	stats = Progress.player_stats()
 	_health.setup(int(_cfg["player"]["max_hp"]) + int(stats["vida"]))
@@ -359,6 +359,19 @@ func try_potion() -> bool:
 
 
 ## Vuelve a leer el equipo y el nivel (después de equipar, mejorar o repartir puntos). Conserva la vida que faltaba.
+## Vuelve a armar el paper doll con el personaje de la partida (al terminar de crearlo).
+func refresh_look() -> void:
+	var anim: String = _visual.anim
+	_build_look()
+	_weapon_look()
+	_visual.play(anim if anim != "" else "combat_idle")
+
+
+func _build_look() -> void:
+	_visual.build(Progress.hero_body())
+	_visual.apply_look(Progress.hero_look())
+
+
 func refresh_stats() -> void:
 	var missing: int = _health.max_hp - _health.hp
 	stats = Progress.player_stats()

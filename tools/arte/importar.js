@@ -122,13 +122,31 @@ for (const [id, ch] of Object.entries(sel.personajes)) {
         const img = decode(file);
         anims[anim] = { png: 'res://' + copy(file, name), frame, frames: img.w / frame, filas: img.h / frame };
       }
-      if (Object.keys(anims).length) capas.push({ id: `${name}_${k}`, z: l.zPos, anims, rampa });
+      if (Object.keys(anims).length) capas.push({ id: `${name}_${k}`, z: l.zPos, anims, rampa, ...(rampa ? { material: rc.material } : {}) });
     }
   }
   capas.sort((a, b) => a.z - b.z);
   const sinCuerpo = ch.animaciones.filter(a => !capas.some(c => c.anims[a]));
   if (sinCuerpo.length) die(`${id}: ninguna capa tiene ${sinCuerpo.join(', ')}`);
   parts[id] = { capas };
+}
+
+// --- Apariencia: colores que se eligen al crear el personaje (rampas de palette_definitions) ---
+// cuerpos: los personajes protagonistas; por_defecto: el color con que cada uno está en seleccion.json.
+const protas = Object.entries(sel.personajes).filter(([, ch]) => ch.tipo === "protagonista");
+const apariencia = { cuerpos: protas.map(([id]) => id), por_defecto: {}, grupos: {} };
+for (const [grupo, a] of Object.entries(sel.apariencia || {})) {
+  if (grupo.startsWith("_")) continue;
+  apariencia.grupos[grupo] = { piezas: a.piezas, colores: a.colores.map(c => ({ id: c, rampa: ramp(a.material, c).a })) };
+  for (const [id, ch] of protas) {
+    // Cada capa del protagonista que toca este grupo tiene que tener una rampa del mismo material.
+    for (const capa of parts[id].capas.filter(c => a.piezas.some(p => c.id.startsWith(p))))
+      if (capa.material !== a.material) die(`${id}: la capa ${capa.id} no tiene rampa de ${a.material} (apariencia.${grupo})`);
+    const pieza = ch.piezas.find(p => a.piezas.some(pre => p.startsWith(pre)));
+    const color = pieza && pieza.split(':')[1];
+    if (!a.colores.includes(color)) die(`${id}: el color de ${pieza} no está entre los de apariencia.${grupo}`);
+    (apariencia.por_defecto[id] ||= {})[grupo] = color;
+  }
 }
 
 const freeOrDie = (pieza, what) => {
@@ -209,6 +227,7 @@ const json = (f, o) => fs.writeFileSync(path.join(ROOT, f), JSON.stringify(o, nu
 json('data/art/parts.json', parts);
 json('data/art/tiles.json', tiles);
 json('data/art/hojas.json', hojas);
+json('data/art/apariencia.json', apariencia);
 credits.sort((a, b) => a.archivo.localeCompare(b.archivo));
 json('data/credits.json', credits);
 const byPiece = new Map();

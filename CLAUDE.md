@@ -58,7 +58,7 @@ game/
   room/          Room: plano (data/rooms/*.txt) + receta (data/rooms/recetas/*.json); WallTops, WallShadows
   fx/            HitFx (pausa, chispas, números), SwordTrail (estela), TargetMarker (marca del blanco)
   view/          GameCamera (suavizado, adelanto, sacudida y empujón), Vignette
-  ui/            Hud, TouchControls, EndPanel
+  ui/            Hud, TouchControls, EndPanel, CreationPanel y los carteles de la aldea
   main.gd        arma la sala y reinicia
 data/        combat.json, enemies.json, sounds.json, rooms/, art/ (seleccion.json, parts.json, tiles.json), credits.json
 i18n/        textos.csv
@@ -148,7 +148,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - nivel de cuenta (`LevelUpFx`);
     - mini-jefe en el piso 5 (`SkeletonBoss`, letra J, `BossBar`, `Chest`).
   - **Balance:** en `data/progresion.json`.
-  - **Falta:** el hito 6, creación de personaje; hay notas en `docs/resumen-noche.md`.
+  - **Hito 6, creación de personaje (hecho):**
+    - `CreationPanel` (`game/ui/creation_panel.gd`): chico o chica, nombre (hasta 12 letras; en la web, con el campo del navegador de `core/web_text_dialog.gd`) y color de piel, pelo y ropa. A la izquierda, el personaje girando; tocarlo prueba la espada. Botón "Al azar".
+    - Se abre al empezar si la partida no tiene personaje (también en las partidas de antes del hito 6). `Main.ask_for_hero` la apaga en los tests headless; `tests/creation_test.gd` la prende.
+    - Colores: `data/art/seleccion.json` → `apariencia` (grupos, prefijos de pieza y colores); `importar.js` genera `data/art/apariencia.json` con las rampas y el color por defecto de cada cuerpo. `CharacterVisual.apply_look()` pisa `ramp_to` de las capas de cada grupo.
+    - Se guarda en `Progress.hero` (clave `personaje` de la partida); `Progress.clean_hero()` corrige lo inválido. El nombre aparece en el HUD.
+    - Captura: modo `creacion` (o `creacion:chico`) de `tools/screenshot.gd`.
 - **Después:** lo que diga la prueba en el celu (`docs/resumen-noche.md`). Pantalla de inicio, intro y tutorial quedan para el final.
 
 ## Pendiente de decidir

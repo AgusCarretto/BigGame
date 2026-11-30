@@ -25,6 +25,9 @@ const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
 ## Lo que trae el cofre del jefe la primera vez.
 const BOSS_PRIZE: String = "espada_osea"
+## Si no hay personaje guardado, abrir la creación al empezar. Apagado en los tests headless (como el guardado
+## de Save); los tests de la creación lo prenden.
+static var ask_for_hero: bool = DisplayServer.get_name() != "headless"
 
 ## La sala actual (Room en la mazmorra, Village en la aldea; las dos responden lo mismo a Main).
 var room: Node2D
@@ -41,6 +44,7 @@ var _rooms: Array = []
 var _room_cfg: Dictionary
 var _alive_enemies: int = 0
 var _ended: bool = false
+var creation: CreationPanel
 
 @onready var hud: Hud = $Hud
 @onready var controls: TouchControls = $TouchControls
@@ -79,7 +83,27 @@ func _ready() -> void:
 	inventory.equipment_changed.connect(func() -> void:
 		player.refresh_stats()
 		_save())
+	creation = CreationPanel.new()
+	creation.name = "CreationPanel"
+	add_child(creation)
+	creation.done.connect(_on_hero_created)
 	go_to("aldea")
+	if ask_for_hero:
+		# Al final del cuadro, después de armar la aldea (restart también va al final del cuadro y despausa).
+		_ask_hero.call_deferred()
+
+
+func _ask_hero() -> void:
+	if not Progress.has_hero():
+		creation.open()
+
+
+func _on_hero_created() -> void:
+	player.refresh_look()
+	_refresh_hud()
+	toast.show_text((tr("WELCOME_BOY") if Progress.hero_body() == "chico" else tr("WELCOME_GIRL")) % Progress.hero_name(), HUD_GOLD)
+	_sfx("levelup")
+	_save()
 
 
 func floors() -> int:
@@ -518,6 +542,7 @@ func _celebrate_level() -> void:
 
 func _refresh_hud() -> void:
 	hud.set_xp(Progress.level, float(Progress.xp) / Progress.xp_to_next())
+	hud.set_hero_name(Progress.hero_name())
 	inventory.update_badge()
 	hud.set_gold(Progress.banked, Progress.run_gold)
 	hud.set_place(tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)

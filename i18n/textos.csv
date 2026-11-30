@@ -85,3 +85,21 @@ GOT_ITEM,You got: %s! Wear it from the Bag,¡Conseguiste: %s! Ponétela desde la
 GOT_POTIONS,The chest had 2 potions,El cofre tenía 2 pociones
 MS_BOSS,Defeat the Skeleton King,Vencer al Rey Esqueleto
 BOSS_WARNING,The Skeleton King awaits…,El Rey Esqueleto te espera…
+CREATE_TITLE,Create your character,Creá tu personaje
+CREATE_BODY,Body,Cuerpo
+BODY_BOY,Boy,Chico
+BODY_GIRL,Girl,Chica
+CREATE_NAME,Name,Nombre
+CREATE_NAME_HINT,Tap to type,Tocá para escribir
+CREATE_NAME_WEB,"Type your character's name (up to 12 letters).",Escribí el nombre de tu personaje (hasta 12 letras).
+CREATE_SKIN,Skin,Piel
+CREATE_HAIR,Hair,Pelo
+CREATE_CLOTHES,Clothes,Ropa
+CREATE_RANDOM,Random,Al azar
+CREATE_START,Let's go!,¡A la aventura!
+NAME_DEFAULT_BOY,Adventurer,Aventurero
+NAME_DEFAULT_GIRL,Adventurer,Aventurera
+ACCEPT,OK,Aceptar
+CANCEL,Cancel,Cancelar
+WELCOME_BOY,"Welcome, %s!","¡Bienvenido, %s!"
+WELCOME_GIRL,"Welcome, %s!","¡Bienvenida, %s!"

@@ -3,14 +3,32 @@ extends SceneTree
 ## Uso: godot --path . --windowed --script res://tools/screenshot.gd -- <archivo.png> [combate|norte]
 ##   combate: el chico en pleno espadazo entre esqueletos (por defecto)
 ##   norte:   el chico junto a la pared con antorchas, para ver escenario y luces
+##   creacion[:chico|chica]: la pantalla de creación de personaje, con colores de ejemplo
 
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var out: String = args[0] if args.size() > 0 else "docs/capturas-v01/etapa1.png"
 	var mode: String = args[1] if args.size() > 1 else "combate"
+	# La creación solo se abre en el modo "creacion" (aunque la partida local no tenga personaje).
+	Main.ask_for_hero = false
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _wait(0.4)
+	if mode.begins_with("creacion"):
+		var cp: CreationPanel = main.creation
+		cp.open()
+		var girl: bool = not mode.ends_with(":chico")
+		cp.pick_body("chica" if girl else "chico")
+		for pick: Array in ([["piel", "amber"], ["pelo", "ginger"], ["ropa", "navy"]] if girl else [["piel", "olive"], ["pelo", "black"], ["ropa", "red"]]):
+			cp.pick_color(pick[0], pick[1])
+		cp.set_hero_name("Agus")
+		await _wait(1.25)
+		var img_c: Image = root.get_texture().get_image()
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out.get_base_dir()))
+		img_c.save_png("res://" + out)
+		print("captura: ", out)
+		quit()
+		return
 	if mode.begins_with("lugar:"):
 		# Un lugar cualquiera (lugar:aldea, lugar:piso2...) con el jugador en un punto del plano (x,y en tiles).
 		var parts: PackedStringArray = mode.split(":")

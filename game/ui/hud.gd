@@ -21,6 +21,7 @@ var _trail: float = 1.0
 var _banked: int = 0
 var _run: int = 0
 var _place: String = ""
+var _hero_name: String = ""
 var _gold_pop: float = 0.0
 var _level: int = 1
 var _xp_frac: float = 0.0
@@ -63,6 +64,11 @@ func shown_gold() -> int:
 	return _banked + _run
 
 
+func set_hero_name(text: String) -> void:
+	_hero_name = text
+	_draw.queue_redraw()
+
+
 func set_place(text: String) -> void:
 	_place = text
 
@@ -77,6 +83,10 @@ func set_xp(level: int, frac: float) -> void:
 
 func shown_level() -> int:
 	return _level
+
+
+func shown_hero_name() -> String:
+	return _hero_name
 
 
 func shown_place() -> String:
@@ -122,5 +132,11 @@ func _on_draw() -> void:
 	_text(Vector2(BAR_POS.x + 15, gy), gold_text, 16, GOLD)
 	if _run > 0:
 		_text(Vector2(BAR_POS.x + 20 + _font.get_string_size(gold_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, gy), "+%d" % _run, 16, RUN_GOLD)
+	# Nombre del personaje y lugar: "Agus · Piso 3".
+	var px: float = BAR_POS.x
+	if _hero_name != "":
+		for part: Array in [[_hero_name, GOLD], [" · ", Color(0.7, 0.66, 0.6)]]:
+			_text(Vector2(px, BAR_POS.y + 52.0), part[0], 14, part[1])
+			px += _font.get_string_size(part[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 	if _place != "":
-		_text(Vector2(BAR_POS.x, BAR_POS.y + 52.0), _place, 14, Color(0.95, 0.92, 0.85))
+		_text(Vector2(px, BAR_POS.y + 52.0), _place, 14, Color(0.95, 0.92, 0.85))

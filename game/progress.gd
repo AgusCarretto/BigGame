@@ -30,6 +30,8 @@ static var xp: int = 0
 static var points: int = 0
 static var spent: Dictionary = {"vida": 0, "fuerza": 0, "velocidad": 0}
 static var equipped: Dictionary = {}
+## El personaje elegido al empezar: {"cuerpo", "nombre", "piel", "pelo", "ropa"}. Vacío = todavía no se creó.
+static var hero: Dictionary = {}
 
 static var _econ: Dictionary = {}
 static var _prog: Dictionary = {}
@@ -48,6 +50,7 @@ static func prog() -> Dictionary:
 
 
 static func new_game() -> void:
+	hero = {}
 	level = 1
 	xp = 0
 	points = 0
@@ -127,7 +130,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate()}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate()}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -144,6 +147,7 @@ static func from_dict(d: Dictionary) -> void:
 	var sp: Dictionary = _counts(d.get("repartidos", spent))
 	for k: String in ["vida", "fuerza", "velocidad"]:
 		spent[k] = mini(int(sp.get(k, 0)), int(prog()["experiencia"]["maximo_por_atributo"]))
+	hero = clean_hero(d.get("personaje", hero))
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 
@@ -371,3 +375,64 @@ static func spend(stat: String) -> bool:
 	points -= 1
 	spent[stat] = int(spent[stat]) + 1
 	return true
+
+# --- Personaje ---
+
+const NAME_MAX: int = 12
+
+
+static func has_hero() -> bool:
+	return not hero.is_empty()
+
+
+## Cuerpo del protagonista ("chico" o "chica"; "chico" si todavía no se creó).
+static func hero_body() -> String:
+	return str(hero.get("cuerpo", "chico"))
+
+
+## Colores por grupo (piel, pelo, ropa) para CharacterVisual.apply_look.
+static func hero_look() -> Dictionary:
+	var out: Dictionary = (CharacterVisual.appearance()["por_defecto"][hero_body()] as Dictionary).duplicate()
+	for g: String in out:
+		if hero.has(g):
+			out[g] = hero[g]
+	return out
+
+
+static func hero_name() -> String:
+	return str(hero.get("nombre", ""))
+
+
+## Guarda el personaje elegido, corrigiendo lo que no sea válido.
+static func set_hero(body: String, name_: String, look: Dictionary) -> void:
+	var d: Dictionary = look.duplicate()
+	d["cuerpo"] = body
+	d["nombre"] = name_
+	hero = clean_hero(d)
+
+
+## Un personaje válido o {} si no lo es: cuerpo conocido, nombre recortado y colores que existen (si no, los de
+## por defecto de ese cuerpo).
+static func clean_hero(v: Variant) -> Dictionary:
+	if not v is Dictionary:
+		return {}
+	var a: Dictionary = CharacterVisual.appearance()
+	var body: String = str(v.get("cuerpo", ""))
+	if not (a["cuerpos"] as Array).has(body):
+		return {}
+	var out: Dictionary = {"cuerpo": body, "nombre": clean_name(str(v.get("nombre", "")))}
+	for g: String in a["grupos"]:
+		var c: String = str(v.get(g, ""))
+		var ok: bool = (a["grupos"][g]["colores"] as Array).any(func(x: Dictionary) -> bool: return x["id"] == c)
+		out[g] = c if ok else str(a["por_defecto"][body][g])
+	return out
+
+
+## Sin saltos de línea ni caracteres de control, sin espacios de más y con NAME_MAX letras como mucho.
+static func clean_name(s: String) -> String:
+	var out: String = ""
+	for ch: String in s:
+		var code: int = ch.unicode_at(0)
+		out += " " if code < 32 or code == 127 else ch
+	var words: PackedStringArray = out.split(" ", false)
+	return " ".join(words).substr(0, NAME_MAX).strip_edges()
