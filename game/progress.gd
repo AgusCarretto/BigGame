@@ -22,6 +22,9 @@ static var run_mats: Dictionary = {}
 ## Enemigos vencidos en la mazmorra por tipo (para los hitos) e hitos ya cobrados.
 static var kills: Dictionary = {}
 static var claimed: Array = []
+## Objetos que tenés ({"id", "nivel"}) y cuál está puesto en cada ranura (índice en `items`, -1 = nada).
+static var items: Array = []
+static var equipped: Dictionary = {}
 
 static var _econ: Dictionary = {}
 static var _prog: Dictionary = {}
@@ -40,6 +43,10 @@ static func prog() -> Dictionary:
 
 
 static func new_game() -> void:
+	items = []
+	equipped = {"arma": -1, "armadura": -1}
+	for id: String in prog()["inventario_inicial"]:
+		equip(add_item(id))
 	mats = {}
 	run_mats = {}
 	kills = {}
@@ -111,7 +118,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate()}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate()}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -121,6 +128,7 @@ static func from_dict(d: Dictionary) -> void:
 	portal_floor = maxi(0, int(d.get("portal", portal_floor)))
 	mats = _counts(d.get("materiales", mats))
 	kills = _counts(d.get("muertes", kills))
+	_load_items(d)
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 
@@ -189,3 +197,76 @@ static func claim_milestones() -> int:
 		claimed.append(m["id"])
 	banked += got
 	return got
+
+# --- Inventario y equipo ---
+
+static func item_def(id: String) -> Dictionary:
+	return prog()["objetos"].get(id, {})
+
+
+## Suma un objeto (nivel 0) y devuelve su índice.
+static func add_item(id: String) -> int:
+	items.append({"id": id, "nivel": 0})
+	return items.size() - 1
+
+
+## Pone el objeto `index` en su ranura (saca el que estaba).
+static func equip(index: int) -> void:
+	if index < 0 or index >= items.size():
+		return
+	equipped[item_def(items[index]["id"])["ranura"]] = index
+
+
+static func equipped_item(slot: String) -> Dictionary:
+	var i: int = int(equipped.get(slot, -1))
+	return items[i] if i >= 0 and i < items.size() else {}
+
+
+static func is_equipped(index: int) -> bool:
+	return equipped.values().has(index)
+
+
+## Lo que da un objeto a su nivel: {"dano": n, "defensa": n}.
+static func item_stats(item: Dictionary) -> Dictionary:
+	var d: Dictionary = item_def(item["id"])
+	var lv: int = int(item["nivel"])
+	return {
+		"dano": int(d.get("dano", 0)) + int(d.get("dano_por_nivel", 0)) * lv,
+		"defensa": int(d.get("defensa", 0)) + int(d.get("defensa_por_nivel", 0)) * lv,
+	}
+
+
+## Lo que cambia en el jugador por el equipo y el nivel de cuenta. Todo en cero (y multiplicadores en 1) si no hay nada.
+static func player_stats() -> Dictionary:
+	var st := {"vida": 0, "dano": 0, "defensa": 0, "fuerza": 1.0, "velocidad": 1.0, "nivel_arma": 0, "tinte_arma": ""}
+	for slot: String in ["arma", "armadura"]:
+		var it: Dictionary = equipped_item(slot)
+		if it.is_empty():
+			continue
+		var s: Dictionary = item_stats(it)
+		st["dano"] += s["dano"]
+		st["defensa"] += s["defensa"]
+		if slot == "arma":
+			st["nivel_arma"] = int(it["nivel"])
+			st["tinte_arma"] = str(item_def(it["id"]).get("tinte", ""))
+	return st
+
+
+static func _load_items(d: Dictionary) -> void:
+	var raw: Variant = d.get("objetos", null)
+	if not raw is Array:
+		return
+	var loaded: Array = []
+	for it: Variant in raw:
+		if it is Dictionary and not item_def(str(it.get("id", ""))).is_empty():
+			loaded.append({"id": str(it["id"]), "nivel": clampi(int(it.get("nivel", 0)), 0, 99)})
+	if loaded.is_empty():
+		return
+	items = loaded
+	equipped = {"arma": -1, "armadura": -1}
+	var eq: Variant = d.get("puesto", {})
+	if eq is Dictionary:
+		for slot: String in ["arma", "armadura"]:
+			var i: int = int(eq.get(slot, -1))
+			if i >= 0 and i < items.size() and item_def(items[i]["id"])["ranura"] == slot:
+				equipped[slot] = i

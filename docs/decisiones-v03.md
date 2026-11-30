@@ -43,3 +43,20 @@ Trabajo autónomo desde el 2026-11-30. Cada decisión dice qué elegí y por qu�
 
     Solo cuentan los enemigos de la mazmorra; los de la sala de pruebas reaparecen y se podrían farmear. Se cobran una sola vez.
 11. **Guardado:** se suman materiales, enemigos vencidos por tipo y hazañas cobradas.
+## v0.3, hito 2: inventario y equipo
+
+12. **Ranuras:** arma y armadura; el amuleto queda para después, como pediste. Se empieza con la espada corta y el jubón de cuero puestos.
+    - **Espada corta:** daño +0, +4 por nivel.
+    - **Jubón:** defensa +0, +2 por nivel.
+    - Sin mejoras no suman nada, así el balance de v0.2 queda igual.
+13. **Cómo cuentan:**
+    - El daño del arma se suma a cada tajo del combo.
+    - La defensa se resta a cada golpe que recibís, con un mínimo de 1.
+    - Los valores están en `data/progresion.json` (`objetos`).
+14. **Pantalla de inventario:** botón "Bolsa" arriba a la derecha, al lado de "Menú". Pausa el juego.
+    - **Izquierda:** lo que tenés puesto, con ícono grande, nombre (+N en dorado si está mejorado) y su número.
+    - **Derecha:** la bolsa en dos columnas de botones grandes. Tocar un objeto lo equipa.
+    - **Abajo:** materiales, pociones y oro.
+    - Se puede abrir también en la mazmorra; el juego queda en pausa.
+15. **Lo que no cambia:** la armadura no cambia la ropa del personaje. El arma se va a ver distinta con las mejoras (hito 3).
+16. **Cartel del anciano:** para que entre en el celular, cada botón dice cuánto vendés ("Vender 7 huesos (+35 de oro)"), en vez de listar las cantidades aparte.

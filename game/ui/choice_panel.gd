@@ -25,7 +25,7 @@ func _ready() -> void:
 	panel.add_theme_stylebox_override("panel", ShopPanel.panel_style())
 	_dim.add_child(panel)
 	_box = VBoxContainer.new()
-	_box.add_theme_constant_override("separation", 5)
+	_box.add_theme_constant_override("separation", 4)
 	_box.custom_minimum_size = Vector2(250, 0)
 	panel.add_child(_box)
 	_dim.visible = false
@@ -65,7 +65,7 @@ func open(title: String, lines: Array, options: Array, icon: Texture2D = null) -
 	for o: Dictionary in options:
 		var b := Button.new()
 		b.text = o["text"]
-		b.custom_minimum_size = Vector2(0, 34)
+		b.custom_minimum_size = Vector2(0, 30)
 		b.disabled = bool(o.get("disabled", false))
 		b.pressed.connect(o["action"])
 		_box.add_child(b)

@@ -8,6 +8,8 @@ extends CharacterBody2D
 ## Teclado y botones táctiles llegan como acciones (attack, dodge, item); el joystick escribe move_input.
 
 signal hp_changed(hp: int, max_hp: int)
+## El equipo o el nivel cambiaron (la espada se ve distinta, la vida máxima cambia...).
+signal stats_changed
 signal potions_changed(count: int)
 signal potion_used(healed: int)
 signal hurt(amount: int)
@@ -55,6 +57,8 @@ var _ghost_left: float = 0.0
 var _knock: Vector2 = Vector2.ZERO
 var _buffered: Dictionary = {} # acción -> hasta cuándo vale el toque (ms de reloj real)
 var _last_swing_ms: int = -10000
+## Lo que suman el equipo y el nivel (Progress.player_stats()).
+var stats: Dictionary = {}
 
 @onready var _visual: CharacterVisual = $Visual
 
@@ -68,7 +72,8 @@ func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_visual.build("chico")
 	_visual.anim_finished.connect(_on_anim_finished)
-	_health.setup(int(_cfg["player"]["max_hp"]))
+	stats = Progress.player_stats()
+	_health.setup(int(_cfg["player"]["max_hp"]) + int(stats["vida"]))
 	_health.changed.connect(func(hp: int, max_hp: int) -> void: hp_changed.emit(hp, max_hp))
 	potions = int(_cfg["potion"]["count"])
 	_visual.play("combat_idle", Vector2.DOWN)
@@ -111,7 +116,7 @@ func _physics_process(delta: float) -> void:
 	var p: Dictionary = _cfg["player"]
 	match state:
 		State.FREE:
-			var want: Vector2 = input * float(p["speed"])
+			var want: Vector2 = input * float(p["speed"]) * float(stats["velocidad"])
 			var rate: float = float(p["accel"]) if input.length() > 0.05 else float(p["decel"])
 			_move_vel = _move_vel.move_toward(want, rate * delta)
 			velocity = _move_vel
@@ -255,7 +260,7 @@ func _track_target(nudge: bool) -> void:
 
 
 func _strike() -> void:
-	var damage: int = int(_step["damage"])
+	var damage: int = roundi((int(_step["damage"]) + int(stats["dano"])) * float(stats["fuerza"]))
 	var half_arc: float = deg_to_rad(float(_atk["arc_deg"])) / 2.0
 	var reach: float = float(_atk["range"])
 	for e: Node2D in _enemies():
@@ -350,8 +355,18 @@ func try_potion() -> bool:
 	return true
 
 
+## Vuelve a leer el equipo y el nivel (después de equipar, mejorar o repartir puntos). Conserva la vida que faltaba.
+func refresh_stats() -> void:
+	var missing: int = _health.max_hp - _health.hp
+	stats = Progress.player_stats()
+	_health.setup(int(_cfg["player"]["max_hp"]) + int(stats["vida"]))
+	_health.set_hp(maxi(1, _health.max_hp - missing))
+	stats_changed.emit()
+
+
 ## Golpe de un enemigo. Devuelve true si dolió.
 func take_hit(damage: int, from: Vector2) -> bool:
+	damage = maxi(1, damage - int(stats.get("defensa", 0)))
 	if state == State.DEAD or not _health.apply_damage(damage, from):
 		return false
 	_health.make_invulnerable(float(_cfg["player"]["hurt_invuln"]))

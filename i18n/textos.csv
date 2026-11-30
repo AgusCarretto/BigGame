@@ -40,15 +40,28 @@ DESCEND_PORTAL,Floor %d (last portal),Piso %d (último portal)
 SIGN_ELDER,Collector,Coleccionista
 ELDER_TITLE,The old collector,El anciano coleccionista
 ELDER_TEXT,"I buy whatever you bring up from below, and I pay well for deeds.","Te compro lo que traigas de abajo, y pago bien las hazañas."
-ELDER_HAVE,%s: %d (%d gold each),%s: %d (%d de oro c/u)
-ELDER_SELL,Sell %s (+%d gold),Vender %s (+%d de oro)
+ELDER_SELL,Sell %d %s (+%d gold),Vender %d %s (+%d de oro)
 ELDER_MS,Deed: %s (+%d),Hazaña: %s (+%d)
 ELDER_CLAIM,Collect deeds (+%d gold),Cobrar hazañas (+%d de oro)
-MAT_BONE,Bones,Huesos
-MAT_WING,Wings,Alas
-MAT_JELLY,Jelly,Gelatina
+MAT_BONE,bones,huesos
+MAT_WING,wings,alas
+MAT_JELLY,jelly,gelatina
 MS_FIRST_SKELETON,First skeleton,Primer esqueleto
 MS_BATS,10 bats,10 murciélagos
 MS_SLIMES,10 slimes,10 babas
 MS_SKELETONS,25 skeletons,25 esqueletos
 MS_FLOOR,Reach floor %d,Llegar al piso %d
+BAG,Bag,Bolsa
+BAG_TITLE,Inventory,Inventario
+BAG_EQUIPPED,Equipped,Puesto
+BAG_HINT,Tap an item to wear it,Tocá un objeto para ponértelo
+BAG_ITEMS,Bag,Bolsa
+BAG_ON,(worn),(puesto)
+SLOT_WEAPON,Weapon,Arma
+SLOT_ARMOR,Armor,Armadura
+SLOT_EMPTY,Nothing,Nada
+STAT_DAMAGE,Damage +%d,Daño +%d
+STAT_DEFENSE,Defense +%d,Defensa +%d
+IT_SHORT_SWORD,Short sword,Espada corta
+IT_BONE_SWORD,Bone sword,Espada ósea
+IT_JERKIN,Leather jerkin,Jubón de cuero

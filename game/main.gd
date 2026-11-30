@@ -46,6 +46,7 @@ var _ended: bool = false
 @onready var shop: ShopPanel = $ShopPanel
 @onready var toast: Toast = $Toast
 @onready var choice: ChoicePanel = $ChoicePanel
+@onready var inventory: InventoryPanel = $InventoryPanel
 
 
 func _ready() -> void:
@@ -65,6 +66,9 @@ func _ready() -> void:
 		player.potions = Progress.potions
 		_refresh_hud()
 		_sfx("buy")
+		_save())
+	inventory.equipment_changed.connect(func() -> void:
+		player.refresh_stats()
 		_save())
 	go_to("aldea")
 
@@ -94,6 +98,7 @@ func restart() -> void:
 	panel.hide_panel()
 	shop.close()
 	choice.close()
+	inventory.close()
 	get_tree().paused = false
 	for n: Node in [room, fx, camera, hitboxes]:
 		if n:
@@ -269,9 +274,8 @@ func _open_elder() -> void:
 	for id: String in p["materiales"]:
 		var n: int = Progress.mat_count(id)
 		var name: String = tr(p["materiales"][id]["nombre"])
-		lines.append(tr("ELDER_HAVE") % [name, n, Progress.mat_price(id)])
 		if n > 0:
-			options.append({"text": tr("ELDER_SELL") % [name, n * Progress.mat_price(id)], "action": func() -> void:
+			options.append({"text": tr("ELDER_SELL") % [n, name, n * Progress.mat_price(id)], "action": func() -> void:
 				Progress.sell_mat(id)
 				_after_trade()})
 	var pending: Array = Progress.pending_milestones()
