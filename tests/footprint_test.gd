@@ -62,7 +62,9 @@ func _initialize() -> void:
 		var hit_top: float = sh.position.y - (sh.shape as RectangleShape2D).size.y / 2.0
 		var feet: float = hit_top - PLAYER_RADIUS
 		var top: float = s.position.y + _opaque_top(s)
-		_check(feet <= top + TOP_FACE, "%s: frenado desde atrás, los pies quedan en %.0f (el dibujo empieza en %.0f)" % [key, feet, top])
+		# Solo las cosas bajas (hasta 40 px): detrás de algo alto (una pila de barriles) quedar tapado es lo correcto.
+		if top >= -40.0:
+			_check(feet <= top + TOP_FACE, "%s: frenado desde atrás, los pies quedan en %.0f (el dibujo empieza en %.0f)" % [key, feet, top])
 
 	_section("los aldeanos caminan sin atravesar nada")
 	var exclude: Array[RID] = []
