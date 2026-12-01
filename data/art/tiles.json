@@ -2381,5 +2381,436 @@
 			"flores": 12,
 			"arbolito": 12
 		}
+	},
+	"silvestres": {
+		"png": "res://assets/lpc/tiles/silvestres.png",
+		"tamano": 16,
+		"piezas": {
+			"roja_a": [
+				0,
+				0,
+				16,
+				16
+			],
+			"roja_b": [
+				16,
+				0,
+				16,
+				16
+			],
+			"roja_c": [
+				32,
+				0,
+				16,
+				16
+			],
+			"roja_d": [
+				48,
+				0,
+				16,
+				16
+			],
+			"amarilla_a": [
+				64,
+				0,
+				16,
+				16
+			],
+			"amarilla_b": [
+				80,
+				0,
+				16,
+				16
+			],
+			"amarilla_c": [
+				96,
+				0,
+				16,
+				16
+			],
+			"amarilla_d": [
+				112,
+				0,
+				16,
+				16
+			],
+			"azul_a": [
+				0,
+				16,
+				16,
+				16
+			],
+			"azul_b": [
+				16,
+				16,
+				16,
+				16
+			],
+			"azul_c": [
+				32,
+				16,
+				16,
+				16
+			],
+			"azul_d": [
+				48,
+				16,
+				16,
+				16
+			],
+			"rosa_a": [
+				64,
+				16,
+				16,
+				16
+			],
+			"rosa_b": [
+				80,
+				16,
+				16,
+				16
+			],
+			"rosa_c": [
+				96,
+				16,
+				16,
+				16
+			],
+			"rosa_d": [
+				112,
+				16,
+				16,
+				16
+			],
+			"blanca_a": [
+				0,
+				32,
+				16,
+				16
+			],
+			"blanca_b": [
+				16,
+				32,
+				16,
+				16
+			],
+			"blanca_c": [
+				32,
+				32,
+				16,
+				16
+			],
+			"blanca_d": [
+				48,
+				32,
+				16,
+				16
+			]
+		},
+		"pie": {}
+	},
+	"hongos": {
+		"png": "res://assets/lpc/tiles/hongos.png",
+		"tamano": 32,
+		"piezas": {
+			"naranja": [
+				0,
+				0,
+				32,
+				32
+			],
+			"blanco": [
+				32,
+				0,
+				32,
+				32
+			],
+			"verde": [
+				64,
+				0,
+				32,
+				32
+			],
+			"ramo_naranja": [
+				96,
+				0,
+				32,
+				32
+			],
+			"ramo_blanco": [
+				128,
+				0,
+				32,
+				32
+			],
+			"ramo_verde": [
+				160,
+				0,
+				32,
+				32
+			],
+			"rojo": [
+				192,
+				0,
+				32,
+				32
+			],
+			"marron": [
+				224,
+				0,
+				32,
+				32
+			],
+			"perla": [
+				0,
+				32,
+				32,
+				32
+			],
+			"azul": [
+				32,
+				32,
+				32,
+				32
+			],
+			"ocre": [
+				64,
+				32,
+				32,
+				32
+			],
+			"pizarra": [
+				96,
+				32,
+				32,
+				32
+			],
+			"chato_naranja": [
+				128,
+				32,
+				32,
+				32
+			],
+			"chato_marron": [
+				160,
+				32,
+				32,
+				32
+			],
+			"chato_lila": [
+				192,
+				32,
+				32,
+				32
+			],
+			"esporas": [
+				224,
+				32,
+				32,
+				32
+			],
+			"esporas_b": [
+				0,
+				64,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"naranja": 9,
+			"blanco": 9,
+			"verde": 9,
+			"ramo_naranja": 7,
+			"ramo_blanco": 7,
+			"ramo_verde": 7,
+			"rojo": 9,
+			"marron": 9,
+			"perla": 9,
+			"azul": 6,
+			"ocre": 6,
+			"pizarra": 6,
+			"chato_naranja": 10,
+			"chato_marron": 10,
+			"chato_lila": 10,
+			"esporas": 7,
+			"esporas_b": 6
+		}
+	},
+	"rocas": {
+		"png": "res://assets/lpc/tiles/rocas.png",
+		"tamano": 32,
+		"piezas": {
+			"grande": [
+				0,
+				0,
+				64,
+				96
+			],
+			"alta": [
+				64,
+				0,
+				64,
+				64
+			],
+			"redonda": [
+				128,
+				0,
+				64,
+				64
+			],
+			"chata": [
+				192,
+				0,
+				64,
+				32
+			],
+			"media": [
+				0,
+				96,
+				32,
+				32
+			],
+			"piedrita": [
+				32,
+				96,
+				32,
+				32
+			],
+			"baja": [
+				64,
+				96,
+				64,
+				32
+			],
+			"baja_b": [
+				128,
+				96,
+				64,
+				32
+			],
+			"canto": [
+				192,
+				96,
+				32,
+				32
+			],
+			"guijarro": [
+				224,
+				96,
+				32,
+				32
+			]
+		},
+		"pie": {
+			"grande": 5,
+			"alta": 1,
+			"redonda": 7,
+			"chata": 1,
+			"media": 1,
+			"piedrita": 5,
+			"baja": 1,
+			"canto": 2,
+			"guijarro": 12
+		}
+	},
+	"pasto_alto": {
+		"png": "res://assets/lpc/tiles/pasto_alto.png",
+		"tamano": 32,
+		"piezas": {
+			"mata_a": [
+				0,
+				0,
+				32,
+				40
+			],
+			"mata_b": [
+				32,
+				0,
+				32,
+				40
+			],
+			"mata_c": [
+				64,
+				0,
+				32,
+				40
+			],
+			"alto_a": [
+				96,
+				0,
+				32,
+				56
+			],
+			"alto_b": [
+				128,
+				0,
+				32,
+				56
+			],
+			"alto_c": [
+				160,
+				0,
+				32,
+				56
+			],
+			"medio_a": [
+				192,
+				0,
+				32,
+				50
+			],
+			"medio_b": [
+				224,
+				0,
+				32,
+				50
+			],
+			"medio_c": [
+				0,
+				64,
+				32,
+				50
+			]
+		},
+		"pie": {
+			"mata_a": 5,
+			"mata_b": 5,
+			"mata_c": 5,
+			"alto_a": 3,
+			"alto_b": 3,
+			"alto_c": 3,
+			"medio_a": 4,
+			"medio_b": 4,
+			"medio_c": 4
+		}
+	},
+	"troncos": {
+		"png": "res://assets/lpc/tiles/troncos.png",
+		"tamano": 32,
+		"piezas": {
+			"seco": [
+				0,
+				0,
+				96,
+				128
+			],
+			"tocon": [
+				96,
+				0,
+				64,
+				40
+			],
+			"tronco": [
+				160,
+				0,
+				32,
+				72
+			]
+		},
+		"pie": {
+			"seco": 3,
+			"tocon": 4,
+			"tronco": 3
+		}
 	}
 }

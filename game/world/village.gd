@@ -100,6 +100,14 @@ func _ready() -> void:
 				"a": _bush(base)
 				",": _deco("plantas", recipe["flores"][_rng.randi() % recipe["flores"].size()], _cell_center(c) + Vector2(_rng.randi_range(-6, 6), _rng.randi_range(-4, 8)))
 				"j": _plant_tall("juncos", base)
+				"v": _wildflowers(c)
+				"i": _grass_tall(base, c)
+				"y": _mushroom(base, c)
+				"p": _pebbles(c)
+				"r": _rock(base, c)
+				"l": _log(base, c)
+				"u": _stump(base, c)
+				"e": _dead_tree(base, c)
 				"n": _deco("plantas", "nenufar" if _rng.randf() < 0.5 else "nenufar_b", _cell_center(c), -14)
 				"f": _fence(c)
 				"g": _crop(c)
@@ -1079,6 +1087,112 @@ func _bush(base: Vector2) -> void:
 	var kinds: Array = recipe["arbustos"]
 	var body := _solid("plantas", kinds[_rng.randi() % kinds.size()], base, Vector2(20, 8), 26.0)
 	body.name = "Bush"
+
+
+## Lo mueve el viento (pasto alto, árboles, arbustos, juncos).
+func _sway(_s: Sprite2D, _strength: float) -> void:
+	pass
+
+
+# --- Flora del hito 4 (recipe["flora"]): cada celda sortea con su propio generador, así agregar flora no cambia
+# los árboles ni las flores de antes ---
+
+func _cell_rng(c: Vector2i) -> RandomNumberGenerator:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash(c) ^ 0x5eed
+	return r
+
+
+func _pick(r: RandomNumberGenerator, list: Array) -> String:
+	return str(list[r.randi() % list.size()])
+
+
+## Manchón de flores silvestres: cuatro a seis matitas de 16 px en el piso, casi todas de un mismo color por celda
+## (así se lee como manchón y no como puntitos sueltos).
+func _wildflowers(c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var list: Array = recipe["flora"]["silvestres"]
+	var main_color: String = _pick(r, list).get_slice("_", 0)
+	for i: int in 4 + r.randi() % 3:
+		var pieza: String = _pick(r, list)
+		if r.randf() < 0.7:
+			pieza = main_color + "_" + pieza.get_slice("_", 1)
+		_deco("silvestres", pieza, _cell_center(c) + Vector2(r.randi_range(-12, 12), r.randi_range(-11, 11)))
+
+
+## Pasto alto: se para y se ordena por profundidad, no choca y lo mueve el viento.
+func _grass_tall(base: Vector2, c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var node := Node2D.new()
+	node.position = base + Vector2(r.randi_range(-6, 6), -4 - r.randi_range(0, 8))
+	var s := _standing("pasto_alto", _pick(r, recipe["flora"]["pasto_alto"]))
+	s.flip_h = r.randf() < 0.5
+	node.add_child(s)
+	add_child(node)
+	_sway(s, 0.8)
+
+
+## Hongos al pie de los árboles: chicos y en ramo casi siempre, alguno grande de color.
+func _mushroom(base: Vector2, c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var kinds: Dictionary = recipe["flora"]["hongos"]
+	var node := Node2D.new()
+	node.position = base + Vector2(r.randi_range(-8, 8), -6 - r.randi_range(0, 10))
+	node.add_child(_standing("hongos", _pick(r, kinds["grandes"] if r.randf() < 0.25 else kinds["chicos"])))
+	add_child(node)
+
+
+func _pebbles(c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	_deco("rocas", _pick(r, recipe["flora"]["piedritas"]), _cell_center(c) + Vector2(r.randi_range(-8, 8), r.randi_range(-6, 6)))
+
+
+## Roca que choca con su base (el ancho y el fondo de cada una están en la receta).
+func _rock(base: Vector2, c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var rocks: Dictionary = recipe["flora"]["rocas"]
+	var pieza: String = _pick(r, rocks.keys())
+	var hit: Array = rocks[pieza]
+	var body := _solid("rocas", pieza, base, Vector2(hit[0], hit[1]), float(hit[0]) + 4.0)
+	body.name = "Rock"
+	(body.get_child(0) as Sprite2D).flip_h = r.randf() < 0.5
+
+
+## Tronco caído: el tronco suelto de la hoja de árboles, acostado (girado justo 90°, sigue nítido).
+func _log(base: Vector2, c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var body := StaticBody2D.new()
+	body.name = "Log"
+	body.collision_layer = WALL_LAYER
+	body.position = base + Vector2(_tile / 2.0, -6)
+	var s := _sprite("troncos", "tronco")
+	s.centered = true
+	s.rotation = PI / 2.0 if r.randf() < 0.5 else -PI / 2.0
+	s.position = Vector2(0, -s.region_rect.size.x / 2.0)
+	body.add_child(s)
+	var len_: float = s.region_rect.size.y
+	_rect_shape_local(body, Rect2(-len_ / 2.0 + 4, -14, len_ - 8, 14))
+	_shadow(body, Vector2(len_, 10), Vector2(3, 0))
+	add_child(body)
+
+
+func _stump(base: Vector2, c: Vector2i) -> void:
+	var body := _solid("troncos", "tocon", base, Vector2(30, 12), 40.0)
+	body.name = "Stump"
+	(body.get_child(0) as Sprite2D).flip_h = _cell_rng(c).randf() < 0.5
+
+
+func _dead_tree(base: Vector2, c: Vector2i) -> void:
+	var body := StaticBody2D.new()
+	body.name = "DeadTree"
+	body.collision_layer = WALL_LAYER
+	body.position = base - Vector2(0, 6)
+	var s := _standing("troncos", "seco")
+	s.flip_h = _cell_rng(c).randf() < 0.5
+	body.add_child(s)
+	_rect_shape_local(body, Rect2(-9, -10, 18, 10))
+	_shadow(body, Vector2(40, 12), Vector2(6, -2))
+	add_child(body)
 
 
 ## Algo que se para en el piso y choca con toda su base (`hit`: ancho y fondo), con su sombra debajo.

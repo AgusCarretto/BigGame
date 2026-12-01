@@ -5,11 +5,22 @@ extends "res://tests/test_base.gd"
 ## Desde la salida del jugador se llega caminando a cada zona; el agua corre de la cascada al lago; y lo quieto no
 ## procesa nada (en el celu son más de mil árboles).
 
-const WALK: String = ".,-=bQjhgS"
+## Se camina por encima (la flora del hito 4 sin choque incluida: flores, pasto alto, hongos y piedritas).
+const WALK: String = ".,-=bQjhgSviyp"
 
 
 func _initialize() -> void:
 	var rows: PackedStringArray = FileAccess.get_file_as_string("res://data/rooms/region.txt").strip_edges().split("\n")
+	_section("flora (hito 4)")
+	var text: String = "\n".join(rows)
+	for want: Array in [["v", 150, "manchones de flores"], ["i", 80, "pasto alto"], ["y", 60, "hongos"], ["r", 5, "rocas"], ["l", 3, "troncos caídos"], ["u", 3, "tocones"], ["e", 1, "árbol seco"]]:
+		_check(text.count(want[0]) >= int(want[1]), "%s: %d" % [want[2], text.count(want[0])])
+	var se: int = 0
+	for y: int in range(59, 94):
+		for x: int in range(92, 126):
+			if "viyrlueAa".contains(rows[y][x]):
+				se += 1
+	_check(se >= 250, "el prado del sureste ya no está vacío (%d cosas)" % se)
 	_section("plano")
 	_check_eq(Vector2i(rows[0].length(), rows.size()), Vector2i(128, 96), "128×96 celdas")
 	var spawn := _find(rows, "S")

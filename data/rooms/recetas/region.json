@@ -674,5 +674,101 @@
 			"c3"
 		],
 		"fps": 8
+	},
+	"flora": {
+		"silvestres": [
+			"roja_a",
+			"roja_b",
+			"roja_c",
+			"roja_d",
+			"amarilla_a",
+			"amarilla_b",
+			"amarilla_c",
+			"amarilla_d",
+			"azul_a",
+			"azul_b",
+			"azul_c",
+			"azul_d",
+			"rosa_a",
+			"rosa_b",
+			"rosa_c",
+			"rosa_d",
+			"blanca_a",
+			"blanca_b",
+			"blanca_c",
+			"blanca_d"
+		],
+		"pasto_alto": [
+			"mata_a",
+			"mata_b",
+			"mata_c",
+			"alto_a",
+			"alto_b",
+			"alto_c",
+			"medio_a",
+			"medio_b",
+			"medio_c"
+		],
+		"hongos": {
+			"chicos": [
+				"naranja",
+				"blanco",
+				"verde",
+				"ramo_naranja",
+				"ramo_blanco",
+				"ramo_verde",
+				"esporas",
+				"esporas_b"
+			],
+			"grandes": [
+				"rojo",
+				"marron",
+				"perla",
+				"azul",
+				"ocre",
+				"pizarra",
+				"chato_naranja",
+				"chato_marron",
+				"chato_lila"
+			]
+		},
+		"piedritas": [
+			"piedrita",
+			"guijarro"
+		],
+		"rocas": {
+			"grande": [
+				50,
+				18
+			],
+			"alta": [
+				40,
+				16
+			],
+			"redonda": [
+				46,
+				16
+			],
+			"chata": [
+				48,
+				12
+			],
+			"baja": [
+				50,
+				12
+			],
+			"baja_b": [
+				46,
+				12
+			],
+			"media": [
+				24,
+				10
+			],
+			"canto": [
+				24,
+				10
+			]
+		}
 	}
 }

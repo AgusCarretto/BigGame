@@ -178,6 +178,61 @@ for (let y = FOREST_END + 1; y < H; y++) for (let x = 1; x < W - 1; x++) {
   else if (outsideVillage && get(x, y) === '.' && rand() < 0.03) set(x, y, ',');
 }
 
+// --- Flora (hito 4): con su propio sorteo, para que lo de arriba salga igual que antes ---
+//   v flores silvestres (manchones)   i pasto alto        y hongos            p piedritas
+//   r roca grande (choca)             l tronco caído (choca)   u tocón (choca)   e árbol seco (choca)
+let seed2 = 4242;
+const rand2 = () => ((seed2 = (seed2 * 1664525 + 1013904223) >>> 0) / 4294967296);
+const inVillage = (x, y) => x >= VILLAGE_AT.x && x < VILLAGE_AT.x + VW && y >= VILLAGE_AT.y && y < VILLAGE_AT.y + VH;
+const near = (x, y, chars, r = 1) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if ((dx || dy) && chars.includes(get(x + dx, y + dy))) return true; return false; };
+const free = (x, y) => get(x, y) === '.' && !inVillage(x, y);
+// Lo que choca, lejos de caminos, agua, puentes y cercas (que nadie se trabe ni tape un paso).
+const freeSolid = (x, y) => free(x, y) && !near(x, y, ['-', '~', 'Q', 'b', 'f', 'm', 'g', '=', 'r', 'l', 'u', 'e', 'A'], 2);
+const patch = (cx, cy, r, ch, p) => {
+  for (let y = Math.floor(cy - r - 1); y <= cy + r + 1; y++) for (let x = Math.floor(cx - r - 1); x <= cx + r + 1; x++) {
+    const d = Math.hypot((x - cx) / r, (y - cy) / (r * 0.75));
+    if (d <= 1 + (rand2() - 0.5) * 0.5 && free(x, y) && rand2() < p) set(x, y, ch);
+  }
+};
+// El prado del sureste (el vacío entre el arroyo, la colina y los campos): manchones de flores y pasto alto,
+// bosquecitos con hongos a su sombra, rocas y troncos caídos.
+const SE = { x0: 64, y0: 59, x1: 125, y1: 93 };
+const inSE = (x, y) => x >= SE.x0 && x <= SE.x1 && y >= SE.y0 && y <= SE.y1;
+const pick = (x0, y0, x1, y1) => [x0 + rand2() * (x1 - x0), y0 + rand2() * (y1 - y0)];
+for (let i = 0; i < 16; i++) { const [cx, cy] = pick(92, 59, 124, 92); patch(cx, cy, 2 + rand2() * 2.5, 'v', 0.7); }
+for (let i = 0; i < 6; i++) { const [cx, cy] = pick(64, 59, 92, 70); patch(cx, cy, 1.5 + rand2() * 2, 'v', 0.6); }
+for (let i = 0; i < 12; i++) { const [cx, cy] = pick(66, 59, 124, 92); patch(cx, cy, 1.2 + rand2() * 1.8, 'i', 0.65); }
+for (const [gx, gy] of [[98, 64], [116, 84], [101, 88], [86, 62]]) {
+  const n = 3 + Math.floor(rand2() * 4);
+  for (let k = 0; k < n * 4 && k < 40; k++) {
+    const x = Math.round(gx + (rand2() - 0.5) * 6), y = Math.round(gy + (rand2() - 0.5) * 4);
+    if (free(x, y) && !near(x, y, ['-', '~', 'Q', 'f', 'g'], 1) && (x + y) % 2 === 0) set(x, y, 'A');
+  }
+  for (let k = 0; k < 10; k++) {
+    const x = Math.round(gx + (rand2() - 0.5) * 9), y = Math.round(gy + (rand2() - 0.5) * 6);
+    if (free(x, y)) set(x, y, near(x, y, ['A']) && rand2() < 0.5 ? 'y' : (rand2() < 0.4 ? 'a' : 'i'));
+  }
+}
+const place = (ch, n, x0, y0, x1, y1) => { for (let k = 0, put = 0; put < n && k < 400; k++) { const [x, y] = pick(x0, y0, x1, y1).map(Math.round); if (freeSolid(x, y) && freeSolid(x + 1, y)) { set(x, y, ch); put++; } } };
+place('r', 7, SE.x0, SE.y0, SE.x1, SE.y1);
+place('l', 3, SE.x0, SE.y0, SE.x1, SE.y1);
+place('u', 3, SE.x0, SE.y0, SE.x1, SE.y1);
+place('e', 1, 92, 59, 124, 92);
+for (let y = SE.y0; y <= SE.y1; y++) for (let x = SE.x0; x <= SE.x1; x++) if (free(x, y) && rand2() < 0.025) set(x, y, 'p');
+// Los bordes de toda la región: hongos al pie de los árboles, pasto alto en las orillas y al borde del mapa,
+// piedras al pie del acantilado y algún tronco o tocón en el borde del bosque.
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  if (!free(x, y) || inSE(x, y)) continue;
+  const r = rand2();
+  if (near(x, y, ['A']) && r < 0.05) set(x, y, 'y');
+  else if (near(x, y, ['~'], 1) && !near(x, y, ['-', 'm', 'Q', 'b'], 2) && r < 0.14) set(x, y, 'i');
+  else if ((x <= 2 || x >= W - 3 || y >= H - 3) && r < 0.12) set(x, y, 'i');
+  else if (y >= 3 && y <= 5 && r < 0.06) set(x, y, 'p');
+  else if (y >= 3 && y <= 5 && r < 0.075 && freeSolid(x, y)) set(x, y, 'r');
+}
+place('u', 4, 2, 6, 125, FOREST_END);
+place('l', 3, 2, 6, 125, FOREST_END);
+
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (get(x, y) === '_') set(x, y, '.');
 const txt = g.map(r => r.join('')).join('\n') + '\n';
 fs.writeFileSync(path.join(ROOT, 'data/rooms/region.txt'), txt);
@@ -197,6 +252,19 @@ recipe.modelos.ladrillo.ventanas = [[84, 78, 24, 18], [50, 130, 24, 32]];
 recipe.modelos.grande.ventanas = [[116, 130, 26, 26], [182, 100, 24, 28]];
 recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca' };
 recipe.cascada = { recorte: 'cascada', cuadros: ['c0', 'c1', 'c2', 'c3'], fps: 8 };
+// Flora del hito 4 (letras v i y p r l u e): qué piezas sortea cada una; las rocas, con su choque [ancho, fondo].
+const silvestres = [];
+for (const c of ['roja', 'amarilla', 'azul', 'rosa', 'blanca']) for (const k of ['a', 'b', 'c', 'd']) silvestres.push(`${c}_${k}`);
+recipe.flora = {
+  silvestres,
+  pasto_alto: ['mata_a', 'mata_b', 'mata_c', 'alto_a', 'alto_b', 'alto_c', 'medio_a', 'medio_b', 'medio_c'],
+  hongos: {
+    chicos: ['naranja', 'blanco', 'verde', 'ramo_naranja', 'ramo_blanco', 'ramo_verde', 'esporas', 'esporas_b'],
+    grandes: ['rojo', 'marron', 'perla', 'azul', 'ocre', 'pizarra', 'chato_naranja', 'chato_marron', 'chato_lila'],
+  },
+  piedritas: ['piedrita', 'guijarro'],
+  rocas: { grande: [50, 18], alta: [40, 16], redonda: [46, 16], chata: [48, 12], baja: [50, 12], baja_b: [46, 12], media: [24, 10], canto: [24, 10] },
+};
 for (const [k, def] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, 'edificios.json'), 'utf8')))) recipe.casas[k] = Object.assign(recipe.casas[k] || {}, def);
 fs.writeFileSync(path.join(ROOT, 'data/rooms/recetas/region.json'), JSON.stringify(recipe, null, '\t') + '\n');
 const count = ch => txt.split(ch).length - 1;

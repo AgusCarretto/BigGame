@@ -170,7 +170,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_terrain_trees_summer**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/trees_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
-  - Archivos: 1
+  - Archivos: 2
 
 - **lpcr_objects_furniture_cabinet**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Cabinet.png https://opengameart.org/content/lpc-modified-base-tiles
@@ -348,6 +348,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Smithing/Bellows.png https://opengameart.org/content/lpc-blacksmith
   - Archivos: 1
 
+- **lpcr_terrain_mushrooms**: Eliza Wyatt (DeathsDarling), Hyptosis
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/mushrooms.png https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis
+  - Archivos: 1
+
 - **lpcr_objects_small_items_skeletons_a**: Lanea Zimmerman (Sharm)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Skeletons%20A.png https://opengameart.org/content/lpc-dungeon-elements
   - Archivos: 1
@@ -392,6 +396,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Walls/Jagged%20Stone%20Walls.png https://opengameart.org/content/lpc-interior-castle-tiles
   - Archivos: 1
 
+- **lpcr_terrain_plants_summer**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling), Hyptosis
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/plants_summer.png https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis
+  - Archivos: 2
+
 - **lpcr_terrain_terrain_summer**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/terrain_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 2
@@ -403,10 +411,6 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **lpcr_structure_floor_tile_a**: Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Tile%20A.png
   - Archivos: 2
-
-- **lpcr_terrain_plants_summer**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling), Hyptosis
-  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/plants_summer.png https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis
-  - Archivos: 1
 
 - **lpcr_structure_bridges_wood_bridge_a_rails**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Bridges/Wood%20Bridge%20A%20-%20Rails.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
@@ -420,6 +424,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Paintings,%20Portraits.png
   - Archivos: 1
 
+- **lpcr_terrain_rocks_grasslands**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/Rocks,%20Grasslands.png
+  - Archivos: 1
+
 - **lpcr_objects_furniture_sewing_weaving_spinning_wheel**: BlueCarrot16, Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sewing%20&%20Weaving/Spinning%20Wheel.png https://opengameart.org/content/lpc-tailor
   - Archivos: 1
@@ -430,6 +438,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_objects_furniture_seating_chair_sofa_a**: Lanea Zimmerman (Sharm), BlueCarrot16, Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Seating/Chair,%20Sofa%20A.png https://opengameart.org/content/lpc-upholstery
+  - Archivos: 1
+
+- **lpcr_terrain_wildflowers_summer**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling), Demetrius
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/wildflowers_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-winter-tiles
   - Archivos: 1
 
 - **lpcr_objects_small_items_dungeon_elements**: Lanea Zimmerman (Sharm)

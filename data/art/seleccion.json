@@ -2476,6 +2476,366 @@
 					96
 				]
 			}
+		},
+		{
+			"id": "silvestres",
+			"pieza": "lpcr_terrain_wildflowers_summer",
+			"archivo": "revised/Terrain/wildflowers_summer.png",
+			"tamano": 16,
+			"piezas": {
+				"roja_a": [
+					0,
+					0,
+					16,
+					16
+				],
+				"roja_b": [
+					48,
+					0,
+					16,
+					16
+				],
+				"roja_c": [
+					96,
+					16,
+					16,
+					16
+				],
+				"roja_d": [
+					128,
+					16,
+					16,
+					16
+				],
+				"amarilla_a": [
+					0,
+					32,
+					16,
+					16
+				],
+				"amarilla_b": [
+					48,
+					32,
+					16,
+					16
+				],
+				"amarilla_c": [
+					96,
+					48,
+					16,
+					16
+				],
+				"amarilla_d": [
+					128,
+					48,
+					16,
+					16
+				],
+				"azul_a": [
+					0,
+					64,
+					16,
+					16
+				],
+				"azul_b": [
+					48,
+					64,
+					16,
+					16
+				],
+				"azul_c": [
+					96,
+					80,
+					16,
+					16
+				],
+				"azul_d": [
+					128,
+					80,
+					16,
+					16
+				],
+				"rosa_a": [
+					0,
+					96,
+					16,
+					16
+				],
+				"rosa_b": [
+					48,
+					96,
+					16,
+					16
+				],
+				"rosa_c": [
+					96,
+					112,
+					16,
+					16
+				],
+				"rosa_d": [
+					128,
+					112,
+					16,
+					16
+				],
+				"blanca_a": [
+					0,
+					128,
+					16,
+					16
+				],
+				"blanca_b": [
+					48,
+					128,
+					16,
+					16
+				],
+				"blanca_c": [
+					96,
+					144,
+					16,
+					16
+				],
+				"blanca_d": [
+					128,
+					144,
+					16,
+					16
+				]
+			}
+		},
+		{
+			"id": "hongos",
+			"pieza": "lpcr_terrain_mushrooms",
+			"archivo": "revised/Terrain/mushrooms.png",
+			"tamano": 32,
+			"piezas": {
+				"naranja": [
+					0,
+					0
+				],
+				"blanco": [
+					32,
+					0
+				],
+				"verde": [
+					64,
+					0
+				],
+				"ramo_naranja": [
+					0,
+					96
+				],
+				"ramo_blanco": [
+					32,
+					96
+				],
+				"ramo_verde": [
+					64,
+					96
+				],
+				"rojo": [
+					96,
+					32
+				],
+				"marron": [
+					128,
+					32
+				],
+				"perla": [
+					160,
+					32
+				],
+				"azul": [
+					96,
+					64
+				],
+				"ocre": [
+					128,
+					64
+				],
+				"pizarra": [
+					160,
+					64
+				],
+				"chato_naranja": [
+					96,
+					96
+				],
+				"chato_marron": [
+					128,
+					96
+				],
+				"chato_lila": [
+					160,
+					96
+				],
+				"esporas": [
+					0,
+					128
+				],
+				"esporas_b": [
+					64,
+					128
+				]
+			}
+		},
+		{
+			"id": "rocas",
+			"pieza": "lpcr_terrain_rocks_grasslands",
+			"archivo": "revised/Terrain/Rocks, Grasslands.png",
+			"tamano": 32,
+			"piezas": {
+				"grande": [
+					0,
+					128,
+					64,
+					96
+				],
+				"alta": [
+					64,
+					128,
+					64,
+					64
+				],
+				"redonda": [
+					128,
+					128,
+					64,
+					64
+				],
+				"chata": [
+					64,
+					192,
+					64,
+					32
+				],
+				"media": [
+					128,
+					192,
+					32,
+					32
+				],
+				"piedrita": [
+					160,
+					192,
+					32,
+					32
+				],
+				"baja": [
+					0,
+					224,
+					64,
+					32
+				],
+				"baja_b": [
+					64,
+					224,
+					64,
+					32
+				],
+				"canto": [
+					128,
+					224,
+					32,
+					32
+				],
+				"guijarro": [
+					160,
+					224,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "pasto_alto",
+			"pieza": "lpcr_terrain_plants_summer",
+			"archivo": "revised/Terrain/plants_summer.png",
+			"tamano": 32,
+			"piezas": {
+				"mata_a": [
+					256,
+					16,
+					32,
+					40
+				],
+				"mata_b": [
+					288,
+					16,
+					32,
+					40
+				],
+				"mata_c": [
+					320,
+					16,
+					32,
+					40
+				],
+				"alto_a": [
+					352,
+					0,
+					32,
+					56
+				],
+				"alto_b": [
+					384,
+					0,
+					32,
+					56
+				],
+				"alto_c": [
+					416,
+					0,
+					32,
+					56
+				],
+				"medio_a": [
+					256,
+					60,
+					32,
+					50
+				],
+				"medio_b": [
+					288,
+					60,
+					32,
+					50
+				],
+				"medio_c": [
+					320,
+					60,
+					32,
+					50
+				]
+			}
+		},
+		{
+			"id": "troncos",
+			"pieza": "lpcr_terrain_trees_summer",
+			"archivo": "revised/Terrain/trees_summer.png",
+			"tamano": 32,
+			"piezas": {
+				"seco": [
+					0,
+					272,
+					96,
+					128
+				],
+				"tocon": [
+					16,
+					432,
+					64,
+					40
+				],
+				"tronco": [
+					32,
+					488,
+					32,
+					72
+				]
+			}
 		}
 	],
 	"propios": [
