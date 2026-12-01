@@ -246,6 +246,27 @@ senda([[MOUTH.x + 3, 15], [72, 12], [80, 14], [84, 13]], 15);
 senda([[87, 12], [93, 9], [99, 7.5], [FALL.x - 1, 6]], 16);
 senda([[MOUTH.x + 3, 27], [75, 28], [88, 25], [96, 27]], 17);
 
+// --- Secretos y lugares especiales (hito 5; game/world/secrets.gd los arma) ---
+// Cada uno con lugar despejado; la receta lleva la lista (recipe.secretos). El estanque escondido queda rodeado por un
+// cerco de arbustos (z) que se abre al resolver las piedras rúnicas.
+const SECRETS = [];
+const clearR = (cx, cy, r) => stamp(cx + 0.5, cy + 0.5, r, (x, y) => { if (['X', '.', ',', 'a', 'A', 'y', 'i', 'v', 'p', 'k'].includes(get(x, y))) set(x, y, '_'); });
+clearR(10, 7, 2.6); SECRETS.push({ tipo: 'arbol_hueco', en: [10, 7] });
+[[50, 9], [24, 13], [39, 27], [76, 22], [93, 13]].forEach(([x, y], id) => { clearR(x, y, 1.4); SECRETS.push({ tipo: 'runa', en: [x, y], id }); });
+clearR(44, 13, 4.3);
+stamp(44.5, 13.5, 2.3, (x, y) => set(x, y, '~'));
+for (let y = 8; y <= 19; y++) for (let x = 39; x <= 50; x++) { const d = Math.hypot(x + 0.5 - 44.5, y + 0.5 - 13.5); if (d >= 3.0 && d < 4.1 && get(x, y) === '_') set(x, y, 'z'); }
+SECRETS.push({ tipo: 'estanque', en: [44, 13] });
+clearR(84, 13, 2.6); SECRETS.push({ tipo: 'hongos', en: [84, 13] });
+clearR(36, 18, 3.6); SECRETS.push({ tipo: 'entrenamiento', en: [36, 18] });
+clearR(14, 26, 3.6); SECRETS.push({ tipo: 'aserradero', en: [14, 26] });
+SECRETS.push({ tipo: 'estatua', en: [57, 48] });
+SECRETS.push({ tipo: 'baldosa', en: [68, 48] });
+SECRETS.push({ tipo: 'pozo', en: [60, 54] });
+clearR(108, 3, 1.2); SECRETS.push({ tipo: 'grieta', en: [108, 2], frase: 'PROMISE_CRACK', mirar: [108, 3] });
+SECRETS.push({ tipo: 'grieta', en: [123, 50], frase: 'PROMISE_CELLAR', mirar: [123, 51], pared: true });
+SECRETS.push({ tipo: 'poste', en: [16, 62] });
+SECRETS.push({ tipo: 'mirar', en: [19, 46], frase: 'PROMISE_HOOK' });
 // Rocas marrones al pie del acantilado (q), lejos de la boca, la cascada y las sendas.
 for (let x = 1; x < W - 1; x++) for (const y of [3, 4]) {
   const c = get(x, y);
@@ -360,6 +381,7 @@ NEIGHBORS.forEach((h, i) => {
 const silvestres = [];
 for (const c of ['roja', 'amarilla', 'azul', 'rosa', 'blanca']) for (const k of ['a', 'b', 'c', 'd']) silvestres.push(`${c}_${k}`);
 recipe.flora_manchones = MANCHONES;
+recipe.secretos = SECRETS;
 recipe.flora = {
   silvestres,
   pasto_alto: ['mata_a', 'mata_b', 'mata_c', 'alto_a', 'alto_b', 'alto_c', 'medio_a', 'medio_b', 'medio_c'],

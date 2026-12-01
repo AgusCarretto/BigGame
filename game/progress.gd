@@ -36,6 +36,11 @@ static var hero: Dictionary = {}
 static var hour: float = 8.0
 ## Día de la partida (empieza en 1).
 static var day: int = 1
+## Secretos de la región (data/secretos.json, game/world/secrets.gd): lo que ya se descubrió y su estado.
+## arbol (caja abierta), runas (estanque abierto), baldosa (levantada), gato_dias / gato_ultimo / gato ("casa"),
+## bendicion ("lista" hasta bajar, "activa" durante la bajada), simon_dia (día en que entrenaron juntos).
+static var secrets: Dictionary = {}
+static var _secrets_cfg: Dictionary = {}
 const START_HOUR: float = 8.0
 
 static var _econ: Dictionary = {}
@@ -56,6 +61,7 @@ static func prog() -> Dictionary:
 
 static func new_game() -> void:
 	hero = {}
+	secrets = {}
 	level = 1
 	xp = 0
 	points = 0
@@ -137,7 +143,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true)}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -157,6 +163,7 @@ static func from_dict(d: Dictionary) -> void:
 	hero = clean_hero(d.get("personaje", hero))
 	hour = fposmod(float(d.get("hora", hour)), 24.0)
 	day = maxi(1, int(d.get("dia", day)))
+	secrets = (d.get("secretos", {}) as Dictionary).duplicate(true) if d.get("secretos", {}) is Dictionary else {}
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 
@@ -331,7 +338,25 @@ static func player_stats() -> Dictionary:
 	st["vida"] += int(spent["vida"]) * int(x["vida_por_punto"])
 	st["fuerza"] += int(spent["fuerza"]) * float(x["fuerza_por_punto"])
 	st["velocidad"] += int(spent["velocidad"]) * float(x["velocidad_por_punto"])
+	# Bendición del círculo de hongos: vida extra durante la bajada.
+	if str(secrets.get("bendicion", "")) == "activa":
+		st["vida"] += int(secrets_cfg()["bendicion"]["vida_extra"])
 	return st
+
+
+static func secrets_cfg() -> Dictionary:
+	if _secrets_cfg.is_empty():
+		_secrets_cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/secretos.json"))
+	return _secrets_cfg
+
+
+## La bendición se activa al bajar a la mazmorra y se termina al volver a la superficie.
+static func blessing_on_floor(floor_n: int) -> void:
+	var b: String = str(secrets.get("bendicion", ""))
+	if floor_n > 0 and b == "lista":
+		secrets["bendicion"] = "activa"
+	elif floor_n == 0 and b == "activa":
+		secrets.erase("bendicion")
 
 
 static func _load_items(d: Dictionary) -> void:

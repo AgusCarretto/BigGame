@@ -2497,6 +2497,93 @@
 			}
 		]
 	},
+	"arbol_hueco": {
+		"tamano": [
+			11,
+			8
+		],
+		"piso": {
+			"recorte": "piso",
+			"piezas": [
+				"base_0",
+				"base_1",
+				"base_2",
+				"base_3"
+			]
+		},
+		"pared": "#5b3b24",
+		"ambiente": "#d8b088",
+		"polvo": 10,
+		"muebles": [
+			{
+				"dibujo": "tiza",
+				"en": [
+					5.5,
+					2.75
+				],
+				"pared": true
+			},
+			{
+				"recorte": "baul",
+				"pieza": "baul",
+				"en": [
+					8.4,
+					5.4
+				],
+				"hit": [
+					28,
+					12
+				]
+			},
+			{
+				"recorte": "velas",
+				"pieza": "vela",
+				"en": [
+					2.2,
+					4.4
+				],
+				"luz": {
+					"color": "#ffb45a",
+					"energia": 0.75,
+					"escala": 0.9,
+					"dy": -18
+				}
+			},
+			{
+				"recorte": "canastas",
+				"pieza": "canasta",
+				"en": [
+					2.4,
+					6.6
+				],
+				"hit": [
+					20,
+					10
+				]
+			},
+			{
+				"recorte": "mesa",
+				"pieza": "banqueta",
+				"en": [
+					4.4,
+					5.8
+				],
+				"hit": [
+					20,
+					10
+				]
+			}
+		],
+		"secretos": [
+			{
+				"tipo": "caja",
+				"en": [
+					8.4,
+					5.9
+				]
+			}
+		]
+	},
 	"cabana": {
 		"tamano": [
 			12,

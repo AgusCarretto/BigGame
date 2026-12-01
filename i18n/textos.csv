@@ -271,3 +271,28 @@ OWNER_I,Lila,Lila
 KNOCK_I,"If you bring me blue yarn, I'll knit you a scarf.","Si me traés hilo azul, te tejo una bufanda."
 OWNER_J,Benja,Benja
 KNOCK_J,Mom says I can't go out until I finish my homework!,¡Mamá dice que no puedo salir hasta terminar la tarea!
+VERB_LOOK,Look,Mirar
+VERB_TOUCH,Touch,Tocar
+VERB_FEED,Feed,Dar de comer
+SECRET_OK,Continue,Seguir
+PLACE_HOLLOW_TREE,The hollow tree,El árbol hueco
+CHALK_TEXT,S and %s were here. Someday we will catch Old Whiskers.,S y %s estuvieron acá. Algún día vamos a pescar al Viejo Bigotes.
+SECRET_TREE_BOX,"A box of treasures: marbles, a slingshot, a shiny button... and %d gold, saved up who knows when.","Una caja de tesoros: bolitas, una gomera, un botón brillante… y %d de oro, ahorrados vaya a saber cuándo."
+SECRET_TREE_EMPTY,Only the marbles and the slingshot are left. Better to leave them here.,Quedan las bolitas y la gomera. Mejor dejarlas acá.
+RUNE_WRONG,The stones go dark. That was not the order.,Las piedras se apagan. Ese no era el orden.
+RUNE_SOLVED,"The five stones shine at once. Somewhere in the forest, the bushes rustle and part.","Las cinco piedras brillan a la vez. En algún lugar del bosque, los arbustos crujen y se abren."
+RUNE_DONE,"The stone hums softly, still warm.","La piedra vibra despacito, todavía tibia."
+SECRET_BLESSING,The mushrooms glow brighter and a warm calm wraps around you. On your next descent you will have %d more life.,Los hongos brillan más fuerte y te envuelve una calma tibia. En la próxima bajada vas a tener %d de vida más.
+SECRET_BLESSING_HAVE,The calm is still with you. It will last until your next descent.,La calma todavía te acompaña. Dura hasta la próxima bajada.
+TILE_HOLLOW,Thok... it sounds hollow.,Toc… suena hueco.
+TILE_MEOW,meow?,¿miau?
+TILE_CAT,"The tile lifts. Underneath, a skinny cat stares at you, offended.","La baldosa se levanta. Abajo, un gato flaco te mira, ofendido."
+CAT_FED_TODAY,The cat already ate today. It is busy licking its paw.,El gato ya comió hoy. Está ocupado lamiéndose la pata.
+CAT_FED,"The cat eats everything and lets you pet it, a little. (%d of %d days)","El gato se come todo y se deja acariciar, un poco. (%d de %d días)"
+CAT_MOVES,The cat follows you home... it seems it has decided to live with you. Tonight it sleeps on your bed.,El gato te sigue hasta tu casa… parece que decidió vivir con vos. Esta noche duerme en tu cama.
+SIMON_TRAIN,"You came just in time, %s! Come, a little practice. Watch my feet, not my sword.","¡Llegaste justo, %s! Vení, un poco de práctica. Mirá mis pies, no mi espada."
+STATUE_LOOK,"Ten stone figures in a circle, hands joined over a flame. Five symbols are carved on the base, one after another.","Diez figuras de piedra en ronda, con las manos juntas sobre una llama. En la base hay cinco símbolos grabados, uno detrás de otro."
+PROMISE_CRACK,This crack... something strong could break it.,Esta grieta… con algo fuerte podría romperse.
+PROMISE_CELLAR,"The wall is cracked, and cold air comes through. Something strong could open it.",La pared está agrietada y sale aire frío. Con algo fuerte se podría abrir.
+PROMISE_HOOK,"Out on the island there is a post with an iron ring. With a hook, you could reach it.",Allá en la isla hay un poste con una argolla. Con un gancho se podría llegar.
+PROMISE_WELL,"The bottom is too dark to see. With a lantern, maybe.","El fondo está demasiado oscuro. Con un farol, quizás."

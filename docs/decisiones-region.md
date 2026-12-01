@@ -331,3 +331,37 @@ Capturas: el mapa antes (`docs/capturas-v05/mundo_antes.png`) y después (`mundo
 - `life_test`: variedad, abedules y trabajos.
 - `region_test`: 22 casas, campos variados y manchones.
 - `interiors_test`: muebles bien plantados.
+
+## Hito 5: secretos y lugares especiales (v0.5.4)
+
+Capturas en `docs/capturas-v05/h5_*.png`, una por secreto más el mapa completo (`h5_mapa.png`). Todo en `game/world/secrets.gd` (`Secrets`). Los lugares los pone `region.js` (`recipe.secretos`), los valores están en `data/secretos.json` y el estado se guarda en la partida (`Progress.secrets`).
+
+| Secreto | Pista visible | Cómo se resuelve | Premio |
+|---|---|---|---|
+| Árbol hueco (2) | raíz grande en arco con un hueco oscuro, al final de una senda en el bosque oeste | "Entrar" por la raíz | escondite con dibujos de tiza ("S y {nombre} estuvieron acá..."), dos chicos, el lago y el Viejo Bigotes; caja de chucherías con 100 de oro, una sola vez |
+| Piedras rúnicas (3) | cinco piedras con un símbolo grabado, junto a las sendas; el orden está en la base de la estatua | tocarlas en ese orden (si te equivocás se apagan todas) | se abre el cerco de arbustos del estanque escondido; ahí se ve agua entre las ramas desde antes |
+| Círculo de hongos (7) | ronda de nueve hongos en un claro, que de noche brillan verde | de noche, quedarse quieto 4 s en el medio | bendición: +25 de vida máxima durante la próxima bajada; se termina al volver |
+| Baldosa suelta (10) | una baldosa levantada y agrietada en la plaza; de noche, cerca, a veces se oye "¿miau?" | pegarle dos veces con la espada (suena hueco) | un gato. Alimentado 3 días seguidos ("Dar de comer", una vez por día), se muda a tu casa y duerme en tu cama |
+
+**Lugares:**
+- **Claro de entrenamiento:** tres troncos con marcas de espada y el muñeco de práctica. Simón practica de 17 a 19 y el muñeco se sacude con cada golpe. Si llegás a esa hora, te saluda con una línea, una vez por día.
+- **Aserradero de Julián:** troncos apilados, caballete con tablas, aserrín y el tocón donde corta leña de 6 a 12.
+- **Estatua de los Diez:** en la plaza. Diez figuras de piedra en ronda alrededor de una llama que titila, y los cinco símbolos de las runas grabados en la base, en orden.
+
+**Promesas** (se ven, pero todavía no se pueden usar):
+- grieta detrás de la cascada (bombas);
+- pared agrietada de la bodega de Elías (bombas);
+- poste con argolla en la isla, que se mira desde el muelle (gancho);
+- pozo de la plaza (farol).
+
+Al mirarlas, una frase corta sugiere qué hace falta.
+
+**Decisiones:**
+- **Verbos nuevos:** Mirar, Tocar y Dar de comer (`Interactable`).
+- **Textos:** los secretos se cuentan en el cuadro de diálogo, sin retrato, y al cerrarlo se guarda la partida.
+- **Gato:** se alimenta sin ítem (todavía no hay pesca). Cuando llegue la pesca, se puede pedir un pescado.
+- **Pozo:** no existía. Lo agregué al sur de la plaza, con techito y balde.
+- **Estanque escondido:** queda listo para los peces raros, que llegan con la pesca. Las monedas del muelle quedan para ese hito.
+- **Poste de la isla:** la isla no se alcanza sin gancho, así que la frase se dispara desde la punta del muelle.
+
+**Test nuevo:** `secrets_test` recorre cada secreto (runas en orden y fuera de orden, baldosa, gato tres días, bendición en la bajada, caja del árbol una sola vez, promesas).

@@ -298,6 +298,7 @@ static func drawing(kind: String) -> Node2D:
 		"placa_pez": return FishPlaque.new()
 		"pilotes": return Stilts.new()
 		"frascos": return FlaskShelf.new()
+		"tiza": return Chalk.new()
 	return Node2D.new()
 
 
@@ -465,3 +466,38 @@ class Awning extends Node2D:
 			draw_circle(Vector2((x0 + x1) / 2.0 + ((x0 + x1) / w) * spread, bottom), w / stripes / 2.0, colors[i % 2])
 		draw_line(Vector2(-w / 2.0 + 2, top), Vector2(w / 2.0 + 2, top), Color(0.35, 0.2, 0.15), 2.0)
 		draw_rect(Rect2(-w / 2.0 - 2, bottom + 4, w + 8, 3), Color(0, 0, 0, 0.18))
+
+
+## Dibujos de tiza en la pared del árbol hueco: dos chicos, un lago y un pez enorme, y la letra de nene: "S y {nombre}
+## estuvieron acá. Algún día vamos a pescar al Viejo Bigotes." (secreto 2).
+class Chalk extends Node2D:
+	const CHALK: Color = Color(0.93, 0.92, 0.86)
+
+	func _ready() -> void:
+		var l := UiText.label(TranslationServer.translate("CHALK_TEXT") % Progress.display_name(), UiText.SIZE, CHALK, 0)
+		l.name = "ChalkText"
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size = Vector2(196, 40)
+		l.position = Vector2(-40, -60)
+		add_child(l)
+
+	func _px(p: Vector2, w: float = 1.0, h: float = 1.0) -> void:
+		draw_rect(Rect2(p, Vector2(w, h)), CHALK)
+
+	func _draw() -> void:
+		# Dos chicos de palito tomados de la mano.
+		for x: float in [-120.0, -104.0]:
+			draw_arc(Vector2(x, -52), 3.0, 0.0, TAU, 10, CHALK, 1.0)
+			_px(Vector2(x, -49), 1, 9)
+			_px(Vector2(x - 2, -40), 1, 4)
+			_px(Vector2(x + 2, -40), 1, 4)
+		_px(Vector2(-117, -46), 10, 1)
+		# El lago y el pez enorme (el Viejo Bigotes, con sus bigotes).
+		draw_arc(Vector2(-112, -22), 18.0, PI, TAU, 16, CHALK, 1.0)
+		_px(Vector2(-130, -22), 37, 1)
+		draw_arc(Vector2(-76, -30), 9.0, 0.0, TAU, 14, CHALK, 1.0)
+		_px(Vector2(-67, -33), 5, 1)
+		_px(Vector2(-67, -27), 5, 1)
+		_px(Vector2(-86, -30), 1, 1)
+		_px(Vector2(-90, -35), 1, 10)
+		_px(Vector2(-79, -32), 2, 2)

@@ -115,6 +115,13 @@
 			"reaparecen": true,
 			"reaparecer_en": 3,
 			"piso": -1
+		},
+		{
+			"id": "arbol_hueco",
+			"tipo": "interior",
+			"interior": "arbol_hueco",
+			"nombre": "PLACE_HOLLOW_TREE",
+			"piso": 0
 		}
 	]
 }

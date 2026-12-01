@@ -206,6 +206,19 @@ const I = {
     ],
     npcs: [{ id: 'vecina', en: [8.8, 7.2], mira: [0, 1], pose: 'sit' }],
   },
+  // Secreto 2: el escondite de Simón y vos de chicos, adentro del árbol hueco. Dibujos de tiza, una caja con
+  // chucherías y oro, una vela y unos almohadones. Sin gente.
+  arbol_hueco: {
+    tamano: [11, 8], piso: { recorte: 'piso', piezas: ['base_0', 'base_1', 'base_2', 'base_3'] }, pared: '#5b3b24', ambiente: '#d8b088', polvo: 10,
+    muebles: [
+      dib('tiza', 5.5, 2.75, { pared: true }),
+      m('baul', 'baul', 8.4, 5.4, { hit: [28, 12] }),
+      m('velas', 'vela', 2.2, 4.4, { luz: VELA }),
+      m('canastas', 'canasta', 2.4, 6.6),
+      m('mesa', 'banqueta', 4.4, 5.8, { hit: [20, 10] }),
+    ],
+    secretos: [{ tipo: 'caja', en: [8.4, 5.9] }],
+  },
   cabana: {
     tamano: [12, 9], piso: madera, pared: '#cfd8de', ambiente: '#eee2cc', polvo: 14,
     muebles: [

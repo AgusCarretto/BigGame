@@ -76,6 +76,10 @@ var wind: Wind
 var water_life: WaterLife
 ## Gallinas, patos y mariposas.
 var critters: Critters
+## Los secretos y lugares especiales (hito 5).
+var secrets: Secrets
+## Un secreto pide mostrar un texto (ya traducido) o dar oro.
+signal secret_message(text: String)
 var _vida: Dictionary = {}
 var _lamps: Array = []
 var _window_glows: Array[Node2D] = []
@@ -122,6 +126,7 @@ func _ready() -> void:
 				"u": _stump(base, c)
 				"e": _dead_tree(base, c)
 				"q": _cliff_rock(base, c)
+				"z": _hedge(base, c)
 				"n": _deco("plantas", "nenufar" if _rng.randf() < 0.5 else "nenufar_b", _cell_center(c), -14)
 				"f": _fence(c)
 				"g": _crop(c)
@@ -1345,6 +1350,24 @@ func _log(base: Vector2, c: Vector2i) -> void:
 	add_child(body)
 
 
+## Cerco de arbustos tupidos alrededor del estanque escondido: choca con toda la celda (no hay huecos para pasar) y
+## no se arma si las piedras rúnicas ya se resolvieron.
+var hedges: Array[Node2D] = []
+
+
+func _hedge(base: Vector2, c: Vector2i) -> void:
+	if bool(Progress.secrets.get("runas", false)):
+		return
+	var r := _cell_rng(c)
+	var body := _solid("plantas", _pick(r, ["arbusto_a", "redondo", "matas", "matas_b"]), base, Vector2(32, 30), 34.0)
+	body.name = "Hedge"
+	var s := body.get_child(0) as Sprite2D
+	s.flip_h = r.randf() < 0.5
+	_tone(s, r, 0.5)
+	_sway(s, 0.4)
+	hedges.append(body)
+
+
 ## Roca marrón al pie del acantilado (Rocks, Cliffs de LPC Revised), distinta de sus vecinas.
 func _cliff_rock(base: Vector2, c: Vector2i) -> void:
 	var r := _cell_rng(c)
@@ -1601,6 +1624,9 @@ func _build_ambient() -> void:
 	critters = Critters.new()
 	critters.setup(self, animals, flowers, lake)
 	add_child(critters)
+	secrets = Secrets.new()
+	secrets.setup(self, recipe.get("secretos", []))
+	add_child(secrets)
 	day_night = DayNight.new()
 	day_night.name = "DayNight"
 	day_night.ambient = ambient

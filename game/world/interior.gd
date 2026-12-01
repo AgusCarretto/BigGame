@@ -10,6 +10,8 @@ extends Node2D
 signal rest_requested
 signal exit_requested
 signal talk_requested(id: String)
+## Se usó algo de un secreto (la caja del árbol hueco).
+signal secret_used(id: String)
 
 const DATA_PATH: String = "res://data/rooms/interiores.json"
 const TILES_PATH: String = "res://data/art/tiles.json"
@@ -56,6 +58,25 @@ func _ready() -> void:
 		it.bubble_offset = Vector2(0, -56)
 		it.used.connect(func() -> void: rest_requested.emit())
 		add_child(it)
+	for s: Dictionary in cfg.get("secretos", []):
+		var box := Interactable.new()
+		box.name = "Secret_" + str(s["tipo"])
+		box.verb = Interactable.Verb.OPEN
+		box.reach = 32.0
+		box.position = _at(s["en"])
+		box.bubble_offset = Vector2(0, -48)
+		var sid: String = place + "_" + str(s["tipo"])
+		box.used.connect(func() -> void: secret_used.emit(sid))
+		add_child(box)
+	# El gato de la plaza, si ya se mudó (secreto 10), duerme en tu cama.
+	if place == "casa" and str(Progress.secrets.get("gato", "")) == "casa":
+		for m: Dictionary in cfg.get("muebles", []):
+			if str(m.get("recorte", "")) == "camas":
+				var cat := Props.drawing("gato")
+				cat.name = "HomeCat"
+				cat.position = _at(m["en"]) + Vector2(0, -30)
+				cat.z_index = 2
+				add_child(cat)
 	var door := Interactable.new()
 	door.name = "ExitDoor"
 	door.verb = Interactable.Verb.EXIT

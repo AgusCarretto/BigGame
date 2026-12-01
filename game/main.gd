@@ -226,6 +226,27 @@ func talk(id: String) -> void:
 	dialog.open(tr(npc["nombre"]), str(npc["personaje"]), hello, options)
 
 
+## Un secreto muestra un texto (sin retrato) y se guarda la partida.
+func _secret_text(text: String) -> void:
+	_sfx("talk")
+	dialog.open("", "", text, [{"text": tr("SECRET_OK"), "action": Callable()}])
+	_save()
+
+
+## La caja del escondite del árbol hueco: chucherías y oro, una sola vez.
+func _on_secret_used(id: String) -> void:
+	if id != "arbol_hueco_caja":
+		return
+	if bool(Progress.secrets.get("arbol", false)):
+		_secret_text(tr("SECRET_TREE_EMPTY"))
+		return
+	Progress.secrets["arbol"] = true
+	var gold: int = int(Progress.secrets_cfg()["arbol_oro"])
+	Progress.banked += gold
+	toast.show_text("+%d" % gold, Color(1.0, 0.85, 0.35))
+	_secret_text(tr("SECRET_TREE_BOX") % gold)
+
+
 ## Ir a otro lugar con fundido: la pantalla se oscurece, se arma el lugar y se aclara.
 func travel(id: String) -> void:
 	if _traveling:
@@ -252,6 +273,7 @@ func go_to(id: String) -> void:
 			Progress.floor_number = int(r.get("piso", 0))
 	if Progress.floor_number > 0:
 		Progress.reach(Progress.floor_number)
+	Progress.blessing_on_floor(Progress.floor_number)
 	# Al final del cuadro: muchas veces se llega acá desde una zona que el jugador pisó (detección de física),
 	# y en ese momento no se puede borrar la sala.
 	restart.call_deferred()
@@ -293,6 +315,7 @@ func _build() -> void:
 		room = inside
 		inside.rest_requested.connect(_rest)
 		inside.talk_requested.connect(talk)
+		inside.secret_used.connect(_on_secret_used)
 		inside.exit_requested.connect(func() -> void: travel("aldea"))
 	elif _room_cfg.get("tipo", "") == "aldea":
 		var v := Village.new()
@@ -306,6 +329,7 @@ func _build() -> void:
 		v.smith_requested.connect(talk.bind("herrero"))
 		v.talk_requested.connect(talk)
 		# Vecinos sin interior: golpear la puerta y que conteste el dueño desde adentro.
+		v.secret_message.connect(_secret_text)
 		v.knock_requested.connect(func(owner: String, line: String) -> void:
 			_sfx("door")
 			dialog.open(tr(owner), "", tr(line), [{"text": tr("BYE"), "action": Callable()}]))
