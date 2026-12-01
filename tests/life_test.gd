@@ -38,6 +38,27 @@ func _initialize() -> void:
 	_check(v.wind.trees_near(v.plaza_spawn(), 360.0) < int(Wind.cfg()["arboles_para_hojas"]), "en la plaza no caen hojas")
 	_check(v.wind.trees_near(Vector2(60, 20) * 32.0, 360.0) >= int(Wind.cfg()["arboles_para_hojas"]), "en el bosque sí")
 
+	_section("agua")
+	var wl: WaterLife = v.water_life
+	_check(wl != null and wl.deep.size() > 300, "agua honda para onditas y peces (%d celdas)" % (wl.deep.size() if wl else 0))
+	_check((v.get_node("Water") as TileMapLayer).material != null, "el agua brilla")
+	_check(wl.find_child("FallSplash", true, false) is CPUParticles2D and wl.find_child("FallMist", true, false) is CPUParticles2D, "la cascada salpica y echa bruma")
+	# Cámara sobre el lago: nacen onditas y salta algún pez.
+	var cam := Camera2D.new()
+	cam.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
+	v.add_child(cam)
+	cam.global_position = Vector2(17, 63) * 32.0
+	cam.make_current()
+	var rippled: bool = false
+	var fish: bool = false
+	var end: int = Time.get_ticks_msec() + 13000
+	while Time.get_ticks_msec() < end and not (rippled and fish):
+		await process_frame
+		rippled = rippled or wl.ripples() > 0
+		fish = fish or wl.fish_jumping()
+	_check(rippled, "nacen onditas en el lago")
+	_check(fish, "salta algún pez")
+
 	v.queue_free()
 	await process_frame
 	_finish()

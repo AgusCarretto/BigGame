@@ -68,6 +68,9 @@ var townsfolk: Townsfolk
 var day_night: DayNight
 ## El viento (árboles y pasto que se mecen, hojas que caen).
 var wind: Wind
+## El agua viva (onditas, peces, la cascada que salpica).
+var water_life: WaterLife
+var _vida: Dictionary = {}
 var _lamps: Array = []
 var _window_glows: Array[Node2D] = []
 var _grid: AStarGrid2D
@@ -90,6 +93,7 @@ func _ready() -> void:
 	_floor_deco.z_index = -15
 	add_child(_floor_deco)
 	wind = Wind.new()
+	_vida = JSON.parse_string(FileAccess.get_file_as_string(Wind.DATA_PATH))
 	_classify_ground()
 	_build_ground()
 	_build_water()
@@ -386,6 +390,7 @@ func _build_water() -> void:
 	var terr: String = recipe["terreno"]["recorte"]
 	var src: int = _tile_source(ts, terr, false)
 	var water := _layer("Water", ts, -21)
+	water.material = WaterLife.shine_material(_vida["agua"])
 	var body := StaticBody2D.new()
 	body.name = "WaterEdge"
 	body.collision_layer = WALL_LAYER
@@ -403,6 +408,15 @@ func _build_water() -> void:
 			if run.has_area():
 				_rect_shape(body, run)
 			run = r
+
+
+## Agua honda: ella y sus 8 vecinas son agua (lejos de la orilla).
+func _deep(c: Vector2i) -> bool:
+	for dy: int in range(-1, 2):
+		for dx: int in range(-1, 2):
+			if _dry(c + Vector2i(dx, dy)):
+				return false
+	return true
 
 
 func _dry(c: Vector2i) -> bool:
@@ -1407,6 +1421,16 @@ func _build_ambient() -> void:
 	ambient.color = Color(recipe["luz"]["ambiente"])
 	add_child(ambient)
 	add_child(wind)
+	water_life = WaterLife.new()
+	var deep: Array[Vector2i] = []
+	for c: Vector2i in _ground:
+		if _ground[c] == "agua" and _deep(c):
+			deep.append(c)
+	water_life.setup(deep, _tile, _vida["agua"])
+	add_child(water_life)
+	if _fall:
+		var fw: float = _fall.region_rect.size.x
+		water_life.add_waterfall(_fall.position + Vector2(fw / 2.0, _fall.region_rect.size.y), fw)
 	day_night = DayNight.new()
 	day_night.name = "DayNight"
 	day_night.ambient = ambient
