@@ -1,0 +1,4 @@
+{
+	"_comentario": "La vida de la región (hito 4). viento: 'mecer' = píxeles que se corre la punta de un árbol (cada planta lo multiplica por su fuerza), 'franja' = cuánto aclara la franja de viento el pasto, 'hojas' = cuántas hojas cayendo a la vez, 'arboles_para_hojas' = cuántos árboles tiene que haber cerca para que caigan.",
+	"viento": {"mecer": 1.2, "franja": 0.06, "hojas": 10, "arboles_para_hojas": 4}
+}

@@ -66,6 +66,8 @@ var _fall: Sprite2D
 var townsfolk: Townsfolk
 ## El día y la noche (color del ambiente, faroles, ventanas, luciérnagas, sonidos).
 var day_night: DayNight
+## El viento (árboles y pasto que se mecen, hojas que caen).
+var wind: Wind
 var _lamps: Array = []
 var _window_glows: Array[Node2D] = []
 var _grid: AStarGrid2D
@@ -87,6 +89,7 @@ func _ready() -> void:
 	_floor_deco.name = "FloorDeco"
 	_floor_deco.z_index = -15
 	add_child(_floor_deco)
+	wind = Wind.new()
 	_classify_ground()
 	_build_ground()
 	_build_water()
@@ -314,6 +317,7 @@ func _build_ground() -> void:
 	var p_src: int = _tile_source(ts, plaza["recorte"], true)
 	var dirt := _layer("Dirt", ts, -22)
 	var grass := _layer("Grass", ts, -21)
+	grass.material = Wind.grass_material()
 	var paved_layer := _layer("Plaza", ts, -20)
 	var paved: Array[Vector2i] = []
 	for c: Vector2i in _ground:
@@ -1048,6 +1052,7 @@ func _crop(c: Vector2i) -> void:
 	node.position = _cell_center(c) + Vector2(0, 10)
 	node.add_child(s)
 	add_child(node)
+	_sway(s, 0.5)
 
 
 ## Decoración chata del piso (flores, fardos, nenúfares): no choca y queda debajo de todo lo que se para.
@@ -1062,8 +1067,10 @@ func _deco(recorte: String, pieza: String, center: Vector2, z: int = 0) -> void:
 func _plant_tall(pieza: String, base: Vector2) -> void:
 	var node := Node2D.new()
 	node.position = base - Vector2(0, 4)
-	node.add_child(_standing("plantas", pieza))
+	var s := _standing("plantas", pieza)
+	node.add_child(s)
 	add_child(node)
+	_sway(s, 0.9)
 
 
 # --- Árboles, arbustos, cosas sólidas, faroles ---
@@ -1078,6 +1085,8 @@ func _tree(base: Vector2) -> void:
 	var s := _standing("arboles", pieza)
 	s.flip_h = _rng.randf() < 0.5
 	body.add_child(s)
+	_sway(s, 1.0)
+	wind.trees.append(body.position)
 	_rect_shape_local(body, Rect2(-9, -10, 18, 10))
 	_shadow(body, Vector2(52, 14), Vector2(6, -2))
 	add_child(body)
@@ -1087,11 +1096,12 @@ func _bush(base: Vector2) -> void:
 	var kinds: Array = recipe["arbustos"]
 	var body := _solid("plantas", kinds[_rng.randi() % kinds.size()], base, Vector2(20, 8), 26.0)
 	body.name = "Bush"
+	_sway(body.get_child(0) as Sprite2D, 0.5)
 
 
-## Lo mueve el viento (pasto alto, árboles, arbustos, juncos).
-func _sway(_s: Sprite2D, _strength: float) -> void:
-	pass
+## Lo mueve el viento (pasto alto, árboles, arbustos, juncos, cultivos): el alto del dibujo dice qué parte es la base.
+func _sway(s: Sprite2D, strength: float) -> void:
+	s.material = Wind.sway_material(s.region_rect.size.y, strength)
 
 
 # --- Flora del hito 4 (recipe["flora"]): cada celda sortea con su propio generador, así agregar flora no cambia
@@ -1190,6 +1200,7 @@ func _dead_tree(base: Vector2, c: Vector2i) -> void:
 	var s := _standing("troncos", "seco")
 	s.flip_h = _cell_rng(c).randf() < 0.5
 	body.add_child(s)
+	_sway(s, 0.4)
 	_rect_shape_local(body, Rect2(-9, -10, 18, 10))
 	_shadow(body, Vector2(40, 12), Vector2(6, -2))
 	add_child(body)
@@ -1395,6 +1406,7 @@ func _build_ambient() -> void:
 	var ambient := CanvasModulate.new()
 	ambient.color = Color(recipe["luz"]["ambiente"])
 	add_child(ambient)
+	add_child(wind)
 	day_night = DayNight.new()
 	day_night.name = "DayNight"
 	day_night.ambient = ambient
