@@ -191,3 +191,35 @@ Decisiones que tomé sin consultarte en la etapa de la región. Cada hito suma l
 - El resto está bien repartido. El único problema es un vacío grande al sureste, entre el arroyo y la colina: lo lleno con flora en el hito 4 en vez de mover casas.
 
 **Para las rutinas (hito 3):** los lugares quedaron definidos en `salas.json` (`posada`, `casa_elias`, `carpinteria`, `casa_simon`, `casa_ines`, `cabana`), con la posición de cada NPC en su interior.
+
+## Hito 3: rutinas por horario y día y noche (v0.5.0)
+
+**Reloj** (`game/world/clock.gd`, valores en `data/dia.json`):
+- 1 hora del juego dura 40 s reales, así que el día completo son 16 minutos.
+- Corre solo afuera, en la aldea: no en las casas, no en la mazmorra y no con el juego en pausa.
+- La partida guarda la hora y el día; una partida nueva empieza el día 1 a las 8.
+- El HUD muestra la hora en la línea del oro (en azul de noche) y solo afuera.
+- Dormir lleva a las 6 del día siguiente.
+- Volver de la mazmorra suma 2 h por piso, como mínimo hasta el mediodía y como máximo hasta las 6 del día siguiente.
+- La noche dura 9 h (de 20 a 5) y se alarga 24 min por sello roto; por ahora cuenta un sello cada 5 pisos del piso más hondo.
+
+**Día y noche** (`game/world/day_night.gd`):
+- **Color:** el ambiente cambia por hora (amanecer rosado, día neutro, atardecer naranja, noche azul violácea) y nunca baja del 55% de brillo. Con más sellos, la noche se estira.
+- **Luces:** al atardecer se prenden de a poco los faroles de la calle, los de la posada, el farol grande, el del muelle y las ventanas de todas las casas (rectángulos cálidos sobre los vidrios de cada modelo).
+- **Partículas:** de día hay polen; de noche, luciérnagas alrededor de la cámara.
+- **Sonido:** pájaros de día y grillos y ranas de noche, en dos loops propios. La música cambia a "aldea de noche", la misma melodía más lenta y suave. Todo nuevo y generado por `musica.js`.
+
+**Rutinas** (`data/rutinas.json`, `game/world/townsfolk.gd`): los 12 NPCs de `mundo.md` §4.
+- Cada tramo dice dónde están (afuera en un punto, adentro de un interior o entrando a una casa sin interior) y qué hacen: quietos, sentados, trabajando (golpe de herramienta) o paseando.
+- Cuando cambia el tramo, salen por la puerta y caminan por un camino calculado (`AStarGrid2D` armado con las colisiones reales) hasta su punto, o hasta la puerta del lugar, y entran.
+- Los guiados no chocan con las cosas, porque su camino ya las esquiva, ni entre ellos, para que nunca se traben dos en una puerta. Con el jugador sí chocan.
+- Cada interior muestra solo a quien le toca estar ahí a esa hora. La posada de noche se llena: Marga, Bruno, Rosa, Clara, Julián, Simón (a la tarde) y los dos clientes.
+
+**Decisiones de las rutinas:**
+- **Bruno:** a la mañana martilla afuera, en el alero (las chispas saltan solo con él ahí y cada chispazo es su martillazo). Almuerza en el banco de la plaza. **De 13 a 17 trabaja adentro, en la fragua**, para que la herrería no esté vacía cuando entrás. De 17 a 19 vuelve al alero, de noche está en la posada y duerme en la herrería.
+- **Rosa** atiende la tienda de 9 a 17; a la mañana barre afuera y a la tarde junta hierbas en el borde del bosque.
+- **Clara, Tomás y Leo** son una familia y viven en la casa C. **Julián** vive en la posada.
+- Ya no hay aldeanos fijos en la receta ni un Elías fijo en la plaza: todos van con su rutina.
+- Hablar con cada uno donde esté hace lo de siempre: Rosa vende, Bruno mejora, Elías da los encargos.
+
+**Tests nuevos:** `clock_test` y `routines_test`. `footprint_test` ahora comprueba que cada punto de cada rutina esté libre y que se llegue caminando desde la plaza. Los tests de antes fijan la hora en la que cada NPC está donde lo buscan.
