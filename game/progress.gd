@@ -45,6 +45,11 @@ static var _secrets_cfg: Dictionary = {}
 static var fish: Dictionary = {}
 static var fish_records: Dictionary = {}
 static var rods: Array = []
+## Misiones (data/misiones.json, game/quests.gd): estado de cada una (paso, contador, día en que empezó el paso, lo
+## juntado, hecha), el tablero del día y los cosméticos ganados.
+static var quests: Dictionary = {}
+static var board: Dictionary = {}
+static var cosmetics: Array = []
 static var _fish_cfg: Dictionary = {}
 const START_HOUR: float = 8.0
 
@@ -70,6 +75,9 @@ static func new_game() -> void:
 	fish = {}
 	fish_records = {}
 	rods = []
+	quests = {}
+	board = {}
+	cosmetics = []
 	level = 1
 	xp = 0
 	points = 0
@@ -151,7 +159,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -176,6 +184,10 @@ static func from_dict(d: Dictionary) -> void:
 	fish = _counts(pz.get("peces", {}))
 	fish_records = _counts(pz.get("records", {}))
 	rods = (pz.get("canas", []) as Array).duplicate() if pz.get("canas", []) is Array else []
+	var mq: Dictionary = d.get("misiones", {}) if d.get("misiones", {}) is Dictionary else {}
+	quests = (mq.get("estado", {}) as Dictionary).duplicate(true) if mq.get("estado", {}) is Dictionary else {}
+	board = (mq.get("tablero", {}) as Dictionary).duplicate(true) if mq.get("tablero", {}) is Dictionary else {}
+	cosmetics = (mq.get("cosmeticos", []) as Array).duplicate() if mq.get("cosmeticos", []) is Array else []
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 
@@ -219,6 +231,7 @@ static func sell_mat(id: String, n: int = -1) -> int:
 
 
 static func add_kill(enemy_id: String) -> void:
+	Quests.on_kill(enemy_id)
 	kills[enemy_id] = int(kills.get(enemy_id, 0)) + 1
 
 
@@ -239,7 +252,7 @@ static func milestone_done(m: Dictionary) -> bool:
 
 ## Hitos cumplidos que el anciano todavía no pagó.
 static func pending_milestones() -> Array:
-	return (prog()["hitos"] as Array).filter(func(m: Dictionary) -> bool: return milestone_done(m) and not claimed.has(m["id"]))
+	return (Quests.errands() as Array).filter(func(m: Dictionary) -> bool: return milestone_done(m) and not claimed.has(m["id"]))
 
 
 ## Cuánto lleva de un encargo y cuánto pide: [actual, meta].
@@ -271,14 +284,14 @@ static func milestone_text(m: Dictionary) -> String:
 
 ## Encargos que se muestran: los que no se cobraron, los listos primero.
 static func open_milestones() -> Array:
-	var open: Array = (prog()["hitos"] as Array).filter(func(m: Dictionary) -> bool: return not claimed.has(m["id"]))
+	var open: Array = (Quests.errands() as Array).filter(func(m: Dictionary) -> bool: return not claimed.has(m["id"]))
 	open.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return milestone_done(a) and not milestone_done(b))
 	return open
 
 
 ## Entrega un encargo cumplido (los de traer se llevan los materiales) y cobra. Devuelve el oro (0 si no se pudo).
 static func claim_milestone(id: String) -> int:
-	for m: Dictionary in prog()["hitos"]:
+	for m: Dictionary in Quests.errands():
 		if m["id"] == id and milestone_done(m) and not claimed.has(id):
 			for mat: String in m.get("traer", {}):
 				mats[mat] = mat_count(mat) - int(m["traer"][mat])
@@ -384,6 +397,8 @@ static func best_rod() -> String:
 
 ## Suma un pez pescado. Devuelve si es la primera vez que sale ese pez.
 static func add_fish(id: String, cm: int) -> bool:
+	secrets["peces_pescados"] = int(secrets.get("peces_pescados", 0)) + 1
+	Quests.on_fish(id)
 	var first: bool = not fish_records.has(id)
 	fish[id] = int(fish.get(id, 0)) + 1
 	fish_records[id] = maxi(int(fish_records.get(id, 0)), cm)
@@ -461,7 +476,12 @@ static func _load_items(d: Dictionary) -> void:
 static func upgrade_cost(slot: String) -> Dictionary:
 	var it: Dictionary = equipped_item(slot)
 	var costs: Array = prog()["herreria"][slot]
-	if it.is_empty() or int(it["nivel"]) >= costs.size():
+	if it.is_empty():
+		return {}
+	# La mejora +6 se habilita con la misión del fuelle de Bruno.
+	if int(it["nivel"]) == costs.size() and int(secrets.get("herreria_max", costs.size())) > costs.size():
+		return prog()["herreria"]["sexto"][slot]
+	if int(it["nivel"]) >= costs.size():
 		return {}
 	return costs[int(it["nivel"])]
 

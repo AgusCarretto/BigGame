@@ -21,7 +21,7 @@ Se responde en español.
   - Preguntar antes de tareas grandes.
 - Antes de cambios grandes, proponer el plan en pocas líneas y esperar el OK.
 - **Decisiones chicas:** las toma Claude y las lista al final de la fase.
-- Commits chicos y descriptivos, uno por funcionalidad. Al cerrar una fase: commit, push, captura y lista de decisiones.
+- Commits chicos y descriptivos, uno por funcionalidad. Al cerrar una fase: commit, push, captura, lista de decisiones y **publicar en itch** (`tools/publish_itch.ps1`).
 - Después de cada cambio, correr los tests headless que corresponden y revisar errores en la salida.
 - No editar archivos `.import` ni la carpeta `.godot/`. **Excepción:** las imágenes ilustradas grandes (prólogo, título, carga y las que vengan, en `assets/prologo/`) se importan con pérdida (`compress/mode=1`, `compress/lossy_quality=0.8`), después de achicarlas a 1920×1080 como máximo con `tools/achicar_imagenes.gd`. El resto de los `.import` sigue sin tocarse.
 - No agregar dependencias ni plugins sin preguntar.
@@ -188,6 +188,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - `Fishing` (`game/world/fishing.gd`), con los valores en `data/pesca.json`, los peces en `tools/arte/peces.js` y los datos en `Progress.fish`, `fish_records` y `rods`;
     - el registro, en la pestaña Pesca de la pantalla de personaje.
     - `tests/fishing_test.gd`; capturas con `tools/capturas_pesca.gd`.
+  - **Misiones (hito 7, EN CURSO):** `Quests` (`game/quests.gd`) y `QuestWorld`, con los datos en `data/misiones.json` y el diario en la pantalla de personaje. Falta cerrarlo: ver "Dónde quedé" al final de `docs/decisiones-region.md`.
   - **Movimiento por cuadro:** la llegada se mide por la distancia al destino, nunca por el largo del paso del cuadro (a 120 Hz el paso es diminuto).
 
 ## Pendiente de decidir

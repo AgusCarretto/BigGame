@@ -31,78 +31,6 @@
 			"prob": 0.65
 		}
 	},
-	"hitos": [
-		{
-			"id": "primer_esqueleto",
-			"nombre": "MS_FIRST_SKELETON",
-			"matar": "skeleton",
-			"cantidad": 1,
-			"premio": 15
-		},
-		{
-			"id": "traer_huesos",
-			"nombre": "MS_BRING",
-			"traer": {
-				"hueso": 5
-			},
-			"premio": 40
-		},
-		{
-			"id": "murcielagos",
-			"nombre": "MS_BATS",
-			"matar": "bat",
-			"cantidad": 10,
-			"premio": 30
-		},
-		{
-			"id": "babas",
-			"nombre": "MS_SLIMES",
-			"matar": "slime",
-			"cantidad": 10,
-			"premio": 30
-		},
-		{
-			"id": "traer_alas",
-			"nombre": "MS_BRING",
-			"traer": {
-				"ala": 4
-			},
-			"premio": 35
-		},
-		{
-			"id": "traer_gelatina",
-			"nombre": "MS_BRING",
-			"traer": {
-				"gelatina": 6
-			},
-			"premio": 45
-		},
-		{
-			"id": "esqueletos",
-			"nombre": "MS_SKELETONS",
-			"matar": "skeleton",
-			"cantidad": 25,
-			"premio": 60
-		},
-		{
-			"id": "piso_2",
-			"nombre": "MS_FLOOR",
-			"piso": 2,
-			"premio": 20
-		},
-		{
-			"id": "piso_4",
-			"nombre": "MS_FLOOR",
-			"piso": 4,
-			"premio": 60
-		},
-		{
-			"id": "jefe",
-			"nombre": "MS_BOSS",
-			"jefe": "boss",
-			"premio": 150
-		}
-	],
 	"objetos": {
 		"espada_corta": {
 			"nombre": "IT_SHORT_SWORD",
@@ -132,7 +60,7 @@
 		"jubon"
 	],
 	"herreria": {
-		"_comentario": "Costo de cada mejora por ranura: el primero es para pasar a +1, el segundo a +2... El largo de la lista es el nivel máximo.",
+		"_comentario": "Costo de cada mejora por ranura: el primero es para pasar a +1, el segundo a +2... El largo de la lista es el nivel máximo. sexto: la mejora +6, que se habilita con la misión del fuelle de Bruno.",
 		"arma": [
 			{
 				"oro": 30,
@@ -206,7 +134,25 @@
 					"hueso": 8
 				}
 			}
-		]
+		],
+		"sexto": {
+			"arma": {
+				"oro": 320,
+				"materiales": {
+					"hueso": 12,
+					"ala": 6,
+					"gelatina": 8
+				}
+			},
+			"armadura": {
+				"oro": 300,
+				"materiales": {
+					"hueso": 10,
+					"ala": 8,
+					"gelatina": 6
+				}
+			}
+		}
 	},
 	"experiencia": {
 		"_comentario": "XP por enemigo vencido en la mazmorra (más en pisos hondos). Para pasar del nivel N al N+1 hacen falta base*factor^(N-1). Cada nivel da puntos para vida, fuerza y velocidad.",

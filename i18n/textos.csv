@@ -334,3 +334,76 @@ FISH_TRUCHA_ARCOIRIS,Rainbow trout,Trucha arcoíris
 FISH_TRUCHA_MARRON,Brown trout,Trucha marrón
 FISH_PEZ_LUNA,Moonfish,Pez luna
 FISH_VIEJO_BIGOTES,Old Whiskers,El Viejo Bigotes
+VERB_TAKE,Grab,Agarrar
+VERB_READ,Read,Leer
+BAG_TAB_JOURNAL,Journal,Diario
+JOURNAL_TITLE,Active quests: %d of %d,Misiones activas: %d de %d
+JOURNAL_EMPTY,"Nothing for now. Look for a ""!"" over someone, or check the board in the square.","Nada por ahora. Buscá un ""!"" sobre alguien o mirá el tablero de la plaza."
+JOURNAL_ERRANDS,Don Elías's errands ready to collect: %d,Encargos de Don Elías para cobrar: %d
+Q_ASK,What happened? (%s),¿Qué pasa? (%s)
+Q_STARTED,New quest: %s,Misión nueva: %s
+Q_DONE,"%s, done! +%d gold","¡%s, hecha! +%d de oro"
+BOARD_NAME,Request board,Tablero de pedidos
+BOARD_TEXT,Notes pinned with rusty nails. Today's requests:,Papelitos clavados con clavos oxidados. Los pedidos de hoy:
+BOARD_EMPTY,No new requests today. Come back tomorrow.,Hoy no hay pedidos nuevos. Volvé mañana.
+BOARD_FULL,You already have five things to do. Finish one first.,Ya tenés cinco cosas para hacer. Terminá alguna primero.
+BOARD_DELIVER,Deliver: %s,Entregar: %s
+BOARD_FISH,Two fish for the inn,Dos pescados para la posada
+STEP_FISH_ANY,Catch two fish.,Pescá dos pescados.
+STEP_BOARD_BACK,Back to the board to collect.,Volvé al tablero a cobrar.
+BOARD_SLIMES,Slimes in the well,Babas en el pozo
+STEP_KILL_SLIMES,Defeat six slimes in the dungeon.,Vencé seis babas en la mazmorra.
+BOARD_BONES,Bones for the dogs,Huesos para los perros
+STEP_BRING_BONES,Bring four bones to the board.,Traé cuatro huesos al tablero.
+BOARD_FLOOR,Scout the third floor,Explorar el tercer piso
+STEP_FLOOR_3,Reach floor 3 of the dungeon.,Llegá al piso 3 de la mazmorra.
+BOARD_ERRAND,An errand for Marga,Un recado para Marga
+STEP_ERRAND_MARGA,"Talk to Marga at the inn, at night.","Hablá con Marga en la posada, a la noche."
+BOARD_TROUT,A rainbow trout,Una trucha arcoíris
+STEP_FISH_TROUT,Catch a rainbow trout in the stream (by day).,Pescá una trucha arcoíris en el arroyo (de día).
+BOARD_BATS,Bats in the attic,Murciélagos en el altillo
+STEP_KILL_BATS,Defeat five bats in the dungeon.,Vencé cinco murciélagos en la mazmorra.
+Q_HENS,Doña Inés's hens,Las gallinas de Doña Inés
+Q_HENS_INTRO_1,%s! The hens got out! All five! I left the gate open for a second...,¡%s! ¡Se escaparon las gallinas! ¡Las cinco! Dejé la tranquera abierta un segundo…
+Q_HENS_INTRO_2,"Go slowly, eh. If you run at them they get scared. One went toward the dock, I think. The rest, who knows.","Andá despacito, eh. Si les corrés, se asustan. Una fue para el muelle, creo. Las otras, vaya a saber."
+STEP_HENS,Find the five hens (approach slowly).,Encontrá las cinco gallinas (acercate despacio).
+STEP_HENS_BACK,Tell Doña Inés.,Avisale a Doña Inés.
+Q_HENS_END_1,"All five! Look at them, so proud. As if nothing happened.","¡Las cinco! Miralas, qué orgullosas. Como si nada."
+Q_HENS_END_2,"When you were little and had a fever, your mom left you with me. You only fell asleep if I sang to the hens. Not to you: to the hens.","Cuando eras chico y tenías fiebre, tu mamá te dejaba conmigo. Solo te dormías si yo le cantaba a las gallinas. A vos no: a las gallinas."
+Q_HENS_END_3,"Take this, I knitted it in winter. It was for the hens, but you need it more.","Tomá, la tejí en invierno. Era para las gallinas, pero a vos te hace más falta."
+Q_WHISKERS,Old Whiskers,El Viejo Bigotes
+Q_WHISKERS_INTRO_1,"Thirty years ago, under this dock, a catfish cut my line. I never saw it again. They call it Old Whiskers.","Hace treinta años, debajo de este muelle, un bagre me cortó la línea. Nunca más lo vi. Le dicen el Viejo Bigotes."
+Q_WHISKERS_INTRO_2,"They say it only eats at night, and that it likes strange things. Bring me slime jelly from the dungeon and I will make you bait. Oh, and use my rod: the bamboo one will not hold.","Dicen que come solo de noche y que le gustan cosas raras. Traeme gelatina de baba de la mazmorra y te armo una carnada. Ah, y usá mi caña: la de bambú no aguanta."
+STEP_WHISKERS_BAIT,Bring Ramiro a slime jelly for the bait.,Llevale a Ramiro una gelatina de baba para la carnada.
+STEP_WHISKERS_HOOK,"At night, fish under the dock with Ramiro's rod.","De noche, pescá debajo del muelle con la caña de Ramiro."
+STEP_WHISKERS_BACK,Tell Ramiro what happened.,Contale a Ramiro lo que pasó.
+FISH_LINE_SNAP,Something huge pulls... and the line snaps!,¡Algo enorme tira… y se corta la línea!
+Q_WHISKERS_END_1,It cut it? Ha! Thirty years and still undefeated.,¿Te la cortó? ¡Ja! Treinta años y sigue invicto.
+Q_WHISKERS_END_2,"You are the first to see it in thirty years. Take this rod: it is golden, like the old man deserves. Someday, eh. Someday.","Sos el primero que lo ve en treinta años. Tomá esta caña: es dorada, como se merece el viejo. Algún día, eh. Algún día."
+Q_BELLOWS,Bruno's bellows,El fuelle de Bruno
+Q_BELLOWS_INTRO_1,"The forge bellows burst. Without air there is no good fire, and without good fire there is no good steel.","Se rompió el fuelle de la fragua. Sin aire no hay buen fuego, y sin buen fuego no hay buen acero."
+Q_BELLOWS_INTRO_2,"Fermín can fix it, but he needs bat leather, three, and an oak board from Julián's sawmill.","Fermín lo puede arreglar, pero necesita cuero de murciélago, tres, y una tabla de roble del aserradero de Julián."
+STEP_BELLOWS_OAK,"Ask Julián for an oak board (at the sawmill, in the morning).","Pedile a Julián una tabla de roble (en el aserradero, a la mañana)."
+STEP_BELLOWS_FERMIN,Take Fermín three bat wings and the oak board.,Llevale a Fermín tres alas de murciélago y la tabla de roble.
+STEP_BELLOWS_WAIT,Fermín needs a day to fix it.,Fermín necesita un día para arreglarlo.
+STEP_BELLOWS_PICKUP,Pick up the bellows from Fermín.,Buscá el fuelle en lo de Fermín.
+STEP_BELLOWS_BRUNO,Take the bellows to Bruno.,Llevale el fuelle a Bruno.
+Q_BELLOWS_END_1,Listen to that! It breathes like it is new. Even better: Fermín is a craftsman.,"¡Escuchá eso! Respira como nuevo. Mejor, incluso: Fermín es un artista."
+Q_BELLOWS_END_2,"With this fire I can go one more level, +6. And take this hammer: it was my first one. It is small, but it never failed me.","Con este fuego puedo subir un nivel más, +6. Y tomá este martillo: fue mi primero. Es chiquito, pero nunca me falló."
+Q_CHALK,Simón's chalk marks,Las marcas de tiza
+Q_CHALK_INTRO_1,"When I was little, Ramiro told me about a hidden pond in the forest. I marked the trees with chalk so I would not get lost.","De chico, Ramiro me contó de un estanque escondido en el bosque. Marqué los árboles con tiza para no perderme."
+Q_CHALK_INTRO_2,"I never found it. The marks must still be there, half erased. Shall we follow them?","Nunca lo encontré. Las marcas deben seguir ahí, medio borradas. ¿Las seguimos?"
+STEP_CHALK_FOLLOW,Follow the chalk marks into the forest.,Seguí las marcas de tiza por el bosque.
+STEP_CHALK_RUNES,Solve the rune stones (the order is on the statue).,Resolvé las piedras rúnicas (el orden está en la estatua).
+STEP_CHALK_POND,Go to the hidden pond.,Andá al estanque escondido.
+Q_CHALK_END_1,"It is real. All these years, it was here, behind the bushes.","Existe. Todos estos años estaba acá, detrás de los arbustos."
+Q_CHALK_END_2,"Mom used to say that what the lake takes, the lake gives back. Maybe the forest does the same.","Mi mamá decía que lo que el lago se lleva, el lago lo devuelve. Capaz el bosque hace lo mismo."
+Q_CHALK_END_3,"Thanks for coming, %s. Alone I would have given up at the third tree.","Gracias por venir, %s. Solo me hubiera rendido en el tercer árbol."
+Q_MOONFLOWER,The moonflower,La flor de luna
+Q_MOON_INTRO_1,"Marta liked a flower that only opens at night, among the reeds of the lake. That is where we met.","A Marta le gustaba una flor que abre solo de noche, entre los juncos del lago. Ahí nos conocimos."
+Q_MOON_INTRO_2,My legs do not reach the shore anymore. Would you bring one to her grave? Before dawn: by day it closes.,Mis piernas ya no llegan a la orilla. ¿Le llevarías una a la tumba? Antes de que amanezca: de día se cierra.
+STEP_MOON_FIND,"At night, find the moonflower among the reeds of the lake (it glows faintly).","De noche, buscá la flor de luna entre los juncos del lago (brilla apenas)."
+STEP_MOON_GRAVE,"Take it to Marta's grave in the cemetery, before dawn.","Llevala a la tumba de Marta, en el cementerio, antes del amanecer."
+Q_MOON_END_1,You brought it. She would have laughed: she always said I was slow even for flowers.,La trajiste. Se hubiera reído: siempre decía que yo era lento hasta para las flores.
+Q_MOON_END_2,"Marta snored like a bear, you know? The day she stopped snoring I learned what a noise in the night is worth.","Marta roncaba como un oso, ¿sabés? El día que dejó de roncar aprendí lo que vale un ruido en la noche."
+Q_MOON_END_3,"This amulet was hers. It brings luck, she said. I never needed it; you will.","Este amuleto era de ella. Trae suerte, decía. Yo nunca lo necesité; vos sí."

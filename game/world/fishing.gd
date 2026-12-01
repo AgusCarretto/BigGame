@@ -18,6 +18,8 @@ signal caught(id: String, cm: int, first: bool)
 signal simon_scene
 ## Termina la escena (después de la primera mojarra): Main cuenta las últimas líneas de Simón.
 signal tutorial_done
+## Una misión avanzó por la pesca (el Viejo Bigotes cortó la línea).
+signal quest_moved(id: String)
 
 enum Phase { IDLE, CHARGE, WAIT, BITE, REEL, SHOW }
 
@@ -246,6 +248,11 @@ func _pick_fish() -> void:
 		fish_id = "mojarra"
 		fish_cm = 9
 		return
+	# La misión del Viejo Bigotes: de noche, desde el muelle, con la caña de Ramiro. Pica, pelea y corta la línea.
+	if spot == "muelle" and Quests.wants_whiskers() and Progress.rods.has("ramiro") and Clock.night(Progress.hour, Clock.seals()) > 0.5:
+		fish_id = "viejo_bigotes"
+		fish_cm = 150
+		return
 	if spot == "muelle" and charge < 0.3 and int(Progress.secrets.get("monedas_dia", -1)) != Progress.day:
 		coin = true
 		fish_id = ""
@@ -323,6 +330,13 @@ func _reel(delta: float, held: bool) -> void:
 			zone = clampf(zone + (float(m["salto"]) if _rng.randf() < 0.5 else -float(m["salto"])), 0.1, 0.9)
 	zone = move_toward(zone, _zone_target, float(m["vel"]) * delta)
 	var inside: bool = absf(indicator - zone) <= _zone_size() / 2.0
+	if fish_id == "viejo_bigotes" and progress >= 0.85:
+		# Como hace treinta años: cuando parece que sale, corta la línea.
+		Quests.on_whiskers()
+		_end("")
+		message.emit(tr("FISH_LINE_SNAP"))
+		quest_moved.emit("bigotes")
+		return
 	progress += (float(r["llena"]) if inside else -float(r["vacia"])) * delta
 	if progress >= 1.0 or (_reel_t >= float(r["tope_s"]) and progress >= 0.5):
 		_land()

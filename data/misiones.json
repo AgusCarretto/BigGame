@@ -1,0 +1,597 @@
+{
+	"_comentario": "Misiones (docs/diseno/mundo.md, sección 10; game/quests.gd). max_activas: cuántas a la vez. tablero: cuántos encargos ofrece por día (rotan con el día) y la lista de donde salen. encargos: los de Don Elías (antes en progresion.json): matar, traer, piso o jefe, con su premio en oro; se entregan en su panel. misiones: las de los NPCs. Cada una: de (quién la da; un '!' sobre su cabeza), requiere (piso_max, peces, jefe), titulo, pasos y premio. Pasos: hablar (npc, hora opcional), traer (cosas, a quién; se lleva lo que pide), ir (celda, radio en celdas, hora opcional), juntar (cosas que aparecen en el mundo), pescar (pez o 'cualquiera', cantidad), matar (enemigo, cantidad), piso, secreto (clave de Progress.secrets), esperar (días), bigotes (engancharlo de noche bajo el muelle: corta la línea). Cada paso tiene su texto (el diario lo muestra) y una celda para la marca en el mapa. escena: las líneas del final (quién y la clave del texto).",
+	"max_activas": 5,
+	"tablero": {
+		"por_dia": 3,
+		"lista": [
+			{
+				"id": "b_pescar",
+				"titulo": "BOARD_FISH",
+				"pasos": [
+					{
+						"tipo": "pescar",
+						"pez": "cualquiera",
+						"cantidad": 2,
+						"texto": "STEP_FISH_ANY"
+					},
+					{
+						"tipo": "hablar",
+						"npc": "tablero",
+						"texto": "STEP_BOARD_BACK"
+					}
+				],
+				"premio": {
+					"oro": 25
+				}
+			},
+			{
+				"id": "b_babas",
+				"titulo": "BOARD_SLIMES",
+				"pasos": [
+					{
+						"tipo": "matar",
+						"enemigo": "slime",
+						"cantidad": 6,
+						"texto": "STEP_KILL_SLIMES"
+					},
+					{
+						"tipo": "hablar",
+						"npc": "tablero",
+						"texto": "STEP_BOARD_BACK"
+					}
+				],
+				"premio": {
+					"oro": 30
+				}
+			},
+			{
+				"id": "b_huesos",
+				"titulo": "BOARD_BONES",
+				"pasos": [
+					{
+						"tipo": "traer",
+						"cosas": {
+							"hueso": 4
+						},
+						"a": "tablero",
+						"texto": "STEP_BRING_BONES"
+					}
+				],
+				"premio": {
+					"oro": 35
+				}
+			},
+			{
+				"id": "b_piso",
+				"titulo": "BOARD_FLOOR",
+				"pasos": [
+					{
+						"tipo": "piso",
+						"piso": 3,
+						"texto": "STEP_FLOOR_3"
+					},
+					{
+						"tipo": "hablar",
+						"npc": "tablero",
+						"texto": "STEP_BOARD_BACK"
+					}
+				],
+				"premio": {
+					"oro": 40
+				}
+			},
+			{
+				"id": "b_recado",
+				"titulo": "BOARD_ERRAND",
+				"pasos": [
+					{
+						"tipo": "hablar",
+						"npc": "marga",
+						"hora": [
+							19,
+							23
+						],
+						"texto": "STEP_ERRAND_MARGA",
+						"celda": [
+							93,
+							44
+						]
+					}
+				],
+				"premio": {
+					"oro": 20
+				}
+			},
+			{
+				"id": "b_trucha",
+				"titulo": "BOARD_TROUT",
+				"pasos": [
+					{
+						"tipo": "pescar",
+						"pez": "trucha_arcoiris",
+						"cantidad": 1,
+						"texto": "STEP_FISH_TROUT",
+						"celda": [
+							105,
+							30
+						]
+					},
+					{
+						"tipo": "hablar",
+						"npc": "tablero",
+						"texto": "STEP_BOARD_BACK"
+					}
+				],
+				"premio": {
+					"oro": 30
+				}
+			},
+			{
+				"id": "b_murcielagos",
+				"titulo": "BOARD_BATS",
+				"pasos": [
+					{
+						"tipo": "matar",
+						"enemigo": "bat",
+						"cantidad": 5,
+						"texto": "STEP_KILL_BATS"
+					},
+					{
+						"tipo": "hablar",
+						"npc": "tablero",
+						"texto": "STEP_BOARD_BACK"
+					}
+				],
+				"premio": {
+					"oro": 25
+				}
+			}
+		]
+	},
+	"encargos": [
+		{
+			"id": "primer_esqueleto",
+			"nombre": "MS_FIRST_SKELETON",
+			"matar": "skeleton",
+			"cantidad": 1,
+			"premio": 15
+		},
+		{
+			"id": "traer_huesos",
+			"nombre": "MS_BRING",
+			"traer": {
+				"hueso": 5
+			},
+			"premio": 40
+		},
+		{
+			"id": "murcielagos",
+			"nombre": "MS_BATS",
+			"matar": "bat",
+			"cantidad": 10,
+			"premio": 30
+		},
+		{
+			"id": "babas",
+			"nombre": "MS_SLIMES",
+			"matar": "slime",
+			"cantidad": 10,
+			"premio": 30
+		},
+		{
+			"id": "traer_alas",
+			"nombre": "MS_BRING",
+			"traer": {
+				"ala": 4
+			},
+			"premio": 35
+		},
+		{
+			"id": "traer_gelatina",
+			"nombre": "MS_BRING",
+			"traer": {
+				"gelatina": 6
+			},
+			"premio": 45
+		},
+		{
+			"id": "esqueletos",
+			"nombre": "MS_SKELETONS",
+			"matar": "skeleton",
+			"cantidad": 25,
+			"premio": 60
+		},
+		{
+			"id": "piso_2",
+			"nombre": "MS_FLOOR",
+			"piso": 2,
+			"premio": 20
+		},
+		{
+			"id": "piso_4",
+			"nombre": "MS_FLOOR",
+			"piso": 4,
+			"premio": 60
+		},
+		{
+			"id": "jefe",
+			"nombre": "MS_BOSS",
+			"jefe": "boss",
+			"premio": 150
+		}
+	],
+	"misiones": [
+		{
+			"id": "gallinas",
+			"de": "vecina",
+			"requiere": {},
+			"titulo": "Q_HENS",
+			"intro": [
+				[
+					"vecina",
+					"Q_HENS_INTRO_1"
+				],
+				[
+					"vecina",
+					"Q_HENS_INTRO_2"
+				]
+			],
+			"pasos": [
+				{
+					"tipo": "juntar",
+					"cosas": [
+						{
+							"en": [
+								46,
+								50
+							]
+						},
+						{
+							"en": [
+								26,
+								47
+							]
+						},
+						{
+							"en": [
+								11,
+								9
+							]
+						},
+						{
+							"en": [
+								97,
+								44
+							]
+						},
+						{
+							"en": [
+								116,
+								38
+							]
+						}
+					],
+					"texto": "STEP_HENS"
+				},
+				{
+					"tipo": "hablar",
+					"npc": "vecina",
+					"texto": "STEP_HENS_BACK",
+					"celda": [
+						82,
+						53
+					]
+				}
+			],
+			"escena": [
+				[
+					"vecina",
+					"Q_HENS_END_1"
+				],
+				[
+					"vecina",
+					"Q_HENS_END_2"
+				],
+				[
+					"vecina",
+					"Q_HENS_END_3"
+				]
+			],
+			"premio": {
+				"oro": 40,
+				"cosmetico": "bufanda"
+			}
+		},
+		{
+			"id": "bigotes",
+			"de": "ramiro",
+			"requiere": {
+				"peces": 5
+			},
+			"titulo": "Q_WHISKERS",
+			"intro": [
+				[
+					"ramiro",
+					"Q_WHISKERS_INTRO_1"
+				],
+				[
+					"ramiro",
+					"Q_WHISKERS_INTRO_2"
+				]
+			],
+			"pasos": [
+				{
+					"tipo": "traer",
+					"cosas": {
+						"gelatina": 1
+					},
+					"a": "ramiro",
+					"texto": "STEP_WHISKERS_BAIT"
+				},
+				{
+					"tipo": "bigotes",
+					"texto": "STEP_WHISKERS_HOOK",
+					"celda": [
+						22,
+						47
+					]
+				},
+				{
+					"tipo": "hablar",
+					"npc": "ramiro",
+					"texto": "STEP_WHISKERS_BACK",
+					"celda": [
+						19,
+						46
+					]
+				}
+			],
+			"escena": [
+				[
+					"ramiro",
+					"Q_WHISKERS_END_1"
+				],
+				[
+					"ramiro",
+					"Q_WHISKERS_END_2"
+				]
+			],
+			"premio": {
+				"oro": 50,
+				"cana": "dorada"
+			}
+		},
+		{
+			"id": "fuelle",
+			"de": "herrero",
+			"requiere": {
+				"piso_max": 3
+			},
+			"titulo": "Q_BELLOWS",
+			"intro": [
+				[
+					"herrero",
+					"Q_BELLOWS_INTRO_1"
+				],
+				[
+					"herrero",
+					"Q_BELLOWS_INTRO_2"
+				]
+			],
+			"pasos": [
+				{
+					"tipo": "hablar",
+					"npc": "aldeano",
+					"texto": "STEP_BELLOWS_OAK",
+					"celda": [
+						14,
+						26
+					],
+					"da": "tabla_roble"
+				},
+				{
+					"tipo": "traer",
+					"cosas": {
+						"ala": 3,
+						"tabla_roble": 1
+					},
+					"a": "fermin",
+					"texto": "STEP_BELLOWS_FERMIN",
+					"celda": [
+						36,
+						43
+					]
+				},
+				{
+					"tipo": "esperar",
+					"dias": 1,
+					"texto": "STEP_BELLOWS_WAIT"
+				},
+				{
+					"tipo": "hablar",
+					"npc": "fermin",
+					"texto": "STEP_BELLOWS_PICKUP",
+					"celda": [
+						36,
+						43
+					]
+				},
+				{
+					"tipo": "hablar",
+					"npc": "herrero",
+					"texto": "STEP_BELLOWS_BRUNO",
+					"celda": [
+						60,
+						44
+					]
+				}
+			],
+			"escena": [
+				[
+					"herrero",
+					"Q_BELLOWS_END_1"
+				],
+				[
+					"herrero",
+					"Q_BELLOWS_END_2"
+				]
+			],
+			"premio": {
+				"oro": 60,
+				"cosmetico": "martillo",
+				"herreria_max": 6
+			}
+		},
+		{
+			"id": "tiza",
+			"de": "simon",
+			"requiere": {
+				"piso_max": 2
+			},
+			"titulo": "Q_CHALK",
+			"intro": [
+				[
+					"simon",
+					"Q_CHALK_INTRO_1"
+				],
+				[
+					"simon",
+					"Q_CHALK_INTRO_2"
+				]
+			],
+			"pasos": [
+				{
+					"tipo": "ir",
+					"celda": [
+						50,
+						10
+					],
+					"radio": 3,
+					"texto": "STEP_CHALK_FOLLOW"
+				},
+				{
+					"tipo": "secreto",
+					"clave": "runas",
+					"texto": "STEP_CHALK_RUNES",
+					"celda": [
+						50,
+						9
+					]
+				},
+				{
+					"tipo": "ir",
+					"celda": [
+						44,
+						15
+					],
+					"radio": 3,
+					"texto": "STEP_CHALK_POND"
+				}
+			],
+			"escena": [
+				[
+					"simon",
+					"Q_CHALK_END_1"
+				],
+				[
+					"simon",
+					"Q_CHALK_END_2"
+				],
+				[
+					"simon",
+					"Q_CHALK_END_3"
+				]
+			],
+			"premio": {
+				"oro": 30
+			}
+		},
+		{
+			"id": "flor",
+			"de": "anciano",
+			"requiere": {
+				"jefe": true
+			},
+			"titulo": "Q_MOONFLOWER",
+			"intro": [
+				[
+					"anciano",
+					"Q_MOON_INTRO_1"
+				],
+				[
+					"anciano",
+					"Q_MOON_INTRO_2"
+				]
+			],
+			"pasos": [
+				{
+					"tipo": "juntar",
+					"cosas": [
+						{
+							"en": [
+								31,
+								52
+							],
+							"noche": true,
+							"flor": true
+						}
+					],
+					"texto": "STEP_MOON_FIND"
+				},
+				{
+					"tipo": "ir",
+					"celda": [
+						116,
+						38
+					],
+					"radio": 2,
+					"hora": [
+						19,
+						6
+					],
+					"texto": "STEP_MOON_GRAVE"
+				}
+			],
+			"escena": [
+				[
+					"anciano",
+					"Q_MOON_END_1"
+				],
+				[
+					"anciano",
+					"Q_MOON_END_2"
+				],
+				[
+					"anciano",
+					"Q_MOON_END_3"
+				]
+			],
+			"premio": {
+				"oro": 50,
+				"cosmetico": "amuleto"
+			}
+		}
+	],
+	"marcas_tiza": [
+		[
+			61,
+			30
+		],
+		[
+			57,
+			24
+		],
+		[
+			56,
+			18
+		],
+		[
+			53,
+			14
+		],
+		[
+			51,
+			12
+		]
+	]
+}

@@ -31,6 +31,9 @@ var _flicker: Array = []
 var _t: float = 0.0
 ## Piezas animadas: [sprite, cuadros, fps] (el fuego de las chimeneas).
 var _anims: Array = []
+## Los NPCs de este interior (para el "!" de las misiones).
+var _npc_bodies: Dictionary = {}
+var _mark_t: float = 0.0
 
 
 func _ready() -> void:
@@ -128,6 +131,11 @@ func vignette() -> Dictionary:
 
 func _process(delta: float) -> void:
 	_t += delta
+	_mark_t -= delta
+	if _mark_t <= 0.0:
+		_mark_t = 0.5
+		for id: String in _npc_bodies:
+			QuestWorld._mark(_npc_bodies[id], Quests.has_something(id))
 	for a: Array in _anims:
 		var frames: Array = a[1]
 		(a[0] as Sprite2D).region_rect = frames[int(_t * float(a[2])) % frames.size()]
@@ -361,6 +369,7 @@ func _npc(n: Dictionary) -> void:
 	it.used.connect(func() -> void: talk_requested.emit(id))
 	body.add_child(it)
 	add_child(body)
+	_npc_bodies[id] = body
 
 
 ## Motas de polvo que flotan en la luz (dan aire y calidez a la habitación).

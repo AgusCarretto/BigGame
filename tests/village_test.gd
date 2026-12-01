@@ -127,7 +127,8 @@ func _initialize() -> void:
 	talk.interact()
 	_check(main.dialog.is_open(), "hablar con un aldeano abre el diálogo")
 	_check_eq(main.dialog.speaker(), tr("NPC_NEIGHBOR"), "con su nombre")
-	_check_eq(main.dialog.option_texts(), [tr("BYE")] as Array[String], "y solo Chau (no vende nada)")
+	var opts: Array[String] = main.dialog.option_texts()
+	_check(opts.back() == tr("BYE") and not opts.has(tr("OPT_SHOP")), "no vende nada; Chau al final (y su misión, si tiene) %s" % [opts])
 	main.dialog.close()
 
 	main.queue_free()

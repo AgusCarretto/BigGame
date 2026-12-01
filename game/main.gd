@@ -230,6 +230,12 @@ func talk(id: String) -> void:
 					Progress.rods.append("ramiro")
 					_sfx("shop")
 					_secret_text(tr("ROD_BOUGHT"))})
+	# Misiones: lo que se hace hablándole (entregar, contarle) y las misiones nuevas que ofrece.
+	for qid: String in Quests.talk_steps(id):
+		options.push_front({"text": tr(Quests.def(qid)["titulo"]), "action": _quest_talk.bind(qid)})
+	if Quests.can_take_more():
+		for qid: String in Quests.offers(id):
+			options.push_front({"text": tr("Q_ASK") % tr(Quests.def(qid)["titulo"]), "action": _quest_offer.bind(qid)})
 	options.append({"text": tr("BYE"), "action": Callable()})
 	# Los aldeanos no venden nada: dicen una de sus frases. Quien atiende un local, fuera de él, dice su horario.
 	var lines: Array = npc.get("frases", [])
@@ -282,6 +288,74 @@ func _simon_line(v: Village, lines: Array[String], i: int) -> void:
 				_scene_simon.queue_free()
 		else:
 			_simon_line(v, lines, i + 1)}])
+
+
+# --- Misiones (game/quests.gd) ---
+
+## Una línea de escena: quién la dice (id de NPC) y la clave del texto; al seguir, la próxima o `done`.
+func _scene(lines: Array, i: int, done: Callable) -> void:
+	if i >= lines.size():
+		if done.is_valid():
+			done.call()
+		return
+	var who: String = lines[i][0]
+	var npc: Dictionary = _npcs.get(who, {})
+	var text: String = tr(str(lines[i][1]))
+	if text.contains("%s"):
+		text = text % Progress.display_name()
+	_sfx("talk")
+	dialog.open(tr(npc.get("nombre", who)), str(npc.get("personaje", "")), text, [{"text": tr("WAKE_NEXT") if i < lines.size() - 1 else tr("SECRET_OK"), "action": _scene.bind(lines, i + 1, done)}])
+
+
+func _quest_offer(qid: String) -> void:
+	var m: Dictionary = Quests.def(qid)
+	_scene(m.get("intro", []), 0, func() -> void:
+		if Quests.start(qid):
+			toast.show_text(tr("Q_STARTED") % tr(m["titulo"]))
+			_save())
+
+
+func _quest_talk(qid: String) -> void:
+	if Quests.do_talk(qid):
+		_quest_finish(qid)
+	else:
+		_quest_moved(qid, false)
+
+
+## Un paso nuevo (aviso corto con lo que sigue) o el final (la escena y el premio).
+func _quest_moved(qid: String, finished: bool) -> void:
+	if finished:
+		_quest_finish(qid)
+		return
+	toast.show_text(Quests.step_text(qid))
+	_save()
+
+
+func _quest_finish(qid: String) -> void:
+	var m: Dictionary = Quests.def(qid)
+	_scene(m.get("escena", []), 0, func() -> void:
+		var gold: int = Quests.reward(qid)
+		toast.show_text(tr("Q_DONE") % [tr(m["titulo"]), gold], Color(1.0, 0.85, 0.35))
+		_save())
+
+
+## El tablero de pedidos: los encargos del día para tomar y los que ya se pueden entregar.
+func _open_board() -> void:
+	var options: Array = []
+	for qid: String in Quests.talk_steps("tablero"):
+		options.append({"text": tr("BOARD_DELIVER") % tr(Quests.def(qid)["titulo"]), "action": _quest_talk.bind(qid)})
+	if Quests.can_take_more():
+		for qid: String in Quests.board_offers():
+			options.append({"text": tr(Quests.def(qid)["titulo"]) + " (+%d)" % int(Quests.def(qid)["premio"]["oro"]), "action": func() -> void:
+				if Quests.start(qid):
+					toast.show_text(tr("Q_STARTED") % tr(Quests.def(qid)["titulo"]))
+					_save()})
+	options.append({"text": tr("BYE"), "action": Callable()})
+	_sfx("talk")
+	var text: String = tr("BOARD_TEXT") if options.size() > 1 else tr("BOARD_EMPTY")
+	if not Quests.can_take_more():
+		text = tr("BOARD_FULL")
+	dialog.open(tr("BOARD_NAME"), "", text, options)
 
 
 ## La caja del escondite del árbol hueco: chucherías y oro, una sola vez.
@@ -406,6 +480,9 @@ func _build() -> void:
 		v.fishing.caught.connect(func(_id: String, _cm: int, _first: bool) -> void: _save())
 		v.fishing.simon_scene.connect(_fishing_scene.bind(v))
 		v.fishing.tutorial_done.connect(_fishing_scene_end.bind(v))
+		v.fishing.quest_moved.connect(func(id: String) -> void: _quest_moved(id, Quests.is_done(id)))
+		v.quest_world.board_used.connect(_open_board)
+		v.quest_world.quest_moved.connect(_quest_moved)
 	player = PLAYER_SCENE.instantiate()
 	room.add_child(player)
 	player.global_position = room.player_spawn()

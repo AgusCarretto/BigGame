@@ -440,3 +440,30 @@ El Viejo Bigotes es una sombra enorme que de noche pasa despacio bajo el muelle.
 - **Dirección:** el jugador recuerda hacia dónde mira (`facing`) para saber si mira al agua.
 - **Escena de Simón:** lo pone en el muelle solo mientras dura la escena. A esa hora su rutina lo tiene en la posada, así que no aparece dos veces.
 - **Fallas:** si el pez se escapa o te apurás, aparece un aviso corto, no un diálogo.
+
+## Hito 7: misiones (EN CURSO, v0.7.0 sin cerrar)
+
+**Dónde quedé (2026-12-01):** el sistema está hecho y probado (`quests_test` pasa, 36 controles). Falta cerrar el hito:
+1. Revisar a ojo las capturas de `docs/capturas-v05/misiones/` (`tools/capturas_misiones.gd`). Al final achiqué las pestañas de la pantalla de personaje (eran 5 y "Cerrar" se cortaba) y puse el diario con scroll: hay que volver a sacar la captura del diario y mirarla.
+2. Correr la suite completa (`-All`); hasta ahora corrí solo los tests relacionados.
+3. Commit de cierre, push y **publicar en itch** (regla nueva: se publica al cerrar cada hito).
+
+**Hecho:**
+- **Datos** (`data/misiones.json`): máximo 5 activas; el tablero (3 pedidos por día, rotan con el día, de una lista de 7); los 10 encargos de Don Elías (salieron de `progresion.json` y se siguen cobrando en su panel); las 5 misiones de ejemplo; las marcas de tiza.
+- **Motor** (`game/quests.gd`, `Quests`, estado en `Progress.quests`). Tipos de paso: hablar (con hora opcional), traer, ir (a una celda, con hora opcional), juntar, pescar, matar, piso, secreto, esperar días y bigotes. Las muertes y los peces suman solos.
+- **En la región** (`game/world/quest_world.gd`):
+  - el "!" sobre los NPCs que tienen algo para vos (también adentro de las casas);
+  - el tablero de pedidos en la plaza (66, 47);
+  - las gallinas escapadas: si llegás corriendo se espantan, hasta dos veces, y se agarran con "Agarrar";
+  - la flor de luna entre los juncos, solo de noche;
+  - las marcas de tiza en los troncos.
+- **Diálogos en `Main`:** "¿Qué pasa? (misión)" en los NPCs, los pasos que se hacen hablando, las escenas finales con su retrato y el premio (oro, caña dorada, cosméticos y la mejora +6 de la herrería), y el tablero.
+- **Viejo Bigotes:** con la carnada (gelatina) y la caña de Ramiro, de noche bajo el muelle pica. Al 85% de la captura corta la línea y nunca se pesca.
+- **Diario:** pestaña nueva en la pantalla de personaje, con las misiones activas, el próximo paso con su contador y un mapa de la región con marcas numeradas. También avisa los encargos de Elías listos para cobrar.
+- **Las 5 misiones:**
+  - **las gallinas de Doña Inés:** desde el día 1; premio, la bufanda;
+  - **el Viejo Bigotes:** Ramiro, después de pescar 5 peces; premio, la caña dorada;
+  - **el fuelle de Bruno:** después del piso 3; pasa por Julián, Fermín y un día de espera; premio, el +6 y un martillo;
+  - **las marcas de tiza:** Simón, después del piso 2; premio, la charla en el estanque;
+  - **la flor de luna:** Elías, después del jefe; incluye la frase críptica nº 3; premio, el amuleto de Marta.
+- **Cosméticos:** se guardan en `Progress.cosmetics` (bufanda, martillo, amuleto). Todavía no se ven en el personaje, y el amuleto no da suerte todavía.

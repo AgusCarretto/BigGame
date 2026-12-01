@@ -56,8 +56,11 @@ func _ready() -> void:
 	head.size = Vector2(UiKit.SCREEN.size.x - 28, 34)
 	head.add_theme_constant_override("separation", 8)
 	var group := ButtonGroup.new()
-	for id: String in ["personaje", "puntos", "pesca"]:
+	for id: String in ["personaje", "puntos", "diario", "pesca"]:
 		var t := UiKit.tab("")
+		# Cuatro pestañas y Cerrar: más angostas para que entren.
+		t.custom_minimum_size = Vector2(118, t.custom_minimum_size.y)
+		t.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		t.button_group = group
 		t.pressed.connect(show_tab.bind(id))
 		head.add_child(t)
@@ -72,6 +75,7 @@ func _ready() -> void:
 	_build_hero_page(panel)
 	_build_points_page(panel)
 	_build_fish_page(panel)
+	_build_journal_page(panel)
 	_build_detail(panel)
 	_dim.visible = false
 	update_badge()
@@ -104,6 +108,7 @@ func show_tab(tab: String) -> void:
 	_hero_page.visible = tab == "personaje"
 	_points_page.visible = tab == "puntos"
 	_fish_page.visible = tab == "pesca"
+	_journal_page.visible = tab == "diario"
 	_detail.visible = false
 	refresh()
 
@@ -152,6 +157,9 @@ func refresh() -> void:
 	(_tabs["personaje"] as Button).text = tr("BAG_TAB_HERO")
 	(_tabs["puntos"] as Button).text = tr("BAG_TAB_POINTS") + (" +%d" % Progress.points if Progress.points > 0 else "")
 	(_tabs["pesca"] as Button).text = tr("BAG_TAB_FISH")
+	(_tabs["diario"] as Button).text = tr("BAG_TAB_JOURNAL")
+	if _journal_page.visible:
+		_refresh_journal()
 	if _fish_page.visible:
 		_refresh_fish()
 	update_badge()
@@ -366,6 +374,63 @@ func _show_detail(cell: Dictionary) -> void:
 
 # --- Pestaña puntos ---
 
+## Diario: las misiones activas (como mucho 5), el próximo paso de cada una y su marca en el mapa de la región.
+var _journal_page: HBoxContainer
+var _journal_list: VBoxContainer
+var _journal_map: JournalMap
+
+
+func _build_journal_page(panel: Panel) -> void:
+	_journal_page = HBoxContainer.new()
+	_journal_page.name = "Journal"
+	_journal_page.position = Vector2(14, 56)
+	_journal_page.size = Vector2(UiKit.SCREEN.size.x - 28, UiKit.SCREEN.size.y - 66)
+	_journal_page.add_theme_constant_override("separation", 12)
+	_journal_page.visible = false
+	panel.add_child(_journal_page)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_journal_page.add_child(scroll)
+	_journal_list = VBoxContainer.new()
+	_journal_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_journal_list.add_theme_constant_override("separation", 4)
+	scroll.add_child(_journal_list)
+	_journal_map = JournalMap.new()
+	_journal_map.name = "JournalMap"
+	_journal_map.custom_minimum_size = Vector2(256, 192)
+	_journal_page.add_child(_journal_map)
+
+
+func _refresh_journal() -> void:
+	UiKit.clear(_journal_list)
+	var act: Array = Quests.active()
+	_journal_list.add_child(UiText.label(tr("JOURNAL_TITLE") % [act.size(), int(Quests.data()["max_activas"])], UiText.SIZE, GOLD))
+	if act.is_empty():
+		_journal_list.add_child(UiText.label(tr("JOURNAL_EMPTY"), UiText.SIZE, MUTED))
+	var marks: Array = []
+	for i: int in act.size():
+		var id: String = act[i]
+		var row := VBoxContainer.new()
+		row.name = "Quest_" + id
+		row.add_theme_constant_override("separation", 0)
+		row.add_child(UiText.label("%d. %s" % [i + 1, tr(Quests.def(id)["titulo"])], UiText.SIZE, UiKit.TEXT))
+		var step := UiText.label(Quests.step_text(id), UiText.SIZE, MUTED)
+		step.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		step.custom_minimum_size = Vector2(330, 0)
+		row.add_child(step)
+		_journal_list.add_child(row)
+		var m: Vector2i = Quests.marker(id)
+		if m.x >= 0:
+			marks.append([m, i + 1])
+	var pend: int = Progress.pending_milestones().size()
+	if pend > 0:
+		_journal_list.add_child(UiText.label(tr("JOURNAL_ERRANDS") % pend, UiText.SIZE, GOLD))
+	_journal_map.marks = marks
+	_journal_map.queue_redraw()
+
+
 ## Registro de pesca: los 12 peces en grilla; los que faltan, en silueta; con el récord de tamaño de cada uno.
 var _fish_page: VBoxContainer
 const FISH_SHEET: Texture2D = preload("res://assets/propio/peces.png")
@@ -479,3 +544,45 @@ static func item_stats_text(it: Dictionary) -> String:
 static func fmt(key: String, n: int) -> String:
 	var s: String = TranslationServer.translate(key)
 	return s % n if s.contains("%d") else "%s %d" % [s, n]
+
+
+## El mapa chico de la región para el diario: el plano (agua, bosque, caminos, casas, plaza) a 2 píxeles por celda y
+## una marca numerada por misión.
+class JournalMap extends Control:
+	var marks: Array = []
+	static var _tex: ImageTexture
+
+	static func texture() -> ImageTexture:
+		if _tex == null:
+			var rows: PackedStringArray = FileAccess.get_file_as_string("res://data/rooms/region.txt").strip_edges().split("\n")
+			var img := Image.create(rows[0].length(), rows.size(), false, Image.FORMAT_RGBA8)
+			for y: int in rows.size():
+				for x: int in rows[y].length():
+					var ch: String = rows[y][x]
+					var c := Color(0.36, 0.56, 0.3)
+					if "~nbQm".contains(ch):
+						c = Color(0.24, 0.45, 0.6)
+					elif ch == "A" or ch == "a":
+						c = Color(0.2, 0.38, 0.2)
+					elif "-gc".contains(ch):
+						c = Color(0.62, 0.5, 0.33)
+					elif ch == "=":
+						c = Color(0.65, 0.63, 0.58)
+					elif "#MW".contains(ch):
+						c = Color(0.4, 0.28, 0.2)
+					elif "HTRCEGPUZO1234567890IJ".contains(ch):
+						c = Color(0.72, 0.32, 0.25)
+					img.set_pixel(x, y, c)
+			_tex = ImageTexture.create_from_image(img)
+		return _tex
+
+	func _draw() -> void:
+		var t: ImageTexture = texture()
+		var r := Rect2(Vector2.ZERO, Vector2(t.get_size()) * 2.0)
+		draw_rect(r.grow(2), Color(0.13, 0.09, 0.08))
+		draw_texture_rect(t, r, false)
+		for m: Array in marks:
+			var p: Vector2 = Vector2(m[0]) * 2.0 + Vector2(1, 1)
+			draw_rect(Rect2(p - Vector2(7, 9), Vector2(14, 18)), Color(0.13, 0.09, 0.08))
+			draw_rect(Rect2(p - Vector2(6, 8), Vector2(12, 16)), Color(1.0, 0.84, 0.3))
+			draw_string(UiText.font(), p + Vector2(-4, 5), str(m[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(0.13, 0.09, 0.08))

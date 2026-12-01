@@ -80,6 +80,8 @@ var critters: Critters
 var secrets: Secrets
 ## La pesca (hito 6).
 var fishing: Fishing
+## Lo de las misiones en la región (el "!", el tablero, las cosas para juntar).
+var quest_world: QuestWorld
 ## Un secreto pide mostrar un texto (ya traducido) o dar oro.
 signal secret_message(text: String)
 var _vida: Dictionary = {}
@@ -1655,6 +1657,9 @@ func _build_ambient() -> void:
 	fishing = Fishing.new()
 	fishing.setup(self)
 	add_child(fishing)
+	quest_world = QuestWorld.new()
+	quest_world.setup(self)
+	add_child(quest_world)
 	day_night = DayNight.new()
 	day_night.name = "DayNight"
 	day_night.ambient = ambient
