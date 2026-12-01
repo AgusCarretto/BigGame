@@ -1,11 +1,10 @@
 class_name Wind
 extends Node2D
 ## El viento de la región (hito 4): mece árboles, arbustos, juncos, cultivos y pasto alto (shader en el sprite: la base
-## quieta y la punta corrida), pasa una franja clara por el pasto y hace caer hojas cerca de los árboles. Valores en
+## quieta y la punta corrida) y hace caer hojas cerca de los árboles. La franja clara del pasto la dibuja Ground. Valores en
 ## data/vida.json ("viento").
 
 const SWAY: Shader = preload("res://game/world/wind_sway.gdshader")
-const GRASS: Shader = preload("res://game/world/wind_grass.gdshader")
 const DATA_PATH: String = "res://data/vida.json"
 const CHECK_EVERY: float = 0.5
 
@@ -36,15 +35,6 @@ static func sway_material(height: float, strength: float, birch: bool = false) -
 		m.set_shader_parameter("birch", birch)
 		_materials[key] = m
 	return _materials[key]
-
-
-static func grass_material() -> ShaderMaterial:
-	if not _materials.has("pasto"):
-		var m := ShaderMaterial.new()
-		m.shader = GRASS
-		m.set_shader_parameter("strength", float(cfg()["franja"]))
-		_materials["pasto"] = m
-	return _materials["pasto"]
 
 
 func _ready() -> void:

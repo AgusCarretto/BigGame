@@ -2,9 +2,8 @@ class_name WaterLife
 extends Node2D
 ## La vida del agua (hito 4, data/vida.json "agua"): onditas que se abren en el agua honda cerca de la cámara, peces
 ## que saltan en el lago (arco, salpicadura y onda al entrar y al salir) y la cascada que salpica y echa bruma en su
-## pozón. Todo dibujado de a píxel (sin suavizado). El brillo del agua es un shader de la capa (water_shine.gdshader).
+## pozón. Todo dibujado de a píxel (sin suavizado). El brillo y las olitas los dibuja Ground (ground.gdshader).
 
-const SHINE: Shader = preload("res://game/world/water_shine.gdshader")
 const RIPPLE_LIFE: float = 1.4
 const FISH_TIME: float = 0.75
 const FISH_COLORS: Array[Color] = [Color(0.85, 0.55, 0.3), Color(0.75, 0.8, 0.85), Color(0.6, 0.7, 0.5)]
@@ -22,14 +21,6 @@ var _rng := RandomNumberGenerator.new()
 var _fall_base: Vector2 = Vector2.INF
 var _fall_width: float = 0.0
 var _next_foam: float = 0.0
-
-
-static func shine_material(c: Dictionary) -> ShaderMaterial:
-	var m := ShaderMaterial.new()
-	m.shader = SHINE
-	m.set_shader_parameter("glints", float(c["destellos"]))
-	m.set_shader_parameter("band", float(c["franja"]))
-	return m
 
 
 func _ready() -> void:

@@ -314,61 +314,34 @@ func _is_dirt(c: Vector2i) -> bool:
 	return _ground.get(c, "pasto") == "tierra"
 
 
+## El piso: pasto, tierra y agua en una sola pieza (Ground, por píxel desde una máscara) y la plaza encima, con
+## su cordón.
+var ground: Ground
+
+
 func _build_ground() -> void:
+	var terr: Dictionary = recipe["terreno"]
+	var paths: Dictionary = {}
+	for c: Vector2i in _ground:
+		if _char(c) == "-":
+			paths[c] = true
+	ground = Ground.new()
+	ground.setup(_ground, _size, _tile, paths, _texture(terr["recorte"]), terr, _atlas[terr["recorte"]]["piezas"], _vida.get("piso", {}))
+	add_child(ground)
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(_tile, _tile)
-	var terr: Dictionary = recipe["terreno"]
-	var src: int = _tile_source(ts, terr["recorte"], true)
 	var plaza: Dictionary = recipe["plaza"]
 	var p_src: int = _tile_source(ts, plaza["recorte"], true)
-	var dirt := _layer("Dirt", ts, -22)
-	var grass := _layer("Grass", ts, -21)
-	grass.material = Wind.grass_material()
 	var paved_layer := _layer("Plaza", ts, -20)
 	var paved: Array[Vector2i] = []
 	for c: Vector2i in _ground:
-		var kind: String = _ground[c]
-		if kind != "agua":
-			dirt.set_cell(c, src, _coords(terr["recorte"], terr["tierra"][_rng.randi() % terr["tierra"].size()]), _rng.randi() % 4)
-		if kind == "plaza":
+		if _ground[c] == "plaza":
 			paved_layer.set_cell(c, p_src, _coords(plaza["recorte"], plaza["tile"]), _rng.randi() % 4)
 			paved.append(c)
-		elif kind == "pasto":
-			var edge: String = _grass_edge(c)
-			if edge == "":
-				grass.set_cell(c, src, _coords(terr["recorte"], _weighted(terr["pasto"], terr["pesos"])), _rng.randi() % 4)
-			else:
-				grass.set_cell(c, src, _coords(terr["recorte"], edge))
 	var curb := PlazaCurb.new()
 	curb.z_index = -19
 	curb.setup(paved, _tile, Color(plaza["borde"]), Color(plaza["borde_luz"]))
 	add_child(curb)
-
-
-## Pieza de pasto según los vecinos de tierra: borde recto o esquina de afuera (pasto entero si no toca tierra).
-func _grass_edge(c: Vector2i) -> String:
-	var n: bool = _is_dirt(c + Vector2i.UP)
-	var s: bool = _is_dirt(c + Vector2i.DOWN)
-	var w: bool = _is_dirt(c + Vector2i.LEFT)
-	var e: bool = _is_dirt(c + Vector2i.RIGHT)
-	if n and w:
-		return "e_tl"
-	if n and e:
-		return "e_tr"
-	if s and w:
-		return "e_bl"
-	if s and e:
-		return "e_br"
-	if n:
-		return "e_t"
-	if s:
-		return "e_b"
-	if w:
-		return "e_l"
-	if e:
-		return "e_r"
-	# Con tierra solo en diagonal queda pasto entero: la esquina de adentro la forman los bordes de los vecinos.
-	return ""
 
 
 func _layer(layer_name: String, ts: TileSet, z: int) -> TileMapLayer:
@@ -380,26 +353,16 @@ func _layer(layer_name: String, ts: TileSet, z: int) -> TileMapLayer:
 	return layer
 
 
-## El agua (arroyo y lago) con su orilla de pasto: borde recto o esquina según qué vecinos son tierra firme, y las
-## esquinas de adentro cuando la tierra está solo en diagonal. Choca menos en la orilla (se ve pasto) y en los puentes.
-## Las colisiones se juntan por tramos de una fila (un lago tiene cientos de celdas).
+## El choque del agua (arroyo y lago; el dibujo es de Ground): menos en la orilla (ahí se ve el labio de tierra) y
+## nada en los puentes. Las colisiones se juntan por tramos de una fila (un lago tiene cientos de celdas).
 const SHORE: Dictionary = {"n": 14.0, "s": 18.0, "w": 12.0, "e": 12.0}
 
 
 func _build_water() -> void:
-	var ts := TileSet.new()
-	ts.tile_size = Vector2i(_tile, _tile)
-	var terr: String = recipe["terreno"]["recorte"]
-	var src: int = _tile_source(ts, terr, false)
-	var water := _layer("Water", ts, -21)
-	water.material = WaterLife.shine_material(_vida["agua"])
 	var body := StaticBody2D.new()
 	body.name = "WaterEdge"
 	body.collision_layer = WALL_LAYER
 	add_child(body)
-	for c: Vector2i in _ground:
-		if _ground[c] == "agua":
-			water.set_cell(c, src, _coords(terr, water_piece(c)))
 	for y: int in _size.y:
 		var run: Rect2 = Rect2()
 		for x: int in _size.x + 1:
