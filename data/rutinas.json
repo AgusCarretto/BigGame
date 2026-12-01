@@ -16,16 +16,14 @@
 	],
 	"tendera": [
 		{"desde": 6, "lugar": "aldea", "punto": [71, 45], "hace": "pasear"},
-		{"desde": 9, "lugar": "tienda"},
-		{"desde": 17, "lugar": "aldea", "punto": [57, 35], "hace": "quieto", "mira": [0, -1]},
+		{"desde": 7.5, "lugar": "tienda"},
 		{"desde": 19, "lugar": "posada"},
 		{"desde": 23, "lugar": "tienda"}
 	],
 	"herrero": [
 		{"desde": 6, "lugar": "aldea", "punto": [54.6, 44.1], "hace": "trabajar", "mira": [1, 0]},
-		{"desde": 12, "lugar": "aldea", "punto": [59, 52], "hace": "sentado", "mira": [0, 1]},
-		{"desde": 13, "lugar": "herreria"},
-		{"desde": 17, "lugar": "aldea", "punto": [54.6, 44.1], "hace": "trabajar", "mira": [1, 0]},
+		{"desde": 7.5, "lugar": "herreria"},
+		{"desde": 18, "lugar": "aldea", "punto": [59, 52], "hace": "sentado", "mira": [0, 1]},
 		{"desde": 19, "lugar": "posada"},
 		{"desde": 23, "lugar": "herreria"}
 	],

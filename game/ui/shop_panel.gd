@@ -67,10 +67,16 @@ func is_open() -> bool:
 	return _dim.visible
 
 
-func open(tab: String = "comprar") -> void:
+## `potions_only`: Rosa fuera de su tienda (en la posada) solo vende pociones, sin la pestaña Vender.
+func open(tab: String = "comprar", potions_only: bool = false) -> void:
+	(_tabs["vender"] as Button).visible = not potions_only
 	_dim.visible = true
 	get_tree().paused = true
-	show_tab(tab)
+	show_tab("comprar" if potions_only else tab)
+
+
+func can_sell() -> bool:
+	return (_tabs["vender"] as Button).visible
 
 
 func close() -> void:

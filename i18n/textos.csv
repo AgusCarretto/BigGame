@@ -241,3 +241,8 @@ SAY_SIMON_3,Let's go fishing later. Today they're biting.,Después vamos a pesca
 NPC_TRAVELER,Traveler,Viajera
 SAY_TRAVELER_1,"I came for the waterfall. I stayed for the stew.","Vine por la cascada. Me quedé por el guiso."
 SAY_TRAVELER_2,"They say there are ten statues in the square. I counted again, just in case.","Dicen que en la plaza hay diez estatuas. Las conté de nuevo, por las dudas."
+HOURS_RANGE,%d to %d,%d a %d
+SHOP_CLOSED,"Closed. Open from %d to %d.","Cerrado. Abre de %d a %d."
+SHOP_HOURS_TALK,"My shop is open from %d to %d. Come by!","La tienda abre de %d a %d. ¡Pasá cuando quieras!"
+SMITH_HOURS_TALK,"The forge is open from %d to %d. I upgrade gear there.","La herrería abre de %d a %d. Ahí te mejoro las cosas."
+OPT_POTIONS,Buy potions,Comprar pociones

@@ -53,6 +53,10 @@ var _rng := RandomNumberGenerator.new()
 var _ground: Dictionary = {} # celda -> "pasto" | "tierra" | "plaza" | "agua"
 var _shadows: Array = [] # polígonos de sombra en el piso
 var _signs: Array[Label] = []
+## Carteles de horario de los locales: [Label, lugar]; el texto se apaga cuando el local está cerrado.
+var _hour_boards: Array = []
+const HOURS_OPEN: Color = Color(1.0, 0.93, 0.75)
+const HOURS_CLOSED: Color = Color(0.85, 0.45, 0.38)
 var _flicker: Array = [] # [luz, energía base]
 var _floor_deco: Node2D
 var _doors: Dictionary = {} # letra de la casa -> pie de la puerta
@@ -172,6 +176,8 @@ func _process(delta: float) -> void:
 	# Los carteles se desvanecen cuando quedan debajo del HUD.
 	for l: Label in _signs:
 		Hud.fade_under_ui(l, delta)
+	for b: Array in _hour_boards:
+		(b[0] as Label).add_theme_color_override("font_color", HOURS_OPEN if Hours.is_open(b[1], Progress.hour) else HOURS_CLOSED)
 	_fade_roofs(delta)
 
 
@@ -926,6 +932,8 @@ func _house(door: Vector2i, letter: String) -> void:
 		it.bubble_offset = Vector2(0, -62)
 		it.used.connect(func() -> void: enter_requested.emit(place, letter))
 		add_child(it)
+		if Hours.has_hours(place):
+			_hours_board(door_world, place)
 	if place == "herreria":
 		_forge(door_world, origin, m, flip, w)
 
@@ -1214,6 +1222,33 @@ func _entrance(base: Vector2) -> void:
 	it.used.connect(func() -> void: descend_requested.emit())
 	add_child(it)
 	_sign(base - Vector2(0, 58), "SIGN_DUNGEON")
+
+
+## Tablita clavada al lado de la puerta de un local con su horario ("8 a 19"). Cerrado, el texto se apaga a rojo.
+## Se ordena 1 px debajo del pie de la puerta: queda sobre la pared y quien pasa por delante la tapa.
+func _hours_board(door_world: Vector2, place: String) -> void:
+	var board := Node2D.new()
+	board.name = "HoursSign_" + place
+	board.position = door_world + Vector2(0, 1)
+	var text: String = Hours.text(place)
+	var w: float = ceilf(UiText.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x) + 10.0
+	var at: Array = Hours.data()[place]["cartel"]
+	var r := Rect2(float(at[0]) - w / 2.0, float(at[1]), w, 18)
+	r.position = r.position.round()
+	board.draw.connect(func() -> void:
+		board.draw_rect(r.grow(1), Color(0.18, 0.11, 0.07))
+		board.draw_rect(r, Color(0.52, 0.34, 0.2))
+		board.draw_rect(Rect2(r.position, Vector2(r.size.x, 2)), Color(0.64, 0.45, 0.28))
+		board.draw_rect(Rect2(r.position + Vector2(3, r.size.y - 2), Vector2(r.size.x - 6, 1)), Color(0.36, 0.22, 0.13)))
+	var l := UiText.label(text, UiText.SIZE, HOURS_OPEN, 0)
+	l.name = "Text"
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.size = r.size
+	l.position = r.position
+	board.add_child(l)
+	add_child(board)
+	_hour_boards.append([l, place])
 
 
 ## Cartel flotante con el nombre del lugar (texto claro con contorno oscuro, siempre arriba de todo).

@@ -198,19 +198,28 @@ func talk(id: String) -> void:
 	if npc.is_empty():
 		return
 	var options: Array = []
-	match id:
-		"tendera":
+	# Rosa y Bruno atienden en su local, en su horario (data/horarios.json); Rosa vende pociones en la posada.
+	var offer: String = Hours.offer(id, room_id, Progress.hour)
+	match [id, offer]:
+		["tendera", "todo"]:
 			options.append({"text": tr("OPT_SHOP"), "action": func() -> void:
 				_sfx("shop")
 				shop.open()})
-		"herrero":
+		["tendera", "pociones"]:
+			options.append({"text": tr("OPT_POTIONS"), "action": func() -> void:
+				_sfx("shop")
+				shop.open("comprar", true)})
+		["herrero", "todo"]:
 			options.append({"text": tr("OPT_SMITH"), "action": _open_smith})
-		"anciano":
+		["anciano", _]:
 			options.append({"text": tr("OPT_ELDER"), "action": _open_elder})
 	options.append({"text": tr("BYE"), "action": Callable()})
-	# Los aldeanos no venden nada: dicen una de sus frases.
+	# Los aldeanos no venden nada: dicen una de sus frases. Quien atiende un local, fuera de él, dice su horario.
 	var lines: Array = npc.get("frases", [])
 	var hello: String = tr(npc["saludo"]) if npc.has("saludo") else tr(str(lines[randi() % lines.size()]))
+	var shop_place: String = Hours.shop_of(id)
+	if shop_place != "" and offer == "":
+		hello = tr("SHOP_HOURS_TALK" if id == "tendera" else "SMITH_HOURS_TALK") % [Hours.opens(shop_place), Hours.closes(shop_place)]
 	if hello.contains("%s"):
 		hello = hello % Progress.display_name()
 	_sfx("talk")
@@ -297,6 +306,11 @@ func _build() -> void:
 		v.smith_requested.connect(talk.bind("herrero"))
 		v.talk_requested.connect(talk)
 		v.enter_requested.connect(func(place: String, letter: String) -> void:
+			# Fuera de horario el local está cerrado: el aviso dice cuándo abre.
+			if not Hours.is_open(place, Progress.hour):
+				_sfx("talk")
+				toast.show_text(tr("SHOP_CLOSED") % [Hours.opens(place), Hours.closes(place)])
+				return
 			_door_back = letter
 			travel(place))
 	else:

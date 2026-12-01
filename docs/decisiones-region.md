@@ -222,4 +222,22 @@ Decisiones que tomé sin consultarte en la etapa de la región. Cada hito suma l
 - Ya no hay aldeanos fijos en la receta ni un Elías fijo en la plaza: todos van con su rutina.
 - Hablar con cada uno donde esté hace lo de siempre: Rosa vende, Bruno mejora, Elías da los encargos.
 
+> **Cambiado en la v0.5.1:** ya no se vende donde estén. Rosa y Bruno atienden en su local, en su horario (ver abajo).
+
 **Tests nuevos:** `clock_test` y `routines_test`. `footprint_test` ahora comprueba que cada punto de cada rutina esté libre y que se llegue caminando desde la plaza. Los tests de antes fijan la hora en la que cada NPC está donde lo buscan.
+
+## Arreglos de la prueba en el celu (v0.5.1)
+
+**Muebles que se atravesaban:**
+- El fuego de los hogares, las tablas sobre los caballetes y el gato usaban `z = 1`, así que tapaban al jugador aunque estuviera adelante. Ahora van **alzados** (`alzado` en `interiores.json`): se ordenan desde la base del mueble de abajo y se dibujan donde estaban.
+- El banco alto de la carpintería choca con toda su tapa (36×56; antes, 44×20, y se podía caminar por debajo).
+- Ahora chocan macetas, canastas, carbón, escalera de mano y sierra.
+- `interiors_test` lo controla en todos los interiores: nada de pie usa `z`, lo grande tiene choque (o va alzado) y el choque no es más angosto que la base dibujada.
+
+**Horario de atención** (`data/horarios.json`, `game/world/hours.gd`):
+- Rosa atiende la tienda de 8 a 19 y Bruno la herrería de 8 a 18; los dos entran a las 7:30 para llegar a abrir.
+- Fuera de horario la puerta está cerrada: no se entra y un aviso dice "Cerrado. Abre de 8 a 19.".
+- Al lado de cada puerta hay una tablita de madera con el horario ("8 a 19"), en crema si está abierto y en rojo si está cerrado. Su lugar está en `horarios.json` (`cartel`), libre de los carteles colgantes.
+- Rosa vende todo solo en su tienda; en la posada (de 19 a 23) vende **solo pociones** (la tienda sin la pestaña Vender). Bruno mejora solo en la herrería. En otro lado, los dos dicen su horario.
+- **Rutinas:** Rosa pasea de 6 a 7:30, atiende hasta las 19, va a la posada y a las 23 vuelve a dormir a la tienda (ya no junta hierbas a la tarde). Bruno martilla en el alero de 6 a 7:30, trabaja adentro hasta las 18, se sienta en el banco de la plaza hasta las 19 y después va a la posada (ya no almuerza en la plaza).
+- **Nadie en dos lugares:** `hours_test` revisa, cada cuarto de hora, que ningún NPC aparezca a la vez afuera y en un interior, ni en dos interiores. No encontré a Rosa duplicada en los datos. Lo más probable es que fuera la transición: el interior la muestra en cuanto le toca estar ahí, aunque afuera todavía esté caminando hacia la puerta.

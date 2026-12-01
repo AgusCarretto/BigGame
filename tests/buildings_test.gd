@@ -22,7 +22,8 @@ func _initialize() -> void:
 		_check(v.find_child("Sign_" + key, true, false) != null, "cartel %s" % key)
 
 	_section("martillazos")
-	Progress.hour = 9.0
+	# Bruno martilla en el alero antes de abrir la herrería (data/rutinas.json, data/horarios.json).
+	Progress.hour = 6.5
 	main.go_to("aldea")
 	await _real(0.3)
 	while not (main.room as Village).people_ready():

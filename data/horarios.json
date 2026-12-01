@@ -1,0 +1,5 @@
+{
+	"_comentario": "Horario de atención de los locales (game/world/hours.gd). Afuera de horario la puerta está cerrada y su cartel dice el horario. 'quien' atiende ahí y su rutina (data/rutinas.json) lo tiene adentro de 'abre' a 'cierra'. 'tambien': en qué otros lugares atiende y qué vende ahí (pociones = solo la pestaña Comprar de la tienda). 'cartel': dónde va la tablita del horario respecto del pie de la puerta (centro x, borde de arriba), libre de los carteles colgantes.",
+	"tienda": {"quien": "tendera", "abre": 8, "cierra": 19, "cartel": [40, -40], "tambien": {"posada": "pociones"}},
+	"herreria": {"quien": "herrero", "abre": 8, "cierra": 18, "cartel": [48, -20]}
+}
