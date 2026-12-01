@@ -246,3 +246,28 @@ SHOP_CLOSED,"Closed. Open from %d to %d.","Cerrado. Abre de %d a %d."
 SHOP_HOURS_TALK,"My shop is open from %d to %d. Come by!","La tienda abre de %d a %d. ¡Pasá cuando quieras!"
 SMITH_HOURS_TALK,"The forge is open from %d to %d. I upgrade gear there.","La herrería abre de %d a %d. Ahí te mejoro las cosas."
 OPT_POTIONS,Buy potions,Comprar pociones
+VERB_KNOCK,Knock,Golpear
+OWNER_1,Tobías,Tobías
+KNOCK_1,"Coming! Oh wait, I'm in the middle of baking. Come back later!","¡Ya va! Ah, no, estoy en el medio del pan. ¡Volvé más tarde!"
+OWNER_2,Nora,Nora
+KNOCK_2,"If it's about the cat, I haven't seen her. If it's about anything else, same.","Si es por la gata, no la vi. Si es por otra cosa, tampoco."
+OWNER_3,Abel,Abel
+KNOCK_3,Shh... the baby just fell asleep.,Shh... el bebé recién se durmió.
+OWNER_4,Mirta,Mirta
+KNOCK_4,"I'm not buying anything, thanks. Well, what are you selling? ...No, not buying.","No compro nada, gracias. Bueno, ¿qué vendés? ...No, no compro."
+OWNER_5,Lucio,Lucio
+KNOCK_5,I'm painting the roof... from the inside. Long story.,Estoy pintando el techo... por dentro. Larga historia.
+OWNER_6,Celia,Celia
+KNOCK_6,"Come by the square this afternoon, I'm making pies today!","¡Pasá por la plaza a la tarde, hoy hago empanadas!"
+OWNER_7,Gael and Alba,Gael y Alba
+KNOCK_7,"We're still unpacking! Come back tomorrow, maybe.","¡Todavía estamos desempacando! Volvé mañana, quizás."
+OWNER_8,Teo,Teo
+KNOCK_8,Who is it? ...And the password?,¿Quién es? ...¿Y la contraseña?
+OWNER_9,Hilda,Hilda
+KNOCK_9,"At my age you don't open the door for just anyone. You seem nice, but still no.","A mi edad uno no le abre a cualquiera. Parecés buena gente, pero igual no."
+OWNER_0,Paco,Paco
+KNOCK_0,I'm fixing the chair. Third one this week.,Estoy arreglando la silla. La tercera esta semana.
+OWNER_I,Lila,Lila
+KNOCK_I,"If you bring me blue yarn, I'll knit you a scarf.","Si me traés hilo azul, te tejo una bufanda."
+OWNER_J,Benja,Benja
+KNOCK_J,Mom says I can't go out until I finish my homework!,¡Mamá dice que no puedo salir hasta terminar la tarea!

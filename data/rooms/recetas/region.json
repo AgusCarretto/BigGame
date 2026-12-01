@@ -163,10 +163,368 @@
 		}
 	},
 	"casas": {
+		"0": {
+			"gen": {
+				"semilla": 109,
+				"ancho": 5,
+				"pisos": 1,
+				"puerta": 2,
+				"pared": [
+					"madera",
+					"terracota"
+				],
+				"techo": "gris",
+				"color_puerta": 0,
+				"ventanas": "postigos",
+				"postigos": "#4f6e8a",
+				"chimenea": -1
+			},
+			"dueno": {
+				"nombre": "OWNER_0",
+				"frase": "KNOCK_0"
+			},
+			"decor": []
+		},
+		"1": {
+			"gen": {
+				"semilla": 100,
+				"ancho": 4,
+				"pisos": 1,
+				"puerta": 2,
+				"pared": [
+					"madera",
+					"crema"
+				],
+				"techo": "rojizo",
+				"color_puerta": 0,
+				"ventanas": "maceteros",
+				"chimenea": 0
+			},
+			"dueno": {
+				"nombre": "OWNER_1",
+				"frase": "KNOCK_1"
+			},
+			"decor": [
+				{
+					"recorte": "macetas",
+					"pieza": "helecho",
+					"en": [
+						-26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "macetas",
+					"pieza": "flores",
+					"en": [
+						26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			]
+		},
+		"2": {
+			"gen": {
+				"semilla": 101,
+				"ancho": 5,
+				"pisos": 2,
+				"puerta": 2,
+				"pared": [
+					"ladrillo",
+					"rojo"
+				],
+				"techo": "pizarra",
+				"color_puerta": 3,
+				"ventanas": "postigos",
+				"postigos": "#3f6b4a",
+				"chimenea": 4,
+				"farol": true
+			},
+			"dueno": {
+				"nombre": "OWNER_2",
+				"frase": "KNOCK_2"
+			},
+			"decor": []
+		},
+		"3": {
+			"gen": {
+				"semilla": 102,
+				"ancho": 4,
+				"pisos": 1,
+				"puerta": 1,
+				"pared": [
+					"madera",
+					"salvia"
+				],
+				"techo": "marron",
+				"color_puerta": 5,
+				"ventanas": "simple",
+				"chimenea": -1
+			},
+			"dueno": {
+				"nombre": "OWNER_3",
+				"frase": "KNOCK_3"
+			},
+			"decor": []
+		},
+		"4": {
+			"gen": {
+				"semilla": 103,
+				"ancho": 4,
+				"pisos": 1,
+				"puerta": 1,
+				"pared": [
+					"piedra",
+					"claro"
+				],
+				"techo": "gris",
+				"color_puerta": 2,
+				"ventanas": "maceteros",
+				"chimenea": 3
+			},
+			"dueno": {
+				"nombre": "OWNER_4",
+				"frase": "KNOCK_4"
+			},
+			"decor": [
+				{
+					"recorte": "macetas",
+					"pieza": "flores",
+					"en": [
+						-26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "macetas",
+					"pieza": "helecho",
+					"en": [
+						26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			]
+		},
+		"5": {
+			"gen": {
+				"semilla": 104,
+				"ancho": 5,
+				"pisos": 2,
+				"puerta": 2,
+				"pared": [
+					"madera",
+					"celeste"
+				],
+				"techo": "naranja",
+				"color_puerta": 6,
+				"ventanas": "postigos",
+				"postigos": "#8a4f3f",
+				"chimenea": 1,
+				"farol": true
+			},
+			"dueno": {
+				"nombre": "OWNER_5",
+				"frase": "KNOCK_5"
+			},
+			"decor": [
+				{
+					"recorte": "macetas",
+					"pieza": "helecho",
+					"en": [
+						-26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "macetas",
+					"pieza": "flores",
+					"en": [
+						26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			]
+		},
+		"6": {
+			"gen": {
+				"semilla": 105,
+				"ancho": 5,
+				"pisos": 1,
+				"puerta": 2,
+				"pared": [
+					"madera",
+					"amarillo"
+				],
+				"techo": "violeta",
+				"color_puerta": 1,
+				"ventanas": "maceteros",
+				"chimenea": 4
+			},
+			"dueno": {
+				"nombre": "OWNER_6",
+				"frase": "KNOCK_6"
+			},
+			"decor": []
+		},
+		"7": {
+			"gen": {
+				"semilla": 106,
+				"ancho": 5,
+				"pisos": 1,
+				"puerta": 2,
+				"pared": [
+					"ladrillo",
+					"marron"
+				],
+				"techo": "rojizo",
+				"color_puerta": 7,
+				"ventanas": "postigos",
+				"postigos": "#6b5a3a",
+				"chimenea": 0
+			},
+			"dueno": {
+				"nombre": "OWNER_7",
+				"frase": "KNOCK_7"
+			},
+			"decor": []
+		},
+		"8": {
+			"gen": {
+				"semilla": 107,
+				"ancho": 5,
+				"pisos": 1,
+				"puerta": 1,
+				"pared": [
+					"madera",
+					"lavanda"
+				],
+				"techo": "pizarra",
+				"color_puerta": 4,
+				"ventanas": "simple",
+				"toldo": "#7a9a4a",
+				"chimenea": 3
+			},
+			"dueno": {
+				"nombre": "OWNER_8",
+				"frase": "KNOCK_8"
+			},
+			"decor": [
+				{
+					"recorte": "macetas",
+					"pieza": "flores",
+					"en": [
+						-26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "macetas",
+					"pieza": "helecho",
+					"en": [
+						26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			]
+		},
+		"9": {
+			"gen": {
+				"semilla": 108,
+				"ancho": 4,
+				"pisos": 2,
+				"puerta": 2,
+				"pared": [
+					"piedra",
+					"gris"
+				],
+				"techo": "marron",
+				"color_puerta": 3,
+				"ventanas": "maceteros",
+				"chimenea": 1,
+				"farol": true
+			},
+			"dueno": {
+				"nombre": "OWNER_9",
+				"frase": "KNOCK_9"
+			},
+			"decor": [
+				{
+					"recorte": "macetas",
+					"pieza": "helecho",
+					"en": [
+						-26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "macetas",
+					"pieza": "flores",
+					"en": [
+						26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			]
+		},
 		"H": {
 			"modelo": "porche",
 			"uso": "casa",
-			"cartel": "SIGN_HOME"
+			"cartel": "SIGN_HOME",
+			"gen": {
+				"semilla": 200,
+				"ancho": 5,
+				"pisos": 1,
+				"puerta": 3,
+				"pared": [
+					"madera",
+					"beige"
+				],
+				"techo": "marron",
+				"color_puerta": 1,
+				"ventanas": "maceteros",
+				"chimenea": 1,
+				"farol": true
+			}
 		},
 		"R": {
 			"modelo": "grande",
@@ -360,8 +718,6 @@
 		},
 		"C": {
 			"modelo": "ladrillo",
-			"espejo": true,
-			"tinte": "#ece4f6",
 			"_comentario": "Casa de Clara: tendedero con ropa que flamea al costado.",
 			"efectos": [
 				{
@@ -372,22 +728,108 @@
 					],
 					"ancho": 84
 				}
-			]
+			],
+			"gen": {
+				"semilla": 204,
+				"ancho": 6,
+				"pisos": 2,
+				"puerta": 2,
+				"pared": [
+					"ladrillo",
+					"pizarra"
+				],
+				"techo": "naranja",
+				"color_puerta": 2,
+				"ventanas": "maceteros",
+				"chimenea": 5
+			}
 		},
 		"E": {
 			"modelo": "ladrillo",
-			"tinte": "#f3e6d6",
 			"_comentario": "Casa de Doña Inés.",
 			"uso": "casa_ines",
-			"cartel": "SIGN_INES"
+			"cartel": "SIGN_INES",
+			"gen": {
+				"semilla": 205,
+				"ancho": 6,
+				"pisos": 2,
+				"puerta": 3,
+				"pared": [
+					"piedra",
+					"marron"
+				],
+				"techo": "violeta",
+				"color_puerta": 6,
+				"ventanas": "postigos",
+				"postigos": "#7a4a6a",
+				"chimenea": 0,
+				"farol": true
+			}
 		},
 		"G": {
 			"modelo": "porche",
-			"espejo": true,
-			"tinte": "#e2f0dc",
 			"_comentario": "Casa de Simón y Fermín.",
 			"uso": "casa_simon",
-			"cartel": "SIGN_SIMON"
+			"cartel": "SIGN_SIMON",
+			"gen": {
+				"semilla": 201,
+				"ancho": 5,
+				"pisos": 1,
+				"puerta": 0,
+				"pared": [
+					"madera",
+					"gris"
+				],
+				"techo": "pizarra",
+				"color_puerta": 5,
+				"ventanas": "postigos",
+				"postigos": "#6a7f99",
+				"chimenea": 3
+			}
+		},
+		"I": {
+			"gen": {
+				"semilla": 110,
+				"ancho": 4,
+				"pisos": 2,
+				"puerta": 1,
+				"pared": [
+					"ladrillo",
+					"claro"
+				],
+				"techo": "naranja",
+				"color_puerta": 2,
+				"ventanas": "maceteros",
+				"chimenea": 2
+			},
+			"dueno": {
+				"nombre": "OWNER_I",
+				"frase": "KNOCK_I"
+			},
+			"decor": []
+		},
+		"J": {
+			"gen": {
+				"semilla": 111,
+				"ancho": 6,
+				"pisos": 1,
+				"puerta": 3,
+				"pared": [
+					"madera",
+					"durazno"
+				],
+				"techo": "violeta",
+				"color_puerta": 6,
+				"ventanas": "postigos",
+				"postigos": "#5a7a5a",
+				"chimenea": 5,
+				"toldo": "#b0503a"
+			},
+			"dueno": {
+				"nombre": "OWNER_J",
+				"frase": "KNOCK_J"
+			},
+			"decor": []
 		},
 		"P": {
 			"_comentario": "Posada El Farol: casa grande con un farol enorme sobre la puerta, faroles a los lados, mesas afuera y barriles.",
@@ -484,8 +926,6 @@
 		"U": {
 			"_comentario": "Carpintería de Fermín (y casa de Simón): taller abierto con tablones, maderas y el banco de trabajo.",
 			"modelo": "porche",
-			"espejo": true,
-			"tinte": "#f2dcc2",
 			"cartel": "SIGN_CARPENTER",
 			"decor": [
 				{
@@ -525,12 +965,25 @@
 					]
 				}
 			],
-			"uso": "carpinteria"
+			"uso": "carpinteria",
+			"gen": {
+				"semilla": 202,
+				"ancho": 5,
+				"pisos": 1,
+				"puerta": 0,
+				"pared": [
+					"madera",
+					"marron"
+				],
+				"techo": "rojizo",
+				"color_puerta": 7,
+				"ventanas": "simple",
+				"chimenea": 4
+			}
 		},
 		"Z": {
 			"_comentario": "Cabaña de Ramiro, en la orilla del lago: canastas de pescado y barriles.",
 			"modelo": "porche",
-			"tinte": "#d9e6f0",
 			"cartel": "SIGN_FISHER",
 			"decor": [
 				{
@@ -575,7 +1028,21 @@
 						-4
 					]
 				}
-			]
+			],
+			"gen": {
+				"semilla": 203,
+				"ancho": 5,
+				"pisos": 1,
+				"puerta": 3,
+				"pared": [
+					"madera",
+					"celeste"
+				],
+				"techo": "gris",
+				"color_puerta": 4,
+				"ventanas": "simple",
+				"chimenea": -1
+			}
 		},
 		"O": {
 			"_comentario": "Casa de Don Elías en la colina: de piedra, con la torre y el telescopio a la izquierda.",

@@ -305,6 +305,10 @@ func _build() -> void:
 		v.elder_requested.connect(talk.bind("anciano"))
 		v.smith_requested.connect(talk.bind("herrero"))
 		v.talk_requested.connect(talk)
+		# Vecinos sin interior: golpear la puerta y que conteste el dueño desde adentro.
+		v.knock_requested.connect(func(owner: String, line: String) -> void:
+			_sfx("door")
+			dialog.open(tr(owner), "", tr(line), [{"text": tr("BYE"), "action": Callable()}]))
 		v.enter_requested.connect(func(place: String, letter: String) -> void:
 			# Fuera de horario el local está cerrado: el aviso dice cuándo abre.
 			if not Hours.is_open(place, Progress.hour):

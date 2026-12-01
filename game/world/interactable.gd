@@ -7,12 +7,12 @@ extends Node2D
 
 signal used
 
-enum Verb { TALK, ENTER, DOWN, BACK, OPEN, REST, EXIT }
+enum Verb { TALK, ENTER, DOWN, BACK, OPEN, REST, EXIT, KNOCK }
 
 const BUBBLES: Texture2D = preload("res://assets/propio/globos.png")
-const VERB_KEYS: Dictionary = {Verb.TALK: "VERB_TALK", Verb.ENTER: "VERB_ENTER", Verb.DOWN: "VERB_DOWN", Verb.BACK: "VERB_BACK", Verb.OPEN: "VERB_OPEN", Verb.REST: "VERB_REST", Verb.EXIT: "VERB_EXIT"}
+const VERB_KEYS: Dictionary = {Verb.TALK: "VERB_TALK", Verb.ENTER: "VERB_ENTER", Verb.DOWN: "VERB_DOWN", Verb.BACK: "VERB_BACK", Verb.OPEN: "VERB_OPEN", Verb.REST: "VERB_REST", Verb.EXIT: "VERB_EXIT", Verb.KNOCK: "VERB_KNOCK"}
 ## Cuadro del globito: puntos (hablar), flecha arriba (entrar, volver, abrir), flecha abajo (bajar).
-const BUBBLE_FRAME: Dictionary = {Verb.TALK: 0, Verb.ENTER: 1, Verb.DOWN: 2, Verb.BACK: 1, Verb.OPEN: 1, Verb.REST: 0, Verb.EXIT: 2}
+const BUBBLE_FRAME: Dictionary = {Verb.TALK: 0, Verb.ENTER: 1, Verb.DOWN: 2, Verb.BACK: 1, Verb.OPEN: 1, Verb.REST: 0, Verb.EXIT: 2, Verb.KNOCK: 1}
 const TAP_SIZE: Vector2 = Vector2(30, 28)
 
 var verb: Verb = Verb.TALK

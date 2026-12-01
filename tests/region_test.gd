@@ -27,7 +27,8 @@ func _initialize() -> void:
 	var mouth := _find(rows, "M")
 	_check(mouth.y <= 2, "la boca de la mazmorra está en el acantilado del norte (fila %d)" % mouth.y)
 	_check(_find(rows, "D") == Vector2i(-1, -1), "ya no hay entrada vieja en la aldea")
-	# La aldea va copiada tal cual (menos su borde de árboles y la entrada vieja): antes, el bosque se comía la fuente.
+	# La aldea creció (casas de los vecinos, callejones, jardines), pero lo de antes queda donde estaba: las casas, la
+	# fuente, la plaza, el puente y la calle principal.
 	var village: PackedStringArray = FileAccess.get_file_as_string("res://data/rooms/aldea.txt").strip_edges().split("\n")
 	var at := Vector2i(40, 34)
 	var changed: Array[String] = []
@@ -35,9 +36,16 @@ func _initialize() -> void:
 		for x: int in range(1, village[0].length() - 1):
 			var want: String = village[y][x]
 			var got: String = rows[at.y + y][at.x + x]
-			if want != "D" and want != "V" and got != want and not (got == "-" and want in [".", ","]):
+			if "HTRCEGFb=".contains(want) and got != want:
 				changed.append("%s→%s en %s" % [want, got, Vector2i(x, y)])
-	_check_eq(changed, [] as Array[String], "la aldea queda igual adentro de la región, salvo los caminos que entran (fuente incluida)")
+			elif want == "-" and got != "-" and not "123456789IJ0f".contains(got):
+				changed.append("camino %s→%s en %s" % [want, got, Vector2i(x, y)])
+	_check_eq(changed, [] as Array[String], "lo de la aldea de antes sigue en su lugar (casas, fuente, plaza, puente y caminos)")
+	var houses: int = 0
+	for ch: String in "HTRCEGPUZO1234567890IJ":
+		if _find(rows, ch) != Vector2i(-1, -1):
+			houses += 1
+	_check(houses >= 22, "un pueblo de verdad: %d casas" % houses)
 
 	_section("se llega a cada zona caminando")
 	var reach: Dictionary = _flood(rows, spawn, WALK)

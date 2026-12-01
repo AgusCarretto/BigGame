@@ -158,6 +158,43 @@ for (const [ch, b] of Object.entries(BUILDINGS)) {
   // Camino de la puerta hasta el camino más cercano de abajo.
   for (let y = b.door[1] + 1; y <= b.door[1] + 4 && get(b.door[0], y) !== '-'; y++) path_(b.door[0], y);
 }
+// --- Casas de los vecinos (armadas por partes con HouseGen: ninguna es un clon) ---
+// Doce casas en barrios a distintas alturas: el alto (entre las de la calle y contra el bosque, en dos filas), el
+// este (al este de la plaza) y el sur (pasando el arroyo, alrededor de la casa de Simón). Cada una con su callejón
+// en curva hasta la calle y, según la casa, jardín cercado con flores, huertita o macetas. No tienen interior: la
+// puerta está cerrada y al golpear contesta el dueño (dueno: nombre y frase en i18n).
+// gen: ancho (tiles), pisos, puerta (columna), pared [material, color], techo, color_puerta, ventanas, postigos,
+// chimenea (columna o -1), toldo, farol. La casa ocupa ancho columnas y 2 + 2 * pisos filas.
+const NEIGHBORS = [
+  { ch: '1', door: [43, 41], gen: { ancho: 4, pisos: 1, puerta: 2, pared: ['madera', 'crema'], techo: 'rojizo', color_puerta: 0, ventanas: 'maceteros', chimenea: 0 }, alley: [[43, 42], [43.5, 43.5], [44, 44.5]], deco: 'macetas' },
+  { ch: '2', door: [53, 37], gen: { ancho: 5, pisos: 2, puerta: 2, pared: ['ladrillo', 'rojo'], techo: 'pizarra', color_puerta: 3, ventanas: 'postigos', postigos: '#3f6b4a', chimenea: 4, farol: true }, alley: [[53, 38], [51.5, 40], [51, 43], [51.5, 44.5]], garden: [56, 32, 59, 36, 'g'] },
+  { ch: '3', door: [70, 36], gen: { ancho: 4, pisos: 1, puerta: 1, pared: ['madera', 'salvia'], techo: 'marron', color_puerta: 5, ventanas: 'simple', chimenea: -1 }, alley: [[70, 37], [74, 37.5], [75.5, 40], [76, 44.5]], garden: [73, 32, 76, 35, ','] },
+  { ch: '4', door: [76, 40], gen: { ancho: 4, pisos: 1, puerta: 1, pared: ['piedra', 'claro'], techo: 'gris', color_puerta: 2, ventanas: 'maceteros', chimenea: 3 }, alley: [[76, 41], [77.5, 42.5], [78, 44.5]], deco: 'macetas' },
+  { ch: '5', door: [88, 41], gen: { ancho: 5, pisos: 2, puerta: 2, pared: ['madera', 'celeste'], techo: 'naranja', color_puerta: 6, ventanas: 'postigos', postigos: '#8a4f3f', chimenea: 1, farol: true }, alley: [[88, 42], [87.5, 43.5], [88, 44.5]], deco: 'macetas' },
+  { ch: '6', door: [46, 36], gen: { ancho: 5, pisos: 1, puerta: 2, pared: ['madera', 'amarillo'], techo: 'violeta', color_puerta: 1, ventanas: 'maceteros', chimenea: 4 }, alley: [[46, 37], [48.5, 37.8], [51, 40]], garden: [40, 32, 43, 36, ','] },
+  { ch: '7', door: [95, 36], gen: { ancho: 5, pisos: 1, puerta: 2, pared: ['ladrillo', 'marron'], techo: 'rojizo', color_puerta: 7, ventanas: 'postigos', postigos: '#6b5a3a', chimenea: 0 }, alley: [[95, 37], [99, 38.5], [100.5, 42], [100, 45.5]], garden: [98, 32, 101, 36, 'g'] },
+  { ch: '8', door: [88, 51], gen: { ancho: 5, pisos: 1, puerta: 1, pared: ['madera', 'lavanda'], techo: 'pizarra', color_puerta: 4, ventanas: 'simple', toldo: '#7a9a4a', chimenea: 3 }, alley: [[88, 52], [85.5, 52.5], [84.5, 49], [85, 46.5]], deco: 'macetas' },
+  { ch: '9', door: [96, 53], gen: { ancho: 4, pisos: 2, puerta: 2, pared: ['piedra', 'gris'], techo: 'marron', color_puerta: 3, ventanas: 'maceteros', chimenea: 1, farol: true }, alley: [[96, 54], [92, 54.3], [87, 53.5], [85.5, 52.5]], deco: 'macetas' },
+  { ch: '0', door: [57, 64], gen: { ancho: 5, pisos: 1, puerta: 2, pared: ['madera', 'terracota'], techo: 'gris', color_puerta: 0, ventanas: 'postigos', postigos: '#4f6e8a', chimenea: -1 }, alley: [[57, 65], [60, 65.5], [63.5, 65.5]], garden: [60, 61, 62, 64, ','] },
+  { ch: 'I', door: [71, 65], gen: { ancho: 4, pisos: 2, puerta: 1, pared: ['ladrillo', 'claro'], techo: 'naranja', color_puerta: 2, ventanas: 'maceteros', chimenea: 2 }, alley: [[71, 66], [68, 66.5], [65.5, 66]], garden: [74, 60, 77, 64, 'g'] },
+  { ch: 'J', door: [78, 69], gen: { ancho: 6, pisos: 1, puerta: 3, pared: ['madera', 'durazno'], techo: 'violeta', color_puerta: 6, ventanas: 'postigos', postigos: '#5a7a5a', chimenea: 5, toldo: '#b0503a' }, alley: [[78, 70], [72, 70.5], [66, 70]], garden: [72, 66, 74, 69, ','] },
+];
+for (const h of NEIGHBORS) {
+  const g = h.gen, rows = 2 + 2 * g.pisos;
+  const x0 = h.door[0] - g.puerta, x1 = x0 + g.ancho - 1;
+  for (let y = h.door[1] - rows + 1; y <= h.door[1]; y++) for (let x = x0 - 1; x <= x1 + 1; x++) if (!['~', 'n', 'Q', 'b', '=', '-'].includes(get(x, y))) set(x, y, '_');
+  set(h.door[0], h.door[1], h.ch);
+  along(h.alley, 1.5, path_, { wobble: 0.2, phase: h.ch.charCodeAt(0) });
+  if (h.garden) {
+    const [gx0, gy0, gx1, gy1, inside] = h.garden;
+    for (let y = gy0; y <= gy1; y++) for (let x = gx0; x <= gx1; x++) {
+      const c = get(x, y);
+      if (!['.', 'X', ',', '_', 'a'].includes(c)) continue;
+      const edge = x === gx0 || x === gx1 || y === gy0 || y === gy1;
+      set(x, y, edge ? (y === gy1 && x === gx0 + 1 ? '_' : 'f') : (inside === 'g' ? 'g' : (rand2() < 0.8 ? ',' : '_')));
+    }
+  }
+}
 // Caminito de la casa de Elías: sale del camino del este, pasa por debajo de la torre y sube a la puerta.
 along([[111, EAST_ROW + 1], [114, 51], [118.5, 53], [121.5, 51.5], [121.5, 50.5]], 1.7, path_, { wobble: 0.15, phase: 10 });
 // Muelle: dos filas de tablones que entran al lago desde el final del camino del oeste ("m" sobre el agua).
@@ -279,6 +316,14 @@ recipe.modelos.grande.ventanas = [[116, 130, 26, 26], [182, 100, 24, 28]];
 recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca', hiedra: true,
   rocas: { grande: [50, 18], alta: [40, 16], redonda: [46, 16], chata: [48, 12], media: [24, 10], baja: [50, 12], baja_b: [46, 12], canto: [24, 10] } };
 recipe.cascada = { recorte: 'cascada', cuadros: ['c0', 'c1', 'c2', 'c3'], fps: 8 };
+// Casas de los vecinos: armadas por HouseGen (gen), con su dueño y, algunas, macetas junto a la puerta.
+NEIGHBORS.forEach((h, i) => {
+  const deco = h.deco === 'macetas' ? [
+    { recorte: 'macetas', pieza: i % 2 ? 'flores' : 'helecho', en: [-26, -2], choca: [18, 8] },
+    { recorte: 'macetas', pieza: i % 2 ? 'helecho' : 'flores', en: [26, -2], choca: [18, 8] },
+  ] : [];
+  recipe.casas[h.ch] = { gen: Object.assign({ semilla: 100 + i }, h.gen), dueno: { nombre: `OWNER_${h.ch}`, frase: `KNOCK_${h.ch}` }, decor: deco };
+});
 // Flora del hito 4 (letras v i y p r l u e): qué piezas sortea cada una; las rocas, con su choque [ancho, fondo].
 const silvestres = [];
 for (const c of ['roja', 'amarilla', 'azul', 'rosa', 'blanca']) for (const k of ['a', 'b', 'c', 'd']) silvestres.push(`${c}_${k}`);
@@ -312,6 +357,17 @@ recipe.arboles_zonas = [
 recipe.arbustos = ['arbusto_a', 'arbusto_b', 'redondo', 'hojas', 'hojas_b', 'puntas', 'matas', 'matas_b', 'conifera', 'cipres_b', 'cipres_c'];
 recipe.arbustos_choque = { conifera: [14, 8], cipres_b: [16, 8], cipres_c: [16, 8], agave: [50, 12] };
 for (const [k, def] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, 'edificios.json'), 'utf8')))) recipe.casas[k] = Object.assign(recipe.casas[k] || {}, def);
+// Las casas con historia que eran el mismo modelo teñido pasan a HouseGen (misma puerta y mismo ancho que antes, así
+// no se mueven sus interiores ni sus detalles). La tienda, la herrería, la posada y la de Elías siguen con su arte.
+const STORY = {
+  H: { ancho: 5, pisos: 1, puerta: 3, pared: ['madera', 'beige'], techo: 'marron', color_puerta: 1, ventanas: 'maceteros', chimenea: 1, farol: true },
+  G: { ancho: 5, pisos: 1, puerta: 0, pared: ['madera', 'gris'], techo: 'pizarra', color_puerta: 5, ventanas: 'postigos', postigos: '#6a7f99', chimenea: 3 },
+  U: { ancho: 5, pisos: 1, puerta: 0, pared: ['madera', 'marron'], techo: 'rojizo', color_puerta: 7, ventanas: 'simple', chimenea: 4 },
+  Z: { ancho: 5, pisos: 1, puerta: 3, pared: ['madera', 'celeste'], techo: 'gris', color_puerta: 4, ventanas: 'simple', chimenea: -1 },
+  C: { ancho: 6, pisos: 2, puerta: 2, pared: ['ladrillo', 'pizarra'], techo: 'naranja', color_puerta: 2, ventanas: 'maceteros', chimenea: 5 },
+  E: { ancho: 6, pisos: 2, puerta: 3, pared: ['piedra', 'marron'], techo: 'violeta', color_puerta: 6, ventanas: 'postigos', postigos: '#7a4a6a', chimenea: 0, farol: true },
+};
+Object.entries(STORY).forEach(([k, g], i) => { const c = recipe.casas[k]; c.gen = Object.assign({ semilla: 200 + i }, g); delete c.tinte; delete c.espejo; });
 fs.writeFileSync(path.join(ROOT, 'data/rooms/recetas/region.json'), JSON.stringify(recipe, null, '\t') + '\n');
 const count = ch => txt.split(ch).length - 1;
 console.log(`region.txt ${W}×${H}: árboles ${count('A')}, arbustos ${count('a')}, agua ${count('~') + count('n')}, caminos ${count('-')}`);

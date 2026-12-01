@@ -3190,6 +3190,834 @@
 					32
 				]
 			}
+		},
+		{
+			"id": "gen_madera",
+			"pieza": "lpcr_structure_walls_siding_plain",
+			"archivo": "revised/Structure/Walls/Siding, Plain.png",
+			"tamano": 32,
+			"piezas": {
+				"crema_lt": [
+					0,
+					0
+				],
+				"crema_lm": [
+					0,
+					32
+				],
+				"crema_lb": [
+					0,
+					64
+				],
+				"crema_mt": [
+					32,
+					0
+				],
+				"crema_mm": [
+					32,
+					32
+				],
+				"crema_mb": [
+					32,
+					64
+				],
+				"crema_rt": [
+					128,
+					0
+				],
+				"crema_rm": [
+					128,
+					32
+				],
+				"crema_rb": [
+					128,
+					64
+				],
+				"beige_lt": [
+					0,
+					96
+				],
+				"beige_lm": [
+					0,
+					128
+				],
+				"beige_lb": [
+					0,
+					160
+				],
+				"beige_mt": [
+					32,
+					96
+				],
+				"beige_mm": [
+					32,
+					128
+				],
+				"beige_mb": [
+					32,
+					160
+				],
+				"beige_rt": [
+					128,
+					96
+				],
+				"beige_rm": [
+					128,
+					128
+				],
+				"beige_rb": [
+					128,
+					160
+				],
+				"gris_lt": [
+					160,
+					0
+				],
+				"gris_lm": [
+					160,
+					32
+				],
+				"gris_lb": [
+					160,
+					64
+				],
+				"gris_mt": [
+					192,
+					0
+				],
+				"gris_mm": [
+					192,
+					32
+				],
+				"gris_mb": [
+					192,
+					64
+				],
+				"gris_rt": [
+					288,
+					0
+				],
+				"gris_rm": [
+					288,
+					32
+				],
+				"gris_rb": [
+					288,
+					64
+				],
+				"marron_lt": [
+					320,
+					96
+				],
+				"marron_lm": [
+					320,
+					128
+				],
+				"marron_lb": [
+					320,
+					160
+				],
+				"marron_mt": [
+					352,
+					96
+				],
+				"marron_mm": [
+					352,
+					128
+				],
+				"marron_mb": [
+					352,
+					160
+				],
+				"marron_rt": [
+					448,
+					96
+				],
+				"marron_rm": [
+					448,
+					128
+				],
+				"marron_rb": [
+					448,
+					160
+				],
+				"terracota_lt": [
+					480,
+					0
+				],
+				"terracota_lm": [
+					480,
+					32
+				],
+				"terracota_lb": [
+					480,
+					64
+				],
+				"terracota_mt": [
+					512,
+					0
+				],
+				"terracota_mm": [
+					512,
+					32
+				],
+				"terracota_mb": [
+					512,
+					64
+				],
+				"terracota_rt": [
+					608,
+					0
+				],
+				"terracota_rm": [
+					608,
+					32
+				],
+				"terracota_rb": [
+					608,
+					64
+				],
+				"amarillo_lt": [
+					640,
+					0
+				],
+				"amarillo_lm": [
+					640,
+					32
+				],
+				"amarillo_lb": [
+					640,
+					64
+				],
+				"amarillo_mt": [
+					672,
+					0
+				],
+				"amarillo_mm": [
+					672,
+					32
+				],
+				"amarillo_mb": [
+					672,
+					64
+				],
+				"amarillo_rt": [
+					768,
+					0
+				],
+				"amarillo_rm": [
+					768,
+					32
+				],
+				"amarillo_rb": [
+					768,
+					64
+				],
+				"salvia_lt": [
+					800,
+					96
+				],
+				"salvia_lm": [
+					800,
+					128
+				],
+				"salvia_lb": [
+					800,
+					160
+				],
+				"salvia_mt": [
+					832,
+					96
+				],
+				"salvia_mm": [
+					832,
+					128
+				],
+				"salvia_mb": [
+					832,
+					160
+				],
+				"salvia_rt": [
+					928,
+					96
+				],
+				"salvia_rm": [
+					928,
+					128
+				],
+				"salvia_rb": [
+					928,
+					160
+				],
+				"celeste_lt": [
+					960,
+					96
+				],
+				"celeste_lm": [
+					960,
+					128
+				],
+				"celeste_lb": [
+					960,
+					160
+				],
+				"celeste_mt": [
+					992,
+					96
+				],
+				"celeste_mm": [
+					992,
+					128
+				],
+				"celeste_mb": [
+					992,
+					160
+				],
+				"celeste_rt": [
+					1088,
+					96
+				],
+				"celeste_rm": [
+					1088,
+					128
+				],
+				"celeste_rb": [
+					1088,
+					160
+				],
+				"lavanda_lt": [
+					1120,
+					0
+				],
+				"lavanda_lm": [
+					1120,
+					32
+				],
+				"lavanda_lb": [
+					1120,
+					64
+				],
+				"lavanda_mt": [
+					1152,
+					0
+				],
+				"lavanda_mm": [
+					1152,
+					32
+				],
+				"lavanda_mb": [
+					1152,
+					64
+				],
+				"lavanda_rt": [
+					1248,
+					0
+				],
+				"lavanda_rm": [
+					1248,
+					32
+				],
+				"lavanda_rb": [
+					1248,
+					64
+				],
+				"durazno_lt": [
+					1440,
+					0
+				],
+				"durazno_lm": [
+					1440,
+					32
+				],
+				"durazno_lb": [
+					1440,
+					64
+				],
+				"durazno_mt": [
+					1472,
+					0
+				],
+				"durazno_mm": [
+					1472,
+					32
+				],
+				"durazno_mb": [
+					1472,
+					64
+				],
+				"durazno_rt": [
+					1568,
+					0
+				],
+				"durazno_rm": [
+					1568,
+					32
+				],
+				"durazno_rb": [
+					1568,
+					64
+				]
+			}
+		},
+		{
+			"id": "gen_ladrillo",
+			"pieza": "lpcr_structure_walls_brick_wall_a",
+			"archivo": "revised/Structure/Walls/Brick Wall A.png",
+			"tamano": 32,
+			"piezas": {
+				"claro_t": [
+					32,
+					0
+				],
+				"claro_m": [
+					32,
+					32
+				],
+				"claro_b": [
+					32,
+					64
+				],
+				"gris_t": [
+					128,
+					0
+				],
+				"gris_m": [
+					128,
+					32
+				],
+				"gris_b": [
+					128,
+					64
+				],
+				"pizarra_t": [
+					32,
+					96
+				],
+				"pizarra_m": [
+					32,
+					128
+				],
+				"pizarra_b": [
+					32,
+					160
+				],
+				"rojo_t": [
+					128,
+					96
+				],
+				"rojo_m": [
+					128,
+					128
+				],
+				"rojo_b": [
+					128,
+					160
+				],
+				"oscuro_t": [
+					32,
+					192
+				],
+				"oscuro_m": [
+					32,
+					224
+				],
+				"oscuro_b": [
+					32,
+					256
+				],
+				"marron_t": [
+					128,
+					192
+				],
+				"marron_m": [
+					128,
+					224
+				],
+				"marron_b": [
+					128,
+					256
+				]
+			}
+		},
+		{
+			"id": "gen_piedra",
+			"pieza": "lpcr_structure_walls_jagged_stone_walls",
+			"archivo": "revised/Structure/Walls/Jagged Stone Walls.png",
+			"tamano": 32,
+			"piezas": {
+				"claro_t": [
+					32,
+					0
+				],
+				"claro_m": [
+					32,
+					32
+				],
+				"claro_b": [
+					32,
+					64
+				],
+				"gris_t": [
+					128,
+					0
+				],
+				"gris_m": [
+					128,
+					32
+				],
+				"gris_b": [
+					128,
+					64
+				],
+				"pizarra_t": [
+					32,
+					96
+				],
+				"pizarra_m": [
+					32,
+					128
+				],
+				"pizarra_b": [
+					32,
+					160
+				],
+				"rojo_t": [
+					128,
+					96
+				],
+				"rojo_m": [
+					128,
+					128
+				],
+				"rojo_b": [
+					128,
+					160
+				],
+				"oscuro_t": [
+					32,
+					192
+				],
+				"oscuro_m": [
+					32,
+					224
+				],
+				"oscuro_b": [
+					32,
+					256
+				],
+				"marron_t": [
+					128,
+					192
+				],
+				"marron_m": [
+					128,
+					224
+				],
+				"marron_b": [
+					128,
+					256
+				]
+			}
+		},
+		{
+			"id": "gen_techo",
+			"pieza": "lpcr_structure_roofing_flat_shingle_roof_a",
+			"archivo": "revised/Structure/Roofing/Flat Shingle Roof A.png",
+			"tamano": 32,
+			"piezas": {
+				"gris_lt": [
+					32,
+					0
+				],
+				"gris_lm": [
+					32,
+					32
+				],
+				"gris_lb": [
+					32,
+					96
+				],
+				"gris_mt": [
+					64,
+					0
+				],
+				"gris_mm": [
+					64,
+					32
+				],
+				"gris_mb": [
+					64,
+					96
+				],
+				"gris_rt": [
+					96,
+					0
+				],
+				"gris_rm": [
+					96,
+					32
+				],
+				"gris_rb": [
+					96,
+					96
+				],
+				"marron_lt": [
+					416,
+					0
+				],
+				"marron_lm": [
+					416,
+					32
+				],
+				"marron_lb": [
+					416,
+					96
+				],
+				"marron_mt": [
+					448,
+					0
+				],
+				"marron_mm": [
+					448,
+					32
+				],
+				"marron_mb": [
+					448,
+					96
+				],
+				"marron_rt": [
+					480,
+					0
+				],
+				"marron_rm": [
+					480,
+					32
+				],
+				"marron_rb": [
+					480,
+					96
+				],
+				"violeta_lt": [
+					32,
+					128
+				],
+				"violeta_lm": [
+					32,
+					160
+				],
+				"violeta_lb": [
+					32,
+					224
+				],
+				"violeta_mt": [
+					64,
+					128
+				],
+				"violeta_mm": [
+					64,
+					160
+				],
+				"violeta_mb": [
+					64,
+					224
+				],
+				"violeta_rt": [
+					96,
+					128
+				],
+				"violeta_rm": [
+					96,
+					160
+				],
+				"violeta_rb": [
+					96,
+					224
+				],
+				"rojizo_lt": [
+					416,
+					128
+				],
+				"rojizo_lm": [
+					416,
+					160
+				],
+				"rojizo_lb": [
+					416,
+					224
+				],
+				"rojizo_mt": [
+					448,
+					128
+				],
+				"rojizo_mm": [
+					448,
+					160
+				],
+				"rojizo_mb": [
+					448,
+					224
+				],
+				"rojizo_rt": [
+					480,
+					128
+				],
+				"rojizo_rm": [
+					480,
+					160
+				],
+				"rojizo_rb": [
+					480,
+					224
+				],
+				"pizarra_lt": [
+					32,
+					256
+				],
+				"pizarra_lm": [
+					32,
+					288
+				],
+				"pizarra_lb": [
+					32,
+					352
+				],
+				"pizarra_mt": [
+					64,
+					256
+				],
+				"pizarra_mm": [
+					64,
+					288
+				],
+				"pizarra_mb": [
+					64,
+					352
+				],
+				"pizarra_rt": [
+					96,
+					256
+				],
+				"pizarra_rm": [
+					96,
+					288
+				],
+				"pizarra_rb": [
+					96,
+					352
+				],
+				"naranja_lt": [
+					416,
+					256
+				],
+				"naranja_lm": [
+					416,
+					288
+				],
+				"naranja_lb": [
+					416,
+					352
+				],
+				"naranja_mt": [
+					448,
+					256
+				],
+				"naranja_mm": [
+					448,
+					288
+				],
+				"naranja_mb": [
+					448,
+					352
+				],
+				"naranja_rt": [
+					480,
+					256
+				],
+				"naranja_rm": [
+					480,
+					288
+				],
+				"naranja_rb": [
+					480,
+					352
+				]
+			}
+		},
+		{
+			"id": "gen_ventana",
+			"pieza": "lpcr_structure_windows_stone_windows_a",
+			"archivo": "revised/Structure/Windows/Stone Windows A.png",
+			"tamano": 32,
+			"piezas": {
+				"alta": [
+					32,
+					0,
+					32,
+					96
+				],
+				"baja": [
+					32,
+					96,
+					32,
+					32
+				]
+			}
+		},
+		{
+			"id": "gen_puerta",
+			"pieza": "lpcr_structure_doors_32x64px_doors_15_panel_door_a",
+			"archivo": "revised/Structure/Doors/32x64px Doors/15 Panel Door A.png",
+			"tamano": 32,
+			"piezas": {
+				"p0": [
+					224,
+					32,
+					32,
+					64
+				],
+				"p1": [
+					224,
+					160,
+					32,
+					64
+				],
+				"p2": [
+					224,
+					288,
+					32,
+					64
+				],
+				"p3": [
+					224,
+					416,
+					32,
+					64
+				],
+				"p4": [
+					224,
+					544,
+					32,
+					64
+				],
+				"p5": [
+					224,
+					672,
+					32,
+					64
+				],
+				"p6": [
+					224,
+					800,
+					32,
+					64
+				],
+				"p7": [
+					224,
+					928,
+					32,
+					64
+				]
+			}
 		}
 	],
 	"propios": [

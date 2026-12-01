@@ -21,6 +21,8 @@ signal smith_requested
 signal talk_requested(id: String)
 ## Entrar a un interior por la puerta de una casa (`letter`: la letra de la casa en el plano).
 signal enter_requested(place: String, letter: String)
+## Golpearon la puerta de un vecino sin interior: su nombre y su frase (claves de i18n).
+signal knock_requested(owner: String, line: String)
 
 const TILES_PATH: String = "res://data/art/tiles.json"
 const NPCS_PATH: String = "res://data/npcs.json"
@@ -35,7 +37,7 @@ const ROCK: String = "#MW"
 const FALL_FPS: float = 8.0
 const DIRT: String = "-gD"
 ## Letras de cosas: el piso de su celda sale de sus vecinos (plaza, camino o pasto).
-const THINGS: String = "SLxoKYNVBFHTRCEGwhjPUZO"
+const THINGS: String = "SLxoKYNVBFHTRCEGwhjPUZO1234567890IJ"
 
 @export_file("*.txt") var layout_path: String = "res://data/rooms/region.txt"
 @export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/region.json"
@@ -138,7 +140,7 @@ func _ready() -> void:
 				"N": _anvil(base)
 				"V": _npc(base, "anciano", "SIGN_ELDER", func() -> void: elder_requested.emit())
 				"D": _entrance(base + Vector2(_tile / 2.0, 0))
-				"H", "T", "R", "C", "E", "G", "P", "U", "Z", "O": _house(c, _char(c))
+				"H", "T", "R", "C", "E", "G", "P", "U", "Z", "O", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "I", "J": _house(c, _char(c))
 	_build_bridge()
 	_build_log_bridge()
 	_build_dock()
@@ -874,9 +876,26 @@ func roof_faded() -> bool:
 ## Casa del modelo de la receta con la puerta en la celda `door`. Cada parte del dibujo se ordena por profundidad
 ## desde su línea de apoyo (la casa grande en L tiene el ala de la derecha más atrás); choca con la huella de sus
 ## muros. Las de la casa, la tienda y la herrería tienen cartel y uso.
+## Casas armadas por partes (HouseGen): se compone la imagen una vez y se registra como un recorte más.
+var _house_gen: HouseGen
+
+
+func _gen_model(letter: String, g: Dictionary) -> Dictionary:
+	if _house_gen == null:
+		_house_gen = HouseGen.new(_atlas)
+	var out: Dictionary = _house_gen.build(g)
+	var img: Image = out["image"]
+	var id: String = "gen_casa_" + letter
+	_textures[id] = ImageTexture.create_from_image(img)
+	_atlas[id] = {"png": "", "piezas": {"casa": [0, 0, img.get_width(), img.get_height()]}}
+	var m: Dictionary = out["model"]
+	m["recorte"] = id
+	return m
+
+
 func _house(door: Vector2i, letter: String) -> void:
 	var cfg: Dictionary = recipe["casas"][letter]
-	var m: Dictionary = recipe["modelos"][cfg["modelo"]]
+	var m: Dictionary = _gen_model(letter, cfg["gen"]) if cfg.has("gen") else recipe["modelos"][cfg["modelo"]]
 	var full: Rect2 = _region(m["recorte"], "casa")
 	var w: float = full.size.x
 	var flip: bool = bool(cfg.get("espejo", false))
@@ -944,6 +963,19 @@ func _house(door: Vector2i, letter: String) -> void:
 		add_child(it)
 		if Hours.has_hours(place):
 			_hours_board(door_world, place)
+	elif cfg.has("dueno"):
+		# Vecino sin interior: la puerta está cerrada y al golpear contesta el dueño.
+		var knock := Interactable.new()
+		knock.name = "Knock_" + letter
+		knock.verb = Interactable.Verb.KNOCK
+		knock.reach = 30.0
+		knock.position = door_world - Vector2(0, 6)
+		knock.bubble_offset = Vector2(0, -62)
+		var owner: Dictionary = cfg["dueno"]
+		knock.used.connect(func() -> void: knock_requested.emit(str(owner["nombre"]), str(owner["frase"])))
+		add_child(knock)
+	if cfg.has("gen") and m.has("chimenea"):
+		_smoke_at(origin + Vector2(float(m["chimenea"][0]), float(m["chimenea"][1])), 0.6)
 	if place == "herreria":
 		_forge(door_world, origin, m, flip, w)
 
@@ -964,12 +996,17 @@ func _forge(door_world: Vector2, origin: Vector2, m: Dictionary, flip: bool, w: 
 	var cx: float = float(m["chimenea"][0])
 	if flip:
 		cx = w - cx
+	_smoke_at(origin + Vector2(cx, float(m["chimenea"][1])))
+
+
+## Humo que sale de una chimenea (recipe["humo"]): sube, se ensancha y se desvanece.
+func _smoke_at(at: Vector2, amount_scale: float = 1.0) -> void:
 	var h: Dictionary = recipe["humo"]
 	var p := CPUParticles2D.new()
 	p.name = "Smoke"
-	p.position = origin + Vector2(cx, float(m["chimenea"][1]))
+	p.position = at
 	p.z_index = 30
-	p.amount = int(h["cantidad"])
+	p.amount = maxi(2, int(float(h["cantidad"]) * amount_scale))
 	p.lifetime = float(h["vida"])
 	p.preprocess = float(h["vida"])
 	p.direction = Vector2(0.3, -1)
