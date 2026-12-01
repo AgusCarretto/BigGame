@@ -301,6 +301,13 @@ func _furniture(m: Dictionary) -> void:
 		light.position = Vector2(0, float(l.get("dy", 0)))
 		node.add_child(light)
 		_flicker.append([light, float(l["energia"])])
+	# Apoyado sobre otro mueble: se ordena desde más abajo (la base del de abajo) y se dibuja donde estaba.
+	var lift: float = float(m.get("alzado", 0))
+	if lift != 0.0:
+		node.position.y += lift
+		for c: Node in node.get_children():
+			if c is Node2D:
+				(c as Node2D).position.y -= lift
 	add_child(node)
 
 

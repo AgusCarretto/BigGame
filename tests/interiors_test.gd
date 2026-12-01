@@ -12,6 +12,8 @@ const PLACES: Dictionary = {
 
 
 func _initialize() -> void:
+	_section("nada se atraviesa ni tapa al que está adelante")
+	_check_furniture()
 	var rooms: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/rooms/salas.json"))["salas"]
 	for place: String in PLACES:
 		_section(place)
@@ -48,6 +50,43 @@ func _initialize() -> void:
 	v.queue_free()
 	await process_frame
 	_finish()
+
+
+## Cada mueble de pie: sin `z` (rompe el orden por profundidad; solo lo que cuelga arriba, y <= 3), y si es grande
+## (24 px de alto y 20 de base dibujada) tiene choque o va apoyado sobre otro (`alzado`). El choque no es más angosto
+## que la base dibujada (10 px de margen).
+func _check_furniture() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rooms/interiores.json"))
+	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/art/tiles.json"))
+	var bad: Array[String] = []
+	for place: String in data:
+		if place.begins_with("_"):
+			continue
+		for m: Dictionary in data[place].get("muebles", []):
+			if bool(m.get("piso", false)) or bool(m.get("pared", false)):
+				continue
+			var what: String = "%s/%s" % [place, m.get("pieza", m.get("dibujo", "?"))]
+			if m.has("z") and float(m["en"][1]) > 3.0:
+				bad.append(what + " usa z")
+			if not m.has("recorte") or float(m["en"][1]) <= 3.0:
+				continue
+			var rec: Dictionary = atlas[m["recorte"]]
+			var p: Array = rec["piezas"][m["pieza"]]
+			var tall: int = int(p[3]) - int((rec.get("pie", {}) as Dictionary).get(m["pieza"], 0))
+			var img: Image = (load(rec["png"]) as Texture2D).get_image()
+			var lo := 9999
+			var hi := -1
+			for y: int in range(maxi(0, tall - 8), tall):
+				for x: int in int(p[2]):
+					if img.get_pixel(int(p[0]) + x, int(p[1]) + y).a > 0.5:
+						lo = mini(lo, x)
+						hi = maxi(hi, x + 1)
+			var base: int = hi - lo
+			if m.has("hit") and float(m["hit"][0]) < base - 10:
+				bad.append("%s choque angosto (%d < %d)" % [what, int(m["hit"][0]), base])
+			elif not m.has("hit") and not m.has("alzado") and tall >= 24 and base >= 20:
+				bad.append(what + " sin choque")
+	_check(bad.is_empty(), "muebles bien plantados %s" % [bad])
 
 
 ## Si un círculo como el jugador (radio 7) llega de `from` a `to` por el piso libre (búsqueda en grilla de 8 px).

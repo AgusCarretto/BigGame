@@ -2,15 +2,26 @@
 //   node tools/mapas/interiores.js
 // Posiciones en tiles: x al centro del mueble, y en su base. La pared de atrás ocupa las filas 0 a 2 (su pie es y = 3).
 // m(recorte, pieza, x, y, extras): hit = choque [ancho, fondo]; pared = colgado; piso = chato; luz; cuadros (animado);
-// dibujo = hecho por código (Props.drawing).
+// dibujo = hecho por código (Props.drawing); alzado = px que la pieza se dibuja por encima de su punto de orden (lo que
+// va apoyado sobre otro mueble: se ordena desde la base del de abajo, así tapa al jugador solo si el de abajo lo tapa).
+// Nada de pie usa `z`: rompe el orden por profundidad (lo dibuja encima del jugador aunque esté adelante).
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
-const m = (recorte, pieza, x, y, extra = {}) => Object.assign({ recorte, pieza, en: [x, y] }, extra);
+// Choque por defecto de las piezas que siempre van de pie en el piso (se pisa con `hit` en extra).
+const HIT = {
+  'macetas_int/helecho': [22, 10], 'macetas_int/flores': [22, 10], 'macetas_int/arbolito': [18, 10],
+  'canastas/canasta': [20, 10], 'carbon/pila': [100, 18], 'escalera_mano/escalera': [40, 10],
+  'herr_carpintero/sierra': [24, 8],
+};
+const m = (recorte, pieza, x, y, extra = {}) =>
+  Object.assign({ recorte, pieza, en: [x, y] }, HIT[`${recorte}/${pieza}`] ? { hit: HIT[`${recorte}/${pieza}`] } : {}, extra);
 const dib = (dibujo, x, y, extra = {}) => Object.assign({ dibujo, en: [x, y] }, extra);
 const luz = (color, energia, escala, dy) => ({ color, energia, escala, dy });
+// Apoyado sobre algo cuya base está en `base`: se ordena 1 px debajo de esa base y se dibuja donde estaba.
+const sobre = (y, base) => ({ alzado: Math.round((base - y) * 32) + 1 });
 const VELA = luz('#ffb45a', 0.75, 0.9, -18);
 const FUEGO = luz('#ff8a3a', 1.2, 2.0, -24);
-const fuego = (x, y) => m('fuego_hogar', 'f0', x, y, { cuadros: ['f0', 'f1', 'f2'], fps: 9, z: 1, luz: FUEGO });
+const fuego = (x, y, base = 3.3) => m('fuego_hogar', 'f0', x, y, Object.assign({ cuadros: ['f0', 'f1', 'f2'], fps: 9, luz: FUEGO }, sobre(y, base)));
 const ventana = (x, extra = {}) => m('ventanas', 'encendida', x, 2.95, Object.assign({ pared: true }, extra));
 const aplique = (x) => m('antorcha', 'f0', x, 2.55, { pared: true, cuadros: ['f0', 'f1', 'f2'], fps: 8, luz: luz('#ffb060', 0.8, 1.3, -12) });
 const madera = { recorte: 'piso_madera', piezas: ['m0', 'm1', 'm2'] };
@@ -128,7 +139,7 @@ const I = {
       m('escalera_int', 'sube', 14.6, 4.4, { hit: [60, 40] }),
       dib('libro', 8, 6.6, { hit: [26, 10], luz: luz('#ffd58a', 0.8, 1.2, -40) }),
       m('mesita', 'mesita_b', 4.4, 6.6, { hit: [24, 10] }), m('papeles', 'pila', 4.4, 5.9), m('velas', 'vela', 3.8, 6.0, { luz: VELA }),
-      m('sillones', 'sillon', 11.6, 6.6, { hit: [26, 10] }), dib('gato', 11.6, 6.2, { z: 1 }),
+      m('sillones', 'sillon', 11.6, 6.6, { hit: [26, 10] }), dib('gato', 11.6, 6.2, sobre(6.2, 6.6)),
       m('reloj', 'reloj', 1.4, 7.2, { hit: [26, 10] }),
       m('armarios', 'biblioteca_baja', 1.8, 10.4, { hit: [60, 12] }),
       m('baul', 'baul_b', 14.4, 10.4, { hit: [28, 12] }),
@@ -145,9 +156,9 @@ const I = {
       m('herr_carpintero', 'tablero', 3.2, 2.3, { pared: true }), m('herr_carpintero', 'tablero_b', 6.2, 2.3, { pared: true }),
       ventana(9), ventana(12.4),
       m('carpinteria', 'banco', 4.6, 4.6, { hit: [92, 18] }), m('herr_carpintero', 'sierra', 3.6, 3.9),
-      m('carpinteria', 'banco_alto', 14.4, 5.2, { hit: [44, 20] }),
+      m('carpinteria', 'banco_alto', 14.4, 5.2, { hit: [36, 56] }),
       m('caballete', 'caballete', 8.6, 6.6, { hit: [24, 8] }), m('caballete', 'caballete', 11, 6.6, { hit: [24, 8] }),
-      m('maderas', 'tablas', 9.8, 6.0, { z: 1 }),
+      m('maderas', 'tablas', 9.8, 6.0, sobre(6.0, 6.6)),
       m('maderas', 'pila', 2.4, 8.8, { hit: [56, 14] }), m('maderas', 'tablas', 6, 9.2, { hit: [56, 12] }),
       m('herr_carpintero', 'caja', 12.6, 8.9, { hit: [56, 12] }),
       m('escalera_mano', 'escalera', 1.4, 4.4),
