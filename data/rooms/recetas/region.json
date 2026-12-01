@@ -62,6 +62,14 @@
 					160,
 					146
 				]
+			],
+			"ventanas": [
+				[
+					34,
+					80,
+					38,
+					22
+				]
 			]
 		},
 		"ladrillo": {
@@ -84,6 +92,20 @@
 					0,
 					192,
 					190
+				]
+			],
+			"ventanas": [
+				[
+					84,
+					78,
+					24,
+					18
+				],
+				[
+					50,
+					130,
+					24,
+					32
 				]
 			]
 		},
@@ -123,6 +145,20 @@
 			"chimenea": [
 				216,
 				10
+			],
+			"ventanas": [
+				[
+					116,
+					130,
+					26,
+					26
+				],
+				[
+					182,
+					100,
+					24,
+					28
+				]
 			]
 		}
 	},
@@ -222,11 +258,7 @@
 						-158,
 						-22
 					],
-					"cada": 0.9,
-					"herrero": [
-						-188,
-						4
-					]
+					"cada": 0.9
 				},
 				{
 					"tipo": "vapor",
@@ -586,96 +618,7 @@
 		"hojas",
 		"matas"
 	],
-	"aldeanos": [
-		{
-			"id": "granjero",
-			"rutina": "caminar",
-			"puntos": [
-				[
-					46,
-					49
-				],
-				[
-					50,
-					49
-				],
-				[
-					50,
-					51
-				],
-				[
-					46,
-					51
-				]
-			],
-			"pausa": 2.5
-		},
-		{
-			"id": "mozo",
-			"rutina": "caminar",
-			"puntos": [
-				[
-					63,
-					61
-				],
-				[
-					55,
-					60
-				],
-				[
-					55,
-					65
-				],
-				[
-					47,
-					65
-				],
-				[
-					55,
-					66
-				]
-			],
-			"pausa": 3
-		},
-		{
-			"id": "vecina",
-			"rutina": "sentarse",
-			"lugar": [
-				68,
-				51
-			],
-			"mira": [
-				0,
-				1
-			]
-		},
-		{
-			"id": "aldeana",
-			"rutina": "charlar",
-			"lugar": [
-				75,
-				51
-			],
-			"mira": [
-				1,
-				0
-			],
-			"con": "aldeano"
-		},
-		{
-			"id": "aldeano",
-			"rutina": "charlar",
-			"lugar": [
-				76,
-				51
-			],
-			"mira": [
-				-1,
-				0
-			],
-			"con": "aldeana"
-		}
-	],
+	"aldeanos": [],
 	"luz": {
 		"ambiente": "#fff3e0",
 		"farol": {

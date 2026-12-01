@@ -154,6 +154,9 @@
 		},
 		"prologo": {
 			"file": "res://assets/propio/musica_prologo.wav"
+		},
+		"aldea_noche": {
+			"file": "res://assets/propio/musica_aldea_noche.wav"
 		}
 	}
 }

@@ -30,6 +30,7 @@ for (let y = 0; y < VH; y++) for (let x = 0; x < VW; x++) {
   const border = x === 0 || y === 0 || x === VW - 1 || y === VH - 1;
   if (border && (ch === 'A' || ch === 'a')) ch = '.';
   if (ch === 'D') ch = '-'; // la entrada vieja de la mazmorra: ahora está en el bosque
+  if (ch === 'V') ch = '='; // Don Elías ya no está fijo en la plaza: va y viene con su rutina (data/rutinas.json)
   set(VILLAGE_AT.x + x, VILLAGE_AT.y + y, ch);
 }
 // Filas del arroyo de la aldea (las de agua y puente), para seguirlo afuera.
@@ -184,10 +185,16 @@ fs.writeFileSync(path.join(ROOT, 'data/rooms/region.txt'), txt);
 // --- Receta: la de la aldea, con los aldeanos corridos a su lugar en la región y lo nuevo del mapa ---
 const recipe = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/rooms/recetas/aldea.json'), 'utf8'));
 recipe._comentario = 'Receta de la región (la genera tools/mapas/region.js a partir de recetas/aldea.json). Todo lo de la aldea, más el acantilado, la boca de la mazmorra, la cascada, las orillas del lago y el puente de troncos.';
+// La gente va con sus rutinas por horario (data/rutinas.json, Townsfolk): ya no hay aldeanos fijos en la receta.
+recipe.aldeanos = [];
 for (const a of recipe.aldeanos) {
   if (a.lugar) a.lugar = [a.lugar[0] + VILLAGE_AT.x, a.lugar[1] + VILLAGE_AT.y];
   if (a.puntos) a.puntos = a.puntos.map(p => [p[0] + VILLAGE_AT.x, p[1] + VILLAGE_AT.y]);
 }
+// Vidrios de cada modelo de casa (x, y, ancho, alto en el dibujo entero): se iluminan de noche.
+recipe.modelos.porche.ventanas = [[34, 80, 38, 22]];
+recipe.modelos.ladrillo.ventanas = [[84, 78, 24, 18], [50, 130, 24, 32]];
+recipe.modelos.grande.ventanas = [[116, 130, 26, 26], [182, 100, 24, 28]];
 recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca' };
 recipe.cascada = { recorte: 'cascada', cuadros: ['c0', 'c1', 'c2', 'c3'], fps: 8 };
 for (const [k, def] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, 'edificios.json'), 'utf8')))) recipe.casas[k] = Object.assign(recipe.casas[k] || {}, def);

@@ -83,6 +83,10 @@ func _initialize() -> void:
 	if mode.begins_with("lugar:"):
 		# Un lugar cualquiera (lugar:aldea, lugar:piso2...) con el jugador en un punto del plano (x,y en tiles).
 		var parts: PackedStringArray = mode.split(":")
+		# lugar:aldea@21:x,y = a las 21 (sirve para ver la noche y las rutinas).
+		if parts[1].contains("@"):
+			Progress.hour = float(parts[1].get_slice("@", 1))
+			parts[1] = parts[1].get_slice("@", 0)
 		main.go_to(parts[1])
 		await _wait(0.6)
 		if parts.size() > 2:

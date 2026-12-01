@@ -142,3 +142,55 @@ function save(file, buf, peak = 0.7) {
   T.echo(beat * 0.75, 0.5, 0.5);
   save('assets/propio/musica_prologo.wav', T.buf);
 })();
+
+// --- Aldea de noche: la misma melodía, más lenta (70), en senos suaves con mucho eco y sin bajo marcado.
+(function aldeaNoche() {
+  const beat = 60 / 70, bar = beat * 4, T = track(bar * 16);
+  const chords = ['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A', 'G', 'A', 'F#m', 'Bm', 'G', 'A', 'D', 'D'];
+  const tones = { D: ['D3', 'F#3', 'A3'], Bm: ['B2', 'D3', 'F#3'], G: ['G2', 'B2', 'D3'], A: ['A2', 'C#3', 'E3'], 'F#m': ['F#2', 'A2', 'C#3'] };
+  const mel = ['F#4 - A4 - B4 A4 F#4 -', 'D4 - - - F#4 - E4 -', 'D4 - B3 - D4 E4 F#4 -', 'E4 - - - . . A3 -', 'F#4 - A4 - D5 - C#5 B4', 'A4 - F#4 - . . F#4 G4', 'A4 - G4 F#4 E4 - D4 -', 'E4 - - - - - . .', 'D4 - G4 - B4 - A4 G4', 'A4 - - - E4 - C#4 -', 'F#4 - A4 - C#5 - B4 A4', 'B4 - - - . . F#4 -', 'G4 - B4 - D5 - B4 -', 'C#5 - B4 - A4 - G4 -', 'F#4 - - - E4 - D4 -', 'D4 - - - - - . .'];
+  for (let b = 0; b < 16; b++) {
+    const t0 = b * bar, ch = tones[chords[b]];
+    for (let k = 0; k < 3; k++) T.note(t0, bar * 0.95, freq(ch[k]), { wave: 'sine', vol: [0.16, 0.09, 0.07][k], a: 0.9, d: 0.6, s: 0.8, r: 1.0 });
+    const toks = mel[b].split(' ');
+    for (let i = 0; i < 8; i++) {
+      if (toks[i] === '-' || toks[i] === '.') continue;
+      let len = 1; while (i + len < 8 && toks[i + len] === '-') len++;
+      T.note(t0 + i * beat / 2, len * beat / 2 * 0.9, freq(toks[i]), { wave: 'sine', mix: ['tri', 0.15], vol: 0.13, a: 0.03, d: 0.5, s: 0.3, r: 0.5 });
+    }
+  }
+  T.soften(2400);
+  T.echo(beat, 0.45, 0.5);
+  save('assets/propio/musica_aldea_noche.wav', T.buf, 0.6);
+})();
+
+// --- Ambiente de día: pájaros (trinos cortos de senos que suben y bajan), 20 s en loop.
+(function ambienteDia() {
+  const T = track(20), rand = rng(31);
+  for (let i = 0; i < 26; i++) {
+    const t0 = rand() * 20, base = 2200 + rand() * 1600, n = 2 + Math.floor(rand() * 4);
+    for (let k = 0; k < n; k++) {
+      const f = base * (1 + (rand() - 0.5) * 0.3);
+      T.note(t0 + k * 0.09, 0.05, f, { wave: 'sine', vol: 0.06 + rand() * 0.05, a: 0.005, d: 0.04, s: 0.2, r: 0.04, vib: 0.03 });
+    }
+  }
+  T.soften(6000);
+  T.echo(0.12, 0.2, 0.2);
+  save('assets/propio/ambiente_dia.wav', T.buf, 0.5);
+})();
+
+// --- Ambiente de noche: grillos (pulsos agudos) y ranas (graves cortos), 20 s en loop.
+(function ambienteNoche() {
+  const T = track(20), rand = rng(53);
+  for (let c = 0; c < 3; c++) {
+    const f = 4200 + c * 380, period = 0.45 + c * 0.13, off = rand();
+    for (let t = off; t < 20; t += period) for (let k = 0; k < 3; k++) T.note(t + k * 0.035, 0.018, f, { wave: 'sine', vol: 0.035, a: 0.002, d: 0.015, s: 0, r: 0.01 });
+  }
+  for (let i = 0; i < 14; i++) {
+    const t0 = rand() * 20, f = 160 + rand() * 90;
+    T.note(t0, 0.12, f, { wave: 'pulse', mix: ['sine', 0.7], vol: 0.08, a: 0.01, d: 0.1, s: 0.2, r: 0.06 });
+    T.note(t0 + 0.16, 0.1, f * 1.05, { wave: 'pulse', mix: ['sine', 0.7], vol: 0.06, a: 0.01, d: 0.08, s: 0.2, r: 0.05 });
+  }
+  T.soften(5000);
+  save('assets/propio/ambiente_noche.wav', T.buf, 0.45);
+})();

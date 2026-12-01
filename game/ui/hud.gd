@@ -25,6 +25,8 @@ const PLACE_FADE: float = 0.6
 const LINE: float = 17.0
 
 var _hp: int = 1
+var _clock: String = ""
+var _clock_night: bool = false
 var _max: int = 1
 var _trail: float = 1.0
 var _banked: int = 0
@@ -73,6 +75,16 @@ func shown_gold() -> int:
 	return _banked + _run
 
 
+## La hora de la región ("08:00"); vacía en interiores y en la mazmorra. De noche, en azul.
+func set_clock(text: String, is_night: bool) -> void:
+	_clock = text
+	_clock_night = is_night
+
+
+func clock_text() -> String:
+	return _clock
+
+
 func set_hero_name(text: String) -> void:
 	_hero_name = text
 
@@ -112,7 +124,7 @@ func place_banner_visible() -> bool:
 ## Lo que ocupa el bloque fijo en pantalla (para que nada se le encime).
 func screen_rect() -> Rect2:
 	var w: float = BAR_SIZE.x + 8 + _w("%d/%d" % [_max, _max])
-	w = maxf(w, 14 + _w(str(_banked)) + (6 + _w("+%d" % _run) if _run > 0 else 0.0))
+	w = maxf(w, 14 + _w(str(_banked)) + (6 + _w("+%d" % _run) if _run > 0 else 0.0) + (12 + _w(_clock) if _clock != "" else 0.0))
 	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2))
 
 
@@ -201,8 +213,12 @@ func _on_draw() -> void:
 	_draw.draw_texture_rect_region(COIN, Rect2(Vector2(p.x, gy - 10), Vector2(10, 10)), Rect2(0, 0, 10, 10))
 	var gold_text := str(_banked)
 	_text(Vector2(p.x + 14, gy), gold_text, GOLD)
+	var gx: float = p.x + 14 + _w(gold_text)
 	if _run > 0:
 		_text(Vector2(p.x + 20 + _w(gold_text), gy), "+%d" % _run, RUN_GOLD)
+		gx = p.x + 20 + _w(gold_text) + _w("+%d" % _run)
+	if _clock != "":
+		_text(Vector2(maxf(gx + 12, p.x + BAR_SIZE.x + 8), gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
 	# Cartel de llegada: nombre y lugar, arriba al centro, y se va solo.
 	if _place_t > 0.0 and _place != "":
 		var a: float = clampf(_place_t / PLACE_FADE, 0.0, 1.0)

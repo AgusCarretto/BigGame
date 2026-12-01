@@ -109,6 +109,11 @@ const I = {
       { id: 'marga', en: [4.4, 4.2], frente: 36 },
       { id: 'parroquiano', en: [12.4, 6.9], mira: [-1, 0], pose: 'sit' },
       { id: 'viajera', en: [14.6, 8.5], mira: [1, 0], pose: 'sit' },
+      { id: 'herrero', en: [15.4, 5.0], mira: [0, 1] },
+      { id: 'tendera', en: [9.6, 7.9], mira: [1, 0], pose: 'sit' },
+      { id: 'aldeana', en: [17.2, 8.9], mira: [-1, 0], pose: 'sit' },
+      { id: 'aldeano', en: [8.4, 10.9], mira: [0, -1], pose: 'sit' },
+      { id: 'simon', en: [5.6, 10.9], mira: [0, -1], pose: 'sit' },
     ],
   },
   casa_elias: {
@@ -132,6 +137,7 @@ const I = {
       m('macetas_int', 'arbolito', 11.8, 10.6),
       aplique(7.2), aplique(11.2),
     ],
+    npcs: [{ id: 'anciano', en: [9.2, 7.6], mira: [0, -1] }],
   },
   carpinteria: {
     tamano: [16, 10], piso: madera, pared: '#e2cfae', ambiente: '#f3dec0', polvo: 40,
@@ -167,7 +173,7 @@ const I = {
       m('herr_carpintero', 'caja', 4.4, 9.2, { hit: [56, 12] }),
       m('macetas_int', 'helecho', 1.4, 9.5),
     ],
-    npcs: [{ id: 'simon', en: [10.2, 7.9], mira: [0, -1] }],
+    npcs: [{ id: 'simon', en: [10.2, 7.9], mira: [0, -1] }, { id: 'fermin', en: [6.4, 8.2], mira: [0, 1] }],
   },
   casa_ines: {
     tamano: [14, 10], piso: madera, pared: '#efdcc6', ambiente: '#f6e3cc', polvo: 16,

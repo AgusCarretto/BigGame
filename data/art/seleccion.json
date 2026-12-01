@@ -2583,6 +2583,21 @@
 			"archivo": "assets/propio/musica_prologo.wav",
 			"pieza": "propio_musica_prologo",
 			"descripcion": "tema del prólogo, compuesto y sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/musica_aldea_noche.wav",
+			"pieza": "propio_musica_aldea_noche",
+			"descripcion": "tema de la aldea de noche (tools/arte/musica.js)"
+		},
+		{
+			"archivo": "assets/propio/ambiente_dia.wav",
+			"pieza": "propio_ambiente_dia",
+			"descripcion": "pájaros de día (tools/arte/musica.js)"
+		},
+		{
+			"archivo": "assets/propio/ambiente_noche.wav",
+			"pieza": "propio_ambiente_noche",
+			"descripcion": "grillos y ranas de noche (tools/arte/musica.js)"
 		}
 	],
 	"externos": [

@@ -568,6 +568,14 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: material ala, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_ambiente_dia**: Carretto.Inc
+  - Fuente: pájaros de día (tools/arte/musica.js)
+  - Archivos: 1
+
+- **propio_ambiente_noche**: Carretto.Inc
+  - Fuente: grillos y ranas de noche (tools/arte/musica.js)
+  - Archivos: 1
+
 - **propio_baba**: Carretto.Inc
   - Fuente: baba (quieta, salto y muerte), dibujada por tools/arte/baba.js
   - Archivos: 1
@@ -614,6 +622,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_muneco**: Carretto.Inc
   - Fuente: muñeco de práctica, dibujado por tools/arte/propio.js
+  - Archivos: 1
+
+- **propio_musica_aldea_noche**: Carretto.Inc
+  - Fuente: tema de la aldea de noche (tools/arte/musica.js)
   - Archivos: 1
 
 - **propio_musica_aldea**: Carretto.Inc

@@ -477,6 +477,7 @@ func _return_home() -> void:
 	Progress.portal_floor = maxi(Progress.portal_floor, Progress.floor_number)
 	run_hp = 0
 	_sfx("portal")
+	Clock.after_dungeon(maxi(1, Progress.floor_number))
 	_arrive_at_plaza = true
 	go_to("aldea")
 	if got > 0:
@@ -502,12 +503,21 @@ func _on_entrance() -> void:
 func _rest() -> void:
 	get_tree().paused = true
 	await toast.darken(0.35)
+	Clock.sleep()
 	player.get_health().setup(player.get_health().max_hp)
 	get_tree().paused = false
 	toast.reveal()
 	_sfx("potion")
 	toast.show_text(tr("RESTED"))
 	_save()
+
+
+## El reloj de la región corre solo afuera, en la aldea (no en las casas ni en la mazmorra, ni con el juego en pausa).
+func _process(delta: float) -> void:
+	var outside: bool = room is Village
+	if outside and not get_tree().paused and not _traveling:
+		Clock.advance(delta)
+	hud.set_clock(Clock.text(Progress.hour) if outside else "", Clock.night(Progress.hour, Clock.seals()) > 0.5)
 
 
 ## Don Elías: sus encargos (pantalla propia).

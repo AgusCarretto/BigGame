@@ -58,6 +58,13 @@ var _floor_deco: Node2D
 var _doors: Dictionary = {} # letra de la casa -> pie de la puerta
 var _t: float = 0.0
 var _fall: Sprite2D
+## La gente con sus rutinas por horario y la grilla por donde caminan.
+var townsfolk: Townsfolk
+## El día y la noche (color del ambiente, faroles, ventanas, luciérnagas, sonidos).
+var day_night: DayNight
+var _lamps: Array = []
+var _window_glows: Array[Node2D] = []
+var _grid: AStarGrid2D
 ## Partes dibujadas de las casas: [nodo, sprite]. El techo se vuelve semitransparente si tapa al jugador.
 var _roofs: Array = []
 var _images: Dictionary = {} # textura -> Image (para saber qué píxel tapa al jugador)
@@ -115,6 +122,7 @@ func _ready() -> void:
 	_spawn_villagers()
 	_build_bounds()
 	_build_ambient()
+	_setup_people.call_deferred()
 
 
 func bounds() -> Rect2:
@@ -560,6 +568,90 @@ func _build_log_bridge() -> void:
 		x += piece.size.y - 24.0
 
 
+## Arma la grilla de caminos (con las colisiones ya registradas) y pone a cada uno donde le toca a esta hora.
+func _setup_people() -> void:
+	# Si la aldea ya se reemplazó (un go_to enseguida), no hay nada que armar.
+	if not is_inside_tree():
+		return
+	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	_build_grid()
+	townsfolk = Townsfolk.new()
+	townsfolk.name = "Townsfolk"
+	add_child(townsfolk)
+	townsfolk.setup(self)
+
+
+## Si la gente ya está puesta (para los tests).
+func people_ready() -> bool:
+	return townsfolk != null
+
+
+## La grilla: una celda es sólida si algo que no se mueve ocupa su centro (casas, árboles, agua, cercas...).
+func _build_grid() -> void:
+	_grid = AStarGrid2D.new()
+	_grid.region = Rect2i(Vector2i.ZERO, _size)
+	_grid.cell_size = Vector2(_tile, _tile)
+	_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	_grid.update()
+	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+	var q := PhysicsShapeQueryParameters2D.new()
+	var r := RectangleShape2D.new()
+	r.size = Vector2(18, 10)
+	q.shape = r
+	q.collision_mask = WALL_LAYER
+	for y: int in _size.y:
+		for x: int in _size.x:
+			q.transform = Transform2D(0.0, Vector2((x + 0.5) * _tile, (y + 0.5) * _tile + 6.0))
+			var solid: bool = space.intersect_shape(q, 4).any(func(h: Dictionary) -> bool: return h["collider"] is StaticBody2D)
+			_grid.set_point_solid(Vector2i(x, y), solid)
+
+
+func walkable(p: Vector2) -> bool:
+	var c := Vector2i((p / _tile).floor())
+	return _grid != null and _grid.is_in_boundsv(c) and not _grid.is_point_solid(c)
+
+
+## Camino a pie de un punto a otro (los pies), esquivando lo sólido. Vacío si no hay camino.
+func path(from: Vector2, to: Vector2) -> PackedVector2Array:
+	var a: Vector2i = _free_cell(Vector2i((from / _tile).floor()))
+	var b: Vector2i = _free_cell(Vector2i((to / _tile).floor()))
+	var cells: Array[Vector2i] = _grid.get_id_path(a, b)
+	var out := PackedVector2Array()
+	for c: Vector2i in cells.slice(1):
+		out.append(Vector2((c.x + 0.5) * _tile, (c.y + 0.5) * _tile + 10.0))
+	if not cells.is_empty():
+		out.append(to)
+	return out
+
+
+## La celda libre más cercana (las puertas y algunos puntos caen pegados a una pared).
+func _free_cell(c: Vector2i) -> Vector2i:
+	if _grid.is_in_boundsv(c) and not _grid.is_point_solid(c):
+		return c
+	for r: int in range(1, 4):
+		for dy: int in range(-r, r + 1):
+			for dx: int in range(-r, r + 1):
+				var n: Vector2i = c + Vector2i(dx, dy)
+				if _grid.is_in_boundsv(n) and not _grid.is_point_solid(n):
+					return n
+	return c
+
+
+## Frente a la puerta de un lugar: un interior (por su uso en la receta) o "puerta:<letra>".
+func place_door(place: String) -> Vector2:
+	if place.begins_with("puerta:"):
+		return door_front(place.get_slice(":", 1))
+	for letter: String in recipe["casas"]:
+		if str((recipe["casas"][letter] as Dictionary).get("uso", "")) == place:
+			return door_front(letter)
+	return _spawn
+
+
 ## Dónde aparece el jugador al volver de la mazmorra: la plaza, frente a la fuente.
 func plaza_spawn() -> Vector2:
 	return _plaza if _plaza != Vector2.ZERO else _spawn
@@ -683,6 +775,7 @@ func _add_lamp_light(parent: Node2D, offset: Vector2) -> PointLight2D:
 	light.texture_scale = float(cfg["escala"])
 	light.position = offset
 	parent.add_child(light)
+	_lamps.append([light, light.energy])
 	return light
 
 
@@ -799,6 +892,14 @@ func _house(door: Vector2i, letter: String) -> void:
 		node.add_child(s)
 		add_child(node)
 		_roofs.append([node, s])
+		var glow := DayNight.WindowGlow.new()
+		for wr: Array in m.get("ventanas", []):
+			var wx: float = w - float(wr[0]) - float(wr[2]) if flip else float(wr[0])
+			if wx + float(wr[2]) / 2.0 >= x0 and wx + float(wr[2]) / 2.0 < x0 + (float(part[1]) - float(part[0])):
+				glow.rects.append(Rect2(wx - x0, float(wr[1]) - base_y, float(wr[2]), float(wr[3])))
+		if not glow.rects.is_empty():
+			node.add_child(glow)
+			_window_glows.append(glow)
 	var body := StaticBody2D.new()
 	body.name = "House" + letter
 	body.collision_layer = WALL_LAYER
@@ -1004,6 +1105,7 @@ func _lamp(base: Vector2) -> void:
 	light.texture_scale = float(cfg["escala"])
 	light.position = Vector2(0, -70)
 	body.add_child(light)
+	_lamps.append([light, light.energy])
 
 
 func _anvil(base: Vector2) -> void:
@@ -1144,6 +1246,11 @@ func _build_ambient() -> void:
 	var ambient := CanvasModulate.new()
 	ambient.color = Color(recipe["luz"]["ambiente"])
 	add_child(ambient)
+	day_night = DayNight.new()
+	day_night.name = "DayNight"
+	day_night.ambient = ambient
+	day_night.lamps = _lamps
+	day_night.windows = _window_glows
 	var shadows := Node2D.new()
 	shadows.name = "BuildingShadows"
 	shadows.z_index = -18
@@ -1174,3 +1281,5 @@ func _build_ambient() -> void:
 	ramp.colors = PackedColorArray([Color(base, 0.0), Color(base, float(cfg["alfa"])), Color(base, float(cfg["alfa"])), Color(base, 0.0)])
 	p.color_ramp = ramp
 	add_child(p)
+	day_night.pollen = p
+	add_child(day_night)
