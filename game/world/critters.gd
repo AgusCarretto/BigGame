@@ -166,10 +166,7 @@ class Hen extends Node2D:
 		var pl: Vector2 = critters.player_pos()
 		var scare: float = float(critters.cfg["susto_gallina"])
 		if pl != Vector2.INF and me.distance_to(pl) < scare and state != "corre":
-			state = "corre"
-			var away: Vector2 = (me - pl).normalized() if me != pl else Vector2.RIGHT
-			_target = me + away * scare * 1.4
-			_target = _target.clamp(area.position - Vector2(48, 48), area.end + Vector2(48, 48))
+			_flee(me, pl, scare)
 		match state:
 			"quieta":
 				Critters.show_frame(_s, ROW, 1 if fmod(_anim, 3.0) > 2.6 else 0)
@@ -184,13 +181,28 @@ class Hen extends Node2D:
 			"camina", "corre":
 				var speed: float = 70.0 if state == "corre" else 22.0
 				var step: Vector2 = (_target - me).limit_length(speed * delta)
-				if step.length() < 0.5 or not critters.village.walkable(me + step * 4.0):
+				var blocked: bool = not critters.village.walkable(me + step.normalized() * 6.0)
+				if blocked and state == "corre" and pl != Vector2.INF and _flee(me, pl, scare):
+					return
+				# Llegó si está cerca del destino (no si el paso del cuadro es chico: a 120 Hz siempre lo es).
+				if me.distance_to(_target) < 1.5 or blocked:
 					state = "quieta"
 					_t = _rng.randf_range(0.6, 1.5)
 				else:
 					position += step
 					_s.flip_h = step.x < 0.0
 					Critters.show_frame(_s, ROW, 2 + (int(_anim * (14.0 if state == "corre" else 7.0)) % 2))
+
+	## Huye del jugador: derecho para el otro lado o, si ahí hay algo, en diagonal o de costado. Arrinconada, se queda.
+	func _flee(me: Vector2, pl: Vector2, scare: float) -> bool:
+		var away: Vector2 = (me - pl).normalized() if me != pl else Vector2.RIGHT
+		for deg: float in [0.0, 45.0, -45.0, 90.0, -90.0, 135.0, -135.0]:
+			var dir: Vector2 = away.rotated(deg_to_rad(deg))
+			if critters.village.walkable(me + dir * 10.0) and critters.village.walkable(me + dir * 24.0):
+				state = "corre"
+				_target = me + dir * scare * 1.4
+				return true
+		return false
 
 	func _choose() -> void:
 		var r: float = _rng.randf()

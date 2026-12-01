@@ -163,12 +163,18 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - **Hito 3, aldea grande:** `game/world/village.gd` arma la aldea de 48×34 desde `data/rooms/aldea.txt` y `recetas/aldea.json` (leyenda, modelos de casa con puerta, huellas y partes para el orden por profundidad, aldeanos con rutina). Aldeanos: `Villager` (caminar, sentarse, charlar; frases en `data/npcs.json`), `SpeechBubble`. El importador mide el aire al pie de cada recorte (`pie`) y limpia la fuente (`limpiar`). `tests/village_test.gd`.
   - **Hito 4, interiores:** `Interior` (`game/world/interior.gd`) arma la casa, la tienda y la herrería desde `data/rooms/interiores.json` (muebles, luces, NPCs, cama). Lugares `casa`, `tienda`, `herreria` en `salas.json`. `Main.travel(id)` cambia de lugar con fundido; al salir, el jugador queda frente a la puerta (`Village.door_front`); la vida se conserva entre la aldea y las casas.
   - **Hito 5, pantallas:** `UiKit` (piezas comunes), `ShopPanel` (Comprar/Vender con confirmación; Rosa compra los materiales), `SmithPanel` (antes y después, ✓/✗, Mejorar), `ElderPanel` (encargos; los de traer se llevan los materiales: `Progress.claim_milestone`), `InventoryPanel` (pantalla de personaje con grilla y pestaña de puntos). `tests/screens_test.gd`.
-- **Región (v0.4.5 a v0.5.1):** hitos 0 a 3 hechos; decisiones en `docs/decisiones-region.md`.
+- **Región (v0.4.5 a v0.5.2):** hitos 0 a 4 hechos; decisiones en `docs/decisiones-region.md`.
   - Región de 128×96 (`region.txt`), edificios con identidad y nueve interiores (`tools/mapas/interiores.js` genera `interiores.json`).
   - Reloj y día y noche (`Clock`, `DayNight`, `data/dia.json`) y rutinas de los 12 NPCs (`Townsfolk`, `data/rutinas.json`).
   - **Horario de atención** (`Hours`, `data/horarios.json`): Rosa atiende la tienda de 8 a 19 y Bruno la herrería de 8 a 18. Fuera de horario, cerrado y con una tablita del horario en la puerta. Rosa vende solo pociones en la posada. `tests/hours_test.gd`.
   - **Interiores:** nada de pie usa `z` (rompe el orden por profundidad). Lo que va sobre otro mueble usa `alzado`; `interiors_test` lo controla.
-  - **Sigue:** hito 4, la "vida" de la región.
+  - **Vida (hito 4, `data/vida.json`):**
+    - flora con letras propias en `region.js` (sorteo aparte para no mover el mapa);
+    - `Wind`: shaders que mecen plantas y cruzan el pasto, y hojas que caen;
+    - `WaterLife`: brillo, onditas, peces y cascada;
+    - `Critters`: gallinas, patos y mariposas, con arte de `tools/arte/animales.js`.
+    - `tests/life_test.gd`.
+  - **Movimiento por cuadro:** la llegada se mide por la distancia al destino, nunca por el largo del paso del cuadro (a 120 Hz el paso es diminuto).
 
 ## Pendiente de decidir
 

@@ -85,7 +85,8 @@ func _initialize() -> void:
 	_check(pieces.has("w_w") and pieces.has("w_e") and pieces.has("w_nw"), "orillas a los costados y esquinas (no solo arriba y abajo)")
 
 	_section("rinde en el celu")
-	var shadows: Array[Node] = v.find_children("*", "GroundShadow", true, false)
+	# Las de los animales (hito 4) sí se mueven con ellos.
+	var shadows: Array[Node] = v.find_children("*", "GroundShadow", true, false).filter(func(s: Node) -> bool: return not v.critters.is_ancestor_of(s))
 	var idle: int = shadows.filter(func(s: Node) -> bool: return not s.is_processing()).size()
 	_check(idle == shadows.size(), "las %d sombras de cosas quietas no procesan nada (%d)" % [shadows.size(), idle])
 	var nodes: int = _count(v)

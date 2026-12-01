@@ -241,3 +241,40 @@ Decisiones que tomé sin consultarte en la etapa de la región. Cada hito suma l
 - Rosa vende todo solo en su tienda; en la posada (de 19 a 23) vende **solo pociones** (la tienda sin la pestaña Vender). Bruno mejora solo en la herrería. En otro lado, los dos dicen su horario.
 - **Rutinas:** Rosa pasea de 6 a 7:30, atiende hasta las 19, va a la posada y a las 23 vuelve a dormir a la tienda (ya no junta hierbas a la tarde). Bruno martilla en el alero de 6 a 7:30, trabaja adentro hasta las 18, se sienta en el banco de la plaza hasta las 19 y después va a la posada (ya no almuerza en la plaza).
 - **Nadie en dos lugares:** `hours_test` revisa, cada cuarto de hora, que ningún NPC aparezca a la vez afuera y en un interior, ni en dos interiores. No encontré a Rosa duplicada en los datos. Lo más probable es que fuera la transición: el interior la muestra en cuanto le toca estar ahí, aunque afuera todavía esté caminando hacia la puerta.
+
+## Hito 4: la vida de la región (v0.5.2)
+
+Capturas en `docs/capturas-v05/hito4_*.png` (prado, bosque, lago, cascada, gallinas, horario de noche y el mapa entero).
+
+**Flora** (`tools/mapas/region.js`, letras nuevas, arte de LPC Revised OGA-BY):
+- Letras: `v` flores silvestres, `i` pasto alto, `y` hongos y `p` piedritas, que no chocan; `r` roca, `l` tronco caído, `u` tocón y `e` árbol seco, que chocan.
+- **Sorteo propio:** la flora usa un sorteo aparte (y en el juego, uno por celda), así el resto del mapa sale idéntico. Solo cambiaron celdas de pasto.
+- **Prado del sureste:** manchones de flores silvestres (cada celda de un color casi siempre, para que se lea como manchón), matas de pasto alto, cuatro bosquecitos con hongos a su sombra, rocas, troncos caídos, tocones y un árbol seco. Antes estaba vacío, ahora tiene unas 290 cosas.
+- **Bordes:** hongos al pie de los árboles, pasto alto en las orillas del lago y del arroyo y en el borde del mapa, y troncos y tocones en el bosque. Los claros quedaron sin tocar porque son para lo que viene.
+- **Tronco caído:** es el tronco suelto de la hoja de árboles, girado exacto 90°, así sigue nítido.
+
+**Viento** (`Wind`, `wind_sway.gdshader`, `wind_grass.gdshader`):
+- **Qué se mece:** árboles, arbustos, juncos, cultivos, pasto alto y el árbol seco. La base queda quieta y la punta se corre hasta 1,2 px, con ráfagas que cruzan el mapa de este a oeste y una fase por planta.
+- **Rendimiento:** hay un material por alto de dibujo, así los árboles se siguen dibujando juntos.
+- **Pasto:** lo cruza una franja apenas más clara, calculada por píxel del juego.
+- **Hojas:** caen solo si hay 4 árboles o más cerca de la cámara, así que en la plaza no caen.
+
+**Agua** (`WaterLife`, `water_shine.gdshader`):
+- **Brillo:** destellos de un píxel con una crucecita tenue, pocos y titilando, y manchones de luz que pasan. Solo sobre los píxeles azules, así la orilla de pasto no brilla.
+- **Onditas:** anillos achatados dibujados de a píxel, solo en el agua honda (la celda y sus 8 vecinas son agua) y cerca de la cámara.
+- **Peces:** cada 5 a 11 s salta un pez en el lago, con arco, gotas y una onda al entrar y otra al salir.
+- **Cascada:** gotas que saltan, bruma y espuma continua en el pozón.
+
+**Animales** (`Critters`, arte propio de `tools/arte/animales.js`, cuadros de 16×16):
+- **Gallinas:** cuatro al oeste de la huerta del granjero y tres al norte de la casa G. Caminan, picotean y se quedan quietas. Si el jugador se acerca a menos de 40 px corren para el otro lado (si ahí hay algo, en diagonal o de costado). De noche están adentro.
+- **Patos:** tres en el lago. Nadan despacio con onditas detrás, se mecen y a veces meten la cabeza. Nunca salen del agua honda.
+- **Mariposas:** seis de colores, de día y sobre las flores que se ven. De noche quedan las luciérnagas.
+- Los animales nacen cuando la región ya armó su grilla de caminar.
+
+**Bug encontrado por el test:** las gallinas tomaban como "llegué" que el paso de un cuadro fuera menor a 0,5 px. A 120 Hz eso pasa siempre y no caminaban nunca. Ahora la llegada se mide por la distancia al destino.
+
+**Valores:** todo en `data/vida.json` (viento, agua y animales).
+
+**Tests:** `life_test` (viento, agua y animales) y `region_test` (cantidad de flora y prado del sureste lleno). Las sombras de los animales se mueven, así que quedan fuera del control de "lo quieto no procesa".
+
+**Para probar en el celu:** los FPS con el viento en el bosque (1.134 árboles con shader) y si los destellos del agua y la franja del pasto se ven bien o hay que bajarlos (en `vida.json`).

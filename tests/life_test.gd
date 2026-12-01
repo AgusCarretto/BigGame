@@ -77,9 +77,14 @@ func _initialize() -> void:
 	fake.add_to_group(&"player")
 	v.add_child(fake)
 	fake.global_position = hen.global_position + Vector2(12, 0)
-	var before: float = hen.global_position.distance_to(fake.global_position)
-	await _real(0.8)
-	_check(hen.state == "corre" or hen.global_position.distance_to(fake.global_position) > before + 8.0, "la gallina se escapa del jugador")
+	var ran: bool = false
+	var end_run: int = Time.get_ticks_msec() + 800
+	while Time.get_ticks_msec() < end_run and not ran:
+		await process_frame
+		ran = hen.state == "corre"
+	_check(ran, "la gallina se escapa del jugador")
+	await _real(0.5)
+	_check(hen.global_position.distance_to(fake.global_position) > 30.0, "y se aleja de verdad (%.0f px), a cualquier cantidad de cuadros por segundo" % hen.global_position.distance_to(fake.global_position))
 	fake.queue_free()
 	# Mariposas: de día sobre las flores que se ven; de noche no hay.
 	cam.global_position = Vector2(110, 76) * 32.0
