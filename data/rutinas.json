@@ -1,0 +1,75 @@
+{
+	"_comentario": "Rutinas de los 12 NPCs (docs/diseno/mundo.md, sección 4). Cada tramo empieza a la hora 'desde' y dura hasta el siguiente (el último sigue hasta el primero del día siguiente). 'lugar': 'aldea' (afuera, en 'punto', en tiles de la región), el id de un interior (data/rooms/salas.json) o 'puerta:<letra>' (una casa sin interior: entra y desaparece). 'hace': quieto, sentado, trabajar (golpe de herramienta), pasear (camina cerca de su punto). 'mira': hacia dónde mira cuando está quieto. Los ids son los de data/npcs.json.",
+	"anciano": [
+		{"desde": 6, "lugar": "casa_elias"},
+		{"desde": 12, "lugar": "aldea", "punto": [61, 52], "hace": "quieto", "mira": [0, 1]},
+		{"desde": 16, "lugar": "aldea", "punto": [116, 37], "hace": "quieto", "mira": [0, -1]},
+		{"desde": 17, "lugar": "aldea", "punto": [61, 52], "hace": "pasear"},
+		{"desde": 20, "lugar": "aldea", "punto": [118, 53], "hace": "quieto", "mira": [0, -1]},
+		{"desde": 23, "lugar": "casa_elias"}
+	],
+	"simon": [
+		{"desde": 6, "lugar": "aldea", "punto": [20, 46], "hace": "quieto", "mira": [-1, 0]},
+		{"desde": 12, "lugar": "posada"},
+		{"desde": 17, "lugar": "aldea", "punto": [36, 18], "hace": "trabajar", "mira": [1, 0]},
+		{"desde": 19, "lugar": "casa_simon"}
+	],
+	"tendera": [
+		{"desde": 6, "lugar": "aldea", "punto": [71, 45], "hace": "pasear"},
+		{"desde": 9, "lugar": "tienda"},
+		{"desde": 17, "lugar": "aldea", "punto": [57, 35], "hace": "quieto", "mira": [0, -1]},
+		{"desde": 19, "lugar": "posada"},
+		{"desde": 23, "lugar": "tienda"}
+	],
+	"herrero": [
+		{"desde": 6, "lugar": "aldea", "punto": [54.6, 44.1], "hace": "trabajar", "mira": [1, 0]},
+		{"desde": 12, "lugar": "aldea", "punto": [59, 52], "hace": "sentado", "mira": [0, 1]},
+		{"desde": 13, "lugar": "herreria"},
+		{"desde": 17, "lugar": "aldea", "punto": [54.6, 44.1], "hace": "trabajar", "mira": [1, 0]},
+		{"desde": 19, "lugar": "posada"},
+		{"desde": 23, "lugar": "herreria"}
+	],
+	"granjero": [
+		{"desde": 6, "lugar": "aldea", "punto": [48, 50], "hace": "pasear"},
+		{"desde": 19, "lugar": "puerta:C"}
+	],
+	"mozo": [
+		{"desde": 7, "lugar": "aldea", "punto": [66, 48], "hace": "pasear"},
+		{"desde": 12, "lugar": "aldea", "punto": [24, 47], "hace": "quieto", "mira": [-1, 0]},
+		{"desde": 16, "lugar": "aldea", "punto": [64, 54], "hace": "pasear"},
+		{"desde": 20, "lugar": "puerta:C"}
+	],
+	"vecina": [
+		{"desde": 6, "lugar": "aldea", "punto": [52, 54], "hace": "quieto", "mira": [0, -1]},
+		{"desde": 12, "lugar": "aldea", "punto": [82, 53], "hace": "sentado", "mira": [0, 1]},
+		{"desde": 19, "lugar": "casa_ines"}
+	],
+	"aldeana": [
+		{"desde": 6, "lugar": "aldea", "punto": [70, 55], "hace": "trabajar", "mira": [0, 1]},
+		{"desde": 12, "lugar": "aldea", "punto": [85, 45], "hace": "quieto", "mira": [0, -1]},
+		{"desde": 19, "lugar": "posada"},
+		{"desde": 23, "lugar": "puerta:C"}
+	],
+	"aldeano": [
+		{"desde": 6, "lugar": "aldea", "punto": [14, 26], "hace": "trabajar", "mira": [1, 0]},
+		{"desde": 12, "lugar": "aldea", "punto": [75, 45], "hace": "pasear"},
+		{"desde": 19, "lugar": "posada"}
+	],
+	"ramiro": [
+		{"desde": 5, "lugar": "aldea", "punto": [19, 46], "hace": "quieto", "mira": [-1, 0]},
+		{"desde": 12, "lugar": "aldea", "punto": [27, 43], "hace": "trabajar", "mira": [0, 1]},
+		{"desde": 19, "lugar": "aldea", "punto": [22, 47], "hace": "quieto", "mira": [0, 1]},
+		{"desde": 1, "lugar": "cabana"}
+	],
+	"fermin": [
+		{"desde": 6, "lugar": "carpinteria"},
+		{"desde": 12, "lugar": "aldea", "punto": [31, 46], "hace": "trabajar", "mira": [-1, 0]},
+		{"desde": 18, "lugar": "carpinteria"},
+		{"desde": 20, "lugar": "casa_simon"}
+	],
+	"marga": [
+		{"desde": 6, "lugar": "aldea", "punto": [93, 46], "hace": "pasear"},
+		{"desde": 12, "lugar": "aldea", "punto": [96, 47], "hace": "quieto", "mira": [0, 1]},
+		{"desde": 18, "lugar": "posada"}
+	]
+}

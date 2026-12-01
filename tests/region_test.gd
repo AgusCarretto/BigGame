@@ -24,7 +24,7 @@ func _initialize() -> void:
 		for x: int in range(1, village[0].length() - 1):
 			var want: String = village[y][x]
 			var got: String = rows[at.y + y][at.x + x]
-			if want != "D" and got != want and not (got == "-" and want in [".", ","]):
+			if want != "D" and want != "V" and got != want and not (got == "-" and want in [".", ","]):
 				changed.append("%s→%s en %s" % [want, got, Vector2i(x, y)])
 	_check_eq(changed, [] as Array[String], "la aldea queda igual adentro de la región, salvo los caminos que entran (fuente incluida)")
 

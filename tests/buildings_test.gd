@@ -15,16 +15,26 @@ func _initialize() -> void:
 	p.get_health().setup(100000)
 
 	_section("edificios")
-	for n: String in ["Shed", "AnvilSparks", "SmithAtForge", "Steam", "FlaskShelf", "BigLantern", "Tower", "Dock", "DockLamp", "Boat", "Clothesline"]:
+	for n: String in ["Shed", "AnvilSparks", "Steam", "FlaskShelf", "BigLantern", "Tower", "Dock", "DockLamp", "Boat", "Clothesline"]:
 		_check(v.find_child(n, true, false) != null, n)
 	_check_eq(v.find_children("HangingSign*", "", true, false).size(), 2, "dos carteles colgantes (herrería y tienda)")
 	for key: String in ["SIGN_INN", "SIGN_CARPENTER", "SIGN_FISHER", "SIGN_ELDER_HOME"]:
 		_check(v.find_child("Sign_" + key, true, false) != null, "cartel %s" % key)
 
 	_section("martillazos")
+	Progress.hour = 9.0
+	main.go_to("aldea")
+	await _real(0.3)
+	while not (main.room as Village).people_ready():
+		await process_frame
+	await _real(0.7)
+	v = main.room
+	p = main.player
+	p.get_health().setup(100000)
 	var sparks: Props.Sparks = v.find_child("AnvilSparks", true, false)
-	var smith: StaticBody2D = v.find_child("SmithAtForge", true, false)
-	var vis: CharacterVisual = smith.get_child(0)
+	var bruno: Villager = v.townsfolk.person("herrero")
+	_check(bruno != null and sparks.active, "a la mañana Bruno trabaja en el yunque y saltan chispas")
+	var vis: CharacterVisual = bruno.get_visual()
 	sparks.strike()
 	await process_frame
 	_check_eq(vis.anim, "slash", "cada chispazo es un martillazo de Bruno")

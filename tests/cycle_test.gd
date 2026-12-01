@@ -70,6 +70,8 @@ func _initialize() -> void:
 	_section("tienda")
 	var potions: int = Progress.potions
 	var banked: int = Progress.banked
+	# Volver de 5 pisos lleva el reloj a la tarde-noche; Rosa atiende la tienda de 9 a 17 (data/rutinas.json).
+	Progress.hour = 10.0
 	await _enter(main.room.get_node("ShopDoor"), "tienda")
 	var rosa: Interactable = main.room.find_child("Talk_tendera", true, false)
 	await _walk_to(rosa.global_position + Vector2(0, 12))
@@ -103,6 +105,12 @@ func _initialize() -> void:
 		mats += Progress.mat_count(id)
 	_check(mats > 0, "los materiales de la bajada quedaron guardados (%d)" % mats)
 	_check(not Progress.pending_milestones().is_empty(), "hay hazañas para cobrar")
+	# Don Elías está en la plaza de 12 a 16 (data/rutinas.json).
+	Progress.hour = 13.0
+	main.go_to("aldea")
+	await _real(0.3)
+	while not (main.room as Village).people_ready():
+		await process_frame
 	var before: int = Progress.banked
 	await _use(main.room.find_child("Talk_anciano", true, false))
 	_check(main.dialog.is_open(), "el anciano saluda")
@@ -115,6 +123,8 @@ func _initialize() -> void:
 	main.elder.close()
 
 	_section("herrero")
+	# Bruno trabaja adentro, en la fragua, de 13 a 17 (data/rutinas.json).
+	Progress.hour = 14.0
 	await _enter(main.room.get_node("SmithDoor"), "herreria")
 	await _use(main.room.find_child("Talk_herrero", true, false))
 	_check(main.dialog.is_open(), "el herrero saluda")

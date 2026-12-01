@@ -10,8 +10,10 @@ func _initialize() -> void:
 	root.add_child(main)
 	await _real(0.4)
 
-	for case: Array in [["HomeDoor", "casa", "Bed"], ["ShopDoor", "tienda", "Talk_tendera"], ["SmithDoor", "herreria", "Talk_herrero"]]:
+	# Rosa está en la tienda de 9 a 17; Bruno, en la fragua de adentro de 13 a 17 (a la mañana trabaja afuera, en el alero).
+	for case: Array in [["HomeDoor", "casa", "Bed", 10.0], ["ShopDoor", "tienda", "Talk_tendera", 10.0], ["SmithDoor", "herreria", "Talk_herrero", 14.0]]:
 		_section(case[1])
+		Progress.hour = case[3]
 		var door: Interactable = main.room.get_node(case[0])
 		var outside: Vector2 = door.global_position
 		await _use(main, door)

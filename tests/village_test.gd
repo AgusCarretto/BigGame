@@ -99,27 +99,30 @@ func _initialize() -> void:
 				below += 1
 	_check_eq(below, 0, "no quedan salpicaduras celestes alrededor de la pileta")
 
-	_section("aldeanos")
-	_check_eq(v.villagers.size(), 5, "cinco aldeanos")
-	var walkers: Array = v.villagers.filter(func(x: Villager) -> bool: return x.routine == "caminar")
+	_section("gente con horario (a las 13)")
+	Progress.hour = 13.0
+	main.go_to("aldea")
+	await _real(0.3)
+	while not (main.room as Village).people_ready():
+		await process_frame
+	v = main.room
+	_check_eq(v.townsfolk.people.size(), 9, "nueve afuera (Simón, Rosa y Bruno están adentro)")
+	var walkers: Array = v.villagers.filter(func(x: Villager) -> bool: return x.activity == "pasear")
 	var start: Array = walkers.map(func(x: Villager) -> Vector2: return x.global_position)
-	_put(p, Vector2(32, 32))
+	_put(main.player, Vector2(32, 32))
 	await _real(4.0)
 	var moved: int = 0
 	for i: int in walkers.size():
 		if (walkers[i] as Villager).global_position.distance_to(start[i]) > 8.0:
 			moved += 1
-	_check_eq(moved, walkers.size(), "los que caminan se mueven por su recorrido")
-	var sitter: Villager = v.villagers.filter(func(x: Villager) -> bool: return x.routine == "sentarse")[0]
-	_check(sitter.is_sitting(), "la vecina está sentada en el banco")
-	var chat: Array = v.villagers.filter(func(x: Villager) -> bool: return x.routine == "charlar")
-	_check(chat.size() == 2 and (chat[0] as Villager).partner == chat[1], "dos charlan entre ellos")
-	_check((chat[0] as Villager).get_visual().facing != (chat[1] as Villager).get_visual().facing, "mirándose")
-	(chat[0] as Villager).say_something()
+	_check(walkers.size() >= 2 and moved == walkers.size(), "los que pasean se mueven (%d de %d)" % [moved, walkers.size()])
+	var ines: Villager = v.townsfolk.person("vecina")
+	_check(ines != null and ines.is_sitting(), "Doña Inés teje sentada en su porche")
+	ines.say_something()
 	await _real(0.3)
-	_check((chat[0] as Villager).bubble().is_showing() and (chat[0] as Villager).bubble().text() != "", "dicen frases en un globo")
-	var talk: Interactable = sitter.find_child("Talk_vecina", true, false)
-	_put(p, sitter.global_position + Vector2(0, 26))
+	_check(ines.bubble().is_showing() and ines.bubble().text() != "", "dice frases en un globo")
+	var talk: Interactable = ines.find_child("Talk_vecina", true, false)
+	_put(main.player, ines.global_position + Vector2(0, 26))
 	await _real(0.3)
 	talk.interact()
 	_check(main.dialog.is_open(), "hablar con un aldeano abre el diálogo")

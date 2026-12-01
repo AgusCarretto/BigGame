@@ -7,7 +7,14 @@ extends "res://tests/test_base.gd"
 func _initialize() -> void:
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
+	await _real(0.2)
+	# A las 13 Don Elías está en la plaza y Doña Inés teje en su porche (data/rutinas.json).
+	Progress.hour = 13.0
+	main.go_to("aldea")
 	await _real(0.3)
+	while not (main.room as Village).people_ready():
+		await process_frame
+	await _real(0.1)
 	var p: Player = main.player
 	var rosa: Interactable = main.room.find_child("Talk_anciano", true, false)
 	var bruno: Interactable = main.room.find_child("Talk_vecina", true, false)

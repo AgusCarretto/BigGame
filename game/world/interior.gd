@@ -42,8 +42,11 @@ func _ready() -> void:
 	_build_walls()
 	for m: Dictionary in cfg.get("muebles", []):
 		_furniture(m)
+	# Quien tiene rutina (data/rutinas.json) está acá solo a las horas que le toca.
 	for n: Dictionary in cfg.get("npcs", []):
-		_npc(n)
+		var who: String = n["id"]
+		if not Townsfolk.has_routine(who) or Townsfolk.where(who, Progress.hour) == place:
+			_npc(n)
 	for u: Dictionary in cfg.get("usar", []):
 		var it := Interactable.new()
 		it.name = "Bed"

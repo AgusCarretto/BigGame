@@ -66,26 +66,21 @@ func _initialize() -> void:
 		if top >= -40.0:
 			_check(feet <= top + TOP_FACE, "%s: frenado desde atrás, los pies quedan en %.0f (el dibujo empieza en %.0f)" % [key, feet, top])
 
-	_section("los aldeanos caminan sin atravesar nada")
-	var exclude: Array[RID] = []
-	for vi: Villager in v.villagers:
-		exclude.append(vi.get_rid())
-	var circle := CircleShape2D.new()
-	circle.radius = 7.0
-	for vi: Villager in v.villagers:
-		if vi.routine != "caminar":
-			continue
-		for i: int in vi.points.size():
-			var a: Vector2 = vi.points[i]
-			var b: Vector2 = vi.points[(i + 1) % vi.points.size()]
-			var q := PhysicsShapeQueryParameters2D.new()
-			q.shape = circle
-			q.transform = Transform2D(0.0, a + Vector2(0, -3))
-			q.motion = b - a
-			q.collision_mask = 1
-			q.exclude = exclude
-			var hit: PackedFloat32Array = v.get_world_2d().direct_space_state.cast_motion(q)
-			_check(hit[0] >= 1.0, "%s: el tramo %s → %s está libre (llega al %.0f%%)" % [vi.id, a, b, hit[0] * 100.0])
+	_section("la gente llega a cada punto de su rutina")
+	while not v.people_ready():
+		await process_frame
+	var plaza: Vector2 = v.plaza_spawn()
+	for id: String in Townsfolk.data():
+		for e: Dictionary in Townsfolk.data()[id]:
+			var target: Vector2
+			if e.has("punto"):
+				target = v.townsfolk.spot(e)
+				_check(v.walkable(target), "%s a las %s: su punto %s está libre" % [id, e["desde"], e["punto"]])
+			else:
+				target = v.place_door(str(e["lugar"]))
+				_check(target != v.player_spawn() or str(e["lugar"]) == "casa", "%s: %s tiene puerta en la región" % [id, e["lugar"]])
+			var route: PackedVector2Array = v.path(plaza, target)
+			_check(not route.is_empty() and route[route.size() - 1].distance_to(target) < 1.0, "%s a las %s: se llega caminando desde la plaza" % [id, e["desde"]])
 
 	_section("agua al costado del puente")
 	var bridge: Node2D = v.get_node("Bridge")

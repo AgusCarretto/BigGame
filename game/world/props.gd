@@ -12,6 +12,8 @@ class Sparks extends Node2D:
 	signal hit
 	var every: float = 0.9
 	var sound: AudioStream
+	## Solo pega si Bruno está trabajando en el yunque (lo decide Townsfolk).
+	var active: bool = true
 	var _t: float = 0.0
 	var _p: CPUParticles2D
 	var _audio: AudioStreamPlayer2D
@@ -46,6 +48,8 @@ class Sparks extends Node2D:
 		add_child(_audio)
 
 	func _process(delta: float) -> void:
+		if not active:
+			return
 		_t += delta
 		if _t >= every:
 			_t -= every

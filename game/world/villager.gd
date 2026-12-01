@@ -1,21 +1,25 @@
 class_name Villager
 extends CharacterBody2D
-## Un aldeano con una rutina simple (data/rooms/recetas/aldea.json → aldeanos, nombres y frases en data/npcs.json):
-## - "caminar": va de un punto al siguiente (en loop), se queda un rato en cada uno mirando a un lado;
-## - "sentarse": sentado en un banco, mirando hacia abajo;
-## - "charlar": parado frente a su compañero; se turnan para decir frases.
-## Cuando el jugador anda cerca, de vez en cuando dice una frase de ambientación (globo sobre la cabeza). Se habla
-## con él con el botón de acción (Interactable): el cuadro de diálogo muestra su nombre y una de sus frases.
-## Choca con el jugador (si lo tiene adelante, espera) y se ordena por profundidad como todo lo demás.
+## Un aldeano. Dos formas de moverse:
+## - "guiado" (las rutinas por horario, Townsfolk): sigue un camino hasta su punto y ahí hace lo suyo: quieto,
+##   sentado, trabajar (golpe de herramienta cada tanto) o pasear (camina entre puntos cercanos);
+## - las rutinas simples de antes ("caminar", "sentarse", "charlar"), que siguen sirviendo para los tests.
+## Cuando el jugador anda cerca, de vez en cuando dice una frase (globo). Se habla con él con el botón de acción.
+## Choca con el jugador (si lo tiene adelante, espera); los guiados no chocan con las cosas, porque su camino ya las
+## esquiva, ni entre ellos (así nunca se traban dos en una puerta).
 
 signal talk_requested(id: String)
+## Llegó al final de su camino.
+signal arrived
 
 const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
-const SPEED: float = 30.0
+const SPEED: float = 32.0
 ## Distancia del jugador a la que empieza a decir frases sueltas (px) y cada cuánto, como mínimo (s).
 const CHATTY_RADIUS: float = 120.0
 const SAY_EVERY: Vector2 = Vector2(7.0, 12.0)
+## Cada cuánto da un golpe cuando trabaja (s). 0 = solo cuando se lo piden (Bruno sigue a las chispas del yunque).
+const WORK_EVERY: float = 1.2
 
 var id: String = ""
 var character: String = ""
@@ -26,19 +30,24 @@ var pause: float = 2.5
 var look: Vector2 = Vector2.DOWN
 var phrases: Array = []
 var partner: Villager
+## Lo que hace al llegar (guiado): quieto, sentado, trabajar, pasear.
+var activity: String = "quieto"
+var work_every: float = WORK_EVERY
 
+var _path: PackedVector2Array = PackedVector2Array()
 var _visual: CharacterVisual
 var _bubble: SpeechBubble
 var _talk: Interactable
 var _target: int = 0
 var _wait: float = 0.0
 var _say_t: float = 0.0
+var _work_t: float = 0.0
 var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	collision_layer = WALL_LAYER
-	collision_mask = WALL_LAYER | PLAYER_LAYER
+	collision_mask = PLAYER_LAYER if routine == "guiado" else WALL_LAYER | PLAYER_LAYER
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_rng.seed = hash(id)
 	var shape := CollisionShape2D.new()
@@ -50,6 +59,9 @@ func _ready() -> void:
 	_visual = CharacterVisual.new()
 	add_child(_visual)
 	_visual.build(character)
+	_visual.anim_finished.connect(func(a: String) -> void:
+		if a == "slash":
+			_visual.play("idle", look))
 	_bubble = SpeechBubble.new()
 	_bubble.position = Vector2(0, -60)
 	add_child(_bubble)
@@ -68,6 +80,8 @@ func _ready() -> void:
 			_visual.play("idle", look)
 	if routine == "caminar" and not points.is_empty():
 		_wait = _rng.randf_range(0.0, pause)
+	if routine == "guiado":
+		_apply_activity()
 
 
 func is_sitting() -> bool:
@@ -78,12 +92,41 @@ func is_walking() -> bool:
 	return _visual.anim == "walk"
 
 
+func is_traveling() -> bool:
+	return not _path.is_empty()
+
+
 func bubble() -> SpeechBubble:
 	return _bubble
 
 
 func get_visual() -> CharacterVisual:
 	return _visual
+
+
+## Guiado: se queda donde está haciendo `what` (pasear usa `wander`).
+func set_activity(what: String, dir: Vector2, wander: Array[Vector2] = []) -> void:
+	activity = what
+	look = dir
+	points = wander
+	_target = 0
+	if is_inside_tree():
+		_apply_activity()
+
+
+## Guiado: camina por `path` y al llegar hace `what`.
+func walk(path: PackedVector2Array, what: String, dir: Vector2, wander: Array[Vector2] = []) -> void:
+	_path = path
+	activity = what
+	look = dir
+	points = wander
+	_target = 0
+
+
+## Un golpe de herramienta (Bruno lo da con cada chispazo del yunque).
+func swing() -> void:
+	if _path.is_empty() and _visual.has_anim("slash"):
+		_visual.play("slash", look, 1.0, false)
 
 
 ## Dice una frase suya al azar (para las charlas y las frases sueltas).
@@ -97,11 +140,55 @@ func random_phrase() -> String:
 	return tr(str(phrases[_rng.randi() % phrases.size()])) if not phrases.is_empty() else ""
 
 
+func _apply_activity() -> void:
+	match activity:
+		"sentado":
+			_visual.play("sit" if _visual.has_anim("sit") else "idle", look)
+		_:
+			_visual.play("idle", look)
+
+
 func _physics_process(delta: float) -> void:
 	velocity = Vector2.ZERO
-	if routine == "caminar" and not points.is_empty():
+	if routine == "guiado":
+		_guided(delta)
+	elif routine == "caminar" and not points.is_empty():
 		_walk(delta)
 	_chatter(delta)
+
+
+func _guided(delta: float) -> void:
+	if not _path.is_empty():
+		var to: Vector2 = _path[0] - global_position
+		if to.length() < 3.0:
+			_path.remove_at(0)
+			if _path.is_empty():
+				_apply_activity()
+				arrived.emit()
+			return
+		_step(to, delta)
+		return
+	match activity:
+		"pasear":
+			if not points.is_empty():
+				_walk(delta)
+		"trabajar":
+			if work_every > 0.0:
+				_work_t += delta
+				if _work_t >= work_every:
+					_work_t = 0.0
+					swing()
+
+
+func _step(to: Vector2, delta: float) -> void:
+	velocity = to.normalized() * SPEED
+	var before: Vector2 = global_position
+	move_and_slide()
+	# Si el jugador le corta el paso, espera quieto mirándolo.
+	if global_position.distance_to(before) < SPEED * delta * 0.3:
+		_visual.play("idle", to)
+	else:
+		_visual.play("walk", to, 0.6)
 
 
 func _walk(delta: float) -> void:
@@ -115,14 +202,7 @@ func _walk(delta: float) -> void:
 		_wait = pause
 		look = [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT][_rng.randi() % 3]
 		return
-	velocity = to.normalized() * SPEED
-	var before: Vector2 = global_position
-	move_and_slide()
-	# Si algo (el jugador) le corta el paso, espera quieto mirándolo.
-	if global_position.distance_to(before) < SPEED * delta * 0.3:
-		_visual.play("idle", to)
-	else:
-		_visual.play("walk", to, 0.6)
+	_step(to, delta)
 
 
 ## Frases: los que charlan se turnan; los demás hablan solos de vez en cuando si el jugador está cerca.

@@ -3,6 +3,8 @@ extends "res://tests/test_base.gd"
 ## Los nueve interiores (hito 2.5): cada uno se arma, está lleno (muebles, luces cálidas, ventana), tiene a su gente
 ## donde corresponde, se entra desde su edificio y se puede caminar desde la puerta hasta cada NPC sin trabarse.
 
+## A qué hora está adentro cada uno (data/rutinas.json).
+const HOURS: Dictionary = {"casa": 10.0, "tienda": 10.0, "herreria": 14.0, "posada": 20.0, "casa_elias": 7.0, "carpinteria": 7.0, "casa_simon": 21.0, "casa_ines": 20.0, "cabana": 3.0}
 const PLACES: Dictionary = {
 	"casa": "", "tienda": "tendera", "herreria": "herrero", "posada": "marga", "casa_elias": "",
 	"carpinteria": "fermin", "casa_simon": "simon", "casa_ines": "vecina", "cabana": "ramiro",
@@ -14,6 +16,7 @@ func _initialize() -> void:
 	for place: String in PLACES:
 		_section(place)
 		_check(rooms.any(func(r: Dictionary) -> bool: return r["id"] == place and r["tipo"] == "interior"), "es un lugar de salas.json")
+		Progress.hour = HOURS[place]
 		var inside := Interior.new()
 		inside.place = place
 		root.add_child(inside)
