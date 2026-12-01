@@ -88,6 +88,12 @@ stamp(FALL.x + 1.5, 4.6, 2.7, water);
 // curva hasta las filas del arroyo de la aldea.
 const SMID = (S0 + S1 + 1) / 2;
 along([[FALL.x + 1.5, 5], [FALL.x - 1, 12], [FALL.x + 4, 19], [FALL.x - 0.5, 27], [FALL.x + 3.5, 34], [FALL.x + 1.5, 41], [FALL.x + 1.5, 50], [FALL.x - 4, SMID - 0.5], [VILLAGE_AT.x + VW + 6, SMID], [VILLAGE_AT.x + VW - 1, SMID]], 3.1, water, { wobble: 0.12, phase: 1 });
+// La plaza sigue empedrada hasta el puente (antes quedaba una mancha de tierra entre los dos).
+{
+  let b0 = 999, b1 = -1;
+  for (let y = S0; y <= S1; y++) for (let x = VILLAGE_AT.x; x < VILLAGE_AT.x + VW; x++) if (get(x, y) === 'b') { b0 = Math.min(b0, x); b1 = Math.max(b1, x); }
+  for (let y = S0 - 4; y < S0; y++) for (let x = b0; x <= b1; x++) if (get(x, y) === '-') set(x, y, '=');
+}
 // Adentro de la aldea el arroyo también curva (derecho solo bajo el puente de la plaza): se borra el tramo recto y se
 // vuelve a trazar ondulado, sin pisar caminos, faroles ni nada de la aldea.
 let BR0 = 999, BR1 = -1;
@@ -205,7 +211,8 @@ const NEIGHBORS = [
 ];
 for (const h of NEIGHBORS) {
   const g = h.gen, rows = 2 + 2 * g.pisos;
-  const x0 = h.door[0] - g.puerta, x1 = x0 + g.ancho - 1;
+  // La puerta va centrada en la fachada (HouseGen).
+  const x0 = Math.floor(h.door[0] + 0.5 - g.ancho / 2), x1 = Math.ceil(h.door[0] + 0.5 + g.ancho / 2) - 1;
   for (let y = h.door[1] - rows + 1; y <= h.door[1]; y++) for (let x = x0 - 1; x <= x1 + 1; x++) if (!['~', 'n', 'Q', 'b', '=', '-'].includes(get(x, y))) set(x, y, '_');
   set(h.door[0], h.door[1], h.ch);
   along(h.alley, 1.5, path_, { wobble: 0.2, phase: h.ch.charCodeAt(0) });

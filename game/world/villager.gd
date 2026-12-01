@@ -44,6 +44,8 @@ var _target: int = 0
 var _wait: float = 0.0
 var _say_t: float = 0.0
 var _work_t: float = 0.0
+## Cuánto lleva trabado al caminar (no pasa a "quieto" por un tropezón de un cuadro).
+var _blocked_t: float = 0.0
 var _rng := RandomNumberGenerator.new()
 
 
@@ -156,6 +158,8 @@ func random_phrase() -> String:
 func _apply_activity() -> void:
 	match activity:
 		"sentado", "leer", "tejer", "pescar":
+			# Pose fija: en una silla o banco, salvo para pescar (sentado en el borde, en el piso).
+			_visual.hold_frame = 0 if activity == "pescar" else 2
 			_visual.play("sit" if _visual.has_anim("sit") else "idle", look)
 		_:
 			_visual.play("idle", look)
@@ -204,8 +208,11 @@ func _step(to: Vector2, delta: float) -> void:
 	move_and_slide()
 	# Si el jugador le corta el paso, espera quieto mirándolo.
 	if global_position.distance_to(before) < SPEED * delta * 0.3:
-		_visual.play("idle", to)
+		_blocked_t += delta
+		if _blocked_t > 0.25:
+			_visual.play("idle", to)
 	else:
+		_blocked_t = 0.0
 		_visual.play("walk", to, 0.6)
 
 

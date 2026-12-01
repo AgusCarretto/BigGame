@@ -87,6 +87,13 @@ func _initialize() -> void:
 	var woodcutter: Villager = v.townsfolk.person("aldeano")
 	_check(ramiro != null and ramiro.tool_kind() == "pescar", "Ramiro pesca con su caña")
 	_check(woodcutter != null and woodcutter.tool_kind() == "cortar", "el aldeano corta leña con el hacha")
+	# Sentado no titila: la pose queda fija (sit son poses, no una animación).
+	var sit_frames: Dictionary = {}
+	for i: int in 20:
+		sit_frames[ramiro.get_visual().frame] = true
+		await process_frame
+		await process_frame
+	_check_eq(sit_frames.size(), 1, "sentado se queda quieto (no alterna poses)")
 	var want_hens: int = 0
 	for pen: Dictionary in an["gallinas"]:
 		want_hens += int(pen["cuantas"])

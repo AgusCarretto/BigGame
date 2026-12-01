@@ -43,8 +43,9 @@ func _initialize() -> void:
 
 	_section("muelle")
 	var dock: Node2D = v.get_node("Dock")
-	var first: Sprite2D = dock.get_child(1)
-	var on_dock: Vector2 = first.global_position + Vector2(40, 32)
+	var planks: Sprite2D = dock.get_node("DockPlanks")
+	var on_dock: Vector2 = planks.global_position + Vector2(60, 32)
+	_check(dock.get_children().filter(func(n: Node) -> bool: return n is Props.DockPost).size() >= 3, "pilotes en el agua")
 	_check(not _solid_at(v, on_dock), "sobre el muelle se camina (%s)" % on_dock)
 	_check(_solid_at(v, on_dock + Vector2(0, 80)), "al costado, el agua frena")
 

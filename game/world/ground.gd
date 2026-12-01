@@ -11,6 +11,8 @@ extends Node2D
 
 const SHADER: Shader = preload("res://game/world/ground.gdshader")
 const COBBLE: Texture2D = preload("res://assets/propio/empedrado.png")
+## Celdas de tierra arada (campos y huerta): van en el alfa de la máscara.
+var tilled_cells: Dictionary = {}
 
 var mask: Image
 var _size: Vector2i
@@ -34,11 +36,11 @@ func setup(ground: Dictionary, size: Vector2i, tile: float, paths: Dictionary, a
 			var dirt: float = 0.0
 			if paths.has(c):
 				dirt = float(fade.get(c, 1.0)) * (0.92 + 0.16 * sin(x * 0.35 + y * 0.21) * sin(x * 0.13 - y * 0.29))
-			elif kind in ["tierra", "roca"]:
+			elif kind in ["tierra", "roca"] and not tilled_cells.has(c):
 				dirt = 1.0
 			var water: float = 1.0 if kind == "agua" else 0.0
 			var plaza: float = 1.0 if kind == "plaza" else 0.0
-			mask.set_pixel(x, y, Color(clampf(dirt, 0.0, 1.0), water, plaza, 1.0))
+			mask.set_pixel(x, y, Color(clampf(dirt, 0.0, 1.0), water, plaza, 1.0 if tilled_cells.has(c) else 0.0))
 	_soften()
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
@@ -46,6 +48,9 @@ func setup(ground: Dictionary, size: Vector2i, tile: float, paths: Dictionary, a
 	mat.set_shader_parameter("noise", _noise())
 	mat.set_shader_parameter("atlas", atlas)
 	mat.set_shader_parameter("cobble", COBBLE)
+	if cfg.has("tilled_tex"):
+		mat.set_shader_parameter("tilled", cfg["tilled_tex"])
+		mat.set_shader_parameter("tilled_tile", cfg["tilled_tile"])
 	mat.set_shader_parameter("map_cells", Vector2(size))
 	var grass: Array = terr["pasto"]
 	var weights: Array = terr["pesos"]
@@ -62,6 +67,8 @@ func setup(ground: Dictionary, size: Vector2i, tile: float, paths: Dictionary, a
 	mat.set_shader_parameter("dirt_tiles", _origins(terr["tierra"], pieces))
 	mat.set_shader_parameter("water_tile", Vector2((pieces["w"] as Array)[0], (pieces["w"] as Array)[1]))
 	for k: String in ["warp_px", "wind_band", "waves", "glints"]:
+		if not cfg.has(k) or not (cfg[k] is float or cfg[k] is int):
+			continue
 		if cfg.has(k):
 			mat.set_shader_parameter(k, float(cfg[k]))
 	material = mat
@@ -113,7 +120,8 @@ func _soften() -> void:
 			# El agua casi no se suaviza: su borde tiene que coincidir con el choque de la orilla.
 			var g: float = c.g * 0.85 + acc.g / 4.0 * 0.15
 			var b: float = c.b * 0.7 + acc.b / 4.0 * 0.3
-			mask.set_pixel(x, y, Color(r, g, b, 1.0))
+			var a: float = c.a * 0.75 + acc.a / 4.0 * 0.25
+			mask.set_pixel(x, y, Color(r, g, b, a))
 
 
 static func _origins(names: Array, pieces: Dictionary) -> PackedVector2Array:

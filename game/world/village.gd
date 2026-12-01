@@ -130,8 +130,8 @@ func _ready() -> void:
 				"n": _deco("plantas", "nenufar" if _rng.randf() < 0.5 else "nenufar_b", _cell_center(c), -14)
 				"f": _fence(c)
 				"g": _crop(c)
-				"h": _deco("fardos", "paja", base - Vector2(0, 30))
-				"w": _solid("bebedero", "bebedero", base, Vector2(56, 14), 56.0)
+				"h": _bale(base, c)
+				"w": _solid("bebedero_lpc", "agua", base, Vector2(58, 16), 62.0)
 				"x": _solid("cajas", "caja_a", base, Vector2(28, 18), 28.0)
 				# Fondo del barril: 22 px, para que desde atrás los pies frenen en el borde de su tapa (no adentro).
 				"o": _solid("barriles", "barril", base, Vector2(22, 22), 22.0)
@@ -335,9 +335,15 @@ func _build_ground() -> void:
 		if _char(c) == "-":
 			paths[c] = true
 	ground = Ground.new()
-	ground.setup(_ground, _size, _tile, paths, _texture(terr["recorte"]), terr, _atlas[terr["recorte"]]["piezas"], _vida.get("piso", {}))
+	for c: Vector2i in _ground:
+		if "gc".contains(_char(c)):
+			ground.tilled_cells[c] = true
+	var floor_cfg: Dictionary = (_vida.get("piso", {}) as Dictionary).duplicate()
+	floor_cfg["tilled_tex"] = _texture("tierra_arada")
+	var tp: Array = _atlas["tierra_arada"]["piezas"]["c"]
+	floor_cfg["tilled_tile"] = Vector2(tp[0], tp[1])
+	ground.setup(_ground, _size, _tile, paths, _texture(terr["recorte"]), terr, _atlas[terr["recorte"]]["piezas"], floor_cfg)
 	add_child(ground)
-	_build_tilled()
 
 
 func _layer(layer_name: String, ts: TileSet, z: int) -> TileMapLayer:
@@ -826,17 +832,22 @@ func _build_dock() -> void:
 	deck.name = "Dock"
 	deck.z_index = -16
 	add_child(deck)
-	var piece: Rect2 = _region("muelle", "tablas")
-	var tip := _sprite("muelle", "punta")
-	tip.position = Vector2(r.position.x - tip.region_rect.size.x + 8, r.position.y)
-	deck.add_child(tip)
-	var x: float = r.position.x
-	while x < r.end.x + 16.0:
-		var s := _sprite("muelle", "tablas")
-		s.position = Vector2(x, r.position.y)
-		deck.add_child(s)
-		x += piece.size.x
-	var lamp := _solid("farol", "farol", Vector2(r.position.x + 6, r.position.y + 14), Vector2(10, 6), 10.0)
+	# Piso de tablones compuesto por código (Craft.dock): veta, juntas, clavos, alguno roto.
+	var planks := Sprite2D.new()
+	planks.name = "DockPlanks"
+	planks.texture = ImageTexture.create_from_image(Craft.dock(int(r.size.x) + 12, int(r.size.y), 4242))
+	planks.centered = false
+	planks.position = r.position - Vector2(6, 0)
+	deck.add_child(planks)
+	# Pilotes en el agua, con su reflejo y onditas alrededor.
+	var x: float = r.position.x + 4
+	while x < r.end.x - 4:
+		var post := Props.DockPost.new()
+		post.position = Vector2(x, r.end.y + 8)
+		post.z_index = -1
+		deck.add_child(post)
+		x += 44.0
+	var lamp := _solid("farol", "farol", Vector2(r.position.x + 24, r.position.y + 40), Vector2(10, 6), 10.0)
 	lamp.name = "DockLamp"
 	_add_lamp_light(lamp, Vector2(0, -70))
 	var boat := Props.Boat.new()
@@ -1043,36 +1054,53 @@ func _is_fence(c: Vector2i) -> bool:
 
 ## Tramo de cerca: horizontal (punta izquierda, medio, punta derecha) o vertical (riel y poste); en las esquinas,
 ## solo el poste. Choca como una tabla fina.
+## Cerca: cada celda dibuja medio riel hacia cada vecina con cerca (izquierda, derecha, arriba, abajo) y su poste en
+## las esquinas, puntas y cruces; así las esquinas cierran con su poste y los tramos se unen sin huecos.
 func _fence(c: Vector2i) -> void:
-	var h: bool = _is_fence(c + Vector2i.LEFT) or _is_fence(c + Vector2i.RIGHT)
-	var v: bool = _is_fence(c + Vector2i.UP) or _is_fence(c + Vector2i.DOWN)
+	var l: bool = _is_fence(c + Vector2i.LEFT)
+	var rt: bool = _is_fence(c + Vector2i.RIGHT)
+	var u: bool = _is_fence(c + Vector2i.UP)
+	var d: bool = _is_fence(c + Vector2i.DOWN)
 	var node := StaticBody2D.new()
 	node.name = "Fence"
 	node.add_to_group(&"fences")
 	node.collision_layer = WALL_LAYER
 	node.position = _cell_center(c) + Vector2(0, _tile / 2.0 - 4)
-	var pieces: Array[String] = []
-	var hit: Rect2
-	if h and not v:
-		var piece: String = "h_med"
-		if not _is_fence(c + Vector2i.LEFT):
-			piece = "h_izq"
-		elif not _is_fence(c + Vector2i.RIGHT):
-			piece = "h_der"
-		pieces.append(piece)
-		hit = Rect2(-16, -8, 32, 8)
-	elif v and not h:
-		pieces.append_array(["v_riel", "v_poste"])
-		hit = Rect2(-4, -32, 8, 32)
-	else:
-		pieces.append("v_poste")
-		hit = Rect2(-5, -8, 10, 8)
-	for piece: String in pieces:
-		var s := _sprite("cerca", piece)
-		s.position = Vector2(-_tile / 2.0, -_tile + 4)
+	var half: float = _tile / 2.0
+	var top: float = -_tile + 4
+	var med: Rect2 = _region("cerca", "h_med")
+	var rail: Rect2 = _region("cerca", "v_riel")
+	if l:
+		node.add_child(_part("cerca", Rect2(med.position, Vector2(half, med.size.y)), Vector2(-half, top)))
+	if rt:
+		node.add_child(_part("cerca", Rect2(med.position + Vector2(half, 0), Vector2(half, med.size.y)), Vector2(0, top)))
+	if u:
+		node.add_child(_part("cerca", Rect2(rail.position, Vector2(rail.size.x, half)), Vector2(-half, top)))
+	if d:
+		node.add_child(_part("cerca", Rect2(rail.position + Vector2(0, half), Vector2(rail.size.x, half)), Vector2(-half, top + half)))
+	var straight: bool = (l and rt and not u and not d) or (u and d and not l and not rt)
+	if not straight or (c.x + c.y) % 2 == 0:
+		var s := _sprite("cerca", "v_poste")
+		s.position = Vector2(-half, top)
 		node.add_child(s)
-	_rect_shape_local(node, hit)
+	if l or rt:
+		_rect_shape_local(node, Rect2(-half if l else -5, -8, (half if l else 5) + (half if rt else 5), 8))
+	if u or d:
+		_rect_shape_local(node, Rect2(-4, -half - 8 if u else -8, 8, (half if u else 0) + (half + 8 if d else 8)))
+	if not (l or rt or u or d):
+		_rect_shape_local(node, Rect2(-5, -8, 10, 8))
 	add_child(node)
+
+
+## Un pedazo de un recorte (región en píxeles del atlas) puesto en `at`.
+func _part(recorte: String, region: Rect2, at: Vector2) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = _texture(recorte)
+	s.region_enabled = true
+	s.region_rect = region
+	s.centered = false
+	s.position = at
+	return s
 
 
 func _rect_shape_local(body: Node2D, r: Rect2) -> void:
@@ -1086,7 +1114,7 @@ func _rect_shape_local(body: Node2D, r: Rect2) -> void:
 
 ## Huerta: surcos de tierra con plantas en hileras (una celda sí, una no).
 ## Cultivo de una celda sembrada: el de su parcela (recipe.campos) o, en la huerta, uno por hilera; corrido, espejado,
-## con su tono y meciéndose apenas. La tierra arada de abajo es la capa "Tilled".
+## con su tono y meciéndose apenas. La tierra arada de abajo la dibuja Ground (alfa de la máscara).
 const CROPS: Texture2D = preload("res://assets/propio/cultivos.png")
 
 
@@ -1115,29 +1143,6 @@ func _crop(c: Vector2i) -> void:
 	node.add_child(s)
 	add_child(node)
 	_sway(s, 0.35)
-
-
-## Tierra arada (tilled_soil de LPC Revised) debajo de los cultivos y en los pasillos: borde orgánico según las vecinas.
-func _build_tilled() -> void:
-	var ts := TileSet.new()
-	ts.tile_size = Vector2i(_tile, _tile)
-	var src: int = _tile_source(ts, "tierra_arada", false)
-	var layer := _layer("Tilled", ts, -21)
-	var tilled := func(k: Vector2i) -> bool: return "gc".contains(_char(k)) and _char(k) != ""
-	for y: int in _size.y:
-		for x: int in _size.x:
-			var c := Vector2i(x, y)
-			if not tilled.call(c):
-				continue
-			var n: bool = tilled.call(c + Vector2i.UP)
-			var so: bool = tilled.call(c + Vector2i.DOWN)
-			var w: bool = tilled.call(c + Vector2i.LEFT)
-			var e: bool = tilled.call(c + Vector2i.RIGHT)
-			var row: String = "t" if not n else ("b" if not so else "")
-			var col: String = "l" if not w else ("r" if not e else "")
-			var piece: String = (row + col) if (row + col) != "" else "c"
-			if piece == "t" or piece == "b" or piece == "l" or piece == "r" or piece == "c" or piece.length() == 2:
-				layer.set_cell(c, src, _coords("tierra_arada", piece))
 
 
 ## Decoración chata del piso (flores, fardos, nenúfares): no choca y queda debajo de todo lo que se para.
@@ -1347,6 +1352,24 @@ func _log(base: Vector2, c: Vector2i) -> void:
 	var len_: float = s.region_rect.size.y
 	_rect_shape_local(body, Rect2(-len_ / 2.0 + 4, -14, len_ - 8, 14))
 	_shadow(body, Vector2(len_, 10), Vector2(3, 0))
+	add_child(body)
+
+
+## Fardo de heno con volumen (Craft.bale): cara de arriba con luz, frente en sombra, hilos y paja suelta; choca.
+func _bale(base: Vector2, c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var body := StaticBody2D.new()
+	body.name = "HayBale"
+	body.collision_layer = WALL_LAYER
+	body.position = base + Vector2(r.randi_range(-6, 6), -6)
+	var s := Sprite2D.new()
+	s.texture = ImageTexture.create_from_image(Craft.bale(hash(c)))
+	s.centered = false
+	s.position = Vector2(-16, -26)
+	s.flip_h = r.randf() < 0.5
+	body.add_child(s)
+	_rect_shape_local(body, Rect2(-13, -9, 26, 9))
+	_shadow(body, Vector2(34, 9), Vector2(3, -1))
 	add_child(body)
 
 

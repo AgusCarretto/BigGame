@@ -4481,5 +4481,27 @@
 			"b": 9,
 			"br": 8
 		}
+	},
+	"bebedero_lpc": {
+		"png": "res://assets/lpc/tiles/bebedero_lpc.png",
+		"tamano": 32,
+		"piezas": {
+			"agua": [
+				0,
+				0,
+				62,
+				42
+			],
+			"agua_b": [
+				64,
+				0,
+				64,
+				42
+			]
+		},
+		"pie": {
+			"agua": 2,
+			"agua_b": 2
+		}
 	}
 }

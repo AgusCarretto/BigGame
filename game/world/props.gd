@@ -250,20 +250,49 @@ class BigLantern extends Node2D:
 ## Bote atado al muelle, que se mece en el agua.
 class Boat extends Node2D:
 	var _t: float = 0.0
+	var _tex: ImageTexture
+
+	func _ready() -> void:
+		_tex = ImageTexture.create_from_image(Craft.boat())
 
 	func _process(delta: float) -> void:
 		_t += delta
-		position.y += (sin(_t * 1.5) * 0.6 - sin((_t - delta) * 1.5) * 0.6)
 		queue_redraw()
 
 	func _draw() -> void:
-		var wood := Color(0.5, 0.32, 0.18)
-		var hull := PackedVector2Array([Vector2(-30, -10), Vector2(30, -10), Vector2(22, 4), Vector2(-22, 4)])
-		draw_colored_polygon(hull, wood)
-		draw_colored_polygon(PackedVector2Array([Vector2(-26, -10), Vector2(26, -10), Vector2(20, -4), Vector2(-20, -4)]), Color(0.32, 0.2, 0.12))
-		draw_line(Vector2(-30, -10), Vector2(30, -10), wood.lightened(0.25), 2.0)
-		draw_line(Vector2(-6, -7), Vector2(6, -7), Color(0.6, 0.42, 0.25), 3.0)
-		draw_line(Vector2(-24, 6), Vector2(24, 6), Color(0.7, 0.85, 1.0, 0.4), 1.0)
+		var bob: float = round(sin(_t * 1.5) * 1.0)
+		# Reflejo: el casco oscuro y ondulado, partido en franjas que se corren.
+		for i: int in 6:
+			var off: float = round(sin(_t * 2.0 + i) * 1.5)
+			draw_rect(Rect2(-34 + off + i, 6 + i * 2 + bob, 60 - i * 6, 2), Color(0.05, 0.08, 0.12, 0.28 - i * 0.04))
+		draw_texture(_tex, Vector2(-38, -16 + bob))
+		# La línea del agua contra el casco.
+		draw_rect(Rect2(-34, 13 + bob, 64, 1), Color(0.75, 0.9, 1.0, 0.35))
+
+
+## Pilote del muelle: madera hundida en el agua, con la parte mojada más oscura, reflejo y onditas que van y vienen.
+class DockPost extends Node2D:
+	var _t: float = 0.0
+
+	func _ready() -> void:
+		_t = position.x * 0.1
+
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var out := Color(0.12, 0.08, 0.06)
+		draw_rect(Rect2(-4, -10, 8, 14), out)
+		draw_rect(Rect2(-3, -10, 6, 7), Color(0.45, 0.3, 0.19))
+		draw_rect(Rect2(-3, -10, 1, 7), Color(0.58, 0.4, 0.26))
+		draw_rect(Rect2(-3, -3, 6, 6), Color(0.24, 0.2, 0.18))
+		for i: int in 4:
+			draw_rect(Rect2(-3 + round(sin(_t * 2.2 + i) * 1.0), 4 + i * 2, 6, 1), Color(0.08, 0.1, 0.14, 0.35 - i * 0.07))
+		var w: float = 6.0 + sin(_t * 1.7) * 1.5
+		draw_rect(Rect2(-w, 3, w * 2.0, 1), Color(0.8, 0.93, 1.0, 0.45))
+		draw_rect(Rect2(-w - 2, 5, 3, 1), Color(0.8, 0.93, 1.0, 0.25))
+		draw_rect(Rect2(w - 1, 5, 3, 1), Color(0.8, 0.93, 1.0, 0.25))
 
 
 ## Alero sobre postes: techo de tablas que cubre la fragua de afuera.
@@ -436,15 +465,32 @@ class FishPlaque extends Node2D:
 class Stilts extends Node2D:
 	var width: float = 150.0
 
+	## Baranda del porche de la cabaña: postes con luz y sombra, capuchón, dos rieles con veta, amarres de soga y la
+	## parte de abajo de los pilotes mojada, con su onda.
 	func _draw() -> void:
-		var wood := Color(0.36, 0.24, 0.15)
-		var n: int = 5
+		var out := Color(0.13, 0.08, 0.06)
+		var wood := Color(0.46, 0.31, 0.19)
+		var n: int = 6
+		var left: float = -width / 2.0
+		for rail_y: float in [-22.0, -12.0]:
+			draw_rect(Rect2(left, rail_y - 1, width, 5), out)
+			draw_rect(Rect2(left + 1, rail_y, width - 2, 3), wood)
+			draw_rect(Rect2(left + 1, rail_y, width - 2, 1), wood.lightened(0.22))
+			for gx: int in range(int(left) + 6, int(width / 2.0) - 4, 13):
+				draw_rect(Rect2(gx, rail_y + 1, 4, 1), wood.darkened(0.2))
 		for i: int in n:
-			var x: float = -width / 2.0 + i * width / (n - 1)
-			draw_rect(Rect2(x - 3, -6, 6, 16), wood)
-			draw_rect(Rect2(x - 3, -6, 2, 16), wood.lightened(0.15))
-			draw_line(Vector2(x - 6, 10), Vector2(x + 6, 10), Color(0.7, 0.85, 1.0, 0.35), 1.0)
-		draw_line(Vector2(-width / 2.0, -2), Vector2(width / 2.0, -2), wood.darkened(0.2), 2.0)
+			var x: float = round(left + i * width / (n - 1))
+			draw_rect(Rect2(x - 4, -30, 8, 42), out)
+			draw_rect(Rect2(x - 3, -29, 6, 32), wood)
+			draw_rect(Rect2(x - 3, -29, 2, 32), wood.lightened(0.18))
+			draw_rect(Rect2(x + 2, -29, 1, 32), wood.darkened(0.25))
+			draw_rect(Rect2(x - 4, -32, 8, 3), wood.darkened(0.3))
+			draw_rect(Rect2(x - 3, -32, 6, 1), wood.lightened(0.1))
+			draw_rect(Rect2(x - 3, 3, 6, 8), Color(0.24, 0.2, 0.18))
+			for ry: float in [-21.0, -11.0]:
+				draw_rect(Rect2(x - 4, ry, 8, 1), Color(0.78, 0.68, 0.48))
+				draw_rect(Rect2(x - 4, ry + 1, 8, 1), Color(0.55, 0.46, 0.3))
+			draw_rect(Rect2(x - 7, 11, 14, 1), Color(0.75, 0.9, 1.0, 0.4))
 
 
 ## Toldo a rayas sobre una ventana, con el borde festoneado y una sombra debajo.

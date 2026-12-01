@@ -22,7 +22,7 @@ for (let gy = 0; gy < N; gy += 11) for (let gx = 0; gx < N; gx += 11) {
 }
 for (let i = 0; i < 14; i++) seeds.push({ x: rand() * N, y: rand() * N }); // piedritas sueltas
 const tones = [hex('#a59c8e'), hex('#9a9184'), hex('#b0a795'), hex('#8f8a82'), hex('#a8977f'), hex('#9aa0a0'), hex('#b5aa96')];
-seeds.forEach(s => { const lift = Math.round((rand() - 0.5) * 22); s.tone = tones[Math.floor(rand() * tones.length)].map(v => v + lift + Math.round((rand() - 0.5) * 4)); s.moss = rand() < 0.3; s.crack = rand() < 0.08; });
+seeds.forEach(s => { const lift = Math.round((rand() - 0.5) * 12); s.tone = tones[Math.floor(rand() * tones.length)].map(v => v + lift + Math.round((rand() - 0.5) * 4)); s.moss = rand() < 0.3; s.crack = rand() < 0.08; });
 
 const wrap = d => { d = Math.abs(d); return Math.min(d, N - d); };
 const near = (x, y) => {
@@ -36,7 +36,7 @@ const near = (x, y) => {
 
 const c = canvas(N, N);
 const put = (x, y, rgb, alpha) => c.px.set([...rgb.map(v => Math.max(0, Math.min(255, Math.round(v)))), alpha], (y * N + x) * 4);
-const DIRT = hex('#4a3f33'), DIRT_D = hex('#3a3129'), MOSS = hex('#56723a'), MOSS_L = hex('#6f8f45');
+const DIRT = hex('#5e5244'), DIRT_D = hex('#4f453a'), MOSS = hex('#5f7744'), MOSS_L = hex('#768f52');
 for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
   const { a, da, db } = near(x + 0.5, y + 0.5);
   const edge = db - da; // distancia al borde de la piedra
@@ -53,8 +53,8 @@ for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
   const len = Math.hypot(dx, dy) || 1;
   const facing = (dx / len) * -0.7 + (dy / len) * -0.7; // >0 mira a la luz
   let k = 1.0;
-  if (edge < 2.4) k = facing > 0.2 ? 1.18 : (facing < -0.2 ? 0.62 : 0.86);
-  else if (edge < 4.0 && facing < -0.3) k = 0.86;
+  if (edge < 2.4) k = facing > 0.2 ? 1.1 : (facing < -0.2 ? 0.76 : 0.92);
+  else if (edge < 4.0 && facing < -0.3) k = 0.92;
   // Gastado: motas claras y oscuras, y alguna grieta que cruza la piedra.
   const r = rand();
   if (r < 0.05) k *= 0.88; else if (r < 0.09) k *= 1.08;

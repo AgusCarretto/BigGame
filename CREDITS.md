@@ -206,7 +206,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_objects_furniture_trough**: BlueCarrot16, Eliza Wyatt (DeathsDarling), YuriNikolai
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Trough.png https://opengameart.org/content/lpc-blacksmith https://opengameart.org/content/lpc-troughs-expanded
-  - Archivos: 1
+  - Archivos: 2
 
 - **lpcr_objects_furniture_sawhorse**: BlueCarrot16
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sawhorse.png https://opengameart.org/content/lpc-woodshop

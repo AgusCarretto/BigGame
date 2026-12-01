@@ -7,7 +7,7 @@ extends Node2D
 ## - mariposas de día sobre las flores cerca de la cámara (de noche quedan las luciérnagas).
 
 const SHEET: Texture2D = preload("res://assets/propio/animales.png")
-const S: int = 16
+const S: int = 32
 
 var village: Village
 var cfg: Dictionary
@@ -148,10 +148,10 @@ class Hen extends Node2D:
 	func _ready() -> void:
 		_rng.seed = hash(position)
 		_s = Critters.sprite(ROW)
-		_s.position = Vector2(-8, -15)
+		_s.position = Vector2(-16, -30)
 		add_child(_s)
 		var sh := GroundShadow.new()
-		sh.size = Vector2(12, 4)
+		sh.size = Vector2(20, 6)
 		sh.alpha = 0.3
 		sh.position = Vector2(0, -1)
 		add_child(sh)
@@ -231,7 +231,7 @@ class Duck extends Node2D:
 	func _ready() -> void:
 		_rng.seed = hash(position) + 3
 		_s = Critters.sprite(ROW)
-		_s.position = Vector2(-8, -13)
+		_s.position = Vector2(-16, -27)
 		add_child(_s)
 		_target = critters.lake_point()
 
@@ -278,7 +278,7 @@ class Butterfly extends Node2D:
 		_phase = _rng.randf() * TAU
 		z_index = 20
 		_s = Critters.sprite(ROW)
-		_s.position = Vector2(-8, -8)
+		_s.position = Vector2(-16, -16)
 		_s.modulate = tint
 		add_child(_s)
 

@@ -365,3 +365,28 @@ Al mirarlas, una frase corta sugiere qué hace falta.
 - **Poste de la isla:** la isla no se alcanza sin gancho, así que la frase se dispara desde la punta del muelle.
 
 **Test nuevo:** `secrets_test` recorre cada secreto (runas en orden y fuera de orden, baldosa, gato tres días, bendición en la bajada, caja del árbol una sola vez, promesas).
+
+## Pulido visual (v0.5.5)
+
+Capturas de antes y después de cada punto en `docs/capturas-v05/pulido/` (`antes_*.png` y `despues_*.png`, con el mismo número que el pedido). FPS en la PC (`tools/medir_fps.gd`): **295 antes y 297 después**, sin cambio.
+
+**Arte buscado antes de dibujar:**
+- **LPC Revised (OGA-BY 3.0):** entraron al manifiesto, con su sha256, el bebedero (`Objects/Furniture/Trough.png`), "Hay & Straw" y `FX/Water Reflections`. Se usa el bebedero con agua.
+- **Sin arte que sirva:** "Hay & Straw" son dos parches chatos, no fardos. No hay bote, muelle ni animales con licencia que sirva (los animales LPC de OpenGameArt son CC-BY-SA o GPL). Esos se dibujan por código (`Craft`, `animales.js`).
+
+**Por punto:**
+1. **Muelle:** tablones cruzados compuestos píxel a píxel (`Craft.dock`), cada uno con tono, veta, nudos, clavos, juntas y desgaste, y alguno roto o más corto. La viga del frente queda en sombra y hay pilotes en el agua (`Props.DockPost`) con la parte mojada, reflejo y onditas.
+2. **Bote:** popa recta, proa en punta, borda con luz, tablas del piso, dos bancos y remos con pala (`Craft.boat`), con reflejo ondulado y la línea del agua.
+3. **Farol del muelle:** pasa a estar sobre las tablas.
+4. **Cabaña:** techo con caída, aguas y alero, y tablas con tono y sombra (punto 13). La baranda del porche es más alta, con dos rieles, capuchón y amarres.
+5. **Simetría:** en todas las casas armadas por partes la puerta va centrada y las ventanas van en pares espejados, más una sobre la puerta arriba. Las casas se acomodan alrededor de su puerta.
+6. **Cercas:** cada celda dibuja medio riel hacia cada vecina y su poste en las esquinas y puntas. Las esquinas cierran y no quedan huecos.
+7. **Fardos y bebedero:** fardos con volumen (`Craft.bale`): cara de arriba con luz, frente en sombra, hilos, paja suelta y sombra, y además chocan. El bebedero es el de LPC Revised, con agua.
+8. **Pasto amarillo:** las variantes van en manchones orgánicos con borde tramado de a píxel, en lugar de cuadrados de 32.
+9. **Tierra arada:** la dibuja el piso (alfa de la máscara), casi sin torcer, con contorno y una lomita. Las parcelas no tienen escalones ni margen de tierra suelta.
+10. **Animales:** gallinas y patos se dibujan en cuadros de 32 (una gallina llega a la rodilla), con volumen, plumas, ojo con brillo y contorno.
+11. **NPCs sentados:** "sit" son tres poses distintas, no una animación, y se reproducía en bucle; por eso titilaban. Ahora la pose queda fija: silla en bancos, leer y tejer; piso para pescar. Al caminar, solo pasan a "quieto" después de 0,25 s trabados. `life_test` lo controla.
+12. **Bordes:** menos ruido fino y menos torcido corto. Solo donde un camino se termina se desarma en manchones.
+13. **Techos:** caída (más claro hacia la cumbrera), aguas laterales en sombra, cumbrera, alero de madera y su sombra sobre la pared. Las paredes se oscurecen al pie, y las de madera tienen tablas con tono y desgaste.
+14. **Empedrado:** menos contraste (tonos más parejos, luz y sombra más suaves, juntas más claras).
+15. **Borde sur de la plaza:** el empedrado sigue hasta el puente y ya no queda la mancha de tierra.

@@ -110,6 +110,7 @@ Rutas relativas a `assets_src/lpc/`. `repo:revised` quiere decir que se baja de 
 | `revised/Structure/Windows/Stone Windows A.png` | repo:revised | `1b3644e696570fed11a748f76c3ca16b4bfe0b53b2ad0782b30a246dbfdfb4d1` | — |
 | `revised/Terrain/Credits.txt` | repo:revised | `b0f3a11db7ece49cbf5483a36909a8c31310b9169932052710e6a76172d1a6c0` | — |
 | `revised/Terrain/Waterfall.png` | repo:revised | `5225ab0a7451a90d3b9b4cad37188b63467dc61797369fcec746b583a270dcb6` | — |
+| `revised/FX/Water Reflections.png` | repo:revised | `3b6601fb1a75b0dd37a16711e582ee8a242e624c04caadaefa41555cc63adfa7` | — |
 | `revised/Terrain/Rocks, Cliffs.png` | repo:revised | `aa7b4cb7e20ca8f95071eaa41373ecdacf8995a440595d58b10ec7d1ad243256` | — |
 | `revised/Terrain/tilled_soil.png` | repo:revised | `4b2bfa6d9b7140f50cdba08a39472e745f065bba65002fe331bcf39580e1a09f` | — |
 | `revised/FX/Credits.txt` | repo:revised | `9e953fe4166a8a37d62e711ef5d74b12606196c467bec202841096e834c79f2a` | — |

@@ -4062,6 +4062,26 @@
 					64
 				]
 			}
+		},
+		{
+			"id": "bebedero_lpc",
+			"pieza": "lpcr_objects_furniture_trough",
+			"archivo": "revised/Objects/Furniture/Trough.png",
+			"tamano": 32,
+			"piezas": {
+				"agua": [
+					196,
+					78,
+					62,
+					42
+				],
+				"agua_b": [
+					256,
+					78,
+					64,
+					42
+				]
+			}
 		}
 	],
 	"propios": [

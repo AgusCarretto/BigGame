@@ -51,7 +51,7 @@ func _initialize() -> void:
 			var got: String = rows[at.y + y][at.x + x]
 			if "HTRCEGFb=".contains(want) and got != want:
 				changed.append("%s→%s en %s" % [want, got, Vector2i(x, y)])
-			elif want == "-" and got != "-" and not "123456789IJ0f".contains(got):
+			elif want == "-" and got != "-" and not "123456789IJ0f=".contains(got):
 				changed.append("camino %s→%s en %s" % [want, got, Vector2i(x, y)])
 	_check_eq(changed, [] as Array[String], "lo de la aldea de antes sigue en su lugar (casas, fuente, plaza, puente y caminos)")
 	var houses: int = 0

@@ -17,6 +17,8 @@ const FEET_OFFSET: float = 28.0
 const FPS: Dictionary = {
 	"idle": 3.0, "combat_idle": 3.0, "walk": 10.0, "slash": 14.0, "backslash": 20.0,
 	"halfslash": 14.0, "jump": 14.0, "hurt": 9.0,
+	# "sit" no es una animación: sus cuadros son poses distintas (en el piso, de rodillas, en una silla). Se queda fija.
+	"sit": 0.0,
 }
 
 ## Animaciones de estar quieto: una capa que no las tiene (el delantal de la tendera) muestra el primer cuadro de
@@ -25,6 +27,9 @@ const STILL: Array[String] = ["idle", "combat_idle"]
 
 ## Cuadro desde el que vuelve a empezar cada animación en loop.
 const LOOP_FROM: Dictionary = {"walk": 1}
+
+## Cuadro fijo de las "animaciones" que son poses (sit): cuál se muestra.
+var hold_frame: int = 0
 
 static var _parts_cache: Dictionary = {}
 static var _look_cache: Dictionary = {}
@@ -149,7 +154,12 @@ func advance(delta: float) -> void:
 		return
 	_time += delta * _speed
 	var n: int = frame_count()
-	var f: int = int(_time * FPS.get(anim, 10.0))
+	var fps: float = FPS.get(anim, 10.0)
+	if fps <= 0.0:
+		frame = clampi(hold_frame, 0, frame_count() - 1)
+		_apply_frame()
+		return
+	var f: int = int(_time * fps)
 	if _loop:
 		# El cuadro 0 de walk es "de pie": se muestra al arrancar y el ciclo sigue del 1 al último.
 		var from: int = mini(LOOP_FROM.get(anim, 0), n - 1)
