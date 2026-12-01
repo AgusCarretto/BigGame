@@ -22,7 +22,7 @@ void fragment() {
 	vec2 cell = floor(px / 4.0);
 	float h = hash(cell);
 	float tw = 0.0;
-	if (h > 0.975) {
+	if (h > 0.988) {
 		tw = smoothstep(0.82, 1.0, sin(TIME * (1.2 + h * 1.5) + hash(cell + 7.0) * 6.2831));
 	}
 	vec2 in_cell = px - cell * 4.0 - vec2(1.0);

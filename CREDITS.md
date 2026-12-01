@@ -588,6 +588,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: grillos y ranas de noche (tools/arte/musica.js)
   - Archivos: 1
 
+- **propio_animales**: Carretto.Inc
+  - Fuente: gallina, pato y mariposa (hito 4), dibujados por tools/arte/animales.js
+  - Archivos: 1
+
 - **propio_baba**: Carretto.Inc
   - Fuente: baba (quieta, salto y muerte), dibujada por tools/arte/baba.js
   - Archivos: 1

@@ -2958,6 +2958,11 @@
 			"archivo": "assets/propio/ambiente_noche.wav",
 			"pieza": "propio_ambiente_noche",
 			"descripcion": "grillos y ranas de noche (tools/arte/musica.js)"
+		},
+		{
+			"archivo": "assets/propio/animales.png",
+			"pieza": "propio_animales",
+			"descripcion": "gallina, pato y mariposa (hito 4), dibujados por tools/arte/animales.js"
 		}
 	],
 	"externos": [

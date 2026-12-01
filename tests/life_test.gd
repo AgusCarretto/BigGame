@@ -59,6 +59,44 @@ func _initialize() -> void:
 	_check(rippled, "nacen onditas en el lago")
 	_check(fish, "salta algún pez")
 
+	_section("animales")
+	var cr: Critters = v.critters
+	var an: Dictionary = cr.cfg
+	_check(cr.spawned(), "los animales nacen cuando la región tiene su grilla")
+	var want_hens: int = 0
+	for pen: Dictionary in an["gallinas"]:
+		want_hens += int(pen["cuantas"])
+	_check_eq(cr.hens.size(), want_hens, "gallinas en sus corrales")
+	_check(cr.hens.all(func(h: Critters.Hen) -> bool: return v.walkable(h.global_position)), "cada gallina en pasto libre")
+	_check_eq(cr.ducks.size(), int(an["patos"]), "patos en el lago")
+	await _real(2.0)
+	_check(cr.ducks.all(func(d: Critters.Duck) -> bool: return v.is_deep(d.global_position)), "los patos no salen del agua")
+	# Un "jugador" pegado a una gallina: sale corriendo.
+	var hen: Critters.Hen = cr.hens[0]
+	var fake := Node2D.new()
+	fake.add_to_group(&"player")
+	v.add_child(fake)
+	fake.global_position = hen.global_position + Vector2(12, 0)
+	var before: float = hen.global_position.distance_to(fake.global_position)
+	await _real(0.8)
+	_check(hen.state == "corre" or hen.global_position.distance_to(fake.global_position) > before + 8.0, "la gallina se escapa del jugador")
+	fake.queue_free()
+	# Mariposas: de día sobre las flores que se ven; de noche no hay.
+	cam.global_position = Vector2(110, 76) * 32.0
+	await _real(0.5)
+	_check(cr.butterflies.any(func(b: Node2D) -> bool: return b.visible), "de día hay mariposas sobre las flores")
+	Progress.hour = 23.0
+	await _real(0.3)
+	_check(cr.butterflies.all(func(b: Node2D) -> bool: return not b.visible), "de noche no hay mariposas")
+	_check(cr.hens.all(func(h: Node2D) -> bool: return not h.visible), "y las gallinas están adentro")
+	Progress.hour = 11.0
+
 	v.queue_free()
 	await process_frame
 	_finish()
+
+
+func _real(seconds: float) -> void:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < end:
+		await process_frame

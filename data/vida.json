@@ -1,5 +1,5 @@
 {
-	"_comentario": "La vida de la región (hito 4). viento: 'mecer' = píxeles que se corre la punta de un árbol (cada planta lo multiplica por su fuerza), 'franja' = cuánto aclara la franja de viento el pasto, 'hojas' = cuántas hojas cayendo a la vez, 'arboles_para_hojas' = cuántos árboles tiene que haber cerca para que caigan. agua: 'destellos' y 'franja' = fuerza del brillo del agua, 'ondas_cada' y 'peces_cada' = cada cuántos segundos (mínimo y máximo) nace una ondita o salta un pez cerca de la cámara, 'gotas_cascada' = gotas a la vez al pie de la cascada.",
+	"_comentario": "La vida de la región (hito 4). viento: 'mecer' = píxeles que se corre la punta de un árbol (cada planta lo multiplica por su fuerza), 'franja' = cuánto aclara la franja de viento el pasto, 'hojas' = cuántas hojas cayendo a la vez, 'arboles_para_hojas' = cuántos árboles tiene que haber cerca para que caigan. agua: 'destellos' y 'franja' = fuerza del brillo del agua, 'ondas_cada' y 'peces_cada' = cada cuántos segundos (mínimo y máximo) nace una ondita o salta un pez cerca de la cámara, 'gotas_cascada' = gotas a la vez al pie de la cascada. animales: 'gallinas' = corrales (área en tiles [x0, y0, x1, y1] y cuántas), 'susto_gallina' = a cuántos píxeles del jugador salen corriendo, 'patos' en el lago, 'mariposas' de día y sus colores.",
 	"viento": {
 		"mecer": 1.2,
 		"franja": 0.06,
@@ -18,5 +18,39 @@
 			11
 		],
 		"gotas_cascada": 24
+	},
+	"animales": {
+		"gallinas": [
+			{
+				"area": [
+					37,
+					47,
+					43,
+					54
+				],
+				"cuantas": 4
+			},
+			{
+				"area": [
+					44,
+					60,
+					51,
+					63
+				],
+				"cuantas": 3
+			}
+		],
+		"susto_gallina": 40,
+		"patos": 3,
+		"lago_hasta_x": 36,
+		"mariposas": 6,
+		"colores_mariposa": [
+			"#ffe066",
+			"#ffffff",
+			"#ffa94d",
+			"#9ad0ff",
+			"#ffb3d1",
+			"#d7f58a"
+		]
 	}
 }

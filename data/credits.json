@@ -2856,6 +2856,14 @@
 		"fuentes": "grillos y ranas de noche (tools/arte/musica.js)"
 	},
 	{
+		"archivo": "assets/propio/animales.png",
+		"pieza": "propio_animales",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "gallina, pato y mariposa (hito 4), dibujados por tools/arte/animales.js"
+	},
+	{
 		"archivo": "assets/propio/baba.png",
 		"pieza": "propio_baba",
 		"licencia": "propio",

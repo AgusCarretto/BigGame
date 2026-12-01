@@ -70,6 +70,8 @@ var day_night: DayNight
 var wind: Wind
 ## El agua viva (onditas, peces, la cascada que salpica).
 var water_life: WaterLife
+## Gallinas, patos y mariposas.
+var critters: Critters
 var _vida: Dictionary = {}
 var _lamps: Array = []
 var _window_glows: Array[Node2D] = []
@@ -408,6 +410,11 @@ func _build_water() -> void:
 			if run.has_area():
 				_rect_shape(body, run)
 			run = r
+
+
+## Si en ese punto (píxeles) hay agua honda.
+func is_deep(p: Vector2) -> bool:
+	return _deep(Vector2i((p / _tile).floor()))
 
 
 ## Agua honda: ella y sus 8 vecinas son agua (lejos de la orilla).
@@ -1431,6 +1438,19 @@ func _build_ambient() -> void:
 	if _fall:
 		var fw: float = _fall.region_rect.size.x
 		water_life.add_waterfall(_fall.position + Vector2(fw / 2.0, _fall.region_rect.size.y), fw)
+	var animals: Dictionary = _vida["animales"]
+	var flowers: Array[Vector2i] = []
+	var lake: Array[Vector2i] = []
+	for y: int in _size.y:
+		for x: int in _size.x:
+			if ",v".contains(_rows[y][x]):
+				flowers.append(Vector2i(x, y))
+	for c: Vector2i in deep:
+		if c.x < int(animals["lago_hasta_x"]):
+			lake.append(c)
+	critters = Critters.new()
+	critters.setup(self, animals, flowers, lake)
+	add_child(critters)
 	day_night = DayNight.new()
 	day_night.name = "DayNight"
 	day_night.ambient = ambient
