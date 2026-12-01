@@ -20,7 +20,7 @@ func _initialize() -> void:
 		for x: int in range(92, 126):
 			if "viyrlueAa".contains(rows[y][x]):
 				se += 1
-	_check(se >= 250, "el prado del sureste ya no está vacío (%d cosas)" % se)
+	_check(se >= 200, "el prado del sureste ya no está vacío (%d cosas)" % se)
 	_section("plano")
 	_check_eq(Vector2i(rows[0].length(), rows.size()), Vector2i(128, 96), "128×96 celdas")
 	var spawn := _find(rows, "S")

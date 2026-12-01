@@ -20,6 +20,8 @@ const g = Array.from({ length: H }, () => Array(W).fill('.'));
 const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
 const set = (x, y, ch) => { if (inside(x, y)) g[y][x] = ch; };
 const get = (x, y) => (inside(x, y) ? g[y][x] : '#');
+// Si alguna celda a menos de r (sin contar la propia) es de alguno de esos caracteres.
+function near(x, y, chars, r = 1) { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if ((dx || dy) && chars.includes(get(x + dx, y + dy))) return true; return false; }
 const rect = (x0, y0, x1, y1, ch) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, ch); };
 
 // --- La aldea en el centro ---
@@ -48,21 +50,43 @@ rect(MOUTH.x, 0, MOUTH.x + 2, 2, 'M');
 const FALL = { x: 104, y: 0 };
 rect(FALL.x, 0, FALL.x + 2, 2, 'W');
 
+// --- Curvas (caminos y arroyo): Catmull-Rom por puntos de paso, en celdas; nada de giros en ángulo recto ---
+const spline = (pts, per = 20) => {
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, pts.length - 1)];
+    for (let k = 0; k < per; k++) {
+      const t = k / per, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map(j => 0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+};
+const stamp = (x, y, r, fn) => {
+  for (let cy = Math.floor(y - r - 1); cy <= y + r + 1; cy++) for (let cx = Math.floor(x - r - 1); cx <= x + r + 1; cx++)
+    if ((cx + 0.5 - x) ** 2 + (cy + 0.5 - y) ** 2 <= r * r) fn(cx, cy);
+};
+// Ancho que se ensancha y angosta a lo largo (wobble) y, si fade, se afina en las puntas (el camino se desvanece).
+const along = (pts, w, fn, { wobble = 0.25, fade = false, phase = 0 } = {}) => {
+  const sm = spline(pts);
+  sm.forEach(([x, y], k) => {
+    let r = (w / 2) * (1 + wobble * Math.sin(k * 0.09 + phase) * Math.sin(k * 0.031 + phase * 2));
+    if (fade) { const e = Math.min(k, sm.length - 1 - k) / (sm.length * 0.18); if (e < 1) r *= 0.45 + 0.55 * e; }
+    stamp(x, y, Math.max(0.55, r), fn);
+  });
+};
+
 // --- Agua: arroyo desde la cascada hasta el lago ---
 const water = (x, y) => { if (get(x, y) !== 'M' && get(x, y) !== '#') set(x, y, '~'); };
-// Pozón al pie de la cascada.
-rect(FALL.x - 1, 3, FALL.x + 3, 5, '~');
-// Baja por el este, con alguna curva, hasta las filas del arroyo de la aldea.
-let sx = FALL.x;
-for (let y = 6; y <= S1; y++) {
-  if (y % 9 === 0) sx += y % 18 === 0 ? -1 : 1;
-  for (let k = 0; k < 3; k++) water(sx + k, y);
-}
-// Hacia el oeste hasta la aldea, y desde la aldea hasta el lago.
-for (const y of streamRows) {
-  for (let x = VILLAGE_AT.x + VW; x <= sx + 2; x++) water(x, y);
-  for (let x = 30; x < VILLAGE_AT.x; x++) water(x, y);
-}
+// Pozón al pie de la cascada (redondo).
+stamp(FALL.x + 1.5, 4.6, 2.7, water);
+// Baja por el este con meandros; derecho donde lo cruza el puente de troncos (fila del camino del este) y dobla en
+// curva hasta las filas del arroyo de la aldea.
+const SMID = (S0 + S1 + 1) / 2;
+along([[FALL.x + 1.5, 5], [FALL.x - 1, 12], [FALL.x + 4, 19], [FALL.x - 0.5, 27], [FALL.x + 3.5, 34], [FALL.x + 1.5, 41], [FALL.x + 1.5, 50], [FALL.x - 4, SMID - 0.5], [VILLAGE_AT.x + VW + 6, SMID], [VILLAGE_AT.x + VW - 1, SMID]], 3.1, water, { wobble: 0.12, phase: 1 });
+// Del oeste de la aldea al lago.
+along([[VILLAGE_AT.x + 1, SMID], [VILLAGE_AT.x - 4, SMID + 0.3], [31, SMID + 2.5], [27, SMID + 4]], 3.1, water, { wobble: 0.1, phase: 2 });
 // Lago Espejo (oeste): una elipse con la isla en el medio.
 const LAKE = { x: 17, y: 63, rx: 15, ry: 21 };
 for (let y = LAKE.y - LAKE.ry; y <= LAKE.y + LAKE.ry; y++) for (let x = LAKE.x - LAKE.rx; x <= LAKE.x + LAKE.rx; x++) {
@@ -79,34 +103,25 @@ for (let y = 0; y < H; y++) for (let x = 0; x < 40; x++) {
 
 // --- Caminos ---
 const path_ = (x, y) => { const c = get(x, y); if (c === '.' || c === 'X' || c === ',' || c === 'j' || c === '_') set(x, y, '-'); };
-// De la plaza al norte, por el bosque, hasta la boca (con alguna curva).
-let px = MOUTH.x + 1;
-for (let y = VILLAGE_AT.y + 1; y >= 3; y--) {
-  if (y % 7 === 0 && y > 6) px += (y % 14 === 0) ? 1 : -1;
-  path_(px, y); path_(px + 1, y);
-}
-for (let y = 3; y <= 5; y++) { path_(MOUTH.x + 1, y); path_(MOUTH.x + 2, y); }
-// Al este: de la calle de la aldea a la colina, cruzando el arroyo por un puente de troncos.
+// De la plaza al norte, por el bosque, hasta la boca: curvas suaves, más ancho al llegar a la boca.
+along([[MOUTH.x + 1.5, VILLAGE_AT.y + 2], [MOUTH.x - 0.5, VILLAGE_AT.y - 5], [MOUTH.x + 3, 22], [MOUTH.x - 1, 14], [MOUTH.x + 1.5, 7], [MOUTH.x + 1.5, 3]], 2.6, path_, { phase: 3 });
+stamp(MOUTH.x + 1.5, 4.5, 2.2, path_);
+// Al este: de la calle de la aldea a la colina, derecho sobre el arroyo (puente de troncos).
 const EAST_ROW = VILLAGE_AT.y + 11;
-for (let x = VILLAGE_AT.x + VW - 2; x <= 116; x++) {
-  if (get(x, EAST_ROW) === '~') { set(x, EAST_ROW, 'Q'); set(x, EAST_ROW + 1, 'Q'); continue; }
-  path_(x, EAST_ROW); path_(x, EAST_ROW + 1);
-}
-// Al oeste: de la aldea a la orilla del lago (donde irá el muelle).
-for (let x = LAKE.x + LAKE.rx - 2; x <= VILLAGE_AT.x + 1; x++) { path_(x, EAST_ROW); path_(x, EAST_ROW + 1); }
-// Al sur: de la aldea a los campos y a las tres salidas cortadas (X, Z, Y).
+along([[VILLAGE_AT.x + VW - 3, EAST_ROW + 1], [VILLAGE_AT.x + VW + 6, EAST_ROW + 0.6], [FALL.x - 4, EAST_ROW + 1], [FALL.x + 7, EAST_ROW + 1], [112, EAST_ROW + 0.4]], 2.3, path_, { wobble: 0.15, phase: 4 });
+for (let x = FALL.x - 4; x <= FALL.x + 7; x++) for (const y of [EAST_ROW, EAST_ROW + 1]) if (get(x, y) === '~') set(x, y, 'Q');
+// Al oeste: de la aldea a la orilla del lago (el muelle).
+along([[VILLAGE_AT.x + 2, EAST_ROW + 1], [VILLAGE_AT.x - 4, EAST_ROW + 1.4], [LAKE.x + LAKE.rx - 1, EAST_ROW + 1.6]], 2.3, path_, { wobble: 0.2, phase: 5 });
+// Al sur: de la aldea a los campos y a las tres salidas cortadas (X, Z, Y), que se pierden en el borde del mapa.
 const SOUTH_START = VILLAGE_AT.y + VH - 1;
-for (let y = SOUTH_START; y < H; y++) { path_(64, y); path_(65, y); }
-for (let x = 12; x <= 118; x++) { path_(x, 82); path_(x, 83); }
-for (let y = 84; y < H; y++) { path_(12, y); path_(118, y); }
+along([[64.5, SOUTH_START], [63.5, 72], [65.5, 77], [64.5, 82.5]], 2.4, path_, { phase: 6 });
+along([[12.5, 95.5], [13, 88], [20, 83], [38, 82.6], [52, 83.4], [64.5, 82.6], [80, 82.4], [98, 83.3], [111, 82.8], [117.5, 87], [118.5, 95.5]], 2.2, path_, { phase: 7 });
+along([[64.5, 82.5], [65.5, 89], [64.5, 95.5]], 2.0, path_, { phase: 8 });
 
 // --- Colina de Don Elías (este): camino en zigzag, cementerio cercado y prado de flores ---
 const HILL = { x0: 110, y0: VILLAGE_AT.y, x1: 126, y1: 76 };
-let zx = 116;
-for (let y = EAST_ROW - 1; y >= HILL.y0 + 2; y--) {
-  path_(zx, y);
-  if ((EAST_ROW - y) % 3 === 0) { const nx = zx === 116 ? 112 : 116; for (let x = Math.min(zx, nx); x <= Math.max(zx, nx); x++) path_(x, y); zx = nx; }
-}
+// Sube en curvas hasta el cementerio (la abertura queda al sur, en x = 116).
+along([[110, EAST_ROW + 0.5], [114, EAST_ROW - 1.5], [112.5, EAST_ROW - 4], [115.5, EAST_ROW - 6], [116.5, HILL.y0 + 7]], 1.9, path_, { wobble: 0.15, phase: 9 });
 // Cementerio: cerca alrededor, con una abertura al sur.
 for (let x = 112; x <= 120; x++) { set(x, HILL.y0 + 1, 'f'); set(x, HILL.y0 + 6, x === 116 ? '-' : 'f'); }
 for (let y = HILL.y0 + 1; y <= HILL.y0 + 6; y++) { set(112, y, 'f'); set(120, y, 'f'); }
@@ -140,10 +155,8 @@ for (const [ch, b] of Object.entries(BUILDINGS)) {
   // Camino de la puerta hasta el camino más cercano de abajo.
   for (let y = b.door[1] + 1; y <= b.door[1] + 4 && get(b.door[0], y) !== '-'; y++) path_(b.door[0], y);
 }
-// Caminito de la casa de Elías: baja de la puerta, va al oeste por debajo de la torre y sube al camino del este.
-for (let y = 51; y <= 53; y++) path_(121, y);
-for (let x = 112; x <= 121; x++) path_(x, 53);
-for (let y = 47; y <= 53; y++) path_(112, y);
+// Caminito de la casa de Elías: sale del camino del este, pasa por debajo de la torre y sube a la puerta.
+along([[111, EAST_ROW + 1], [114, 51], [118.5, 53], [121.5, 51.5], [121.5, 50.5]], 1.7, path_, { wobble: 0.15, phase: 10 });
 // Muelle: dos filas de tablones que entran al lago desde el final del camino del oeste ("m" sobre el agua).
 const DOCK = { x0: 18, x1: 29, y0: EAST_ROW + 1, y1: EAST_ROW + 2 };
 for (let y = DOCK.y0; y <= DOCK.y1; y++) for (let x = DOCK.x0; x <= DOCK.x1; x++) {
@@ -158,16 +171,24 @@ clearing(14, 26, 4);  // aserradero
 clearing(84, 13, 3);  // círculo de hongos
 clearing(10, 7, 3);   // árbol hueco
 clearing(50, 9, 2);   // piedras rúnicas (una de las cinco)
-// Caminitos angostos hasta los claros.
-for (let x = 37; x <= MOUTH.x; x++) path_(x, 18);
-for (let x = 15; x <= 36; x++) path_(x, 24);
+// Sendas del bosque (finas, en curva, se desvanecen en las puntas): a los claros, a la piedra rúnica y a la cascada,
+// para que el bosque se pueda caminar.
+const senda = (pts, ph) => along(pts, 1.5, (x, y) => { const c = get(x, y); if (c === 'X' || c === 'k' || c === '.' || c === ',') set(x, y, '-'); }, { wobble: 0.3, fade: true, phase: ph });
+senda([[MOUTH.x, 19], [52, 17], [44, 19], [40, 18]], 11);
+senda([[33, 21], [27, 25], [20, 25.5], [16, 26]], 12);
+senda([[14, 23], [11, 17], [12, 12], [10, 9]], 13);
+senda([[MOUTH.x, 11], [56, 9.5], [52, 9]], 14);
+senda([[MOUTH.x + 3, 15], [72, 12], [80, 14], [84, 13]], 15);
+senda([[87, 12], [93, 9], [99, 7.5], [FALL.x - 1, 6]], 16);
+senda([[MOUTH.x + 3, 27], [75, 28], [88, 25], [96, 27]], 17);
 
 // --- Árboles: el bosque es tupido, con huecos; en el resto, bordes del mapa y algunos sueltos ---
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
   const c = get(x, y);
   if (c === 'X') {
     const nearPath = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => ['-', '~', 'k', 'Q', '#', 'M', 'W'].includes(get(x + dx, y + dy)));
-    set(x, y, !nearPath && (x + y) % 2 === 0 && rand() < 0.62 ? 'A' : (rand() < 0.12 ? 'a' : (rand() < 0.08 ? ',' : '.')));
+    const airy = near(x, y, ['-'], 2);
+    set(x, y, !nearPath && !airy && (x + y) % 2 === 0 && rand() < 0.58 ? 'A' : (rand() < (airy ? 0.06 : 0.12) ? 'a' : (rand() < 0.08 ? ',' : '.')));
   } else if (c === 'k') set(x, y, rand() < 0.1 ? ',' : '.');
 }
 for (let x = 0; x < W; x++) { if (get(x, H - 1) === '.') set(x, H - 1, x % 3 === 0 ? 'A' : '.'); }
@@ -184,7 +205,6 @@ for (let y = FOREST_END + 1; y < H; y++) for (let x = 1; x < W - 1; x++) {
 let seed2 = 4242;
 const rand2 = () => ((seed2 = (seed2 * 1664525 + 1013904223) >>> 0) / 4294967296);
 const inVillage = (x, y) => x >= VILLAGE_AT.x && x < VILLAGE_AT.x + VW && y >= VILLAGE_AT.y && y < VILLAGE_AT.y + VH;
-const near = (x, y, chars, r = 1) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if ((dx || dy) && chars.includes(get(x + dx, y + dy))) return true; return false; };
 const free = (x, y) => get(x, y) === '.' && !inVillage(x, y);
 // Lo que choca, lejos de caminos, agua, puentes y cercas (que nadie se trabe ni tape un paso).
 const freeSolid = (x, y) => free(x, y) && !near(x, y, ['-', '~', 'Q', 'b', 'f', 'm', 'g', '=', 'r', 'l', 'u', 'e', 'A'], 2);
