@@ -424,6 +424,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Wall%20Items/Paintings,%20Portraits.png
   - Archivos: 1
 
+- **lpcr_terrain_rocks_cliffs**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/Rocks,%20Cliffs.png
+  - Archivos: 1
+
 - **lpcr_terrain_rocks_grasslands**: Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/Rocks,%20Grasslands.png
   - Archivos: 1

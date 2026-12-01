@@ -62,6 +62,8 @@ var _floor_deco: Node2D
 var _doors: Dictionary = {} # letra de la casa -> pie de la puerta
 var _t: float = 0.0
 var _fall: Sprite2D
+## Grietas, salientes, musgo, raíces y enredaderas del acantilado.
+var cliff_details: CliffDetails
 ## La gente con sus rutinas por horario y la grilla por donde caminan.
 var townsfolk: Townsfolk
 ## El día y la noche (color del ambiente, faroles, ventanas, luciérnagas, sonidos).
@@ -117,6 +119,7 @@ func _ready() -> void:
 				"l": _log(base, c)
 				"u": _stump(base, c)
 				"e": _dead_tree(base, c)
+				"q": _cliff_rock(base, c)
 				"n": _deco("plantas", "nenufar" if _rng.randf() < 0.5 else "nenufar_b", _cell_center(c), -14)
 				"f": _fence(c)
 				"g": _crop(c)
@@ -479,6 +482,22 @@ func _build_cliff() -> void:
 	var mouth := Rect2i()
 	var fall := Rect2i()
 	var bottom: int = -1
+	# Parches de hiedra de 3 columnas, sueltos a lo largo (lejos de la boca y la cascada); el resto, cara lisa.
+	var ivy: Dictionary = {}
+	var rr := RandomNumberGenerator.new()
+	rr.seed = 5150
+	var x: int = 1
+	while cfg.has("hiedra") and x < _size.x - 3:
+		var clear: bool = true
+		for k: int in range(-2, 5):
+			if _char(Vector2i(x + k, 0)) in ["M", "W"]:
+				clear = false
+		if clear and rr.randf() < 0.12:
+			for k: int in 3:
+				ivy[x + k] = k
+			x += 3 + rr.randi_range(3, 9)
+		else:
+			x += 1
 	for c: Vector2i in _ground:
 		if _ground[c] != "roca":
 			continue
@@ -489,7 +508,8 @@ func _build_cliff() -> void:
 			"W":
 				fall = Rect2i(c, Vector2i.ONE) if fall.size == Vector2i.ZERO else fall.expand(c).expand(c + Vector2i.ONE)
 		if _char(c) != "M":
-			layer.set_cell(c, src, _coords(cfg["recorte"], cfg["cara"][c.y % (cfg["cara"] as Array).size()]))
+			var face: String = ("hiedra_%d_%d" % [ivy[c.x], c.y % 3]) if ivy.has(c.x) else str(cfg["cara"][c.y % (cfg["cara"] as Array).size()])
+			layer.set_cell(c, src, _coords(cfg["recorte"], face))
 	if bottom < 0:
 		return
 	var body := StaticBody2D.new()
@@ -497,6 +517,15 @@ func _build_cliff() -> void:
 	body.collision_layer = WALL_LAYER
 	add_child(body)
 	_rect_shape(body, Rect2(0, 0, _size.x * _tile, (bottom + 1) * _tile - 6))
+	var cols: Array[int] = []
+	for cx: int in _size.x:
+		if _char(Vector2i(cx, 0)) == "#":
+			cols.append(cx)
+	cliff_details = CliffDetails.new()
+	cliff_details.name = "CliffDetails"
+	cliff_details.z_index = -18
+	cliff_details.setup(cols, (bottom + 1) * _tile, _tile)
+	add_child(cliff_details)
 	if mouth.size != Vector2i.ZERO:
 		var arch := _sprite(cfg["recorte"], cfg["boca"])
 		arch.name = "DungeonMouth"
@@ -1226,6 +1255,18 @@ func _log(base: Vector2, c: Vector2i) -> void:
 	_rect_shape_local(body, Rect2(-len_ / 2.0 + 4, -14, len_ - 8, 14))
 	_shadow(body, Vector2(len_, 10), Vector2(3, 0))
 	add_child(body)
+
+
+## Roca marrón al pie del acantilado (Rocks, Cliffs de LPC Revised), distinta de sus vecinas.
+func _cliff_rock(base: Vector2, c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var rocks: Dictionary = recipe["acantilado"]["rocas"]
+	var pieza: String = _varied(c, rocks.keys(), r)
+	var hit: Array = rocks[pieza]
+	var body := _solid("rocas_acantilado", pieza, base + Vector2(r.randi_range(-6, 6), r.randi_range(-8, 0)), Vector2(hit[0], hit[1]), float(hit[0]) + 4.0)
+	body.name = "CliffRock"
+	(body.get_child(0) as Sprite2D).flip_h = r.randf() < 0.5
+	_tone(body.get_child(0) as Sprite2D, r, 0.5)
 
 
 func _stump(base: Vector2, c: Vector2i) -> void:

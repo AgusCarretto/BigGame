@@ -15,6 +15,9 @@ const W = 128, H = 96;
 const VILLAGE_AT = { x: 40, y: 34 };
 let seed = 20261130;
 const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+// Sorteo aparte para lo agregado después (flora, rocas del acantilado): no cambia lo que sale con rand().
+let seed2 = 4242;
+const rand2 = () => ((seed2 = (seed2 * 1664525 + 1013904223) >>> 0) / 4294967296);
 
 const g = Array.from({ length: H }, () => Array(W).fill('.'));
 const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
@@ -182,6 +185,11 @@ senda([[MOUTH.x + 3, 15], [72, 12], [80, 14], [84, 13]], 15);
 senda([[87, 12], [93, 9], [99, 7.5], [FALL.x - 1, 6]], 16);
 senda([[MOUTH.x + 3, 27], [75, 28], [88, 25], [96, 27]], 17);
 
+// Rocas marrones al pie del acantilado (q), lejos de la boca, la cascada y las sendas.
+for (let x = 1; x < W - 1; x++) for (const y of [3, 4]) {
+  const c = get(x, y);
+  if ((c === 'X' || c === '.') && !near(x, y, ['M', 'W', '-', '~', 'q'], 2) && rand2() < (y === 3 ? 0.16 : 0.06)) set(x, y, 'q');
+}
 // --- Árboles: el bosque es tupido, con huecos; en el resto, bordes del mapa y algunos sueltos ---
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
   const c = get(x, y);
@@ -202,8 +210,6 @@ for (let y = FOREST_END + 1; y < H; y++) for (let x = 1; x < W - 1; x++) {
 // --- Flora (hito 4): con su propio sorteo, para que lo de arriba salga igual que antes ---
 //   v flores silvestres (manchones)   i pasto alto        y hongos            p piedritas
 //   r roca grande (choca)             l tronco caído (choca)   u tocón (choca)   e árbol seco (choca)
-let seed2 = 4242;
-const rand2 = () => ((seed2 = (seed2 * 1664525 + 1013904223) >>> 0) / 4294967296);
 const inVillage = (x, y) => x >= VILLAGE_AT.x && x < VILLAGE_AT.x + VW && y >= VILLAGE_AT.y && y < VILLAGE_AT.y + VH;
 const free = (x, y) => get(x, y) === '.' && !inVillage(x, y);
 // Lo que choca, lejos de caminos, agua, puentes y cercas (que nadie se trabe ni tape un paso).
@@ -270,7 +276,8 @@ for (const a of recipe.aldeanos) {
 recipe.modelos.porche.ventanas = [[34, 80, 38, 22]];
 recipe.modelos.ladrillo.ventanas = [[84, 78, 24, 18], [50, 130, 24, 32]];
 recipe.modelos.grande.ventanas = [[116, 130, 26, 26], [182, 100, 24, 28]];
-recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca' };
+recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca', hiedra: true,
+  rocas: { grande: [50, 18], alta: [40, 16], redonda: [46, 16], chata: [48, 12], media: [24, 10], baja: [50, 12], baja_b: [46, 12], canto: [24, 10] } };
 recipe.cascada = { recorte: 'cascada', cuadros: ['c0', 'c1', 'c2', 'c3'], fps: 8 };
 // Flora del hito 4 (letras v i y p r l u e): qué piezas sortea cada una; las rocas, con su choque [ancho, fondo].
 const silvestres = [];

@@ -670,7 +670,42 @@
 			"cara_1",
 			"cara_2"
 		],
-		"boca": "boca"
+		"boca": "boca",
+		"hiedra": true,
+		"rocas": {
+			"grande": [
+				50,
+				18
+			],
+			"alta": [
+				40,
+				16
+			],
+			"redonda": [
+				46,
+				16
+			],
+			"chata": [
+				48,
+				12
+			],
+			"media": [
+				24,
+				10
+			],
+			"baja": [
+				50,
+				12
+			],
+			"baja_b": [
+				46,
+				12
+			],
+			"canto": [
+				24,
+				10
+			]
+		}
 	},
 	"cascada": {
 		"recorte": "cascada",
