@@ -82,6 +82,11 @@ func _initialize() -> void:
 	var cr: Critters = v.critters
 	var an: Dictionary = cr.cfg
 	_check(cr.spawned(), "los animales nacen cuando la región tiene su grilla")
+	# Trabajos con herramienta en la mano (a las 11: Ramiro pesca en el muelle, el aldeano corta leña en el aserradero).
+	var ramiro: Villager = v.townsfolk.person("ramiro")
+	var woodcutter: Villager = v.townsfolk.person("aldeano")
+	_check(ramiro != null and ramiro.tool_kind() == "pescar", "Ramiro pesca con su caña")
+	_check(woodcutter != null and woodcutter.tool_kind() == "cortar", "el aldeano corta leña con el hacha")
 	var want_hens: int = 0
 	for pen: Dictionary in an["gallinas"]:
 		want_hens += int(pen["cuantas"])

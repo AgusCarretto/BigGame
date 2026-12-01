@@ -30,12 +30,14 @@ var pause: float = 2.5
 var look: Vector2 = Vector2.DOWN
 var phrases: Array = []
 var partner: Villager
-## Lo que hace al llegar (guiado): quieto, sentado, trabajar, pasear.
+## Lo que hace al llegar (guiado): quieto, sentado, trabajar, pasear, y los trabajos con herramienta (WorkTool.KINDS).
 var activity: String = "quieto"
 var work_every: float = WORK_EVERY
 
 var _path: PackedVector2Array = PackedVector2Array()
 var _visual: CharacterVisual
+## La herramienta en la mano mientras trabaja (martillar, cortar, regar, barrer, pescar, leer, tejer).
+var _tool: WorkTool
 var _bubble: SpeechBubble
 var _talk: Interactable
 var _target: int = 0
@@ -59,6 +61,14 @@ func _ready() -> void:
 	_visual = CharacterVisual.new()
 	add_child(_visual)
 	_visual.build(character)
+	_tool = WorkTool.new()
+	_tool.name = "WorkTool"
+	_tool.visible = false
+	add_child(_tool)
+	_tool.ripple_requested.connect(func(at: Vector2) -> void:
+		var v: Node = get_parent()
+		if v is Village and (v as Village).water_life:
+			(v as Village).water_life.ripple(at, 6.0))
 	_visual.anim_finished.connect(func(a: String) -> void:
 		if a == "slash":
 			_visual.play("idle", look))
@@ -117,6 +127,8 @@ func set_activity(what: String, dir: Vector2, wander: Array[Vector2] = []) -> vo
 ## Guiado: camina por `path` y al llegar hace `what`.
 func walk(path: PackedVector2Array, what: String, dir: Vector2, wander: Array[Vector2] = []) -> void:
 	_path = path
+	if _tool:
+		_tool.set_kind("", dir)
 	activity = what
 	look = dir
 	points = wander
@@ -127,6 +139,7 @@ func walk(path: PackedVector2Array, what: String, dir: Vector2, wander: Array[Ve
 func swing() -> void:
 	if _path.is_empty() and _visual.has_anim("slash"):
 		_visual.play("slash", look, 1.0, false)
+		_tool.strike()
 
 
 ## Dice una frase suya al azar (para las charlas y las frases sueltas).
@@ -142,10 +155,15 @@ func random_phrase() -> String:
 
 func _apply_activity() -> void:
 	match activity:
-		"sentado":
+		"sentado", "leer", "tejer", "pescar":
 			_visual.play("sit" if _visual.has_anim("sit") else "idle", look)
 		_:
 			_visual.play("idle", look)
+	_tool.set_kind(activity, look)
+
+
+func tool_kind() -> String:
+	return _tool.kind if _tool and _tool.visible else ""
 
 
 func _physics_process(delta: float) -> void:
@@ -172,7 +190,7 @@ func _guided(delta: float) -> void:
 		"pasear":
 			if not points.is_empty():
 				_walk(delta)
-		"trabajar":
+		"trabajar", "martillar", "cortar":
 			if work_every > 0.0:
 				_work_t += delta
 				if _work_t >= work_every:

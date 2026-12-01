@@ -69,7 +69,7 @@ func _sync_forge() -> void:
 	if not sparks.hit.is_connected(_on_hammer):
 		sparks.hit.connect(_on_hammer)
 	var b: Villager = people.get("herrero")
-	var working: bool = b != null and not b.is_traveling() and b.activity == "trabajar" and b.global_position.distance_to(sparks.global_position) < 64.0
+	var working: bool = b != null and not b.is_traveling() and b.activity in ["trabajar", "martillar"] and b.global_position.distance_to(sparks.global_position) < 64.0
 	sparks.active = working
 	if b:
 		b.work_every = 0.0 if working else Villager.WORK_EVERY
