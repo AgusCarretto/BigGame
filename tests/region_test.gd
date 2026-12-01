@@ -21,6 +21,19 @@ func _initialize() -> void:
 			if "viyrlueAa".contains(rows[y][x]):
 				se += 1
 	_check(se >= 200, "el prado del sureste ya no está vacío (%d cosas)" % se)
+	_section("campos y prado")
+	var recipe: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rooms/recetas/region.json"))
+	var sizes: Dictionary = {}
+	var crops: Dictionary = {}
+	for f: Dictionary in recipe["campos"]:
+		sizes[Vector2i(int(f["en"][2]), int(f["en"][3]))] = true
+		crops[f["cultivo"]] = true
+	_check(sizes.size() >= 8 and crops.size() >= 6, "parcelas de %d tamaños y %d cultivos (no una grilla de copias)" % [sizes.size(), crops.size()])
+	_check(text.count("c") > 100, "pasillos de tierra arada entre las hileras (%d)" % text.count("c"))
+	var colors: Dictionary = {}
+	for m: Dictionary in recipe["flora_manchones"]:
+		colors[m["color"]] = true
+	_check(recipe["flora_manchones"].size() >= 20 and colors.size() >= 4, "manchones de flores de un color (%d, %d colores)" % [recipe["flora_manchones"].size(), colors.size()])
 	_section("plano")
 	_check_eq(Vector2i(rows[0].length(), rows.size()), Vector2i(128, 96), "128×96 celdas")
 	var spawn := _find(rows, "S")

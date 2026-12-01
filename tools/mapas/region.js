@@ -129,16 +129,33 @@ along([[110, EAST_ROW + 0.5], [114, EAST_ROW - 1.5], [112.5, EAST_ROW - 4], [115
 for (let x = 112; x <= 120; x++) { set(x, HILL.y0 + 1, 'f'); set(x, HILL.y0 + 6, x === 116 ? '-' : 'f'); }
 for (let y = HILL.y0 + 1; y <= HILL.y0 + 6; y++) { set(112, y, 'f'); set(120, y, 'f'); }
 // Prado de flores al pie.
-for (let y = 58; y <= HILL.y1; y++) for (let x = HILL.x0 - 4; x <= HILL.x1; x++) if (get(x, y) === '.' && rand() < 0.45) set(x, y, ',');
+// (las flores del pie de la colina son manchones de un color: se arman con la flora, más abajo)
 
-// --- Campos del sur: parcelas sembradas con cerca ---
-for (const [x0, y0] of [[44, 72], [56, 72], [70, 72], [82, 72], [44, 86], [70, 86], [82, 86]]) {
-  const x1 = x0 + 9, y1 = y0 + 6;
+// --- Campos del sur: parcelas de distintos tamaños y cultivos (no una grilla de copias) ---
+// Cada parcela: hileras sembradas (g) con pasillos de tierra arada entre medio (c), por donde camina la gente; unas
+// cercadas (con tranquera abajo) y otras abiertas. El cultivo de cada una va en recipe.campos.
+const FIELDS = [
+  [42, 71, 9, 6, 'trigo', true], [53, 72, 7, 5, 'maiz', true], [68, 71, 11, 7, 'zapallo', false], [81, 72, 6, 4, 'repollo', true],
+  [89, 71, 8, 6, 'lino', false], [44, 86, 7, 5, 'zanahoria', true], [54, 87, 6, 6, 'tomate', true], [70, 86, 10, 5, 'lechuga', false],
+  [83, 86, 5, 7, 'trigo', true], [92, 87, 9, 4, 'maiz', false],
+];
+const field = (x0, y0, w, h, fence) => {
+  const x1 = x0 + w - 1, y1 = y0 + h - 1;
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-    if (['-', '~'].includes(get(x, y))) continue;
+    if (['-', '~', 'Q', 'b'].includes(get(x, y))) continue;
     const edge = x === x0 || x === x1 || y === y0 || y === y1;
-    set(x, y, edge ? (x === x0 + 4 && y === y1 ? '-' : 'f') : 'g');
+    if (edge) set(x, y, fence ? (x === x0 + Math.floor(w / 2) && y === y1 ? 'c' : 'f') : 'c');
+    else set(x, y, (y - y0) % 2 === 1 ? 'g' : 'c');
   }
+};
+for (const [x0, y0, w, h, , fence] of FIELDS) field(x0, y0, w, h, fence);
+// La huerta del granjero (en la aldea): sus hileras con pasillos.
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (get(x, y) === 'g' && inside(x, y) && x >= VILLAGE_AT.x && x < VILLAGE_AT.x + VW && y < VILLAGE_AT.y + VH && (y % 2 === 1)) set(x, y, 'c');
+// Desde cada tranquera (hueco de la cerca) sale un pasillo derecho hacia adentro, para que se entre sin pisar nada.
+for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+  const gate = get(x - 1, y) === 'f' && get(x + 1, y) === 'f' && ['-', 'c'].includes(get(x, y));
+  if (!gate) continue;
+  for (const dy of [1, -1]) for (let k = y + dy; ['g', 'c'].includes(get(x, k)); k += dy) set(x, k, 'c');
 }
 // Fardos en los campos.
 for (let i = 0; i < 14; i++) { const x = 40 + Math.floor(rand() * 60), y = 70 + Math.floor(rand() * 24); if (get(x, y) === '.') set(x, y, 'h'); }
@@ -241,7 +258,7 @@ for (let y = 3; y < H; y++) for (const x of [0, W - 1]) if (get(x, y) === '.' &&
 for (let y = FOREST_END + 1; y < H; y++) for (let x = 1; x < W - 1; x++) {
   const outsideVillage = x < VILLAGE_AT.x || x >= VILLAGE_AT.x + VW || y >= VILLAGE_AT.y + VH;
   if (outsideVillage && get(x, y) === '.' && rand() < 0.025 && !(x > 100 && y > 56 && y < 77)) set(x, y, (x + y) % 2 ? 'A' : 'a');
-  else if (outsideVillage && get(x, y) === '.' && rand() < 0.03) set(x, y, ',');
+  else if (outsideVillage && get(x, y) === '.' && rand() < 0.012) set(x, y, ',');
 }
 
 // --- Flora (hito 4): con su propio sorteo, para que lo de arriba salga igual que antes ---
@@ -251,7 +268,10 @@ const inVillage = (x, y) => x >= VILLAGE_AT.x && x < VILLAGE_AT.x + VW && y >= V
 const free = (x, y) => get(x, y) === '.' && !inVillage(x, y);
 // Lo que choca, lejos de caminos, agua, puentes y cercas (que nadie se trabe ni tape un paso).
 const freeSolid = (x, y) => free(x, y) && !near(x, y, ['-', '~', 'Q', 'b', 'f', 'm', 'g', '=', 'r', 'l', 'u', 'e', 'A'], 2);
+const MANCHONES = [];
+const COLORS = ['roja', 'amarilla', 'azul', 'rosa', 'blanca'];
 const patch = (cx, cy, r, ch, p) => {
+  if (ch === 'v') MANCHONES.push({ en: [cx, cy], r, color: COLORS[Math.floor(rand2() * COLORS.length)] });
   for (let y = Math.floor(cy - r - 1); y <= cy + r + 1; y++) for (let x = Math.floor(cx - r - 1); x <= cx + r + 1; x++) {
     const d = Math.hypot((x - cx) / r, (y - cy) / (r * 0.75));
     if (d <= 1 + (rand2() - 0.5) * 0.5 && free(x, y) && rand2() < p) set(x, y, ch);
@@ -262,7 +282,8 @@ const patch = (cx, cy, r, ch, p) => {
 const SE = { x0: 64, y0: 59, x1: 125, y1: 93 };
 const inSE = (x, y) => x >= SE.x0 && x <= SE.x1 && y >= SE.y0 && y <= SE.y1;
 const pick = (x0, y0, x1, y1) => [x0 + rand2() * (x1 - x0), y0 + rand2() * (y1 - y0)];
-for (let i = 0; i < 16; i++) { const [cx, cy] = pick(92, 59, 124, 92); patch(cx, cy, 2 + rand2() * 2.5, 'v', 0.7); }
+for (let i = 0; i < 12; i++) { const [cx, cy] = pick(92, 59, 124, 92); patch(cx, cy, 2 + rand2() * 2.5, 'v', 0.85); }
+for (let i = 0; i < 7; i++) { const [cx, cy] = pick(HILL.x0 - 3, 56, HILL.x1, HILL.y1); patch(cx, cy, 1.8 + rand2() * 2, 'v', 0.85); }
 for (let i = 0; i < 6; i++) { const [cx, cy] = pick(64, 59, 92, 70); patch(cx, cy, 1.5 + rand2() * 2, 'v', 0.6); }
 for (let i = 0; i < 12; i++) { const [cx, cy] = pick(66, 59, 124, 92); patch(cx, cy, 1.2 + rand2() * 1.8, 'i', 0.65); }
 for (const [gx, gy] of [[98, 64], [116, 84], [101, 88], [86, 62]]) {
@@ -316,6 +337,10 @@ recipe.modelos.grande.ventanas = [[116, 130, 26, 26], [182, 100, 24, 28]];
 recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca', hiedra: true,
   rocas: { grande: [50, 18], alta: [40, 16], redonda: [46, 16], chata: [48, 12], media: [24, 10], baja: [50, 12], baja_b: [46, 12], canto: [24, 10] } };
 recipe.cascada = { recorte: 'cascada', cuadros: ['c0', 'c1', 'c2', 'c3'], fps: 8 };
+// Campos: rectángulo [x0, y0, ancho, alto] y su cultivo; lo sembrado fuera de ellos (la huerta) rota entre estos.
+recipe.campos = FIELDS.map(([x, y, w, h, cultivo]) => ({ en: [x, y, w, h], cultivo }));
+recipe.cultivos_huerta = ['repollo', 'lechuga', 'zanahoria', 'tomate'];
+recipe.cultivos_orden = ['repollo', 'zapallo', 'maiz', 'trigo', 'zanahoria', 'lino', 'lechuga', 'tomate'];
 // Casas de los vecinos: armadas por HouseGen (gen), con su dueño y, algunas, macetas junto a la puerta.
 NEIGHBORS.forEach((h, i) => {
   const deco = h.deco === 'macetas' ? [
@@ -327,6 +352,7 @@ NEIGHBORS.forEach((h, i) => {
 // Flora del hito 4 (letras v i y p r l u e): qué piezas sortea cada una; las rocas, con su choque [ancho, fondo].
 const silvestres = [];
 for (const c of ['roja', 'amarilla', 'azul', 'rosa', 'blanca']) for (const k of ['a', 'b', 'c', 'd']) silvestres.push(`${c}_${k}`);
+recipe.flora_manchones = MANCHONES;
 recipe.flora = {
   silvestres,
   pasto_alto: ['mata_a', 'mata_b', 'mata_c', 'alto_a', 'alto_b', 'alto_c', 'medio_a', 'medio_b', 'medio_c'],

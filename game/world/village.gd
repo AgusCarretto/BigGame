@@ -35,7 +35,7 @@ const WATER: String = "~nbQm"
 const ROCK: String = "#MW"
 ## Cuadros por segundo de la cascada.
 const FALL_FPS: float = 8.0
-const DIRT: String = "-gD"
+const DIRT: String = "-gcD"
 ## Letras de cosas: el piso de su celda sale de sus vecinos (plaza, camino o pasto).
 const THINGS: String = "SLxoKYNVBFHTRCEGwhjPUZO1234567890IJ"
 
@@ -332,6 +332,7 @@ func _build_ground() -> void:
 	ground = Ground.new()
 	ground.setup(_ground, _size, _tile, paths, _texture(terr["recorte"]), terr, _atlas[terr["recorte"]]["piezas"], _vida.get("piso", {}))
 	add_child(ground)
+	_build_tilled()
 
 
 func _layer(layer_name: String, ts: TileSet, z: int) -> TileMapLayer:
@@ -625,7 +626,8 @@ func _build_grid() -> void:
 	for y: int in _size.y:
 		for x: int in _size.x:
 			q.transform = Transform2D(0.0, Vector2((x + 0.5) * _tile, (y + 0.5) * _tile + 6.0))
-			var solid: bool = space.intersect_shape(q, 4).any(func(h: Dictionary) -> bool: return h["collider"] is StaticBody2D)
+			# Lo sembrado no choca con el jugador, pero la gente camina por los pasillos (no pisa las plantas).
+			var solid: bool = _char(Vector2i(x, y)) == "g" or space.intersect_shape(q, 4).any(func(h: Dictionary) -> bool: return h["collider"] is StaticBody2D)
 			_grid.set_point_solid(Vector2i(x, y), solid)
 
 
@@ -1078,16 +1080,59 @@ func _rect_shape_local(body: Node2D, r: Rect2) -> void:
 
 
 ## Huerta: surcos de tierra con plantas en hileras (una celda sí, una no).
+## Cultivo de una celda sembrada: el de su parcela (recipe.campos) o, en la huerta, uno por hilera; corrido, espejado,
+## con su tono y meciéndose apenas. La tierra arada de abajo es la capa "Tilled".
+const CROPS: Texture2D = preload("res://assets/propio/cultivos.png")
+
+
 func _crop(c: Vector2i) -> void:
-	if (c.x + c.y) % 2 != 0:
-		return
-	var crops: Array = recipe["cultivos"]
-	var s := _standing("plantas", crops[(c.x / 2 + c.y) % crops.size()])
+	var r := _cell_rng(c)
+	var kind: String = ""
+	for f: Dictionary in recipe.get("campos", []):
+		var e: Array = f["en"]
+		if Rect2i(int(e[0]), int(e[1]), int(e[2]), int(e[3])).has_point(c):
+			kind = f["cultivo"]
+	if kind == "":
+		var garden: Array = recipe.get("cultivos_huerta", ["repollo"])
+		kind = garden[(c.y / 2) % garden.size()]
+	var order: Array = recipe.get("cultivos_orden", ["repollo"])
+	var s := Sprite2D.new()
+	s.texture = CROPS
+	s.region_enabled = true
+	s.region_rect = Rect2(maxi(0, order.find(kind)) * 32, 0, 32, 32)
+	s.centered = false
+	s.position = Vector2(-16, -30)
+	s.flip_h = r.randf() < 0.5
+	_tone(s, r, 0.6)
 	var node := Node2D.new()
-	node.position = _cell_center(c) + Vector2(0, 10)
+	node.name = "Crop"
+	node.position = _cell_center(c) + Vector2(r.randi_range(-3, 3), 10)
 	node.add_child(s)
 	add_child(node)
-	_sway(s, 0.5)
+	_sway(s, 0.35)
+
+
+## Tierra arada (tilled_soil de LPC Revised) debajo de los cultivos y en los pasillos: borde orgánico según las vecinas.
+func _build_tilled() -> void:
+	var ts := TileSet.new()
+	ts.tile_size = Vector2i(_tile, _tile)
+	var src: int = _tile_source(ts, "tierra_arada", false)
+	var layer := _layer("Tilled", ts, -21)
+	var tilled := func(k: Vector2i) -> bool: return "gc".contains(_char(k)) and _char(k) != ""
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if not tilled.call(c):
+				continue
+			var n: bool = tilled.call(c + Vector2i.UP)
+			var so: bool = tilled.call(c + Vector2i.DOWN)
+			var w: bool = tilled.call(c + Vector2i.LEFT)
+			var e: bool = tilled.call(c + Vector2i.RIGHT)
+			var row: String = "t" if not n else ("b" if not so else "")
+			var col: String = "l" if not w else ("r" if not e else "")
+			var piece: String = (row + col) if (row + col) != "" else "c"
+			if piece == "t" or piece == "b" or piece == "l" or piece == "r" or piece == "c" or piece.length() == 2:
+				layer.set_cell(c, src, _coords("tierra_arada", piece))
 
 
 ## Decoración chata del piso (flores, fardos, nenúfares): no choca y queda debajo de todo lo que se para.
@@ -1224,17 +1269,23 @@ func _pick(r: RandomNumberGenerator, list: Array) -> String:
 	return str(list[r.randi() % list.size()])
 
 
-## Manchón de flores silvestres: cuatro a seis matitas de 16 px en el piso, casi todas de un mismo color por celda
-## (así se lee como manchón y no como puntitos sueltos).
+## Manchón de flores silvestres: todas del color de su manchón (recipe["flora_manchones"]: el más cercano), más tupidas
+## en el centro y ralas en el borde, así se leen como manchones con pasto limpio entre medio.
 func _wildflowers(c: Vector2i) -> void:
 	var r := _cell_rng(c)
-	var list: Array = recipe["flora"]["silvestres"]
-	var main_color: String = _pick(r, list).get_slice("_", 0)
-	for i: int in 4 + r.randi() % 3:
-		var pieza: String = _pick(r, list)
-		if r.randf() < 0.7:
-			pieza = main_color + "_" + pieza.get_slice("_", 1)
-		_deco("silvestres", pieza, _cell_center(c) + Vector2(r.randi_range(-12, 12), r.randi_range(-11, 11)))
+	var color: String = "amarilla"
+	var near: float = 99.0
+	var radius: float = 2.0
+	for m: Dictionary in recipe.get("flora_manchones", []):
+		var d: float = Vector2(c).distance_to(Vector2(m["en"][0], m["en"][1]))
+		if d < near:
+			near = d
+			color = m["color"]
+			radius = float(m["r"])
+	var density: float = clampf(1.0 - near / maxf(radius, 1.0), 0.2, 1.0)
+	var kinds: Array = ["a", "b", "c", "d"]
+	for i: int in 1 + int(density * 5.0):
+		_deco("silvestres", color + "_" + _pick(r, kinds), _cell_center(c) + Vector2(r.randi_range(-13, 13), r.randi_range(-12, 12)))
 
 
 ## Pasto alto: se para y se ordena por profundidad, no choca y lo mueve el viento.

@@ -28,7 +28,7 @@
 		{"desde": 23, "lugar": "herreria"}
 	],
 	"granjero": [
-		{"desde": 6, "lugar": "aldea", "punto": [48, 50], "hace": "pasear"},
+		{"desde": 6, "lugar": "aldea", "punto": [48, 49], "hace": "pasear"},
 		{"desde": 19, "lugar": "puerta:C"}
 	],
 	"mozo": [

@@ -4018,6 +4018,50 @@
 					64
 				]
 			}
+		},
+		{
+			"id": "tierra_arada",
+			"pieza": "lpcr_terrain_tilled_soil",
+			"archivo": "revised/Terrain/tilled_soil.png",
+			"tamano": 32,
+			"piezas": {
+				"tl": [
+					0,
+					0
+				],
+				"t": [
+					32,
+					0
+				],
+				"tr": [
+					64,
+					0
+				],
+				"l": [
+					0,
+					32
+				],
+				"c": [
+					32,
+					32
+				],
+				"r": [
+					64,
+					32
+				],
+				"bl": [
+					0,
+					64
+				],
+				"b": [
+					32,
+					64
+				],
+				"br": [
+					64,
+					64
+				]
+			}
 		}
 	],
 	"propios": [
@@ -4150,6 +4194,11 @@
 			"archivo": "assets/propio/empedrado.png",
 			"pieza": "propio_empedrado",
 			"descripcion": "empedrado de la plaza, dibujado por tools/arte/empedrado.js"
+		},
+		{
+			"archivo": "assets/propio/cultivos.png",
+			"pieza": "propio_cultivos",
+			"descripcion": "cultivos de la huerta y los campos, dibujados por tools/arte/cultivos.js"
 		}
 	],
 	"externos": [

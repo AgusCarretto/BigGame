@@ -476,6 +476,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Sewing%20&%20Weaving/Loom.png https://opengameart.org/content/lpc-tailor
   - Archivos: 1
 
+- **lpcr_terrain_tilled_soil**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/tilled_soil.png
+  - Archivos: 1
+
 - **lpcr_structure_floor_gritty_dirt**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Gritty%20Dirt.png https://opengameart.org/content/lpc-dungeon-elements
   - Archivos: 1
@@ -610,6 +614,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_cofre**: Carretto.Inc
   - Fuente: cofre cerrado y abierto, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
+- **propio_cultivos**: Carretto.Inc
+  - Fuente: cultivos de la huerta y los campos, dibujados por tools/arte/cultivos.js
   - Archivos: 1
 
 - **propio_empedrado**: Carretto.Inc
