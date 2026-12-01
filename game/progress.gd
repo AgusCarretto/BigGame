@@ -41,6 +41,11 @@ static var day: int = 1
 ## bendicion ("lista" hasta bajar, "activa" durante la bajada), simon_dia (día en que entrenaron juntos).
 static var secrets: Dictionary = {}
 static var _secrets_cfg: Dictionary = {}
+## Pesca (data/pesca.json): cuántos de cada pez tenés, el récord de tamaño de cada uno (cm) y las cañas que tenés.
+static var fish: Dictionary = {}
+static var fish_records: Dictionary = {}
+static var rods: Array = []
+static var _fish_cfg: Dictionary = {}
 const START_HOUR: float = 8.0
 
 static var _econ: Dictionary = {}
@@ -62,6 +67,9 @@ static func prog() -> Dictionary:
 static func new_game() -> void:
 	hero = {}
 	secrets = {}
+	fish = {}
+	fish_records = {}
+	rods = []
 	level = 1
 	xp = 0
 	points = 0
@@ -143,7 +151,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true)}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -164,6 +172,10 @@ static func from_dict(d: Dictionary) -> void:
 	hour = fposmod(float(d.get("hora", hour)), 24.0)
 	day = maxi(1, int(d.get("dia", day)))
 	secrets = (d.get("secretos", {}) as Dictionary).duplicate(true) if d.get("secretos", {}) is Dictionary else {}
+	var pz: Dictionary = d.get("pesca", {}) if d.get("pesca", {}) is Dictionary else {}
+	fish = _counts(pz.get("peces", {}))
+	fish_records = _counts(pz.get("records", {}))
+	rods = (pz.get("canas", []) as Array).duplicate() if pz.get("canas", []) is Array else []
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 
@@ -342,6 +354,71 @@ static func player_stats() -> Dictionary:
 	if str(secrets.get("bendicion", "")) == "activa":
 		st["vida"] += int(secrets_cfg()["bendicion"]["vida_extra"])
 	return st
+
+
+static func fish_cfg() -> Dictionary:
+	if _fish_cfg.is_empty():
+		_fish_cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/pesca.json"))
+	return _fish_cfg
+
+
+## El nombre del pez en el idioma del juego (clave FISH_<ID> de i18n/textos.csv).
+static func fish_name(id: String) -> String:
+	return TranslationServer.translate("FISH_%s" % id.to_upper())
+
+
+static func fish_def(id: String) -> Dictionary:
+	for f: Dictionary in fish_cfg()["peces"]:
+		if f["id"] == id:
+			return f
+	return {}
+
+
+## La mejor caña que tenés ("" si ninguna): la de la isla, la de Ramiro o la de bambú.
+static func best_rod() -> String:
+	for r: String in ["isla", "ramiro", "bambu"]:
+		if rods.has(r):
+			return r
+	return ""
+
+
+## Suma un pez pescado. Devuelve si es la primera vez que sale ese pez.
+static func add_fish(id: String, cm: int) -> bool:
+	var first: bool = not fish_records.has(id)
+	fish[id] = int(fish.get(id, 0)) + 1
+	fish_records[id] = maxi(int(fish_records.get(id, 0)), cm)
+	return first
+
+
+static func fish_count() -> int:
+	var n: int = 0
+	for k: String in fish:
+		n += int(fish[k])
+	return n
+
+
+## Saca un pez (el más barato) para el gato. Devuelve si había alguno.
+static func take_cheapest_fish() -> bool:
+	var best: String = ""
+	var price: int = 1 << 30
+	for k: String in fish:
+		if int(fish[k]) > 0 and int(fish_def(k).get("precio", 0)) < price:
+			best = k
+			price = int(fish_def(k).get("precio", 0))
+	if best == "":
+		return false
+	fish[best] = int(fish[best]) - 1
+	return true
+
+
+## Vende todos los pescados a Ramiro. Devuelve el oro.
+static func sell_all_fish() -> int:
+	var gold: int = 0
+	for k: String in fish:
+		gold += int(fish[k]) * int(fish_def(k).get("precio", 0))
+	fish = {}
+	banked += gold
+	return gold
 
 
 static func secrets_cfg() -> Dictionary:

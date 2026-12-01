@@ -296,3 +296,41 @@ PROMISE_CRACK,This crack... something strong could break it.,Esta grieta… con 
 PROMISE_CELLAR,"The wall is cracked, and cold air comes through. Something strong could open it.",La pared está agrietada y sale aire frío. Con algo fuerte se podría abrir.
 PROMISE_HOOK,"Out on the island there is a post with an iron ring. With a hook, you could reach it.",Allá en la isla hay un poste con una argolla. Con un gancho se podría llegar.
 PROMISE_WELL,"The bottom is too dark to see. With a lantern, maybe.","El fondo está demasiado oscuro. Con un farol, quizás."
+VERB_FISH,Fish,Pescar
+FISH_TOO_SOON,Too soon! The fish got scared.,¡Muy pronto! El pez se asustó.
+FISH_GOT_AWAY,It got away...,Se escapó…
+FISH_ESCAPED,The line went slack. It got away.,Se aflojó la línea. Se escapó.
+FISH_NO_WATER,Too close to land.,Muy cerca de la orilla.
+FISH_COIN,An old coin from under the dock! +%d gold,¡Una moneda vieja de debajo del muelle! +%d de oro
+FISH_CM,%d cm,%d cm
+FISH_NEW,New!,¡Nuevo!
+FISH_UNKNOWN,???,???
+FISH_LOG_TITLE,Fishing log: %d of %d,Registro de pesca: %d de %d
+BAG_TAB_FISH,Fishing,Pesca
+FISH_TUT_CAST,"Hold to charge the cast, release to throw.",Mantené para cargar el lanzamiento y soltá para tirar.
+FISH_TUT_WAIT,Wait... small nibbles do not count.,Esperá… las picaditas no cuentan.
+FISH_TUT_BITE,Now! Tap!,¡Ahora! ¡Tocá!
+FISH_TUT_REEL,"Hold to raise, release to lower: stay on the green.",Mantené para subir y soltá para bajar: quedate en lo verde.
+FISH_TUT_AGAIN,Almost! Try again.,¡Casi! Probá de nuevo.
+FISH_SIMON_1,"Come here, they're biting today. This rod was mine when I was little; now it's yours. It's bamboo, don't laugh.","Vení, que hoy pican. Esta caña era mía cuando era chico; ahora es tuya. Es de bambú, no te rías."
+FISH_SIMON_2,"That's it! Look how pretty. It's a mojarra, but it's YOUR mojarra.","¡Eso! Mirá qué lindo. Es una mojarra, pero es tu mojarra."
+FISH_SIMON_3,"My mom used to fish here. Dad says she'd sit me on her knees and call me ""little fish"". I don't remember any of it, but I like when he tells me.","Mi mamá pescaba acá. Papá dice que me sentaba en sus rodillas y me decía ""pescadito"". No me acuerdo de nada, pero me gusta que me lo cuente."
+FISH_SIMON_4,"She used to say that what the lake takes, the lake gives back. Dad still comes to look at the water sometimes.","Ella decía que lo que el lago se lleva, el lago lo devuelve. Papá todavía viene a mirar el agua a veces."
+OPT_SELL_FISH,Sell fish,Vender pescados
+OPT_BUY_ROD,Buy rod (%d),Comprar caña (%d)
+FISH_SOLD,Ramiro weighs each one and pays you %d gold.,Ramiro pesa uno por uno y te paga %d de oro.
+ROD_BOUGHT,"A good rod, light and strong. The green zone will be bigger.","Una buena caña, liviana y firme. La zona verde va a ser más grande."
+ROD_NO_GOLD,It costs %d gold. Come back when you have it.,Sale %d de oro. Volvé cuando lo tengas.
+CAT_WANTS_FISH,"The cat sniffs your hands and looks at you, disappointed. It wants a fish.","El gato te huele las manos y te mira, decepcionado. Quiere un pescado."
+FISH_MOJARRA,Mojarra,Mojarra
+FISH_PEJERREY,Silverside,Pejerrey
+FISH_BAGRECITO,Little catfish,Bagrecito
+FISH_DIENTUDO,Toothy,Dientudo
+FISH_CARPA,Carp,Carpa
+FISH_TARARIRA,Wolf fish,Tararira
+FISH_PERCA,Perch,Perca
+FISH_LUCIO,Silver pike,Lucio plateado
+FISH_TRUCHA_ARCOIRIS,Rainbow trout,Trucha arcoíris
+FISH_TRUCHA_MARRON,Brown trout,Trucha marrón
+FISH_PEZ_LUNA,Moonfish,Pez luna
+FISH_VIEJO_BIGOTES,Old Whiskers,El Viejo Bigotes

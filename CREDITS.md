@@ -680,6 +680,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: tema del prólogo, compuesto y sintetizado por tools/arte/musica.js
   - Archivos: 1
 
+- **propio_peces**: Carretto.Inc
+  - Fuente: los 12 peces de la región, dibujados por tools/arte/peces.js
+  - Archivos: 1
+
 - **propio_pocion**: Carretto.Inc
   - Fuente: icono de poción, dibujado por tools/arte/propio.js
   - Archivos: 1

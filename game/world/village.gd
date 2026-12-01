@@ -78,6 +78,8 @@ var water_life: WaterLife
 var critters: Critters
 ## Los secretos y lugares especiales (hito 5).
 var secrets: Secrets
+## La pesca (hito 6).
+var fishing: Fishing
 ## Un secreto pide mostrar un texto (ya traducido) o dar oro.
 signal secret_message(text: String)
 var _vida: Dictionary = {}
@@ -1650,6 +1652,9 @@ func _build_ambient() -> void:
 	secrets = Secrets.new()
 	secrets.setup(self, recipe.get("secretos", []))
 	add_child(secrets)
+	fishing = Fishing.new()
+	fishing.setup(self)
+	add_child(fishing)
 	day_night = DayNight.new()
 	day_night.name = "DayNight"
 	day_night.ambient = ambient

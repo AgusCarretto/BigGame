@@ -1,0 +1,238 @@
+{
+	"_comentario": "Pesca (docs/diseno/mundo.md, sección 9; game/world/fishing.gd). lanzar: segundos para cargar del todo y distancia del corcho en píxeles (cerca, lejos). espera: segundos hasta la picada y cuántas picaditas falsas. picada: segundos para tocar (raros, menos). recoger: velocidad del indicador (sube al mantener, baja al soltar), cuánto se llena la captura dentro de la zona y cuánto se vacía afuera (por segundo), y el tope de segundos. zona: cómo se mueve la zona verde según el pez. canas: tamaño de la zona verde (fracción del arco) y precio. peces: lugares (muelle, orilla, arroyo, estanque), hora (dia, noche o siempre), tamaño en cm, precio de venta a Ramiro, peso (qué tan seguido sale), movimiento y si es raro. El orden es el de assets/propio/peces.png. monedas_muelle: oro de la moneda vieja (una por día, pescando justo debajo del muelle).",
+	"lanzar": {
+		"carga_s": 1.1,
+		"distancia": [
+			28,
+			110
+		]
+	},
+	"espera": {
+		"segundos": [
+			3.2,
+			6
+		],
+		"picaditas": [
+			0,
+			2
+		]
+	},
+	"picada": {
+		"ventana": 0.5,
+		"ventana_rara": 0.3,
+		"ventana_tutorial": 0.9
+	},
+	"recoger": {
+		"sube": 1.5,
+		"baja": 1.1,
+		"llena": 0.42,
+		"vacia": 0.26,
+		"inicio": 0.3,
+		"tope_s": 11
+	},
+	"zona": {
+		"tranquilo": {
+			"vel": 0.35,
+			"salto": 0
+		},
+		"nervioso": {
+			"vel": 1.4,
+			"salto": 0
+		},
+		"tirones": {
+			"vel": 0.15,
+			"salto": 0.32
+		}
+	},
+	"canas": {
+		"bambu": {
+			"zona": 0.24,
+			"precio": 0
+		},
+		"ramiro": {
+			"zona": 0.32,
+			"precio": 120
+		},
+		"isla": {
+			"zona": 0.4,
+			"precio": 0
+		}
+	},
+	"peces": [
+		{
+			"id": "mojarra",
+			"lugares": [
+				"orilla",
+				"muelle"
+			],
+			"hora": "siempre",
+			"cm": [
+				6,
+				14
+			],
+			"precio": 6,
+			"peso": 10,
+			"mueve": "tranquilo"
+		},
+		{
+			"id": "pejerrey",
+			"lugares": [
+				"orilla",
+				"muelle"
+			],
+			"hora": "dia",
+			"cm": [
+				15,
+				30
+			],
+			"precio": 12,
+			"peso": 6,
+			"mueve": "nervioso"
+		},
+		{
+			"id": "bagrecito",
+			"lugares": [
+				"orilla"
+			],
+			"hora": "noche",
+			"cm": [
+				10,
+				22
+			],
+			"precio": 10,
+			"peso": 6,
+			"mueve": "tirones"
+		},
+		{
+			"id": "dientudo",
+			"lugares": [
+				"orilla",
+				"arroyo"
+			],
+			"hora": "siempre",
+			"cm": [
+				12,
+				24
+			],
+			"precio": 9,
+			"peso": 6,
+			"mueve": "nervioso"
+		},
+		{
+			"id": "carpa",
+			"lugares": [
+				"muelle"
+			],
+			"hora": "siempre",
+			"cm": [
+				30,
+				70
+			],
+			"precio": 22,
+			"peso": 6,
+			"mueve": "tranquilo"
+		},
+		{
+			"id": "tararira",
+			"lugares": [
+				"muelle"
+			],
+			"hora": "noche",
+			"cm": [
+				35,
+				65
+			],
+			"precio": 30,
+			"peso": 4,
+			"mueve": "tirones"
+		},
+		{
+			"id": "perca",
+			"lugares": [
+				"muelle"
+			],
+			"hora": "dia",
+			"cm": [
+				20,
+				40
+			],
+			"precio": 18,
+			"peso": 5,
+			"mueve": "nervioso"
+		},
+		{
+			"id": "lucio",
+			"lugares": [
+				"muelle"
+			],
+			"hora": "siempre",
+			"cm": [
+				40,
+				90
+			],
+			"precio": 34,
+			"peso": 3,
+			"mueve": "tirones"
+		},
+		{
+			"id": "trucha_arcoiris",
+			"lugares": [
+				"arroyo"
+			],
+			"hora": "dia",
+			"cm": [
+				22,
+				48
+			],
+			"precio": 26,
+			"peso": 5,
+			"mueve": "nervioso"
+		},
+		{
+			"id": "trucha_marron",
+			"lugares": [
+				"arroyo"
+			],
+			"hora": "noche",
+			"cm": [
+				24,
+				52
+			],
+			"precio": 28,
+			"peso": 4,
+			"mueve": "tirones"
+		},
+		{
+			"id": "pez_luna",
+			"lugares": [
+				"estanque"
+			],
+			"hora": "siempre",
+			"cm": [
+				15,
+				25
+			],
+			"precio": 80,
+			"peso": 2,
+			"mueve": "nervioso",
+			"raro": true
+		},
+		{
+			"id": "viejo_bigotes",
+			"lugares": [],
+			"hora": "noche",
+			"cm": [
+				150,
+				150
+			],
+			"precio": 0,
+			"peso": 0,
+			"mueve": "tirones",
+			"raro": true,
+			"leyenda": true
+		}
+	],
+	"monedas_muelle": {
+		"oro": 15
+	}
+}

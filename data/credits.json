@@ -3080,6 +3080,14 @@
 		"fuentes": "tema del prólogo, compuesto y sintetizado por tools/arte/musica.js"
 	},
 	{
+		"archivo": "assets/propio/peces.png",
+		"pieza": "propio_peces",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "los 12 peces de la región, dibujados por tools/arte/peces.js"
+	},
+	{
 		"archivo": "assets/propio/pocion.png",
 		"pieza": "propio_pocion",
 		"licencia": "propio",

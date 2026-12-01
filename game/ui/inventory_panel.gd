@@ -56,7 +56,7 @@ func _ready() -> void:
 	head.size = Vector2(UiKit.SCREEN.size.x - 28, 34)
 	head.add_theme_constant_override("separation", 8)
 	var group := ButtonGroup.new()
-	for id: String in ["personaje", "puntos"]:
+	for id: String in ["personaje", "puntos", "pesca"]:
 		var t := UiKit.tab("")
 		t.button_group = group
 		t.pressed.connect(show_tab.bind(id))
@@ -71,6 +71,7 @@ func _ready() -> void:
 	panel.add_child(head)
 	_build_hero_page(panel)
 	_build_points_page(panel)
+	_build_fish_page(panel)
 	_build_detail(panel)
 	_dim.visible = false
 	update_badge()
@@ -102,6 +103,7 @@ func show_tab(tab: String) -> void:
 		(_tabs[id] as Button).set_pressed_no_signal(id == tab)
 	_hero_page.visible = tab == "personaje"
 	_points_page.visible = tab == "puntos"
+	_fish_page.visible = tab == "pesca"
 	_detail.visible = false
 	refresh()
 
@@ -149,6 +151,9 @@ func detail_visible() -> bool:
 func refresh() -> void:
 	(_tabs["personaje"] as Button).text = tr("BAG_TAB_HERO")
 	(_tabs["puntos"] as Button).text = tr("BAG_TAB_POINTS") + (" +%d" % Progress.points if Progress.points > 0 else "")
+	(_tabs["pesca"] as Button).text = tr("BAG_TAB_FISH")
+	if _fish_page.visible:
+		_refresh_fish()
 	update_badge()
 	if _tab == "personaje":
 		_refresh_hero()
@@ -360,6 +365,56 @@ func _show_detail(cell: Dictionary) -> void:
 
 
 # --- Pestaña puntos ---
+
+## Registro de pesca: los 12 peces en grilla; los que faltan, en silueta; con el récord de tamaño de cada uno.
+var _fish_page: VBoxContainer
+const FISH_SHEET: Texture2D = preload("res://assets/propio/peces.png")
+
+
+func _build_fish_page(panel: Panel) -> void:
+	_fish_page = VBoxContainer.new()
+	_fish_page.name = "FishLog"
+	_fish_page.position = Vector2(14, 56)
+	_fish_page.size = Vector2(UiKit.SCREEN.size.x - 28, UiKit.SCREEN.size.y - 66)
+	_fish_page.add_theme_constant_override("separation", 6)
+	_fish_page.visible = false
+	panel.add_child(_fish_page)
+
+
+func _refresh_fish() -> void:
+	UiKit.clear(_fish_page)
+	var list: Array = Progress.fish_cfg()["peces"]
+	var got: int = list.filter(func(f: Dictionary) -> bool: return Progress.fish_records.has(f["id"])).size()
+	_fish_page.add_child(UiText.label(tr("FISH_LOG_TITLE") % [got, list.size()], UiText.SIZE, GOLD))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
+	_fish_page.add_child(grid)
+	for i: int in list.size():
+		var f: Dictionary = list[i]
+		var known: bool = Progress.fish_records.has(f["id"])
+		var cell := HBoxContainer.new()
+		cell.name = "Fish_" + str(f["id"])
+		cell.custom_minimum_size = Vector2(196, 34)
+		var icon := TextureRect.new()
+		var at := AtlasTexture.new()
+		at.atlas = FISH_SHEET
+		at.region = Rect2(i * 32, 0, 32, 16)
+		icon.texture = at
+		icon.custom_minimum_size = Vector2(64, 32)
+		icon.stretch_mode = TextureRect.STRETCH_SCALE
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.modulate = Color.WHITE if known else Color(0, 0, 0, 0.8)
+		cell.add_child(icon)
+		var info := VBoxContainer.new()
+		info.add_theme_constant_override("separation", 0)
+		info.add_child(UiText.label(Progress.fish_name(str(f["id"])) if known else tr("FISH_UNKNOWN"), UiText.SIZE, UiKit.TEXT if known else MUTED))
+		if known:
+			info.add_child(UiText.label(tr("FISH_CM") % int(Progress.fish_records[f["id"]]), UiText.SIZE, MUTED))
+		cell.add_child(info)
+		grid.add_child(cell)
+
 
 func _build_points_page(panel: Panel) -> void:
 	_points_page = VBoxContainer.new()

@@ -213,6 +213,23 @@ func talk(id: String) -> void:
 			options.append({"text": tr("OPT_SMITH"), "action": _open_smith})
 		["anciano", _]:
 			options.append({"text": tr("OPT_ELDER"), "action": _open_elder})
+		["ramiro", _]:
+			# Ramiro compra los pescados y vende su caña.
+			if Progress.fish_count() > 0:
+				options.append({"text": tr("OPT_SELL_FISH"), "action": func() -> void:
+					var gold: int = Progress.sell_all_fish()
+					_sfx("shop")
+					_secret_text(tr("FISH_SOLD") % gold)})
+			if not Progress.rods.has("ramiro"):
+				var price: int = int(Progress.fish_cfg()["canas"]["ramiro"]["precio"])
+				options.append({"text": tr("OPT_BUY_ROD") % price, "action": func() -> void:
+					if Progress.banked < price:
+						_secret_text(tr("ROD_NO_GOLD") % price)
+						return
+					Progress.banked -= price
+					Progress.rods.append("ramiro")
+					_sfx("shop")
+					_secret_text(tr("ROD_BOUGHT"))})
 	options.append({"text": tr("BYE"), "action": Callable()})
 	# Los aldeanos no venden nada: dicen una de sus frases. Quien atiende un local, fuera de él, dice su horario.
 	var lines: Array = npc.get("frases", [])
@@ -231,6 +248,40 @@ func _secret_text(text: String) -> void:
 	_sfx("talk")
 	dialog.open("", "", text, [{"text": tr("SECRET_OK"), "action": Callable()}])
 	_save()
+
+
+## La primera tarde en el muelle (historia.md 11.7): Simón te da su caña de bambú y te enseña a pescar.
+var _scene_simon: Villager
+
+
+func _fishing_scene(v: Village) -> void:
+	_scene_simon = Villager.new()
+	_scene_simon.id = "simon"
+	_scene_simon.name = "SceneSimon"
+	_scene_simon.character = str((_npcs.get("simon", {}) as Dictionary).get("personaje", "simon"))
+	_scene_simon.position = player.global_position + Vector2(-26, 0)
+	_scene_simon.look = Vector2.RIGHT
+	v.add_child(_scene_simon)
+	_sfx("talk")
+	dialog.open(tr("NPC_SIMON"), "simon", tr("FISH_SIMON_1"), [{"text": tr("WAKE_GO"), "action": func() -> void:
+		v.fishing.start_tutorial()
+		_save()}])
+
+
+func _fishing_scene_end(v: Village) -> void:
+	var lines: Array[String] = ["FISH_SIMON_2", "FISH_SIMON_3", "FISH_SIMON_4"]
+	_simon_line(v, lines, 0)
+
+
+func _simon_line(v: Village, lines: Array[String], i: int) -> void:
+	var last: bool = i == lines.size() - 1
+	_sfx("talk")
+	dialog.open(tr("NPC_SIMON"), "simon", tr(lines[i]), [{"text": tr("WAKE_NEXT") if not last else tr("BYE"), "action": func() -> void:
+		if last:
+			if is_instance_valid(_scene_simon):
+				_scene_simon.queue_free()
+		else:
+			_simon_line(v, lines, i + 1)}])
 
 
 ## La caja del escondite del árbol hueco: chucherías y oro, una sola vez.
@@ -348,6 +399,13 @@ func _build() -> void:
 		r.seed_override = int(_room_cfg.get("semilla", -1))
 		room = r
 	add_child(room)
+	# La pesca se arma en el _ready de la aldea: se conecta después de agregarla.
+	if room is Village and (room as Village).fishing:
+		var v: Village = room
+		v.fishing.message.connect(func(text: String) -> void: toast.show_text(text))
+		v.fishing.caught.connect(func(_id: String, _cm: int, _first: bool) -> void: _save())
+		v.fishing.simon_scene.connect(_fishing_scene.bind(v))
+		v.fishing.tutorial_done.connect(_fishing_scene_end.bind(v))
 	player = PLAYER_SCENE.instantiate()
 	room.add_child(player)
 	player.global_position = room.player_spawn()

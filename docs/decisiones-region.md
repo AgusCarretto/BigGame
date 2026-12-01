@@ -390,3 +390,53 @@ Capturas de antes y después de cada punto en `docs/capturas-v05/pulido/` (`ante
 13. **Techos:** caída (más claro hacia la cumbrera), aguas laterales en sombra, cumbrera, alero de madera y su sombra sobre la pared. Las paredes se oscurecen al pie, y las de madera tienen tablas con tono y desgaste.
 14. **Empedrado:** menos contraste (tonos más parejos, luz y sombra más suaves, juntas más claras).
 15. **Borde sur de la plaza:** el empedrado sigue hasta el puente y ya no queda la mancha de tierra.
+
+## Hito 6: pesca (v0.6.0)
+
+Capturas en `docs/capturas-v05/pesca/`, una por fase: Simón, cargar, esperar, picada, recoger, el pez que sale, el registro y el Viejo Bigotes. Las genera `tools/capturas_pesca.gd`. La lógica está en `game/world/fishing.gd` (`Fishing`) y los valores en `data/pesca.json`.
+
+**Minijuego** (un botón: frente al agua, con caña, dice "Pescar"):
+- **Cargar:** mantener llena la barra de fuerza en 1,1 s; al soltar, el corcho cae a entre 28 y 110 px. Más lejos, más grande.
+- **Esperar:** de 3,2 a 6 s, con 0 a 2 picaditas falsas. Tocar antes de la picada espanta al pez.
+- **Picada:** aparece el "!", el corcho se hunde y el celu vibra (`Input.vibrate_handheld`). Hay 0,5 s para tocar; 0,3 s los raros (0,9 s en el tutorial).
+- **Recoger:** un arco al costado con la zona verde. Mantener sube el indicador y soltar lo baja. Adentro de la zona la captura se llena y afuera se vacía. La zona se mueve según el pez (tranquilo, nervioso o a tirones), y su tamaño depende de la caña.
+- **El pez sale:** salta hasta el jugador con su nombre, el tamaño y "¡Nuevo!" la primera vez.
+- **Duración:** entre 5 y 18,6 s por pez (tope de 11 s para recoger). `fishing_test` lo controla.
+
+**Dónde:**
+- **muelle:** lago, peces más grandes;
+- **orilla:** peces chicos;
+- **arroyo:** truchas;
+- **estanque escondido:** raros, solo con las runas resueltas.
+
+Cada pez tiene su hora: día, noche o siempre.
+
+**Los 12 peces** (`tools/arte/peces.js`, el mismo dibujo es ícono y silueta):
+
+| Grupo | Peces |
+|---|---|
+| Orilla | mojarra, pejerrey, bagrecito, dientudo |
+| Lago | carpa, tararira, perca, lucio plateado |
+| Arroyo | trucha arcoíris, trucha marrón |
+| Estanque | pez luna (raro) |
+| Leyenda | el Viejo Bigotes |
+
+El Viejo Bigotes es una sombra enorme que de noche pasa despacio bajo el muelle. No entra en ningún sorteo: es para la misión.
+
+**Cañas:**
+- **Bambú:** te la da Simón la primera tarde en el muelle (de 13 a 17, sin caña), con la escena de historia.md 11.7. La primera pesca es el tutorial: pica una mojarra, y después Simón cuenta lo de su mamá.
+- **Ramiro:** se le compra a él por 120.
+- **Isla:** queda en los datos para el secreto 4.
+
+**Usos:**
+- **Ramiro** compra todos los pescados.
+- **El gato** pide un pescado: el más barato que tengas.
+- **Moneda vieja:** pescando justo debajo del muelle (carga corta), sale una por día (15 de oro).
+
+**Registro** en la pantalla de personaje, pestaña "Pesca": los 12 peces, con silueta los que faltan, el nombre y el récord de tamaño.
+
+**Decisiones:**
+- **Estado del jugador:** pescar es un estado propio (`Player.State.FISH`): no se mueve y el botón lo lee el minijuego.
+- **Dirección:** el jugador recuerda hacia dónde mira (`facing`) para saber si mira al agua.
+- **Escena de Simón:** lo pone en el muelle solo mientras dura la escena. A esa hora su rutina lo tiene en la posada, así que no aparece dos veces.
+- **Fallas:** si el pez se escapa o te apurás, aparece un aviso corto, no un diálogo.

@@ -31,6 +31,8 @@ var village: Village
 var cfg: Dictionary
 var runes: Array = [] # [nodo del símbolo, id]
 var circle_center: Vector2 = Vector2.INF
+## Centro del estanque escondido (ahí pican los peces raros).
+var pond_center: Vector2 = Vector2.INF
 var tile_at: Vector2 = Vector2.INF
 var cat: Node2D
 var _list: Array = []
@@ -215,6 +217,7 @@ func runes_lit() -> int:
 
 
 func _pond(c: Vector2i) -> void:
+	pond_center = village._cell_center(c)
 	_sparkle = CPUParticles2D.new()
 	_sparkle.name = "PondSparkle"
 	_sparkle.position = village._cell_center(c)
@@ -345,6 +348,10 @@ func feed_cat() -> void:
 	var last: int = int(Progress.secrets.get("gato_ultimo", -99))
 	if last == Progress.day:
 		_say("CAT_FED_TODAY")
+		return
+	# Desde que hay pesca, el gato pide un pescado (el más barato que tengas).
+	if not Progress.take_cheapest_fish():
+		_say("CAT_WANTS_FISH")
 		return
 	var count: int = int(Progress.secrets.get("gato_dias", 0)) + 1 if last == Progress.day - 1 else 1
 	Progress.secrets["gato_dias"] = count

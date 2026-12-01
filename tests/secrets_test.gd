@@ -50,6 +50,11 @@ func _initialize() -> void:
 	_check(is_instance_valid(s.cat), "abajo hay un gato")
 	main.dialog.close()
 	var start_day: int = Progress.day
+	Progress.fish = {}
+	s.feed_cat()
+	_check_eq(main.dialog.text(), tr("CAT_WANTS_FISH"), "el gato pide un pescado")
+	main.dialog.close()
+	Progress.fish = {"mojarra": 5}
 	s.feed_cat()
 	main.dialog.close()
 	s.feed_cat()

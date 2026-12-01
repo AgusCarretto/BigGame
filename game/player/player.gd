@@ -19,7 +19,7 @@ signal swing(step: Dictionary, aim: Vector2)
 signal attack_pressed
 signal died
 
-enum State { FREE, ATTACK, DODGE, DEAD }
+enum State { FREE, ATTACK, DODGE, DEAD, FISH }
 
 const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
@@ -35,6 +35,8 @@ var move_input: Vector2 = Vector2.ZERO
 var interact_target: Interactable
 var potions: int = 0
 var state: State = State.FREE
+## Hacia dónde mira (la última dirección en que caminó): la usa la pesca para saber si mira al agua.
+var facing: Vector2 = Vector2.DOWN
 var marker: TargetMarker
 
 var _cfg: Dictionary
@@ -115,7 +117,7 @@ func _physics_process(delta: float) -> void:
 	_chain_left = maxf(0.0, _chain_left - delta)
 	if (_chain_left <= 0.0 and state == State.FREE) or not is_instance_valid(_locked):
 		_locked = null
-	if state != State.DEAD:
+	if state != State.DEAD and state != State.FISH:
 		_read_actions()
 	var input: Vector2 = _input_vector()
 	var p: Dictionary = _cfg["player"]
@@ -127,6 +129,7 @@ func _physics_process(delta: float) -> void:
 			velocity = _move_vel
 			if _move_vel.length() > 6.0:
 				var look: Vector2 = input if input.length() > 0.1 else _move_vel
+				facing = _dir4(look)
 				_visual.play("walk", look, _move_vel.length() / float(p["walk_anim_speed"]))
 			else:
 				_visual.play("combat_idle")
@@ -146,6 +149,9 @@ func _physics_process(delta: float) -> void:
 				_spawn_ghost()
 			if _dodge_left <= 0.0:
 				_end_dodge()
+		State.FISH:
+			_move_vel = Vector2.ZERO
+			velocity = Vector2.ZERO
 		State.DEAD:
 			_move_vel = Vector2.ZERO
 			velocity = Vector2.ZERO
@@ -153,6 +159,29 @@ func _physics_process(delta: float) -> void:
 	_knock = _knock.move_toward(Vector2.ZERO, KNOCK_FRICTION * delta)
 	move_and_slide()
 	_update_marker()
+
+
+## Pescar: el jugador queda quieto mirando al agua; el botón lo usa el minijuego (Fishing).
+func start_fishing(dir: Vector2) -> void:
+	state = State.FISH
+	facing = dir
+	_move_vel = Vector2.ZERO
+	_visual.play("combat_idle", dir)
+
+
+func stop_fishing() -> void:
+	if state == State.FISH:
+		state = State.FREE
+
+
+func cast_swing() -> void:
+	_visual.play("slash", facing, 1.0, false)
+
+
+static func _dir4(v: Vector2) -> Vector2:
+	if absf(v.x) > absf(v.y):
+		return Vector2.RIGHT if v.x > 0.0 else Vector2.LEFT
+	return Vector2.DOWN if v.y > 0.0 else Vector2.UP
 
 
 func _input_vector() -> Vector2:

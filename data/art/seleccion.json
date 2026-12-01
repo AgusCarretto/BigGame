@@ -4219,6 +4219,11 @@
 			"archivo": "assets/propio/cultivos.png",
 			"pieza": "propio_cultivos",
 			"descripcion": "cultivos de la huerta y los campos, dibujados por tools/arte/cultivos.js"
+		},
+		{
+			"archivo": "assets/propio/peces.png",
+			"pieza": "propio_peces",
+			"descripcion": "los 12 peces de la región, dibujados por tools/arte/peces.js"
 		}
 	],
 	"externos": [
