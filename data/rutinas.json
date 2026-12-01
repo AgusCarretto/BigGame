@@ -44,7 +44,7 @@
 		{"desde": 19, "lugar": "casa_ines"}
 	],
 	"aldeana": [
-		{"desde": 6, "lugar": "aldea", "punto": [70, 55], "hace": "barrer", "mira": [0, 1]},
+		{"desde": 6, "lugar": "aldea", "punto": [70, 54], "hace": "barrer", "mira": [0, 1]},
 		{"desde": 12, "lugar": "aldea", "punto": [85, 45], "hace": "quieto", "mira": [0, -1]},
 		{"desde": 19, "lugar": "posada"},
 		{"desde": 23, "lugar": "puerta:C"}

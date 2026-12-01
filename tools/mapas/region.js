@@ -88,6 +88,13 @@ stamp(FALL.x + 1.5, 4.6, 2.7, water);
 // curva hasta las filas del arroyo de la aldea.
 const SMID = (S0 + S1 + 1) / 2;
 along([[FALL.x + 1.5, 5], [FALL.x - 1, 12], [FALL.x + 4, 19], [FALL.x - 0.5, 27], [FALL.x + 3.5, 34], [FALL.x + 1.5, 41], [FALL.x + 1.5, 50], [FALL.x - 4, SMID - 0.5], [VILLAGE_AT.x + VW + 6, SMID], [VILLAGE_AT.x + VW - 1, SMID]], 3.1, water, { wobble: 0.12, phase: 1 });
+// Adentro de la aldea el arroyo también curva (derecho solo bajo el puente de la plaza): se borra el tramo recto y se
+// vuelve a trazar ondulado, sin pisar caminos, faroles ni nada de la aldea.
+let BR0 = 999, BR1 = -1;
+for (let y = S0; y <= S1; y++) for (let x = VILLAGE_AT.x; x < VILLAGE_AT.x + VW; x++) if (get(x, y) === 'b') { BR0 = Math.min(BR0, x); BR1 = Math.max(BR1, x); }
+for (let y = S0; y <= S1; y++) for (let x = VILLAGE_AT.x; x < VILLAGE_AT.x + VW; x++) if (['~', 'n'].includes(get(x, y)) && (x < BR0 - 2 || x > BR1 + 2)) set(x, y, '.');
+const soft = (x, y) => { if (['.', ',', 'j', '_', '~', 'n'].includes(get(x, y))) set(x, y, '~'); };
+along([[VILLAGE_AT.x + VW + 1, SMID], [VILLAGE_AT.x + VW - 6, SMID + 1.1], [BR1 + 8, SMID - 0.6], [BR1 + 2, SMID], [BR0 - 2, SMID], [BR0 - 9, SMID + 1.1], [VILLAGE_AT.x + 9, SMID - 0.5], [VILLAGE_AT.x - 1, SMID + 0.3]], 3.1, soft, { wobble: 0.08, phase: 21 });
 // Del oeste de la aldea al lago.
 along([[VILLAGE_AT.x + 1, SMID], [VILLAGE_AT.x - 4, SMID + 0.3], [31, SMID + 2.5], [27, SMID + 4]], 3.1, water, { wobble: 0.1, phase: 2 });
 // Lago Espejo (oeste): una elipse con la isla en el medio.

@@ -278,3 +278,56 @@ Capturas en `docs/capturas-v05/hito4_*.png` (prado, bosque, lago, cascada, galli
 **Tests:** `life_test` (viento, agua y animales) y `region_test` (cantidad de flora y prado del sureste lleno). Las sombras de los animales se mueven, así que quedan fuera del control de "lo quieto no procesa".
 
 **Para probar en el celu:** los FPS con el viento en el bosque (1.134 árboles con shader) y si los destellos del agua y la franja del pasto se ven bien o hay que bajarlos (en `vida.json`).
+
+## Hito 4b: un mundo vivo y orgánico (v0.5.3)
+
+Capturas: el mapa antes (`docs/capturas-v05/mundo_antes.png`) y después (`mundo_despues.png`), más `v052b_*.png` (calle, plaza, campos, lago, pesca y bosque). FPS medidos con `tools/medir_fps.gd` en la PC: **326** de promedio antes y **318** después (−2,5%). En el celu hay que volver a mirarlos.
+
+**Variedad:**
+- **Árboles:** las 16 especies de `trees_summer` según la zona: pinos junto al acantilado, abedules cerca del agua y mezcla en el bosque y el campo.
+  - Cada árbol tiene su tono, espejado y corrimiento dentro de la celda.
+  - El abedul es el árbol alto recoloreado por shader (tronco blanco con manchas y copa más clara), así sigue siendo el sprite OGA-BY.
+- **Arbustos y rocas:** 11 arbustos y las rocas en sus tres colores.
+- **Nunca dos iguales juntos:** `_varied` elige una pieza distinta de las de radio 2 y, si se agotan, por lo menos distinta de las que la tocan. `life_test` exige cero pares iguales pegados.
+
+**Piso** (`Ground`, `ground.gdshader`), también "el piso realista con transiciones":
+- **Cómo se dibuja:** pasto, tierra, agua y empedrado salen de un solo shader, desde una máscara de una celda por texel, suavizada y torcida con ruido. Cada píxel es de un solo terreno, así que el borde es duro y sin suavizado.
+- **Bordes:** con el estilo LPC (contorno oscuro del pasto, sombra en la tierra con el pasto al norte, labio de tierra y línea oscura en la orilla).
+- **Caminos sin salida:** se angostan y se desarman en el pasto.
+- **Agua:** olitas cortas que se arman y desarman, y muy pocos destellos, de a ratos.
+
+**Caminos y arroyo:**
+- **Trazado:** curvas Catmull-Rom con un sello redondo, sin giros en ángulo recto; el ancho se ensancha y se angosta a lo largo.
+- **Arroyo:** baja con meandros y también curva adentro de la aldea; queda derecho solo bajo los puentes.
+- **Colina:** se sube en curvas.
+- **Bosque:** sendas finas a los claros, la piedra rúnica y la cascada, y menos árboles junto al camino al norte.
+
+**Plaza:** empedrado propio (`tools/arte/empedrado.js`) de piedras irregulares, gastadas, con musgo, y pasto entre las juntas cerca del borde.
+
+**Acantilado:**
+- **Caras:** parches de hiedra de `cliff_summer`.
+- **Detalles** (`CliffDetails`): grietas, salientes con musgo, manchones de musgo, y raíces y enredaderas que cuelgan y se mecen.
+- **Pie:** rocas marrones (`Rocks, Cliffs`).
+
+**Aldea de 22 casas** (`HouseGen`):
+- **Cómo se arman:** por partes, con revestimiento de madera en 10 colores, ladrillo o piedra en 6, techo de tejas en 6 y 8 puertas. Las ventanas llevan postigos o maceteros, y por código se dibujan chimenea con humo, toldo, farol, esquinas de piedra y cimiento.
+- **Casas nuevas:** 12 de vecinos, en el barrio alto (dos filas), el este y el sur. Cada una tiene su callejón y su jardín, huertita o macetas. No tienen interior: al **golpear** contesta el dueño con una frase.
+- **Casas con historia:** las que eran el mismo modelo teñido (tu casa, Simón, la carpintería, Ramiro, Clara, Inés) también pasan a `HouseGen`, con la misma puerta y el mismo ancho que antes. La tienda, la herrería, la posada y la casa de Elías siguen con su arte LPC.
+- **Techo:** siempre de 2 filas, así una casa de dos pisos mide lo mismo que las de ladrillo de LPC y no invade la calle.
+
+**Campos y prado:**
+- **Parcelas:** diez, de tamaños y cultivos distintos (8 cultivos propios, `tools/arte/cultivos.js`), sobre tierra arada de LPC Revised. Tienen hileras con pasillos y un pasillo derecho desde cada tranquera.
+- **Gente:** lo sembrado es sólido para la grilla de la gente, así caminan por los pasillos.
+- **Flores:** en manchones de un solo color, con pasto limpio entre medio.
+
+**Trabajos** (`WorkTool`):
+- **Herramienta en la mano:** dibujada de a píxel según hacia dónde mira el aldeano. Las herramientas del generador usan una animación propia que el importador no maneja, por eso van por código.
+- **Quién hace qué:** Bruno martilla, Fermín y el aldeano cortan leña, el granjero riega, Marga y la aldeana barren, Ramiro pesca, Elías lee y Doña Inés teje.
+
+**Arte nuevo:** `Rocks, Cliffs`, `tilled_soil` y `FX/WaterRipple` de LPC Revised (OGA-BY 3.0) entraron al manifiesto y al registro. También se usan, por primera vez, piezas de estructura que ya estaban: revestimientos, piedra, techos, ventanas y puertas.
+
+**Tests nuevos:**
+- `neighbors_test`: casas sin clones y puertas que se golpean.
+- `life_test`: variedad, abedules y trabajos.
+- `region_test`: 22 casas, campos variados y manchones.
+- `interiors_test`: muebles bien plantados.
