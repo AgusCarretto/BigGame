@@ -1,0 +1,22 @@
+{
+	"_comentario": "Ciclo de día y noche de la región (docs/diseno/mundo.md, sección 8). El reloj corre solo en la región. Las horas del color son de un día 'normal' (noche de 20 a 5); con cada sello roto la noche se alarga 'noche_extra_por_sello' horas (mitad antes, mitad después) y los colores se estiran a esa noche. El brillo nunca baja de 'brillo_minimo'.",
+	"segundos_por_hora": 40,
+	"anochecer": 20.0,
+	"amanecer": 5.0,
+	"noche_extra_por_sello": 0.4,
+	"brillo_minimo": 0.55,
+	"colores": [
+		[0.0, "#7078b0"],
+		[4.5, "#7078b0"],
+		[5.6, "#e2a6b4"],
+		[7.0, "#ffffff"],
+		[17.6, "#ffffff"],
+		[19.0, "#ffb27a"],
+		[20.4, "#7a7eb8"],
+		[24.0, "#7078b0"]
+	],
+	"horas_por_piso": 2,
+	"volver_minimo": 12.0,
+	"volver_maximo_dia_siguiente": 6.0,
+	"despertar": 6.0
+}

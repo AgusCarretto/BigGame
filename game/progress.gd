@@ -34,6 +34,8 @@ static var equipped: Dictionary = {}
 static var hero: Dictionary = {}
 ## Hora del día en la región (0..24). Una partida nueva empieza a la mañana. La usa la pantalla de título.
 static var hour: float = 8.0
+## Día de la partida (empieza en 1).
+static var day: int = 1
 const START_HOUR: float = 8.0
 
 static var _econ: Dictionary = {}
@@ -73,6 +75,7 @@ static func new_game() -> void:
 	portal_floor = 0
 	floor_number = 0
 	hour = START_HOUR
+	day = 1
 
 
 static func total_gold() -> int:
@@ -134,7 +137,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -153,6 +156,7 @@ static func from_dict(d: Dictionary) -> void:
 		spent[k] = mini(int(sp.get(k, 0)), int(prog()["experiencia"]["maximo_por_atributo"]))
 	hero = clean_hero(d.get("personaje", hero))
 	hour = fposmod(float(d.get("hora", hour)), 24.0)
+	day = maxi(1, int(d.get("dia", day)))
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 
