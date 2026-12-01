@@ -9,6 +9,7 @@ shader_type canvas_item;
 uniform sampler2D mask : filter_linear, repeat_disable;
 uniform sampler2D noise : filter_linear, repeat_enable;
 uniform sampler2D atlas : filter_nearest;
+uniform sampler2D cobble : filter_nearest, repeat_enable; // empedrado (alfa: 255 piedra, 200 junta, 160 junta con musgo)
 uniform vec2 map_cells = vec2(128.0, 96.0);
 uniform vec2 grass_tiles[6];
 uniform float grass_cdf[6];
@@ -34,11 +35,13 @@ vec2 warp(vec2 p) {
 	return (texture(noise, p / 640.0).rg - 0.5) * 2.0 * warp_px + (texture(noise, p / 120.0).rg - 0.5) * 3.0;
 }
 
-// Los caminos se tuercen más que el agua (el borde del agua tiene que seguir cerca de su choque).
-vec2 field(vec2 p) {
+// Los caminos se tuercen más que el agua (el borde del agua tiene que seguir cerca de su choque). b = plaza.
+vec3 field(vec2 p) {
 	vec2 w = warp(p);
 	vec2 scale = 1.0 / 32.0 / map_cells;
-	return vec2(texture(mask, (p + w * 1.5) * scale).r, texture(mask, (p + w * 0.8) * scale).g);
+	vec4 a = texture(mask, (p + w * 1.5) * scale);
+	vec4 b = texture(mask, (p + w * 0.8) * scale);
+	return vec3(a.r, b.g, a.b);
 }
 
 vec3 tile(vec2 origin, vec2 px, float h) {
@@ -50,9 +53,11 @@ vec3 tile(vec2 origin, vec2 px, float h) {
 
 void fragment() {
 	vec2 px = floor(world) + 0.5;
-	vec2 f = field(px);
-	vec2 fx = field(px + vec2(1.0, 0.0));
-	vec2 fy = field(px + vec2(0.0, 1.0));
+	vec3 f = field(px);
+	vec3 fx = field(px + vec2(1.0, 0.0));
+	vec3 fy = field(px + vec2(0.0, 1.0));
+	vec2 gplaza = vec2(fx.b - f.b, fy.b - f.b);
+	float sd_p = (f.b - 0.5 + (texture(noise, px / 7.0).r - 0.5) * 0.08) / max(length(gplaza), 0.003);
 	vec2 gdirt = vec2(fx.r - f.r, fy.r - f.r);
 	vec2 gwater = vec2(fx.g - f.g, fy.g - f.g);
 	// Manchones donde la tierra se termina: el borde se desarma en parches (y los caminos sin salida se desvanecen).
@@ -94,6 +99,18 @@ void fragment() {
 				col += vec3(0.9, 0.97, 1.0) * gate * tw * glints * (d < 0.6 ? 1.0 : (d < 1.6 ? 0.35 : 0.0));
 			}
 		}
+	} else if (sd_p > 0.0) {
+		// Empedrado: piedras gastadas con musgo; cerca del borde el pasto se mete entre las juntas y el borde es oscuro.
+		vec4 cb = texelFetch(cobble, ivec2(mod(px, 128.0)), 0);
+		col = cb.rgb;
+		if (cb.a < 0.95) {
+			float grassy = (1.0 - clamp(sd_p / 14.0, 0.0, 1.0)) * 0.9 + (cb.a < 0.7 ? 0.25 : 0.0);
+			if (hash(px + 5.0) < grassy) {
+				int gi = int(hash(cell + 3.1) * 5.999);
+				col = tile(grass_tiles[min(gi, 5)], px, hash(cell + 7.7)) * 0.9;
+			}
+		}
+		if (sd_p < 1.0) col = vec3(0.19, 0.16, 0.13);
 	} else if (sd_d > 0.0) {
 		// Tierra (sorteada por celda); sombra de 1 a 2 px donde el pasto queda al norte y un borde apenas más oscuro.
 		int i = int(hc * 5.999);
@@ -111,7 +128,7 @@ void fragment() {
 			if (hc > grass_cdf[k]) i = k + 1;
 		}
 		col = tile(grass_tiles[i], px, hash(cell + 7.7));
-		if (sd_d > -1.1 || sd_w > -1.1) {
+		if (sd_d > -1.1 || sd_w > -1.1 || sd_p > -1.1) {
 			col = col * 0.5 + vec3(0.02, 0.06, 0.02);
 		} else if (sd_d > -2.2) {
 			col *= 1.07;

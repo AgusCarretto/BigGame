@@ -3213,6 +3213,11 @@
 			"archivo": "assets/propio/animales.png",
 			"pieza": "propio_animales",
 			"descripcion": "gallina, pato y mariposa (hito 4), dibujados por tools/arte/animales.js"
+		},
+		{
+			"archivo": "assets/propio/empedrado.png",
+			"pieza": "propio_empedrado",
+			"descripcion": "empedrado de la plaza, dibujado por tools/arte/empedrado.js"
 		}
 	],
 	"externos": [

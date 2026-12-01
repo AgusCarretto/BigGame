@@ -2880,6 +2880,14 @@
 		"fuentes": "cofre cerrado y abierto, dibujado por tools/arte/iconos.js"
 	},
 	{
+		"archivo": "assets/propio/empedrado.png",
+		"pieza": "propio_empedrado",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "empedrado de la plaza, dibujado por tools/arte/empedrado.js"
+	},
+	{
 		"archivo": "assets/propio/entrada.png",
 		"pieza": "propio_entrada",
 		"licencia": "propio",

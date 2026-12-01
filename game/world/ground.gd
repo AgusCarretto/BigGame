@@ -5,10 +5,12 @@ extends Node2D
 ## La máscara:
 ## - r = cuánta tierra: 1 en caminos, campos y donde se para algo sobre tierra; en los caminos sin salida baja de a poco
 ##   (el camino se angosta y se desarma en el pasto) y a lo largo de cada camino varía un poco (se ensancha y angosta);
-## - g = agua.
+## - g = agua;
+## - b = plaza (empedrado, con el pasto metiéndose entre las juntas cerca del borde).
 ## Se suaviza un poco antes de subirla (los giros quedan redondeados) y el shader la tuerce con ruido.
 
 const SHADER: Shader = preload("res://game/world/ground.gdshader")
+const COBBLE: Texture2D = preload("res://assets/propio/empedrado.png")
 
 var mask: Image
 var _size: Vector2i
@@ -32,16 +34,18 @@ func setup(ground: Dictionary, size: Vector2i, tile: float, paths: Dictionary, a
 			var dirt: float = 0.0
 			if paths.has(c):
 				dirt = float(fade.get(c, 1.0)) * (0.92 + 0.16 * sin(x * 0.35 + y * 0.21) * sin(x * 0.13 - y * 0.29))
-			elif kind in ["tierra", "plaza", "roca"]:
+			elif kind in ["tierra", "roca"]:
 				dirt = 1.0
 			var water: float = 1.0 if kind == "agua" else 0.0
-			mask.set_pixel(x, y, Color(clampf(dirt, 0.0, 1.0), water, 0.0, 1.0))
+			var plaza: float = 1.0 if kind == "plaza" else 0.0
+			mask.set_pixel(x, y, Color(clampf(dirt, 0.0, 1.0), water, plaza, 1.0))
 	_soften()
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
 	mat.set_shader_parameter("mask", ImageTexture.create_from_image(mask))
 	mat.set_shader_parameter("noise", _noise())
 	mat.set_shader_parameter("atlas", atlas)
+	mat.set_shader_parameter("cobble", COBBLE)
 	mat.set_shader_parameter("map_cells", Vector2(size))
 	var grass: Array = terr["pasto"]
 	var weights: Array = terr["pesos"]
@@ -108,7 +112,8 @@ func _soften() -> void:
 			var r: float = c.r * 0.6 + acc.r / 4.0 * 0.4
 			# El agua casi no se suaviza: su borde tiene que coincidir con el choque de la orilla.
 			var g: float = c.g * 0.85 + acc.g / 4.0 * 0.15
-			mask.set_pixel(x, y, Color(r, g, 0.0, 1.0))
+			var b: float = c.b * 0.7 + acc.b / 4.0 * 0.3
+			mask.set_pixel(x, y, Color(r, g, b, 1.0))
 
 
 static func _origins(names: Array, pieces: Dictionary) -> PackedVector2Array:

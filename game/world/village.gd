@@ -314,8 +314,7 @@ func _is_dirt(c: Vector2i) -> bool:
 	return _ground.get(c, "pasto") == "tierra"
 
 
-## El piso: pasto, tierra y agua en una sola pieza (Ground, por píxel desde una máscara) y la plaza encima, con
-## su cordón.
+## El piso: pasto, tierra, agua y el empedrado de la plaza en una sola pieza (Ground, por píxel desde una máscara).
 var ground: Ground
 
 
@@ -328,20 +327,6 @@ func _build_ground() -> void:
 	ground = Ground.new()
 	ground.setup(_ground, _size, _tile, paths, _texture(terr["recorte"]), terr, _atlas[terr["recorte"]]["piezas"], _vida.get("piso", {}))
 	add_child(ground)
-	var ts := TileSet.new()
-	ts.tile_size = Vector2i(_tile, _tile)
-	var plaza: Dictionary = recipe["plaza"]
-	var p_src: int = _tile_source(ts, plaza["recorte"], true)
-	var paved_layer := _layer("Plaza", ts, -20)
-	var paved: Array[Vector2i] = []
-	for c: Vector2i in _ground:
-		if _ground[c] == "plaza":
-			paved_layer.set_cell(c, p_src, _coords(plaza["recorte"], plaza["tile"]), _rng.randi() % 4)
-			paved.append(c)
-	var curb := PlazaCurb.new()
-	curb.z_index = -19
-	curb.setup(paved, _tile, Color(plaza["borde"]), Color(plaza["borde_luz"]))
-	add_child(curb)
 
 
 func _layer(layer_name: String, ts: TileSet, z: int) -> TileMapLayer:

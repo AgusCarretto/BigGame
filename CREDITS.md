@@ -600,6 +600,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: cofre cerrado y abierto, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_empedrado**: Carretto.Inc
+  - Fuente: empedrado de la plaza, dibujado por tools/arte/empedrado.js
+  - Archivos: 1
+
 - **propio_entrada**: Carretto.Inc
   - Fuente: arco de entrada a la mazmorra, dibujada por tools/arte/propio.js
   - Archivos: 1
