@@ -607,8 +607,15 @@
 	"arbustos": [
 		"arbusto_a",
 		"arbusto_b",
+		"redondo",
 		"hojas",
-		"matas"
+		"hojas_b",
+		"puntas",
+		"matas",
+		"matas_b",
+		"conifera",
+		"cipres_b",
+		"cipres_c"
 	],
 	"flores": [
 		"flor_rosa",
@@ -768,7 +775,157 @@
 			"canto": [
 				24,
 				10
+			],
+			"grande_g": [
+				50,
+				18
+			],
+			"grande_a": [
+				50,
+				18
+			],
+			"alta_g": [
+				40,
+				16
+			],
+			"alta_a": [
+				40,
+				16
+			],
+			"redonda_g": [
+				46,
+				16
+			],
+			"redonda_a": [
+				46,
+				16
+			],
+			"chata_g": [
+				48,
+				12
+			],
+			"chata_a": [
+				48,
+				12
+			],
+			"baja_g": [
+				50,
+				12
+			],
+			"baja_a": [
+				50,
+				12
+			],
+			"baja_b_g": [
+				46,
+				12
+			],
+			"baja_b_a": [
+				46,
+				12
+			],
+			"media_g": [
+				24,
+				10
+			],
+			"media_a": [
+				24,
+				10
+			],
+			"canto_g": [
+				24,
+				10
+			],
+			"canto_a": [
+				24,
+				10
 			]
 		}
+	},
+	"arboles_especies": {
+		"claro": [
+			"claro_1",
+			"claro_2",
+			"claro_3",
+			"claro_4",
+			"claro_alto",
+			"claro_alto_b"
+		],
+		"copa": [
+			"copa_1",
+			"copa_2",
+			"copa_oscura"
+		],
+		"oscuro": [
+			"oscuro_1",
+			"oscuro_2",
+			"oscuro_alto"
+		],
+		"pino": [
+			"pino_1",
+			"pino_2",
+			"pino_chico",
+			"pino_alto"
+		],
+		"abedul": [
+			"claro_alto",
+			"claro_alto_b"
+		]
+	},
+	"arboles_zonas": [
+		{
+			"cerca_agua": 2,
+			"pesos": {
+				"abedul": 4,
+				"claro": 3,
+				"copa": 2,
+				"oscuro": 1
+			}
+		},
+		{
+			"hasta_y": 12,
+			"pesos": {
+				"pino": 5,
+				"oscuro": 3,
+				"claro": 2
+			}
+		},
+		{
+			"hasta_y": 33,
+			"pesos": {
+				"claro": 4,
+				"oscuro": 4,
+				"pino": 2,
+				"copa": 1,
+				"abedul": 1
+			}
+		},
+		{
+			"pesos": {
+				"claro": 5,
+				"copa": 3,
+				"abedul": 2,
+				"oscuro": 2,
+				"pino": 1
+			}
+		}
+	],
+	"arbustos_choque": {
+		"conifera": [
+			14,
+			8
+		],
+		"cipres_b": [
+			16,
+			8
+		],
+		"cipres_c": [
+			16,
+			8
+		],
+		"agave": [
+			50,
+			12
+		]
 	}
 }

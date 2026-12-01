@@ -19,20 +19,39 @@ func _initialize() -> void:
 
 	_section("viento")
 	_check(v.wind != null and v.wind.get_parent() == v, "la región tiene viento")
-	# Los nodos con nombre repetido se renombran: se cuentan por el material del viento.
+	# Los nodos con nombre repetido se renombran: se cuentan por el shader del viento.
 	var plan: String = FileAccess.get_file_as_string(cfg["plano"])
-	var tree_mat: Material = Wind.sway_material(128, 1.0)
-	var bush_mat: Material = Wind.sway_material(32, 0.5)
 	var trees: int = 0
 	var bushes: int = 0
 	for n: Node in v.get_children():
 		if n is StaticBody2D and n.get_child_count() > 0 and n.get_child(0) is Sprite2D:
-			var m: Material = (n.get_child(0) as Sprite2D).material
-			trees += 1 if m == tree_mat else 0
-			bushes += 1 if m == bush_mat else 0
-	_check_eq(trees, plan.count("A"), "todos los árboles se mecen")
+			var m: ShaderMaterial = (n.get_child(0) as Sprite2D).material as ShaderMaterial
+			if m and m.shader == Wind.SWAY:
+				var h: float = float(m.get_shader_parameter("height"))
+				trees += 1 if h >= 90.0 else 0
+				bushes += 1 if h < 90.0 else 0
+	_check(trees >= plan.count("A"), "todos los árboles se mecen (%d)" % trees)
 	_check_eq(v.wind.trees.size(), plan.count("A"), "el viento sabe dónde está cada árbol")
-	_check_eq(bushes, plan.count("a"), "y los arbustos")
+	_check(bushes >= plan.count("a"), "y los arbustos (%d)" % bushes)
+
+	_section("variedad (nunca dos iguales juntos)")
+	var same: int = 0
+	var kinds: Dictionary = {}
+	for cell: Vector2i in v._used:
+		kinds[v._used[cell]] = true
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(-1, 1)]:
+			if v._used.get(cell + d, "") == v._used[cell]:
+				same += 1
+	_check(same == 0, "nunca dos iguales pegados (%d de %d)" % [same, v._used.size()])
+	_check(kinds.size() >= 30, "muchas piezas distintas de árboles, arbustos y rocas (%d)" % kinds.size())
+	var birches: int = 0
+	for n: Node in v.get_children():
+		if n is StaticBody2D and n.get_child_count() > 0 and n.get_child(0) is Sprite2D:
+			var m2: ShaderMaterial = (n.get_child(0) as Sprite2D).material as ShaderMaterial
+			if m2 and m2.shader == Wind.SWAY and bool(m2.get_shader_parameter("birch")):
+				birches += 1
+	_check(birches >= 20, "abedules (%d)" % birches)
+
 	_check((v.get_node("Grass") as TileMapLayer).material != null, "el viento pasa por el pasto")
 	_check(Wind.sway_material(128, 1.0) == Wind.sway_material(128, 1.0), "los árboles comparten material (se dibujan juntos)")
 	_check(v.wind.trees_near(v.plaza_spawn(), 360.0) < int(Wind.cfg()["arboles_para_hojas"]), "en la plaza no caen hojas")

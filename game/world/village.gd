@@ -105,8 +105,8 @@ func _ready() -> void:
 			var base := _cell_center(c) + Vector2(0, _tile / 2.0)
 			match _char(c):
 				"S": _spawn = _cell_center(c)
-				"A": _tree(base)
-				"a": _bush(base)
+				"A": _tree(base, c)
+				"a": _bush(base, c)
 				",": _deco("plantas", recipe["flores"][_rng.randi() % recipe["flores"].size()], _cell_center(c) + Vector2(_rng.randi_range(-6, 6), _rng.randi_range(-4, 8)))
 				"j": _plant_tall("juncos", base)
 				"v": _wildflowers(c)
@@ -267,11 +267,11 @@ func _coords(recorte: String, pieza: String) -> Vector2i:
 	return Vector2i(int(p[0]) / _tile, int(p[1]) / _tile)
 
 
-func _weighted(list: Array, weights: Array) -> String:
+func _weighted(list: Array, weights: Array, r: RandomNumberGenerator = null) -> String:
 	var total: float = 0.0
 	for w: float in weights:
 		total += w
-	var roll: float = _rng.randf() * total
+	var roll: float = (r if r else _rng).randf() * total
 	var i: int = 0
 	while i < list.size() - 1 and roll > float(weights[i]):
 		roll -= float(weights[i])
@@ -1096,33 +1096,105 @@ func _plant_tall(pieza: String, base: Vector2) -> void:
 
 # --- Árboles, arbustos, cosas sólidas, faroles ---
 
-func _tree(base: Vector2) -> void:
-	var kinds: Array = recipe["arboles"]
-	var pieza: String = kinds[_rng.randi() % kinds.size()]
+## Árbol: especie según la zona, pieza distinta de las vecinas, espejado y con su tono. Los abedules son el árbol alto
+## recoloreado; las "copas" (árboles jóvenes sin tronco a la vista) chocan con su base ancha.
+func _tree(base: Vector2, c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var kind: String = _tree_kind(c, r) if recipe.has("arboles_zonas") else ""
+	var pieza: String
+	if kind != "":
+		var opts: Array = (recipe["arboles_especies"][kind] as Array).map(func(p: String) -> String: return kind + "/" + p)
+		pieza = _varied(c, opts, r).get_slice("/", 1)
+	else:
+		var kinds: Array = recipe["arboles"]
+		pieza = kinds[r.randi() % kinds.size()]
 	var body := StaticBody2D.new()
 	body.name = "Tree"
 	body.collision_layer = WALL_LAYER
-	body.position = base - Vector2(0, 6)
+	body.position = base - Vector2(0, 6) + Vector2(r.randi_range(-4, 4), r.randi_range(-3, 3))
 	var s := _standing("arboles", pieza)
-	s.flip_h = _rng.randf() < 0.5
+	s.flip_h = r.randf() < 0.5
+	_tone(s, r)
 	body.add_child(s)
-	_sway(s, 1.0)
+	var stiff: float = 0.6 if kind == "pino" else (0.8 if kind == "copa" else (1.1 if pieza.contains("alto") else 1.0))
+	_sway(s, stiff, kind == "abedul")
 	wind.trees.append(body.position)
-	_rect_shape_local(body, Rect2(-9, -10, 18, 10))
-	_shadow(body, Vector2(52, 14), Vector2(6, -2))
+	if kind == "copa":
+		_rect_shape_local(body, Rect2(-16, -10, 32, 10))
+		_shadow(body, Vector2(60, 16), Vector2(4, -2))
+	else:
+		_rect_shape_local(body, Rect2(-9, -10, 18, 10))
+		_shadow(body, Vector2(44 if kind == "pino" else 52, 14), Vector2(6, -2))
 	add_child(body)
 
 
-func _bush(base: Vector2) -> void:
-	var kinds: Array = recipe["arbustos"]
-	var body := _solid("plantas", kinds[_rng.randi() % kinds.size()], base, Vector2(20, 8), 26.0)
+func _bush(base: Vector2, c: Vector2i) -> void:
+	var r := _cell_rng(c)
+	var pieza: String = _varied(c, recipe["arbustos"], r)
+	var hit: Array = (recipe.get("arbustos_choque", {}) as Dictionary).get(pieza, [20, 8])
+	var body := _solid("plantas", pieza, base + Vector2(r.randi_range(-5, 5), r.randi_range(-3, 3)), Vector2(hit[0], hit[1]), float(hit[0]) + 8.0)
 	body.name = "Bush"
-	_sway(body.get_child(0) as Sprite2D, 0.5)
+	var s := body.get_child(0) as Sprite2D
+	s.flip_h = r.randf() < 0.5
+	_tone(s, r)
+	_sway(s, 0.5)
 
 
 ## Lo mueve el viento (pasto alto, árboles, arbustos, juncos, cultivos): el alto del dibujo dice qué parte es la base.
-func _sway(s: Sprite2D, strength: float) -> void:
-	s.material = Wind.sway_material(s.region_rect.size.y, strength)
+func _sway(s: Sprite2D, strength: float, birch: bool = false) -> void:
+	s.material = Wind.sway_material(s.region_rect.size.y, strength, birch)
+
+
+## Nunca dos iguales juntos: elige de `options` una pieza que no esté en las celdas de alrededor (radio 2) y la anota.
+## Las celdas se arman de arriba a la izquierda, así que cada una mira a las que ya tienen algo.
+var _used: Dictionary = {}
+
+
+func _varied(c: Vector2i, options: Array, r: RandomNumberGenerator) -> String:
+	var near: Dictionary = {}
+	var touching: Dictionary = {}
+	for dy: int in range(-2, 3):
+		for dx: int in range(-2, 3):
+			var k: Vector2i = c + Vector2i(dx, dy)
+			if k != c and _used.has(k):
+				near[_used[k]] = true
+				if absi(dx) <= 1 and absi(dy) <= 1:
+					touching[_used[k]] = true
+	var pool: Array = options.filter(func(o: String) -> bool: return not near.has(o))
+	# En lo tupido se agotan: por lo menos distinta de las que la tocan.
+	if pool.is_empty():
+		pool = options.filter(func(o: String) -> bool: return not touching.has(o))
+	if pool.is_empty():
+		pool = options
+	var pick: String = str(pool[r.randi() % pool.size()])
+	_used[c] = pick
+	return pick
+
+
+## Un tono propio por planta o roca (más claro, más oscuro, más cálido), para que tampoco se vean copiadas.
+func _tone(s: CanvasItem, r: RandomNumberGenerator, amount: float = 1.0) -> void:
+	var v: float = 1.0 + r.randf_range(-0.1, 0.06) * amount
+	s.modulate = Color(v * (1.0 + r.randf_range(-0.05, 0.03) * amount), v, v * (1.0 - r.randf_range(0.0, 0.12) * amount))
+
+
+## Especie de árbol según la zona (recipe["arboles_zonas"]: la primera que corresponde, con sus pesos).
+func _tree_kind(c: Vector2i, r: RandomNumberGenerator) -> String:
+	for z: Dictionary in recipe["arboles_zonas"]:
+		if z.has("cerca_agua") and not _water_within(c, int(z["cerca_agua"])):
+			continue
+		if z.has("hasta_y") and c.y > int(z["hasta_y"]):
+			continue
+		var w: Dictionary = z["pesos"]
+		return _weighted(w.keys(), w.values(), r)
+	return "claro"
+
+
+func _water_within(c: Vector2i, radius: int) -> bool:
+	for dy: int in range(-radius, radius + 1):
+		for dx: int in range(-radius, radius + 1):
+			if _ground.get(c + Vector2i(dx, dy), "") == "agua":
+				return true
+	return false
 
 
 # --- Flora del hito 4 (recipe["flora"]): cada celda sortea con su propio generador, así agregar flora no cambia
@@ -1155,7 +1227,7 @@ func _wildflowers(c: Vector2i) -> void:
 func _grass_tall(base: Vector2, c: Vector2i) -> void:
 	var r := _cell_rng(c)
 	var node := Node2D.new()
-	node.position = base + Vector2(r.randi_range(-6, 6), -4 - r.randi_range(0, 8))
+	node.position = base + Vector2(r.randi_range(-12, 12), -2 - r.randi_range(0, 12))
 	var s := _standing("pasto_alto", _pick(r, recipe["flora"]["pasto_alto"]))
 	s.flip_h = r.randf() < 0.5
 	node.add_child(s)
@@ -1182,11 +1254,12 @@ func _pebbles(c: Vector2i) -> void:
 func _rock(base: Vector2, c: Vector2i) -> void:
 	var r := _cell_rng(c)
 	var rocks: Dictionary = recipe["flora"]["rocas"]
-	var pieza: String = _pick(r, rocks.keys())
+	var pieza: String = _varied(c, rocks.keys(), r)
 	var hit: Array = rocks[pieza]
 	var body := _solid("rocas", pieza, base, Vector2(hit[0], hit[1]), float(hit[0]) + 4.0)
 	body.name = "Rock"
 	(body.get_child(0) as Sprite2D).flip_h = r.randf() < 0.5
+	_tone(body.get_child(0) as Sprite2D, r, 0.6)
 
 
 ## Tronco caído: el tronco suelto de la hoja de árboles, acostado (girado justo 90°, sigue nítido).

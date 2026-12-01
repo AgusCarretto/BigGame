@@ -25,13 +25,15 @@ static func cfg() -> Dictionary:
 
 
 ## Un material por alto y fuerza (se comparte: los árboles iguales se dibujan juntos).
-static func sway_material(height: float, strength: float) -> ShaderMaterial:
-	var key := Vector2(height, strength)
+## `birch`: abedul (el mismo árbol, recoloreado: tronco blanco con manchas y copa más clara).
+static func sway_material(height: float, strength: float, birch: bool = false) -> ShaderMaterial:
+	var key := Vector3(height, strength, 1.0 if birch else 0.0)
 	if not _materials.has(key):
 		var m := ShaderMaterial.new()
 		m.shader = SWAY
 		m.set_shader_parameter("height", height)
 		m.set_shader_parameter("amp", float(cfg()["mecer"]) * strength)
+		m.set_shader_parameter("birch", birch)
 		_materials[key] = m
 	return _materials[key]
 

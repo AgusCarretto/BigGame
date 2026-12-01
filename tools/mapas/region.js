@@ -225,7 +225,7 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
   if (!free(x, y) || inSE(x, y)) continue;
   const r = rand2();
   if (near(x, y, ['A']) && r < 0.05) set(x, y, 'y');
-  else if (near(x, y, ['~'], 1) && !near(x, y, ['-', 'm', 'Q', 'b'], 2) && r < 0.14) set(x, y, 'i');
+  else if (near(x, y, ['~'], 1) && !near(x, y, ['-', 'm', 'Q', 'b'], 2) && r < 0.07) set(x, y, 'i');
   else if ((x <= 2 || x >= W - 3 || y >= H - 3) && r < 0.12) set(x, y, 'i');
   else if (y >= 3 && y <= 5 && r < 0.06) set(x, y, 'p');
   else if (y >= 3 && y <= 5 && r < 0.075 && freeSolid(x, y)) set(x, y, 'r');
@@ -265,6 +265,25 @@ recipe.flora = {
   piedritas: ['piedrita', 'guijarro'],
   rocas: { grande: [50, 18], alta: [40, 16], redonda: [46, 16], chata: [48, 12], baja: [50, 12], baja_b: [46, 12], media: [24, 10], canto: [24, 10] },
 };
+// Rocas en sus tres colores (sufijo _g gris pardo, _a azulada): mismo choque.
+for (const [k, hit] of Object.entries({ ...recipe.flora.rocas })) { recipe.flora.rocas[k + '_g'] = hit; recipe.flora.rocas[k + '_a'] = hit; }
+// Árboles (todas las especies de trees_summer): especie según la zona (la primera que corresponde, con sus pesos) y
+// la pieza distinta de las vecinas. "abedul" es el árbol alto recoloreado por shader.
+recipe.arboles_especies = {
+  claro: ['claro_1', 'claro_2', 'claro_3', 'claro_4', 'claro_alto', 'claro_alto_b'],
+  copa: ['copa_1', 'copa_2', 'copa_oscura'],
+  oscuro: ['oscuro_1', 'oscuro_2', 'oscuro_alto'],
+  pino: ['pino_1', 'pino_2', 'pino_chico', 'pino_alto'],
+  abedul: ['claro_alto', 'claro_alto_b'],
+};
+recipe.arboles_zonas = [
+  { cerca_agua: 2, pesos: { abedul: 4, claro: 3, copa: 2, oscuro: 1 } },
+  { hasta_y: 12, pesos: { pino: 5, oscuro: 3, claro: 2 } },
+  { hasta_y: 33, pesos: { claro: 4, oscuro: 4, pino: 2, copa: 1, abedul: 1 } },
+  { pesos: { claro: 5, copa: 3, abedul: 2, oscuro: 2, pino: 1 } },
+];
+recipe.arbustos = ['arbusto_a', 'arbusto_b', 'redondo', 'hojas', 'hojas_b', 'puntas', 'matas', 'matas_b', 'conifera', 'cipres_b', 'cipres_c'];
+recipe.arbustos_choque = { conifera: [14, 8], cipres_b: [16, 8], cipres_c: [16, 8], agave: [50, 12] };
 for (const [k, def] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, 'edificios.json'), 'utf8')))) recipe.casas[k] = Object.assign(recipe.casas[k] || {}, def);
 fs.writeFileSync(path.join(ROOT, 'data/rooms/recetas/region.json'), JSON.stringify(recipe, null, '\t') + '\n');
 const count = ch => txt.split(ch).length - 1;
