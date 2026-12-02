@@ -40,7 +40,8 @@ const I = {
       m('atizador', 'atizador', 8.5, 3.6),
       m('camas', 'amarilla', 2.4, 5.9, { hit: [48, 60] }),
       m('mesita', 'mesita', 4, 4.2, { hit: [24, 10] }), m('velas', 'vela', 4, 3.5, { luz: VELA }),
-      m('baul', 'baul', 2.4, 7.1, { hit: [28, 12] }),
+      // el baúl de guardado (comparte el contenido con el cofre de la plaza): contra la pared derecha
+      m('baul', 'baul', 12.8, 5.5, { hit: [28, 12] }),
       m('mesa', 'mesa', 10.5, 6.2, { hit: [92, 20] }),
       m('mesa', 'banqueta', 9.3, 7.3, { hit: [20, 10] }), m('mesa', 'banqueta', 11.7, 7.3, { hit: [20, 10] }),
       m('platos', 'cuenco', 10.2, 5.6), m('velas', 'lampara', 11.2, 5.6, { luz: VELA }),
@@ -50,6 +51,7 @@ const I = {
       m('canastas', 'canasta', 5.2, 8.8),
     ],
     usar: [{ verbo: 'dormir', en: [2.4, 6.6] }],
+    guardar: [[12.8, 6.0]],
   },
   tienda: {
     tamano: [14, 10], piso: { recorte: 'plaza', piezas: ['base'] }, pared: '#dfe8d6', ambiente: '#f2ecd8', polvo: 16,

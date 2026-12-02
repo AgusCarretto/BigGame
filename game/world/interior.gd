@@ -12,6 +12,8 @@ signal exit_requested
 signal talk_requested(id: String)
 ## Se usó algo de un secreto (la caja del árbol hueco).
 signal secret_used(id: String)
+## El baúl de guardado (en tu casa): abre el mismo cofre que el de la plaza.
+signal storage_requested
 
 const DATA_PATH: String = "res://data/rooms/interiores.json"
 const TILES_PATH: String = "res://data/art/tiles.json"
@@ -61,6 +63,15 @@ func _ready() -> void:
 		it.bubble_offset = Vector2(0, -56)
 		it.used.connect(func() -> void: rest_requested.emit())
 		add_child(it)
+	for g: Variant in cfg.get("guardar", []):
+		var chest := Interactable.new()
+		chest.name = "StorageChest"
+		chest.verb = Interactable.Verb.OPEN
+		chest.reach = 30.0
+		chest.position = _at(g)
+		chest.bubble_offset = Vector2(0, -44)
+		chest.used.connect(func() -> void: storage_requested.emit())
+		add_child(chest)
 	for s: Dictionary in cfg.get("secretos", []):
 		var box := Interactable.new()
 		box.name = "Secret_" + str(s["tipo"])
