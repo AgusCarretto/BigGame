@@ -66,6 +66,13 @@ func is_full() -> bool:
 	return hp >= max_hp
 
 
+## Revivir (pagando en la pantalla de muerte): vuelve a estar viva con `value` de vida.
+func revive(value: int) -> void:
+	_dead = false
+	hp = clampi(value, 1, max_hp)
+	changed.emit(hp, max_hp)
+
+
 ## Fija la vida (entre pisos se conserva la de la bajada). No revive ni mata: queda entre 1 y el máximo.
 func set_hp(value: int) -> void:
 	if _dead:

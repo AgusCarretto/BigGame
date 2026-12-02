@@ -18,10 +18,12 @@ signal swing(step: Dictionary, aim: Vector2)
 ## Cada toque de ataque (lo cuenta el muñeco de práctica).
 signal attack_pressed
 signal died
+## Un golpe cortó la canalización del pergamino.
+signal channel_broken
 ## La espada se prende o se apaga.
 signal sword_lit(on: bool)
 
-enum State { FREE, ATTACK, DODGE, DEAD, FISH }
+enum State { FREE, ATTACK, DODGE, DEAD, FISH, CHANNEL }
 
 const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
@@ -150,7 +152,7 @@ func _physics_process(delta: float) -> void:
 	_chain_left = maxf(0.0, _chain_left - delta)
 	if (_chain_left <= 0.0 and state == State.FREE) or not is_instance_valid(_locked):
 		_locked = null
-	if state != State.DEAD and state != State.FISH:
+	if state != State.DEAD and state != State.FISH and state != State.CHANNEL:
 		_read_actions()
 	var input: Vector2 = _input_vector()
 	var p: Dictionary = _cfg["player"]
@@ -182,7 +184,7 @@ func _physics_process(delta: float) -> void:
 				_spawn_ghost()
 			if _dodge_left <= 0.0:
 				_end_dodge()
-		State.FISH:
+		State.FISH, State.CHANNEL:
 			_move_vel = Vector2.ZERO
 			velocity = Vector2.ZERO
 		State.DEAD:
@@ -501,7 +503,37 @@ func take_hit(damage: int, from: Vector2) -> bool:
 	hurt.emit(damage)
 	if _health.is_dead():
 		_die()
+	elif state == State.CHANNEL:
+		state = State.FREE
+		channel_broken.emit()
 	return true
+
+
+## Leer el pergamino de regreso: quieto, con los brazos en alto, hasta que termine o lo corten de un golpe.
+func start_channel() -> void:
+	if state == State.DEAD:
+		return
+	state = State.CHANNEL
+	_visual.play("spellcast" if _visual.has_anim("spellcast") else "combat_idle", Vector2.DOWN)
+
+
+func stop_channel() -> void:
+	if state == State.CHANNEL:
+		state = State.FREE
+
+
+## Revivir en el lugar (pantalla de muerte): con `hp` de vida y unos segundos de invulnerabilidad, titilando.
+func revive(hp: int, invuln: float) -> void:
+	_health.revive(hp)
+	_health.make_invulnerable(invuln)
+	state = State.FREE
+	collision_layer = PLAYER_LAYER
+	_knock = Vector2.ZERO
+	_visual.play("combat_idle", Vector2.DOWN)
+	_visual.flash(0.3)
+	var blink := create_tween().set_loops(int(invuln / 0.16))
+	blink.tween_property(_visual, "modulate:a", 0.35, 0.08)
+	blink.tween_property(_visual, "modulate:a", 1.0, 0.08)
 
 
 func _die() -> void:
