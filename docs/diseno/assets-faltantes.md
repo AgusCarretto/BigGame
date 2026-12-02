@@ -120,6 +120,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 |---|---|---|
 | "!" sobre los NPCs, diario, marcas en el mapa | CÓDIGO | con `simbolos.fnt` y `UiKit` |
 | Mapa de la región y de la mazmorra | CÓDIGO | dibujado en tiempo real desde los datos de las salas |
+| Pergamino de regreso (ícono) | EN JUEGO (CÓDIGO) | `assets/propio/pergamino.png` (M4) |
 | Iconos: llave chica, llave grande, mapa, brújula, bomba, caña | CÓDIGO | el pack de iconos está bloqueado; la bomba ya tiene borrador (`_previews/borrador-objetos.png`) |
 | Bufanda, corona, martillo (cosméticos) | VERIFICAR / CÓDIGO | buscar en el GEN; la corona es CÓDIGO (la del GEN es CC-BY-SA) |
 
@@ -150,9 +151,18 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Agua honda y pasillo de oscuridad total | CÓDIGO | |
 | Fuente que cura, altar de bendición | EXISTE + CÓDIGO | LR `Platforms/Dias with Steps A.png` para el altar; la fuente, `Fountain A` reducida a mano (CÓDIGO) |
 | Portal | CÓDIGO | ya existe uno en `exits.gd` |
+| Portal del pergamino (anillo de runas, grieta de luz, cierre) | EN JUEGO (CÓDIGO) | `game/fx/return_portal.gd` (M4) |
 | Escalera | EN JUEGO | `assets/propio/escalera.png` |
+| Escalera de subida (hueco con arco en la pared, luz de afuera) | EN JUEGO (CÓDIGO) | `assets/propio/escalera_subida.png` (M4) |
+| Cofre de guardado de la plaza | EN JUEGO | el baúl de LPC Revised (`assets/lpc/tiles/baul.png`) con un destello por código. Mejor: un baúl más grande con herrajes y el emblema de la aldea (CÓDIGO) |
 | Piedra de la boca (partida) y dibujos de los Diez | CÓDIGO | |
 | Easter eggs: nota, leche, firma, caja de música | CÓDIGO | |
+
+### Personaje (M4)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Animación de leer el pergamino (brazos en alto) | VERIFICAR | el generador tiene `spellcast`; hoy no se importa y el personaje queda en guardia. Agregarla a `seleccion.json` si sus capas son CC0/OGA-BY |
 
 ### Enemigos y jefe
 
@@ -192,6 +202,9 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Martillo, fragua, vapor, chapoteo, carrete | EXISTE | KENNEY (`Impact Sounds`, `RPG Audio`) |
 | Palancas, placas, rejas, bloques, cerrojos, cofre, tintineo de la brújula | EXISTE | KENNEY (`Interface Sounds`, `RPG Audio`) |
 | Explosión | EXISTE | KENNEY o OpenGameArt CC0 |
+| Portal del pergamino (abrirse) | EN JUEGO (CÓDIGO) | `assets/propio/portal.wav`, sintetizado por `tools/arte/musica.js` (zumbido grave y arpegio que sube). Alcanza; uno grabado con más cuerpo (viento, cristal) daría otro nivel: EXISTE en KENNEY `Sci-Fi Sounds` o COMPRAR |
+| Canalizar el pergamino | FALTA | hoy usa el "portal" de vidrio más agudo; ideal un zumbido que crece durante 1,2 s (CÓDIGO) |
+| Pantalla de muerte (golpe sordo, latido) | FALTA | hoy usa "hurt" grave; un latido o un acorde oscuro corto (CÓDIGO o KENNEY) |
 
 ## 9. Resumen
 

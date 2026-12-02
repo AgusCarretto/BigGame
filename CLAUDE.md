@@ -214,6 +214,13 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Capitán Esqueleto (`CaptainSkeleton`, letra W): escudo de frente, embestida que lo aturde contra columnas y refuerzos a media vida.
   - `tests/floor1_test.gd`; capturas con `tools/capturas_piso1.gd` (`docs/capturas-mazmorra/m3/`).
 
+- **Mazmorra, hito M4 (v0.11.0, reglas de bajada):** decisiones en `docs/decisiones-m4.md`.
+  - `Incursion` (`game/dungeon/incursion.gd`, clave `incursion`): cada bajada desde la boca tiene su semilla; guarda los enemigos vencidos (por lugar) y los cofres comunes (`"comun"`) abiertos por piso. Lo permanente sigue en `DungeonState`. Tabla `"sorteo"` en el JSON del piso.
+  - Bolsa: `run_mats`, objetos con `"bolsa"` y pociones y pergaminos levantados (`incursion.bolsa`); la Bolsa los marca en naranja. Morir y volver pierde la bolsa y el 30% del oro encima (`perdida_oro`).
+  - `DeathPanel` (revivir pagando o volver; Doña Inés en tu casa), `StoragePanel` y `Storage` (cofre de la casa y de la plaza, mismo almacén), pergamino (`Main.use_scroll`, `ReturnPortal`, `Progress.portal`), escalera de subida (`RoomExit.Kind.STAIRS_UP`, `Main._go_up`), zonas (`Zones`, `data/zonas.json`) y `Main.start_place` (retomar en la entrada del piso).
+  - Valores en `data/economia.json` (`revivir`, `pergamino`, `cofre_comun`).
+  - `tests/incursion_test.gd` y `tests/descent_test.gd`; capturas con `tools/capturas_m4.gd` (`docs/capturas-mazmorra/m4/`).
+
 ## Pendiente de decidir
 
 1. Iconos de objetos y efectos: el pack es CC-BY-SA, así que con la regla nueva no se usa; se dibujan por código o se buscan CC0/OGA-BY.

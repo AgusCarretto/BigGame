@@ -130,7 +130,10 @@ La zona 1 muestra caminos que todavía no se pueden usar, para que el jugador se
 
 ## 9. Qué se guarda: bajadas, puntos de partida y muerte
 
-Decidido el 2026-11-30 (segunda versión, reemplaza a la primera del mismo día). El juego es de acción y aventura con bajadas, no un roguelite: un piso se resuelve una vez, y después se puede repetir para pelear y farmear.
+Decidido el 2026-11-30 (segunda versión, reemplaza a la primera del mismo día). **Hecho en el hito M4 (v0.11.0, 2026-12-02), con tres cambios** (detalle en [decisiones-m4.md](../decisiones-m4.md)):
+- Los enemigos y los cofres chicos se sortean en cada **incursión** (cada bajada desde la boca), no en cada entrada a un piso: dentro de la misma bajada, lo limpio sigue limpio.
+- Revivir deja con el **50%** de la vida y cada revivida en la misma bajada duplica el costo (en vez de una sola vez).
+- El pergamino se puede usar en peleas comunes (un golpe corta la lectura), pero no en la del jefe o el élite. El juego es de acción y aventura con bajadas, no un roguelite: un piso se resuelve una vez, y después se puede repetir para pelear y farmear.
 
 ### Lo resuelto queda resuelto
 
