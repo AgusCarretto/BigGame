@@ -1,7 +1,8 @@
 class_name ShopPanel
 extends CanvasLayer
 ## La tienda de Rosa, en dos pestañas:
-## - Comprar: la poción en grande, cuánto cura, cuántas llevás y su precio, con un botón grande y confirmación;
+## - Comprar: la poción y el pergamino de regreso (este solo en la tienda), cuánto cura o qué hace, cuántos llevás y
+##   su precio, con un botón grande y confirmación;
 ## - Vender: cada material que trajiste de la mazmorra con su ícono, cuántos tenés y lo que paga Rosa por cada
 ##   uno; se vende de a uno o todos, con confirmación.
 ## Pausa el juego mientras está abierta.
@@ -11,6 +12,7 @@ signal sold(gold: int)
 signal closed
 
 const POTION: Texture2D = preload("res://assets/propio/pocion.png")
+const SCROLL: Texture2D = preload("res://assets/propio/pergamino.png")
 
 var _dim: ColorRect
 var _tabs: Dictionary = {}
@@ -146,38 +148,52 @@ func _refresh() -> void:
 
 
 func _buy_view() -> void:
+	var cap: int = int(Progress.econ()["pociones_max"])
+	var price: int = Progress.potion_price()
+	var why: String = tr("SHOP_FULL") if Progress.potions >= cap else (tr("SHOP_NO_GOLD") % (price - Progress.banked) if Progress.banked < price else "")
+	_buy_card(POTION, tr("ITEM_POTION"), tr("POTION_HEALS") % int(CombatData.player()["potion"]["heal"]), tr("SHOP_OWNED") % [Progress.potions, cap], price, Progress.can_buy_potion(), "BuyButton", tr("SHOP_ASK_BUY") % price, _on_buy, why)
+	# El pergamino de regreso solo en la tienda (en la posada Rosa vende pociones nada más).
+	if not can_sell():
+		return
+	var smax: int = int(Progress.econ()["pergamino"]["max"])
+	var sprice: int = Progress.scroll_price()
+	var swhy: String = tr("SHOP_FULL") if Progress.scrolls >= smax else (tr("SHOP_NO_GOLD") % (sprice - Progress.banked) if Progress.banked < sprice else "")
+	_buy_card(SCROLL, tr("ITEM_SCROLL"), tr("SCROLL_SHORT"), tr("SHOP_OWNED") % [Progress.scrolls, smax], sprice, Progress.can_buy_scroll(), "BuyScrollButton", tr("SHOP_ASK_SCROLL") % sprice, _on_buy_scroll, swhy)
+
+
+## Una tarjeta de compra: ícono grande, nombre, para qué sirve, cuántas llevás, precio y "Comprar" (con confirmación).
+## Si no se puede comprar, el motivo en rojo debajo del precio.
+func _buy_card(icon: Texture2D, title: String, desc: String, owned: String, price: int, can: bool, button_name: String, ask: String, action: Callable, why: String) -> void:
 	var card := PanelContainer.new()
 	card.add_theme_stylebox_override("panel", UiKit.card_style())
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	card.add_child(row)
-	row.add_child(UiKit.icon(POTION, 4))
+	row.add_child(UiKit.icon(icon, 3))
 	var info := VBoxContainer.new()
-	info.add_theme_constant_override("separation", 6)
+	info.add_theme_constant_override("separation", 2)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_child(UiText.label(tr("ITEM_POTION"), UiText.SIZE, UiKit.GOLD))
-	info.add_child(UiText.label(tr("POTION_HEALS") % int(CombatData.player()["potion"]["heal"]), UiText.SIZE, UiKit.TEXT))
-	info.add_child(UiText.label(tr("SHOP_OWNED") % [Progress.potions, int(Progress.econ()["pociones_max"])], UiText.SIZE, UiKit.MUTED))
+	info.add_child(UiText.label(title, UiText.SIZE, UiKit.GOLD))
+	info.add_child(UiText.label(desc, UiText.SIZE, UiKit.TEXT))
+	info.add_child(UiText.label(owned if why == "" else why, UiText.SIZE, UiKit.MUTED if why == "" else UiKit.BAD))
 	row.add_child(info)
 	var side := VBoxContainer.new()
-	side.add_theme_constant_override("separation", 8)
+	side.add_theme_constant_override("separation", 4)
 	side.alignment = BoxContainer.ALIGNMENT_CENTER
-	var price: int = Progress.potion_price()
 	side.add_child(UiKit.price(price, Progress.banked >= price))
-	var b := UiKit.button(tr("SHOP_BUY"), Vector2(140, 40), UiKit.GOLD)
-	b.name = "BuyButton"
-	b.disabled = not Progress.can_buy_potion()
-	b.pressed.connect(func() -> void: _ask(tr("SHOP_ASK_BUY") % price, _on_buy))
+	var b := UiKit.button(tr("SHOP_BUY"), Vector2(140, 36), UiKit.GOLD)
+	b.name = button_name
+	b.disabled = not can
+	b.pressed.connect(func() -> void: _ask(ask, action))
 	side.add_child(b)
 	row.add_child(side)
 	_body.add_child(card)
-	var why: String = ""
-	if Progress.potions >= int(Progress.econ()["pociones_max"]):
-		why = tr("SHOP_FULL")
-	elif Progress.banked < price:
-		why = tr("SHOP_NO_GOLD") % (price - Progress.banked)
-	if why != "":
-		_body.add_child(UiText.label(why, UiText.SIZE, UiKit.BAD))
+
+
+func _on_buy_scroll() -> void:
+	if Progress.buy_scroll():
+		bought.emit()
+	_refresh()
 
 
 func _sell_view() -> void:

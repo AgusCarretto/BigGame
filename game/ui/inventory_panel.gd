@@ -9,11 +9,16 @@ extends CanvasLayer
 
 signal equipment_changed
 signal points_spent
+## Tocar "Usar" en el pergamino de regreso.
+signal scroll_requested
 
 const GOLD: Color = UiKit.GOLD
 const MUTED: Color = UiKit.MUTED
 const STAT_KEYS: Dictionary = {"vida": "STAT_VIDA", "fuerza": "STAT_FUERZA", "velocidad": "STAT_VELOCIDAD"}
 const POTION: Texture2D = preload("res://assets/propio/pocion.png")
+const SCROLL: Texture2D = preload("res://assets/propio/pergamino.png")
+## Lo que se pierde si caés (la bolsa): borde naranja y una esquina marcada.
+const RISK: Color = Color(1.0, 0.55, 0.22)
 const SLOT: Vector2 = Vector2(48, 48)
 const COLUMNS: int = 11
 
@@ -29,6 +34,7 @@ var _info: VBoxContainer
 var _grid: GridContainer
 var _detail: PanelContainer
 var _detail_box: VBoxContainer
+var _hidden_tops: Array[Control] = []
 var _cells: Array = [] # lo que hay en cada casilla: {"tipo": "objeto"|"material"|"pocion", ...}
 
 
@@ -88,6 +94,12 @@ func is_open() -> bool:
 func open() -> void:
 	_dim.visible = true
 	_open_button.visible = false
+	# Los otros botones de arriba (Mapa, Menú) están en la misma capa: se esconden mientras está abierta.
+	_hidden_tops.clear()
+	for b: Control in get_tree().get_nodes_in_group(&"top_buttons"):
+		if b != _open_button and b.visible:
+			b.visible = false
+			_hidden_tops.append(b)
 	get_tree().paused = true
 	_detail.visible = false
 	show_tab("puntos" if _tab == "puntos" and Progress.points > 0 else "personaje")
@@ -98,6 +110,10 @@ func close() -> void:
 		return
 	_dim.visible = false
 	_open_button.visible = true
+	for b: Control in _hidden_tops:
+		if is_instance_valid(b):
+			b.visible = true
+	_hidden_tops.clear()
 	get_tree().paused = false
 
 
@@ -264,8 +280,14 @@ func _fill_grid() -> void:
 	for id: String in Progress.prog()["materiales"]:
 		if Progress.mat_count(id) > 0:
 			_cells.append({"tipo": "material", "id": id})
+	# Los materiales juntados en esta bajada van aparte: son de la bolsa.
+	for id: String in Progress.prog()["materiales"]:
+		if int(Progress.run_mats.get(id, 0)) > 0:
+			_cells.append({"tipo": "material", "id": id, "bolsa": true})
 	if Progress.potions > 0:
 		_cells.append({"tipo": "pocion"})
+	if Progress.scrolls > 0:
+		_cells.append({"tipo": "pergamino"})
 	var total: int = maxi(_cells.size(), COLUMNS * 2)
 	for i: int in total:
 		var b := Button.new()
@@ -273,8 +295,15 @@ func _fill_grid() -> void:
 		b.custom_minimum_size = SLOT
 		var cell: Dictionary = _cells[i] if i < _cells.size() else {}
 		var worn: bool = cell.get("tipo", "") == "objeto" and Progress.is_equipped(int(cell["indice"]))
+		var risk: bool = not cell.is_empty() and at_risk(cell)
 		for st: String in ["normal", "hover", "pressed", "focus", "disabled"]:
-			b.add_theme_stylebox_override(st, UiKit.card_style(worn))
+			var sb: StyleBoxFlat = UiKit.card_style(worn)
+			if risk:
+				sb.border_color = RISK
+				sb.set_border_width_all(2)
+			b.add_theme_stylebox_override(st, sb)
+		if risk:
+			b.add_child(_risk_corner())
 		if not cell.is_empty():
 			var tex: Texture2D = _cell_icon(cell)
 			var ic := UiKit.icon(tex, 2)
@@ -292,8 +321,37 @@ func _fill_grid() -> void:
 		_grid.add_child(b)
 
 
+## Si lo de esa casilla se pierde al caer (es de la bolsa y no está puesto).
+func at_risk(cell: Dictionary) -> bool:
+	match str(cell.get("tipo", "")):
+		"objeto":
+			var i: int = int(cell["indice"])
+			return Progress.is_bag_item(i) and not Progress.is_equipped(i)
+		"material":
+			return bool(cell.get("bolsa", false))
+		"pocion":
+			return Incursion.bag_count("pocion") > 0
+		"pergamino":
+			return Incursion.bag_count("pergamino") > 0
+	return false
+
+
+## Esquina naranja con un "!" (lo que está en riesgo).
+func _risk_corner() -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.size = SLOT
+	c.draw.connect(func() -> void:
+		c.draw_colored_polygon(PackedVector2Array([Vector2(2, 2), Vector2(15, 2), Vector2(2, 15)]), RISK)
+		c.draw_rect(Rect2(5, 3, 2, 5), Color(0.12, 0.06, 0.02))
+		c.draw_rect(Rect2(5, 9, 2, 2), Color(0.12, 0.06, 0.02)))
+	return c
+
+
 func _cell_icon(cell: Dictionary) -> Texture2D:
 	match cell["tipo"]:
+		"pergamino":
+			return SCROLL
 		"objeto":
 			return load(Progress.item_def(Progress.items[int(cell["indice"])]["id"])["icono"])
 		"material":
@@ -307,7 +365,9 @@ func _cell_count(cell: Dictionary) -> String:
 			var lv: int = int(Progress.items[int(cell["indice"])]["nivel"])
 			return "+%d" % lv if lv > 0 else ""
 		"material":
-			return str(Progress.mat_count(cell["id"]))
+			return str(int(Progress.run_mats.get(cell["id"], 0)) if bool(cell.get("bolsa", false)) else Progress.mat_count(cell["id"]))
+		"pergamino":
+			return str(Progress.scrolls)
 	return str(Progress.potions)
 
 
@@ -356,7 +416,7 @@ func _show_detail(cell: Dictionary) -> void:
 				actions.add_child(eq)
 		"material":
 			var def: Dictionary = Progress.prog()["materiales"][cell["id"]]
-			text.add_child(UiText.label("%s × %d" % [tr(def["nombre"]).capitalize(), Progress.mat_count(cell["id"])], UiText.SIZE, GOLD))
+			text.add_child(UiText.label("%s × %s" % [tr(def["nombre"]).capitalize(), _cell_count(cell)], UiText.SIZE, GOLD))
 			var d := UiText.label(tr("BAG_MAT_DESC"), UiText.SIZE, UiKit.TEXT)
 			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			d.custom_minimum_size = Vector2(230, 0)
@@ -364,6 +424,24 @@ func _show_detail(cell: Dictionary) -> void:
 		"pocion":
 			text.add_child(UiText.label("%s × %d" % [tr("ITEM_POTION"), Progress.potions], UiText.SIZE, GOLD))
 			text.add_child(UiText.label(tr("POTION_HEALS") % int(CombatData.player()["potion"]["heal"]), UiText.SIZE, UiKit.TEXT))
+		"pergamino":
+			text.add_child(UiText.label("%s × %d" % [tr("ITEM_SCROLL"), Progress.scrolls], UiText.SIZE, GOLD))
+			var d := UiText.label(tr("SCROLL_DESC"), UiText.SIZE, UiKit.TEXT)
+			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			d.custom_minimum_size = Vector2(230, 0)
+			text.add_child(d)
+			var use := UiKit.button(tr("SCROLL_USE"), Vector2(120, 36), GOLD)
+			use.name = "UseScroll"
+			use.disabled = Progress.floor_number <= 0
+			use.pressed.connect(func() -> void:
+				_detail.visible = false
+				scroll_requested.emit())
+			actions.add_child(use)
+	if at_risk(cell):
+		var r := UiText.label(tr("BAG_AT_RISK"), UiText.SIZE, RISK)
+		r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		r.custom_minimum_size = Vector2(230, 0)
+		text.add_child(r)
 	var close_b := UiKit.button(tr("MENU_CLOSE"), Vector2(96, 36))
 	close_b.pressed.connect(func() -> void: _detail.visible = false)
 	actions.add_child(close_b)
