@@ -194,3 +194,18 @@ function save(file, buf, peak = 0.7) {
   T.soften(5000);
   save('assets/propio/ambiente_noche.wav', T.buf, 0.45);
 })();
+
+// --- Portal del pergamino de regreso (efecto, 1,8 s): un zumbido grave que crece y un arpegio brillante que sube
+// (Do mayor hasta el Mi agudo), con vibrato y eco, como una grieta de luz que se abre.
+(function portal() {
+  const T = track(1.8);
+  T.note(0, 1.1, freq('C3'), { wave: 'sine', vol: 0.22, a: 0.7, d: 0.2, s: 0.8, r: 0.35, vib: 0.01 });
+  T.note(0.05, 1.0, freq('G3'), { wave: 'tri', vol: 0.08, a: 0.6, d: 0.2, s: 0.7, r: 0.3, vib: 0.015 });
+  ['C5', 'E5', 'G5', 'C6', 'E6', 'G6'].forEach((n, i) => {
+    T.note(0.35 + i * 0.075, 0.18, freq(n), { wave: 'sine', mix: ['tri', 0.25], vol: 0.12, a: 0.005, d: 0.12, s: 0.35, r: 0.25, vib: 0.006 });
+  });
+  T.note(0.82, 0.35, freq('C7'), { wave: 'sine', vol: 0.05, a: 0.01, d: 0.2, s: 0.3, r: 0.4, vib: 0.01 });
+  T.echo(0.11, 0.35, 0.3);
+  T.soften(6500);
+  save('assets/propio/portal.wav', T.buf, 0.6);
+})();

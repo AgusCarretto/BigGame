@@ -3064,6 +3064,14 @@
 		"fuentes": "arco de entrada a la mazmorra, dibujada por tools/arte/propio.js"
 	},
 	{
+		"archivo": "assets/propio/escalera_subida.png",
+		"pieza": "propio_escalera_subida",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "escalones que suben hacia la luz de afuera, dibujada por tools/arte/propio.js"
+	},
+	{
 		"archivo": "assets/propio/escalera.png",
 		"pieza": "propio_escalera",
 		"licencia": "propio",
@@ -3176,12 +3184,28 @@
 		"fuentes": "los 12 peces de la región, dibujados por tools/arte/peces.js"
 	},
 	{
+		"archivo": "assets/propio/pergamino.png",
+		"pieza": "propio_pergamino",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "pergamino de regreso con runas y cinta, dibujado por tools/arte/propio.js"
+	},
+	{
 		"archivo": "assets/propio/pocion.png",
 		"pieza": "propio_pocion",
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "icono de poción, dibujado por tools/arte/propio.js"
+	},
+	{
+		"archivo": "assets/propio/portal.wav",
+		"pieza": "propio_sonido_portal",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "sonido del portal del pergamino, sintetizado por tools/arte/musica.js"
 	},
 	{
 		"archivo": "assets/propio/puerta.png",

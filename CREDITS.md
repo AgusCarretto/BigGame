@@ -668,6 +668,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: arco de entrada a la mazmorra, dibujada por tools/arte/propio.js
   - Archivos: 1
 
+- **propio_escalera_subida**: Carretto.Inc
+  - Fuente: escalones que suben hacia la luz de afuera, dibujada por tools/arte/propio.js
+  - Archivos: 1
+
 - **propio_escalera**: Carretto.Inc
   - Fuente: hueco con escalones para bajar de piso, dibujada por tools/arte/propio.js
   - Archivos: 1
@@ -724,8 +728,16 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: los 12 peces de la región, dibujados por tools/arte/peces.js
   - Archivos: 1
 
+- **propio_pergamino**: Carretto.Inc
+  - Fuente: pergamino de regreso con runas y cinta, dibujado por tools/arte/propio.js
+  - Archivos: 1
+
 - **propio_pocion**: Carretto.Inc
   - Fuente: icono de poción, dibujado por tools/arte/propio.js
+  - Archivos: 1
+
+- **propio_sonido_portal**: Carretto.Inc
+  - Fuente: sonido del portal del pergamino, sintetizado por tools/arte/musica.js
   - Archivos: 1
 
 - **propio_puerta**: Carretto.Inc

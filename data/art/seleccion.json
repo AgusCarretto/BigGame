@@ -4174,6 +4174,21 @@
 			"descripcion": "hueco con escalones para bajar de piso, dibujada por tools/arte/propio.js"
 		},
 		{
+			"archivo": "assets/propio/escalera_subida.png",
+			"pieza": "propio_escalera_subida",
+			"descripcion": "escalones que suben hacia la luz de afuera, dibujada por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/pergamino.png",
+			"pieza": "propio_pergamino",
+			"descripcion": "pergamino de regreso con runas y cinta, dibujado por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/portal.wav",
+			"pieza": "propio_sonido_portal",
+			"descripcion": "sonido del portal del pergamino, sintetizado por tools/arte/musica.js"
+		},
+		{
 			"archivo": "assets/propio/entrada.png",
 			"pieza": "propio_entrada",
 			"descripcion": "arco de entrada a la mazmorra, dibujada por tools/arte/propio.js"

@@ -232,3 +232,78 @@ function pieza(W, H) {
   }
   p.save('assets/propio/globos.png');
 })();
+
+// --- Pergamino de regreso (16×16): rollo de pergamino con runas celestes que brillan y una cinta roja.
+(function pergamino() {
+  const rows = [
+    '................',
+    '..oooooooooooo..',
+    '.owwwwwwwwwwwmo.',
+    '.ommmmmmmmmmmdo.',
+    '..oppppppppqqo..',
+    '..opccpcppcqqo..',
+    '..oppppppppqqo..',
+    '..opcpccpcpqqo..',
+    '..oppppppppqqo..',
+    '..opccppccpqqo..',
+    '..oppppppppqqo..',
+    '.owwwwwrrwwwwmo.',
+    '.ommmmmrsmmmmdo.',
+    '..ooooorsooooo..',
+    '......rs.rs.....',
+    '.....rs...rs....',
+  ];
+  const pal = {
+    o: [70, 44, 28, 255], w: [246, 232, 196, 255], m: [214, 190, 140, 255], d: [158, 124, 80, 255],
+    p: [236, 220, 178, 255], q: [206, 182, 132, 255], c: [96, 196, 236, 255], r: [200, 56, 56, 255], s: [128, 30, 40, 255],
+  };
+  const c = canvas(16, 16);
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) c.px.set(pal[ch], (y * 16 + x) * 4); }));
+  encode(path.join(ROOT, 'assets/propio/pergamino.png'), c);
+  console.log('dibujado assets/propio/pergamino.png');
+})();
+
+// --- Escalera de subida (32×72): un hueco con arco en la pared norte por donde suben los escalones hacia la luz de
+// afuera. Jambas y arco de bloques de piedra tibia, el pasaje con sus paredes en sombra y ocho escalones: cada uno
+// con la huella iluminada (más clara cuanto más cerca de la luz) y la contrahuella oscura. Los dos de abajo salen al
+// piso, un poco más anchos. Abajo de todo queda apoyado en el piso; arriba se mete en la cara de la pared.
+(function escaleraSubida() {
+  const W = 32, H = 72, p = pieza(W, H);
+  const stone = ['#4a4038', '#6b5d50', '#8c7c6a', '#ad9c86', '#c9b9a0'];
+  const cx = 15.5, archY = 15, archR = 12;
+  const inOpening = (x, y) => x >= 4 && x <= 27 && (y >= archY || ((x - cx) / archR) ** 2 + ((y - archY) / 11) ** 2 <= 1);
+  // jambas y arco: bloques de 6×5 con junta (luz arriba a la izquierda)
+  for (let y = 2; y < 60; y++) for (let x = 0; x < W; x++) {
+    if (inOpening(x, y)) continue;
+    const row = Math.floor(y / 5), joint = y % 5 === 4 || ((x + (row % 2) * 3) % 6 === 5);
+    let v = 2 + (x < 4 ? 1 : 0) - (x > 27 ? 1 : 0) + (y < 6 ? 1 : 0);
+    if (y % 5 === 0 && !joint) v += 1;
+    p.set(x, y, joint ? stone[0] : stone[Math.max(1, Math.min(4, v))]);
+  }
+  // dovelas del arco: un borde más claro que lo recorta
+  for (let y = 2; y < archY + 1; y++) for (let x = 3; x <= 28; x++) {
+    if (inOpening(x, y)) continue;
+    if (inOpening(x, y + 1) || inOpening(x + 1, y) || inOpening(x - 1, y)) p.set(x, y, stone[4]);
+  }
+  // la luz de afuera, arriba del pasaje (cálida, nunca blanca pura)
+  const sky = ['#f4e2b4', '#ecd39c', '#ddbd82', '#c9a46c', '#a98a5c'];
+  for (let y = 3; y < 24; y++) for (let x = 4; x <= 27; x++) if (inOpening(x, y)) p.set(x, y, sky[Math.min(4, Math.floor((y - 3) / 4.5))]);
+  // escalones: i = 0 abajo (cerca, en sombra) … 7 arriba (lejos, con luz)
+  const tread = ['#6e6054', '#7d6e60', '#8d7d6c', '#9d8c78', '#ad9b84', '#bdaa90', '#ccb99c', '#d9c7a8'];
+  const riser = ['#2e2621', '#352c26', '#3d332b', '#463a31', '#4f4237', '#594a3e', '#635345', '#6d5c4c'];
+  for (let i = 0; i < 8; i++) {
+    const bottom = H - 1 - i * 6.2, top = bottom - 6;
+    const wide = i < 2; // los dos de abajo salen al piso
+    const x0 = wide ? 2 : 4 + Math.floor((i - 2) / 3), x1 = wide ? 29 : 27 - Math.floor((i - 2) / 3);
+    for (let y = Math.round(top); y <= Math.round(bottom); y++) {
+      if (y < 22 || y >= H) continue;
+      const isTread = y <= Math.round(top) + 1;
+      for (let x = x0; x <= x1; x++) p.set(x, y, isTread ? (x < 12 ? tread[Math.min(7, i + 1)] : tread[i]) : riser[i]);
+      // paredes del pasaje, en sombra
+      if (!wide) { for (let x = 4; x < x0; x++) p.set(x, y, '#2a221d'); for (let x = x1 + 1; x <= 27; x++) p.set(x, y, '#1f1915'); }
+    }
+  }
+  // motas de luz que caen por el hueco
+  for (const [x, y] of [[9, 20], [16, 17], [22, 21], [12, 25], [19, 28]]) p.set(x, y, '#f8ecc8');
+  p.save('assets/propio/escalera_subida.png', '#140f0c');
+})();
