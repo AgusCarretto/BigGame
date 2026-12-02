@@ -62,7 +62,7 @@ game/
   fx/            HitFx (pausa, chispas, números), SwordTrail (estela), TargetMarker (marca del blanco)
   view/          GameCamera (suavizado, adelanto, sacudida y empujón), Vignette
   ui/            UiText (letra), Hud, TouchControls, EndPanel, CreationPanel, MapPanel y los carteles de la aldea
-  dungeon/       mazmorra por salas: FloorPlan, DungeonFloor, Door, DungeonState, DungeonBits (llaves, palanca)
+  dungeon/       mazmorra por salas: FloorPlan, DungeonFloor, Door, DungeonState, DungeonBits (llaves, palanca), RoomPuzzle y las piezas de los puzzles
   main.gd        arma la sala y reinicia
 data/        combat.json, enemies.json, sounds.json, rooms/, art/ (seleccion.json, parts.json, tiles.json), credits.json
 i18n/        textos.csv
@@ -200,6 +200,13 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - `FloorPlan` lee y talla las puertas, `DungeonFloor` arma una `Room` por sala, `Door` dibuja los nueve tipos y `DungeonState` guarda lo resuelto (clave `mazmorra`).
   - Cámara que se desliza en 0,3 s (`GameCamera.slide_to`), llaves por piso en el HUD, mapa con la brújula (`MapPanel`) y piso de prueba con disparador en el menú.
   - `tests/dungeon_test.gd`; capturas con `tools/capturas_mazmorra.gd`.
+  - Cada sala dibuja su puerta entera en su propia pared (`tools/capturas_puertas.gd`).
+- **Mazmorra, hito M2 (v0.9.0, puzzles y combate de sala):** decisiones en `docs/decisiones-mazmorra.md`.
+  - `RoomPuzzle` arma las piezas de cada sala desde letras del plano: Q placa, K/H bloque, N/Z barril, R reja de adentro, F brasero, A antorcha, Y/G/V rayo, cristal y ojo, U pozo, L palanca, 2/3 oleadas. La configuración va en el JSON del piso (`palancas`, `rejas`, `puzzle`, `oleadas`).
+  - Piezas: `PressurePlate`, `PushBlock` y `ExplosiveBarrel`, `InnerGate`, `FirePiece`, `LightPuzzle` (con `Crystal`, `Eye`, `PitField`) y `DungeonFx` (humo, polvo, explosión). Los colores son por sala (`DungeonFloor.set_color`).
+  - Golpes a objetos: grupo `golpeables` (`hit_point_for`, `sword_hit`). Espada en llamas: `Player.ignite()` y `SwordFlame`.
+  - Valores en `data/puzzles.json`. Salas de prueba debajo de la entrada del piso de prueba (`tools/mapas/plantillas_prueba.js`).
+  - `tests/puzzles_test.gd`; capturas con `tools/capturas_puzzles.gd` (`docs/capturas-mazmorra/m2/`).
 
 ## Pendiente de decidir
 

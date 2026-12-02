@@ -11,7 +11,7 @@ func _initialize() -> void:
 	_section("el plano del piso de prueba")
 	var plan := FloorPlan.load_floor(PLAN)
 	_check(plan.errors.is_empty(), "sin errores (%s)" % ", ".join(plan.errors))
-	_check(plan.rooms.size() >= 5 and plan.rooms.size() <= 6, "5 o 6 salas")
+	_check(plan.rooms.size() == 18, "las seis salas del M1 y las doce de prueba de los puzzles (M2)")
 	var types: Dictionary = {}
 	for d: Dictionary in plan.doors:
 		types[d["tipo"]] = true
@@ -116,8 +116,9 @@ func _initialize() -> void:
 	_section("palanca y reja de puzzle")
 	var puzzle: Door = df.doors["2,1,N"]
 	_check(not puzzle.is_open and puzzle.gem_color() == Door.GEMS["azul"], "reja con la gema azul")
-	_check(df.levers.size() == 1 and df.levers[0].color_id == "azul", "la palanca del mismo color")
-	df.levers[0].pull()
+	var plever: DungeonBits.Lever = (df.puzzles["palanca"] as RoomPuzzle).levers[0]
+	_check(plever.color_id == "azul" and plever.mode == "fija", "la palanca del mismo color")
+	plever.pull()
 	await _frames(2)
 	_check(puzzle.is_open and DungeonState.is_open(df.floor_id, "2,1,N"), "la palanca la abre (guardado)")
 

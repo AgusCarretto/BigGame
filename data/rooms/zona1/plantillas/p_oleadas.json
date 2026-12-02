@@ -1,0 +1,29 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"S"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 81
+		},
+		{
+			"semilla": 82
+		}
+	]
+}

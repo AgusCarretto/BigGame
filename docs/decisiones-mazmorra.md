@@ -85,3 +85,52 @@ Para después (M2 en adelante):
 - Mapa de la zona y pestaña por zona.
 - Escalera de subida y descanso con fuente.
 - Pisos 1 a 5 de verdad, élites y que la mazmorra nueva reemplace a los pisos de una sala.
+
+## Hito M2: puzzles y combate de sala (v0.9.0, 2026-12-02)
+
+Qué hay (mazmorra-zona1.md §6), todo probado en el piso de prueba: debajo de la entrada, una galería con una sala por puzzle.
+
+- **Oleadas** (`oleadas` en el JSON del piso): la primera son las letras del plano y las siguientes salen en los lugares marcados con `2` y `3`. Entre una y otra hay un respiro de 0,5 s y 1,2 s de humo de aviso; las rejas siguen bajadas. Al terminar la última se levantan y aparece el cofre `"aparece": "limpia"`. Solo la primera vez: después la sala tiene la primera oleada y nada más.
+- **Palancas** (`palancas`): cambian con un golpe de espada (ya no con "Tirar").
+  - `fija`: queda tirada y abre su color para siempre.
+  - `tiempo`: abre su color 8 s; ocho marcas en la base muestran lo que queda y suena un tic por segundo.
+  - `alterna`: cada golpe cambia cuál de sus dos colores está abierto. Las palancas que alternan los mismos colores quedan iguales.
+  - `"palanca": color` (M1) sigue valiendo como una fija.
+- **Rejas de adentro** (letra R): una tira horizontal se ve de frente y una vertical de costado. El color sale de `rejas` en orden de lectura.
+- **Los colores son por sala:** una palanca o un puzzle abre las rejas de su color en las puertas de su sala y en sus rejas de adentro. Así dos salas pueden usar el mismo color.
+- **Una reja que se cierra con el jugador en el hueco** espera a que salga.
+- **Placas** (Q): las aprieta el jugador, un bloque, un barril o un enemigo que camina (los murciélagos vuelan y no). Se hunden 2 px con un clic. `placas_abren` abre un color mientras están todas apretadas.
+- **Sala resuelta:** se cumple todo lo que tiene (todas las placas, todas las antorchas y el ojo con luz). Queda guardada (`resuelta:<sala>`), abre `abre` para siempre y hace aparecer los cofres `"aparece": "resuelta"`. Mientras no está resuelta, al entrar se reinicia: bloques, barriles y antorchas vuelven a su lugar. Los barriles que explotaron vuelven siempre.
+- **Bloques** (K liviano, H pesado; N barril común): caminar contra uno 0,4 s, alineado con su cara, lo corre un tile en 0,18 s. No entra en paredes, columnas, pozos, rejas, otras piezas, decoración ni donde haya alguien. El pesado tiembla y avisa que no se mueve. La losa es de LPC Revised (OGA-BY); el pesado es la misma, más oscura y con zunchos de hierro.
+- **Fuego:**
+  - el brasero (F) prende la espada 4 s al tocarlo o pegarle;
+  - las antorchas (A) se prenden con un golpe de la espada en llamas o con una explosión a 72 px;
+  - `apagan`: cada una se apaga a los N s si la sala no está resuelta;
+  - `orden`: cada antorcha lleva un símbolo grabado (círculo, triángulo, cuadrado) y la pared de arriba muestra la secuencia en tiza. Fuera de orden, o si una se apaga, se apagan todas.
+  - El fuego es la fogata de LPC Revised; el cuenco y el pedestal son por código. La espada en llamas suma brasas, una luz naranja y la estela naranja, y titila en el último segundo.
+- **Caminos con luz:**
+  - el rayo (Y) baja del techo como una columna con motas de polvo y sale hacia `rayo`;
+  - los cristales (G) se giran con un golpe, de "/" a "\";
+  - el ojo de piedra (V) se abre y brilla;
+  - sobre los pozos (U) aparecen puentes de luz donde pasa el rayo, y solo ahí se puede cruzar;
+  - el rayo lo frenan las paredes, las columnas, los bloques, el fuego y las rejas cerradas;
+  - todo se dibuja por código, con luz aditiva.
+- **Barril explosivo** (Z): un golpe prende la mecha. Titila 2 s, cada vez más rápido y con un tic, y explota con la hoja "Explosion 7" (CC0), un destello y sacudida de cámara.
+  - En 56 px: 60 de daño a los enemigos, 8 al jugador, y prende los otros barriles a 0,15 s.
+  - Rompe las paredes agrietadas a 40 px del hueco (quedan rotas para siempre) y prende antorchas.
+  - Se puede empujar mientras no esté prendido.
+- **Muro falso:** cada golpe suena hueco, hace temblar la pared, agranda una rajadura y tira polvo. Al tercero se cae (guardado). A la pared agrietada la espada solo le saca un poco de polvo.
+- **Golpes a objetos:** todo lo que se golpea sin ser enemigo está en el grupo `golpeables` (`hit_point_for`, `sword_hit`). El jugador lo prueba en cada corte con el mismo alcance y arco que a los enemigos. Cada pieza ignora un segundo golpe en 0,3 s, así un corte doble no la cambia dos veces.
+- **Valores:** en `data/puzzles.json`.
+- **Sonidos:** del pack "75 CC0 breaking / falling / hit sfx" (clic, palanca, empuje, hueco, derrumbe, explosión, cristal, fuego).
+- **Las salas de prueba** las genera `tools/mapas/plantillas_prueba.js`. Las plantillas de prueba no llevan barriles ni cajas sueltas, para que no tapen los puzzles.
+- **Puertas enteras de cada lado** (ajuste del M1, arriba).
+- **Test y capturas:**
+  - `tests/puzzles_test.gd`: 75 comprobaciones.
+  - Capturas en `docs/capturas-mazmorra/m2/` (`tools/capturas_puzzles.gd`).
+- **Versión 0.9.0.**
+
+Para después (M3 en adelante):
+
+- El segundo esqueleto que aparece al prender la segunda antorcha (sala 5 del piso 1) y la palanca de reinicio (sala 9).
+- Pisos 1 a 5 de verdad con estas piezas. Las salas de prueba quedan en el piso de prueba.

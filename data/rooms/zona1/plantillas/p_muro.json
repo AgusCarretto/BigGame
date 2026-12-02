@@ -1,0 +1,29 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"secreto"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"S"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 121
+		},
+		{
+			"semilla": 122
+		}
+	]
+}

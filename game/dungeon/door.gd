@@ -16,6 +16,8 @@ extends Node2D
 
 signal use_requested(door: Door)
 signal opened(door: Door)
+## Un golpe de espada al muro falso o a la pared agrietada (DungeonFloor cuenta los golpes).
+signal struck(door: Door)
 
 const OUT: Color = Color(0.13, 0.09, 0.08)
 ## Colores pensados para la luz ámbar de la mazmorra (el ambiente multiplica y aclara: piedra gris, madera apagada).
@@ -46,6 +48,11 @@ var _body: StaticBody2D
 var _shape: CollisionShape2D
 var _uses: Array[Interactable] = []
 var _tween: Tween
+## Golpes recibidos (muro falso).
+var hits: int = 0
+var _last_from: Vector2
+var _last_hit: int = -100000
+var _wobble: float = 0.0
 
 
 func setup(d: Dictionary, open_now: bool) -> void:
@@ -72,6 +79,8 @@ func _ready() -> void:
 	_body.add_child(_shape)
 	add_child(_body)
 	_shape.disabled = is_open
+	if tipo in ["muro_falso", "agrietada"] and not is_open:
+		add_to_group(&"golpeables")
 	if tipo in ["cerrojo", "grande", "un_lado"]:
 		var sides: Array[String] = [info["a"], info["b"]]
 		if tipo == "un_lado":
@@ -109,10 +118,54 @@ func gem_color() -> Color:
 	return GEMS.get(str(info.get("cfg", {}).get("gema", "azul")), GEMS["azul"])
 
 
+## Dónde recibe el golpe, del lado de la sala desde donde se pega: el pie de la cara de pared de esa sala.
+func _faces() -> Array[Vector2]:
+	if eje == "N":
+		return [Vector2(32, 124), Vector2(32, 4)]
+	return [Vector2(4, 40), Vector2(60, 40)]
+
+
+func hit_point_for(from: Vector2) -> Vector2:
+	var best: Vector2 = Vector2.INF
+	for f: Vector2 in _faces():
+		var g: Vector2 = global_position + f
+		if best == Vector2.INF or g.distance_to(from) < best.distance_to(from):
+			best = g
+	return best
+
+
+func sword_hit(player: Node2D, _aim: Vector2, _fire: bool) -> void:
+	if is_open or Time.get_ticks_msec() - _last_hit < 300:
+		return
+	_last_hit = Time.get_ticks_msec()
+	_last_from = player.global_position
+	struck.emit(self)
+
+
+## La cara de pared que recibió el último golpe (en el mundo), para el polvo.
+func struck_face() -> Rect2:
+	var near: Vector2 = hit_point_for(_last_from) - global_position
+	var r: Rect2
+	if eje == "N":
+		r = Rect2(0, 32, 64, 96) if near.y > 64.0 else Rect2(0, 0, 64, 32)
+	else:
+		r = Rect2(0, 0, 32, 64) if near.x < 32.0 else Rect2(32, 0, 32, 64)
+	return Rect2(global_position + r.position, r.size)
+
+
+## Tiembla un poco (golpe a un muro falso).
+func wobble() -> void:
+	_wobble = 0.2
+	var tw := create_tween()
+	tw.tween_property(self, "_wobble", 0.0, 0.2)
+	tw.parallel().tween_method(func(_v: float) -> void: queue_redraw(), 0.0, 1.0, 0.2)
+
+
 func open(animate: bool = true) -> void:
 	if is_open:
 		return
 	is_open = true
+	remove_from_group(&"golpeables")
 	for it: Interactable in _uses:
 		it.enabled = false
 	_shape.set_deferred("disabled", true)
@@ -317,6 +370,22 @@ func _draw_wall() -> void:
 			_rubble()
 		return
 	var a: float = 1.0 - _p
+	if _wobble > 0.0:
+		draw_set_transform(Vector2(roundf(sin(_wobble * 140.0)), 0))
+	_draw_wall_body(a)
+	if tipo == "muro_falso" and hits > 0:
+		# Cada golpe agranda una rajadura en la cara de quien pega.
+		var s: float = 0.35 * hits
+		if eje == "N":
+			_cracks(Vector2(30, 92), a, s)
+			_cracks(Vector2(34, 16), a, s * 0.6)
+		else:
+			_cracks(Vector2(16, 34), a, s * 0.6)
+			_cracks(Vector2(48, 30), a, s * 0.6)
+	draw_set_transform(Vector2.ZERO)
+
+
+func _draw_wall_body(a: float) -> void:
 	if eje == "N":
 		draw_rect(Rect2(0, 0, 64, 32), Color(wall_top, a))
 		draw_rect(Rect2(0, 0, 64, 2), Color(wall_edge, a))

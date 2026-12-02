@@ -1,0 +1,117 @@
+class_name DungeonFx
+extends RefCounted
+## Efectos de los puzzles de la mazmorra:
+## - humo: avisa dónde va a aparecer la oleada siguiente (partículas propias de 2 a 4 px);
+## - polvo: cae de la pared al pegarle a un muro falso o al romperse una pared;
+## - explosión: la hoja "Explosion 7" (BenHickling, CC0), con un destello de luz.
+
+const HOJAS: String = "res://data/art/hojas.json"
+
+
+static func _pixel(size: int) -> ImageTexture:
+	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	img.fill(Color.WHITE)
+	return ImageTexture.create_from_image(img)
+
+
+static func _once(p: CPUParticles2D, life: float) -> void:
+	p.one_shot = true
+	p.emitting = true
+	p.finished.connect(p.queue_free)
+	p.lifetime = life
+
+
+## Humo gris que sube y se abre durante `seconds` (el aviso de la oleada).
+static func smoke(parent: Node, at: Vector2, seconds: float) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.position = at
+	p.z_index = 5
+	p.amount = 26
+	p.texture = _pixel(4)
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = 9.0
+	p.direction = Vector2.UP
+	p.spread = 35.0
+	p.gravity = Vector2(0, -22)
+	p.initial_velocity_min = 6.0
+	p.initial_velocity_max = 18.0
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 1.6
+	var g := Gradient.new()
+	g.set_color(0, Color(0.75, 0.7, 0.68, 0.0))
+	g.add_point(0.2, Color(0.72, 0.68, 0.66, 0.75))
+	g.set_color(g.get_point_count() - 1, Color(0.5, 0.47, 0.46, 0.0))
+	p.color_ramp = g
+	p.lifetime = 0.9
+	p.emitting = true
+	parent.add_child(p)
+	# Sale humo mientras dura el aviso; después se deja de emitir y se borra.
+	parent.get_tree().create_timer(seconds, false).timeout.connect(func() -> void:
+		if is_instance_valid(p):
+			p.emitting = false
+			p.get_tree().create_timer(1.0, false).timeout.connect(p.queue_free))
+	return p
+
+
+## Polvo y piedritas que caen desde `rect` (la cara de una pared).
+static func dust(parent: Node, rect: Rect2, amount: int = 18) -> void:
+	var p := CPUParticles2D.new()
+	p.position = rect.get_center()
+	p.z_index = 6
+	p.amount = amount
+	p.texture = _pixel(2)
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = rect.size / 2.0
+	p.direction = Vector2.DOWN
+	p.spread = 20.0
+	p.gravity = Vector2(0, 160)
+	p.initial_velocity_min = 4.0
+	p.initial_velocity_max = 20.0
+	p.explosiveness = 0.7
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 1.5
+	var g := Gradient.new()
+	g.set_color(0, Color(0.72, 0.64, 0.55, 0.95))
+	g.set_color(1, Color(0.55, 0.48, 0.4, 0.0))
+	p.color_ramp = g
+	parent.add_child(p)
+	_once(p, 0.7)
+
+
+## Explosión animada con destello. Se borra sola.
+class Explosion extends Node2D:
+	const FPS: float = 40.0
+	const LAST_FRAME: int = 44
+	var _tex: Texture2D
+	var _cols: int = 10
+	var _cell: float = 100.0
+	var _t: float = 0.0
+	var _light: PointLight2D
+
+	func _ready() -> void:
+		z_index = 8
+		var hojas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DungeonFx.HOJAS))
+		var h: Dictionary = hojas["explosion"]
+		_tex = load(h["png"])
+		_cols = int(h["columnas"])
+		_cell = float(h["cuadro"])
+		_light = PointLight2D.new()
+		_light.texture = FirePiece._glow()
+		_light.color = Color(1.0, 0.7, 0.35)
+		_light.texture_scale = 5.0
+		_light.energy = 2.2
+		add_child(_light)
+
+	func _process(delta: float) -> void:
+		_t += delta
+		_light.energy = maxf(0.0, 2.2 * (1.0 - _t / 0.6))
+		if int(_t * FPS) > LAST_FRAME:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var f: int = mini(int(_t * FPS), LAST_FRAME)
+		var src := Rect2((f % _cols) * _cell, (f / _cols) * _cell, _cell, _cell)
+		# La hoja apoya la explosión abajo del cuadro: el centro del estallido queda cerca del piso.
+		draw_texture_rect_region(_tex, Rect2(Vector2(-_cell / 2.0, -_cell * 0.78), Vector2(_cell, _cell)), src)

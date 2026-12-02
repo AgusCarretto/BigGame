@@ -1,26 +1,490 @@
 {
-	"_comentario": "Piso de prueba de la mazmorra (menú de pruebas): seis salas que usan los nueve tipos de puerta. celda: dónde está la sala en la grilla (columna, fila; la celda mide 20 x 12 tiles). puertas: celda y lado (N, S, W, E) de una de sus dos salas. Recorrido: entrada, cruce, combate (al limpiarla aparece el cofre con la llave chica), cerrojo, palanca (abre la reja azul), tesoro (llave grande y portal), puerta grande, élite y, desde ahí, el atajo de un lado al tesoro. La pared agrietada, el muro falso y el pozo se abren con el disparador de prueba del menú.",
+	"_comentario": "Piso de prueba de la mazmorra (menú de pruebas): seis salas que usan los nueve tipos de puerta. celda: dónde está la sala en la grilla (columna, fila; la celda mide 20 x 12 tiles). puertas: celda y lado (N, S, W, E) de una de sus dos salas. Recorrido: entrada, cruce, combate (al limpiarla aparece el cofre con la llave chica), cerrojo, palanca (abre la reja azul), tesoro (llave grande y portal), puerta grande, élite y, desde ahí, el atajo de un lado al tesoro. La pared agrietada, el muro falso y el pozo se abren con el disparador de prueba del menú. Hito M2: debajo de la entrada, una galería con una sala de prueba por puzzle (oleadas, palancas, placas, bloques, muro falso, barril explosivo, antorchas, antorchas en orden que se apagan y caminos con luz).",
 	"id": "prueba",
 	"nombre": "DUNGEON_TEST",
 	"receta": "res://data/rooms/zona1/recetas/galerias.json",
 	"inicio": "entrada",
 	"salas": [
-		{"id": "entrada", "plantilla": "s_entrada", "celda": [1, 2], "variante": 0},
-		{"id": "cruce", "plantilla": "s_cruce", "celda": [1, 1], "variante": 1},
-		{"id": "combate", "plantilla": "m_combate_v", "celda": [0, 1], "variante": 0, "cofres": [{"contenido": "llave", "aparece": "limpia"}]},
-		{"id": "palanca", "plantilla": "m_palanca_v", "celda": [2, 1], "variante": 1, "palanca": "azul"},
-		{"id": "tesoro", "plantilla": "s_tesoro", "celda": [2, 0], "variante": 0, "cofres": [{"contenido": "llave_grande"}]},
-		{"id": "elite", "plantilla": "m_elite_h", "celda": [0, 0], "variante": 0, "cofres": [{"contenido": "oro", "cantidad": 40, "aparece": "limpia"}]}
+		{
+			"id": "entrada",
+			"plantilla": "s_entrada",
+			"celda": [
+				1,
+				2
+			],
+			"variante": 0
+		},
+		{
+			"id": "cruce",
+			"plantilla": "s_cruce",
+			"celda": [
+				1,
+				1
+			],
+			"variante": 1
+		},
+		{
+			"id": "combate",
+			"plantilla": "m_combate_v",
+			"celda": [
+				0,
+				1
+			],
+			"variante": 0,
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				}
+			]
+		},
+		{
+			"id": "palanca",
+			"plantilla": "m_palanca_v",
+			"celda": [
+				2,
+				1
+			],
+			"variante": 1,
+			"palanca": "azul"
+		},
+		{
+			"id": "tesoro",
+			"plantilla": "s_tesoro",
+			"celda": [
+				2,
+				0
+			],
+			"variante": 0,
+			"cofres": [
+				{
+					"contenido": "llave_grande"
+				}
+			]
+		},
+		{
+			"id": "elite",
+			"plantilla": "m_elite_h",
+			"celda": [
+				0,
+				0
+			],
+			"variante": 0,
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 40,
+					"aparece": "limpia"
+				}
+			]
+		},
+		{
+			"id": "galeria",
+			"plantilla": "p_galeria",
+			"celda": [
+				0,
+				3
+			]
+		},
+		{
+			"id": "oleadas",
+			"plantilla": "p_oleadas",
+			"celda": [
+				0,
+				4
+			],
+			"oleadas": [
+				[
+					"M",
+					"M",
+					"B"
+				],
+				[
+					"E",
+					"E"
+				]
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 30,
+					"aparece": "limpia"
+				}
+			]
+		},
+		{
+			"id": "palancas",
+			"plantilla": "p_palancas",
+			"celda": [
+				1,
+				4
+			],
+			"rejas": [
+				"amarillo",
+				"rojo"
+			],
+			"palancas": [
+				{
+					"gema": "azul",
+					"modo": "tiempo",
+					"segundos": 8
+				},
+				{
+					"modo": "alterna",
+					"alterna": [
+						"rojo",
+						"amarillo"
+					]
+				},
+				{
+					"modo": "alterna",
+					"alterna": [
+						"rojo",
+						"amarillo"
+					]
+				}
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 20
+				}
+			]
+		},
+		{
+			"id": "placas",
+			"plantilla": "p_placas",
+			"celda": [
+				2,
+				4
+			],
+			"puzzle": {
+				"abre": "verde"
+			},
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 20,
+					"aparece": "resuelta"
+				}
+			]
+		},
+		{
+			"id": "bloques",
+			"plantilla": "p_bloques",
+			"celda": [
+				3,
+				3
+			],
+			"puzzle": {
+				"abre": "verde"
+			}
+		},
+		{
+			"id": "muro",
+			"plantilla": "p_muro",
+			"celda": [
+				4,
+				3
+			]
+		},
+		{
+			"id": "secreta",
+			"plantilla": "p_secreta",
+			"celda": [
+				4,
+				4
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 30
+				}
+			]
+		},
+		{
+			"id": "barril",
+			"plantilla": "p_barril",
+			"celda": [
+				3,
+				4
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 20,
+					"aparece": "resuelta"
+				}
+			]
+		},
+		{
+			"id": "nicho",
+			"plantilla": "p_nicho",
+			"celda": [
+				3,
+				5
+			],
+			"cofres": [
+				{
+					"contenido": "llave"
+				}
+			]
+		},
+		{
+			"id": "antorchas",
+			"plantilla": "p_antorchas",
+			"celda": [
+				0,
+				5
+			],
+			"puzzle": {
+				"abre": "rojo"
+			},
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 20,
+					"aparece": "resuelta"
+				}
+			]
+		},
+		{
+			"id": "antorchas2",
+			"plantilla": "p_antorchas2",
+			"celda": [
+				1,
+				5
+			],
+			"puzzle": {
+				"apagan": 10,
+				"orden": [
+					2,
+					0,
+					1
+				]
+			},
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 30,
+					"aparece": "resuelta"
+				}
+			]
+		},
+		{
+			"id": "luz",
+			"plantilla": "p_luz",
+			"celda": [
+				2,
+				5
+			],
+			"puzzle": {
+				"rayo": "E",
+				"cristales": [
+					"/",
+					"/"
+				]
+			},
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 40,
+					"aparece": "resuelta"
+				}
+			]
+		}
 	],
 	"puertas": [
-		{"celda": [1, 2], "lado": "N", "tipo": "abierta"},
-		{"celda": [1, 1], "lado": "W", "tipo": "reja_combate"},
-		{"celda": [1, 1], "lado": "E", "tipo": "cerrojo"},
-		{"celda": [2, 1], "lado": "N", "tipo": "reja_puzzle", "gema": "azul"},
-		{"celda": [1, 1], "lado": "N", "tipo": "grande"},
-		{"celda": [2, 0], "lado": "W", "tipo": "un_lado", "abre_desde": "elite"},
-		{"celda": [1, 2], "lado": "W", "tipo": "agrietada"},
-		{"celda": [0, 1], "lado": "N", "tipo": "muro_falso"},
-		{"celda": [1, 2], "lado": "E", "tipo": "bloqueada", "item": "gancho"}
+		{
+			"celda": [
+				1,
+				2
+			],
+			"lado": "N",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				1,
+				1
+			],
+			"lado": "W",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				1,
+				1
+			],
+			"lado": "E",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				2,
+				1
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "azul"
+		},
+		{
+			"celda": [
+				1,
+				1
+			],
+			"lado": "N",
+			"tipo": "grande"
+		},
+		{
+			"celda": [
+				2,
+				0
+			],
+			"lado": "W",
+			"tipo": "un_lado",
+			"abre_desde": "elite"
+		},
+		{
+			"celda": [
+				1,
+				2
+			],
+			"lado": "W",
+			"tipo": "agrietada"
+		},
+		{
+			"celda": [
+				0,
+				1
+			],
+			"lado": "N",
+			"tipo": "muro_falso"
+		},
+		{
+			"celda": [
+				1,
+				2
+			],
+			"lado": "E",
+			"tipo": "bloqueada",
+			"item": "gancho"
+		},
+		{
+			"celda": [
+				1,
+				2
+			],
+			"lado": "S",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				0,
+				3
+			],
+			"lado": "S",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				1,
+				3
+			],
+			"lado": "S",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "S",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "E",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				3,
+				3
+			],
+			"lado": "E",
+			"tipo": "reja_puzzle",
+			"gema": "verde"
+		},
+		{
+			"celda": [
+				4,
+				3
+			],
+			"lado": "S",
+			"tipo": "muro_falso"
+		},
+		{
+			"celda": [
+				0,
+				4
+			],
+			"lado": "S",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				1,
+				4
+			],
+			"lado": "S",
+			"tipo": "reja_puzzle",
+			"gema": "azul"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "S",
+			"tipo": "reja_puzzle",
+			"gema": "verde"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "E",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				3,
+				4
+			],
+			"lado": "S",
+			"tipo": "agrietada"
+		},
+		{
+			"celda": [
+				0,
+				5
+			],
+			"lado": "E",
+			"tipo": "reja_puzzle",
+			"gema": "rojo"
+		},
+		{
+			"celda": [
+				1,
+				5
+			],
+			"lado": "E",
+			"tipo": "abierta"
+		}
 	]
 }

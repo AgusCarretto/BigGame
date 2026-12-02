@@ -18,8 +18,13 @@ signal keys_changed
 ## Oro de un cofre (Main lo suma como las monedas).
 signal gold_found(amount: int)
 signal compass_chime(room_id: String)
+## Una oleada nueva: Main pone el enemigo (con la letra del plano) y lo anota con register_enemy.
+signal spawn_requested(letter: String, pos: Vector2)
+## Una explosión (barril): Main sacude la cámara y lastima al jugador si está cerca.
+signal exploded(pos: Vector2)
 
 const SLIDE: float = 0.3
+const PUZZLES_PATH: String = "res://data/puzzles.json"
 ## Cuánto tiene que alejarse el jugador del hueco de la puerta antes de que baje la reja (px).
 const GATE_CLEAR: float = 14.0
 const TILES_PATH: String = "res://data/art/tiles.json"
@@ -43,6 +48,14 @@ var _spawns: Dictionary = {}
 var _exits: Dictionary = {}
 var _decor: Array[StaticBody2D] = []
 var _start_spawn: Vector2
+## Puzzles de cada sala (RoomPuzzle) y sus valores (data/puzzles.json).
+var puzzles: Dictionary = {}
+var values: Dictionary = {}
+## Oleadas que ya salieron por sala (la primera son las letras del plano).
+var _waves: Dictionary = {}
+var _wave_pending: Dictionary = {}
+## Puertas que tienen que cerrarse cuando el jugador salga del hueco.
+var _close_pending: Array[Door] = []
 
 
 func _ready() -> void:
@@ -53,6 +66,7 @@ func _ready() -> void:
 	for e: String in plan.errors:
 		push_error("%s: %s" % [plan_path, e])
 	recipe = JSON.parse_string(FileAccess.get_file_as_string(plan.data["receta"]))
+	values = JSON.parse_string(FileAccess.get_file_as_string(PUZZLES_PATH))
 	var ambient := CanvasModulate.new()
 	ambient.color = Room.ambient_color(recipe)
 	add_child(ambient)
@@ -63,6 +77,7 @@ func _ready() -> void:
 		_build_door(d, faces)
 	for r: Dictionary in plan.rooms:
 		_build_things(r)
+		_build_puzzle(r)
 
 
 # --- Lo mismo que Room ---
@@ -106,7 +121,7 @@ func _build_room(r: Dictionary) -> void:
 	room.recipe_data = recipe
 	room.variant = r["variante"]
 	room.own_ambient = false
-	room.reserved_extra = _door_cells(r)
+	room.reserved_extra = _door_cells(r) + RoomPuzzle.reserved_cells(r)
 	room.position = FloorPlan.px_rect(r).position
 	add_child(room)
 	rooms[r["id"]] = room
@@ -160,6 +175,7 @@ func _build_door(d: Dictionary, faces: Array) -> void:
 	door.wall_top = Color(recipe["pared"]["tope"])
 	door.wall_edge = Color(recipe["pared"]["borde"])
 	door.use_requested.connect(_on_door_use)
+	door.struck.connect(_on_door_struck)
 	add_child(door)
 	doors[d["id"]] = door
 
@@ -169,20 +185,31 @@ func _build_things(r: Dictionary) -> void:
 	var list: Array = cfg.get("cofres", [])
 	var spots: Array[Vector2i] = FloorPlan.letters(r, "C")
 	for i: int in mini(list.size(), spots.size()):
-		if str(list[i].get("aparece", "")) == "limpia" and not DungeonState.is_cleared(floor_id, r["id"]):
+		var when: String = str(list[i].get("aparece", ""))
+		if when == "limpia" and not DungeonState.is_cleared(floor_id, r["id"]):
+			continue
+		if when == "resuelta" and not DungeonState.is_open(floor_id, "resuelta:" + str(r["id"])):
 			continue
 		_make_chest(r["id"], i, false)
-	var lspots: Array[Vector2i] = FloorPlan.letters(r, "L")
-	if cfg.has("palanca") and not lspots.is_empty():
-		var lever := DungeonBits.Lever.new()
-		lever.name = "Lever_" + str(r["id"])
-		lever.color_id = cfg["palanca"]
-		lever.room_id = r["id"]
-		lever.is_pulled = DungeonState.is_open(floor_id, "palanca:" + str(r["id"]))
-		lever.position = (Vector2(lspots[0]) + Vector2(0.5, 0.75)) * FloorPlan.TILE
-		lever.pulled.connect(_on_lever)
-		add_child(lever)
-		levers.append(lever)
+
+
+func _build_puzzle(r: Dictionary) -> void:
+	var p := RoomPuzzle.new()
+	p.room = r
+	p.floor_id = floor_id
+	p.values = values
+	p.host = self
+	p.enemies = enemies_in.bind(str(r["id"]))
+	add_child(p)
+	p.build()
+	puzzles[r["id"]] = p
+	levers.append_array(p.levers)
+	p.color_changed.connect(set_color.bind(str(r["id"])))
+	p.sound.connect(func(id: String, pitch: float) -> void: sound.emit(id, pitch))
+	p.message.connect(func(text: String) -> void: message.emit(text))
+	p.solved.connect(_on_solved)
+	p.explode_at.connect(func(_b: ExplosiveBarrel, pos: Vector2) -> void: explode(pos))
+	p.apply_initial()
 
 
 func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
@@ -215,6 +242,10 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 func start(player: Node2D, cam: GameCamera) -> void:
 	_player = player
 	camera = cam
+	for p: RoomPuzzle in puzzles.values():
+		p.player = player
+		for b: PushBlock in p.blocks:
+			b.player = player
 	var r: Dictionary = plan.room_at(player.global_position)
 	_enter(r["id"] if not r.is_empty() else str(plan.data.get("inicio", "")), false)
 
@@ -246,6 +277,13 @@ func _physics_process(delta: float) -> void:
 			_gate_pending = ""
 		elif not _in_gap(_player.global_position):
 			_close_gates(_gate_pending)
+	if puzzles.has(current):
+		(puzzles[current] as RoomPuzzle).update(delta)
+	for door: Door in _close_pending.duplicate():
+		if not FloorPlan.gap_px(door.info).grow(GATE_CLEAR).has_point(_player.global_position):
+			_close_pending.erase(door)
+			door.close()
+			sound.emit("anvil", 0.9)
 	_t += delta
 	if _t >= 0.25:
 		_t = 0.0
@@ -263,6 +301,8 @@ func _enter(room_id: String, slide: bool) -> void:
 			camera.snap()
 	_refresh_active()
 	_arm_gate(room_id)
+	if puzzles.has(room_id):
+		(puzzles[room_id] as RoomPuzzle).on_enter()
 	if DungeonState.has_compass() and has_secret(room_id):
 		compass_chime.emit(room_id)
 		sound.emit("coin", 1.8)
@@ -312,8 +352,64 @@ func _on_enemy_down(e: Enemy) -> void:
 	var rid: String = _enemies.get(e, "")
 	_enemies.erase(e)
 	_alive[rid] = maxi(0, alive_in(rid) - 1)
-	if alive_in(rid) == 0:
-		_room_clear(rid)
+	if alive_in(rid) == 0 and not _wave_pending.get(rid, false):
+		if not DungeonState.is_cleared(floor_id, rid) and _waves_left(rid) > 0:
+			_next_wave(rid)
+		else:
+			_room_clear(rid)
+
+
+## Enemigos vivos de esa sala (para las placas).
+func enemies_in(room_id: String) -> Array:
+	var out: Array = []
+	for e: Variant in _enemies.keys():
+		if is_instance_valid(e) and _enemies[e] == room_id:
+			out.append(e)
+	return out
+
+
+# --- Oleadas ---
+
+## Oleadas que faltan (la primera son las letras del plano; las siguientes, "oleadas" en el JSON del piso).
+func _waves_left(room_id: String) -> int:
+	var list: Array = plan.room(room_id)["cfg"].get("oleadas", [])
+	return list.size() - int(_waves.get(room_id, 0))
+
+
+## La oleada siguiente avisa con humo donde va a aparecer y sale después del aviso. Las rejas siguen bajadas.
+func _next_wave(room_id: String) -> void:
+	var i: int = int(_waves.get(room_id, 0))
+	_waves[room_id] = i + 1
+	_wave_pending[room_id] = true
+	var letters: Array = plan.room(room_id)["cfg"]["oleadas"][i]
+	var p: RoomPuzzle = puzzles[room_id]
+	var pts: Array = p.wave_points.get(str(i + 2), [])
+	if pts.is_empty():
+		pts = p.wave_points.get("2", [])
+	if pts.is_empty():
+		pts = [room_rect(room_id).get_center()]
+	var cfg: Dictionary = values.get("oleadas", {})
+	var warn: float = float(cfg.get("humo", 1.2))
+	# Un respiro después del último golpe, y el humo avisa dónde van a salir.
+	await get_tree().create_timer(float(cfg.get("pausa", 0.5)), false).timeout
+	if not is_inside_tree():
+		return
+	var spots: Array[Vector2] = []
+	for k: int in letters.size():
+		# Si hay más enemigos que lugares, se reparten alrededor.
+		var at: Vector2 = pts[k % pts.size()] + Vector2.from_angle(k * 2.4) * (14.0 * floorf(float(k) / pts.size()))
+		spots.append(at)
+		DungeonFx.smoke(self, at, warn)
+	sound.emit("portal", 0.6)
+	message.emit(tr("DUNGEON_WAVE"))
+	await get_tree().create_timer(warn, false).timeout
+	if not is_inside_tree():
+		return
+	_wave_pending[room_id] = false
+	for k: int in letters.size():
+		spawn_requested.emit(str(letters[k]), spots[k])
+	if alive_in(room_id) == 0:
+		_room_clear(room_id)
 
 
 func _room_clear(room_id: String) -> void:
@@ -364,13 +460,105 @@ func _open_door(door: Door) -> void:
 	sound.emit("door", 1.0)
 
 
-func _on_lever(lever: DungeonBits.Lever) -> void:
-	DungeonState.set_open(floor_id, "palanca:" + lever.room_id)
-	sound.emit("anvil", 1.3)
+## Abre o cierra lo de ese color en la sala: las rejas de puzzle de sus puertas y sus rejas de adentro. `save`: queda
+## así para siempre (palanca fija, sala resuelta); si no, dura lo que dure (palanca de tiempo, placas, alternas).
+func set_color(color: String, open: bool, save: bool, room_id: String) -> void:
+	var changed: bool = false
+	for d: Dictionary in plan.doors_of(room_id):
+		if d["tipo"] != "reja_puzzle" or str(d["cfg"].get("gema", "azul")) != color:
+			continue
+		var door: Door = doors[d["id"]]
+		if open:
+			_close_pending.erase(door)
+			if not door.is_open:
+				door.open()
+				changed = true
+			if save:
+				DungeonState.set_open(floor_id, d["id"])
+		elif door.is_open and not DungeonState.is_open(floor_id, d["id"]):
+			# No se cierra con el jugador en el hueco: espera a que salga.
+			if not _close_pending.has(door):
+				_close_pending.append(door)
+	var p: RoomPuzzle = puzzles.get(room_id)
+	if p:
+		for i: int in p.gates.size():
+			var g: InnerGate = p.gates[i]
+			if g.color_id != color:
+				continue
+			var key: String = "reja:%s:%d" % [room_id, i]
+			if not open and DungeonState.is_open(floor_id, key):
+				continue
+			if g.is_open != open:
+				g.set_open(open)
+				changed = true
+			if open and save:
+				DungeonState.set_open(floor_id, key)
+		if changed:
+			p._on_moved()
+	if changed:
+		sound.emit("door", 1.1 if open else 0.8)
+
+
+func _on_solved(room_id: String) -> void:
+	sound.emit("levelup", 1.0)
+	message.emit(tr("DUNGEON_SOLVED"))
+	var list: Array = plan.room(room_id)["cfg"].get("cofres", [])
+	for i: int in list.size():
+		if str(list[i].get("aparece", "")) == "resuelta" and not chests.has("%s:%d" % [room_id, i]):
+			_make_chest(room_id, i, true)
+
+
+# --- Explosiones y paredes ---
+
+## Explota un barril: rompe paredes agrietadas, prende antorchas, lastima a los enemigos y prende los otros barriles.
+func explode(pos: Vector2) -> void:
+	var cfg: Dictionary = values.get("barril", {})
+	var radius: float = float(cfg.get("radio", 56))
+	var fx := DungeonFx.Explosion.new()
+	fx.position = pos
+	add_child(fx)
+	sound.emit("boom", 1.0)
+	exploded.emit(pos)
+	for e: Variant in _enemies.keys():
+		if is_instance_valid(e) and not (e as Enemy).is_dead() and (e as Node2D).global_position.distance_to(pos) <= radius:
+			(e as Enemy).apply_hit(int(cfg.get("dano_enemigo", 60)), pos, 160.0)
 	for d: Dictionary in plan.doors:
-		if d["tipo"] == "reja_puzzle" and str(d["cfg"].get("gema", "azul")) == lever.color_id:
-			_open_door(doors[d["id"]])
-	message.emit(tr("DUNGEON_LEVER"))
+		var door: Door = doors[d["id"]]
+		if d["tipo"] == "agrietada" and not door.is_open:
+			var gap: Rect2 = FloorPlan.gap_px(d).grow(float(cfg.get("rompe", 40)))
+			if gap.has_point(pos):
+				_open_door(door)
+				sound.emit("crumble", 0.9)
+				DungeonFx.dust(self, FloorPlan.gap_px(d), 40)
+				message.emit(tr("DUNGEON_WALL_BROKEN"))
+	for p: RoomPuzzle in puzzles.values():
+		for t: FirePiece in p.torches:
+			if not t.lit and t.global_position.distance_to(pos) <= float(cfg.get("prende", 72)):
+				t.set_lit(true)
+		for b: PushBlock in p.blocks:
+			if b is ExplosiveBarrel and not b.gone and b.global_position.distance_to(pos) <= radius:
+				(b as ExplosiveBarrel).light_fuse(float(cfg.get("cadena", 0.15)))
+
+
+## Un golpe de espada a un muro falso (suena hueco y cae polvo; a los tres golpes se rompe) o a una pared agrietada
+## (solo cae un poco de polvo: la espada no alcanza).
+func _on_door_struck(door: Door) -> void:
+	var face: Rect2 = door.struck_face()
+	if door.tipo == "agrietada":
+		sound.emit("hit", 0.6)
+		DungeonFx.dust(self, face, 6)
+		return
+	door.hits += 1
+	var need: int = int(values.get("muro_falso", {}).get("golpes", 3))
+	if door.hits < need:
+		sound.emit("hollow", 1.0 - door.hits * 0.08)
+		DungeonFx.dust(self, face, 10 + door.hits * 8)
+		door.wobble()
+		return
+	sound.emit("crumble", 1.0)
+	DungeonFx.dust(self, face, 40)
+	_open_door(door)
+	message.emit(tr("DUNGEON_FALSE_WALL"))
 
 
 func _on_chest(cid: String, c: Dictionary) -> void:

@@ -422,6 +422,12 @@ DUNGEON_SHORTCUT,A shortcut! It stays open.,¡Un atajo! Queda abierto.
 DUNGEON_LEVER,Something opened nearby...,Algo se abrió cerca...
 DUNGEON_GOT_KEY,You got a small key!,¡Conseguiste una llave chica!
 DUNGEON_GOT_BIG_KEY,You got the big key!,¡Conseguiste la llave grande!
+DUNGEON_HEAVY,Too heavy. It won't budge.,Es muy pesado. No se mueve.
+DUNGEON_WRONG_ORDER,"The torches went out... the wall shows another order.","Se apagaron las antorchas... la pared marca otro orden."
+DUNGEON_WAVE,More are coming!,¡Vienen más!
+DUNGEON_SOLVED,Solved!,¡Resuelto!
+DUNGEON_WALL_BROKEN,The cracked wall broke!,¡Se rompió la pared agrietada!
+DUNGEON_FALSE_WALL,It was a false wall!,¡Era un muro falso!
 MENU_DUNGEON_TEST,Test dungeon,Mazmorra de prueba
 MENU_OPEN_DOORS,Open doors here,Abrir puertas acá
 MENU_DOORS_OPENED,Doors opened: %d,Puertas abiertas: %d

@@ -67,6 +67,74 @@ const T = {
     marcas: [['E', 14, 6], ['E', 25, 6], ['M', 20, 4], ['C', 32, 5], ['P', 8, 5], ['P', 31, 9]],
     variantes: [{ semilla: 61 }, { semilla: 62 }],
   },
+  // --- Hito M2: una sala de prueba por puzzle (docs/diseno/mazmorra-zona1.md, §6) ---
+  // Q placa, K bloque liviano, H bloque pesado, N barril, Z barril explosivo, R reja de adentro, F brasero, A antorcha,
+  // Y rayo de luz, G cristal, V ojo de piedra, U pozo; 2 y 3, donde salen la segunda y la tercera oleada.
+  p_galeria: {
+    tam: [3, 1], etiquetas: ['paso'],
+    puertas: [[1, 0, 'N'], [0, 0, 'S'], [1, 0, 'S'], [2, 0, 'S'], [2, 0, 'E']],
+    marcas: [['P', 6, 5], ['P', 6, 9], ['P', 53, 5], ['P', 53, 9], ['P', 25, 7], ['P', 34, 7]],
+    variantes: [{ semilla: 71 }, { semilla: 72 }],
+  },
+  p_oleadas: {
+    tam: [1, 1], etiquetas: ['combate'], puertas: [[0, 0, 'N'], [0, 0, 'S']],
+    marcas: [['B', 6, 6], ['B', 13, 6], ['2', 4, 5], ['2', 15, 5], ['2', 10, 9], ['3', 6, 8], ['3', 13, 8], ['C', 10, 5], ['P', 3, 8], ['P', 16, 8]],
+    variantes: [{ semilla: 81 }, { semilla: 82 }],
+  },
+  p_palancas: {
+    tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'N'], [0, 0, 'S']],
+    marcas: [['L', 3, 4], ['L', 7, 9],
+      ['R', 12, 3], ['R', 12, 4], ['R', 12, 5], ['R', 12, 6], ['R', 12, 7], ['R', 12, 8], ['R', 12, 9], ['R', 12, 10],
+      ['R', 13, 7], ['R', 14, 7], ['R', 15, 7], ['R', 16, 7], ['R', 17, 7], ['R', 18, 7],
+      ['L', 15, 4], ['C', 16, 9]],
+    variantes: [{ semilla: 91, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }, { semilla: 92, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }],
+  },
+  p_placas: {
+    tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'N'], [0, 0, 'S'], [0, 0, 'E']],
+    marcas: [['N', 4, 5], ['Q', 4, 8], ['K', 15, 5], ['Q', 15, 8], ['Q', 10, 5], ['C', 7, 4], ['B', 12, 9]],
+    variantes: [{ semilla: 101, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }, { semilla: 102, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }],
+  },
+  p_bloques: {
+    tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'W'], [0, 0, 'E']],
+    marcas: [['K', 12, 5], ['Q', 12, 8], ['H', 9, 6], ['H', 14, 9], ['K', 5, 8]],
+    variantes: [{ semilla: 111, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }, { semilla: 112, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }],
+  },
+  p_muro: {
+    tam: [1, 1], etiquetas: ['secreto'], puertas: [[0, 0, 'W'], [0, 0, 'S']],
+    marcas: [['P', 4, 5], ['P', 15, 5]],
+    variantes: [{ semilla: 121 }, { semilla: 122 }],
+  },
+  p_secreta: {
+    tam: [1, 1], etiquetas: ['secreto'], puertas: [[0, 0, 'N']],
+    marcas: [['C', 10, 6]],
+    variantes: [{ semilla: 131 }, { semilla: 132 }],
+  },
+  p_barril: {
+    tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'W'], [0, 0, 'S']],
+    marcas: [['Z', 8, 10], ['A', 10, 9], ['Z', 4, 5], ['N', 15, 5], ['C', 15, 8]],
+    variantes: [{ semilla: 141, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }, { semilla: 142, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }],
+  },
+  p_nicho: {
+    tam: [1, 1], etiquetas: ['tesoro'], puertas: [[0, 0, 'N']],
+    marcas: [['C', 10, 6]],
+    variantes: [{ semilla: 151 }, { semilla: 152 }],
+  },
+  p_antorchas: {
+    tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'N'], [0, 0, 'E']],
+    marcas: [['F', 10, 6], ['A', 3, 4], ['A', 16, 4], ['A', 3, 10], ['C', 10, 9]],
+    variantes: [{ semilla: 161, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }, { semilla: 162, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }],
+  },
+  p_antorchas2: {
+    tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'N'], [0, 0, 'W'], [0, 0, 'E']],
+    marcas: [['F', 10, 6], ['A', 4, 4], ['A', 16, 5], ['A', 6, 10], ['C', 13, 9]],
+    variantes: [{ semilla: 171, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }, { semilla: 172, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }],
+  },
+  p_luz: {
+    tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'N'], [0, 0, 'W']],
+    marcas: [['Y', 2, 5], ['G', 8, 5], ['G', 8, 9], ['V', 16, 9], ['C', 16, 5],
+      ...[3, 4, 5, 6, 7, 8, 9, 10].flatMap(y => [['U', 11, y], ['U', 12, y]])],
+    variantes: [{ semilla: 181, sin: ['barril', 'barriles', 'caja_a', 'cajita', 'calaveras', 'huesos'] }, { semilla: 182, sin: ['barril', 'barriles', 'caja_a', 'cajita', 'calaveras', 'huesos'] }],
+  },
 };
 
 fs.mkdirSync(OUT, { recursive: true });

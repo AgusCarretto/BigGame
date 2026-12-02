@@ -492,6 +492,8 @@ func _build() -> void:
 			_save())
 		df.gold_found.connect(_on_coin)
 		df.room_entered.connect(func(_id: String) -> void: _save())
+		df.spawn_requested.connect(func(letter: String, pos: Vector2) -> void: _spawn(letter, pos))
+		df.exploded.connect(_on_explosion)
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]
@@ -582,6 +584,15 @@ func _connect_player() -> void:
 			if d is Dummy:
 				d.count_tap(player.global_position))
 	player.died.connect(_on_player_died)
+	player.sword_lit.connect(func(on: bool) -> void: _sfx("ignite", 1.2 if on else 0.7))
+
+
+## Un barril explotó: sacude la cámara y, si el jugador está cerca, lo lastima un poco.
+func _on_explosion(pos: Vector2) -> void:
+	var cfg: Dictionary = (room as DungeonFloor).values.get("barril", {}) if room is DungeonFloor else {}
+	camera.shake(6.0, 0.35)
+	if is_instance_valid(player) and player.global_position.distance_to(pos) <= float(cfg.get("radio", 56)):
+		player.take_hit(int(cfg.get("dano_jugador", 8)), pos)
 
 
 func _spawn(letter: String, pos: Vector2) -> Enemy:

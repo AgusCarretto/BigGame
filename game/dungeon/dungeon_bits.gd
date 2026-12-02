@@ -61,41 +61,97 @@ static func _from_pattern(rows: Array[String]) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
-## Palanca de un puzzle: base de piedra, palo y una gema del color de su reja. Se usa con el botón de acción ("Tirar");
-## tirada, queda del otro lado.
+## Palanca de un puzzle (docs/diseno/mazmorra-zona1.md, §6): base de piedra, palo y una gema del color de su reja.
+## Cambia de estado con un golpe de espada. Modos:
+## - "fija": queda tirada para siempre (abre las rejas de su color);
+## - "tiempo": abre por `seconds` (hay que correr) y vuelve sola; la base muestra lo que queda;
+## - "alterna": cada golpe cambia cuál de sus dos colores (`alt`) está abierto; la gema muestra el abierto.
 class Lever extends Node2D:
 	signal pulled(lever: Lever)
+	signal released(lever: Lever)
 
 	var color_id: String = "azul"
+	var mode: String = "fija"
+	var seconds: float = 8.0
+	var alt: Array = ["azul", "rojo"]
 	var is_pulled: bool = false
 	var room_id: String = ""
+	var index: int = 0
+	var time_left: float = 0.0
+	var sfx: Callable
 	var _p: float = 0.0
-	var _use: Interactable
+	var _last_hit: int = -100000
 
 	func _ready() -> void:
+		add_to_group(&"golpeables")
 		_p = 1.0 if is_pulled else 0.0
 		var sh := GroundShadow.new()
 		sh.size = Vector2(22, 7)
 		sh.alpha = 0.4
 		sh.moves = false
 		add_child(sh)
-		_use = Interactable.new()
-		_use.verb = Interactable.Verb.PULL
-		_use.reach = 30.0
-		_use.bubble_offset = Vector2(0, -40)
-		_use.enabled = not is_pulled
-		_use.used.connect(pull)
-		add_child(_use)
 
-	func pull() -> void:
-		if is_pulled:
+	func hit_point_for(_from: Vector2) -> Vector2:
+		return global_position + Vector2(0, -14)
+
+	func sword_hit(_player: Node2D, _aim: Vector2, _fire: bool) -> void:
+		if Time.get_ticks_msec() - _last_hit < 350:
 			return
-		is_pulled = true
-		_use.enabled = false
-		create_tween().tween_method(func(v: float) -> void:
-			_p = v
-			queue_redraw(), 0.0, 1.0, 0.25)
-		pulled.emit(self)
+		_last_hit = Time.get_ticks_msec()
+		pull()
+
+	## Un golpe (o el disparador de los tests): tira, vuelve a tirar o alterna según el modo.
+	func pull() -> void:
+		match mode:
+			"fija":
+				if is_pulled:
+					return
+				_switch(true)
+			"tiempo":
+				time_left = seconds
+				if not is_pulled:
+					_switch(true)
+				else:
+					pulled.emit(self)
+			_:
+				_switch(not is_pulled)
+
+	## Queda en ese estado sin avisar (otra palanca que alterna los mismos colores cambió).
+	func sync(v: bool) -> void:
+		is_pulled = v
+		_p = 1.0 if v else 0.0
+		queue_redraw()
+
+	## El color que abre ahora (para "alterna", el de su estado).
+	func open_color() -> String:
+		if mode == "alterna":
+			return str(alt[1] if is_pulled else alt[0])
+		return color_id
+
+	func _switch(v: bool) -> void:
+		is_pulled = v
+		if sfx.is_valid():
+			sfx.call("lever", 1.0 if v else 0.85)
+		var tw := create_tween()
+		tw.tween_method(func(x: float) -> void:
+			_p = x
+			queue_redraw(), _p, 1.0 if v else 0.0, 0.2)
+		if mode == "tiempo" and not v:
+			released.emit(self)
+		else:
+			pulled.emit(self)
+
+	func _physics_process(delta: float) -> void:
+		if mode != "tiempo" or not is_pulled:
+			return
+		var before: float = time_left
+		time_left -= delta
+		if floori(before) != floori(time_left) and time_left > 0.0 and sfx.is_valid():
+			sfx.call("click", 1.5 if time_left < 3.0 else 1.1)
+		queue_redraw()
+		if time_left <= 0.0:
+			time_left = 0.0
+			_switch(false)
 
 	func _draw() -> void:
 		var stone := Color(0.44, 0.42, 0.45)
@@ -103,12 +159,22 @@ class Lever extends Node2D:
 		draw_rect(Rect2(-11, -9, 22, 8), stone)
 		draw_rect(Rect2(-11, -9, 22, 1), stone.lightened(0.3))
 		draw_rect(Rect2(-3, -8, 6, 3), OUT)
+		if mode == "tiempo":
+			# Ocho marcas en la base: se apagan a medida que se acaba el tiempo.
+			var on: int = ceili(time_left / seconds * 8.0) if is_pulled else 8
+			for i: int in 8:
+				var x: float = -10.0 + i * 2.6
+				draw_rect(Rect2(floorf(x), -4, 1, 2), Color(1.0, 0.85, 0.4) if i < on and is_pulled else stone.darkened(0.35))
 		# Palo: de la izquierda a la derecha al tirarla.
 		var tip := Vector2(lerpf(-10.0, 10.0, _p), -28.0)
 		var base := Vector2(0, -7)
 		draw_line(base, tip, OUT, 3.0)
 		draw_line(base, tip, Color(0.5, 0.35, 0.2), 1.0)
-		var gem: Color = Door.GEMS.get(color_id, Door.GEMS["azul"])
+		var gem: Color = Door.GEMS.get(open_color(), Door.GEMS["azul"])
 		draw_rect(Rect2((tip - Vector2(4, 4)).floor(), Vector2(8, 8)), OUT)
 		draw_rect(Rect2((tip - Vector2(3, 3)).floor(), Vector2(6, 6)), gem)
-		draw_rect(Rect2(tip - Vector2(2, 2), Vector2(2, 1)), gem.lightened(0.5))
+		draw_rect(Rect2((tip - Vector2(2, 2)).floor(), Vector2(2, 1)), gem.lightened(0.5))
+		if mode == "alterna":
+			# La mitad de abajo de la gema, del otro color: se ve que alterna.
+			var other: Color = Door.GEMS.get(str(alt[0] if is_pulled else alt[1]), Door.GEMS["rojo"])
+			draw_rect(Rect2((tip + Vector2(-3, 1)).floor(), Vector2(6, 2)), other.darkened(0.15))

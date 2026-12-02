@@ -18,6 +18,8 @@ signal swing(step: Dictionary, aim: Vector2)
 ## Cada toque de ataque (lo cuenta el muñeco de práctica).
 signal attack_pressed
 signal died
+## La espada se prende o se apaga.
+signal sword_lit(on: bool)
 
 enum State { FREE, ATTACK, DODGE, DEAD, FISH }
 
@@ -45,6 +47,9 @@ var _health := Health.new()
 var _dodge_cd := Cooldown.new()
 var _potion_cd := Cooldown.new()
 var _move_vel: Vector2 = Vector2.ZERO
+## Segundos que le quedan a la espada en llamas (brasero de la mazmorra).
+var fire_left: float = 0.0
+var _flame: SwordFlame
 var _chain_index: int = 0
 var _chain_left: float = 0.0
 var _queued_attack: bool = false
@@ -110,7 +115,35 @@ func current_target() -> Node2D:
 	return _locked if state == State.ATTACK else _pick_target()
 
 
+## Prende la espada (brasero de la mazmorra) por esos segundos: con ella se prenden las antorchas.
+func ignite(seconds: float) -> void:
+	var was: bool = fire_left > 0.0
+	fire_left = maxf(fire_left, seconds)
+	if _flame == null:
+		_flame = SwordFlame.new()
+		_flame.name = "SwordFlame"
+		add_child(_flame)
+	_flame.position = CHEST
+	_flame.lit = true
+	if not was:
+		sword_lit.emit(true)
+
+
+func sword_on_fire() -> bool:
+	return fire_left > 0.0
+
+
 func _physics_process(delta: float) -> void:
+	if fire_left > 0.0:
+		fire_left -= delta
+		if _flame:
+			_flame.aim = _facing_vector() if state != State.ATTACK else _aim
+			_flame.left = fire_left
+		if fire_left <= 0.0:
+			fire_left = 0.0
+			if _flame:
+				_flame.lit = false
+			sword_lit.emit(false)
 	_health.tick(delta)
 	_dodge_cd.tick(delta)
 	_potion_cd.tick(delta)
@@ -315,6 +348,16 @@ func _strike() -> void:
 				continue
 		e.apply_hit(damage, global_position, float(_step["knockback"]))
 		hit_landed.emit(e, damage, _step, _aim)
+	# Lo que se golpea sin ser enemigo (palancas, cristales, barriles, muros falsos, braseros, antorchas): cada uno
+	# dice dónde recibe el golpe y no cuenta dos golpes del mismo corte.
+	for n: Node in get_tree().get_nodes_in_group(&"golpeables"):
+		var at: Vector2 = n.call("hit_point_for", global_position)
+		var to: Vector2 = at - global_position
+		if to.length() > reach + 10.0:
+			continue
+		if to.length() > 6.0 and absf(_aim.angle_to(to)) > half_arc:
+			continue
+		n.call("sword_hit", self, _aim, sword_on_fire())
 
 
 func _on_anim_finished(anim: String) -> void:
@@ -338,6 +381,9 @@ func _spawn_trail(grow_time: float) -> void:
 	t.width = float(cfg["width"])
 	t.alpha = float(cfg["alpha"])
 	t.color = Color(cfg["color"])
+	if sword_on_fire():
+		t.color = Color(1.0, 0.55, 0.15)
+		t.alpha = minf(1.0, t.alpha * 1.4)
 	t.grow_time = grow_time
 	t.fade_time = float(cfg["time"])
 	t.position = CHEST
