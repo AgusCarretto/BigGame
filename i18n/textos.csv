@@ -407,3 +407,5 @@ STEP_MOON_GRAVE,"Take it to Marta's grave in the cemetery, before dawn.","Lleval
 Q_MOON_END_1,You brought it. She would have laughed: she always said I was slow even for flowers.,La trajiste. Se hubiera reído: siempre decía que yo era lento hasta para las flores.
 Q_MOON_END_2,"Marta snored like a bear, you know? The day she stopped snoring I learned what a noise in the night is worth.","Marta roncaba como un oso, ¿sabés? El día que dejó de roncar aprendí lo que vale un ruido en la noche."
 Q_MOON_END_3,"This amulet was hers. It brings luck, she said. I never needed it; you will.","Este amuleto era de ella. Trae suerte, decía. Yo nunca lo necesité; vos sí."
+BOARD_TAKE,Take %d,Tomar %d
+BOARD_DELIVER_SHORT,Deliver,Entregar

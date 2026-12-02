@@ -341,18 +341,23 @@ func _quest_finish(qid: String) -> void:
 
 ## El tablero de pedidos: los encargos del día para tomar y los que ya se pueden entregar.
 func _open_board() -> void:
+	# Los pedidos van numerados en el texto (los títulos son largos); las opciones son cortas: Entregar / Tomar n.
 	var options: Array = []
 	for qid: String in Quests.talk_steps("tablero"):
-		options.append({"text": tr("BOARD_DELIVER") % tr(Quests.def(qid)["titulo"]), "action": _quest_talk.bind(qid)})
+		options.append({"text": tr("BOARD_DELIVER_SHORT"), "action": _quest_talk.bind(qid)})
+	var lines: Array[String] = []
 	if Quests.can_take_more():
-		for qid: String in Quests.board_offers():
-			options.append({"text": tr(Quests.def(qid)["titulo"]) + " (+%d)" % int(Quests.def(qid)["premio"]["oro"]), "action": func() -> void:
+		var offers: Array = Quests.board_offers()
+		for i: int in offers.size():
+			var qid: String = offers[i]
+			lines.append("%d. %s (+%d)" % [i + 1, tr(Quests.def(qid)["titulo"]), int(Quests.def(qid)["premio"]["oro"])])
+			options.append({"text": tr("BOARD_TAKE") % (i + 1), "action": func() -> void:
 				if Quests.start(qid):
 					toast.show_text(tr("Q_STARTED") % tr(Quests.def(qid)["titulo"]))
 					_save()})
 	options.append({"text": tr("BYE"), "action": Callable()})
 	_sfx("talk")
-	var text: String = tr("BOARD_TEXT") if options.size() > 1 else tr("BOARD_EMPTY")
+	var text: String = "\n".join(lines) if not lines.is_empty() else tr("BOARD_EMPTY")
 	if not Quests.can_take_more():
 		text = tr("BOARD_FULL")
 	dialog.open(tr("BOARD_NAME"), "", text, options)

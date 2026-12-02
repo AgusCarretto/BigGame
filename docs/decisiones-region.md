@@ -441,12 +441,14 @@ El Viejo Bigotes es una sombra enorme que de noche pasa despacio bajo el muelle.
 - **Escena de Simón:** lo pone en el muelle solo mientras dura la escena. A esa hora su rutina lo tiene en la posada, así que no aparece dos veces.
 - **Fallas:** si el pez se escapa o te apurás, aparece un aviso corto, no un diálogo.
 
-## Hito 7: misiones (EN CURSO, v0.7.0 sin cerrar)
+## Hito 7: misiones (v0.7.0)
 
-**Dónde quedé (2026-12-01):** el sistema está hecho y probado (`quests_test` pasa, 36 controles). Falta cerrar el hito:
-1. Revisar a ojo las capturas de `docs/capturas-v05/misiones/` (`tools/capturas_misiones.gd`). Al final achiqué las pestañas de la pantalla de personaje (eran 5 y "Cerrar" se cortaba) y puse el diario con scroll: hay que volver a sacar la captura del diario y mirarla.
-2. Correr la suite completa (`-All`); hasta ahora corrí solo los tests relacionados.
-3. Commit de cierre, push y **publicar en itch** (regla nueva: se publica al cerrar cada hito).
+Capturas en `docs/capturas-v05/misiones/` (`tools/capturas_misiones.gd`): el ! sobre Doña Inés y su pedido, una gallina en el muelle, el tablero, el Viejo Bigotes de noche y la escena de Ramiro, la escena de Bruno, las marcas de tiza, la flor de luna y el diario.
+
+**Decisiones del cierre:**
+- **Tablero:** 2 pedidos por día, en vez de 3. Con tres, el último se encimaba con los botones del cuadro. Los pedidos van numerados en el texto, con su premio, y las opciones son cortas ("Tomar 1", "Entregar").
+- **Pantalla de personaje:** las pestañas son más angostas (ahora son cuatro más Cerrar) y la lista del diario tiene scroll.
+- **Tests que elegían opciones por número:** `cycle_test` ahora elige por texto, porque los NPCs con misión agregan su opción primero.
 
 **Hecho:**
 - **Datos** (`data/misiones.json`): máximo 5 activas; el tablero (3 pedidos por día, rotan con el día, de una lista de 7); los 10 encargos de Don Elías (salieron de `progresion.json` y se siguen cobrando en su panel); las 5 misiones de ejemplo; las marcas de tiza.

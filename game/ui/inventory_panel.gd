@@ -418,7 +418,7 @@ func _refresh_journal() -> void:
 		row.add_child(UiText.label("%d. %s" % [i + 1, tr(Quests.def(id)["titulo"])], UiText.SIZE, UiKit.TEXT))
 		var step := UiText.label(Quests.step_text(id), UiText.SIZE, MUTED)
 		step.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		step.custom_minimum_size = Vector2(330, 0)
+		step.custom_minimum_size = Vector2(296, 0)
 		row.add_child(step)
 		_journal_list.add_child(row)
 		var m: Vector2i = Quests.marker(id)

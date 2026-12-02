@@ -81,7 +81,7 @@ func _initialize() -> void:
 	await _use(rosa)
 	_check(main.dialog.is_open(), "la tendera saluda")
 	_check_eq(main.dialog.speaker(), tr("NPC_SHOP"), "con su nombre")
-	main.dialog.press(0)
+	main.dialog.press(main.dialog.option_texts().find(tr("OPT_SHOP")))
 	_check(main.shop.is_open(), "y abre la tienda")
 	main.shop._on_buy()
 	if banked >= Progress.potion_price() and potions < int(Progress.econ()["pociones_max"]):
@@ -114,7 +114,7 @@ func _initialize() -> void:
 	var before: int = Progress.banked
 	await _use(main.room.find_child("Talk_anciano", true, false))
 	_check(main.dialog.is_open(), "el anciano saluda")
-	main.dialog.press(0)
+	main.dialog.press(main.dialog.option_texts().find(tr("OPT_ELDER")))
 	_check(main.elder.is_open(), "el anciano muestra sus encargos")
 	for id: String in main.elder.shown().duplicate():
 		main.elder.claim(id)
@@ -128,7 +128,7 @@ func _initialize() -> void:
 	await _enter(main.room.get_node("SmithDoor"), "herreria")
 	await _use(main.room.find_child("Talk_herrero", true, false))
 	_check(main.dialog.is_open(), "el herrero saluda")
-	main.dialog.press(0)
+	main.dialog.press(main.dialog.option_texts().find(tr("OPT_SMITH")))
 	_check(main.smith.is_open(), "el herrero abre su pantalla")
 	Progress.banked += 500
 	Progress.mats = {"hueso": 50, "ala": 50, "gelatina": 50}
