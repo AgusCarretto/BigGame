@@ -1,10 +1,29 @@
 {
-	"_comentario": "Oro, precios y castigos del ciclo aldea-mazmorra.",
+	"_comentario": "Oro, precios y castigos del ciclo aldea-mazmorra (docs/decisiones-m4.md). perdida_oro: parte del oro que llevás encima que se pierde al morir y volver a la aldea. revivir: costo = (base + por_piso × piso) × factor_repetido^(veces que ya reviviste en esta bajada); vida = parte de la vida con que te levantás; invulnerable = segundos. pergamino: precio en lo de Rosa, cuántos podés llevar y segundos de canalización. cofre_comun: botín de los cofres chicos, que se sortea en cada bajada (oro entre min y max, más el extra por piso, y la chance de cada cosa).",
 	"oro_inicial": 0,
 	"pociones_iniciales": 3,
 	"pociones_max": 6,
 	"precio_pocion": 20,
-	"perdida_guardado": 0.25,
+	"perdida_oro": 0.3,
+	"revivir": {
+		"base": 150,
+		"por_piso": 50,
+		"factor_repetido": 2.0,
+		"vida": 0.5,
+		"invulnerable": 2.0
+	},
+	"pergamino": {
+		"precio": 60,
+		"max": 5,
+		"canalizar": 1.2
+	},
+	"cofre_comun": {
+		"oro": [15, 35],
+		"pocion": 0.2,
+		"pergamino": 0.08,
+		"material": 0.35
+	},
+	"pergamino_enemigo": 0.01,
 	"oro_extra_por_piso": 0.35,
 	"monedas_max_por_enemigo": 6,
 	"iman_radio": 72,

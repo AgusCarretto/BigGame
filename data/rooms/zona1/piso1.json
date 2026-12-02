@@ -1,9 +1,24 @@
 {
-	"_comentario": "Piso 1 de la zona 1, Las Galerías (docs/diseno/mazmorra-zona1.md, sección 11). Doce salas y dos nichos. Recorrido: entrada, babas (llave A en las placas), cerrojo, antorchas, encrucijada, murciélagos (llave B), cerrojo, llave grande, puerta grande, élite y descanso. Opcional: palancas (cofre de oro y atajo a los barriles), barriles (pared agrietada y nicho con la llave de sobra para el cofre extra de la encrucijada) y el eco (muro falso). Para más adelante: el cofre del pozo de las babas (gancho) y la grieta de la llave grande (bombas).",
+	"_comentario": "Piso 1 de la zona 1, Las Galerías (docs/diseno/mazmorra-zona1.md, sección 11). Doce salas y dos nichos. Recorrido: entrada, babas (llave A en las placas), cerrojo, antorchas, encrucijada, murciélagos (llave B), cerrojo, llave grande, puerta grande, élite y descanso. Opcional: palancas (cofre de oro y atajo a los barriles), barriles (pared agrietada y nicho con la llave de sobra para el cofre extra de la encrucijada) y el eco (muro falso). Para más adelante: el cofre del pozo de las babas (gancho) y la grieta de la llave grande (bombas). Cofres \"comun\": botín que se sortea en cada bajada (cantidad = oro base). \"sorteo\": qué enemigo puede salir en cada letra (pesos), salvo en la sala del élite; se sortea en cada bajada.",
 	"id": "zona1_piso1",
 	"nombre": "DUNGEON_FLOOR1",
 	"receta": "res://data/rooms/zona1/recetas/galerias.json",
 	"inicio": "entrada",
+	"piso": 1,
+	"sorteo": {
+		"E": {
+			"E": 5,
+			"B": 1
+		},
+		"B": {
+			"B": 4,
+			"M": 1
+		},
+		"M": {
+			"M": 4,
+			"B": 1
+		}
+	},
 	"salas": [
 		{
 			"id": "entrada",
@@ -58,7 +73,8 @@
 			"cofres": [
 				{
 					"contenido": "oro",
-					"cantidad": 25
+					"cantidad": 25,
+					"comun": true
 				}
 			]
 		},
@@ -116,7 +132,8 @@
 				},
 				{
 					"contenido": "oro",
-					"cantidad": 50
+					"cantidad": 50,
+					"comun": true
 				}
 			]
 		},
@@ -159,7 +176,8 @@
 			"cofres": [
 				{
 					"contenido": "oro",
-					"cantidad": 40
+					"cantidad": 40,
+					"comun": true
 				}
 			]
 		},
@@ -199,7 +217,8 @@
 			"cofres": [
 				{
 					"contenido": "oro",
-					"cantidad": 60
+					"cantidad": 60,
+					"comun": true
 				}
 			]
 		},
@@ -236,7 +255,8 @@
 			"cofres": [
 				{
 					"contenido": "oro",
-					"cantidad": 30
+					"cantidad": 30,
+					"comun": true
 				}
 			]
 		}

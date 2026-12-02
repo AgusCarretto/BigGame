@@ -1,0 +1,6 @@
+{
+	"_comentario": "Zonas de la mazmorra: bloques de 5 pisos con un jefe al final (docs/diseno/mazmorra-zona1.md, sección 9). La boca de la mazmorra deja bajar al comienzo de cada zona alcanzada. Una zona se alcanza al vencer al jefe de la anterior. Hoy solo existe la zona 1.",
+	"zonas": [
+		{"id": 1, "nombre": "ZONE_1", "piso_inicio": 1, "pisos": 5}
+	]
+}

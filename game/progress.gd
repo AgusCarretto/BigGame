@@ -1,7 +1,9 @@
 class_name Progress
-## Estado de la partida que sobrevive entre bajadas y se guarda (sección "partida" de Save): oro guardado,
-## pociones y piso más profundo. El oro de la bajada (`run_gold`) se suma al guardado al volver por el portal y
-## se pierde al morir, junto con una parte del guardado. Los números salen de data/economia.json.
+## Estado de la partida que sobrevive entre bajadas y se guarda (sección "partida" de Save): oro, pociones,
+## pergaminos, piso más profundo, el cofre de guardado, las zonas alcanzadas y la incursión en curso.
+## El oro que llevás encima es `banked` más el juntado en la bajada (`run_gold`, que se suma al volver). Al morir
+## y volver a la aldea se pierde la bolsa y una parte de todo ese oro; lo del cofre de guardado nunca se pierde.
+## Los números salen de data/economia.json.
 
 const ECON_PATH: String = "res://data/economia.json"
 const SAVE_SECTION: String = "partida"
@@ -53,6 +55,18 @@ static var cosmetics: Array = []
 ## Mazmorra (game/dungeon/dungeon_state.gd): por piso, las puertas abiertas, las salas limpias y visitadas, los cofres
 ## abiertos y las llaves (las chicas solo sirven en su piso). Lo resuelto queda resuelto para siempre.
 static var dungeon: Dictionary = {}
+## La incursión en curso (game/dungeon/incursion.gd): semilla, enemigos vencidos y cofres comunes abiertos por piso,
+## la bolsa, las veces que reviviste y dónde estás.
+static var incursion: Dictionary = {}
+## Portal del pergamino abierto: {"lugar": id del piso, "pos": [x, y]} ({} si no hay).
+static var portal: Dictionary = {}
+## Cofre de guardado (el de tu casa y el de la plaza comparten el mismo): oro, materiales, objetos, pociones y
+## pergaminos. Lo que está acá nunca se pierde.
+static var storage: Dictionary = {}
+## Pergaminos de regreso que llevás.
+static var scrolls: int = 0
+## Zonas de la mazmorra alcanzadas además de la 1 (data/zonas.json).
+static var zones: Array = []
 static var _fish_cfg: Dictionary = {}
 const START_HOUR: float = 8.0
 
@@ -82,6 +96,11 @@ static func new_game() -> void:
 	board = {}
 	cosmetics = []
 	dungeon = {}
+	incursion = {}
+	portal = {}
+	storage = empty_storage()
+	scrolls = 0
+	zones = []
 	level = 1
 	xp = 0
 	points = 0
@@ -119,24 +138,47 @@ static func bank_run() -> int:
 	return got
 
 
-## Al morir: se pierde el oro de la bajada y una parte del guardado. Devuelve cuánto se perdió de cada uno.
-static func die() -> Dictionary:
-	var lost_bank: int = floori(banked * float(econ()["perdida_guardado"]))
-	var lost := {"run": run_gold, "bank": lost_bank}
-	banked -= lost_bank
+## Al morir y volver a la aldea: se pierde la bolsa (los materiales juntados, los objetos levantados que no tenés
+## puestos y las pociones y pergaminos levantados: `bag_potions` y `bag_scrolls`) y una parte del oro que llevás
+## encima. El equipo puesto y el cofre de guardado no se tocan. Devuelve lo perdido:
+## {"oro", "materiales", "objetos", "pociones", "pergaminos"}.
+static func die(bag_potions: int = 0, bag_scrolls: int = 0) -> Dictionary:
+	var carried: int = banked + run_gold
+	var lost_gold: int = floori(carried * float(econ()["perdida_oro"]))
+	banked = carried - lost_gold
 	run_gold = 0
+	var lost_mats: int = 0
+	for id: String in run_mats:
+		lost_mats += int(run_mats[id])
 	run_mats = {}
-	return lost
-
-
-## Piso donde se puede empezar la bajada además del 1 (0 si todavía no hay portal).
-static func portal_start(floors: int) -> int:
-	var f: int = mini(portal_floor + 1, floors)
-	return f if f > 1 else 0
+	var lost_items: int = remove_items(func(i: int) -> bool: return is_bag_item(i) and not is_equipped(i))
+	for it: Dictionary in items:
+		it.erase("bolsa")
+	var lp: int = mini(bag_potions, potions)
+	var ls: int = mini(bag_scrolls, scrolls)
+	potions -= lp
+	scrolls -= ls
+	return {"oro": lost_gold, "materiales": lost_mats, "objetos": lost_items, "pociones": lp, "pergaminos": ls}
 
 
 static func reach(floor_n: int) -> void:
 	deepest = maxi(deepest, floor_n)
+
+
+static func scroll_price() -> int:
+	return int(econ()["pergamino"]["precio"])
+
+
+static func can_buy_scroll() -> bool:
+	return banked >= scroll_price() and scrolls < int(econ()["pergamino"]["max"])
+
+
+static func buy_scroll() -> bool:
+	if not can_buy_scroll():
+		return false
+	banked -= scroll_price()
+	scrolls += 1
+	return true
 
 
 static func potion_price() -> int:
@@ -163,7 +205,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true)}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "zonas": zones.duplicate()}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -194,6 +236,16 @@ static func from_dict(d: Dictionary) -> void:
 	cosmetics = (mq.get("cosmeticos", []) as Array).duplicate() if mq.get("cosmeticos", []) is Array else []
 	dungeon = (d.get("mazmorra", {}) as Dictionary).duplicate(true) if d.get("mazmorra", {}) is Dictionary else {}
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
+	incursion = (d.get("incursion", {}) as Dictionary).duplicate(true) if d.get("incursion", {}) is Dictionary else {}
+	portal = (d.get("portal_abierto", {}) as Dictionary).duplicate(true) if d.get("portal_abierto", {}) is Dictionary else {}
+	storage = clean_storage(d.get("guardado", {}))
+	scrolls = clampi(int(d.get("pergaminos", scrolls)), 0, int(econ()["pergamino"]["max"]))
+	zones = []
+	var zl: Variant = d.get("zonas", [])
+	if zl is Array:
+		for z: Variant in zl:
+			if not zones.has(int(z)):
+				zones.append(int(z))
 
 
 static func _counts(v: Variant) -> Dictionary:
@@ -319,10 +371,36 @@ static func item_def(id: String) -> Dictionary:
 	return prog()["objetos"].get(id, {})
 
 
-## Suma un objeto (nivel 0) y devuelve su índice.
-static func add_item(id: String) -> int:
-	items.append({"id": id, "nivel": 0})
+## Suma un objeto (nivel 0) y devuelve su índice. Durante una incursión entra a la bolsa (en riesgo hasta volver).
+static func add_item(id: String, bag: bool = false) -> int:
+	var it: Dictionary = {"id": id, "nivel": 0}
+	if bag:
+		it["bolsa"] = true
+	items.append(it)
 	return items.size() - 1
+
+
+static func is_bag_item(index: int) -> bool:
+	return index >= 0 and index < items.size() and bool(items[index].get("bolsa", false))
+
+
+## Saca los objetos para los que `drop` (índice → bool) da true y corrige lo puesto. Devuelve cuántos sacó.
+static func remove_items(drop: Callable) -> int:
+	var worn: Dictionary = {}
+	for slot: String in equipped:
+		var i: int = int(equipped[slot])
+		worn[slot] = items[i] if i >= 0 and i < items.size() else null
+	var kept: Array = []
+	var n: int = 0
+	for i: int in items.size():
+		if drop.call(i):
+			n += 1
+		else:
+			kept.append(items[i])
+	items = kept
+	for slot: String in worn:
+		equipped[slot] = kept.find(worn[slot]) if worn[slot] != null else -1
+	return n
 
 
 ## Pone el objeto `index` en su ranura (saca el que estaba).
@@ -463,7 +541,10 @@ static func _load_items(d: Dictionary) -> void:
 	var loaded: Array = []
 	for it: Variant in raw:
 		if it is Dictionary and not item_def(str(it.get("id", ""))).is_empty():
-			loaded.append({"id": str(it["id"]), "nivel": clampi(int(it.get("nivel", 0)), 0, 99)})
+			var one: Dictionary = {"id": str(it["id"]), "nivel": clampi(int(it.get("nivel", 0)), 0, 99)}
+			if bool(it.get("bolsa", false)):
+				one["bolsa"] = true
+			loaded.append(one)
 	if loaded.is_empty():
 		return
 	items = loaded
@@ -635,3 +716,25 @@ static func clean_name(s: String) -> String:
 ## De noche: de las 20 a las 6.
 static func is_night(h: float) -> bool:
 	return h >= 20.0 or h < 6.0
+
+# --- Cofre de guardado ---
+
+static func empty_storage() -> Dictionary:
+	return {"oro": 0, "materiales": {}, "objetos": [], "pociones": 0, "pergaminos": 0}
+
+
+## Un cofre válido desde lo guardado (lo que no se entiende se descarta).
+static func clean_storage(v: Variant) -> Dictionary:
+	var out: Dictionary = empty_storage()
+	if not v is Dictionary:
+		return out
+	out["oro"] = maxi(0, int(v.get("oro", 0)))
+	out["materiales"] = _counts(v.get("materiales", {}))
+	out["pociones"] = maxi(0, int(v.get("pociones", 0)))
+	out["pergaminos"] = maxi(0, int(v.get("pergaminos", 0)))
+	var list: Variant = v.get("objetos", [])
+	if list is Array:
+		for it: Variant in list:
+			if it is Dictionary and not item_def(str(it.get("id", ""))).is_empty():
+				(out["objetos"] as Array).append({"id": str(it["id"]), "nivel": clampi(int(it.get("nivel", 0)), 0, 99)})
+	return out
