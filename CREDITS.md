@@ -54,7 +54,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **shadow**: drjamgo@hotmail.com; JaidynReiman
   - Fuente: https://opengameart.org/content/shadow-for-lpc-sprite
-  - Archivos: 9
+  - Archivos: 10
 
 - **explosion_7**: BenHickling
   - Fuente: https://opengameart.org/content/explosion-7
@@ -86,7 +86,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **body**: bluecarrot16; Benjamin K. Smith (BenCreating); ElizaWy; MuffinElZangano; Durrani; Nila122; kheftel; Stephen Challener (Redshrike); TheraHedwig; Evert; Pierre Vigier (pvigier); Matthew Krohn (makrohn); Johannes Sjölund (wulax); JaidynReiman; Eliza Wyatt (ElizaWy)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-child-standing-template https://opengameart.org/content/lpc-children-walk-animation https://opengameart.org/content/lpc-male-jumping-animation-by-durrani https://opengameart.org/content/lpc-jump-expanded https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-ladies https://opengameart.org/content/lpc-7-womens-shirts https://opengameart.org/content/lpc-be-seated https://opengameart.org/content/lpc-revised-character-basics https://gitlab.com/vagabondgame/lpc-characters https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads https://opengameart.org/content/lpc-character-bases https://opengameart.org/content/lpc-teen-unisex-base-clothes
-  - Archivos: 18
+  - Archivos: 20
 
 - **body_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
@@ -98,7 +98,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **feet_boots_basic**: JaidynReiman; bluecarrot16; Nila122
   - Fuente: https://opengameart.org/content/lpc-clothes-and-hair https://opengameart.org/content/lpc-expanded-socks-shoes
-  - Archivos: 18
+  - Archivos: 20
 
 - **feet_shoes_basic**: JaidynReiman; bluecarrot16; Johannes Sjölund (wulax); Joe White
   - Fuente: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites http://opengameart.org/content/lpc-clothing-updates https://opengameart.org/content/lpc-expanded-socks-shoes
@@ -114,7 +114,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **hair_parted3**: ElizaWy
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Hair https://opengameart.org/content/lpc-expanded-sit-run-jump-more
-  - Archivos: 9
+  - Archivos: 10
 
 - **hair_plain**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
@@ -122,7 +122,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **hair_ponytail2**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
-  - Archivos: 16
+  - Archivos: 18
 
 - **face_happy**: JaidynReiman; ElizaWy; Stephen Challener (Redshrike)
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions
@@ -130,7 +130,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **face_neutral**: JaidynReiman; ElizaWy; Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://github.com/ElizaWy/LPC/tree/main/Characters/Head https://opengameart.org/content/ulpc-expanded-expressions
-  - Archivos: 16
+  - Archivos: 18
 
 - **heads_human_female_elderly**: Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases
@@ -138,7 +138,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **heads_human_female**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/ https://opengameart.org/content/lpc-character-bases
-  - Archivos: 9
+  - Archivos: 10
 
 - **heads_human_male_elderly**: Benjamin K. Smith (BenCreating); Eliza Wyatt (ElizaWy); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-revised-elders https://opengameart.org/content/lpc-character-bases
@@ -146,7 +146,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **heads_human_male**: bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-character-bases
-  - Archivos: 9
+  - Archivos: 10
 
 - **heads_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
@@ -154,7 +154,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **legs_pants**: bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates
-  - Archivos: 18
+  - Archivos: 20
 
 - **legs_skirts_plain**: bluecarrot16; Pierre Vigier (pvigier); Johannes Sjölund (wulax); Ahmad3366; JaidynReiman
   - Fuente: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
@@ -170,7 +170,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **torso_clothes_longsleeve2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
-  - Archivos: 18
+  - Archivos: 20
 
 - **torso_clothes_tshirt**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: https://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
@@ -636,6 +636,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: material ala, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_altar**: Carretto.Inc
+  - Fuente: altar de bendiciones (estrado, pedestal con la ronda de los Diez y cuenco), dibujado por tools/arte/propio.js
+  - Archivos: 1
+
 - **propio_ambiente_dia**: Carretto.Inc
   - Fuente: pájaros de día (tools/arte/musica.js)
   - Archivos: 1
@@ -650,6 +654,14 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_baba**: Carretto.Inc
   - Fuente: baba (quieta, salto y muerte), dibujada por tools/arte/baba.js
+  - Archivos: 1
+
+- **propio_sonido_caer**: Carretto.Inc
+  - Fuente: sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_cofre_aldea**: Carretto.Inc
+  - Fuente: cofre de guardado de la plaza (tapa abombada, zunchos, cerradura y sol grabado), dibujado por tools/arte/propio.js
   - Archivos: 1
 
 - **propio_cofre**: Carretto.Inc
@@ -676,6 +688,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: hueco con escalones para bajar de piso, dibujada por tools/arte/propio.js
   - Archivos: 1
 
+- **propio_escudo_capitan**: Carretto.Inc
+  - Fuente: escudo del Capitán Esqueleto (blasón rojo con calavera y borde de hierro), dibujado por tools/arte/propio.js
+  - Archivos: 1
+
 - **propio_gelatina**: Carretto.Inc
   - Fuente: material gelatina, dibujado por tools/arte/iconos.js
   - Archivos: 1
@@ -692,12 +708,20 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: icono de armadura, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_icono_coraza_capitan**: Carretto.Inc
+  - Fuente: ícono de la Coraza del Capitán, dibujado por tools/arte/propio.js
+  - Archivos: 1
+
 - **propio_icono_espada_osea**: Carretto.Inc
   - Fuente: icono de espada osea, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
 - **propio_icono_espada**: Carretto.Inc
   - Fuente: icono de espada, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
+- **propio_sonido_lectura**: Carretto.Inc
+  - Fuente: sonido de leer el pergamino, sintetizado por tools/arte/musica.js
   - Archivos: 1
 
 - **propio_moneda**: Carretto.Inc
@@ -714,6 +738,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_musica_aldea**: Carretto.Inc
   - Fuente: tema de la aldea, compuesto y sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_musica_caja**: Carretto.Inc
+  - Fuente: el tema de la mazmorra en caja de música (easter egg del eco), compuesto y sintetizado por tools/arte/musica.js
   - Archivos: 1
 
 - **propio_musica_mazmorra**: Carretto.Inc

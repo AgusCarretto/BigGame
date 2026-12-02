@@ -23,7 +23,8 @@
 				"backslash",
 				"halfslash",
 				"jump",
-				"hurt"
+				"hurt",
+				"spellcast"
 			]
 		},
 		"chica": {
@@ -48,7 +49,8 @@
 				"backslash",
 				"halfslash",
 				"jump",
-				"hurt"
+				"hurt",
+				"spellcast"
 			]
 		},
 		"esqueleto": {
@@ -4184,9 +4186,44 @@
 			"descripcion": "pergamino de regreso con runas y cinta, dibujado por tools/arte/propio.js"
 		},
 		{
+			"archivo": "assets/propio/altar.png",
+			"pieza": "propio_altar",
+			"descripcion": "altar de bendiciones (estrado, pedestal con la ronda de los Diez y cuenco), dibujado por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/icono_coraza_capitan.png",
+			"pieza": "propio_icono_coraza_capitan",
+			"descripcion": "ícono de la Coraza del Capitán, dibujado por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/escudo_capitan.png",
+			"pieza": "propio_escudo_capitan",
+			"descripcion": "escudo del Capitán Esqueleto (blasón rojo con calavera y borde de hierro), dibujado por tools/arte/propio.js"
+		},
+		{
+			"archivo": "assets/propio/cofre_aldea.png",
+			"pieza": "propio_cofre_aldea",
+			"descripcion": "cofre de guardado de la plaza (tapa abombada, zunchos, cerradura y sol grabado), dibujado por tools/arte/propio.js"
+		},
+		{
 			"archivo": "assets/propio/portal.wav",
 			"pieza": "propio_sonido_portal",
 			"descripcion": "sonido del portal del pergamino, sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/musica_caja.wav",
+			"pieza": "propio_musica_caja",
+			"descripcion": "el tema de la mazmorra en caja de música (easter egg del eco), compuesto y sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/lectura.wav",
+			"pieza": "propio_sonido_lectura",
+			"descripcion": "sonido de leer el pergamino, sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/caer.wav",
+			"pieza": "propio_sonido_caer",
+			"descripcion": "sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js"
 		},
 		{
 			"archivo": "assets/propio/entrada.png",

@@ -161,10 +161,11 @@ function pieza(W, H) {
 })();
 
 // --- Bajada (32×32): marco de bloques de piedra con junta, paredes laterales en sombra y 5 escalones que se
-// angostan y oscurecen hacia abajo, cada uno con su borde iluminado (luz arriba a la izquierda).
+// angostan y oscurecen hacia abajo, cada uno con su borde iluminado (luz arriba a la izquierda). Piedra tibia, la
+// misma de la escalera de subida (pulido M4.5: antes era gris violácea, fuera de la paleta ámbar de la mazmorra).
 (function escalera() {
   const p = pieza(32, 32);
-  const stone = ['#3a3542', '#5a5464', '#7d7789', '#a59fb0', '#c9c3d3'];
+  const stone = ['#3d342d', '#5c4f44', '#7f6f60', '#a3917c', '#c4b29a'];
   // marco: bloques de 7×4 con junta, más claros arriba y a la izquierda
   for (let y = 1; y < 31; y++) for (let x = 1; x < 31; x++) {
     const rim = x < 5 || x > 26 || y < 5 || y > 26;
@@ -175,20 +176,20 @@ function pieza(W, H) {
     p.set(x, y, joint ? stone[0] : stone[Math.max(1, Math.min(4, v))]);
   }
   // hueco: escalones de 4 px; el ancho se cierra 1 px por lado en cada escalón
-  const steps = ['#4e4858', '#3a3543', '#2a2631', '#1b1820', '#0e0c12'];
-  const lips = ['#8a8396', '#6c6578', '#504a5a', '#37323f', '#221e28'];
+  const steps = ['#4f443b', '#3c332c', '#2b241f', '#1c1714', '#0f0c0a'];
+  const lips = ['#8d7c6a', '#6e6052', '#52473d', '#3a322b', '#241e19'];
   for (let y = 5; y < 27; y++) {
     const i = Math.min(4, Math.floor((y - 5) / 4.4)), inset = i;
     for (let x = 5; x < 27; x++) {
       const side = x < 5 + inset || x > 26 - inset;
-      if (side) { p.set(x, y, x < 16 ? '#25212b' : '#18151d'); continue; }
+      if (side) { p.set(x, y, x < 16 ? '#2a231e' : '#1c1714'); continue; }
       const lip = Math.floor((y - 5) % 4.4) === 0;
       p.set(x, y, lip ? lips[i] : steps[i]);
     }
   }
   // sombra que tira el borde de arriba sobre el primer escalón
-  for (let x = 5; x < 27; x++) p.set(x, 5, '#1d1a22');
-  p.save('assets/propio/escalera.png', '#110e15');
+  for (let x = 5; x < 27; x++) p.set(x, 5, '#1f1a16');
+  p.save('assets/propio/escalera.png', '#140f0c');
 })();
 // --- Entrada a la mazmorra (64×48): arco de piedra con escalones hacia la oscuridad.
 (function entrada() {
@@ -306,4 +307,164 @@ function pieza(W, H) {
   // motas de luz que caen por el hueco
   for (const [x, y] of [[9, 20], [16, 17], [22, 21], [12, 25], [19, 28]]) p.set(x, y, '#f8ecc8');
   p.save('assets/propio/escalera_subida.png', '#140f0c');
+})();
+
+// --- Cofre de la aldea (48×40): el cofre de guardado de la plaza. Más grande que un cofre de botín, con tapa
+// abombada, tablas con vetas, zunchos de hierro remachados, cantoneras de bronce, la cerradura con el ojo de la
+// llave y un sol chico (la llama de los Diez) grabado en la tapa. Luz arriba a la izquierda.
+(function cofreAldea() {
+  const W = 48, H = 40, p = pieza(W, H);
+  const wood = ['#3e2414', '#5c3720', '#7a4b2a', '#9a6236', '#b97c48'];
+  const iron = ['#2b2a30', '#45444d', '#63626d', '#8c8b96'];
+  const brass = ['#6b4a12', '#a07322', '#d3a23c', '#f2d27a'];
+  const x0 = 3, x1 = 44, lidTop = 5, lidBot = 17, bodyBot = 36;
+  // tapa abombada: elipse recortada, más clara arriba
+  for (let y = lidTop; y <= lidBot; y++) for (let x = x0; x <= x1; x++) {
+    const nx = (x - (x0 + x1) / 2) / ((x1 - x0) / 2), ny = (lidBot - y) / (lidBot - lidTop + 3);
+    if (nx * nx * 0.35 + ny * ny > 1) continue;
+    const k = 4 - Math.min(3, Math.floor((y - lidTop) / 3.2)) - (x > 36 ? 1 : 0) + (x < 10 ? 0 : 0);
+    const vein = (x * 7 + y * 3) % 11 === 0;
+    p.set(x, y, wood[Math.max(1, Math.min(4, k - (vein ? 1 : 0)))]);
+  }
+  for (let x = x0; x <= x1; x++) p.set(x, lidBot, wood[0]); // junta de la tapa
+  // cuerpo: tres tablas con vetas
+  for (let y = lidBot + 1; y <= bodyBot; y++) for (let x = x0; x <= x1; x++) {
+    const plank = Math.floor((y - lidBot - 1) / 6.4), seam = (y - lidBot - 1) % 6.4 < 1;
+    let k = 3 - (x > 38 ? 1 : 0) - (y > 32 ? 1 : 0);
+    if ((x * 5 + plank * 13 + y) % 13 === 0) k -= 1;
+    p.set(x, y, seam ? wood[0] : wood[Math.max(1, k)]);
+  }
+  // zunchos de hierro con remaches
+  for (const bx of [9, 37]) for (let y = lidTop + 2; y <= bodyBot; y++) {
+    if (!p.has(bx, y)) continue;
+    p.set(bx, y, iron[2]); p.set(bx + 1, y, iron[1]); p.set(bx - 1, y, iron[3]);
+    if (y % 5 === 0) p.set(bx, y, iron[3]);
+  }
+  // cantoneras de bronce
+  for (const [cx, cy, sx, sy] of [[x0, lidBot + 1, 1, 1], [x1, lidBot + 1, -1, 1], [x0, bodyBot, 1, -1], [x1, bodyBot, -1, -1]])
+    for (let i = 0; i < 4; i++) { p.set(cx + sx * i, cy, brass[i < 2 ? 2 : 1]); p.set(cx, cy + sy * i, brass[i < 2 ? 2 : 1]); }
+  // cerradura con el ojo de la llave
+  for (let y = 15; y <= 25; y++) for (let x = 20; x <= 27; x++) {
+    const edge = x === 20 || x === 27 || y === 15 || y === 25;
+    p.set(x, y, edge ? brass[1] : (x < 23 && y < 19 ? brass[3] : brass[2]));
+  }
+  p.set(23, 19, '#1a1008'); p.set(24, 19, '#1a1008'); p.set(23, 20, '#1a1008'); p.set(24, 20, '#1a1008'); p.set(23, 21, '#1a1008');
+  // sol grabado en la tapa (la llama de los Diez)
+  for (const [x, y, c] of [[23, 8, 3], [24, 8, 3], [22, 9, 2], [25, 9, 2], [23, 9, 3], [24, 9, 2], [23, 10, 2], [24, 10, 1], [21, 9, 1], [26, 9, 1], [23, 7, 1], [24, 11, 1]])
+    p.set(x, y, brass[c]);
+  // patas
+  for (const fx of [5, 6, 41, 42]) { p.set(fx, bodyBot + 1, wood[0]); p.set(fx, bodyBot + 2, wood[1]); }
+  p.save('assets/propio/cofre_aldea.png', '#1e140c');
+})();
+
+// --- Escudo del Capitán Esqueleto (18×22): escudo de tablas en forma de blasón, con borde de hierro remachado,
+// campo rojo gastado y una calavera de hueso con dos huesos cruzados. Luz arriba a la izquierda, desgaste en el
+// borde (muescas) y un tajo viejo en la madera.
+(function escudoCapitan() {
+  const W = 18, H = 22, p = pieza(W, H);
+  const iron = ['#2c2b31', '#4a4953', '#6d6c78', '#9a99a6'];
+  const red = ['#4a1212', '#6e1d1a', '#8f2a22', '#b03a2c'];
+  const bone = ['#8f8574', '#c2b8a2', '#e8e0cc'];
+  const inside = (x, y) => {
+    const cx = 8.5, half = y < 12 ? 8.5 : 8.5 * Math.sqrt(Math.max(0, 1 - ((y - 12) / 10) ** 2)) ;
+    return y >= 0 && y < H && Math.abs(x - cx) <= half;
+  };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (!inside(x, y)) continue;
+    const rim = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1) || !inside(x - 2, y) || !inside(x + 2, y) || y < 2;
+    if (rim) {
+      const lit = x < 9 && y < 12;
+      p.set(x, y, iron[lit ? 3 : (x > 12 || y > 15 ? 1 : 2)]);
+      continue;
+    }
+    const plank = (x - 2) % 5 === 0; // juntas de las tablas
+    let k = 2 - (x > 10 ? 1 : 0) - (y > 14 ? 1 : 0) + (x < 6 && y < 8 ? 1 : 0);
+    p.set(x, y, plank ? red[0] : red[Math.max(0, Math.min(3, k))]);
+  }
+  // remaches del borde
+  for (const [x, y] of [[3, 1], [8, 1], [14, 1], [1, 6], [16, 6], [2, 12], [15, 12], [8, 20]]) p.set(x, y, iron[3]);
+  // muescas del borde (desgaste)
+  for (const [x, y] of [[13, 0], [16, 9], [4, 17]]) p.set(x, y, red[0]);
+  // calavera
+  for (const [x, y, c] of [[7, 6, 2], [8, 6, 2], [9, 6, 2], [10, 6, 1], [6, 7, 2], [7, 7, 2], [8, 7, 2], [9, 7, 2], [10, 7, 1], [11, 7, 1],
+    [6, 8, 2], [7, 8, 0], [8, 8, 2], [9, 8, 0], [10, 8, 1], [11, 8, 1], [7, 9, 2], [8, 9, 1], [9, 9, 2], [10, 9, 1], [7, 10, 1], [9, 10, 1]])
+    p.set(x, y, bone[c]);
+  // huesos cruzados
+  for (let i = 0; i < 6; i++) { p.set(5 + i, 12 + i, bone[i < 3 ? 2 : 1]); p.set(12 - i, 12 + i, bone[i < 3 ? 1 : 0]); }
+  for (const [x, y] of [[4, 11], [5, 11], [12, 11], [13, 11], [4, 18], [11, 18], [13, 18], [6, 18]]) p.set(x, y, bone[1]);
+  // tajo viejo en la madera
+  for (const [x, y] of [[12, 4], [13, 5], [13, 6], [14, 7]]) p.set(x, y, red[0]);
+  p.save('assets/propio/escudo_capitan.png', '#1a0f0c');
+})();
+
+// --- Coraza del Capitán (ícono 16×16): peto de hierro oscuro con hombreras, el borde rojo del escudo del Capitán y
+// un remache de hueso en el centro. Luz arriba a la izquierda.
+(function corazaCapitan() {
+  const rows = [
+    '................',
+    '..oo........oo..',
+    '.ohho......ohdo.',
+    '.ohhmooooooomdo.',
+    '..ommrhhhmmrmo..',
+    '..ohrhhmmmmrdo..',
+    '..ohrhmmmmmrdo..',
+    '..omrhmwbmmrdo..',
+    '..omrmmbbmdrdo..',
+    '..omrmmmmmdrdo..',
+    '...orrmmmdrro...',
+    '...ommrrrrmdo...',
+    '....ommmmddo....',
+    '.....oddddo.....',
+    '......oooo......',
+    '................',
+  ];
+  const pal = { o: [30, 28, 34, 255], h: [150, 150, 164, 255], m: [98, 97, 110, 255], d: [64, 63, 74, 255],
+    r: [150, 40, 32, 255], w: [232, 224, 204, 255], b: [194, 184, 162, 255] };
+  const c = canvas(16, 16);
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) c.px.set(pal[ch], (y * 16 + x) * 4); }));
+  encode(path.join(ROOT, 'assets/propio/icono_coraza_capitan.png'), c);
+  console.log('dibujado assets/propio/icono_coraza_capitan.png');
+})();
+
+// --- Altar de bendiciones (40×44): estrado de dos escalones, pedestal de piedra tallada con la ronda de diez
+// puntos de los Fundadores y un cuenco arriba (la luz que flota en el cuenco se dibuja en el juego). Piedra tibia,
+// bloques con junta, luz arriba a la izquierda, musgo y desgaste en el escalón de abajo.
+(function altar() {
+  const W = 40, H = 44, p = pieza(W, H);
+  const st = ['#4a4038', '#6b5d50', '#8c7c6a', '#ad9c86', '#cdbda4'];
+  const moss = ['#4f6a3a', '#6b8a4a'];
+  const block = (x0, y0, x1, y1, topRows) => {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const top = y < y0 + topRows;
+      const joint = !top && ((x - x0 + (y % 2) * 3) % 8 === 7);
+      let k = top ? 4 - (x > (x0 + x1) * 0.6 ? 1 : 0) : 2 - (x > (x0 + x1) * 0.6 ? 1 : 0) - (y === y1 ? 1 : 0);
+      if (!top && x === x0) k += 1;
+      p.set(x, y, joint ? st[0] : st[Math.max(0, Math.min(4, k))]);
+    }
+  };
+  block(1, 35, 38, 43, 3);   // escalón de abajo
+  block(5, 29, 34, 35, 3);   // escalón de arriba
+  // pedestal: columna con la ronda de diez puntos
+  for (let y = 13; y <= 29; y++) for (let x = 14; x <= 25; x++) {
+    let k = x < 17 ? 3 : x > 22 ? 1 : 2;
+    if (y === 13 || y === 29) k = 0;
+    p.set(x, y, st[k]);
+  }
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * Math.PI * 2 - Math.PI / 2;
+    p.set(Math.round(19.5 + Math.cos(a) * 3.6), Math.round(21 + Math.sin(a) * 3.6), st[0]);
+  }
+  p.set(19, 21, st[4]); p.set(20, 21, st[4]);
+  // cuenco
+  for (let y = 6; y <= 12; y++) for (let x = 9; x <= 30; x++) {
+    const nx = (x - 19.5) / 11, ny = (y - 6) / 7;
+    if (nx * nx + ny * ny > 1.05) continue;
+    const inside = y <= 8 && Math.abs(x - 19.5) < 9;
+    p.set(x, y, inside ? (y === 6 ? st[3] : '#2a221d') : st[x < 15 ? 4 : x > 25 ? 1 : 3 - (y > 10 ? 1 : 0)]);
+  }
+  for (let x = 10; x <= 29; x++) p.set(x, 6, st[x < 16 ? 4 : 3]);
+  // musgo y desgaste
+  for (const [x, y, m] of [[2, 42, 0], [3, 42, 1], [4, 43, 0], [36, 41, 0], [37, 42, 1], [6, 34, 0], [33, 33, 1]]) p.set(x, y, moss[m]);
+  for (const [x, y] of [[12, 37], [27, 39], [22, 31], [9, 41]]) p.set(x, y, st[0]);
+  p.save('assets/propio/altar.png', '#1a130e');
 })();

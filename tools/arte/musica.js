@@ -209,3 +209,57 @@ function save(file, buf, peak = 0.7) {
   T.soften(6500);
   save('assets/propio/portal.wav', T.buf, 0.6);
 })();
+
+// --- Leer el pergamino (efecto, 1,6 s): un zumbido que crece durante la lectura (1,2 s), con un trémolo que se acelera
+// y notas de cristal sueltas que suben (La menor con la novena), hasta un brillo arriba al final.
+(function lectura() {
+  const T = track(1.6);
+  T.note(0, 1.15, freq('A2'), { wave: 'sine', vol: 0.18, a: 1.0, d: 0.1, s: 0.9, r: 0.3, vib: 0.02 });
+  T.note(0, 1.15, freq('E3'), { wave: 'tri', vol: 0.07, a: 1.0, d: 0.1, s: 0.8, r: 0.3, vib: 0.03 });
+  ['A4', 'C5', 'E5', 'B5', 'A5', 'E6'].forEach((n, i) => {
+    T.note(0.08 + i * 0.18, 0.12, freq(n), { wave: 'sine', vol: 0.05 + i * 0.012, a: 0.005, d: 0.1, s: 0.3, r: 0.3, vib: 0.008 });
+  });
+  T.note(1.1, 0.12, freq('A6'), { wave: 'sine', vol: 0.06, a: 0.005, d: 0.1, s: 0.3, r: 0.35 });
+  T.echo(0.13, 0.3, 0.25);
+  T.soften(6000);
+  save('assets/propio/lectura.wav', T.buf, 0.5);
+})();
+
+// --- Caer (efecto, 2,4 s): un acorde grave y oscuro (Re menor con la sexta bemol) que baja de a poco, y dos latidos
+// sordos que se apagan. Acompaña la cámara lenta y el velo de la pantalla de muerte.
+(function caer() {
+  const T = track(2.6);
+  for (const [n, v] of [['D2', 0.24], ['A2', 0.12], ['F3', 0.1], ['Bb3', 0.07]])
+    T.note(0.05, 1.5, freq(n), { wave: 'tri', mix: ['sine', 0.6], vol: v, a: 0.08, d: 0.9, s: 0.45, r: 0.8, vib: 0.004 });
+  for (const t0 of [0.55, 0.85, 1.55, 1.85]) {
+    const strong = t0 === 0.55 || t0 === 1.55;
+    T.note(t0, 0.07, freq('D1') * (strong ? 1 : 0.94), { wave: 'sine', vol: strong ? 0.5 : 0.32, a: 0.004, d: 0.06, s: 0.2, r: 0.12 });
+  }
+  T.soften(1800);
+  save('assets/propio/caer.wav', T.buf, 0.6);
+})();
+
+// --- Caja de música (easter egg de la sala del eco, piso 1): el punteo de la mazmorra dos octavas arriba, con timbre
+// de campanita (seno con un armónico que se apaga rápido), un arpegio chico abajo y mucho eco. Más lenta (56).
+(function cajaDeMusica() {
+  const beat = 60 / 56, bar = beat * 4, T = track(bar * 8);
+  const up = (n) => n.replace(/(\d)$/, d => String(Number(d) + 2));
+  const lead = [
+    ['A3', 0, 'C4', 1.5, 'B3', 2, 'E3', 3], ['A3', 0, 'F3', 1, 'C4', 2.5], ['D4', 0, 'C4', 1, 'A3', 1.5, 'F3', 3], ['G#3', 0, 'B3', 2],
+    ['E4', 0, 'C4', 1.5, 'B3', 2, 'A3', 3], ['C4', 0, 'A3', 1, 'F3', 2.5], ['F3', 0, 'A3', 1, 'D4', 2, 'C4', 3], ['B3', 0, 'G#3', 1.5, 'E3', 3],
+  ];
+  const arp = { 0: ['A4', 'C5', 'E5'], 1: ['F4', 'A4', 'C5'], 2: ['D4', 'F4', 'A4'], 3: ['E4', 'G#4', 'B4'] };
+  const bell = (t, n, vol) => {
+    T.note(t, 0.05, freq(n), { wave: 'sine', vol, a: 0.002, d: 0.9, s: 0.0, r: 0.6 });
+    T.note(t, 0.03, freq(n) * 2.76, { wave: 'sine', vol: vol * 0.25, a: 0.001, d: 0.25, s: 0.0, r: 0.1 });
+  };
+  for (let b = 0; b < 8; b++) {
+    const t0 = b * bar, L = lead[b];
+    for (let i = 0; i < L.length; i += 2) bell(t0 + L[i + 1] * beat, up(L[i]), 0.2);
+    const a = arp[b % 4];
+    for (let k = 0; k < 4; k++) bell(t0 + k * beat + beat / 2, a[k % 3], 0.07);
+  }
+  T.echo(beat * 0.75, 0.38, 0.4);
+  T.soften(7000);
+  save('assets/propio/musica_caja.wav', T.buf, 0.55);
+})();

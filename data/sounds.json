@@ -233,6 +233,26 @@
 				1.02
 			],
 			"volume_db": -3
+		},
+		"scroll_read": {
+			"files": [
+				"res://assets/propio/lectura.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -4
+		},
+		"death": {
+			"files": [
+				"res://assets/propio/caer.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -2
 		}
 	},
 	"music": {
@@ -247,6 +267,9 @@
 		},
 		"aldea_noche": {
 			"file": "res://assets/propio/musica_aldea_noche.wav"
+		},
+		"caja": {
+			"file": "res://assets/propio/musica_caja.wav"
 		}
 	}
 }
