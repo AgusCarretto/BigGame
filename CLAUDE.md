@@ -3,6 +3,7 @@
 Acción y aventura de aldea y mazmorra (con bajadas; ya no es roguelite), Godot 4.7, celular en horizontal, resolución base 640×360, pixel art nítido (filtro Nearest).
 
 - Diseño: [docs/gdd-roguelite.md](docs/gdd-roguelite.md)
+- Guía visual (paleta, luz, reglas y vara de calidad): [docs/diseno/biblia-de-arte.md](docs/diseno/biblia-de-arte.md). La skill `/pulido-visual` la aplica, pero es manual: solo corre cuando el usuario la escribe. Hasta tener la base jugable, a los hitos les alcanza con un visual aceptable.
 - Arte, qué se usa y qué falta: [docs/arte-inventario.md](docs/arte-inventario.md)
 - Licencia de cada pieza: [docs/arte-licencias.csv](docs/arte-licencias.csv) (se edita en `tools/arte/registry.js`)
 - Reconstruir `assets_src/` en otra máquina: [docs/arte-fuentes.md](docs/arte-fuentes.md)
