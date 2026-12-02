@@ -505,6 +505,44 @@ func _build_torches() -> void:
 			_torches.append({"sprite": s, "frames": frames, "t": _rng.randf() * 10.0, "light": light, "noise": noise})
 
 
+## Pista de un muro falso (mazmorra-zona1.md §8): la antorcha más cercana a ese costado (`dir` -1 oeste, 1 este)
+## inclina la llama hacia la pared por una corriente de aire, con un hilo de humo que se va para ese lado y la luz
+## corrida. El soporte queda firme: se inclina desde abajo. Devuelve la antorcha o null.
+func lean_torch(dir: int) -> Sprite2D:
+	if _torches.is_empty():
+		return null
+	var pick: Dictionary = _torches[0]
+	for t: Dictionary in _torches:
+		if (t["sprite"] as Sprite2D).position.x * dir > (pick["sprite"] as Sprite2D).position.x * dir:
+			pick = t
+	var s: Sprite2D = pick["sprite"]
+	var h: float = s.region_rect.size.y
+	s.offset = Vector2(0, -h)
+	s.position.y += h
+	s.skew = -0.3 * dir
+	s.name = "TorchLeaning"
+	var light: PointLight2D = pick["light"]
+	light.position.x += 5.0 * dir
+	var smoke := CPUParticles2D.new()
+	smoke.name = "DraftSmoke"
+	smoke.position = s.position + Vector2(_tile / 2.0 + 4.0 * dir, -h + 6.0)
+	smoke.amount = 10
+	smoke.lifetime = 1.8
+	smoke.direction = Vector2(dir, -0.5)
+	smoke.spread = 12.0
+	smoke.gravity = Vector2(10.0 * dir, -4.0)
+	smoke.initial_velocity_min = 8.0
+	smoke.initial_velocity_max = 14.0
+	smoke.scale_amount_min = 1.0
+	smoke.scale_amount_max = 2.0
+	var ramp := Gradient.new()
+	ramp.colors = PackedColorArray([Color(0.75, 0.7, 0.65, 0.5), Color(0.6, 0.58, 0.55, 0.0)])
+	smoke.color_ramp = ramp
+	smoke.z_index = -14
+	add_child(smoke)
+	return s
+
+
 func _light_texture() -> GradientTexture2D:
 	var grad := Gradient.new()
 	grad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
@@ -530,7 +568,10 @@ func _build_decor() -> void:
 	floor_layer.name = "FloorDecor"
 	floor_layer.z_index = -19
 	add_child(floor_layer)
+	# Qué pieza quedó en cada celda: nunca dos iguales pegadas (biblia de arte, regla 4; pulido M4.5).
+	var piece_at: Dictionary = {}
 	for rule: Dictionary in recipe["decoracion"]:
+		var piece: String = "%s:%s" % [rule["recorte"], rule["pieza"]]
 		var amount: Array = rule["cantidad"]
 		var n: int = _rng.randi_range(int(amount[0]), int(amount[1]))
 		var cells: Array[Vector2i] = _candidates(rule)
@@ -542,8 +583,11 @@ func _build_decor() -> void:
 			var c: Vector2i = cells.pop_at(_rng.randi() % cells.size())
 			if wide > 1 and (_occupied.has(c + Vector2i.RIGHT) or not _is_floor(c + Vector2i.RIGHT) and rule["donde"] != "pared_norte"):
 				continue
+			if _same_piece_near(piece_at, c, wide, piece):
+				continue
 			for k in wide:
 				_occupied[c + Vector2i(k, 0)] = true
+				piece_at[c + Vector2i(k, 0)] = piece
 			var center := _cell_center(c) + Vector2((wide - 1) * _tile / 2.0, 0)
 			match str(rule["donde"]):
 				"pared_norte", "esquina":
@@ -561,6 +605,15 @@ func _build_decor() -> void:
 						s.flip_h = _rng.randf() < 0.5
 						s.modulate = Color(rule.get("color", "#ffffff"), float(rule.get("alfa", 1.0)))
 						floor_layer.add_child(s)
+
+
+## Si cerca de esas celdas (a dos de distancia) ya hay una pieza igual.
+func _same_piece_near(piece_at: Dictionary, c: Vector2i, wide: int, piece: String) -> bool:
+	for dy: int in range(-2, 3):
+		for dx: int in range(-2, wide + 2):
+			if str(piece_at.get(c + Vector2i(dx, dy), "")) == piece:
+				return true
+	return false
 
 
 func _candidates(rule: Dictionary) -> Array[Vector2i]:

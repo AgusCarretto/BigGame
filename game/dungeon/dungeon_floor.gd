@@ -19,6 +19,8 @@ signal keys_changed
 signal gold_found(amount: int)
 ## Lo que trae un cofre común además del oro: {"pocion": bool, "pergamino": bool, "material": id o ""} (va a la bolsa).
 signal loot_found(loot: Dictionary)
+## Una pieza de equipo única (el cofre del élite): Main la suma a lo que tenés, fuera de la bolsa.
+signal item_found(id: String)
 signal compass_chime(room_id: String)
 ## Una oleada nueva: Main pone el enemigo (con la letra del plano) y lo anota con register_enemy.
 signal spawn_requested(letter: String, pos: Vector2)
@@ -26,6 +28,10 @@ signal spawn_requested(letter: String, pos: Vector2)
 signal exploded(pos: Vector2)
 ## La fuente del descanso: Main cura toda la vida.
 signal fountain_used
+## Se tocó el altar de bendiciones (Main abre la pantalla de elegir).
+signal altar_touched(a: Altar)
+## Cambiar la música (el easter egg del eco pide la caja de música).
+signal music_requested(id: String)
 
 const SLIDE: float = 0.3
 const PUZZLES_PATH: String = "res://data/puzzles.json"
@@ -54,6 +60,7 @@ var _decor: Array[StaticBody2D] = []
 var _start_spawn: Vector2
 ## Puzzles de cada sala (RoomPuzzle) y sus valores (data/puzzles.json).
 var puzzles: Dictionary = {}
+var eco: EcoEgg
 var values: Dictionary = {}
 ## Oleadas que ya salieron por sala (la primera son las letras del plano).
 var _waves: Dictionary = {}
@@ -83,6 +90,8 @@ func _ready() -> void:
 		_build_things(r)
 		_build_puzzle(r)
 		_build_fountain(r)
+		_build_altar(r)
+		_build_eco(r)
 
 
 # --- Lo mismo que Room ---
@@ -126,10 +135,14 @@ func _build_room(r: Dictionary) -> void:
 	room.recipe_data = recipe
 	room.variant = r["variante"]
 	room.own_ambient = false
-	room.reserved_extra = _door_cells(r) + RoomPuzzle.reserved_cells(r)
+	room.reserved_extra = _door_cells(r) + RoomPuzzle.reserved_cells(r) + _eco_cells(r)
 	room.position = FloorPlan.px_rect(r).position
 	add_child(room)
 	rooms[r["id"]] = room
+	# Pista de un muro falso: la llama de la antorcha más cercana se inclina hacia él.
+	var hint: String = str((r["cfg"].get("pista", {}) as Dictionary).get("llama", ""))
+	if hint != "":
+		room.lean_torch(-1 if hint == "oeste" else 1)
 	var sp: Dictionary = room.spawns()
 	for letter: String in sp:
 		if not _spawns.has(letter):
@@ -212,6 +225,48 @@ func _build_fountain(r: Dictionary) -> void:
 		add_child(f)
 
 
+## Altar de bendiciones (&): uno por piso por incursión.
+func _build_altar(r: Dictionary) -> void:
+	for t: Vector2i in FloorPlan.letters(r, "&"):
+		var a := Altar.new()
+		a.name = "Altar_" + str(r["id"])
+		a.position = Vector2(t * FloorPlan.TILE) + Vector2(16, 30)
+		a.spent = Blessings.altar_used(floor_id) or not Incursion.active()
+		a.used.connect(func(aa: Altar) -> void: altar_touched.emit(aa))
+		add_child(a)
+
+
+## Celdas que el eco necesita libres de decoración (el charco y los hongos, con aire alrededor).
+func _eco_cells(r: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var cfg: Dictionary = r["cfg"].get("eco", {})
+	for key: String in ["charco", "hongo"]:
+		if not cfg.has(key):
+			continue
+		var c := Vector2i(int(cfg[key][0]), int(cfg[key][1]))
+		for dy: int in range(-2, 3):
+			for dx: int in range(-3, 4):
+				out.append(c + Vector2i(dx, dy))
+	return out
+
+
+## Easter egg del eco ("eco" en la sala: charco, hongo y segundos quieto, en tiles de la sala).
+func _build_eco(r: Dictionary) -> void:
+	var cfg: Dictionary = r["cfg"].get("eco", {})
+	if cfg.is_empty():
+		return
+	var origin: Vector2 = FloorPlan.px_rect(r).position
+	var e := EcoEgg.new()
+	e.name = "Eco_" + str(r["id"])
+	e.room_rect = FloorPlan.px_rect(r)
+	e.puddle = origin + Vector2(cfg["charco"][0], cfg["charco"][1]) * FloorPlan.TILE
+	e.shroom = origin + Vector2(cfg["hongo"][0], cfg["hongo"][1]) * FloorPlan.TILE
+	e.still_needed = float(cfg.get("quieto", 20.0))
+	e.music_requested.connect(func(id: String) -> void: music_requested.emit(id))
+	add_child(e)
+	eco = e
+
+
 ## Emboscada (por ejemplo, al prender la segunda antorcha): humo en los lugares 2 y salen los enemigos.
 func _ambush(room_id: String, letters: Array) -> void:
 	var p: RoomPuzzle = puzzles[room_id]
@@ -267,8 +322,10 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 	chest.name = "Chest_%s_%d" % [room_id, i]
 	chest.drop = dropping
 	chest.is_open = chest_open(room_id, i)
-	chest.shiny = c["contenido"] == "llave_grande"
+	chest.shiny = c["contenido"] == "llave_grande" or c["contenido"] == "equipo"
 	match str(c["contenido"]):
+		"equipo":
+			chest.prize_icon = load(str(Progress.item_def(str(c["objeto"])).get("icono", "")))
 		"llave":
 			chest.prize_icon = DungeonBits.key_texture(false)
 		"llave_grande":
@@ -288,6 +345,8 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 func start(player: Node2D, cam: GameCamera) -> void:
 	_player = player
 	camera = cam
+	if eco:
+		eco.player = player
 	for p: RoomPuzzle in puzzles.values():
 		p.player = player
 		for b: PushBlock in p.blocks:
@@ -637,6 +696,10 @@ func _on_chest(cid: String, c: Dictionary) -> void:
 			keys_changed.emit()
 		"oro":
 			gold_found.emit(int(c.get("cantidad", 10)))
+		"equipo":
+			item_found.emit(str(c["objeto"]))
+			if int(c.get("cantidad", 0)) > 0:
+				gold_found.emit(int(c["cantidad"]))
 
 
 ## Tabla de sorteo de enemigos del piso ("sorteo" en su JSON) para un lugar. La sala del élite no sortea.

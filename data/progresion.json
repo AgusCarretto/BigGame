@@ -53,6 +53,13 @@
 			"icono": "res://assets/propio/icono_armadura.png",
 			"defensa": 0,
 			"defensa_por_nivel": 2
+		},
+		"coraza_capitan": {
+			"nombre": "IT_CAPTAIN_PLATE",
+			"ranura": "armadura",
+			"icono": "res://assets/propio/icono_coraza_capitan.png",
+			"defensa": 6,
+			"defensa_por_nivel": 3
 		}
 	},
 	"inventario_inicial": [

@@ -1,5 +1,5 @@
 {
-	"_comentario": "Piso 1 de la zona 1, Las Galerías (docs/diseno/mazmorra-zona1.md, sección 11). Doce salas y dos nichos. Recorrido: entrada, babas (llave A en las placas), cerrojo, antorchas, encrucijada, murciélagos (llave B), cerrojo, llave grande, puerta grande, élite y descanso. Opcional: palancas (cofre de oro y atajo a los barriles), barriles (pared agrietada y nicho con la llave de sobra para el cofre extra de la encrucijada) y el eco (muro falso). Para más adelante: el cofre del pozo de las babas (gancho) y la grieta de la llave grande (bombas). Cofres \"comun\": botín que se sortea en cada bajada (cantidad = oro base). \"sorteo\": qué enemigo puede salir en cada letra (pesos), salvo en la sala del élite; se sortea en cada bajada.",
+	"_comentario": "Piso 1 de la zona 1, Las Galerías (docs/diseno/mazmorra-zona1.md, sección 11). Doce salas y dos nichos. Recorrido: entrada, babas (llave A en las placas), cerrojo, antorchas, encrucijada, murciélagos (llave B), cerrojo, llave grande, puerta grande, élite y descanso. Opcional: palancas (cofre de oro y atajo a los barriles), barriles (pared agrietada y nicho con la llave de sobra para el cofre extra de la encrucijada) y el eco (muro falso). Para más adelante: el cofre del pozo de las babas (gancho) y la grieta de la llave grande (bombas). Cofres \"comun\": botín que se sortea en cada bajada (cantidad = oro base). \"sorteo\": qué enemigo puede salir en cada letra (pesos), salvo en la sala del élite; se sortea en cada bajada. Cofre \"equipo\": una pieza de equipo única (no se sortea ni está en riesgo) más su oro. \"eco\": el easter egg de la sala del eco (charco y hongo en tiles de la sala, segundos quieto). \"pista\": {\"llama\": \"oeste\"|\"este\"} inclina la antorcha más cercana a ese costado hacia un muro falso.",
 	"id": "zona1_piso1",
 	"nombre": "DUNGEON_FLOOR1",
 	"receta": "res://data/rooms/zona1/recetas/galerias.json",
@@ -158,7 +158,10 @@
 					"contenido": "llave",
 					"aparece": "limpia"
 				}
-			]
+			],
+			"pista": {
+				"llama": "oeste"
+			}
 		},
 		{
 			"id": "encrucijada",
@@ -231,7 +234,8 @@
 			],
 			"cofres": [
 				{
-					"contenido": "oro",
+					"contenido": "equipo",
+					"objeto": "coraza_capitan",
 					"cantidad": 80,
 					"aparece": "limpia"
 				}
@@ -258,7 +262,18 @@
 					"cantidad": 30,
 					"comun": true
 				}
-			]
+			],
+			"eco": {
+				"charco": [
+					6.5,
+					6.5
+				],
+				"hongo": [
+					14.5,
+					5
+				],
+				"quieto": 20
+			}
 		}
 	],
 	"puertas": [

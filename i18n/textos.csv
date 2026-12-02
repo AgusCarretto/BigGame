@@ -474,3 +474,24 @@ DESCEND_PORTAL_WARNING,Your scroll portal is open. Going down here closes it and
 DESCEND_ZONE,%s (floor %d),%s (piso %d)
 ZONE_1,The Caves,Las Cuevas
 ZONE_UNLOCKED,New zone reached: %s,Zona alcanzada: %s
+SHIELD_BLOCK,Blocked!,¡Bloquea!
+SHIELD_BROKEN,You broke his shield!,¡Le rompiste el escudo!
+IT_CAPTAIN_PLATE,Captain's breastplate,Coraza del Capitán
+ALTAR_TITLE,Altar of the Ten,Altar de los Diez
+ALTAR_SUB,Choose a blessing. It lasts this whole descent; you lose it if you fall.,Elegí una bendición. Dura toda esta bajada; se pierde si caés.
+ALTAR_LATER,Later,Después
+ALTAR_HAVE,You carry: %s,Tenés: %s
+ALTAR_HAVE_NONE,No blessings yet in this descent.,Todavía no tenés bendiciones en esta bajada.
+BLESSED,Blessing: %s,Bendición: %s
+BLESS_EDGE,Edge,Filo
+BLESS_EDGE_DESC,Your sword hits 20% harder.,Tu espada pega 20% más fuerte.
+BLESS_VIGOR,Vigor,Vigor
+BLESS_VIGOR_DESC,25 more maximum health.,25 de vida máxima más.
+BLESS_STONE,Stone,Piedra
+BLESS_STONE_DESC,Every hit you take is 3 lighter.,Cada golpe que recibís pega 3 menos.
+BLESS_BREEZE,Breeze,Brisa
+BLESS_BREEZE_DESC,You move 12% faster.,Te movés 12% más rápido.
+BLESS_FORTUNE,Fortune,Fortuna
+BLESS_FORTUNE_DESC,Enemies drop 35% more gold.,Los enemigos sueltan 35% más oro.
+BLESS_LEECH,Blood,Sangre
+BLESS_LEECH_DESC,Every hit that lands heals you 2.,Cada golpe que entra te cura 2.

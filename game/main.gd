@@ -26,6 +26,8 @@ const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
 ## Lo que trae el cofre del jefe la primera vez.
 const BOSS_PRIZE: String = "espada_osea"
+## "¡Bloquea!" sobre el escudo del Capitán.
+const BLOCK_COLOR: Color = Color(0.72, 0.86, 1.0)
 const SCROLL_TEX: Texture2D = preload("res://assets/propio/pergamino.png")
 ## Dónde van, desde el lugar de llegada frente a la fuente, el cofre de guardado y el portal del pergamino.
 const PLAZA_CHEST: Vector2 = Vector2(-54, -50)
@@ -85,9 +87,11 @@ var _woke_after_death: Dictionary = {}
 var _resume_hp: int = 0
 var death: DeathPanel
 var storage: StoragePanel
+var blessing: BlessingPanel
 ## El portal del pergamino en la plaza (o el que se está abriendo en la mazmorra).
 var return_portal: ReturnPortal
 var _channeling: bool = false
+var _altar: Altar
 
 @onready var hud: Hud = $Hud
 @onready var controls: TouchControls = $TouchControls
@@ -183,6 +187,10 @@ func _ready() -> void:
 		_refresh_hud()
 		_save())
 	inventory.scroll_requested.connect(use_scroll)
+	blessing = BlessingPanel.new()
+	blessing.name = "BlessingPanel"
+	add_child(blessing)
+	blessing.chosen.connect(_on_blessing)
 	var start: String = start_place()
 	if start == Incursion.place():
 		_resume_hp = Incursion.saved_hp()
@@ -197,6 +205,8 @@ func _ready() -> void:
 ## una partida nueva). Una incursión sin lugar y sin portal abierto quedó colgada: se da por terminada sin perder nada.
 func start_place() -> String:
 	if not awakening and Incursion.active() and Incursion.place() != "" and _has_place(Incursion.place()):
+		# Si se cerró en medio de una pelea, esa sala vuelve con todos sus enemigos (no cuenta como limpia).
+		Incursion.reset_fight()
 		return Incursion.place()
 	if Incursion.active() and Progress.portal.is_empty():
 		Incursion.finish_safe()
@@ -486,6 +496,7 @@ func restart() -> void:
 	if death:
 		death.close()
 		storage.close()
+		blessing.close()
 	_channeling = false
 	return_portal = null
 	get_tree().paused = false
@@ -548,13 +559,26 @@ func _build() -> void:
 			_save())
 		df.gold_found.connect(_on_coin)
 		df.loot_found.connect(_on_loot)
+		df.item_found.connect(func(id: String) -> void:
+			# El cofre del élite es permanente: su pieza no va a la bolsa (si no, al morir se perdería para siempre).
+			Progress.add_item(id)
+			toast.show_text(tr("GOT_ITEM") % InventoryPanel.item_title({"id": id, "nivel": 0}), HUD_GOLD)
+			_save())
 		df.room_entered.connect(func(id: String) -> void:
 			_save()
 			for en: Variant in df.enemies_in(id):
 				if en is CaptainSkeleton and not is_instance_valid(boss_bar):
-					_boss_setup(en))
+					_boss_setup(en)
+			# La barra del élite se ve solo en su sala (pulido M4.5: quedaba arriba en todo el piso).
+			if is_instance_valid(boss_bar):
+				boss_bar.visible = df.enemies_in(id).any(func(en: Variant) -> bool: return en is SkeletonBoss))
 		df.spawn_requested.connect(func(letter: String, pos: Vector2) -> void: _spawn(letter, pos))
 		df.exploded.connect(_on_explosion)
+		df.music_requested.connect(_music)
+		df.altar_touched.connect(func(a: Altar) -> void:
+			_sfx("portal", 0.75)
+			_altar = a
+			blessing.open(Blessings.offer(df.floor_id)))
 		df.fountain_used.connect(func() -> void:
 			player.get_health().set_hp(player.get_health().max_hp)
 			fx.heal_number(player, player.get_health().max_hp))
@@ -672,7 +696,15 @@ func _connect_player() -> void:
 	interaction.player = player
 	interaction.refresh()
 	player.hit_landed.connect(func(target: Node2D, damage: int, step: Dictionary, aim: Vector2) -> void:
+		# El escudo del Capitán frenó el golpe: chispas frías y "¡Bloquea!" en vez del número (lo pone _on_block).
+		if target is CaptainSkeleton and (target as CaptainSkeleton).last_blocked:
+			camera.kick(-aim * 2.0)
+			return
 		fx.impact(target, damage, HitFx.ENEMY_DAMAGE, float(step["hitstop"]))
+		# Bendición de sangre: cada golpe que entra cura un poco.
+		var leech: int = int(Blessings.total("robo"))
+		if leech > 0 and not player.get_health().is_full():
+			player.get_health().set_hp(player.get_health().hp + leech)
 		fx.sparks(target.global_position + Vector2(0, -16) - aim * 8.0, aim)
 		camera.kick(aim * float(step["camera_kick"]))
 		_sfx("hit", float(step["pitch"])))
@@ -716,6 +748,19 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 	if e is SkeletonBoss and not e is CaptainSkeleton:
 		_boss_setup(e)
 	if e is CaptainSkeleton:
+		var cap: CaptainSkeleton = e
+		cap.blocked.connect(func(at: Vector2) -> void:
+			fx.number(cap, tr("SHIELD_BLOCK"), BLOCK_COLOR)
+			fx.hitstop(0.04)
+			fx.sparks(at, (at - player.global_position).normalized() * -1.0)
+			_sfx("anvil", 1.5))
+		cap.shield_broken.connect(func(at: Vector2) -> void:
+			camera.shake(5.0, 0.35)
+			fx.hitstop(0.12)
+			fx.sparks(at, Vector2.UP)
+			_sfx("crumble", 1.1)
+			_sfx("anvil", 0.7)
+			toast.show_text(tr("SHIELD_BROKEN"), HUD_GOLD))
 		# A media vida llama a dos esqueletos: humo de aviso y salen.
 		(e as CaptainSkeleton).summon.connect(func(points: Array) -> void:
 			for p: Vector2 in points:
@@ -938,7 +983,10 @@ func _open_smith() -> void:
 func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D, who: Node2D = null) -> void:
 	var at: Vector2 = who.global_position if is_instance_valid(who) else pos
 	if is_instance_valid(who) and who.has_meta(&"incursion_key") and Progress.floor_number > 0 and in_room == room:
-		Incursion.mark_dead(_incursion_floor(), str(who.get_meta(&"incursion_key")))
+		Incursion.mark_dead(_incursion_floor(), str(who.get_meta(&"incursion_key")), _room_of(at))
+		# Se guarda al terminar la pelea de la sala: desde ahí ya cuenta como limpia aunque se cierre el juego.
+		if _current_fight() == "":
+			_save.call_deferred()
 	_sfx("bones")
 	if bool(_room_cfg.get("reaparecen", false)):
 		await get_tree().create_timer(float(_room_cfg.get("reaparecer_en", 3.0)), false).timeout
@@ -969,6 +1017,7 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 	if not ENEMY_IDS.has(letter):
 		return
 	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
+	total = roundi(total * (1.0 + Blessings.total("oro")))
 	for v: int in Coin.split(total, int(Progress.econ()["monedas_max_por_enemigo"])):
 		var c := Coin.new()
 		c.value = v
@@ -1012,7 +1061,7 @@ func _on_player_died() -> void:
 	fx.set_base_time_scale(DEATH_SLOWMO)
 	if in_dungeon:
 		death.prepare()
-		_sfx("hurt", 0.5)
+		_sfx("death")
 	await get_tree().create_timer(DEATH_PANEL_DELAY, true, false, true).timeout
 	if not is_instance_valid(panel) or player == null or player.state != Player.State.DEAD:
 		return
@@ -1092,6 +1141,21 @@ func _on_retry() -> void:
 
 # --- Incursión: enemigos, botín, bolsa ---
 
+## La sala de un lugar del piso (en los pisos de una sala, "*": el piso entero).
+func _room_of(pos: Vector2) -> String:
+	if room is DungeonFloor:
+		return str((room as DungeonFloor).plan.room_at(pos).get("id", ""))
+	return "*"
+
+
+## La sala donde hay una pelea ahora ("" si no hay enemigos vivos donde está el jugador).
+func _current_fight() -> String:
+	if room is DungeonFloor:
+		var df: DungeonFloor = room
+		return df.current if df.alive_in(df.current) > 0 else ""
+	return "*" if _alive_enemies > 0 else ""
+
+
 ## Dónde guarda la incursión lo de este piso (el id del piso de salas o el lugar del piso de una sala).
 func _incursion_floor() -> String:
 	return (room as DungeonFloor).floor_id if room is DungeonFloor else room_id
@@ -1150,6 +1214,26 @@ func _drop_scroll(pos: Vector2) -> void:
 		_sfx("coin", 0.7))
 
 
+# --- Altar de bendiciones ---
+
+## Se eligió una bendición: dura la incursión. El altar se apaga hasta la próxima bajada.
+func _on_blessing(id: String) -> void:
+	if not room is DungeonFloor:
+		return
+	Blessings.add(id)
+	Blessings.use_altar((room as DungeonFloor).floor_id)
+	if is_instance_valid(_altar):
+		_altar.spend()
+	player.refresh_stats()
+	var fx_node := LevelUpFx.new()
+	fx_node.modulate = Blessings.color(id).lightened(0.2)
+	player.add_child(fx_node)
+	_sfx("levelup", 1.1)
+	toast.show_text(tr("BLESSED") % tr(str(Blessings.def(id)["nombre"])), Blessings.color(id).lightened(0.3))
+	_refresh_hud()
+	_save()
+
+
 # --- Cofre de guardado ---
 
 func open_storage() -> void:
@@ -1199,7 +1283,7 @@ func use_scroll() -> void:
 	p.position = player.global_position + Vector2(0, -2)
 	room.add_child(p)
 	return_portal = p
-	_sfx("portal", 1.3)
+	_sfx("scroll_read")
 	var broken: Array = [false]
 	var on_break: Callable = func() -> void: broken[0] = true
 	player.channel_broken.connect(on_break, CONNECT_ONE_SHOT)
@@ -1310,6 +1394,7 @@ func _refresh_hud() -> void:
 	hud.set_hero_name(Progress.hero_name())
 	inventory.update_badge()
 	hud.set_gold(Progress.banked, Progress.run_gold)
+	hud.set_blessings(Blessings.active())
 	if room is DungeonFloor:
 		var fid: String = (room as DungeonFloor).floor_id
 		hud.set_keys(DungeonState.keys(fid), DungeonState.has_big_key(fid))
@@ -1321,6 +1406,7 @@ func _refresh_hud() -> void:
 func _save() -> void:
 	if Progress.floor_number > 0 and Incursion.active() and is_instance_valid(player) and not player.get_health().is_dead():
 		Incursion.set_place(room_id, player.get_health().hp)
+		Incursion.set_fight(_incursion_floor(), _current_fight())
 	var save: Node = get_node_or_null("/root/Save")
 	if save:
 		save.call("save_now")

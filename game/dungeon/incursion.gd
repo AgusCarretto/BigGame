@@ -47,6 +47,8 @@ static func floor_data(p: String) -> Dictionary:
 	for k: String in ["muertos", "cofres"]:
 		if not d.get(k) is Array:
 			d[k] = []
+	if not d.get("salas") is Dictionary:
+		d["salas"] = {}
 	return d
 
 
@@ -59,9 +61,37 @@ static func is_dead(p: String, key: String) -> bool:
 	return active() and (floor_data(p)["muertos"] as Array).has(key)
 
 
-static func mark_dead(p: String, key: String) -> void:
+## `room`: la sala donde estaba (para devolverle sus enemigos si se cerró el juego en medio de esa pelea).
+static func mark_dead(p: String, key: String, room: String = "") -> void:
 	if active() and key != "" and not is_dead(p, key):
 		(floor_data(p)["muertos"] as Array).append(key)
+		(floor_data(p)["salas"] as Dictionary)[key] = room
+
+
+## La pelea en curso al guardar: el piso y la sala con enemigos vivos ("" si no hay pelea).
+static func set_fight(p: String, room: String) -> void:
+	if active():
+		Progress.incursion["pelea"] = {"piso": p, "sala": room} if room != "" else {}
+
+
+static func fight() -> Dictionary:
+	var f: Variant = Progress.incursion.get("pelea", {})
+	return f if f is Dictionary else {}
+
+
+## Al abrir el juego en medio de una pelea: los enemigos de esa sala vuelven todos (la pelea no cuenta como hecha).
+## Devuelve cuántos vuelven.
+static func reset_fight() -> int:
+	var f: Dictionary = fight()
+	Progress.incursion["pelea"] = {}
+	if not active() or f.is_empty():
+		return 0
+	var d: Dictionary = floor_data(str(f["piso"]))
+	var back: Array = (d["muertos"] as Array).filter(func(k: Variant) -> bool: return str((d["salas"] as Dictionary).get(k, "")) == str(f["sala"]))
+	for k: Variant in back:
+		(d["muertos"] as Array).erase(k)
+		(d["salas"] as Dictionary).erase(k)
+	return back.size()
 
 
 static func chest_taken(p: String, cid: String) -> bool:
@@ -169,6 +199,7 @@ static func end() -> void:
 	Progress.incursion["activa"] = false
 	Progress.incursion["lugar"] = ""
 	Progress.incursion["bolsa"] = {}
+	Progress.incursion["bendiciones"] = []
 	Progress.portal = {}
 
 

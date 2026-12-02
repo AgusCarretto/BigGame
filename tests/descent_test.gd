@@ -206,6 +206,42 @@ func _initialize() -> void:
 	Zones.set_data([])
 	Progress.zones = []
 
+	_section("cerrar en medio de una pelea")
+	main.call("_new_incursion", 1)
+	await _real(0.6)
+	df = main.room as DungeonFloor
+	var full: int = df.enemies_in("babas").size()
+	await _goto("babas")
+	(df.enemies_in("babas")[0] as Enemy).apply_hit(99999, main.player.global_position, 0)
+	await _real(0.3)
+	_check_eq(df.enemies_in("babas").size(), full - 1, "en la pelea cae uno (%d de %d)" % [1, full])
+	main._save()
+	_check_eq(str(Incursion.fight().get("sala", "")), "babas", "al guardar queda anotada la pelea")
+	# Se "cierra el juego": se carga lo guardado y se vuelve a abrir.
+	var saved: Dictionary = Progress.to_dict()
+	Progress.new_game()
+	Progress.from_dict(saved)
+	var back_to: String = main.start_place()
+	_check_eq(back_to, "zona1_piso1", "al volver aparece en ese piso")
+	main.go_to(back_to)
+	await _real(0.6)
+	df = main.room as DungeonFloor
+	_check_eq(df.current, "entrada", "en la entrada")
+	_check_eq(df.enemies_in("babas").size(), full, "y los enemigos de esa sala siguen todos vivos")
+	_check(not Incursion.is_dead(df.floor_id, Incursion.enemy_key(Vector2.ZERO)) and Incursion.fight().is_empty(), "la pelea ya no cuenta")
+	# Si la sala se limpia antes de cerrar, ya cuenta como limpia.
+	await _goto("babas")
+	_kill("babas")
+	await _real(0.4)
+	saved = Progress.to_dict()
+	Progress.new_game()
+	Progress.from_dict(saved)
+	main.go_to(main.start_place())
+	await _real(0.6)
+	df = main.room as DungeonFloor
+	_check_eq(df.enemies_in("babas").size(), 0, "una sala que se terminó de limpiar sigue limpia al volver")
+	Incursion.finish_safe()
+
 	_section("retomar al abrir el juego")
 	Incursion.start()
 	Incursion.set_place("zona1_piso1", 33)
