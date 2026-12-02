@@ -24,7 +24,7 @@ signal ambush(letters: Array)
 ## Una reja con cerrojo pide una llave chica.
 signal unlock_requested(gate: InnerGate, index: int)
 
-const LETTERS: String = "QKHNZRFAYGVU23L$^W"
+const LETTERS: String = "QKHNZRFAYGVU23L$^W&"
 const TILE: int = 32
 const DIRS: Dictionary = {"N": Vector2i(0, -1), "S": Vector2i(0, 1), "W": Vector2i(-1, 0), "E": Vector2i(1, 0)}
 

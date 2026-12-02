@@ -1,0 +1,12 @@
+{
+	"_comentario": "Bendiciones del altar del descanso (docs/decisiones-m4-5.md). El altar ofrece 'ofrece' al azar (sorteadas con la semilla de la incursión, sin repetir las que ya tenés); se elige una. Duran la incursión: siguen al cruzar el portal del pergamino y al revivir, y se pierden al morir y volver o al terminar la bajada. Un altar por piso por incursión. Efectos: dano (multiplica el daño), vida (vida máxima), defensa, velocidad (multiplica), oro (más oro de los enemigos), robo (vida por golpe que pega).",
+	"ofrece": 3,
+	"bendiciones": [
+		{"id": "filo", "nombre": "BLESS_EDGE", "texto": "BLESS_EDGE_DESC", "color": "#ff9a5c", "dano": 0.2},
+		{"id": "vigor", "nombre": "BLESS_VIGOR", "texto": "BLESS_VIGOR_DESC", "color": "#ff6b7a", "vida": 25},
+		{"id": "piedra", "nombre": "BLESS_STONE", "texto": "BLESS_STONE_DESC", "color": "#b9c2d6", "defensa": 3},
+		{"id": "brisa", "nombre": "BLESS_BREEZE", "texto": "BLESS_BREEZE_DESC", "color": "#8fe6d2", "velocidad": 0.12},
+		{"id": "fortuna", "nombre": "BLESS_FORTUNE", "texto": "BLESS_FORTUNE_DESC", "color": "#ffd45a", "oro": 0.35},
+		{"id": "sangre", "nombre": "BLESS_LEECH", "texto": "BLESS_LEECH_DESC", "color": "#e0506a", "robo": 2}
+	]
+}

@@ -43,6 +43,8 @@ var _draw: Control
 var _font: Font
 ## Llaves del piso (solo en la mazmorra): chicas (ícono y número) y la grande (si la tenés).
 var _keys: int = -1
+## Bendiciones del altar que tenés en esta bajada (íconos a la derecha del nivel).
+var _blessings: Array = []
 var _big_key: bool = false
 
 
@@ -75,6 +77,18 @@ func set_gold(banked: int, run: int) -> void:
 
 
 ## Las llaves del piso actual al lado del oro; keys < 0 las esconde (fuera de la mazmorra).
+func set_blessings(ids: Array) -> void:
+	_blessings = ids.duplicate()
+
+
+func shown_blessings() -> Array:
+	return _blessings
+
+
+func _blessings_width() -> float:
+	return 0.0 if _blessings.is_empty() else 6.0 + _blessings.size() * 11.0
+
+
 func set_keys(keys: int, big: bool) -> void:
 	_keys = keys
 	_big_key = big
@@ -143,6 +157,7 @@ func place_banner_visible() -> bool:
 ## Lo que ocupa el bloque fijo en pantalla (para que nada se le encime).
 func screen_rect() -> Rect2:
 	var w: float = BAR_SIZE.x + 8 + _w("%d/%d" % [_max, _max])
+	w = maxf(w, BAR_SIZE.x + 8 + _w(tr("LEVEL_SHORT") % _level) + _blessings_width())
 	w = maxf(w, 14 + _w(str(_banked)) + (6 + _w("+%d" % _run) if _run > 0 else 0.0) + (12 + _w(_clock) if _clock != "" else 0.0) + _keys_width())
 	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2))
 
@@ -227,6 +242,10 @@ func _on_draw() -> void:
 	_draw.draw_rect(xr.grow(1), BACK)
 	_draw.draw_rect(Rect2(xr.position, Vector2(xr.size.x * _xp_shown, xr.size.y)), XP_FILL.lerp(Color.WHITE, _level_pop))
 	_text(Vector2(p.x + BAR_SIZE.x + 8, y2 + 12), tr("LEVEL_SHORT") % _level, XP_FILL.lerp(GOLD, _level_pop))
+	var bx: float = p.x + BAR_SIZE.x + 8 + _w(tr("LEVEL_SHORT") % _level) + 6.0 + 5.0
+	for id: String in _blessings:
+		Blessings.draw_icon(_draw, Vector2(bx, y2 + 7), id, 9.0)
+		bx += 11.0
 	# Oro: moneda, guardado y (si hay) lo de esta bajada en verde. Salta un poco al sumar.
 	var gy: float = p.y + LINE * 2 + 12 - _gold_pop * 2.0
 	_draw.draw_texture_rect_region(COIN, Rect2(Vector2(p.x, gy - 10), Vector2(10, 10)), Rect2(0, 0, 10, 10))

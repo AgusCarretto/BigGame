@@ -449,6 +449,11 @@ static func player_stats() -> Dictionary:
 	# Bendición del círculo de hongos: vida extra durante la bajada.
 	if str(secrets.get("bendicion", "")) == "activa":
 		st["vida"] += int(secrets_cfg()["bendicion"]["vida_extra"])
+	# Bendiciones del altar (las de la incursión en curso).
+	st["vida"] += int(Blessings.total("vida"))
+	st["defensa"] += int(Blessings.total("defensa"))
+	st["velocidad"] *= 1.0 + Blessings.total("velocidad")
+	st["fuerza"] *= 1.0 + Blessings.total("dano")
 	return st
 
 

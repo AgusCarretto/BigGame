@@ -117,7 +117,7 @@ const T = {
   // 11. El Descanso: fuente que cura y escalera al piso 2.
   g1_descanso: {
     tam: [1, 1], etiquetas: ['descanso'], puertas: [[0, 0, 'W'], [0, 0, 'S']],
-    marcas: [['$', 10, 6], ['X', 15, 5]],
+    marcas: [['$', 10, 6], ['X', 15, 5], ['&', 5, 5]],
     variantes: vars(321, ['huesos', 'calaveras', 'colgado']),
   },
   // 12. El Eco: sala secreta detrás del muro falso de la 7, con oro.
