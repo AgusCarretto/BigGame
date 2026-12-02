@@ -160,7 +160,8 @@
 			"skeleton": 12,
 			"bat": 5,
 			"slime": 7,
-			"boss": 150
+			"boss": 150,
+			"capitan": 75
 		},
 		"extra_por_piso": 0.2,
 		"base": 40,

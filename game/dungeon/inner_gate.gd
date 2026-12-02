@@ -5,7 +5,12 @@ extends StaticBody2D
 ## del color de la palanca o la placa que la abre (docs/diseno/mazmorra-zona1.md, §6). Abierta, los barrotes suben.
 ## El origen es la esquina de abajo a la izquierda de la tira, para ordenarse por profundidad con el jugador.
 
+## Con cerrojo: se abre con una llave chica (botón de acción) y no con palancas.
+signal unlock(gate: InnerGate)
+
 var color_id: String = "azul"
+var locked: bool = false
+var _use: Interactable
 var tiles: int = 1
 var vertical: bool = false
 var is_open: bool = false
@@ -26,6 +31,15 @@ func _ready() -> void:
 	_shape.position = Vector2(16, -span / 2.0) if vertical else Vector2(span / 2.0, -16)
 	_shape.disabled = is_open
 	add_child(_shape)
+	if locked:
+		_use = Interactable.new()
+		_use.verb = Interactable.Verb.OPEN
+		_use.reach = 34.0
+		_use.position = Vector2(30, 0) if vertical else Vector2(span / 2.0, 14)
+		_use.bubble_offset = Vector2(0, -50)
+		_use.enabled = not is_open
+		_use.used.connect(func() -> void: unlock.emit(self))
+		add_child(_use)
 
 
 func set_open(v: bool, animate: bool = true) -> void:
@@ -33,6 +47,8 @@ func set_open(v: bool, animate: bool = true) -> void:
 		return
 	is_open = v
 	_shape.set_deferred("disabled", v)
+	if _use:
+		_use.enabled = not v
 	if _tween:
 		_tween.kill()
 	if not animate or not is_inside_tree():
@@ -91,7 +107,14 @@ func _bars(r: Rect2, step: float, gem: Color) -> void:
 			draw_rect(Rect2(r.position.x, y, r.size.x, 4), Door.OUT)
 			draw_rect(Rect2(r.position.x + 1, y + 1, r.size.x - 2, 2), Door.IRON)
 	var gy: float = r.end.y - full * 0.5
-	if gy > r.position.y + 6.0:
+	if gy > r.position.y + 6.0 and locked:
+		# Candado chico en vez de gema.
+		var k := Vector2(r.get_center().x, gy).floor()
+		draw_rect(Rect2(k + Vector2(-2, -7), Vector2(5, 4)), Door.OUT)
+		draw_rect(Rect2(k + Vector2(-4, -4), Vector2(9, 8)), Door.OUT)
+		draw_rect(Rect2(k + Vector2(-3, -3), Vector2(7, 6)), Door.IRON_LIGHT)
+		draw_rect(Rect2(k + Vector2(0, -1), Vector2(1, 3)), Door.OUT)
+	elif gy > r.position.y + 6.0:
 		var c := Vector2(r.get_center().x, gy).floor()
 		draw_rect(Rect2(c - Vector2(7, 6), Vector2(14, 12)), Door.OUT)
 		draw_rect(Rect2(c - Vector2(6, 5), Vector2(12, 10)), Door.IRON)

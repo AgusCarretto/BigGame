@@ -22,6 +22,8 @@ signal compass_chime(room_id: String)
 signal spawn_requested(letter: String, pos: Vector2)
 ## Una explosión (barril): Main sacude la cámara y lastima al jugador si está cerca.
 signal exploded(pos: Vector2)
+## La fuente del descanso: Main cura toda la vida.
+signal fountain_used
 
 const SLIDE: float = 0.3
 const PUZZLES_PATH: String = "res://data/puzzles.json"
@@ -78,6 +80,7 @@ func _ready() -> void:
 	for r: Dictionary in plan.rooms:
 		_build_things(r)
 		_build_puzzle(r)
+		_build_fountain(r)
 
 
 # --- Lo mismo que Room ---
@@ -193,6 +196,37 @@ func _build_things(r: Dictionary) -> void:
 		_make_chest(r["id"], i, false)
 
 
+## Fuente del descanso ($): cura una vez por entrada al piso (el piso se arma de nuevo cada vez que se entra).
+func _build_fountain(r: Dictionary) -> void:
+	for t: Vector2i in FloorPlan.letters(r, "$"):
+		var f := DungeonBits.Fountain.new()
+		f.name = "Fountain_" + str(r["id"])
+		f.position = Vector2(t * FloorPlan.TILE) + Vector2(16, 30)
+		f.used.connect(func(ff: DungeonBits.Fountain) -> void:
+			ff.spend()
+			sound.emit("potion", 0.9)
+			message.emit(tr("DUNGEON_FOUNTAIN"))
+			fountain_used.emit())
+		add_child(f)
+
+
+## Emboscada (por ejemplo, al prender la segunda antorcha): humo en los lugares 2 y salen los enemigos.
+func _ambush(room_id: String, letters: Array) -> void:
+	var p: RoomPuzzle = puzzles[room_id]
+	var pts: Array = p.wave_points.get("2", [])
+	if pts.is_empty():
+		pts = [room_rect(room_id).get_center()]
+	var warn: float = float(values.get("oleadas", {}).get("humo", 1.2))
+	for k: int in letters.size():
+		DungeonFx.smoke(self, pts[k % pts.size()], warn)
+	sound.emit("portal", 0.6)
+	await get_tree().create_timer(warn, false).timeout
+	if not is_inside_tree():
+		return
+	for k: int in letters.size():
+		spawn_requested.emit(str(letters[k]), pts[k % pts.size()])
+
+
 func _build_puzzle(r: Dictionary) -> void:
 	var p := RoomPuzzle.new()
 	p.room = r
@@ -209,6 +243,16 @@ func _build_puzzle(r: Dictionary) -> void:
 	p.message.connect(func(text: String) -> void: message.emit(text))
 	p.solved.connect(_on_solved)
 	p.explode_at.connect(func(_b: ExplosiveBarrel, pos: Vector2) -> void: explode(pos))
+	p.ambush.connect(func(letters: Array) -> void: _ambush(str(r["id"]), letters))
+	p.unlock_requested.connect(func(g: InnerGate, i: int) -> void:
+		if DungeonState.use_key(floor_id):
+			g.set_open(true)
+			DungeonState.set_open(floor_id, "reja:%s:%d" % [r["id"], i])
+			sound.emit("door", 1.0)
+			keys_changed.emit()
+		else:
+			message.emit(tr("DUNGEON_NEED_KEY"))
+			sound.emit("talk", 0.8))
 	p.apply_initial()
 
 
@@ -483,7 +527,7 @@ func set_color(color: String, open: bool, save: bool, room_id: String) -> void:
 	if p:
 		for i: int in p.gates.size():
 			var g: InnerGate = p.gates[i]
-			if g.color_id != color:
+			if g.color_id != color or g.locked:
 				continue
 			var key: String = "reja:%s:%d" % [room_id, i]
 			if not open and DungeonState.is_open(floor_id, key):

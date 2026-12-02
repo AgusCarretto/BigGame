@@ -1,0 +1,41 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 221,
+			"sin": [
+				"barril",
+				"barriles",
+				"caja_a",
+				"cajita"
+			]
+		},
+		{
+			"semilla": 222,
+			"sin": [
+				"barril",
+				"barriles",
+				"caja_a",
+				"cajita"
+			]
+		}
+	]
+}

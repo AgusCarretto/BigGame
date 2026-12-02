@@ -1,0 +1,34 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"entrada"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 201
+		},
+		{
+			"semilla": 202
+		}
+	]
+}

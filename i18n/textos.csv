@@ -82,6 +82,7 @@ STAT_VIDA,Health %d (%s),Vida %d (%s)
 STAT_FUERZA,Strength %d (%s),Fuerza %d (%s)
 STAT_VELOCIDAD,Speed %d (%s),Velocidad %d (%s)
 BOSS_NAME,The Skeleton King,El Rey Esqueleto
+CAPTAIN_NAME,The Skeleton Captain,El Capitán Esqueleto
 GOT_ITEM,You got: %s! Wear it from the Bag,¡Conseguiste: %s! Ponétela desde la Bolsa
 GOT_POTIONS,The chest had 2 potions,El cofre tenía 2 pociones
 MS_BOSS,Defeat the Skeleton King,Vencé al Rey Esqueleto
@@ -428,6 +429,9 @@ DUNGEON_WAVE,More are coming!,¡Vienen más!
 DUNGEON_SOLVED,Solved!,¡Resuelto!
 DUNGEON_WALL_BROKEN,The cracked wall broke!,¡Se rompió la pared agrietada!
 DUNGEON_FALSE_WALL,It was a false wall!,¡Era un muro falso!
+DUNGEON_RESET,The room starts over.,La sala vuelve a empezar.
+DUNGEON_FOUNTAIN,The water heals you completely.,El agua te cura por completo.
+DUNGEON_FLOOR1,The Galleries,Las Galerías
 MENU_DUNGEON_TEST,Test dungeon,Mazmorra de prueba
 MENU_OPEN_DOORS,Open doors here,Abrir puertas acá
 MENU_DOORS_OPENED,Doors opened: %d,Puertas abiertas: %d

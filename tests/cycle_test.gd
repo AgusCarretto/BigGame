@@ -19,7 +19,10 @@ func _initialize() -> void:
 
 	_section("bajar")
 	await _use(main.room.get_node("DungeonEntrance"))
-	_check_eq(main.room_id, "piso1", "la entrada lleva al piso 1")
+	_check_eq(main.room_id, "zona1_piso1", "la entrada lleva al piso 1 (el de salas)")
+	# El recorrido del piso de salas lo prueba floor1_test; acá se sigue por los pisos de una sala.
+	main.go_to("piso1")
+	await _real(0.6)
 	var counts: Array[int] = []
 	for f in range(1, 6):
 		_check_eq(main.room_id, "piso%d" % f, "piso %d" % f)
@@ -157,7 +160,7 @@ func _initialize() -> void:
 	_check(main.choice.option_texts()[1].contains("5"), "el último portal es el del piso 5")
 	main.choice.press(0)
 	await _real(0.3)
-	_check_eq(main.room_id, "piso1", "vuelve a bajar")
+	_check_eq(main.room_id, "zona1_piso1", "vuelve a bajar")
 	_check(not paused, "al bajar sigue el juego")
 	Progress.run_gold = 30
 	var saved: int = Progress.banked

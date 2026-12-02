@@ -134,3 +134,42 @@ Para después (M3 en adelante):
 
 - El segundo esqueleto que aparece al prender la segunda antorcha (sala 5 del piso 1) y la palanca de reinicio (sala 9).
 - Pisos 1 a 5 de verdad con estas piezas. Las salas de prueba quedan en el piso de prueba.
+
+## Hito M3: el piso 1, Las Galerías (v0.10.0, 2026-12-02)
+
+Qué hay (mazmorra-zona1.md §11):
+
+- **El piso:** `data/rooms/zona1/piso1.json`, lugar `zona1_piso1`.
+  - Las doce salas del mapa del diseño, con sus puertas, llaves y puzzles, más dos nichos detrás de paredes agrietadas: el de la sala 6, con la llave de sobra, y el de la 9, que queda para las bombas.
+  - Las plantillas (`g1_*`) las genera `tools/mapas/plantillas_piso1.js`, con las marcas puestas a mano sala por sala.
+- **Entrada:** la boca de la mazmorra baja al piso 1 nuevo.
+  - `Main._descend(n)` usa `zona1_pisoN` si existe; si no, el piso viejo de una sala. Así los pisos 2 a 5 siguen siendo los de antes hasta su hito.
+  - El piso 1 viejo (`piso1`) queda para los tests que lo usan como sala de pelea.
+- **Escalera de subida** (letra `^`, en la entrada): vuelve a pie a la boca de la mazmorra y guarda el oro de la bajada (`Main._walk_home`). Por ahora usa el dibujo de la escalera de bajada.
+- **Descanso:** la fuente (`$`, la de la plaza, de LPC Revised) cura toda la vida una vez por entrada al piso. La escalera (X) baja al piso 2 viejo.
+- **Capitán Esqueleto** (`CaptainSkeleton`, letra W, "capitan" en `data/enemies.json`): deriva del Rey Esqueleto, 1,4 veces más grande, con aura roja y una luz roja.
+  - El escudo frena los golpes de frente: en 110°, 15% del daño y sin retroceso.
+  - Usa el tajo y la embestida (aviso de 0,8 s), pero no el golpe al piso.
+  - Si la embestida choca contra una columna o una pared, queda aturdido 2 s (con estrellitas) y recibe el doble de daño.
+  - A media vida llama a dos esqueletos, con humo de aviso.
+  - Su barra aparece al entrar a su sala, con su nombre.
+  - **Falta el dibujo del escudo:** los escudos del generador hay que filtrarlos por licencia (assets-faltantes.md).
+- **Piezas nuevas de puzzle:**
+  - reja chica con cerrojo (`rejas: [{gema, cerrojo: true}]`), que se abre con una llave chica: el cofre extra de la encrucijada;
+  - `placas_fijas`: una vez todas apretadas, lo que abren queda abierto hasta reiniciar la sala (sala 9: hay que bajarse de la placa para ir a buscar el fuego);
+  - emboscada al prender N antorchas (`emboscada`), que sale en los lugares `2` con humo;
+  - palanca de reinicio (`modo: reinicio`, con una flecha circular).
+- **El pozo de la sala 2** es una saliente con un cofre que no se alcanza (promesa del gancho). Su contenido (`bolsa_bombas`) todavía no hace nada.
+- **Los cofres de oro** del piso suman al oro de la bajada, como las monedas.
+- **cycle_test:** la entrada ahora lleva al piso 1 nuevo; el resto del ciclo sigue por los pisos de una sala. El recorrido del piso nuevo lo prueba `floor1_test`.
+- **Test y capturas:**
+  - `tests/floor1_test.gd`: 33 comprobaciones.
+  - Capturas en `docs/capturas-mazmorra/m3/` (`tools/capturas_piso1.gd`).
+
+Para después:
+
+- El escudo del Capitán.
+- La sala del eco: quedarse quieto 20 s cambia la música a caja de música, y salen burbujas.
+- La antorcha con la llama inclinada (pista del muro falso de la sala 7), el cartel de controles y los dibujos de la entrada, la fuente seca de la encrucijada y el altar de bendiciones del descanso.
+- La pieza de equipo del botín del élite.
+- Los pisos 2 a 5 de salas.

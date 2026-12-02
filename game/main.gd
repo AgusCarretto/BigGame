@@ -20,7 +20,7 @@ const ENEMY_SCENES: Dictionary = {
 	"B": preload("res://game/enemies/slime.tscn"),
 	"D": preload("res://game/enemies/dummy.tscn"),
 }
-const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss"}
+const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan"}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
@@ -67,6 +67,8 @@ var _door_back: String = ""
 var _traveling: bool = false
 ## Al volver de la mazmorra (portal o pergamino), aparecer en la plaza y no en la salida de casa.
 var _arrive_at_plaza: bool = false
+## Volviendo a pie por la escalera de subida: aparece en la boca de la mazmorra.
+var _arrive_at_mouth: bool = false
 ## Vida que se conserva al entrar y salir de las casas (la cama es la que cura).
 var _carry_hp: int = 0
 
@@ -491,9 +493,16 @@ func _build() -> void:
 			_refresh_hud()
 			_save())
 		df.gold_found.connect(_on_coin)
-		df.room_entered.connect(func(_id: String) -> void: _save())
+		df.room_entered.connect(func(id: String) -> void:
+			_save()
+			for en: Variant in df.enemies_in(id):
+				if en is CaptainSkeleton and not is_instance_valid(boss_bar):
+					_boss_setup(en))
 		df.spawn_requested.connect(func(letter: String, pos: Vector2) -> void: _spawn(letter, pos))
 		df.exploded.connect(_on_explosion)
+		df.fountain_used.connect(func() -> void:
+			player.get_health().set_hp(player.get_health().max_hp)
+			fx.heal_number(player, player.get_health().max_hp))
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]
@@ -523,6 +532,12 @@ func _build() -> void:
 		player.global_position = (room as Village).plaza_spawn()
 		player.get_visual().facing = CharacterVisual.DOWN
 	_arrive_at_plaza = false
+	if room is Village and _arrive_at_mouth:
+		var mouth: Node2D = room.get_node_or_null("DungeonEntrance")
+		if mouth:
+			player.global_position = mouth.global_position + Vector2(0, 36)
+			player.get_visual().facing = CharacterVisual.DOWN
+	_arrive_at_mouth = false
 	player.reset_physics_interpolation()
 	if _carry_hp > 0 and Progress.floor_number == 0:
 		player.get_health().set_hp(_carry_hp)
@@ -596,14 +611,32 @@ func _on_explosion(pos: Vector2) -> void:
 
 
 func _spawn(letter: String, pos: Vector2) -> Enemy:
-	var e: Enemy = SkeletonBoss.new() if letter == "J" else ENEMY_SCENES[letter].instantiate()
+	var e: Enemy
+	match letter:
+		"J":
+			e = SkeletonBoss.new()
+		"W":
+			e = CaptainSkeleton.new()
+		_:
+			e = ENEMY_SCENES[letter].instantiate()
 	room.add_child(e)
 	e.global_position = pos
 	e.reset_physics_interpolation()
 	if room is DungeonFloor:
 		(room as DungeonFloor).register_enemy(e)
-	if e is SkeletonBoss:
+	# El élite muestra su barra recién al entrar a su sala (room_entered).
+	if e is SkeletonBoss and not e is CaptainSkeleton:
 		_boss_setup(e)
+	if e is CaptainSkeleton:
+		# A media vida llama a dos esqueletos: humo de aviso y salen.
+		(e as CaptainSkeleton).summon.connect(func(points: Array) -> void:
+			for p: Vector2 in points:
+				DungeonFx.smoke(room, p, 0.8)
+			_sfx("portal", 0.6)
+			await get_tree().create_timer(0.8, false).timeout
+			if is_instance_valid(e) and e.is_inside_tree():
+				for p: Vector2 in points:
+					_spawn("E", p))
 	if not e is Dummy:
 		_alive_enemies += 1
 		e.defeated.connect(_on_enemy_defeated.bind(letter, pos, room, e))
@@ -668,6 +701,9 @@ func _build_exits() -> void:
 	var marks: Dictionary = room.exits()
 	if marks.has("O"):
 		exits.append(_make_exit(RoomExit.Kind.PORTAL, marks["O"], _return_home))
+	if marks.has("^"):
+		# Escalera de subida (entrada de los pisos nuevos): se vuelve a pie a la boca de la mazmorra.
+		exits.append(_make_exit(RoomExit.Kind.STAIRS, marks["^"], _walk_home))
 	if marks.has("X") and Progress.floor_number < floors():
 		exits.append(_make_exit(RoomExit.Kind.STAIRS, marks["X"], func() -> void: _descend(Progress.floor_number + 1)))
 
@@ -691,7 +727,22 @@ func _open_exits() -> void:
 func _descend(to_floor: int) -> void:
 	_sfx("stairs")
 	run_hp = player.get_health().hp if Progress.floor_number > 0 else 0
-	go_to("piso%d" % to_floor)
+	# Los pisos de salas (zona1_pisoN) reemplazan a los de una sala a medida que se hacen.
+	var new_id: String = "zona1_piso%d" % to_floor
+	go_to(new_id if _rooms.any(func(r: Dictionary) -> bool: return r["id"] == new_id) else "piso%d" % to_floor)
+	_save()
+
+
+## Volver a pie por la escalera de subida: se guarda el oro de la bajada y se aparece en la boca de la mazmorra.
+func _walk_home() -> void:
+	var got: int = Progress.bank_run()
+	run_hp = 0
+	_sfx("stairs")
+	Clock.after_dungeon(maxi(1, Progress.floor_number))
+	_arrive_at_mouth = true
+	go_to("aldea")
+	if got > 0:
+		toast.show_text(tr("BANKED") % got, HUD_GOLD)
 	_save()
 
 

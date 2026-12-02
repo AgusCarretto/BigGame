@@ -208,6 +208,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Golpes a objetos: grupo `golpeables` (`hit_point_for`, `sword_hit`). Espada en llamas: `Player.ignite()` y `SwordFlame`.
   - Valores en `data/puzzles.json`. Salas de prueba debajo de la entrada del piso de prueba (`tools/mapas/plantillas_prueba.js`).
   - `tests/puzzles_test.gd`; capturas con `tools/capturas_puzzles.gd` (`docs/capturas-mazmorra/m2/`).
+- **Mazmorra, hito M3 (v0.10.0, piso 1 Las Galerías):** `data/rooms/zona1/piso1.json` (lugar `zona1_piso1`), con plantillas `g1_*` de `tools/mapas/plantillas_piso1.js`.
+  - La boca de la mazmorra baja ahí: `Main._descend(n)` usa `zona1_pisoN` si existe; si no, el piso viejo de una sala.
+  - Escalera de subida `^` (vuelta a pie a la boca, `Main._walk_home`) y fuente del descanso `$`.
+  - Capitán Esqueleto (`CaptainSkeleton`, letra W): escudo de frente, embestida que lo aturde contra columnas y refuerzos a media vida.
+  - `tests/floor1_test.gd`; capturas con `tools/capturas_piso1.gd` (`docs/capturas-mazmorra/m3/`).
 
 ## Pendiente de decidir
 

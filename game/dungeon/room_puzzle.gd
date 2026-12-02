@@ -19,8 +19,12 @@ signal solved(room_id: String)
 signal sound(id: String, pitch: float)
 signal message(text: String)
 signal explode_at(barrel: ExplosiveBarrel, pos: Vector2)
+## Emboscada al prender N antorchas ("emboscada": {antorchas, enemigos}).
+signal ambush(letters: Array)
+## Una reja con cerrojo pide una llave chica.
+signal unlock_requested(gate: InnerGate, index: int)
 
-const LETTERS: String = "QKHNZRFAYGVU23L"
+const LETTERS: String = "QKHNZRFAYGVU23L$^W"
 const TILE: int = 32
 const DIRS: Dictionary = {"N": Vector2i(0, -1), "S": Vector2i(0, 1), "W": Vector2i(-1, 0), "E": Vector2i(1, 0)}
 
@@ -45,6 +49,8 @@ var _rect: Rect2i
 var _text: PackedStringArray
 var _plates_all: bool = false
 var _order_next: int = 0
+var _plates_latched: bool = false
+var _ambushed: bool = false
 
 
 ## Celdas locales con letras de puzzle: la decoración no va encima.
@@ -163,7 +169,10 @@ func _build_gates(cfg: Dictionary) -> void:
 		var g := InnerGate.new()
 		var i: int = gates.size()
 		g.name = "Gate_%s_%d" % [id(), i]
-		g.color_id = str(colors[i]) if i < colors.size() else "azul"
+		var c: Variant = colors[i] if i < colors.size() else "azul"
+		g.color_id = str(c.get("gema", "azul")) if c is Dictionary else str(c)
+		g.locked = c is Dictionary and bool(c.get("cerrojo", false))
+		g.unlock.connect(func(gate: InnerGate) -> void: unlock_requested.emit(gate, gates.find(gate)))
 		g.tiles = run.size()
 		g.vertical = vertical
 		g.set_meta("cells", run)
@@ -216,6 +225,11 @@ func apply_initial() -> void:
 
 func _on_lever(lever: DungeonBits.Lever) -> void:
 	match lever.mode:
+		"reinicio":
+			if not is_solved():
+				on_enter()
+				message.emit(tr("DUNGEON_RESET"))
+			return
 		"fija":
 			DungeonState.set_open(floor_id, lever_key(lever.index))
 			color_changed.emit(lever.color_id, true, true)
@@ -323,7 +337,13 @@ func _update_plates() -> void:
 	if all != _plates_all:
 		_plates_all = all
 		if _pcfg.has("placas_abren"):
-			color_changed.emit(str(_pcfg["placas_abren"]), all, false)
+			# Con placas_fijas, una vez todas apretadas queda abierto hasta reiniciar la sala.
+			if bool(_pcfg.get("placas_fijas", false)):
+				if all and not _plates_latched:
+					_plates_latched = true
+					color_changed.emit(str(_pcfg["placas_abren"]), true, false)
+			else:
+				color_changed.emit(str(_pcfg["placas_abren"]), all, false)
 		_check()
 
 
@@ -369,6 +389,10 @@ func _on_torch(t: FirePiece, on: bool) -> void:
 			return
 	if _pcfg.has("apagan"):
 		t.burn_left = float(_pcfg["apagan"])
+	var amb: Dictionary = _pcfg.get("emboscada", {})
+	if not amb.is_empty() and not _ambushed and torches.filter(func(o: FirePiece) -> bool: return o.lit).size() >= int(amb.get("antorchas", 2)):
+		_ambushed = true
+		ambush.emit(amb.get("enemigos", ["E"]))
 	_check()
 
 
@@ -382,7 +406,7 @@ func _on_moved() -> void:
 func _check() -> void:
 	if is_solved() or not has_conditions():
 		return
-	if not plates.is_empty() and not _plates_all:
+	if not plates.is_empty() and not (_plates_all or _plates_latched):
 		return
 	for t: FirePiece in torches:
 		if not t.lit:
@@ -404,6 +428,12 @@ func on_enter() -> void:
 		if not solved_now or b.gone:
 			b.reset()
 	if not solved_now:
+		_ambushed = false
+		if _plates_latched:
+			_plates_latched = false
+			_plates_all = false
+			if _pcfg.has("placas_abren"):
+				color_changed.emit(str(_pcfg["placas_abren"]), false, false)
 		_order_next = 0
 		for t: FirePiece in torches:
 			t.burn_left = 0.0

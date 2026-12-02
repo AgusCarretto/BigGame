@@ -43,6 +43,8 @@ func _ready() -> void:
 
 func bind(b: SkeletonBoss) -> void:
 	boss = b
+	if b is CaptainSkeleton and _name:
+		_name.text = tr("CAPTAIN_NAME")
 	boss.defeated.connect(func() -> void: _gone = true)
 
 

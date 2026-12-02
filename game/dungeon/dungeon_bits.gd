@@ -107,6 +107,11 @@ class Lever extends Node2D:
 				if is_pulled:
 					return
 				_switch(true)
+			"reinicio":
+				if is_pulled:
+					return
+				_switch(true)
+				get_tree().create_timer(0.6, false).timeout.connect(func() -> void: sync(false))
 			"tiempo":
 				time_left = seconds
 				if not is_pulled:
@@ -165,6 +170,10 @@ class Lever extends Node2D:
 			for i: int in 8:
 				var x: float = -10.0 + i * 2.6
 				draw_rect(Rect2(floorf(x), -4, 1, 2), Color(1.0, 0.85, 0.4) if i < on and is_pulled else stone.darkened(0.35))
+		if mode == "reinicio":
+			# Flecha circular grabada en la base: vuelve a empezar la sala.
+			draw_arc(Vector2(-6, -5), 3.0, 0.3, TAU - 0.6, 10, Color(1.0, 0.85, 0.4), 1.0)
+			draw_rect(Rect2(-4, -9, 2, 2), Color(1.0, 0.85, 0.4))
 		# Palo: de la izquierda a la derecha al tirarla.
 		var tip := Vector2(lerpf(-10.0, 10.0, _p), -28.0)
 		var base := Vector2(0, -7)
@@ -178,3 +187,75 @@ class Lever extends Node2D:
 			# La mitad de abajo de la gema, del otro color: se ve que alterna.
 			var other: Color = Door.GEMS.get(str(alt[0] if is_pulled else alt[1]), Door.GEMS["rojo"])
 			draw_rect(Rect2((tip + Vector2(-3, 1)).floor(), Vector2(6, 2)), other.darkened(0.15))
+
+
+## Fuente del descanso (mazmorra-zona1.md, §9): cura toda la vida una vez por entrada al piso. Es la fuente de la plaza
+## (LPC Revised, OGA-BY), con un brillo celeste mientras se puede usar. Se usa con el botón de acción ("Tocar").
+class Fountain extends StaticBody2D:
+	signal used(f: Fountain)
+
+	var spent: bool = false
+	var _tex: Texture2D
+	var _region: Rect2
+	var _pie: int = 0
+	var _use: Interactable
+	var _light: PointLight2D
+	var _t: float = 0.0
+
+	func _ready() -> void:
+		collision_layer = Room.WALL_LAYER
+		collision_mask = 0
+		var shape := CollisionShape2D.new()
+		var r := RectangleShape2D.new()
+		r.size = Vector2(52, 22)
+		shape.shape = r
+		shape.position = Vector2(0, -11)
+		add_child(shape)
+		var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Room.TILES_PATH))
+		var entry: Dictionary = atlas["fuente"]
+		_tex = load(entry["png"])
+		var p: Array = entry["piezas"]["fuente"]
+		_region = Rect2(p[0], p[1], p[2], p[3])
+		_pie = int(entry.get("pie", {}).get("fuente", 0))
+		var sh := GroundShadow.new()
+		sh.size = Vector2(60, 14)
+		sh.alpha = 0.35
+		sh.moves = false
+		add_child(sh)
+		_light = PointLight2D.new()
+		_light.texture = FirePiece._glow()
+		_light.color = Color(0.55, 0.85, 1.0)
+		_light.texture_scale = 2.2
+		_light.position = Vector2(0, -36)
+		_light.enabled = not spent
+		add_child(_light)
+		_use = Interactable.new()
+		_use.verb = Interactable.Verb.TOUCH
+		_use.reach = 46.0
+		_use.position = Vector2(0, 14)
+		_use.bubble_offset = Vector2(0, -70)
+		_use.enabled = not spent
+		_use.used.connect(func() -> void: used.emit(self))
+		add_child(_use)
+
+	func spend() -> void:
+		spent = true
+		_use.enabled = false
+		_light.enabled = false
+		queue_redraw()
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if not spent:
+			_light.energy = 0.7 + 0.15 * sin(_t * 2.5)
+			queue_redraw()
+
+	func _draw() -> void:
+		var pos := Vector2(-_region.size.x / 2.0, -_region.size.y + _pie)
+		draw_texture_rect_region(_tex, Rect2(pos, _region.size), _region, Color(1, 1, 1) if not spent else Color(0.8, 0.8, 0.85))
+		if not spent:
+			# Brillos que suben del agua.
+			for i: int in 5:
+				var y: float = fmod(_t * 12.0 + i * 9.0, 36.0)
+				var x: float = sin(_t * 1.7 + i * 1.9) * 12.0
+				draw_rect(Rect2(Vector2(x, -40.0 - y).floor(), Vector2(1, 1)), Color(0.8, 0.95, 1.0, 1.0 - y / 36.0))

@@ -1,0 +1,39 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"descanso"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"S"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 321,
+			"sin": [
+				"huesos",
+				"calaveras",
+				"colgado"
+			]
+		},
+		{
+			"semilla": 322,
+			"sin": [
+				"huesos",
+				"calaveras",
+				"colgado"
+			]
+		}
+	]
+}
