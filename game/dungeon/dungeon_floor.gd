@@ -17,6 +17,8 @@ signal sound(id: String, pitch: float)
 signal keys_changed
 ## Oro de un cofre (Main lo suma como las monedas).
 signal gold_found(amount: int)
+## Lo que trae un cofre común además del oro: {"pocion": bool, "pergamino": bool, "material": id o ""} (va a la bolsa).
+signal loot_found(loot: Dictionary)
 signal compass_chime(room_id: String)
 ## Una oleada nueva: Main pone el enemigo (con la letra del plano) y lo anota con register_enemy.
 signal spawn_requested(letter: String, pos: Vector2)
@@ -264,7 +266,7 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 	var chest := Chest.new()
 	chest.name = "Chest_%s_%d" % [room_id, i]
 	chest.drop = dropping
-	chest.is_open = DungeonState.chest_opened(floor_id, cid)
+	chest.is_open = chest_open(room_id, i)
 	chest.shiny = c["contenido"] == "llave_grande"
 	match str(c["contenido"]):
 		"llave":
@@ -605,9 +607,25 @@ func _on_door_struck(door: Door) -> void:
 	message.emit(tr("DUNGEON_FALSE_WALL"))
 
 
+## Los cofres comunes ("comun": true) se sortean en cada incursión: abiertos solo en esta. Los demás (llaves, llave
+## grande, los del élite y los de historia) quedan abiertos para siempre.
+func chest_open(room_id: String, i: int) -> bool:
+	var c: Dictionary = plan.room(room_id)["cfg"]["cofres"][i]
+	var cid: String = "%s:%d" % [room_id, i]
+	if bool(c.get("comun", false)):
+		return Incursion.chest_taken(floor_id, cid)
+	return DungeonState.chest_opened(floor_id, cid)
+
+
 func _on_chest(cid: String, c: Dictionary) -> void:
-	DungeonState.open_chest(floor_id, cid)
 	sound.emit("levelup", 1.0)
+	if bool(c.get("comun", false)):
+		Incursion.take_chest(floor_id, cid)
+		var loot: Dictionary = Incursion.chest_loot(floor_id, cid, int(c.get("cantidad", 10)), int(plan.data.get("piso", 1)))
+		gold_found.emit(int(loot["oro"]))
+		loot_found.emit(loot)
+		return
+	DungeonState.open_chest(floor_id, cid)
 	match str(c["contenido"]):
 		"llave":
 			DungeonState.add_key(floor_id)
@@ -619,6 +637,27 @@ func _on_chest(cid: String, c: Dictionary) -> void:
 			keys_changed.emit()
 		"oro":
 			gold_found.emit(int(c.get("cantidad", 10)))
+
+
+## Tabla de sorteo de enemigos del piso ("sorteo" en su JSON) para un lugar. La sala del élite no sortea.
+func enemy_table(pos: Vector2) -> Dictionary:
+	var r: Dictionary = plan.room_at(pos)
+	if r.is_empty() or (r.get("etiquetas", []) as Array).has("elite"):
+		return {}
+	return plan.data.get("sorteo", {})
+
+
+## Si la sala de ese lugar ya se limpió alguna vez (sus enemigos vencidos en esta incursión no vuelven; en una sala
+## que nunca se limpió vuelven todos, así sus oleadas y su cofre siguen funcionando).
+func cleared_at(pos: Vector2) -> bool:
+	var r: Dictionary = plan.room_at(pos)
+	return not r.is_empty() and DungeonState.is_cleared(floor_id, str(r["id"]))
+
+
+## El élite vencido no vuelve nunca (su sala quedó limpia para siempre).
+func elite_beaten(pos: Vector2) -> bool:
+	var r: Dictionary = plan.room_at(pos)
+	return not r.is_empty() and (r.get("etiquetas", []) as Array).has("elite") and DungeonState.is_cleared(floor_id, str(r["id"]))
 
 
 ## Disparador de prueba (menú): abre todas las puertas cerradas de la sala actual, de cualquier tipo.
@@ -676,7 +715,7 @@ func map_info() -> Dictionary:
 		for i: int in mini(list.size(), spots.size()):
 			var cid: String = "%s:%d" % [r["id"], i]
 			var at: Vector2 = (Vector2(spots[i]) + Vector2(0.5, 0.5)) / Vector2(FloorPlan.CELL)
-			var opened: bool = DungeonState.chest_opened(floor_id, cid)
+			var opened: bool = chest_open(str(r["id"]), i)
 			if opened:
 				out_chests.append({"celda": at, "contenido": list[i]["contenido"]})
 			elif DungeonState.has_compass():

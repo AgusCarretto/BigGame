@@ -26,6 +26,10 @@ const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
 ## Lo que trae el cofre del jefe la primera vez.
 const BOSS_PRIZE: String = "espada_osea"
+const SCROLL_TEX: Texture2D = preload("res://assets/propio/pergamino.png")
+## Dónde van, desde el lugar de llegada frente a la fuente, el cofre de guardado y el portal del pergamino.
+const PLAZA_CHEST: Vector2 = Vector2(-54, -50)
+const PLAZA_PORTAL: Vector2 = Vector2(60, -42)
 ## Si no hay personaje guardado, abrir la creación al empezar. Apagado en los tests headless (como el guardado
 ## de Save); los tests de la creación lo prenden.
 static var ask_for_hero: bool = DisplayServer.get_name() != "headless"
@@ -71,6 +75,19 @@ var _arrive_at_plaza: bool = false
 var _arrive_at_mouth: bool = false
 ## Vida que se conserva al entrar y salir de las casas (la cama es la que cura).
 var _carry_hp: int = 0
+## Llegar a un piso junto a una de sus salidas ("X": la escalera de bajada, al subir desde el piso de abajo).
+var _arrive_at_exit: String = ""
+## Llegar por el portal del pergamino: dónde estaba el jugador cuando lo abrió.
+var _arrive_at: Vector2 = Vector2.INF
+## Al despertar en tu casa después de morir: lo que se perdió (para la escena con Doña Inés).
+var _woke_after_death: Dictionary = {}
+## Retomar una incursión al abrir el juego: la vida que tenía.
+var _resume_hp: int = 0
+var death: DeathPanel
+var storage: StoragePanel
+## El portal del pergamino en la plaza (o el que se está abriendo en la mazmorra).
+var return_portal: ReturnPortal
+var _channeling: bool = false
 
 @onready var hud: Hud = $Hud
 @onready var controls: TouchControls = $TouchControls
@@ -152,10 +169,38 @@ func _ready() -> void:
 	creation.name = "CreationPanel"
 	add_child(creation)
 	creation.done.connect(_on_hero_created)
-	go_to("casa" if awakening else "aldea")
+	death = DeathPanel.new()
+	death.name = "DeathPanel"
+	add_child(death)
+	death.revive_confirmed.connect(_revive)
+	death.back_chosen.connect(_die_home)
+	storage = StoragePanel.new()
+	storage.name = "StoragePanel"
+	add_child(storage)
+	storage.changed.connect(func() -> void:
+		player.potions = Progress.potions
+		_sfx("coin", 0.9)
+		_refresh_hud()
+		_save())
+	inventory.scroll_requested.connect(use_scroll)
+	var start: String = start_place()
+	if start == Incursion.place():
+		_resume_hp = Incursion.saved_hp()
+	go_to(start)
 	if ask_for_hero:
 		# Al final del cuadro, después de armar la aldea (restart también va al final del cuadro y despausa).
 		_ask_hero.call_deferred()
+
+
+## Dónde arranca el juego. Si se cerró en medio de una incursión, se retoma en la entrada de ese piso, con la misma
+## incursión, la bolsa y la vida que tenía (docs/decisiones-m4.md). Si no, en la aldea (o en tu casa al despertar en
+## una partida nueva). Una incursión sin lugar y sin portal abierto quedó colgada: se da por terminada sin perder nada.
+func start_place() -> String:
+	if not awakening and Incursion.active() and Incursion.place() != "" and _has_place(Incursion.place()):
+		return Incursion.place()
+	if Incursion.active() and Progress.portal.is_empty():
+		Incursion.finish_safe()
+	return "casa" if awakening else "aldea"
 
 
 func _ask_hero() -> void:
@@ -413,6 +458,9 @@ func go_to(id: String) -> void:
 			Progress.floor_number = int(r.get("piso", 0))
 	if Progress.floor_number > 0:
 		Progress.reach(Progress.floor_number)
+		Incursion.set_place(id)
+	elif Incursion.active():
+		Incursion.set_place("")
 	Progress.blessing_on_floor(Progress.floor_number)
 	# Al final del cuadro: muchas veces se llega acá desde una zona que el jugador pisó (detección de física),
 	# y en ese momento no se puede borrar la sala.
@@ -435,6 +483,11 @@ func restart() -> void:
 	if smith:
 		smith.close()
 		elder.close()
+	if death:
+		death.close()
+		storage.close()
+	_channeling = false
+	return_portal = null
 	get_tree().paused = false
 	for n: Node in [room, fx, camera, hitboxes]:
 		if n:
@@ -459,6 +512,7 @@ func _build() -> void:
 		inside.talk_requested.connect(talk)
 		inside.secret_used.connect(_on_secret_used)
 		inside.exit_requested.connect(func() -> void: travel("aldea"))
+		inside.storage_requested.connect(open_storage)
 	elif _room_cfg.get("tipo", "") == "aldea":
 		var v := Village.new()
 		v.layout_path = _room_cfg["plano"]
@@ -493,6 +547,7 @@ func _build() -> void:
 			_refresh_hud()
 			_save())
 		df.gold_found.connect(_on_coin)
+		df.loot_found.connect(_on_loot)
 		df.room_entered.connect(func(id: String) -> void:
 			_save()
 			for en: Variant in df.enemies_in(id):
@@ -538,12 +593,27 @@ func _build() -> void:
 			player.global_position = mouth.global_position + Vector2(0, 36)
 			player.get_visual().facing = CharacterVisual.DOWN
 	_arrive_at_mouth = false
+	if _arrive_at_exit != "" and room.exits().has(_arrive_at_exit):
+		player.global_position = (room.exits()[_arrive_at_exit] as Vector2) + Vector2(0, 36)
+		player.get_visual().facing = CharacterVisual.DOWN
+	_arrive_at_exit = ""
+	if _arrive_at != Vector2.INF:
+		player.global_position = _arrive_at
+		player.get_visual().facing = CharacterVisual.DOWN
+	if room is Interior and not _woke_after_death.is_empty():
+		var bed: Node2D = room.get_node_or_null("Bed")
+		if bed:
+			player.global_position = bed.global_position + Vector2(0, 30)
+		player.get_visual().facing = CharacterVisual.DOWN
 	player.reset_physics_interpolation()
 	if _carry_hp > 0 and Progress.floor_number == 0:
 		player.get_health().set_hp(_carry_hp)
 	_carry_hp = 0
 	if run_hp > 0 and Progress.floor_number > 0:
 		player.get_health().set_hp(run_hp)
+	if _resume_hp > 0 and Progress.floor_number > 0:
+		player.get_health().set_hp(_resume_hp)
+	_resume_hp = 0
 	camera = GameCamera.new()
 	camera.name = "GameCamera"
 	add_child(camera)
@@ -571,13 +641,31 @@ func _build() -> void:
 	var spawns: Dictionary = room.spawns()
 	for letter: String in spawns:
 		for pos: Vector2 in spawns[letter]:
-			_spawn(letter, pos)
+			_plan_spawn(letter, pos)
 	if Progress.floor_number > 0 or room is DungeonFloor:
 		_build_exits()
 	if room is DungeonFloor:
 		# En los pisos de salas, el portal del descanso está abierto desde el principio.
 		for ex: RoomExit in exits:
 			ex.open()
+	elif Progress.floor_number > 0 and _alive_enemies <= 0:
+		# Un piso de una sala que ya limpiaste en esta incursión (subiste o volviste por el portal): salidas abiertas.
+		for ex: RoomExit in exits:
+			ex.open()
+	if room is Village:
+		_village_things(room as Village)
+	if _arrive_at != Vector2.INF:
+		# Llegaste por el portal: se cierra detrás tuyo.
+		var p := ReturnPortal.new()
+		p.make_usable()
+		p.position = _arrive_at
+		room.add_child(p)
+		p.close()
+		_sfx("portal_open", 0.8)
+	_arrive_at = Vector2.INF
+	if not _woke_after_death.is_empty():
+		_wake_after_death.call_deferred(_woke_after_death)
+		_woke_after_death = {}
 
 
 func _connect_player() -> void:
@@ -702,8 +790,10 @@ func _build_exits() -> void:
 	if marks.has("O"):
 		exits.append(_make_exit(RoomExit.Kind.PORTAL, marks["O"], _return_home))
 	if marks.has("^"):
-		# Escalera de subida (entrada de los pisos nuevos): se vuelve a pie a la boca de la mazmorra.
-		exits.append(_make_exit(RoomExit.Kind.STAIRS, marks["^"], _walk_home))
+		# Escalera de subida: al piso de arriba (a su escalera de bajada) o, desde el piso 1, a la boca de la mazmorra.
+		var up: RoomExit = _make_exit(RoomExit.Kind.STAIRS_UP, marks["^"], _go_up)
+		up.open()
+		exits.append(up)
 	if marks.has("X") and Progress.floor_number < floors():
 		exits.append(_make_exit(RoomExit.Kind.STAIRS, marks["X"], func() -> void: _descend(Progress.floor_number + 1)))
 
@@ -727,15 +817,42 @@ func _open_exits() -> void:
 func _descend(to_floor: int) -> void:
 	_sfx("stairs")
 	run_hp = player.get_health().hp if Progress.floor_number > 0 else 0
-	# Los pisos de salas (zona1_pisoN) reemplazan a los de una sala a medida que se hacen.
-	var new_id: String = "zona1_piso%d" % to_floor
-	go_to(new_id if _rooms.any(func(r: Dictionary) -> bool: return r["id"] == new_id) else "piso%d" % to_floor)
+	go_to(floor_place(to_floor))
 	_save()
 
 
-## Volver a pie por la escalera de subida: se guarda el oro de la bajada y se aparece en la boca de la mazmorra.
+## El lugar de un piso: los pisos de salas (zona1_pisoN) reemplazan a los de una sala a medida que se hacen.
+func floor_place(n: int) -> String:
+	var new_id: String = "zona1_piso%d" % n
+	return new_id if _has_place(new_id) else "piso%d" % n
+
+
+func _has_place(id: String) -> bool:
+	return _rooms.any(func(r: Dictionary) -> bool: return r["id"] == id)
+
+
+## Bajada nueva desde la boca de la mazmorra: otra incursión (enemigos y cofres comunes se sortean de nuevo).
+func _new_incursion(to_floor: int) -> void:
+	Incursion.start()
+	_descend(to_floor)
+
+
+## Escalera de subida: desde el piso 1, a la boca de la mazmorra (la incursión termina sin perder nada); desde los
+## otros, al piso de arriba, junto a su escalera de bajada (misma incursión: lo limpio sigue limpio).
+func _go_up() -> void:
+	if Progress.floor_number <= 1:
+		_walk_home()
+		return
+	_sfx("stairs", 1.15)
+	run_hp = player.get_health().hp
+	_arrive_at_exit = "X"
+	go_to(floor_place(Progress.floor_number - 1))
+	_save()
+
+
+## Volver a pie por la escalera de subida: se guarda todo lo de la bajada y se aparece en la boca de la mazmorra.
 func _walk_home() -> void:
-	var got: int = Progress.bank_run()
+	var got: int = Incursion.finish_safe()
 	run_hp = 0
 	_sfx("stairs")
 	Clock.after_dungeon(maxi(1, Progress.floor_number))
@@ -746,9 +863,10 @@ func _walk_home() -> void:
 	_save()
 
 
+## El portal de salida de un piso (el del jefe, o el de los pisos viejos de una sala): se guarda todo y la incursión
+## termina.
 func _return_home() -> void:
-	var got: int = Progress.bank_run()
-	Progress.portal_floor = maxi(Progress.portal_floor, Progress.floor_number)
+	var got: int = Incursion.finish_safe()
 	run_hp = 0
 	_sfx("portal")
 	Clock.after_dungeon(maxi(1, Progress.floor_number))
@@ -761,16 +879,22 @@ func _return_home() -> void:
 
 # --- Aldea ---
 
-## La entrada: si ya se volvió por un portal, deja elegir entre el piso 1 y el siguiente al último portal.
+## La boca de la mazmorra: se baja al comienzo de cualquier zona alcanzada (con una sola y sin portal abierto, directo).
+## Si hay un portal del pergamino abierto, avisa que bajar por acá lo cierra y empieza una bajada nueva.
 func _on_entrance() -> void:
-	var from: int = Progress.portal_start(floors())
-	if from == 0:
-		_descend(1)
+	var zones: Array = Zones.unlocked()
+	var portal_open: bool = not Progress.portal.is_empty()
+	if zones.size() <= 1 and not portal_open:
+		_new_incursion(Zones.start_floor(1))
 		return
-	choice.open(tr("DESCEND_TITLE"), [tr("DESCEND_TEXT")], [
-		{"text": tr("DESCEND_FLOOR1"), "action": func() -> void: _descend(1)},
-		{"text": tr("DESCEND_PORTAL") % from, "action": func() -> void: _descend(from)},
-	])
+	var lines: Array = [tr("DESCEND_TEXT")]
+	if portal_open:
+		lines.append(tr("DESCEND_PORTAL_WARNING"))
+	var opts: Array = []
+	for z: Dictionary in zones:
+		var start: int = int(z["piso_inicio"])
+		opts.append({"text": tr("DESCEND_ZONE") % [tr(str(z["nombre"])), start], "action": _new_incursion.bind(start)})
+	choice.open(tr("DESCEND_TITLE"), lines, opts)
 
 
 ## Dormir en la cama: fundido a negro, vida llena y se guarda.
@@ -813,6 +937,8 @@ func _open_smith() -> void:
 
 func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D, who: Node2D = null) -> void:
 	var at: Vector2 = who.global_position if is_instance_valid(who) else pos
+	if is_instance_valid(who) and who.has_meta(&"incursion_key") and Progress.floor_number > 0 and in_room == room:
+		Incursion.mark_dead(_incursion_floor(), str(who.get_meta(&"incursion_key")))
 	_sfx("bones")
 	if bool(_room_cfg.get("reaparecen", false)):
 		await get_tree().create_timer(float(_room_cfg.get("reaparecer_en", 3.0)), false).timeout
@@ -823,6 +949,11 @@ func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D, who: Node
 	_drop_gold(letter, at)
 	if letter == "J":
 		_drop_chest(at)
+		var zone: int = Zones.on_boss_defeated(Progress.floor_number)
+		if zone > 0:
+			toast.show_text(tr("ZONE_UNLOCKED") % tr(str(Zones.get_zone(zone)["nombre"])), HUD_GOLD)
+	if Progress.floor_number > 0 and Incursion.active() and randf() < float(Progress.econ()["pergamino_enemigo"]):
+		_drop_scroll(at)
 	if ENEMY_IDS.has(letter) and Progress.floor_number > 0:
 		Progress.add_kill(ENEMY_IDS[letter])
 		gain_xp(Progress.xp_for(ENEMY_IDS[letter], Progress.floor_number))
@@ -869,26 +1000,87 @@ func _on_coin(value: int) -> void:
 	_sfx("coin")
 
 
+## Morir: cámara lenta y, en la mazmorra, la pantalla de muerte (revivir pagando o volver a la aldea). En la sala de
+## pruebas, el cartel de siempre con Reintentar.
 func _on_player_died() -> void:
 	if _ended:
 		return
 	_ended = true
-	var subtitle: String = ""
-	var button: String = ""
-	if Progress.floor_number > 0:
-		var lost: Dictionary = Progress.die()
-		subtitle = tr("LOST_GOLD") % [lost["run"] + lost["bank"], lost["bank"]]
-		button = tr("BACK_TO_VILLAGE")
-		run_hp = 0
-		_refresh_hud()
-		_save()
+	if _channeling:
+		_cancel_scroll()
+	var in_dungeon: bool = Progress.floor_number > 0
 	fx.set_base_time_scale(DEATH_SLOWMO)
+	if in_dungeon:
+		death.prepare()
+		_sfx("hurt", 0.5)
 	await get_tree().create_timer(DEATH_PANEL_DELAY, true, false, true).timeout
 	if not is_instance_valid(panel) or player == null or player.state != Player.State.DEAD:
 		return
 	fx.set_base_time_scale(1.0)
-	panel.show_death(subtitle, button)
+	if in_dungeon:
+		# El momento queda congelado detrás del velo mientras se elige.
+		get_tree().paused = true
+		death.open(death_info())
+	else:
+		panel.show_death("", "")
 	death_shown.emit()
+
+
+## Lo que muestra la pantalla de muerte.
+func death_info() -> Dictionary:
+	var carried: int = Progress.total_gold()
+	return {
+		"costo": Incursion.revive_cost(Progress.floor_number),
+		"puede": Incursion.can_revive(Progress.floor_number),
+		"encima": carried,
+		"perdida": floori(carried * float(Progress.econ()["perdida_oro"])),
+		"bolsa": Incursion.bag_size(),
+		"vida": float(Progress.econ()["revivir"]["vida"]),
+	}
+
+
+## Revivir pagando: en la misma sala, con parte de la vida y unos segundos de invulnerabilidad, con la columna de luz.
+func _revive() -> void:
+	if not Incursion.revive(Progress.floor_number):
+		return
+	var c: Dictionary = Progress.econ()["revivir"]
+	death.close()
+	get_tree().paused = false
+	fx.set_base_time_scale(1.0)
+	_ended = false
+	player.revive(maxi(1, roundi(player.get_health().max_hp * float(c["vida"]))), float(c["invulnerable"]))
+	player.add_child(LevelUpFx.new())
+	camera.shake(2.0, 0.25)
+	_sfx("levelup", 0.8)
+	toast.show_text(tr("REVIVED"), HUD_GOLD)
+	_refresh_hud()
+	_save()
+
+
+## Volver a la aldea después de morir: se pierde la bolsa y una parte del oro; despertás en tu casa.
+func _die_home() -> void:
+	var lost: Dictionary = Incursion.lose()
+	run_hp = 0
+	death.close()
+	_save()
+	await toast.darken(0.6)
+	Clock.after_dungeon(maxi(1, Progress.floor_number))
+	_woke_after_death = lost
+	go_to("casa")
+
+
+## La escena al despertar en tu casa: Doña Inés te reta (historia.md: "te reta cuando volvés herido") y cuenta que
+## Julián te trajo; después, lo que se perdió.
+func _wake_after_death(lost: Dictionary) -> void:
+	await get_tree().create_timer(0.6).timeout
+	var tail: String = "DEATH_INES_%d" % (1 + Progress.day % 3)
+	var n: int = int(lost.get("materiales", 0)) + int(lost.get("objetos", 0)) + int(lost.get("pociones", 0)) + int(lost.get("pergaminos", 0))
+	var summary: String = tr("DEATH_LOST") % [int(lost.get("oro", 0)), n]
+	_sfx("talk")
+	dialog.open(tr("NPC_NEIGHBOR"), "vecina", tr("DEATH_INES_0"), [{"text": tr("WAKE_NEXT"), "action": func() -> void:
+		_sfx("talk")
+		dialog.open(tr("NPC_NEIGHBOR"), "vecina", tr(tail), [{"text": tr("DEATH_INES_OK"), "action": func() -> void:
+			toast.show_text(summary, Color(1.0, 0.7, 0.6))}])}])
 
 
 func _on_retry() -> void:
@@ -896,6 +1088,201 @@ func _on_retry() -> void:
 		go_to("aldea")
 	else:
 		restart()
+
+
+# --- Incursión: enemigos, botín, bolsa ---
+
+## Dónde guarda la incursión lo de este piso (el id del piso de salas o el lugar del piso de una sala).
+func _incursion_floor() -> String:
+	return (room as DungeonFloor).floor_id if room is DungeonFloor else room_id
+
+
+## Un enemigo del plano. En una incursión: si ya lo venciste (y su sala ya se limpió alguna vez) no vuelve, y la tabla
+## de sorteo del piso elige cuál sale en ese lugar. El élite vencido no vuelve nunca.
+func _plan_spawn(letter: String, pos: Vector2) -> void:
+	var key: String = Incursion.enemy_key(pos)
+	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
+	if df and letter == "W" and df.elite_beaten(pos):
+		return
+	if Progress.floor_number > 0 and Incursion.active():
+		if Incursion.is_dead(_incursion_floor(), key) and (df == null or df.cleared_at(pos)):
+			return
+		if df:
+			letter = Incursion.pick(_incursion_floor(), key, letter, df.enemy_table(pos))
+	var e: Enemy = _spawn(letter, pos)
+	e.set_meta(&"incursion_key", key)
+
+
+## Lo que trae un cofre común además del oro: va a la bolsa.
+func _on_loot(loot: Dictionary) -> void:
+	var got: Array[String] = []
+	if bool(loot.get("pocion", false)) and Progress.potions < int(Progress.econ()["pociones_max"]):
+		Progress.potions += 1
+		player.potions = Progress.potions
+		Incursion.add_to_bag("pocion")
+		got.append(tr("ITEM_POTION"))
+	if bool(loot.get("pergamino", false)) and Progress.scrolls < int(Progress.econ()["pergamino"]["max"]):
+		Progress.scrolls += 1
+		Incursion.add_to_bag("pergamino")
+		got.append(tr("ITEM_SCROLL"))
+	var mat: String = str(loot.get("material", ""))
+	if mat != "":
+		Progress.add_run_mat(mat)
+		got.append(tr(str(Progress.prog()["materiales"][mat]["nombre"])).capitalize())
+	if not got.is_empty():
+		toast.show_text("+ " + ", ".join(got), HUD_GOLD)
+	_refresh_hud()
+
+
+## Un pergamino que salta como las monedas (botín raro de los enemigos).
+func _drop_scroll(pos: Vector2) -> void:
+	var c := Coin.new()
+	c.icon = SCROLL_TEX
+	c.player = player
+	room.add_child(c)
+	c.global_position = pos
+	c.launch(Vector2.from_angle(randf() * TAU))
+	c.collected.connect(func(_v: int) -> void:
+		if Progress.scrolls < int(Progress.econ()["pergamino"]["max"]):
+			Progress.scrolls += 1
+			Incursion.add_to_bag("pergamino")
+			toast.show_text("+ " + tr("ITEM_SCROLL"), HUD_GOLD)
+		_sfx("coin", 0.7))
+
+
+# --- Cofre de guardado ---
+
+func open_storage() -> void:
+	_sfx("shop")
+	storage.open()
+
+
+# --- Pergamino de regreso ---
+
+## Por qué no se puede usar el pergamino acá ("" si se puede).
+func scroll_block_reason() -> String:
+	if Progress.scrolls <= 0:
+		return tr("SCROLL_NONE")
+	if Progress.floor_number <= 0 or not Incursion.active() or not is_instance_valid(player):
+		return tr("SCROLL_ONLY_DUNGEON")
+	if _boss_fight():
+		return tr("SCROLL_BOSS")
+	if player.state != Player.State.FREE:
+		return tr("SCROLL_BUSY")
+	return ""
+
+
+## Pelea con un jefe o un élite en la sala actual.
+func _boss_fight() -> bool:
+	for e: Node in get_tree().get_nodes_in_group(&"enemies"):
+		if e is SkeletonBoss and is_instance_valid(e) and not (e as Enemy).get_health().is_dead():
+			if not room is DungeonFloor or (room as DungeonFloor).enemies_in((room as DungeonFloor).current).has(e):
+				return true
+	return false
+
+
+## Leer el pergamino: el jugador se queda quieto y el anillo de runas se dibuja en el piso. Un golpe lo corta (no se
+## gasta); si termina, se abre el portal y te lleva a la aldea.
+func use_scroll() -> void:
+	inventory.close()
+	var why: String = scroll_block_reason()
+	if why != "":
+		toast.show_text(why, Color(1.0, 0.7, 0.6))
+		_sfx("talk", 0.8)
+		return
+	_channeling = true
+	player.start_channel()
+	var p := ReturnPortal.new()
+	p.name = "ReturnPortal"
+	p.channel(float(Progress.econ()["pergamino"]["canalizar"]))
+	# Un pelo detrás del jugador: en el orden por profundidad, el jugador queda delante de la grieta.
+	p.position = player.global_position + Vector2(0, -2)
+	room.add_child(p)
+	return_portal = p
+	_sfx("portal", 1.3)
+	var broken: Array = [false]
+	var on_break: Callable = func() -> void: broken[0] = true
+	player.channel_broken.connect(on_break, CONNECT_ONE_SHOT)
+	await get_tree().create_timer(float(Progress.econ()["pergamino"]["canalizar"]), false).timeout
+	if not _channeling or not is_instance_valid(p) or not is_instance_valid(player):
+		return
+	if broken[0] or player.state != Player.State.CHANNEL:
+		_cancel_scroll()
+		toast.show_text(tr("SCROLL_BROKEN"), Color(1.0, 0.7, 0.6))
+		return
+	if player.channel_broken.is_connected(on_break):
+		player.channel_broken.disconnect(on_break)
+	_channeling = false
+	Progress.scrolls -= 1
+	var bag: Dictionary = Incursion.bag()
+	if int(bag.get("pergamino", 0)) > Progress.scrolls:
+		bag["pergamino"] = Progress.scrolls
+	_sfx("portal_open")
+	camera.shake(1.5, 0.3)
+	await p.open()
+	if not is_instance_valid(player):
+		return
+	# El jugador entra a la luz.
+	var vis: CharacterVisual = player.get_visual()
+	var t := create_tween().set_parallel(true)
+	t.tween_property(vis, "modulate", Color(2.0, 2.4, 2.6, 0.0), 0.35)
+	t.tween_property(vis, "scale", Vector2(0.6, 1.3), 0.35)
+	await t.finished
+	_through_portal(p.position + Vector2(0, 2))
+
+
+func _cancel_scroll() -> void:
+	_channeling = false
+	player.stop_channel()
+	if is_instance_valid(return_portal):
+		return_portal.fizzle()
+	return_portal = null
+
+
+## Cruzar el portal del pergamino a la aldea: lo que llevás queda a salvo, el portal queda abierto en la plaza y la
+## incursión sigue (se continúa desde ese mismo lugar al volver a cruzarlo).
+func _through_portal(at: Vector2) -> void:
+	Progress.portal = {"lugar": room_id, "pos": [at.x, at.y], "vida": player.get_health().hp}
+	var got: int = Incursion.bank_bag()
+	run_hp = 0
+	Clock.after_dungeon(maxi(1, Progress.floor_number))
+	_arrive_at_plaza = true
+	await toast.darken(0.25)
+	go_to("aldea")
+	if got > 0:
+		toast.show_text(tr("BANKED") % got, HUD_GOLD)
+	_save()
+
+
+## Volver a cruzar el portal desde la plaza: al mismo lugar de la mazmorra, en la misma incursión. Se cierra.
+func _enter_return_portal() -> void:
+	if Progress.portal.is_empty():
+		return
+	var pos: Array = Progress.portal.get("pos", [0, 0])
+	_arrive_at = Vector2(float(pos[0]), float(pos[1]))
+	run_hp = maxi(int(Progress.portal.get("vida", 0)), player.get_health().hp)
+	var place: String = str(Progress.portal["lugar"])
+	Progress.portal = {}
+	_sfx("portal_open", 0.9)
+	await toast.darken(0.25)
+	go_to(place)
+	_save()
+
+
+## En la plaza: el cofre de guardado junto a la fuente y, si hay uno abierto, el portal del pergamino.
+func _village_things(v: Village) -> void:
+	var chest := StorageChest.new()
+	chest.position = v.plaza_spawn() + PLAZA_CHEST
+	v.add_child(chest)
+	chest.used.connect(open_storage)
+	if not Progress.portal.is_empty():
+		var p := ReturnPortal.new()
+		p.name = "ReturnPortal"
+		p.make_usable()
+		p.position = v.plaza_spawn() + PLAZA_PORTAL
+		v.add_child(p)
+		p.used.connect(_enter_return_portal)
+		return_portal = p
 
 
 ## Suma experiencia y festeja si sube de nivel.
@@ -932,6 +1319,8 @@ func _refresh_hud() -> void:
 
 
 func _save() -> void:
+	if Progress.floor_number > 0 and Incursion.active() and is_instance_valid(player) and not player.get_health().is_dead():
+		Incursion.set_place(room_id, player.get_health().hp)
 	var save: Node = get_node_or_null("/root/Save")
 	if save:
 		save.call("save_now")

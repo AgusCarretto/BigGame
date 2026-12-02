@@ -17,7 +17,6 @@ VILLAGE,Village,Aldea
 TRAINING,Training room,Sala de pruebas
 FLOOR_N,Floor %d,Piso %d
 BACK_TO_VILLAGE,Back to the village,Volver a la aldea
-LOST_GOLD,"You lost %d gold (%d from your savings)","Perdiste %d de oro (%d de lo guardado)"
 RESTED,Rested: full health,Descansaste: vida completa
 BANKED,+%d gold saved,+%d de oro guardado
 WAY_OPEN,The way is open,Se abrió el camino
@@ -35,9 +34,7 @@ SIGN_HOME,Home: rest,Casa: descansar
 SIGN_SHOP,Potions,Pociones
 SIGN_DUNGEON,Dungeon,Mazmorra
 DESCEND_TITLE,Go down,Bajar
-DESCEND_TEXT,Where do you want to start?,¿Desde dónde querés empezar?
-DESCEND_FLOOR1,Floor 1,Piso 1
-DESCEND_PORTAL,Floor %d (last portal),Piso %d (último portal)
+DESCEND_TEXT,Which zone do you want to go down to?,¿A qué zona querés bajar?
 SIGN_ELDER,Old Elías,Don Elías
 ELDER_TITLE,Old Elías's errands,Los encargos de Don Elías
 ELDER_TEXT,"I buy whatever you bring up from below, and I pay well for deeds.","Te compro lo que traigas de abajo, y pago bien las hazañas."
@@ -435,3 +432,45 @@ DUNGEON_FLOOR1,The Galleries,Las Galerías
 MENU_DUNGEON_TEST,Test dungeon,Mazmorra de prueba
 MENU_OPEN_DOORS,Open doors here,Abrir puertas acá
 MENU_DOORS_OPENED,Doors opened: %d,Puertas abiertas: %d
+VERB_UP,Go up,Subir
+DEATH_SUB,You can still get up.,Todavía podés levantarte.
+DEATH_REVIVE_TITLE,Get up here,Levantarte acá
+DEATH_REVIVE_TEXT,You stand up in this room with %d%% of your health.,Te levantás en esta sala con el %d%% de la vida.
+DEATH_YOU_HAVE,(you have %d),(llevás %d)
+DEATH_REVIVE,Revive,Revivir
+DEATH_MISSING,You need %d more,Te faltan %d
+DEATH_BACK_TITLE,Back to the village,Volver a la aldea
+DEATH_BACK_LOSE,You lose the bag (%d things) and %d gold.,Perdés la bolsa (%d cosas) y %d de oro.
+DEATH_BACK_SAFE,Your gear and your chest are safe.,Tu equipo y tu cofre quedan a salvo.
+DEATH_CONFIRM,Pay %d gold to get up here?,¿Pagar %d de oro para levantarte acá?
+DEATH_LEFT,You will have %d left.,Te van a quedar %d.
+REVIVED,Back on your feet!,¡De pie otra vez!
+DEATH_INES_0,You finally open your eyes! Julián found you unconscious at the mouth of the dungeon and brought you home in his cart.,¡Por fin abrís los ojos! Julián te encontró sin sentido en la boca de la mazmorra y te trajo en la carretilla.
+DEATH_INES_1,"You left your bag down there, and a good handful of coins. What matters is that you came back.","Te dejaste la bolsa allá abajo, y unas cuantas monedas. Lo que importa es que volviste."
+DEATH_INES_2,"Look at those bruises. Tomorrow I will make you broth. Today you rest, and no arguing.","Mirá esos moretones. Mañana te hago caldo. Hoy descansás, y sin discutir."
+DEATH_INES_3,"Your mother would have scolded you too. Next time, come back before it gets ugly.","Tu mamá también te habría retado. La próxima, volvé antes de que se ponga feo."
+DEATH_INES_OK,"Sorry, Doña Inés","Perdón, Doña Inés"
+DEATH_LOST,You lost %d gold and %d things from the bag,Perdiste %d de oro y %d cosas de la bolsa
+ITEM_SCROLL,Return scroll,Pergamino de regreso
+SCROLL_SHORT,Opens a portal back to the village.,Abre un portal de vuelta a la aldea.
+SCROLL_DESC,Opens a portal to the village square. It stays open: going through it again takes you back to the same spot of the same descent. A hit interrupts the reading.,Abre un portal a la plaza de la aldea. Queda abierto: al cruzarlo de nuevo volvés al mismo lugar de la misma bajada. Un golpe corta la lectura.
+SCROLL_USE,Use,Usar
+SCROLL_NONE,You have no return scrolls,No tenés pergaminos de regreso
+SCROLL_ONLY_DUNGEON,The scroll only works in the dungeon,El pergamino solo sirve en la mazmorra
+SCROLL_BOSS,Not in the middle of this fight!,¡No en medio de esta pelea!
+SCROLL_BUSY,Stand still to read it,Quedate quieto para leerlo
+SCROLL_BROKEN,The hit broke the reading,El golpe cortó la lectura
+SHOP_ASK_SCROLL,Buy a return scroll for %d gold?,¿Comprar un pergamino de regreso por %d de oro?
+BAG_AT_RISK,From the bag: you lose it if you fall.,De la bolsa: se pierde si caés.
+STORAGE_TITLE,Storage chest,Cofre de guardado
+STORAGE_CARRIED,You carry,Llevás encima
+STORAGE_CHEST,In the chest,En el cofre
+STORAGE_PUT,Store %d,Guardar %d
+STORAGE_TAKE,Take %d,Sacar %d
+STORAGE_PUT_ALL,Store all,Guardar todo
+STORAGE_TAKE_ALL,Take all,Sacar todo
+STORAGE_HINT,Tap something to move it to the other side. What is in the chest is never lost.,Tocá algo para pasarlo al otro lado. Lo del cofre nunca se pierde.
+DESCEND_PORTAL_WARNING,Your scroll portal is open. Going down here closes it and starts a new descent.,"Tenés el portal del pergamino abierto. Si bajás por acá, se cierra y empieza una bajada nueva."
+DESCEND_ZONE,%s (floor %d),%s (piso %d)
+ZONE_1,The Caves,Las Cuevas
+ZONE_UNLOCKED,New zone reached: %s,Zona alcanzada: %s

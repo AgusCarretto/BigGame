@@ -2,7 +2,7 @@ extends "res://tests/test_base.gd"
 ## @lento
 ## Prueba de humo del ciclo completo, como lo jugaría alguien (acercarse y apretar el botón de acción): aldea → entrada → pisos 1 a 5 (limpiar, juntar el
 ## oro, bajar por la escalera; en el 5, el jefe y su cofre) → portal a la aldea (el oro queda) → comprar una poción → descansar → bajar y
-## morir (se pierde el oro de la bajada y una parte del guardado) → guardado.
+## morir (pantalla de muerte, volver: se pierde una parte del oro que llevás y despertás en tu casa) → guardado.
 
 var main: Main
 
@@ -155,25 +155,24 @@ func _initialize() -> void:
 
 	_section("morir")
 	await _use(main.room.get_node("DungeonEntrance"))
-	_check(main.choice.is_open(), "con un portal usado, la entrada pregunta desde dónde")
-	_check_eq(main.choice.option_texts().size(), 2, "piso 1 o el del último portal")
-	_check(main.choice.option_texts()[1].contains("5"), "el último portal es el del piso 5")
-	main.choice.press(0)
+	_check(not main.choice.is_open(), "con una sola zona alcanzada y sin portal, la entrada baja directo")
 	await _real(0.3)
 	_check_eq(main.room_id, "zona1_piso1", "vuelve a bajar")
 	_check(not paused, "al bajar sigue el juego")
 	Progress.run_gold = 30
-	var saved: int = Progress.banked
+	var carried: int = Progress.total_gold()
 	main.player.take_hit(999999, main.player.global_position + Vector2.LEFT)
 	await _real(1.8)
-	_check(main.panel_visible(), "cartel de muerte")
-	_check(main.panel.subtitle() != "", "dice cuánto oro se perdió")
-	_check_eq(Progress.run_gold, 0, "pierde el oro de la bajada")
-	_check_eq(Progress.banked, saved - floori(saved * float(Progress.econ()["perdida_guardado"])), "y una parte del guardado")
-	main.panel.retry_pressed.emit()
-	await _real(0.3)
-	_check_eq(main.room_id, "aldea", "vuelve a la aldea")
+	_check(main.death.is_open(), "pantalla de muerte")
+	_check(paused, "el momento queda congelado detrás")
+	main.death.press_back()
+	await _real(1.4)
+	_check_eq(Progress.banked, carried - floori(carried * float(Progress.econ()["perdida_oro"])), "pierde una parte del oro que llevaba encima")
+	_check_eq(Progress.run_gold, 0, "bajada en cero")
+	_check_eq(main.room_id, "casa", "despierta en su casa")
 	_check(main.player.get_health().is_full(), "con la vida llena")
+	await _real(1.0)
+	_check(main.dialog.is_open() and main.dialog.speaker() == TranslationServer.translate("NPC_NEIGHBOR"), "y Doña Inés lo reta")
 
 	_section("guardado")
 	var d: Dictionary = Progress.to_dict()

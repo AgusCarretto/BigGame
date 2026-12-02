@@ -44,7 +44,7 @@ func _initialize() -> void:
 	_check_eq(main.room_id, "zona1_piso1", "la entrada lleva al piso 1 nuevo")
 	df = main.room as DungeonFloor
 	_check(df != null and df.current == "entrada", "y arranca en la entrada")
-	_check(main.exits.any(func(x: RoomExit) -> bool: return x.kind == RoomExit.Kind.STAIRS and df.room_rect("entrada").has_point(x.global_position)), "con la escalera de subida")
+	_check(main.exits.any(func(x: RoomExit) -> bool: return x.kind == RoomExit.Kind.STAIRS_UP and df.room_rect("entrada").has_point(x.global_position)), "con la escalera de subida")
 	_check(main.exits.any(func(x: RoomExit) -> bool: return df.room_rect("descanso").has_point(x.global_position)), "y la de bajada en el descanso")
 	_check_eq(Progress.floor_number, 1, "cuenta como piso 1 (oro y experiencia)")
 

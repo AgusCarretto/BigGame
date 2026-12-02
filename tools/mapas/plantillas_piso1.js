@@ -40,7 +40,7 @@ const T = {
   // 1. Entrada: escalera de subida, dos braseros.
   g1_entrada: {
     tam: [1, 1], etiquetas: ['entrada'], puertas: [[0, 0, 'N'], [0, 0, 'W'], [0, 0, 'E']],
-    marcas: [['S', 10, 8], ['^', 3, 4], ['F', 6, 4], ['F', 14, 4]],
+    marcas: [['S', 10, 8], ['^', 2, 3], ['F', 6, 4], ['F', 14, 4]],
     variantes: vars(201),
   },
   // 2. Las Babas: dos oleadas, columnas, y el pozo del noroeste con el cofre del gancho en la saliente.
