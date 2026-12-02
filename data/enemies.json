@@ -108,6 +108,10 @@
 		"enojo_rapidez": 1.15,
 		"aturdido": 2,
 		"escudo_arco": 110,
-		"escudo_dano": 0.15
+		"escudo_aguante": 8,
+		"guardia_tajo": 1,
+		"rotura_aturdido": 1.4,
+		"sin_escudo_rapidez": 1.2,
+		"sin_escudo_embestida": 0.06
 	}
 }

@@ -113,7 +113,7 @@ func _initialize() -> void:
 	captain.set("_aim", Vector2.DOWN)
 	captain.apply_hit(40, front, 0)
 	var blocked: int = hp - captain.get_health().hp
-	_check(blocked > 0 and blocked < 10, "de frente, el escudo frena el golpe (%d)" % blocked)
+	_check(blocked == 0 and captain.last_blocked, "de frente, el escudo frena el golpe (%d)" % blocked)
 	await _real(0.3)
 	hp = captain.get_health().hp
 	captain.apply_hit(40, captain.global_position + Vector2.UP * 20.0, 0)
