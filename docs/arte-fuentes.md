@@ -204,11 +204,16 @@ Rutas relativas a `assets_src/lpc/`. `repo:revised` quiere decir que se baja de 
 | `revised/Objects/Wall Items/Paintings, Still Life.png` | repo:revised | `953b5bc48a01b121bcab3eb79dee8637f06a2f324dd25531d8ceaa25c7787004` | — |
 | `revised/Objects/Wall Items/Mirrors.png` | repo:revised | `96083be6e683de8cc2a9fa5277010daf1af739603b26e6f477c43cb0336e7e12` | — |
 | `revised/Structure/Stairs/Wood Interior Stairs A.png` | repo:revised | `e770327488445c7257ebeeb55364e46ba5751e74f1a3917d377ed843cdfd30eb` | — |
+| `revised/Objects/Small Items/Fire, Camp.png` | repo:revised | `affd9567d0062c7791bc49553b1e64b7ac6eed2b77e71daae71843f331b1bea7` | — |
+| `explosion-7/explosion1_5.png` | https://opengameart.org/sites/default/files/explosion1_5.png | `b89c9e2b565147fa5ae1fdae955d2b6cab0bd1f2b91065150cfdac49ef2f0f52` | — |
+| `_descargas/sfx_breaking_and_falling.zip` | https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip | `e6ee04d91c5f4d30cfda1260d2c9d1faf96fda36319287215fbd07bcb1a80451` | `sfx-breaking/` |
 
 ### Páginas de origen
 
 - **Murciélago, "[LPC] Bat combined/extended" (Evert):** https://opengameart.org/content/lpc-bat-combinedextended, licencia **OGA-BY 3.0** (revisada a mano el 2026-11-29). Atribución pedida: *"[LPC] Bat extended" by bagzie and bluecarrot16* (Evert pide no acreditarlo a él). En el servidor se llama `bat_2.png`.
 - **Letra del juego, Pixel Operator (Jayvee Enaguas):** https://www.dafont.com/pixel-operator.font, licencia **CC0 1.0** (el `LICENSE.txt` del zip). Se usa `PixelOperatorHB.ttf`.
+- **Explosión, "Explosion 7" (BenHickling, 2018):** https://opengameart.org/content/explosion-7, licencia **CC0** (revisada a mano el 2026-12-02). Hoja de 10 × 5 cuadros de 100 px; en el servidor se llama `explosion1_5.png`.
+- **Sonidos, "75 CC0 breaking / falling / hit sfx":** https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx, licencia **CC0** (revisada a mano el 2026-12-02). Golpes, roturas y caídas de piedra, madera, metal y vidrio; se usan para los puzzles de la mazmorra.
 - **Packs que ya no se usan en el juego** (quedan solo como referencia; ver abajo):
   - `lpc-monsters.zip`: https://opengameart.org/content/lpc-monsters
   - `Atlas.zip`: https://opengameart.org/content/lpc-tile-atlas

@@ -4503,5 +4503,63 @@
 			"agua": 2,
 			"agua_b": 2
 		}
+	},
+	"losa": {
+		"png": "res://assets/lpc/tiles/losa.png",
+		"tamano": 32,
+		"piezas": {
+			"liviano": [
+				0,
+				0,
+				32,
+				26
+			],
+			"pesado": [
+				32,
+				0,
+				32,
+				26
+			]
+		},
+		"pie": {
+			"liviano": 1
+		}
+	},
+	"fogata": {
+		"png": "res://assets/lpc/tiles/fogata.png",
+		"tamano": 32,
+		"piezas": {
+			"apagada": [
+				0,
+				0,
+				32,
+				32
+			],
+			"f0": [
+				32,
+				0,
+				32,
+				32
+			],
+			"f1": [
+				64,
+				0,
+				32,
+				32
+			],
+			"f2": [
+				96,
+				0,
+				32,
+				32
+			],
+			"f3": [
+				128,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
 	}
 }

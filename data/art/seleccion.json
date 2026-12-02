@@ -4082,6 +4082,64 @@
 					42
 				]
 			}
+		},
+		{
+			"id": "losa",
+			"pieza": "lpcr_objects_furniture_stone_slab",
+			"archivo": "revised/Objects/Furniture/Stone Slab.png",
+			"tamano": 32,
+			"piezas": {
+				"liviano": [
+					32,
+					16,
+					32,
+					26
+				],
+				"pesado": [
+					32,
+					80,
+					32,
+					26
+				]
+			}
+		},
+		{
+			"id": "fogata",
+			"pieza": "lpcr_objects_small_items_fire_camp",
+			"archivo": "revised/Objects/Small Items/Fire, Camp.png",
+			"tamano": 32,
+			"piezas": {
+				"apagada": [
+					0,
+					0,
+					32,
+					32
+				],
+				"f0": [
+					0,
+					32,
+					32,
+					32
+				],
+				"f1": [
+					32,
+					32,
+					32,
+					32
+				],
+				"f2": [
+					64,
+					32,
+					32,
+					32
+				],
+				"f3": [
+					96,
+					32,
+					32,
+					32
+				]
+			}
 		}
 	],
 	"propios": [
@@ -4361,6 +4419,78 @@
 			"verificacion": "License.txt del pack (Kenney)",
 			"autores": "Kenney",
 			"fuentes": "https://kenney.nl/assets/impact-sounds"
+		},
+		{
+			"archivo": "assets/audio/bfh1_metal_hit_01.ogg",
+			"origen": "assets_src/lpc/sfx-breaking/bfh1_metal_hit_01.ogg",
+			"pieza": "sfx_breaking_click",
+			"licencia": "CC0",
+			"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+			"autores": "rubberduck",
+			"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+		},
+		{
+			"archivo": "assets/audio/bfh1_metal_hit_04.ogg",
+			"origen": "assets_src/lpc/sfx-breaking/bfh1_metal_hit_04.ogg",
+			"pieza": "sfx_breaking_lever",
+			"licencia": "CC0",
+			"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+			"autores": "rubberduck",
+			"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+		},
+		{
+			"archivo": "assets/audio/bfh1_rock_falling_06.ogg",
+			"origen": "assets_src/lpc/sfx-breaking/bfh1_rock_falling_06.ogg",
+			"pieza": "sfx_breaking_push",
+			"licencia": "CC0",
+			"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+			"autores": "rubberduck",
+			"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+		},
+		{
+			"archivo": "assets/audio/bfh1_wood_hit_02.ogg",
+			"origen": "assets_src/lpc/sfx-breaking/bfh1_wood_hit_02.ogg",
+			"pieza": "sfx_breaking_hollow",
+			"licencia": "CC0",
+			"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+			"autores": "rubberduck",
+			"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+		},
+		{
+			"archivo": "assets/audio/bfh1_rock_breaking_01.ogg",
+			"origen": "assets_src/lpc/sfx-breaking/bfh1_rock_breaking_01.ogg",
+			"pieza": "sfx_breaking_crumble",
+			"licencia": "CC0",
+			"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+			"autores": "rubberduck",
+			"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+		},
+		{
+			"archivo": "assets/audio/bfh1_rock_breaking_02.ogg",
+			"origen": "assets_src/lpc/sfx-breaking/bfh1_rock_breaking_02.ogg",
+			"pieza": "sfx_breaking_boom",
+			"licencia": "CC0",
+			"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+			"autores": "rubberduck",
+			"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+		},
+		{
+			"archivo": "assets/audio/bfh1_glass_hit_01.ogg",
+			"origen": "assets_src/lpc/sfx-breaking/bfh1_glass_hit_01.ogg",
+			"pieza": "sfx_breaking_crystal",
+			"licencia": "CC0",
+			"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+			"autores": "rubberduck",
+			"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+		},
+		{
+			"archivo": "assets/audio/bfh1_misc_05.ogg",
+			"origen": "assets_src/lpc/sfx-breaking/bfh1_misc_05.ogg",
+			"pieza": "sfx_breaking_ignite",
+			"licencia": "CC0",
+			"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+			"autores": "rubberduck",
+			"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
 		}
 	],
 	"hojas": [
@@ -4369,6 +4499,12 @@
 			"pieza": "bat_evert",
 			"archivo": "bat-evert/bat.png",
 			"cuadro": 32
+		},
+		{
+			"id": "explosion",
+			"pieza": "explosion_7",
+			"archivo": "explosion-7/explosion1_5.png",
+			"cuadro": 100
 		}
 	],
 	"provisorios": [

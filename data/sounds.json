@@ -143,6 +143,86 @@
 				1.9
 			],
 			"volume_db": -12
+		},
+		"click": {
+			"files": [
+				"res://assets/audio/bfh1_metal_hit_01.ogg"
+			],
+			"pitch": [
+				1.3,
+				1.45
+			],
+			"volume_db": -6
+		},
+		"lever": {
+			"files": [
+				"res://assets/audio/bfh1_metal_hit_04.ogg"
+			],
+			"pitch": [
+				0.9,
+				1
+			],
+			"volume_db": -4
+		},
+		"push": {
+			"files": [
+				"res://assets/audio/bfh1_rock_falling_06.ogg"
+			],
+			"pitch": [
+				0.9,
+				1.05
+			],
+			"volume_db": -6
+		},
+		"hollow": {
+			"files": [
+				"res://assets/audio/bfh1_wood_hit_02.ogg"
+			],
+			"pitch": [
+				0.55,
+				0.65
+			],
+			"volume_db": -2
+		},
+		"crumble": {
+			"files": [
+				"res://assets/audio/bfh1_rock_breaking_01.ogg"
+			],
+			"pitch": [
+				0.9,
+				1
+			],
+			"volume_db": -2
+		},
+		"boom": {
+			"files": [
+				"res://assets/audio/bfh1_rock_breaking_02.ogg"
+			],
+			"pitch": [
+				0.55,
+				0.62
+			],
+			"volume_db": 0
+		},
+		"crystal": {
+			"files": [
+				"res://assets/audio/bfh1_glass_hit_01.ogg"
+			],
+			"pitch": [
+				1,
+				1.15
+			],
+			"volume_db": -6
+		},
+		"ignite": {
+			"files": [
+				"res://assets/audio/bfh1_misc_05.ogg"
+			],
+			"pitch": [
+				0.9,
+				1.1
+			],
+			"volume_db": -6
 		}
 	},
 	"music": {

@@ -5,5 +5,12 @@
 		"columnas": 4,
 		"filas": 10,
 		"animaciones": {}
+	},
+	"explosion": {
+		"png": "res://assets/lpc/hojas/explosion.png",
+		"cuadro": 100,
+		"columnas": 10,
+		"filas": 5,
+		"animaciones": {}
 	}
 }

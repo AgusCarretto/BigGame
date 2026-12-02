@@ -60,7 +60,8 @@ for (const f of walkR(rev.DIR).filter(f => f.endsWith('.png')).sort()) {
   add(lpcrId(relp), 'escenario', 'revised/' + relp, c.licencia, c.verificacion, '', '', c.autores, c.fuentes);
 }
 function lpcrId(relp) { return 'lpcr_' + relp.replace(/\.png$/, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/_+$/, '').toLowerCase(); }
-add('bat_evert', 'enemigo: murciélago', 'bat-evert/bat.png', 'OGA-BY 3.0', 'página de OpenGameArt revisada a mano el 2026-11-29', '', '', 'bagzie; bluecarrot16 ("[LPC] Bat extended"; Evert pide no acreditarlo)', base + 'lpc-bat-combinedextended');
+add('explosion_7', 'efecto: explosión del barril', 'explosion-7/explosion1_5.png', 'CC0', 'página de OpenGameArt revisada a mano el 2026-12-02', '', '', 'BenHickling', base + 'explosion-7');
+add('bat_evert','enemigo: murciélago', 'bat-evert/bat.png', 'OGA-BY 3.0', 'página de OpenGameArt revisada a mano el 2026-11-29', '', '', 'bagzie; bluecarrot16 ("[LPC] Bat extended"; Evert pide no acreditarlo)', base + 'lpc-bat-combinedextended');
 
 // Packs comprados o encargados (docs/licencias/packs.json): una fila por pack, licencia COMERCIAL-VERIFICADA.
 const com = require('./comerciales.js');

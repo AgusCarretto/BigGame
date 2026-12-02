@@ -4,6 +4,38 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 ## CC0
 
+- **sfx_breaking_crystal**: rubberduck
+  - Fuente: https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  - Archivos: 1
+
+- **sfx_breaking_click**: rubberduck
+  - Fuente: https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  - Archivos: 1
+
+- **sfx_breaking_lever**: rubberduck
+  - Fuente: https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  - Archivos: 1
+
+- **sfx_breaking_ignite**: rubberduck
+  - Fuente: https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  - Archivos: 1
+
+- **sfx_breaking_crumble**: rubberduck
+  - Fuente: https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  - Archivos: 1
+
+- **sfx_breaking_boom**: rubberduck
+  - Fuente: https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  - Archivos: 1
+
+- **sfx_breaking_push**: rubberduck
+  - Fuente: https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  - Archivos: 1
+
+- **sfx_breaking_hollow**: rubberduck
+  - Fuente: https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  - Archivos: 1
+
 - **beards_winter**: bluecarrot16
   - Fuente: https://opengameart.org/content/lpc-santa
   - Archivos: 3
@@ -23,6 +55,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **shadow**: drjamgo@hotmail.com; JaidynReiman
   - Fuente: https://opengameart.org/content/shadow-for-lpc-sprite
   - Archivos: 9
+
+- **explosion_7**: BenHickling
+  - Fuente: https://opengameart.org/content/explosion-7
+  - Archivos: 1
 
 ## CC0 1.0
 
@@ -190,7 +226,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_objects_furniture_stone_slab**: BlueCarrot16
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Stone%20Slab.png https://opengameart.org/content/lpc-blacksmith
-  - Archivos: 1
+  - Archivos: 2
 
 - **lpcr_objects_furniture_countertop**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Countertop.png https://opengameart.org/content/lpc-modified-base-tiles
@@ -322,6 +358,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_objects_furniture_lighting_outdoors**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Lighting,%20Outdoors.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles
+  - Archivos: 1
+
+- **lpcr_objects_small_items_fire_camp**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Fire,%20Camp.png https://opengameart.org/content/lpc-dungeon-elements
   - Archivos: 1
 
 - **lpcr_objects_furniture_smithing_forge_a**: BlueCarrot16, Eliza Wyatt (DeathsDarling)

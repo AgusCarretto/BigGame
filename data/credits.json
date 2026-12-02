@@ -1,5 +1,69 @@
 [
 	{
+		"archivo": "assets/audio/bfh1_glass_hit_01.ogg",
+		"pieza": "sfx_breaking_crystal",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "rubberduck",
+		"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+	},
+	{
+		"archivo": "assets/audio/bfh1_metal_hit_01.ogg",
+		"pieza": "sfx_breaking_click",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "rubberduck",
+		"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+	},
+	{
+		"archivo": "assets/audio/bfh1_metal_hit_04.ogg",
+		"pieza": "sfx_breaking_lever",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "rubberduck",
+		"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+	},
+	{
+		"archivo": "assets/audio/bfh1_misc_05.ogg",
+		"pieza": "sfx_breaking_ignite",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "rubberduck",
+		"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+	},
+	{
+		"archivo": "assets/audio/bfh1_rock_breaking_01.ogg",
+		"pieza": "sfx_breaking_crumble",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "rubberduck",
+		"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+	},
+	{
+		"archivo": "assets/audio/bfh1_rock_breaking_02.ogg",
+		"pieza": "sfx_breaking_boom",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "rubberduck",
+		"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+	},
+	{
+		"archivo": "assets/audio/bfh1_rock_falling_06.ogg",
+		"pieza": "sfx_breaking_push",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "rubberduck",
+		"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+	},
+	{
+		"archivo": "assets/audio/bfh1_wood_hit_02.ogg",
+		"pieza": "sfx_breaking_hollow",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "rubberduck",
+		"fuentes": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+	},
+	{
 		"archivo": "assets/audio/bong_001.ogg",
 		"pieza": "kenney_interface",
 		"licencia": "CC0 1.0",
@@ -2000,6 +2064,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
 	},
 	{
+		"archivo": "assets/lpc/hojas/explosion.png",
+		"pieza": "explosion_7",
+		"licencia": "CC0",
+		"verificacion": "página de OpenGameArt revisada a mano el 2026-12-02",
+		"autores": "BenHickling",
+		"fuentes": "https://opengameart.org/content/explosion-7"
+	},
+	{
 		"archivo": "assets/lpc/hojas/murcielago.png",
 		"pieza": "bat_evert",
 		"licencia": "OGA-BY 3.0",
@@ -2368,6 +2440,14 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Lighting,%20Outdoors.png https://opengameart.org/content/lpc-modified-base-tiles https://opengameart.org/content/lpc-interior-castle-tiles"
 	},
 	{
+		"archivo": "assets/lpc/tiles/fogata.png",
+		"pieza": "lpcr_objects_small_items_fire_camp",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Fire, Camp\"), commit f07f7f5",
+		"autores": "Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Fire,%20Camp.png https://opengameart.org/content/lpc-dungeon-elements"
+	},
+	{
 		"archivo": "assets/lpc/tiles/fragua.png",
 		"pieza": "lpcr_objects_furniture_smithing_forge_a",
 		"licencia": "OGA-BY 3.0",
@@ -2486,6 +2566,14 @@
 		"verificacion": "Credits.txt de LPC Revised (entrada \"Skeletons\"), commit f07f7f5",
 		"autores": "Lanea Zimmerman (Sharm)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Small%20Items/Skeletons%20A.png https://opengameart.org/content/lpc-dungeon-elements"
+	},
+	{
+		"archivo": "assets/lpc/tiles/losa.png",
+		"pieza": "lpcr_objects_furniture_stone_slab",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "Credits.txt de LPC Revised (entrada \"Stone Slabs\"), commit f07f7f5",
+		"autores": "BlueCarrot16",
+		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Objects/Furniture/Stone%20Slab.png https://opengameart.org/content/lpc-blacksmith"
 	},
 	{
 		"archivo": "assets/lpc/tiles/luz_pie.png",
