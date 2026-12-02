@@ -15,6 +15,7 @@ Lo mejor que ya tenemos marca el mínimo. Todo lo nuevo tiene que estar a ese ni
 | Empedrado de la plaza | `docs/capturas-v05/pulido/despues_14_15_plaza.png` (`tools/arte/empedrado.js`) | Piedras irregulares de tamaños distintos, musgo y pasto en las juntas, borde orgánico que se mete en el pasto. Ninguna piedra es igual a la de al lado. |
 | Bosque | `docs/capturas-v05/hito4_bosque.png` | Copas que se superponen con tres o cuatro verdes, sombra bajo cada árbol, hongos, flores y mariposas entre los troncos. No queda pasto vacío. |
 | Flora y viento | región (`Wind`, `data/vida.json`) | Las plantas se mecen, el pasto ondula y caen hojas. Nada está quieto del todo. |
+| Piso 1 de la mazmorra (M4.5) | `docs/capturas-mazmorra/m4-5/pulido/despues_*.png` | Topes de pared con bloques trabados, pozo con pared de adentro y degradé, pedestales y bases de palanca de piedra tallada, el charco del eco. Es la vara para los pisos 2 a 5. |
 | Partículas de la región | polvo, luciérnagas, onditas y cascada (`WaterLife`, `Critters`) | Partículas chicas (2 a 4 px), con su color y su vida. Suman vida sin llamar la atención. |
 
 ---
@@ -142,7 +143,8 @@ Cada una dice qué está bien o qué está mal, y por qué.
 - `docs/capturas-mazmorra/m2/08_luz_resuelta.png`: el pozo es negro plano, sin pared interna con textura ni gradiente. No se siente hondo.
 - `docs/capturas-mazmorra/m2/06_antorchas_espada.png`: los pedestales de las antorchas son bloques de dos tonos, sin piedra tallada ni desgaste, y la estela de la espada en llamas casi no se distingue de la normal.
 - `docs/capturas-mazmorra/m2/09_barril_explota.png`: el primer cuadro de la explosión es una mancha blanca. Falta una forma que se lea (anillo, chispas, humo que queda).
-- Las paredes de los bordes de las salas de la mazmorra son una banda marrón lisa (tope), sin textura ni borde con relieve.
+- Las paredes de los bordes de las salas de la mazmorra eran una banda marrón lisa (tope), sin textura ni borde con relieve. **Arreglado en M4.5**, junto con el pozo plano, las bases de las palancas y los pedestales de las antorchas.
+- Piso de la mazmorra: la misma losa en grilla y parches de baldosa rota cuadrados (pendiente, M4.5).
 
 ---
 
@@ -152,3 +154,4 @@ Cada una dice qué está bien o qué está mal, y por qué.
 - Lo dibujado por código sigue las reglas 1 a 3: contorno, tres tonos por material, luz arriba a la izquierda, desgaste.
 - Cada pieza nueva se mira en una captura del tamaño del celular, al lado de la vara de la sección 1, antes de darla por terminada.
 - Para el pulido de un lugar entero se usa la skill `/pulido-visual`.
+- **Rendimiento:** lo que se redibuja en cada cuadro (`queue_redraw` en `_process`) lo hace solo si está a la vista. Lo que tiene muchos rectángulos y no cambia (topes, pozos) se arma una vez como textura. El piso entero de la mazmorra está armado y las demás salas no se ven. Medir antes y después (`tools/capturas_m4_5.gd -- fps`).

@@ -221,6 +221,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Valores en `data/economia.json` (`revivir`, `pergamino`, `cofre_comun`).
   - `tests/incursion_test.gd` y `tests/descent_test.gd`; capturas con `tools/capturas_m4.gd` (`docs/capturas-mazmorra/m4/`).
 
+- **Mazmorra, hito M4.5 (v0.11.1, cerrar el piso 1):** decisiones en `docs/decisiones-m4-5.md`.
+  - Escudo del Capitán (bloquea sin daño, guardia abierta tras el tajo y aturdido, se parte a los 8 bloqueos), Coraza del Capitán (cofre `"equipo"`, fuera de la bolsa), altar de bendiciones (letra `&`, `Blessings`, `data/bendiciones.json`, duran la incursión), eco (`EcoEgg`, caja de música) y llama inclinada (`"pista"`, `Room.lean_torch`).
+  - Cerrar en medio de una pelea: esa sala vuelve con todos sus enemigos (`Incursion.set_fight` / `reset_fight`).
+  - Pulido del piso 1 en `docs/capturas-mazmorra/m4-5/pulido/`. Capturas y FPS con `tools/capturas_m4_5.gd`.
+  - Tests: `captain_test`, `floor1_extras_test`.
+
 ## Pendiente de decidir
 
 1. Iconos de objetos y efectos: el pack es CC-BY-SA, así que con la regla nueva no se usa; se dibujan por código o se buscan CC0/OGA-BY.

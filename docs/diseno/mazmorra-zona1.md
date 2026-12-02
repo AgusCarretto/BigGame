@@ -283,6 +283,7 @@ Opcional: 3 Palancas (cofre de oro; atajo a 6); 6 Barriles (nicho con la llave d
 
 **11. El Descanso** — S (c3, r0)
 - Fuente que cura (una vez por entrada al piso), altar de bendición (elegir 1 de 3), escalera al piso 2 y un farol.
+- **Hecho en M4.5:** el altar ofrece 3 de 6 bendiciones; duran la incursión y hay uno por piso por incursión ([decisiones-m4-5.md](../decisiones-m4-5.md)).
 - **Volver o seguir:** la escalera solo baja. Para volver: el pergamino de regreso (acá es el lugar más tranquilo para usarlo) o a pie, por el atajo de un lado a 9 y después 8 → 5 → 1 hasta la escalera de subida (§9).
 - **Puertas:** oeste → 10; sur → 9 (de un lado).
 

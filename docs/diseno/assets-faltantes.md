@@ -154,7 +154,9 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Portal del pergamino (anillo de runas, grieta de luz, cierre) | EN JUEGO (CÓDIGO) | `game/fx/return_portal.gd` (M4) |
 | Escalera | EN JUEGO | `assets/propio/escalera.png` |
 | Escalera de subida (hueco con arco en la pared, luz de afuera) | EN JUEGO (CÓDIGO) | `assets/propio/escalera_subida.png` (M4) |
-| Cofre de guardado de la plaza | EN JUEGO | el baúl de LPC Revised (`assets/lpc/tiles/baul.png`) con un destello por código. Mejor: un baúl más grande con herrajes y el emblema de la aldea (CÓDIGO) |
+| Cofre de guardado de la plaza | EN JUEGO (CÓDIGO) | `assets/propio/cofre_aldea.png` (M4.5): 48 × 40, zunchos, bronce y el sol de los Diez |
+| Altar de bendiciones | EN JUEGO (CÓDIGO) | `assets/propio/altar.png` + luz y motas por código (M4.5) |
+| Charco y hongos del eco | EN JUEGO (CÓDIGO) | `game/dungeon/eco_egg.gd` (M4.5) |
 | Piedra de la boca (partida) y dibujos de los Diez | CÓDIGO | |
 | Easter eggs: nota, leche, firma, caja de música | CÓDIGO | |
 
@@ -162,7 +164,9 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 
 | Pieza | Estado | Fuente o cómo |
 |---|---|---|
-| Animación de leer el pergamino (brazos en alto) | VERIFICAR | el generador tiene `spellcast`; hoy no se importa y el personaje queda en guardia. Agregarla a `seleccion.json` si sus capas son CC0/OGA-BY |
+| Animación de leer el pergamino (brazos en alto) | EN JUEGO | `spellcast` del generador: todas las capas del protagonista con opción OGA-BY 3.0 (sombra CC0); la espada no la tiene (M4.5) |
+| Escudo del Capitán | EN JUEGO (CÓDIGO) | `assets/propio/escudo_capitan.png` (M4.5) |
+| Coraza del Capitán (ícono) | EN JUEGO (CÓDIGO) | `assets/propio/icono_coraza_capitan.png` (M4.5) |
 
 ### Enemigos y jefe
 
@@ -203,8 +207,9 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Palancas, placas, rejas, bloques, cerrojos, cofre, tintineo de la brújula | EXISTE | KENNEY (`Interface Sounds`, `RPG Audio`) |
 | Explosión | EXISTE | KENNEY o OpenGameArt CC0 |
 | Portal del pergamino (abrirse) | EN JUEGO (CÓDIGO) | `assets/propio/portal.wav`, sintetizado por `tools/arte/musica.js` (zumbido grave y arpegio que sube). Alcanza; uno grabado con más cuerpo (viento, cristal) daría otro nivel: EXISTE en KENNEY `Sci-Fi Sounds` o COMPRAR |
-| Canalizar el pergamino | FALTA | hoy usa el "portal" de vidrio más agudo; ideal un zumbido que crece durante 1,2 s (CÓDIGO) |
-| Pantalla de muerte (golpe sordo, latido) | FALTA | hoy usa "hurt" grave; un latido o un acorde oscuro corto (CÓDIGO o KENNEY) |
+| Canalizar el pergamino | EN JUEGO (CÓDIGO) | `assets/propio/lectura.wav` (M4.5) |
+| Pantalla de muerte | EN JUEGO (CÓDIGO) | `assets/propio/caer.wav`: acorde y latidos (M4.5) |
+| Caja de música (eco) | EN JUEGO (CÓDIGO) | `assets/propio/musica_caja.wav` (M4.5) |
 
 ## 9. Resumen
 
