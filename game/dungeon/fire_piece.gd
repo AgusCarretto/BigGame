@@ -142,20 +142,37 @@ func _draw_brazier() -> void:
 
 ## Pedestal de piedra con un cuenco arriba, el símbolo grabado al frente y el fuego (o los leños apagados).
 func _draw_pedestal() -> void:
+	# Piedra tallada (pulido M4.5; antes, bloques de dos tonos): zócalo de dos escalones, fuste con cuatro tonos,
+	# acanaladura, una rajadura y musgo al pie; arriba, el capitel con su moldura y el cuenco.
 	var out := Door.OUT
-	draw_rect(Rect2(-9, -8, 18, 8), out)
-	draw_rect(Rect2(-8, -7, 16, 6), Door.STONE_DARK)
-	draw_rect(Rect2(-6, -30, 12, 24), out)
-	draw_rect(Rect2(-5, -29, 10, 22), Door.STONE)
-	draw_rect(Rect2(-5, -29, 2, 22), Door.STONE_LIGHT)
-	draw_rect(Rect2(3, -29, 2, 22), Door.STONE_DARK)
+	var st: Array[Color] = [Door.STONE_DARK.darkened(0.25), Door.STONE_DARK, Door.STONE, Door.STONE_LIGHT]
+	draw_rect(Rect2(-10, -6, 20, 6), out)
+	draw_rect(Rect2(-9, -5, 18, 4), st[1])
+	draw_rect(Rect2(-9, -5, 18, 1), st[2])
+	draw_rect(Rect2(-8, -9, 16, 4), out)
+	draw_rect(Rect2(-7, -8, 14, 3), st[2])
+	draw_rect(Rect2(-7, -8, 14, 1), st[3])
+	draw_rect(Rect2(-6, -30, 12, 22), out)
+	draw_rect(Rect2(-5, -29, 10, 21), st[2])
+	draw_rect(Rect2(-5, -29, 2, 21), st[3])
+	draw_rect(Rect2(3, -29, 2, 21), st[1])
+	draw_rect(Rect2(-1, -27, 1, 17), st[1])
+	draw_rect(Rect2(1, -27, 1, 17), st[3].darkened(0.1))
+	draw_rect(Rect2(-4, -14, 1, 3), st[0])
+	draw_rect(Rect2(-3, -12, 1, 2), st[0])
+	draw_rect(Rect2(-9, -2, 3, 1), Color(0.36, 0.48, 0.28))
+	draw_rect(Rect2(6, -3, 2, 1), Color(0.3, 0.42, 0.24))
+	draw_rect(Rect2(8, -5, 1, 1), out)
 	if symbol >= 0:
 		draw_symbol(self, symbol, Vector2(0, -18), Color(0.95, 0.88, 0.7) if lit else Color(0.75, 0.7, 0.62))
 	_fire(Vector2(0, -32), 0.75)
 	draw_rect(Rect2(-11, -38, 22, 8), out)
 	draw_rect(Rect2(-10, -37, 20, 6), Door.STONE)
 	draw_rect(Rect2(-10, -37, 20, 1), Door.STONE_LIGHT)
-	draw_rect(Rect2(-8, -32, 16, 1), Door.STONE_DARK)
+	draw_rect(Rect2(-10, -33, 20, 1), Door.STONE_DARK)
+	draw_rect(Rect2(-8, -32, 16, 2), Door.STONE_DARK.darkened(0.2))
+	draw_rect(Rect2(-10, -37, 1, 4), Door.STONE_LIGHT)
+	draw_rect(Rect2(9, -36, 1, 3), Door.STONE_DARK)
 
 
 ## La fogata de LPC Revised (prendida o los leños apagados), con su base en `base`; `s` la achica para el pedestal.

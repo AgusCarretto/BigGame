@@ -19,21 +19,22 @@ var _t: float = 0.0
 
 func _ready() -> void:
 	_sparks = CPUParticles2D.new()
-	_sparks.amount = 34
+	# Pocas brasas chicas y anaranjadas: con 34 aditivas de 6 px se volvía una mancha blanca (pulido M4.5).
+	_sparks.amount = 18
 	_sparks.lifetime = 0.45
 	_sparks.texture = _dot()
 	_sparks.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
-	_sparks.emission_sphere_radius = 6.0
+	_sparks.emission_sphere_radius = 4.0
 	_sparks.direction = Vector2.UP
 	_sparks.spread = 25.0
 	_sparks.gravity = Vector2(0, -60)
 	_sparks.initial_velocity_min = 8.0
 	_sparks.initial_velocity_max = 22.0
-	_sparks.scale_amount_min = 1.5
-	_sparks.scale_amount_max = 3.0
+	_sparks.scale_amount_min = 1.0
+	_sparks.scale_amount_max = 2.0
 	var ramp := Gradient.new()
-	ramp.set_color(0, Color(1.0, 0.95, 0.55, 1.0))
-	ramp.add_point(0.45, Color(1.0, 0.55, 0.12, 0.9))
+	ramp.set_color(0, Color(1.0, 0.82, 0.4, 0.9))
+	ramp.add_point(0.4, Color(1.0, 0.45, 0.1, 0.75))
 	ramp.set_color(ramp.get_point_count() - 1, Color(0.6, 0.15, 0.05, 0.0))
 	_sparks.color_ramp = ramp
 	_sparks.local_coords = false
@@ -64,10 +65,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	# La llama va en la punta de la espada, hacia donde mira o pega.
-	_sparks.position = aim * 14.0
-	_light.position = aim * 10.0
+	# A la altura de la mano que lleva la espada (no a los pies).
+	_sparks.position = aim * 10.0 + Vector2(0, -6)
+	_light.position = aim * 8.0 + Vector2(0, -6)
 	var blink: bool = left < 1.0 and fmod(_t, 0.2) < 0.1
-	_light.energy = (0.35 if blink else 0.9) + sin(_t * 23.0) * 0.08
+	_light.energy = (0.3 if blink else 0.75) + sin(_t * 23.0) * 0.08
 	_sparks.modulate.a = 0.45 if blink else 1.0
 
 

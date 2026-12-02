@@ -159,11 +159,26 @@ class Lever extends Node2D:
 			_switch(false)
 
 	func _draw() -> void:
-		var stone := Color(0.44, 0.42, 0.45)
-		draw_rect(Rect2(-12, -10, 24, 10), OUT)
-		draw_rect(Rect2(-11, -9, 22, 8), stone)
-		draw_rect(Rect2(-11, -9, 22, 1), stone.lightened(0.3))
-		draw_rect(Rect2(-3, -8, 6, 3), OUT)
+		# Base de piedra tallada (pulido M4.5; antes, un rectángulo liso): cuatro tonos, cara de arriba clara, borde
+		# iluminado a la izquierda y sombra a la derecha, una rajadura, la esquina saltada y la ranura de hierro con
+		# dos bulones.
+		var st: Array[Color] = [Color(0.3, 0.26, 0.25), Color(0.46, 0.41, 0.38), Color(0.58, 0.52, 0.47), Color(0.72, 0.66, 0.58)]
+		var stone: Color = st[1]
+		draw_rect(Rect2(-13, -11, 26, 12), OUT)
+		draw_rect(Rect2(-12, -10, 24, 10), st[1])
+		draw_rect(Rect2(-12, -10, 24, 3), st[2])
+		draw_rect(Rect2(-12, -10, 24, 1), st[3])
+		draw_rect(Rect2(-12, -7, 1, 7), st[2])
+		draw_rect(Rect2(11, -7, 1, 7), st[0])
+		draw_rect(Rect2(-12, -1, 24, 1), st[0])
+		draw_rect(Rect2(4, -6, 1, 3), st[0])
+		draw_rect(Rect2(5, -4, 2, 1), st[0])
+		draw_rect(Rect2(-9, -4, 2, 1), st[0])
+		draw_rect(Rect2(11, -10, 1, 2), OUT)
+		draw_rect(Rect2(-4, -9, 8, 4), OUT)
+		draw_rect(Rect2(-3, -8, 6, 2), Color(0.32, 0.31, 0.37))
+		draw_rect(Rect2(-7, -8, 1, 1), Color(0.78, 0.74, 0.7))
+		draw_rect(Rect2(6, -8, 1, 1), Color(0.78, 0.74, 0.7))
 		if mode == "tiempo":
 			# Ocho marcas en la base: se apagan a medida que se acaba el tiempo.
 			var on: int = ceili(time_left / seconds * 8.0) if is_pulled else 8
@@ -225,7 +240,8 @@ class Fountain extends StaticBody2D:
 		_light = PointLight2D.new()
 		_light.texture = FirePiece._glow()
 		_light.color = Color(0.55, 0.85, 1.0)
-		_light.texture_scale = 2.2
+		# Luz más chica y suave: con 2,2 la piedra blanca de la fuente se quemaba en blanco (pulido M4.5).
+		_light.texture_scale = 1.5
 		_light.position = Vector2(0, -36)
 		_light.enabled = not spent
 		add_child(_light)
@@ -247,12 +263,13 @@ class Fountain extends StaticBody2D:
 	func _process(delta: float) -> void:
 		_t += delta
 		if not spent:
-			_light.energy = 0.7 + 0.15 * sin(_t * 2.5)
+			_light.energy = 0.42 + 0.08 * sin(_t * 2.5)
 			queue_redraw()
 
 	func _draw() -> void:
 		var pos := Vector2(-_region.size.x / 2.0, -_region.size.y + _pie)
-		draw_texture_rect_region(_tex, Rect2(pos, _region.size), _region, Color(1, 1, 1) if not spent else Color(0.8, 0.8, 0.85))
+		# La piedra de la plaza es casi blanca: en la mazmorra se tiñe tibia y un poco más oscura.
+		draw_texture_rect_region(_tex, Rect2(pos, _region.size), _region, Color(0.8, 0.76, 0.7) if not spent else Color(0.66, 0.64, 0.64))
 		if not spent:
 			# Brillos que suben del agua.
 			for i: int in 5:

@@ -272,6 +272,48 @@ class PitField extends Node2D:
 	var _bridges: Dictionary = {}
 	var _t: float = 0.0
 
+	static var _tex_cache: Dictionary = {}
+
+	static func _tile_tex(up: bool, down: bool, left: bool, right: bool, v: int) -> ImageTexture:
+		var key: String = "%s%s%s%s%d" % [up, down, left, right, v]
+		if _tex_cache.has(key):
+			return _tex_cache[key]
+		var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+		img.fill(Color(0.02, 0.015, 0.015))
+		var h: int = absi(hash(v * 7919 + 13))
+		if not up:
+			for y: int in 18:
+				var c: Color = Color(0.36, 0.29, 0.24).lerp(Color(0.05, 0.04, 0.035), float(y) / 18.0)
+				if y % 5 == 4:
+					img.fill_rect(Rect2i(0, y, 32, 1), c.darkened(0.45))
+					continue
+				img.fill_rect(Rect2i(0, y, 32, 1), c)
+				for jx: int in range(((y / 5) % 2) * 5, 32, 10):
+					img.set_pixel(jx, y, c.darkened(0.45))
+			for y: int in 8:
+				img.fill_rect(Rect2i(0, 18 + y, 32, 1), Color(0.05, 0.04, 0.035).lerp(Color(0.02, 0.015, 0.015), y / 8.0))
+			img.fill_rect(Rect2i(0, 0, 32, 2), Door.STONE_LIGHT)
+			img.fill_rect(Rect2i(0, 2, 32, 1), Door.STONE_DARK)
+			if v % 3 == 0:
+				var rx: int = 6 + h % 19
+				for y: int in 11:
+					img.set_pixel(clampi(rx + int(floorf(sin(y * 0.7) * 1.5)), 0, 31), 2 + y, Color(0.3, 0.2, 0.12).lerp(Color(0.02, 0.015, 0.015), y / 14.0))
+		for i: int in 3:
+			img.set_pixel(2 + (h >> (i * 4)) % 28, 22 + (h >> (i * 3 + 2)) % 8, Color(0.16, 0.13, 0.11))
+		if not down:
+			img.fill_rect(Rect2i(0, 30, 32, 2), Door.STONE)
+			img.fill_rect(Rect2i(0, 30, 32, 1), Door.STONE_LIGHT)
+		if not left:
+			img.fill_rect(Rect2i(0, 0, 2, 32), Door.STONE)
+			for x: int in 3:
+				for y: int in 32:
+					img.set_pixel(2 + x, y, img.get_pixel(2 + x, y).darkened(0.35))
+		if not right:
+			img.fill_rect(Rect2i(30, 0, 2, 32), Door.STONE_DARK)
+		var tex := ImageTexture.create_from_image(img)
+		_tex_cache[key] = tex
+		return tex
+
 	func _ready() -> void:
 		z_index = -13
 		var body := StaticBody2D.new()
@@ -314,18 +356,9 @@ class PitField extends Node2D:
 			var left: bool = has(t + Vector2i.LEFT)
 			var right: bool = has(t + Vector2i.RIGHT)
 			var down: bool = has(t + Vector2i.DOWN)
-			draw_rect(r, Color(0.03, 0.02, 0.02))
-			# Pared de adentro del pozo (se ve la de arriba) y borde de piedra donde no sigue el pozo.
-			if not up:
-				draw_rect(Rect2(r.position, Vector2(32, 10)), Color(0.16, 0.12, 0.1))
-				draw_rect(Rect2(r.position + Vector2(0, 10), Vector2(32, 3)), Color(0.09, 0.07, 0.06))
-				draw_rect(Rect2(r.position, Vector2(32, 2)), Door.STONE_LIGHT)
-			if not down:
-				draw_rect(Rect2(r.position + Vector2(0, 30), Vector2(32, 2)), Door.STONE)
-			if not left:
-				draw_rect(Rect2(r.position, Vector2(2, 32)), Door.STONE)
-			if not right:
-				draw_rect(Rect2(r.position + Vector2(30, 0), Vector2(2, 32)), Door.STONE_DARK)
+			# Pared de adentro con bloques que se oscurecen con la hondura, degradé al negro, raíces y piedritas abajo
+			# (pulido M4.5). Cada combinación de bordes se arma una vez como textura: una llamada por baldosa.
+			draw_texture(_tile_tex(up, down, left, right, absi(hash(t)) % 6), r.position)
 			if _bridges.has(t):
 				# Base del puente de luz (el brillo lo pone LightPuzzle, aditivo).
 				for i: int in 4:
