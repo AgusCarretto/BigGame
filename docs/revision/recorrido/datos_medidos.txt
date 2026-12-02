@@ -1,0 +1,16 @@
+Despertar terminado. Hora 8.00. Lugar: casa. Diálogo abierto: false
+Interactuables en la región: { "VERB_KNOCK": 12, "VERB_ENTER": 11, "VERB_TOUCH": 5, "VERB_LOOK": 5, "VERB_FISH": 1, "VERB_READ": 1, "VERB_OPEN": 1, "VERB_TALK": 8 }
+A menos de 900 px de la puerta de tu casa (22): VERB_KNOCK @Node2D@392/Knock_6 a 294 px, VERB_KNOCK @Node2D@392/Knock_3 a 727 px, VERB_KNOCK @Node2D@392/Knock_2 a 277 px, VERB_KNOCK @Node2D@392/Knock_4 a 876 px, VERB_ENTER @Node2D@392/Door_cabana a 777 px, VERB_KNOCK @Node2D@392/Knock_1 a 225 px, VERB_ENTER @Node2D@392/Door_carpinteria a 419 px, VERB_ENTER @Node2D@392/HomeDoor a 54 px, VERB_ENTER @Node2D@392/SmithDoor a 356 px, VERB_ENTER @Node2D@392/ShopDoor a 706 px, VERB_ENTER @Node2D@392/Door_casa_simon a 618 px, VERB_KNOCK @Node2D@392/Knock_0 a 668 px, VERB_TOUCH @Node2D@392/Rune2 a 638 px, VERB_LOOK @Node2D@392/LookStatue a 298 px, VERB_LOOK @Node2D@392/LookWell a 469 px, VERB_FISH @Node2D@392/FishSpot a 6 px, VERB_READ @Node2D@392/BoardRead a 551 px, VERB_OPEN StorageChest/Use a 450 px, VERB_TALK Villager_granjero/Talk_granjero a 141 px, VERB_TALK Villager_mozo/Talk_mozo a 554 px, VERB_TALK Villager_vecina/Talk_vecina a 313 px, VERB_TALK Villager_aldeana/Talk_aldeana a 735 px
+Carteles (10): Cabaña de Ramiro, Carpintería, Casa: descansar, Herrería, Pociones, Posada El Farol, Casa de Don Elías, Doña Inés, Fermín y Simón, Mazmorra
+NPCs afuera a las 8.03 (8): simon a 928 px, granjero a 141 px, mozo a 554 px, vecina a 313 px, aldeana a 735 px, aldeano a 1269 px, ramiro a 960 px, marga a 1408 px
+Misiones que se ofrecen el día 1: vecina: ["gallinas"]
+Boca de la mazmorra en (2032.0, 96.0); tu casa en (1584.0, 1456.0); plaza en (2048.0, 1686.0); región (4096.0, 3072.0)
+Camino casa → boca: 1725 px (53.9 tiles), 15.7 s a velocidad 110 px/s
+Camino casa → plaza: 653 px (20.4 tiles), 5.9 s a velocidad 110 px/s
+Camino casa → casa de Elías: 2423 px (75.7 tiles), 22.0 s a velocidad 110 px/s
+Camino casa de Elías → boca: 2820 px (88.1 tiles), 25.6 s a velocidad 110 px/s
+Camino plaza → boca: 1670 px (52.2 tiles), 15.2 s a velocidad 110 px/s
+Llegada a lo de Elías: 25.1 s caminando desde la casa, hora 8.66
+Elías dice: 'Ah, Agus. Cada hueso de allá abajo cuenta una historia. Contame qué encontraste.' Opciones: ["Encargos", "Chau"]
+De lo de Elías a la boca: 15.8 s; total desde la casa: 45.6 s; hora 9.08
+Vuelta: hora 12.04
