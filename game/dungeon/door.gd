@@ -3,8 +3,10 @@ extends Node2D
 ## Una puerta entre dos salas de la mazmorra (docs/diseno/mazmorra-zona1.md, §3), dibujada por código en el hueco que
 ## FloorPlan talla en las dos salas. El origen es la esquina de arriba a la izquierda del hueco:
 ## - puertas de arriba y abajo (eje "N"): 64 × 128 px; la franja de arriba (32 px) es la pared de abajo de la sala de
-##   arriba y el resto (96 px) son las tres filas de cara de pared de la sala de abajo, donde se ve el frente de la puerta;
-## - puertas de los costados (eje "W"): 64 × 64 px; cada sala ve su mitad, con el frente de la puerta girado hacia ella.
+##   arriba y el resto (96 px) son las tres filas de cara de pared de la sala de abajo;
+## - puertas de los costados (eje "W"): 64 × 64 px; la columna de la izquierda es la pared de una sala y la de la
+##   derecha, la de la otra.
+## Cada sala ve su puerta entera en su propia pared (marco, hoja, candado y gema); las dos comparten el estado.
 ## Tipos: abierta (arco), reja_combate (baja al entrar y sube al limpiar), reja_puzzle (con la gema de su palanca),
 ## cerrojo (madera y candado chico), grande (doble, candado grande y emblema), un_lado (reja con la manija de un solo
 ## lado), agrietada (pared con grietas; queda el escombro), muro_falso (igual a la pared) y bloqueada (pozo, oscuridad
@@ -142,6 +144,8 @@ func _animate(to: float, animate: bool) -> void:
 
 # --- Dibujo ---
 
+## Cada sala dibuja su puerta entera en su propia pared (nada cruza al lado de la otra sala, que la cámara no muestra):
+## al cruzar, se sale por una y se entra por la otra. Las dos muestran el mismo estado (abierta o cerrada).
 func _draw() -> void:
 	match tipo:
 		"muro_falso", "agrietada":
@@ -149,35 +153,35 @@ func _draw() -> void:
 			return
 		"bloqueada":
 			_draw_blocked()
-	_draw_frame()
-	if tipo in ["abierta", "bloqueada"]:
-		return
 	if eje == "N":
-		_draw_top_band()
-		draw_set_transform_matrix(Transform2D(Vector2(1, 0), Vector2(0, 1), Vector2(0, 32)))
-		_face(64.0, 96.0, tipo != "un_lado" or info["cfg"].get("abre_desde", "") == info["b"])
-	else:
-		# Cada mitad ve el frente girado hacia su sala (u a lo largo de la pared, v de adentro de la pared hacia la sala).
-		draw_set_transform_matrix(Transform2D(Vector2(0, 1), Vector2(-1, 0), Vector2(32, 0)))
-		_face(64.0, 32.0, tipo != "un_lado" or info["cfg"].get("abre_desde", "") == info["a"])
-		draw_set_transform_matrix(Transform2D(Vector2(0, 1), Vector2(1, 0), Vector2(32, 0)))
-		_face(64.0, 32.0, tipo != "un_lado" or info["cfg"].get("abre_desde", "") == info["b"])
-	draw_set_transform_matrix(Transform2D.IDENTITY)
+		# Sala de abajo: el frente en sus tres filas de cara de pared.
+		_jambs(32.0, 128.0)
+		# Sala de arriba: la puerta entera, más baja, en su fila de pared de abajo.
+		_jambs(-6.0, 32.0)
+		if tipo in ["abierta", "bloqueada"]:
+			return
+		draw_set_transform_matrix(Transform2D(0.0, Vector2(0, 32)))
+		_face(64.0, 96.0, _handle(info["b"]))
+		draw_set_transform_matrix(Transform2D.IDENTITY)
+		_face(64.0, 32.0, _handle(info["a"]))
+		return
+	for left: bool in [true, false]:
+		_side(left)
 
 
-## El marco de piedra: jambas a los costados del hueco (en la cara de pared o en los topes).
-func _draw_frame() -> void:
-	if eje == "N":
-		for x: float in [-7.0, 64.0]:
-			_block(Rect2(x, 26, 7, 102))
-			draw_rect(Rect2(x + 1, 27, 5, 1), STONE_LIGHT)
-			for y: float in [58.0, 92.0]:
-				draw_rect(Rect2(x + 1, y, 5, 1), STONE_DARK)
-		return
-	for y: float in [-7.0, 64.0]:
-		_block(Rect2(-4, y, 72, 7))
-		for x: float in [12.0, 31.0, 50.0]:
-			draw_rect(Rect2(x, y + 1, 1, 5), STONE_DARK)
+func _handle(room_id: String) -> bool:
+	return tipo != "un_lado" or info["cfg"].get("abre_desde", "") == room_id
+
+
+## Jambas de piedra a los costados del hueco de una puerta de arriba o abajo, de y0 a y1.
+func _jambs(y0: float, y1: float) -> void:
+	for x: float in [-7.0, 64.0]:
+		_block(Rect2(x, y0, 7, y1 - y0))
+		draw_rect(Rect2(x + 1, y0 + 1, 5, 1), STONE_LIGHT)
+		var y: float = y0 + 31.0
+		while y < y1 - 4.0:
+			draw_rect(Rect2(x + 1, y, 5, 1), STONE_DARK)
+			y += 32.0
 
 
 func _block(r: Rect2) -> void:
@@ -185,26 +189,25 @@ func _block(r: Rect2) -> void:
 	draw_rect(r.grow(-1), STONE)
 
 
-## Vista desde la sala de arriba (la franja de su pared de abajo): el canto de la puerta.
-func _draw_top_band() -> void:
-	var y: float = 12.0
-	match tipo:
-		"cerrojo", "grande":
-			var c: Color = WOOD if tipo == "cerrojo" else WOOD_DARK
-			var w: float = 64.0 * (1.0 - _p)
-			if w > 1.0:
-				draw_rect(Rect2((64.0 - w) / 2.0, y, w, 12), OUT)
-				draw_rect(Rect2((64.0 - w) / 2.0 + 1, y + 1, w - 2, 10), c)
-				if _p < 0.05:
-					_lock(Vector2(32, y + 6), tipo == "grande")
-		_:
-			draw_rect(Rect2(0, y + 2, 64, 6), OUT)
-			draw_rect(Rect2(1, y + 3, 62, 4), IRON)
-			if _p < 0.95:
-				for x: int in range(4, 64, 8):
-					draw_rect(Rect2(x, y + 3, 2, 4), IRON_LIGHT)
-			if tipo == "un_lado" and info["cfg"].get("abre_desde", "") == info["a"]:
-				draw_arc(Vector2(32, y + 12), 3.0, 0.0, TAU, 10, GOLD_DARK, 1.0)
+## Puerta de un costado vista desde una sala: dintel y umbral de piedra que asoman un poco al piso, la sombra del
+## hueco y la hoja de pie en el medio de la pared, con el candado o la gema derechos. `left`: la sala de la izquierda
+## (su pared es la columna 0..32 del hueco); si no, la de la derecha (32..64).
+func _side(left: bool) -> void:
+	var x0: float = 0.0 if left else 32.0
+	var room_x: float = -5.0 if left else 32.0 # el marco asoma 5 px al piso de la sala
+	# Hondura del hueco: sombra contra el lado de la otra sala.
+	draw_rect(Rect2(28.0 if left else 32.0, 0, 4, 64), Color(0, 0, 0, 0.35))
+	for y: float in [-9.0, 64.0]:
+		var h: float = 9.0 if y < 0.0 else 7.0
+		_block(Rect2(room_x, y, 37, h))
+		draw_rect(Rect2(room_x + 1, y + 1, 35, 1), STONE_LIGHT)
+		for x: float in [room_x + 12.0, room_x + 25.0]:
+			draw_rect(Rect2(x, y + 2, 1, h - 3), STONE_DARK)
+	if tipo in ["abierta", "bloqueada"]:
+		return
+	draw_set_transform_matrix(Transform2D(0.0, Vector2(x0 + 6.0, 0)))
+	_face(20.0, 64.0, _handle(info["a"] if left else info["b"]))
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 ## El frente de la puerta en coordenadas de frente: u a lo largo (0..w), v desde adentro de la pared (0) hasta el
@@ -217,7 +220,7 @@ func _face(w: float, h: float, handle: bool) -> void:
 			if bottom <= 4.5:
 				return
 			draw_rect(Rect2(0, 0, w, bottom), Color(0, 0, 0, 0.25))
-			for ui: int in range(3, int(w) - 2, 8):
+			for ui: int in range(3 if w > 30.0 else 2, int(w) - 2, 8 if w > 30.0 else 6):
 				var u: float = ui
 				draw_rect(Rect2(u, 0, 4, bottom), OUT)
 				draw_rect(Rect2(u + 1, 0, 2, bottom - 1), IRON)
@@ -325,16 +328,19 @@ func _draw_wall() -> void:
 				else:
 					draw_rect(r, Color(STONE_DARK, a))
 		if tipo == "agrietada":
+			# Se ve de los dos lados: en la cara de la sala de abajo y en la pared de la de arriba.
 			_cracks(Vector2(32, 84), a)
+			_cracks(Vector2(30, 16), a, 0.6)
 	else:
 		draw_rect(Rect2(0, 0, 64, 64), Color(wall_top, a))
 		draw_rect(Rect2(0, 0, 2, 64), Color(wall_edge, a))
 		draw_rect(Rect2(62, 0, 2, 64), Color(wall_edge, a))
 		if tipo == "agrietada":
-			_cracks(Vector2(32, 32), a)
+			_cracks(Vector2(16, 30), a, 0.7)
+			_cracks(Vector2(48, 34), a, 0.7)
 
 
-func _cracks(c: Vector2, a: float) -> void:
+func _cracks(c: Vector2, a: float, s: float = 1.0) -> void:
 	var dark := Color(0.06, 0.04, 0.03, a)
 	var light := Color(0.75, 0.66, 0.55, a * 0.8)
 	var paths: Array = [
@@ -345,15 +351,16 @@ func _cracks(c: Vector2, a: float) -> void:
 	]
 	for path: Array in paths:
 		for i: int in path.size() - 1:
-			var p0: Vector2 = c + path[i]
-			var p1: Vector2 = c + path[i + 1]
+			var p0: Vector2 = (c + (path[i] as Vector2) * s).floor()
+			var p1: Vector2 = (c + (path[i + 1] as Vector2) * s).floor()
 			draw_line(p0 + Vector2(1, 1), p1 + Vector2(1, 1), light, 1.0)
 			draw_line(p0, p1, dark, 1.0)
 	draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), dark)
 
 
 func _rubble() -> void:
-	var spots: Array = [Vector2(6, 116), Vector2(52, 120), Vector2(14, 122)] if eje == "N" else [Vector2(4, 6), Vector2(58, 56), Vector2(54, 8)]
+	var spots: Array = [Vector2(6, 116), Vector2(52, 120), Vector2(14, 122), Vector2(8, 6), Vector2(56, 24)] if eje == "N" \
+		else [Vector2(6, 6), Vector2(24, 58), Vector2(40, 8), Vector2(58, 56)]
 	for i: int in spots.size():
 		var p: Vector2 = spots[i]
 		draw_rect(Rect2(p - Vector2(4, 3), Vector2(8, 6)), OUT)
@@ -366,12 +373,17 @@ func _rubble() -> void:
 func _draw_blocked() -> void:
 	if _p >= 1.0:
 		return
-	var a: float = 1.0 - _p
-	var r := Rect2(Vector2.ZERO, _size)
+	# Uno por sala: cada una ve el suyo entero.
 	if eje == "N":
-		r = Rect2(4, 36, 56, 88)
+		_blocked_in(Rect2(4, 36, 56, 88))
+		_blocked_in(Rect2(4, 2, 56, 28))
 	else:
-		r = Rect2(-8, 4, 80, 56)
+		_blocked_in(Rect2(-6, 4, 36, 56))
+		_blocked_in(Rect2(34, 4, 36, 56))
+
+
+func _blocked_in(r: Rect2) -> void:
+	var a: float = 1.0 - _p
 	match str(info.get("cfg", {}).get("item", "gancho")):
 		"farol":
 			for i: int in 5:

@@ -69,6 +69,15 @@ Decisiones:
 - **Menú de pruebas:** los botones van de a dos por fila para que entren.
 - **Versión:** `project.godot` decía 0.5.0 desde hace varios hitos; pasa a 0.8.0.
 
+### Ajuste después del M1: puertas enteras de cada lado (2026-12-02)
+
+- Antes, las puertas de los costados mostraban a cada sala su mitad, y desde la sala de arriba solo se veía el canto. Como la cámara no pasa del borde de la sala, se veían partidas en el borde de la pantalla.
+- Ahora **cada sala dibuja su puerta entera en su propia pared**; al cruzar, se sale por una y se entra por la otra. Las dos comparten el estado (abierta, cerrada, animación).
+  - **Costados:** en la columna de pared de cada sala, un dintel y un umbral de piedra que asoman 5 px al piso, la sombra del hueco y la hoja de pie (20 × 64 px) con el candado, la gema o la manija derechos.
+  - **Arriba y abajo:** la sala de abajo ve el frente en sus tres filas de cara (como antes). La de arriba ve la puerta entera, más baja (64 × 32), en su fila de pared de abajo, con sus jambas.
+  - Las grietas, el escombro y lo bloqueado (pozo, oscuridad, agua) también van una vez por sala.
+- Capturas de cada lado en `docs/capturas-mazmorra/puertas/` (`tools/capturas_puertas.gd`).
+
 Para después (M2 en adelante):
 
 - Bombas o barril para la pared agrietada, tres golpes para el muro falso e ítems para lo bloqueado.
