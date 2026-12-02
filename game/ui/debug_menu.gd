@@ -5,6 +5,8 @@ extends CanvasLayer
 
 signal room_requested(id: String)
 signal reset_dummy_requested
+## Disparador de prueba de la mazmorra: abre todas las puertas de la sala actual.
+signal open_doors_requested
 
 var _open_button: Button
 var _panel: PanelContainer
@@ -53,10 +55,18 @@ func _ready() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_go.bind("piso%d" % (n + 1)))
 		floors_row.add_child(b)
-	_add(box, tr("MENU_TRAINING_ROOM"), func() -> void: _go("pruebas"))
-	_hitbox_button = _add(box, "", toggle_hitboxes)
-	_add(box, tr("MENU_RESET_DUMMY"), func() -> void: reset_dummy_requested.emit())
-	_fps_button = _add(box, "", toggle_fps)
+	# De a dos por fila, para que entre en la pantalla.
+	var rooms_row: HBoxContainer = _row(box)
+	_add(rooms_row, tr("MENU_TRAINING_ROOM"), func() -> void: _go("pruebas"))
+	_add(rooms_row, tr("MENU_DUNGEON_TEST"), func() -> void: _go("mazmorra_prueba"))
+	var tools_row: HBoxContainer = _row(box)
+	_add(tools_row, tr("MENU_OPEN_DOORS"), func() -> void:
+		close()
+		open_doors_requested.emit())
+	_add(tools_row, tr("MENU_RESET_DUMMY"), func() -> void: reset_dummy_requested.emit())
+	var view_row: HBoxContainer = _row(box)
+	_hitbox_button = _add(view_row, "", toggle_hitboxes)
+	_fps_button = _add(view_row, "", toggle_fps)
 	fps = FpsCounter.new()
 	fps.name = "Fps"
 	add_child(fps)
@@ -69,7 +79,14 @@ func _ready() -> void:
 	_panel.visible = false
 
 
-func _add(box: VBoxContainer, text: String, action: Callable) -> Button:
+func _row(box: VBoxContainer) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	box.add_child(row)
+	return row
+
+
+func _add(box: BoxContainer, text: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(180, 34)

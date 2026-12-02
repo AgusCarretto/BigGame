@@ -41,6 +41,9 @@ var _xp_shown: float = 0.0
 var _level_pop: float = 0.0
 var _draw: Control
 var _font: Font
+## Llaves del piso (solo en la mazmorra): chicas (ícono y número) y la grande (si la tenés).
+var _keys: int = -1
+var _big_key: bool = false
 
 
 func _ready() -> void:
@@ -69,6 +72,22 @@ func set_gold(banked: int, run: int) -> void:
 		_gold_pop = 1.0
 	_banked = banked
 	_run = run
+
+
+## Las llaves del piso actual al lado del oro; keys < 0 las esconde (fuera de la mazmorra).
+func set_keys(keys: int, big: bool) -> void:
+	_keys = keys
+	_big_key = big
+
+
+func shown_keys() -> int:
+	return _keys
+
+
+func _keys_width() -> float:
+	if _keys < 0:
+		return 0.0
+	return 12 + 9 + _w(str(_keys)) + (14.0 if _big_key else 0.0)
 
 
 func shown_gold() -> int:
@@ -124,7 +143,7 @@ func place_banner_visible() -> bool:
 ## Lo que ocupa el bloque fijo en pantalla (para que nada se le encime).
 func screen_rect() -> Rect2:
 	var w: float = BAR_SIZE.x + 8 + _w("%d/%d" % [_max, _max])
-	w = maxf(w, 14 + _w(str(_banked)) + (6 + _w("+%d" % _run) if _run > 0 else 0.0) + (12 + _w(_clock) if _clock != "" else 0.0))
+	w = maxf(w, 14 + _w(str(_banked)) + (6 + _w("+%d" % _run) if _run > 0 else 0.0) + (12 + _w(_clock) if _clock != "" else 0.0) + _keys_width())
 	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2))
 
 
@@ -217,6 +236,14 @@ func _on_draw() -> void:
 	if _run > 0:
 		_text(Vector2(p.x + 20 + _w(gold_text), gy), "+%d" % _run, RUN_GOLD)
 		gx = p.x + 20 + _w(gold_text) + _w("+%d" % _run)
+	if _keys >= 0:
+		gx += 12
+		_draw.draw_texture(DungeonBits.key_texture(false), Vector2(gx, gy - 11 + _gold_pop * 2.0))
+		_text(Vector2(gx + 9, gy + _gold_pop * 2.0), str(_keys), Color(0.92, 0.92, 0.95))
+		gx += 9 + _w(str(_keys))
+		if _big_key:
+			_draw.draw_texture(DungeonBits.key_texture(true), Vector2(gx + 4, gy - 13 + _gold_pop * 2.0))
+			gx += 14
 	if _clock != "":
 		_text(Vector2(maxf(gx + 12, p.x + BAR_SIZE.x + 8), gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
 	# Cartel de llegada: nombre y lugar, arriba al centro, y se va solo.

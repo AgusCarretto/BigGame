@@ -13,6 +13,14 @@ const TILES_PATH: String = "res://data/art/tiles.json"
 @export_file("*.json") var recipe_path: String = "res://data/rooms/recetas/mazmorra.json"
 ## Semilla propia de esta sala (si es -1, la de la receta).
 @export var seed_override: int = -1
+## Para las salas de un piso de la mazmorra (DungeonFloor): el plano ya armado (con los huecos de las puertas), la
+## receta ya leída, la variante de decoración de la plantilla ({"semilla", "sin": piezas que no van}), celdas donde no
+## va decoración (delante de las puertas) y si pone su propio ambiente (el piso pone uno solo para todas las salas).
+var layout_text: PackedStringArray = []
+var recipe_data: Dictionary = {}
+var variant: Dictionary = {}
+var reserved_extra: Array[Vector2i] = []
+var own_ambient: bool = true
 
 var recipe: Dictionary
 var _tile: int = 32
@@ -34,12 +42,19 @@ var _solid_decor: Array[StaticBody2D] = []
 func _ready() -> void:
 	y_sort_enabled = true
 	_atlas = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
-	recipe = JSON.parse_string(FileAccess.get_file_as_string(recipe_path))
-	_rows = FileAccess.get_file_as_string(layout_path).strip_edges().split("\n")
+	recipe = recipe_data.duplicate(true) if not recipe_data.is_empty() else JSON.parse_string(FileAccess.get_file_as_string(recipe_path))
+	if variant.has("sin"):
+		var drop: Array = variant["sin"]
+		recipe["decoracion"] = (recipe["decoracion"] as Array).filter(func(r: Dictionary) -> bool: return not drop.has(r["pieza"]))
+	if not layout_text.is_empty():
+		_rows = layout_text.duplicate()
+	else:
+		_rows = FileAccess.get_file_as_string(layout_path).strip_edges().split("\n")
 	for i in _rows.size():
 		_rows[i] = _rows[i].strip_edges()
 	_size = Vector2i(_rows[0].length(), _rows.size())
-	_rng.seed = seed_override if seed_override >= 0 else int(recipe.get("semilla", 1))
+	_rng.seed = seed_override if seed_override >= 0 else int(variant.get("semilla", recipe.get("semilla", 1)))
+	_reserved.append_array(reserved_extra)
 	_read_markers()
 	_build_floor()
 	_build_walls()
@@ -156,7 +171,7 @@ func _read_markers() -> void:
 						_spawns[_char(c)] = [] as Array[Vector2]
 					(_spawns[_char(c)] as Array[Vector2]).append(_cell_center(c))
 					_reserved.append(c)
-				"P":
+				"P", "C", "L":
 					_reserved.append(c)
 				"X", "O":
 					_exits[_char(c)] = _cell_center(c)
@@ -587,13 +602,19 @@ func _far_from_reserved(c: Vector2i, margin: int) -> bool:
 
 # --- Ambiente ---
 
-func _build_ambient() -> void:
-	var ambient := CanvasModulate.new()
-	# "brillo" > 1 aclara además de teñir: el piso de piedra es oscuro y multiplicarlo solo lo apagaba (pilar Luminoso).
-	var amb := Color(recipe["luz"]["ambiente"]) * float(recipe["luz"].get("brillo", 1.0))
+## El color del CanvasModulate de la receta. "brillo" > 1 aclara además de teñir: el piso de piedra es oscuro y
+## multiplicarlo solo lo apagaba (pilar Luminoso).
+static func ambient_color(rec: Dictionary) -> Color:
+	var amb := Color(rec["luz"]["ambiente"]) * float(rec["luz"].get("brillo", 1.0))
 	amb.a = 1.0
-	ambient.color = amb
-	add_child(ambient)
+	return amb
+
+
+func _build_ambient() -> void:
+	if own_ambient:
+		var ambient := CanvasModulate.new()
+		ambient.color = ambient_color(recipe)
+		add_child(ambient)
 	var cfg: Dictionary = recipe["polvo"]
 	var dust := CPUParticles2D.new()
 	dust.name = "Dust"

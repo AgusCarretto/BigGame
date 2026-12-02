@@ -50,6 +50,9 @@ static var rods: Array = []
 static var quests: Dictionary = {}
 static var board: Dictionary = {}
 static var cosmetics: Array = []
+## Mazmorra (game/dungeon/dungeon_state.gd): por piso, las puertas abiertas, las salas limpias y visitadas, los cofres
+## abiertos y las llaves (las chicas solo sirven en su piso). Lo resuelto queda resuelto para siempre.
+static var dungeon: Dictionary = {}
 static var _fish_cfg: Dictionary = {}
 const START_HOUR: float = 8.0
 
@@ -78,6 +81,7 @@ static func new_game() -> void:
 	quests = {}
 	board = {}
 	cosmetics = []
+	dungeon = {}
 	level = 1
 	xp = 0
 	points = 0
@@ -159,7 +163,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true)}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -188,6 +192,7 @@ static func from_dict(d: Dictionary) -> void:
 	quests = (mq.get("estado", {}) as Dictionary).duplicate(true) if mq.get("estado", {}) is Dictionary else {}
 	board = (mq.get("tablero", {}) as Dictionary).duplicate(true) if mq.get("tablero", {}) is Dictionary else {}
 	cosmetics = (mq.get("cosmeticos", []) as Array).duplicate() if mq.get("cosmeticos", []) is Array else []
+	dungeon = (d.get("mazmorra", {}) as Dictionary).duplicate(true) if d.get("mazmorra", {}) is Dictionary else {}
 	claimed = (d.get("hitos", claimed) as Array).duplicate() if d.get("hitos", claimed) is Array else []
 
 

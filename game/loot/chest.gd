@@ -11,6 +11,10 @@ const PLAYER_LAYER: int = 2
 ## Ícono de lo que hay adentro (sube al abrirlo).
 var prize_icon: Texture2D
 var is_open: bool = false
+## Si cae con un rebote al aparecer (el del jefe, o el que aparece al limpiar una sala); los cofres puestos en la sala no.
+var drop: bool = true
+## El cofre de la llave grande brilla más (se ve de lejos).
+var shiny: bool = false
 var _sprite: Sprite2D
 var _light: PointLight2D
 
@@ -46,23 +50,33 @@ func _ready() -> void:
 	tex.height = 64
 	_light.texture = tex
 	_light.color = Color(1.0, 0.85, 0.4)
-	_light.energy = 0.7
+	_light.energy = 1.25 if shiny else 0.7
+	_light.texture_scale = 2.0 if shiny else 1.0
 	_light.position = Vector2(0, -10)
 	add_child(_light)
 	# Cae desde arriba con un rebote.
-	_sprite.position.y = -50.0
-	var t := create_tween()
-	t.tween_property(_sprite, "position:y", -10.0, 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	t.tween_property(_sprite, "position:y", -16.0, 0.12).set_ease(Tween.EASE_OUT)
-	t.tween_property(_sprite, "position:y", -10.0, 0.12).set_ease(Tween.EASE_IN)
+	if drop and not is_open:
+		_drop()
+	if is_open:
+		_sprite.frame = 1
+		_light.energy = 0.35
 	# Se abre con el botón de acción ("Abrir"), no al tocarlo.
 	var it := Interactable.new()
 	it.name = "Use"
 	it.verb = Interactable.Verb.OPEN
 	it.reach = 30.0
 	it.bubble_offset = Vector2(0, -40)
+	it.enabled = not is_open
 	it.used.connect(open)
 	add_child(it)
+
+
+func _drop() -> void:
+	_sprite.position.y = -50.0
+	var t := create_tween()
+	t.tween_property(_sprite, "position:y", -10.0, 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	t.tween_property(_sprite, "position:y", -16.0, 0.12).set_ease(Tween.EASE_OUT)
+	t.tween_property(_sprite, "position:y", -10.0, 0.12).set_ease(Tween.EASE_IN)
 
 
 func open() -> void:

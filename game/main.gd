@@ -60,6 +60,7 @@ var elder: ElderPanel
 ## Qué se puede usar ahora (NPC, puerta, salida) y el cuadro de diálogo de los NPCs.
 var interaction: Interaction
 var dialog: DialogBox
+var map: MapPanel
 var _npcs: Dictionary = {}
 ## La casa por la que se entró (letra del plano de la aldea): al salir, el jugador queda frente a su puerta.
 var _door_back: String = ""
@@ -138,6 +139,13 @@ func _ready() -> void:
 	dialog = DialogBox.new()
 	dialog.name = "DialogBox"
 	add_child(dialog)
+	map = MapPanel.new()
+	map.name = "MapPanel"
+	add_child(map)
+	menu.open_doors_requested.connect(func() -> void:
+		if room is DungeonFloor:
+			toast.show_text(tr("MENU_DOORS_OPENED") % (room as DungeonFloor).debug_open_room())
+			_save())
 	creation = CreationPanel.new()
 	creation.name = "CreationPanel"
 	add_child(creation)
@@ -420,6 +428,8 @@ func restart() -> void:
 	choice.close()
 	inventory.close()
 	dialog.close()
+	if map:
+		map.close()
 	if smith:
 		smith.close()
 		elder.close()
@@ -471,6 +481,17 @@ func _build() -> void:
 				return
 			_door_back = letter
 			travel(place))
+	elif _room_cfg.get("tipo", "") == "mazmorra":
+		var df := DungeonFloor.new()
+		df.plan_path = _room_cfg["piso_json"]
+		room = df
+		df.message.connect(func(text: String) -> void: toast.show_text(text))
+		df.sound.connect(_sfx)
+		df.keys_changed.connect(func() -> void:
+			_refresh_hud()
+			_save())
+		df.gold_found.connect(_on_coin)
+		df.room_entered.connect(func(_id: String) -> void: _save())
 	else:
 		var r: Room = ROOM_SCENE.instantiate()
 		r.layout_path = _room_cfg["plano"]
@@ -513,6 +534,9 @@ func _build() -> void:
 	camera.area = room.bounds()
 	camera.make_current()
 	camera.snap()
+	if room is DungeonFloor:
+		(room as DungeonFloor).start(player, camera)
+	map.bind(room as DungeonFloor if room is DungeonFloor else null)
 	vignette.configure(room.vignette())
 	fx = HitFx.new()
 	add_child(fx)
@@ -531,8 +555,12 @@ func _build() -> void:
 	for letter: String in spawns:
 		for pos: Vector2 in spawns[letter]:
 			_spawn(letter, pos)
-	if Progress.floor_number > 0:
+	if Progress.floor_number > 0 or room is DungeonFloor:
 		_build_exits()
+	if room is DungeonFloor:
+		# En los pisos de salas, el portal del descanso está abierto desde el principio.
+		for ex: RoomExit in exits:
+			ex.open()
 
 
 func _connect_player() -> void:
@@ -561,6 +589,8 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 	room.add_child(e)
 	e.global_position = pos
 	e.reset_physics_interpolation()
+	if room is DungeonFloor:
+		(room as DungeonFloor).register_enemy(e)
 	if e is SkeletonBoss:
 		_boss_setup(e)
 	if not e is Dummy:
@@ -831,6 +861,11 @@ func _refresh_hud() -> void:
 	hud.set_hero_name(Progress.hero_name())
 	inventory.update_badge()
 	hud.set_gold(Progress.banked, Progress.run_gold)
+	if room is DungeonFloor:
+		var fid: String = (room as DungeonFloor).floor_id
+		hud.set_keys(DungeonState.keys(fid), DungeonState.has_big_key(fid))
+	else:
+		hud.set_keys(-1, false)
 	hud.set_place(tr(str(_room_cfg["nombre"])) if _room_cfg.has("nombre") else tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)
 
 

@@ -117,6 +117,13 @@
 			"piso": -1
 		},
 		{
+			"id": "mazmorra_prueba",
+			"tipo": "mazmorra",
+			"piso_json": "res://data/rooms/zona1/prueba.json",
+			"nombre": "DUNGEON_TEST",
+			"piso": -2
+		},
+		{
 			"id": "arbol_hueco",
 			"tipo": "interior",
 			"interior": "arbol_hueco",

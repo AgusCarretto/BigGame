@@ -18,6 +18,10 @@ var _shake_until_ms: int = 0
 var _shake_len_ms: int = 1
 var _last_us: int = 0
 var _ready_pos: bool = false
+## Deslizamiento a otra sala (mazmorra): desde dónde, cuánto lleva y cuánto dura.
+var _slide_from: Vector2
+var _slide_t: float = -1.0
+var _slide_len: float = 0.3
 
 
 func _init() -> void:
@@ -34,8 +38,21 @@ func _ready() -> void:
 	_last_us = Time.get_ticks_usec()
 
 
+## Cambia el área (la sala nueva) y se desliza hasta ella en seconds (sin seguir al blanco mientras tanto).
+func slide_to(new_area: Rect2, seconds: float) -> void:
+	_slide_from = global_position
+	area = new_area
+	_slide_t = 0.0
+	_slide_len = maxf(0.01, seconds)
+
+
+func is_sliding() -> bool:
+	return _slide_t >= 0.0
+
+
 ## Salta al blanco sin suavizado (al empezar o reiniciar la sala).
 func snap() -> void:
+	_slide_t = -1.0
 	if target:
 		_pos = _target_point()
 		_ready_pos = true
@@ -72,6 +89,14 @@ func _physics_process(delta: float) -> void:
 		snap()
 	var dt: float = delta if Engine.time_scale > 0.0 else 0.0
 	_pos = _pos.lerp(_target_point(), 1.0 - exp(-smoothing * dt / maxf(0.01, Engine.time_scale)))
+	if _slide_t >= 0.0:
+		_slide_t += dt / maxf(0.01, Engine.time_scale)
+		var k: float = clampf(_slide_t / _slide_len, 0.0, 1.0)
+		k = k * k * (3.0 - 2.0 * k)
+		global_position = _slide_from.lerp(_clamped(_pos), k)
+		if _slide_t >= _slide_len:
+			_slide_t = -1.0
+		return
 	_apply(_pos)
 
 
@@ -99,9 +124,13 @@ func _target_point() -> Vector2:
 
 
 func _apply(p: Vector2) -> void:
+	global_position = _clamped(p)
+
+
+func _clamped(p: Vector2) -> Vector2:
 	var half: Vector2 = get_viewport_rect().size / 2.0 / zoom
 	var lo: Vector2 = area.position + half
 	var hi: Vector2 = area.end - half
 	var x: float = area.get_center().x if lo.x > hi.x else clampf(p.x, lo.x, hi.x)
 	var y: float = area.get_center().y if lo.y > hi.y else clampf(p.y, lo.y, hi.y)
-	global_position = Vector2(x, y)
+	return Vector2(x, y)

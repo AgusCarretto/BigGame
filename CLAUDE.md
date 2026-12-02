@@ -61,7 +61,8 @@ game/
   room/          Room: plano (data/rooms/*.txt) + receta (data/rooms/recetas/*.json); WallTops, WallShadows
   fx/            HitFx (pausa, chispas, números), SwordTrail (estela), TargetMarker (marca del blanco)
   view/          GameCamera (suavizado, adelanto, sacudida y empujón), Vignette
-  ui/            UiText (letra), Hud, TouchControls, EndPanel, CreationPanel y los carteles de la aldea
+  ui/            UiText (letra), Hud, TouchControls, EndPanel, CreationPanel, MapPanel y los carteles de la aldea
+  dungeon/       mazmorra por salas: FloorPlan, DungeonFloor, Door, DungeonState, DungeonBits (llaves, palanca)
   main.gd        arma la sala y reinicia
 data/        combat.json, enemies.json, sounds.json, rooms/, art/ (seleccion.json, parts.json, tiles.json), credits.json
 i18n/        textos.csv
@@ -194,6 +195,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - los encargos de Elías también salen de `misiones.json`.
     - `tests/quests_test.gd`; capturas con `tools/capturas_misiones.gd`.
   - **Movimiento por cuadro:** la llegada se mide por la distancia al destino, nunca por el largo del paso del cuadro (a 120 Hz el paso es diminuto).
+- **Mazmorra nueva, hito M1 (v0.8.0, motor de salas):** decisiones en `docs/decisiones-mazmorra.md`.
+  - Grilla de 20 × 12 tiles y plantillas en `data/rooms/zona1/plantillas/` (plano y JSON). Cada piso es un JSON (`data/rooms/zona1/prueba.json`, lugar `mazmorra_prueba`).
+  - `FloorPlan` lee y talla las puertas, `DungeonFloor` arma una `Room` por sala, `Door` dibuja los nueve tipos y `DungeonState` guarda lo resuelto (clave `mazmorra`).
+  - Cámara que se desliza en 0,3 s (`GameCamera.slide_to`), llaves por piso en el HUD, mapa con la brújula (`MapPanel`) y piso de prueba con disparador en el menú.
+  - `tests/dungeon_test.gd`; capturas con `tools/capturas_mazmorra.gd`.
 
 ## Pendiente de decidir
 

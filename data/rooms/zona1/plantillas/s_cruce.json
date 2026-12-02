@@ -1,0 +1,45 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"paso"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 21
+		},
+		{
+			"semilla": 22,
+			"sin": [
+				"huesos"
+			]
+		},
+		{
+			"semilla": 23
+		}
+	]
+}

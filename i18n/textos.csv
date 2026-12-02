@@ -409,3 +409,19 @@ Q_MOON_END_2,"Marta snored like a bear, you know? The day she stopped snoring I 
 Q_MOON_END_3,"This amulet was hers. It brings luck, she said. I never needed it; you will.","Este amuleto era de ella. Trae suerte, decía. Yo nunca lo necesité; vos sí."
 BOARD_TAKE,Take %d,Tomar %d
 BOARD_DELIVER_SHORT,Deliver,Entregar
+VERB_PULL,Pull,Tirar
+MAP,Map,Mapa
+MAP_CHEST,Chest,Cofre
+MAP_BIG_KEY,Big key,Llave grande
+MAP_ELITE,Elite,Élite
+MAP_COMPASS,Alma's compass,Brújula de Alma
+DUNGEON_TEST,Test floor,Piso de prueba
+DUNGEON_NEED_KEY,It's locked. You need a small key.,Está cerrada. Necesitás una llave chica.
+DUNGEON_NEED_BIG_KEY,You need this floor's big key.,Necesitás la llave grande de este piso.
+DUNGEON_SHORTCUT,A shortcut! It stays open.,¡Un atajo! Queda abierto.
+DUNGEON_LEVER,Something opened nearby...,Algo se abrió cerca...
+DUNGEON_GOT_KEY,You got a small key!,¡Conseguiste una llave chica!
+DUNGEON_GOT_BIG_KEY,You got the big key!,¡Conseguiste la llave grande!
+MENU_DUNGEON_TEST,Test dungeon,Mazmorra de prueba
+MENU_OPEN_DOORS,Open doors here,Abrir puertas acá
+MENU_DOORS_OPENED,Doors opened: %d,Puertas abiertas: %d
