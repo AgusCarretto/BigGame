@@ -94,6 +94,7 @@
 		"shake": 2,
 		"shake_time": 0.12,
 		"flash_time": 0.1,
+		"hurt_tint_time": 0.28,
 		"camera_smoothing": 9,
 		"camera_lead": 10,
 		"kick_return": 14,

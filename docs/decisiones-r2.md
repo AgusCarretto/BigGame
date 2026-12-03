@@ -89,3 +89,49 @@ Capturas: [docs/capturas-r2/0/](capturas-r2/0/).
 26. `tools/recorrido.gd` sigue el "Ahora:" solo. Sin ayuda, de Nueva partida a la primera sala de la mazmorra: **99 s**, con las esperas de las capturas y leyendo todas las escenas. En R1 el jugador iba primero a lo de Elías (75 tiles para el otro lado) sin que nadie lo llevara. `tools/capturas_r2.gd -- 1` saca el día entero.
 
 Capturas: [docs/capturas-r2/1/](capturas-r2/1/) (`antes_r1_*` son del recorrido de R1; `despues_*` de la herramienta y `despues_recorrido_*` del recorrido nuevo).
+
+---
+
+## R2.2: claridad de pantalla y mapa (v0.12.2)
+
+### El HUD no tapa
+
+1. **Transparente sobre lo importante:** si el jugador, un enemigo o algo que se usa queda debajo del HUD o de "Ahora:", el bloque se vuelve casi transparente (30 %) mientras siga ahí. Lo que se usa se mide con su altura hasta el globito, así que entra la estatua entera. Bolsa, Mapa y Menú hacen lo mismo, cada uno por su cuenta (`Hud.important_rects`, `see_through`).
+2. **Por qué no un margen fijo:** con la pantalla de 640 × 360, correr el HUD hacia adentro le quita lugar al juego en todas las vistas. Volverlo transparente solo cuando hace falta deja el mundo entero a la vista.
+3. **La estatua se lee como estatua:** con el HUD transparente encima y sin el cartel de llegada pegado a su placa.
+
+### Carteles que no se enciman
+
+4. **El cartel de llegada ("Agus · Aldea") va abajo al centro**, lejos del HUD, del aviso y de los carteles del mundo, que casi siempre quedan arriba (el de la boca quedaba justo encima de "Mazmorra"). Va en su propio lienzo y no se vuelve transparente con el HUD.
+5. **Si llega otro, lo reemplaza** (hay uno solo). El aviso de arriba ("Bendición: Brisa") se saca al abrir el mapa, y si se cruza con "Ahora:" baja (R2.1).
+
+### Mapa del piso
+
+6. **Dónde estás:** un cuadrado verde fijo y un anillo que se abre y se apaga cada 1,1 s. La sala actual tiene un borde que late.
+7. **Nada flota fuera de una sala:** cada marca de la brújula dice su sala. Si esa sala no se visitó, se dibuja **solo el contorno punteado** (también los nichos). No se esconden: la brújula "siempre señala lo importante".
+8. **Élite vencido:** calavera gris tachada.
+9. **Llaves como en el HUD:** arriba, al lado del título, la llave chica con su número y la grande si la tenés. Los cofres con llave chica tienen su marca (antes eran "cofre").
+10. **Leyenda:** "■ Vos · ⊙ Brújula: ◆ Cofre · llave · llave grande · élite". La parte de la brújula se ve solo si ya te la dio Simón. `DungeonState.has_compass()` ahora es `Story.has_compass()`.
+
+### Llaves
+
+11. **HUD:** la llave chica con "×N" y, aparte, separada por una raya, la grande: apagada hasta tenerla. Solo aparece si el piso tiene una.
+12. **Puertas:** las de cerrojo y la grande muestran, flotando sobre el candado, la llave que piden (chica o grande). Desaparece al abrir.
+13. **Una sala con llave avisa:** el cofre con llave brilla (también el de la llave chica), la llave flota y titila encima mientras está cerrado y suena un tintineo al entrar (`DungeonFloor.key_waiting`). En el mapa, la brújula la marca.
+
+### La silueta blanca de la encrucijada
+
+14. **Qué era:** el jugador recibiendo un golpe (100 → 90): el destello blanco lo volvía una silueta irreconocible, y el "10" naranja era el daño recibido, muy parecido al que pega.
+15. **Arreglo:** el jugador ya no destella en blanco, **se tiñe de rojo** un instante (`feel.hurt_tint_time`, 0,28 s). El blanco queda para lo que el jugador golpea. Lo que recibe sale en **rojo fuerte y con "-"** ("-10"). "Reducir efectos" también saca el tinte.
+
+### Murciélagos
+
+16. **Contraste:** contorno oscuro de 1 px (nuevo en el shader `palette_flash`, `SheetVisual.set_outline`) y el dibujo un poco más claro. No se agrandaron: a escala no entera el pixel art se deforma, y a ×2 quedaban del tamaño del jugador.
+17. **Sombra:** más grande y firme (18 × 6, 50 %).
+18. **Aleteo:** de 12 a 9 cuadros por segundo, para que se lea cada batida.
+
+### Pruebas
+
+19. `tests/clarity_test.gd`: HUD transparente, cartel de llegada, llaves (HUD, puertas, cofres), mapa (marcas con sala, élite tachado, aviso, leyenda) y el "-" del daño recibido.
+
+Capturas: [docs/capturas-r2/2/](capturas-r2/2/) (`antes_r1_*` del recorrido de R1, `despues_*` con `tools/capturas_r2.gd -- 2`).

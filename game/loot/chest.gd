@@ -15,8 +15,12 @@ var is_open: bool = false
 var drop: bool = true
 ## El cofre de la llave grande brilla más (se ve de lejos).
 var shiny: bool = false
+## R2.2: el cofre que guarda una llave lo anuncia (la llave flota y titila arriba mientras está cerrado).
+var hint_icon: Texture2D
 var _sprite: Sprite2D
 var _light: PointLight2D
+var _hint: Sprite2D
+var _t: float = 0.0
 
 
 func _ready() -> void:
@@ -69,6 +73,22 @@ func _ready() -> void:
 	it.enabled = not is_open
 	it.used.connect(open)
 	add_child(it)
+	if hint_icon and not is_open:
+		_hint = Sprite2D.new()
+		_hint.name = "KeyHint"
+		_hint.texture = hint_icon
+		_hint.position = Vector2(0, -30)
+		_hint.z_index = 20
+		add_child(_hint)
+
+
+func _process(delta: float) -> void:
+	if _hint == null:
+		return
+	_t += delta
+	_hint.position.y = -30.0 + round(sin(_t * 2.6) * 2.0)
+	_hint.modulate = Color(1, 1, 1, 0.75 + 0.25 * sin(_t * 5.0))
+	_light.energy = (1.25 if shiny else 0.7) + 0.25 * sin(_t * 3.0)
 
 
 func _drop() -> void:
@@ -88,6 +108,9 @@ func open() -> void:
 		it.enabled = false
 	_sprite.frame = 1
 	_light.energy = 1.3
+	if _hint:
+		_hint.queue_free()
+		_hint = null
 	var sparks := CPUParticles2D.new()
 	sparks.position = Vector2(0, -14)
 	sparks.one_shot = true

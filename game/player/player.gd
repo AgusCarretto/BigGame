@@ -506,7 +506,9 @@ func take_hit(damage: int, from: Vector2) -> bool:
 		return false
 	_health.make_invulnerable(float(_cfg["player"]["hurt_invuln"]))
 	_knock = (global_position - from).normalized() * float(_cfg["player"]["hurt_knockback"])
-	_visual.flash(float(_cfg["feel"]["flash_time"]))
+	# R2.2: el jugador no se pone blanco al recibir (quedaba una silueta que no se reconocía): se tiñe de rojo un
+	# instante. El destello blanco queda para lo que el jugador golpea.
+	_hurt_tint()
 	Haptics.vibrate(int(_cfg["feel"].get("hurt_vibration_ms", 60)))
 	hurt.emit(damage)
 	if _health.is_dead():
@@ -515,6 +517,13 @@ func take_hit(damage: int, from: Vector2) -> bool:
 		state = State.FREE
 		channel_broken.emit()
 	return true
+
+
+func _hurt_tint() -> void:
+	if not _visual.flash_enabled:
+		return
+	var t := create_tween().set_ignore_time_scale()
+	t.tween_method(func(v: float) -> void: _visual.set_tint(v), 0.65, 0.0, float(_cfg["feel"].get("hurt_tint_time", 0.28)))
 
 
 ## Leer el pergamino de regreso: quieto, con los brazos en alto, hasta que termine o lo corten de un golpe.

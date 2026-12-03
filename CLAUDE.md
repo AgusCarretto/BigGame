@@ -235,6 +235,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - "Ahora:" y aguja en el HUD (`Hud.set_goal`, `set_compass`). Misiones, tablero y pesca recién con `Story.side_open()`.
     - Textos según el cuerpo: `Story.tr_key` (`CLAVE_GIRL`). Jerarquía: `Interactable.tier`, `Village.sign_color`. La boca: `MouthLandmark`.
     - `tests/story_test.gd`.
+  - **R2.2, claridad:** HUD transparente sobre lo importante (`Hud.see_through`), cartel de llegada abajo, mapa (anillo de dónde estás, contornos de salas marcadas, élite tachado, llaves, leyenda), llaves en puertas y cofres, el jugador herido se tiñe de rojo y el daño recibido va con "-", contorno de 1 px en el shader (`SheetVisual.set_outline`). `tests/clarity_test.gd`.
 
 ## Pendiente de decidir
 

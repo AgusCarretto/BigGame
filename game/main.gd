@@ -1433,7 +1433,7 @@ func _refresh_hud() -> void:
 	hud.set_blessings(Blessings.active())
 	if room is DungeonFloor:
 		var fid: String = (room as DungeonFloor).floor_id
-		hud.set_keys(DungeonState.keys(fid), DungeonState.has_big_key(fid))
+		hud.set_keys(DungeonState.keys(fid), DungeonState.has_big_key(fid), (room as DungeonFloor).has_big_key_chest())
 	else:
 		hud.set_keys(-1, false)
 	hud.set_place(tr(str(_room_cfg["nombre"])) if _room_cfg.has("nombre") else tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)

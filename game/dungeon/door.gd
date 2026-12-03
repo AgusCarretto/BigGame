@@ -47,6 +47,8 @@ var _size: Vector2
 var _body: StaticBody2D
 var _shape: CollisionShape2D
 var _uses: Array[Interactable] = []
+## R2.2: la llave que pide (chica o grande), flotando sobre el candado mientras está cerrada.
+var key_sign: Sprite2D
 var _tween: Tween
 ## Golpes recibidos (muro falso).
 var hits: int = 0
@@ -95,6 +97,17 @@ func _ready() -> void:
 			it.used.connect(func() -> void: use_requested.emit(self))
 			add_child(it)
 			_uses.append(it)
+	if tipo in ["cerrojo", "grande"] and not is_open:
+		key_sign = Sprite2D.new()
+		key_sign.name = "KeySign"
+		key_sign.texture = DungeonBits.key_texture(tipo == "grande")
+		key_sign.position = (_size / 2.0 + Vector2(0, -6)).round()
+		key_sign.z_index = 30
+		key_sign.z_as_relative = false
+		add_child(key_sign)
+		var bob := key_sign.create_tween().set_loops()
+		bob.tween_property(key_sign, "position:y", key_sign.position.y - 2.0, 0.6).set_trans(Tween.TRANS_SINE)
+		bob.tween_property(key_sign, "position:y", key_sign.position.y, 0.6).set_trans(Tween.TRANS_SINE)
 
 
 ## Dónde se para el jugador para usarla desde esa sala (fuera del hueco, en el piso de la sala).
@@ -168,6 +181,9 @@ func open(animate: bool = true) -> void:
 	remove_from_group(&"golpeables")
 	for it: Interactable in _uses:
 		it.enabled = false
+	if key_sign:
+		key_sign.queue_free()
+		key_sign = null
 	_shape.set_deferred("disabled", true)
 	_animate(1.0, animate)
 	opened.emit(self)

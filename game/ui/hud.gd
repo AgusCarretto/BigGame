@@ -40,12 +40,15 @@ var _xp_frac: float = 0.0
 var _xp_shown: float = 0.0
 var _level_pop: float = 0.0
 var _draw: Control
+## El cartel de llegada va en su propio lienzo: no se vuelve transparente con el HUD.
+var _banner: Control
 var _font: Font
 ## Llaves del piso (solo en la mazmorra): chicas (ícono y número) y la grande (si la tenés).
 var _keys: int = -1
 ## Bendiciones del altar que tenés en esta bajada (íconos a la derecha del nivel).
 var _blessings: Array = []
 var _big_key: bool = false
+var _big_slot: bool = false
 ## "Ahora: …" (Story), chico y discreto debajo del bloque, con la aguja de la Brújula de Alma si ya la tenés.
 var _goal: String = ""
 var _goal_pop: float = 0.0
@@ -53,6 +56,12 @@ var _compass_on: bool = false
 var _compass_angle: float = 0.0
 var _needle: float = 0.0
 var _needle_t: float = 0.0
+## R2.2: si algo importante del mundo (el jugador, un enemigo, algo que se usa, la estatua) queda debajo del HUD o
+## de los botones de arriba, se vuelven casi transparentes para que se lea lo de abajo.
+const SEE_THROUGH: float = 0.3
+## Cartel de llegada: abajo al centro, lejos del HUD, del aviso y de los carteles del mundo de arriba.
+const BANNER_BOTTOM: float = 52.0
+var _see_through: float = 1.0
 const GOAL_TEXT: Color = Color(0.93, 0.89, 0.8)
 const COMPASS_R: float = 6.0
 
@@ -65,6 +74,11 @@ func _ready() -> void:
 	_draw.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_draw.draw.connect(_on_draw)
 	add_child(_draw)
+	_banner = Control.new()
+	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banner.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_banner.draw.connect(_on_draw_banner)
+	add_child(_banner)
 	_font = UiText.font()
 
 
@@ -98,9 +112,11 @@ func _blessings_width() -> float:
 	return 0.0 if _blessings.is_empty() else 6.0 + _blessings.size() * 11.0
 
 
-func set_keys(keys: int, big: bool) -> void:
+## R2.2: las chicas con su número y, aparte, el lugar de la llave grande (apagado hasta tenerla) si el piso tiene una.
+func set_keys(keys: int, big: bool, big_slot: bool = false) -> void:
 	_keys = keys
 	_big_key = big
+	_big_slot = big_slot or big
 
 
 func shown_keys() -> int:
@@ -110,7 +126,7 @@ func shown_keys() -> int:
 func _keys_width() -> float:
 	if _keys < 0:
 		return 0.0
-	return 12 + 9 + _w(str(_keys)) + (14.0 if _big_key else 0.0)
+	return 12 + 9 + _w("×%d" % _keys) + (18.0 if _big_slot else 0.0)
 
 
 func shown_gold() -> int:
@@ -238,7 +254,7 @@ static func fade_under_ui(item: Control, delta: float) -> void:
 func banner_rect() -> Rect2:
 	var t: String = _banner_text()
 	var w: float = _w(t)
-	return Rect2(Vector2(320 - w / 2.0 - 8, 40), Vector2(w + 16, LINE + 8))
+	return Rect2(Vector2(320 - w / 2.0 - 8, 360 - BANNER_BOTTOM), Vector2(w + 16, LINE + 8))
 
 
 func _on_hp(hp: int, max_hp: int) -> void:
@@ -257,7 +273,47 @@ func _process(delta: float) -> void:
 	# La aguja gira con un poco de inercia y tiembla apenas, como una brújula de verdad.
 	_needle_t += delta
 	_needle = lerp_angle(_needle, _compass_angle + sin(_needle_t * 2.3) * 0.05, minf(1.0, delta * 6.0))
+	_fade_over_world(delta)
 	_draw.queue_redraw()
+	_banner.queue_redraw()
+
+
+## Lo importante del mundo, en rectángulos de pantalla: el jugador, los enemigos y lo que se usa (con su altura,
+## hasta el globito: la estatua entera, un NPC con la cabeza).
+func important_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for n: Node in get_tree().get_nodes_in_group(&"player") + get_tree().get_nodes_in_group(&"enemies"):
+		if n is Node2D and (n as Node2D).is_visible_in_tree():
+			var o: Vector2 = (n as Node2D).get_global_transform_with_canvas().origin
+			out.append(Rect2(o + Vector2(-14, -44), Vector2(28, 48)))
+	for n: Node in get_tree().get_nodes_in_group(&"interactables"):
+		var it := n as Interactable
+		if it and it.enabled and it.is_visible_in_tree():
+			var o: Vector2 = it.get_global_transform_with_canvas().origin
+			var h: float = maxf(24.0, -it.bubble_offset.y)
+			out.append(Rect2(o + Vector2(-16, -h), Vector2(32, h + 4)))
+	return out
+
+
+func see_through() -> float:
+	return _see_through
+
+
+func _fade_over_world(delta: float) -> void:
+	var block: Rect2 = screen_rect()
+	if _goal != "":
+		block = block.merge(goal_rect())
+	var rects: Array[Rect2] = important_rects()
+	var under: bool = rects.any(func(r: Rect2) -> bool: return r.intersects(block))
+	_see_through = move_toward(_see_through, SEE_THROUGH if under else 1.0, delta * 5.0)
+	_draw.modulate.a = _see_through
+	for b: Control in get_tree().get_nodes_in_group(&"top_buttons"):
+		if not b.is_visible_in_tree():
+			continue
+		var br: Rect2 = b.get_global_rect()
+		var hit: bool = rects.any(func(r: Rect2) -> bool: return r.intersects(br))
+		var a: float = move_toward(b.modulate.a, SEE_THROUGH if hit else 1.0, delta * 5.0)
+		b.modulate.a = a
 
 
 func _w(s: String) -> float:
@@ -306,26 +362,31 @@ func _on_draw() -> void:
 	if _keys >= 0:
 		gx += 12
 		_draw.draw_texture(DungeonBits.key_texture(false), Vector2(gx, gy - 11 + _gold_pop * 2.0))
-		_text(Vector2(gx + 9, gy + _gold_pop * 2.0), str(_keys), Color(0.92, 0.92, 0.95))
-		gx += 9 + _w(str(_keys))
-		if _big_key:
-			_draw.draw_texture(DungeonBits.key_texture(true), Vector2(gx + 4, gy - 13 + _gold_pop * 2.0))
-			gx += 14
+		_text(Vector2(gx + 9, gy + _gold_pop * 2.0), "×%d" % _keys, Color(0.92, 0.92, 0.95))
+		gx += 9 + _w("×%d" % _keys)
+		if _big_slot:
+			# La grande va aparte, con un separador; sin tenerla, la silueta apagada.
+			_draw.draw_rect(Rect2(gx + 4, gy - 11, 1, 11), Color(1, 1, 1, 0.25))
+			_draw.draw_texture(DungeonBits.key_texture(true), Vector2(gx + 8, gy - 13 + _gold_pop * 2.0), Color.WHITE if _big_key else Color(0.3, 0.3, 0.35, 0.6))
+			gx += 18
 	if _clock != "":
 		_text(Vector2(maxf(gx + 12, p.x + BAR_SIZE.x + 8), gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
 	_draw_goal()
-	# Cartel de llegada: nombre y lugar, arriba al centro, y se va solo.
+
+
+## Cartel de llegada: nombre y lugar, abajo al centro, y se va solo.
+func _on_draw_banner() -> void:
 	if _place_t > 0.0 and _place != "":
 		var a: float = clampf(_place_t / PLACE_FADE, 0.0, 1.0)
 		var br: Rect2 = banner_rect()
-		_draw.draw_rect(br, Color(PANEL, PANEL.a * a))
+		_banner.draw_rect(br, Color(PANEL, PANEL.a * a))
 		var x: float = br.position.x + 8
 		var by: float = br.position.y + 16
 		if _hero_name != "":
 			for part: Array in [[_hero_name, GOLD], [" · ", Color(0.7, 0.66, 0.6)]]:
-				_text_a(Vector2(x, by), part[0], part[1], a)
+				_text_a(Vector2(x, by), part[0], part[1], a, _banner)
 				x += _w(part[0])
-		_text_a(Vector2(x, by), _place, Color(0.95, 0.92, 0.85), a)
+		_text_a(Vector2(x, by), _place, Color(0.95, 0.92, 0.85), a, _banner)
 
 
 func _draw_goal() -> void:
@@ -348,6 +409,7 @@ func _draw_goal() -> void:
 	_text(Vector2(x, gr.position.y + 15), _goal, GOAL_TEXT.lerp(GOLD, _goal_pop))
 
 
-func _text_a(pos: Vector2, s: String, color: Color, a: float) -> void:
-	_draw.draw_string_outline(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, Color(UiText.OUTLINE, a))
-	_draw.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(color, a))
+func _text_a(pos: Vector2, s: String, color: Color, a: float, on: Control = null) -> void:
+	var c: Control = on if on else _draw
+	c.draw_string_outline(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, Color(UiText.OUTLINE, a))
+	c.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(color, a))

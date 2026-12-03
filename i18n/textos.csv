@@ -574,3 +574,6 @@ RETURN_SAY_1,There you are! How is it down there?,¡Ahí subió! ¿Cómo está a
 RETURN_SAY_2,We were waiting for you. Lots of critters?,Te estábamos esperando. ¿Hay muchos bichos?
 RETURN_SAY_3,Look who came up! Tell us everything.,"¡Mirá quién subió! Contá, contá."
 RETURN_SAY_4,"You smell like cave. That's a good sign, I think.","Tenés olor a cueva. Eso es buena señal, creo."
+MAP_YOU,You,Vos
+MAP_COMPASS_SHOWS,Compass:,Brújula:
+MAP_KEY,Key,Llave

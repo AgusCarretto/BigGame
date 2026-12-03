@@ -16,6 +16,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	layer = 15
+	add_to_group(&"toast")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_fade = ColorRect.new()
 	_fade.color = Color(0.03, 0.02, 0.05, 1)
@@ -59,6 +60,13 @@ func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75)) -> void:
 	_tween.tween_property(_label, "modulate:a", 1.0, 0.15)
 	_tween.tween_interval(1.6)
 	_tween.tween_property(_label, "modulate:a", 0.0, 0.4)
+
+
+## Lo saca ya (al abrir el mapa, para que no quede encima).
+func clear() -> void:
+	if _tween:
+		_tween.kill()
+	_label.modulate.a = 0.0
 
 
 func current_text() -> String:

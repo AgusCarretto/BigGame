@@ -27,6 +27,8 @@ func _initialize() -> void:
 			await _menu()
 		"1":
 			await _first_day()
+		"2":
+			await _screen_and_map()
 	quit()
 
 
@@ -124,6 +126,63 @@ func _first_day() -> void:
 	await _wait(0.4)
 	await _shot("13_diario")
 	main.inventory.close()
+
+
+## R2.2: el HUD sobre la estatua, el cartel de llegada, el golpe recibido, los murciélagos, llaves, puertas y mapa.
+func _screen_and_map() -> void:
+	Progress.hour = 10.0
+	var v: Village = main.room as Village
+	var statue: Node2D = v.find_child("LookStatue", true, false)
+	_place(statue.global_position + Vector2(250, 150))
+	await _wait(1.5)
+	await _shot("01_estatua_bajo_hud")
+	main.go_to("aldea")
+	await _wait(0.5)
+	await _shot("02_cartel_de_llegada")
+	main.go_to("zona1_piso1")
+	await _wait(1.0)
+	var df: DungeonFloor = main.room as DungeonFloor
+	await _room(df, "murcielagos", Vector2(0, 40))
+	await _shot("03_murcielagos_dormidos")
+	for e: Variant in df.enemies_in("murcielagos"):
+		(e as Enemy).state = 1
+	await _wait(1.2)
+	await _shot("04_murcielagos_volando")
+	await _room(df, "encrucijada", Vector2(-90, 30))
+	await _shot("05_encrucijada_puerta_con_llave")
+	main.player.take_hit(10, main.player.global_position + Vector2(20, 0))
+	await _wait(0.08)
+	await _shot("06_golpe_recibido")
+	await _room(df, "placas", Vector2(0, 30))
+	df.call("_on_solved", "placas")
+	await _wait(1.2)
+	await _shot("07_cofre_con_llave")
+	for r: Dictionary in df.plan.rooms:
+		if not str(r["id"]).begins_with("nicho") and r["id"] != "elite":
+			DungeonState.visit(df.floor_id, r["id"])
+	DungeonState.add_key(df.floor_id, 1)
+	main.call("_refresh_hud")
+	main.toast.show_text(tr("BLESSED") % "Brisa")
+	await _room(df, "encrucijada", Vector2(0, 30))
+	await _shot("08_hud_llaves")
+	main.map.open()
+	await _wait(0.5)
+	await _shot("09_mapa")
+	main.map.close()
+	DungeonState.set_cleared(df.floor_id, "elite")
+	DungeonState.visit(df.floor_id, "elite")
+	DungeonState.give_big_key(df.floor_id)
+	main.map.open()
+	await _wait(0.3)
+	await _shot("10_mapa_elite_vencido")
+	main.map.close()
+
+
+func _room(df: DungeonFloor, id: String, off: Vector2) -> void:
+	_place(df.room_rect(id).get_center() + off)
+	await _wait(0.3)
+	main.camera.snap()
+	await _wait(0.6)
 
 
 func _place(at: Vector2) -> void:

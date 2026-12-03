@@ -5,7 +5,8 @@ extends Node2D
 ## La pausa se mide con reloj real, porque frena el tiempo del juego. Los valores salen de combat.json (feel).
 
 const ENEMY_DAMAGE: Color = Color(1, 1, 1)
-const PLAYER_DAMAGE: Color = Color(1.0, 0.35, 0.3)
+## R2.2: lo que recibe el jugador va en rojo fuerte y con "-", para no confundirlo con lo que pega.
+const PLAYER_DAMAGE: Color = Color(1.0, 0.22, 0.22)
 const HEAL: Color = Color(0.45, 1.0, 0.5)
 const STOP_SCALE: float = 0.0
 
@@ -31,7 +32,7 @@ func _exit_tree() -> void:
 
 ## Número, pausa de impacto (la del paso del combo, o la de recibir daño) y sacudida.
 func impact(target: Node2D, amount: int, color: Color = ENEMY_DAMAGE, stop: float = -1.0) -> void:
-	number(target, str(amount), color)
+	number(target, ("-%d" % amount) if color == PLAYER_DAMAGE else str(amount), color)
 	hitstop(stop if stop >= 0.0 else float(_feel["hurt_hitstop"]))
 	if camera:
 		camera.shake(float(_feel["shake"]), float(_feel["shake_time"]))

@@ -322,7 +322,9 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 	chest.name = "Chest_%s_%d" % [room_id, i]
 	chest.drop = dropping
 	chest.is_open = chest_open(room_id, i)
-	chest.shiny = c["contenido"] == "llave_grande" or c["contenido"] == "equipo"
+	chest.shiny = c["contenido"] in ["llave_grande", "equipo", "llave"]
+	if c["contenido"] in ["llave", "llave_grande"]:
+		chest.hint_icon = DungeonBits.key_texture(c["contenido"] == "llave_grande")
 	match str(c["contenido"]):
 		"equipo":
 			chest.prize_icon = load(str(Progress.item_def(str(c["objeto"])).get("icono", "")))
@@ -411,7 +413,29 @@ func _enter(room_id: String, slide: bool) -> void:
 	if DungeonState.has_compass() and has_secret(room_id):
 		compass_chime.emit(room_id)
 		sound.emit("coin", 1.8)
+	elif key_waiting(room_id):
+		# R2.2: la sala guarda una llave sin sacar: un tintineo al entrar (además del brillo del cofre y el mapa).
+		sound.emit("coin", 1.4)
 	room_entered.emit(room_id)
+
+
+## Si el piso tiene llave grande (para el lugar de la llave grande en el HUD).
+func has_big_key_chest() -> bool:
+	for r: Dictionary in plan.rooms:
+		for c: Dictionary in r["cfg"].get("cofres", []):
+			if str(c["contenido"]) == "llave_grande":
+				return true
+	return false
+
+
+## Si la sala tiene un cofre cerrado con una llave adentro.
+func key_waiting(room_id: String) -> bool:
+	var r: Dictionary = plan.room(room_id)
+	var list: Array = r["cfg"].get("cofres", []) if not r.is_empty() else []
+	for i: int in list.size():
+		if str(list[i]["contenido"]) in ["llave", "llave_grande"] and not chest_open(room_id, i):
+			return true
+	return false
 
 
 ## Si la sala tiene enemigos, nunca se limpió y tiene rejas de combate, las rejas bajan cuando el jugador sale del hueco.
@@ -782,10 +806,12 @@ func map_info() -> Dictionary:
 			if opened:
 				out_chests.append({"celda": at, "contenido": list[i]["contenido"]})
 			elif DungeonState.has_compass():
-				marks.append({"celda": at, "tipo": "llave_grande" if list[i]["contenido"] == "llave_grande" else "cofre"})
+				var kind: String = str(list[i]["contenido"])
+				marks.append({"celda": at, "sala": r["id"], "tipo": kind if kind in ["llave", "llave_grande"] else "cofre"})
 		if DungeonState.has_compass() and (r["etiquetas"] as Array).has("elite"):
-			marks.append({"celda": Vector2(r["celda"]) + Vector2(r["tam"]) / 2.0, "tipo": "elite"})
+			var beaten: bool = DungeonState.is_cleared(floor_id, str(r["id"]))
+			marks.append({"celda": Vector2(r["celda"]) + Vector2(r["tam"]) / 2.0, "sala": r["id"], "tipo": "elite_vencido" if beaten else "elite"})
 	var size := Vector2i.ZERO
 	for r: Dictionary in plan.rooms:
 		size = size.max((r["celda"] as Vector2i) + (r["tam"] as Vector2i))
-	return {"salas": out_rooms, "puertas": out_doors, "cofres": out_chests, "brujula": marks, "tam": size, "jugador": _player.global_position / (Vector2(FloorPlan.CELL) * FloorPlan.TILE) if _player and is_instance_valid(_player) else Vector2(-1, -1)}
+	return {"salas": out_rooms, "puertas": out_doors, "cofres": out_chests, "brujula": marks, "tam": size, "llaves": DungeonState.keys(floor_id), "llave_grande": DungeonState.has_big_key(floor_id), "jugador": _player.global_position / (Vector2(FloorPlan.CELL) * FloorPlan.TILE) if _player and is_instance_valid(_player) else Vector2(-1, -1)}

@@ -43,6 +43,12 @@ func build(id: String) -> void:
 	add_child(_sprite)
 
 
+## Contorno oscuro de 1 px alrededor del dibujo (0 lo saca).
+func set_outline(amount: float, color: Color = Color(0.06, 0.03, 0.08)) -> void:
+	(_sprite.material as ShaderMaterial).set_shader_parameter("outline", amount)
+	(_sprite.material as ShaderMaterial).set_shader_parameter("outline_color", color)
+
+
 func sprite() -> Sprite2D:
 	return _sprite
 

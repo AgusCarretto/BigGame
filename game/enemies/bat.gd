@@ -26,7 +26,11 @@ func _ready() -> void:
 	_noise.seed = randi()
 	_noise.frequency = 0.8
 	_t = randf() * 10.0
-	_shadow.size = Vector2(16, 5)
+	# R2.2: contorno para que se lea contra el piso y una sombra más firme debajo.
+	_visual.set_outline(float(cfg.get("outline", 1.0)))
+	_visual.modulate = Color(1.3, 1.22, 1.3)
+	_shadow.size = Vector2(18, 6)
+	_shadow.alpha = 0.5
 
 
 func _think(delta: float) -> void:

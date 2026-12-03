@@ -90,7 +90,6 @@ static func give_big_key(floor_id: String) -> void:
 	floor_state(floor_id)["llave_grande"] = true
 
 
-## La brújula de Alma: Simón la regala antes de la primera bajada (historia.md, §11.4). Hasta que esté esa escena, se
-## tiene siempre.
+## La brújula de Alma: Simón la regala antes de la primera bajada (historia.md, §11.4; R2.1).
 static func has_compass() -> bool:
-	return true
+	return Story.has_compass()
