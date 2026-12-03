@@ -252,3 +252,14 @@ Capturas: [docs/capturas-r2/3/](capturas-r2/3/) (`antes_*` antes de R2.3, `despu
 11. `tests/feel_test.gd`: pasos de piedra caminando en la mazmorra, madera en la casa y pasto, tierra y piedra en la región; los sonidos; el silbido al aire; la moneda que vuela y el número que la espera; el remate (desarmado, huesos, cámara lenta, cartel, oro y vuelta al tiempo normal).
 
 Capturas: [docs/capturas-r2/4/](capturas-r2/4/). Las `antes_*` salen de la misma captura (`tools/capturas_r2.gd -- 4`) corrida sobre el commit de R2.3.
+
+## Cierre de R2
+
+- **Recorrido de jugador nuevo otra vez** (`tools/recorrido.gd`): [docs/revision/recorrido-r2/](revision/recorrido-r2/). La primera sala de la mazmorra llega a los 96 s de "Nueva partida".
+- **Ojos nuevos, con un subagente que vio solo las capturas:** [docs/revision/ojos-nuevos-r2.md](revision/ojos-nuevos-r2.md), comparado con R1.
+  - **Se resolvieron:** el objetivo al empezar, Simón como compañero, el remate y el oro del Capitán, el menú, el mapa y los Diez.
+  - **Queda para antes del M5:**
+    - el "!" de lo secundario compite con el de la historia;
+    - el HUD se transparenta de más;
+    - el "+N" del oro no se explica;
+    - el objetivo no cambia después del élite.

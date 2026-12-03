@@ -251,6 +251,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - monedas que vuelan al contador (`Hud.fly_coin`);
     - remate del Capitán (`Main._captain_finale`, `BoneBurst`, `VictoryBanner`, `feel.remate`).
     - `tests/feel_test.gd`.
+  - **Cierre de R2:** recorrido en `docs/revision/recorrido-r2/` y ojos nuevos en `docs/revision/ojos-nuevos-r2.md` (qué mejoró y qué queda antes del M5).
 
 ## Pendiente de decidir
 
