@@ -116,7 +116,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	# El lugar de pesca: frente al jugador, si tiene caña, mira al agua y está libre.
 	if phase == Phase.IDLE:
-		var ok: bool = Progress.best_rod() != "" and p.state == Player.State.FREE
+		var ok: bool = Progress.best_rod() != "" and p.state == Player.State.FREE and Story.side_open()
 		var target: Vector2 = p.global_position + p.facing * 30.0 + Vector2(0, -4)
 		var s: String = spot_at(target, p.global_position) if ok else ""
 		_spot_it.enabled = s != ""
@@ -130,6 +130,9 @@ func _physics_process(_delta: float) -> void:
 # --- Escena de Simón (la caña de bambú) ---
 
 func _check_simon_scene(p: Player) -> void:
+	# La pesca llega con el juego abierto (Story: después de la primera vuelta de la mazmorra).
+	if not Story.side_open():
+		return
 	if Progress.rods.has("bambu") or bool(Progress.secrets.get("pesca_escena", false)):
 		return
 	if Progress.hour < 13.0 or Progress.hour >= 17.0:

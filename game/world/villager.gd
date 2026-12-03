@@ -33,6 +33,8 @@ var partner: Villager
 ## Lo que hace al llegar (guiado): quieto, sentado, trabajar, pasear, y los trabajos con herramienta (WorkTool.KINDS).
 var activity: String = "quieto"
 var work_every: float = WORK_EVERY
+## Veces la velocidad de caminar (Simón acompañando camina al paso del jugador).
+var speed_scale: float = 1.0
 
 var _path: PackedVector2Array = PackedVector2Array()
 var _visual: CharacterVisual
@@ -102,6 +104,14 @@ func is_sitting() -> bool:
 
 func is_walking() -> bool:
 	return _visual.anim == "walk"
+
+
+## Se queda quieto mirando hacia `dir` (corta el camino que estaba haciendo).
+func stop(dir: Vector2) -> void:
+	_path = PackedVector2Array()
+	look = dir
+	activity = "quieto"
+	_visual.play("idle", dir)
 
 
 func is_traveling() -> bool:
@@ -203,17 +213,17 @@ func _guided(delta: float) -> void:
 
 
 func _step(to: Vector2, delta: float) -> void:
-	velocity = to.normalized() * SPEED
+	velocity = to.normalized() * SPEED * speed_scale
 	var before: Vector2 = global_position
 	move_and_slide()
 	# Si el jugador le corta el paso, espera quieto mirándolo.
-	if global_position.distance_to(before) < SPEED * delta * 0.3:
+	if global_position.distance_to(before) < SPEED * speed_scale * delta * 0.3:
 		_blocked_t += delta
 		if _blocked_t > 0.25:
 			_visual.play("idle", to)
 	else:
 		_blocked_t = 0.0
-		_visual.play("walk", to, 0.6)
+		_visual.play("walk", to, 0.6 * speed_scale)
 
 
 func _walk(delta: float) -> void:

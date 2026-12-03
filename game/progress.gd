@@ -67,6 +67,9 @@ static var storage: Dictionary = {}
 static var scrolls: int = 0
 ## Zonas de la mazmorra alcanzadas además de la 1 (data/zonas.json).
 static var zones: Array = []
+## La historia (Story): {"etapa": id de data/historia.json}. Partida nueva: el juego abierto ("libre"); el despertar
+## la lleva al primer día.
+static var story: Dictionary = {"etapa": "libre"}
 static var _fish_cfg: Dictionary = {}
 const START_HOUR: float = 8.0
 
@@ -101,6 +104,7 @@ static func new_game() -> void:
 	storage = empty_storage()
 	scrolls = 0
 	zones = []
+	story = {"etapa": "libre"}
 	level = 1
 	xp = 0
 	points = 0
@@ -205,7 +209,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "zonas": zones.duplicate()}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "zonas": zones.duplicate(), "historia": story.duplicate(true)}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -246,6 +250,7 @@ static func from_dict(d: Dictionary) -> void:
 		for z: Variant in zl:
 			if not zones.has(int(z)):
 				zones.append(int(z))
+	story = Story.clean(d.get("historia"), deepest, not hero.is_empty())
 
 
 static func _counts(v: Variant) -> Dictionary:

@@ -312,6 +312,13 @@ func _classify_ground() -> void:
 				_ground[c] = "" # se decide por los vecinos
 			else:
 				_ground[c] = "pasto"
+	# Caminos empedrados (recipe.empedrado, el del norte a la boca): mismo trazado, piso de plaza.
+	for e: Dictionary in recipe.get("empedrado", []):
+		var r := Rect2i(int(e["en"][0]), int(e["en"][1]), int(e["en"][2]), int(e["en"][3]))
+		for y: int in range(r.position.y, r.end.y):
+			for x: int in range(r.position.x, r.end.x):
+				if _char(Vector2i(x, y)) == str(e["de"]):
+					_ground[Vector2i(x, y)] = "plaza"
 	# Las cosas se paran sobre el piso que más las rodea (la plaza gana: los puestos y faroles de la plaza).
 	for c: Vector2i in _ground.keys():
 		if _ground[c] != "":
@@ -558,8 +565,10 @@ func _build_cliff() -> void:
 		it.position = base
 		it.bubble_offset = Vector2(0, -40)
 		it.used.connect(func() -> void: descend_requested.emit())
+		it.tier = Interactable.Tier.STORY
 		add_child(it)
 		_sign(base - Vector2(0, 70), "SIGN_DUNGEON")
+		MouthLandmark.build(self, base)
 	if fall.size != Vector2i.ZERO and recipe.has("cascada"):
 		var fc: Dictionary = recipe["cascada"]
 		for f: String in fc["cuadros"]:
@@ -982,6 +991,7 @@ func _house(door: Vector2i, letter: String) -> void:
 		it.position = door_world - Vector2(0, 6)
 		it.bubble_offset = Vector2(0, -62)
 		it.used.connect(func() -> void: enter_requested.emit(place, letter))
+		it.tier = Interactable.Tier.SERVICE
 		add_child(it)
 		if Hours.has_hours(place):
 			_hours_board(door_world, place)
@@ -991,6 +1001,7 @@ func _house(door: Vector2i, letter: String) -> void:
 		knock.name = "Knock_" + letter
 		knock.verb = Interactable.Verb.KNOCK
 		knock.reach = 30.0
+		knock.tier = Interactable.Tier.AMBIENT
 		knock.position = door_world - Vector2(0, 6)
 		knock.bubble_offset = Vector2(0, -62)
 		var owner: Dictionary = cfg["dueno"]
@@ -1566,6 +1577,7 @@ func _entrance(base: Vector2) -> void:
 	it.position = base - Vector2(0, 14)
 	it.bubble_offset = Vector2(0, -44)
 	it.used.connect(func() -> void: descend_requested.emit())
+	it.tier = Interactable.Tier.STORY
 	add_child(it)
 	_sign(base - Vector2(0, 58), "SIGN_DUNGEON")
 
@@ -1598,8 +1610,21 @@ func _hours_board(door_world: Vector2, place: String) -> void:
 
 
 ## Cartel flotante con el nombre del lugar (texto claro con contorno oscuro, siempre arriba de todo).
+## Color de cartel por jerarquía (R2.1): la historia en dorado, los servicios en blanco cálido y el resto apagado.
+const SIGN_STORY: Array[String] = ["SIGN_DUNGEON", "SIGN_ELDER_HOME", "SIGN_HOME", "SIGN_SIMON"]
+const SIGN_SERVICE: Array[String] = ["SIGN_SHOP", "SIGN_SMITH", "SIGN_INN", "SIGN_INES"]
+
+
+static func sign_color(key: String) -> Color:
+	if key in SIGN_STORY:
+		return Color(1.0, 0.82, 0.36)
+	if key in SIGN_SERVICE:
+		return Color(1.0, 0.95, 0.82)
+	return Color(0.78, 0.76, 0.72)
+
+
 func _sign(center: Vector2, key: String) -> Label:
-	var l := UiText.label(tr(key), UiText.SIZE, Color(1.0, 0.95, 0.82))
+	var l := UiText.label(tr(key), UiText.SIZE, sign_color(key))
 	l.name = "Sign_" + key
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.size = Vector2(140, 16)

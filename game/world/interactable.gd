@@ -7,6 +7,11 @@ extends Node2D
 
 signal used
 
+## Jerarquía (R2.1): la historia en dorado, los servicios (tienda, herrería, casa) en blanco y lo que solo adorna
+## (mirar, tocar, golpear) más apagado, para que no todo pida lo mismo.
+enum Tier { NORMAL, STORY, SERVICE, AMBIENT }
+const TIER_TINT: Dictionary = {Tier.NORMAL: Color(1, 1, 1), Tier.STORY: Color(1.0, 0.84, 0.38), Tier.SERVICE: Color(1, 1, 1), Tier.AMBIENT: Color(0.78, 0.78, 0.82, 0.8)}
+
 enum Verb { TALK, ENTER, DOWN, BACK, OPEN, REST, EXIT, KNOCK, LOOK, TOUCH, FEED, FISH, TAKE, READ, PULL, UP }
 
 const BUBBLES: Texture2D = preload("res://assets/propio/globos.png")
@@ -21,6 +26,11 @@ var reach: float = 36.0
 ## Dónde va el globito, relativo a este nodo (sobre la cabeza o la puerta).
 var bubble_offset: Vector2 = Vector2(0, -62)
 var enabled: bool = true
+var tier: Tier = Tier.NORMAL:
+	set(value):
+		tier = value
+		if _bubble:
+			_bubble.modulate = TIER_TINT[tier]
 
 var _bubble: Sprite2D
 var _tap: Button
@@ -40,6 +50,7 @@ func _ready() -> void:
 	_bubble.z_as_relative = false
 	_bubble.scale = Vector2.ZERO
 	_bubble.visible = false
+	_bubble.modulate = TIER_TINT[tier]
 	add_child(_bubble)
 	# Tocar el globito es lo mismo que el botón de acción.
 	_tap = Button.new()

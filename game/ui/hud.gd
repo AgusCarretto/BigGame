@@ -46,6 +46,15 @@ var _keys: int = -1
 ## Bendiciones del altar que tenés en esta bajada (íconos a la derecha del nivel).
 var _blessings: Array = []
 var _big_key: bool = false
+## "Ahora: …" (Story), chico y discreto debajo del bloque, con la aguja de la Brújula de Alma si ya la tenés.
+var _goal: String = ""
+var _goal_pop: float = 0.0
+var _compass_on: bool = false
+var _compass_angle: float = 0.0
+var _needle: float = 0.0
+var _needle_t: float = 0.0
+const GOAL_TEXT: Color = Color(0.93, 0.89, 0.8)
+const COMPASS_R: float = 6.0
 
 
 func _ready() -> void:
@@ -149,6 +158,41 @@ func shown_place() -> String:
 	return _place
 
 
+## La línea "Ahora:" del HUD (el texto corto del objetivo; "" la esconde).
+func set_goal(text: String) -> void:
+	_goal = text
+
+
+func shown_goal() -> String:
+	return _goal
+
+
+## El objetivo cambió: la línea destella un momento.
+func flash_goal() -> void:
+	_goal_pop = 1.0
+
+
+## La aguja de la brújula: apunta en angle (radianes, como Vector2.angle()) hacia el objetivo de la superficie.
+func set_compass(on: bool, angle: float) -> void:
+	if on and not _compass_on:
+		_needle = angle
+	_compass_on = on
+	_compass_angle = angle
+
+
+func compass_visible() -> bool:
+	return _compass_on and _goal != ""
+
+
+## Lo que ocupa la línea "Ahora:" (vacío si no hay).
+func goal_rect() -> Rect2:
+	if _goal == "":
+		return Rect2()
+	var top: Rect2 = screen_rect()
+	var x0: float = (COMPASS_R * 2.0 + 6.0) if _compass_on else 0.0
+	return Rect2(Vector2(ORIGIN.x, top.end.y + 2), Vector2(PAD.x * 2 + x0 + _w(_goal), LINE + 4))
+
+
 ## Si el cartel de llegada ("Agus · Piso 3") se está viendo.
 func place_banner_visible() -> bool:
 	return _place_t > 0.0
@@ -165,7 +209,7 @@ func screen_rect() -> Rect2:
 ## Si un rectángulo de pantalla queda debajo de la interfaz fija (el bloque del HUD, el cartel de llegada mientras
 ## se ve, los botones de arriba). Los textos del mundo (carteles, frases) se desvanecen ahí para no encimarse.
 func covers(r: Rect2) -> bool:
-	if r.intersects(screen_rect()) or (place_banner_visible() and r.intersects(banner_rect())):
+	if r.intersects(screen_rect()) or (_goal != "" and r.intersects(goal_rect())) or (place_banner_visible() and r.intersects(banner_rect())):
 		return true
 	for b: Control in get_tree().get_nodes_in_group(&"top_buttons"):
 		if b.is_visible_in_tree() and r.intersects(b.get_global_rect()):
@@ -209,6 +253,10 @@ func _process(delta: float) -> void:
 	_level_pop = move_toward(_level_pop, 0.0, delta * 1.5)
 	_xp_shown = move_toward(_xp_shown, _xp_frac, delta * 1.5)
 	_place_t = maxf(0.0, _place_t - delta)
+	_goal_pop = move_toward(_goal_pop, 0.0, delta * 0.8)
+	# La aguja gira con un poco de inercia y tiembla apenas, como una brújula de verdad.
+	_needle_t += delta
+	_needle = lerp_angle(_needle, _compass_angle + sin(_needle_t * 2.3) * 0.05, minf(1.0, delta * 6.0))
 	_draw.queue_redraw()
 
 
@@ -265,6 +313,7 @@ func _on_draw() -> void:
 			gx += 14
 	if _clock != "":
 		_text(Vector2(maxf(gx + 12, p.x + BAR_SIZE.x + 8), gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
+	_draw_goal()
 	# Cartel de llegada: nombre y lugar, arriba al centro, y se va solo.
 	if _place_t > 0.0 and _place != "":
 		var a: float = clampf(_place_t / PLACE_FADE, 0.0, 1.0)
@@ -277,6 +326,26 @@ func _on_draw() -> void:
 				_text_a(Vector2(x, by), part[0], part[1], a)
 				x += _w(part[0])
 		_text_a(Vector2(x, by), _place, Color(0.95, 0.92, 0.85), a)
+
+
+func _draw_goal() -> void:
+	if _goal == "":
+		return
+	var gr: Rect2 = goal_rect()
+	_draw.draw_rect(gr, Color(PANEL, PANEL.a * 0.8))
+	var x: float = gr.position.x + PAD.x
+	if _compass_on:
+		var c := Vector2(x + COMPASS_R, gr.position.y + gr.size.y / 2.0)
+		_draw.draw_circle(c, COMPASS_R + 1.0, Color(0.16, 0.1, 0.06))
+		_draw.draw_circle(c, COMPASS_R, Color(0.72, 0.55, 0.3))
+		_draw.draw_circle(c, COMPASS_R - 1.5, Color(0.95, 0.9, 0.78))
+		var tip: Vector2 = Vector2.from_angle(_needle) * (COMPASS_R - 1.5)
+		var side: Vector2 = tip.orthogonal().normalized() * 1.6
+		_draw.draw_colored_polygon(PackedVector2Array([c + tip, c + side, c - side]), Color(0.85, 0.2, 0.18))
+		_draw.draw_colored_polygon(PackedVector2Array([c - tip * 0.7, c + side, c - side]), Color(0.3, 0.32, 0.4))
+		_draw.draw_circle(c, 1.0, Color(0.2, 0.14, 0.08))
+		x += COMPASS_R * 2.0 + 6.0
+	_text(Vector2(x, gr.position.y + 15), _goal, GOAL_TEXT.lerp(GOLD, _goal_pop))
 
 
 func _text_a(pos: Vector2, s: String, color: Color, a: float) -> void:

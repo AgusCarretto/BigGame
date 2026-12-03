@@ -371,6 +371,9 @@ recipe.modelos.ladrillo.ventanas = [[84, 78, 24, 18], [50, 130, 24, 32]];
 recipe.modelos.grande.ventanas = [[116, 130, 26, 26], [182, 100, 24, 28]];
 recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca', hiedra: true,
   rocas: { grande: [50, 18], alta: [40, 16], redonda: [46, 16], chata: [48, 12], media: [24, 10], baja: [50, 12], baja_b: [46, 12], canto: [24, 10] } };
+// El camino del norte (plaza → boca de la mazmorra) es empedrado: empedrado = lugares importantes (mundo.md §3.1).
+// Solo cambia el material de las celdas de camino de esta franja (Village las pinta como la plaza), no el trazado.
+recipe.empedrado = [{ en: [MOUTH.x - 5, 3, 13, VILLAGE_AT.y - 1], de: "-" }];
 recipe.cascada = { recorte: 'cascada', cuadros: ['c0', 'c1', 'c2', 'c3'], fps: 8 };
 // Campos: rectángulo [x0, y0, ancho, alto] y su cultivo; lo sembrado fuera de ellos (la huerta) rota entre estos.
 recipe.campos = FIELDS.map(([x, y, w, h, cultivo]) => ({ en: [x, y, w, h], cultivo }));

@@ -63,6 +63,9 @@ static func step(id: String) -> Dictionary:
 
 ## Si se cumplen los requisitos para ofrecerla (piso más hondo, peces pescados, jefe vencido).
 static func unlocked(id: String) -> bool:
+	# Presentación gradual: nada de misiones secundarias antes de la primera vuelta de la mazmorra (Story).
+	if not Story.side_open():
+		return false
 	var r: Dictionary = def(id).get("requiere", {})
 	if r.has("piso_max") and Progress.deepest < int(r["piso_max"]):
 		return false
@@ -263,6 +266,8 @@ static func wants_whiskers() -> bool:
 
 ## Los encargos del día (rotan con el día; los que ya tomaste hoy no vuelven).
 static func board_offers() -> Array:
+	if not Story.side_open():
+		return []
 	var list: Array = data()["tablero"]["lista"]
 	var r := RandomNumberGenerator.new()
 	r.seed = Progress.day * 7919

@@ -6,6 +6,9 @@ extends CanvasLayer
 const WIDTH: float = 292.0
 const TOP: float = 70.0
 
+## Lo que no hay que tapar (por ejemplo la línea "Ahora:" del HUD): si se cruza, el aviso baja debajo.
+var avoid: Callable
+
 var _label: Label
 var _fade: ColorRect
 var _tween: Tween
@@ -39,11 +42,16 @@ func _ready() -> void:
 
 ## Lo que ocupa el aviso en pantalla con el texto actual (para que no se encime con el HUD).
 func screen_rect() -> Rect2:
-	return Rect2(Vector2(320 - WIDTH / 2.0, TOP), Vector2(WIDTH, _label.get_minimum_size().y))
+	return Rect2(Vector2(320 - WIDTH / 2.0, _label.offset_top), Vector2(WIDTH, _label.get_minimum_size().y))
 
 
 func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75)) -> void:
 	_label.text = text
+	_label.offset_top = TOP
+	if avoid.is_valid():
+		var r: Rect2 = avoid.call()
+		if r.has_area() and r.intersects(screen_rect()):
+			_label.offset_top = r.end.y + 4.0
 	_label.add_theme_color_override("font_color", color)
 	if _tween:
 		_tween.kill()

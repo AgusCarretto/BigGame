@@ -128,7 +128,7 @@ SAY_GRANJERO_3,"Sun, water and patience. That's the whole secret.","Sol, agua y 
 SAY_MOZO_1,"One day I'll go down to the deepest floor too.",Algún día yo también voy a bajar hasta el último piso.
 SAY_MOZO_2,"They say the Skeleton King hears every footstep.",Dicen que el Rey Esqueleto escucha cada paso.
 SAY_MOZO_3,"The bridge creaks, but it holds.","El puente cruje, pero aguanta."
-SAY_VECINA_1,"Sit for a while, child. The plaza doesn't go anywhere.","Sentate un rato, querida. La plaza no se va a ningún lado."
+SAY_VECINA_1,"Sit for a while, child. The plaza doesn't go anywhere.","Sentate un rato, corazón. La plaza no se va a ningún lado."
 SAY_VECINA_2,"In my day the fountain had fish.",En mis tiempos la fuente tenía peces.
 SAY_VECINA_3,"Rosa's potions saved my husband twice.",Las pociones de Rosa le salvaron la vida a mi marido dos veces.
 SAY_ALDEANA_1,"Did you hear the noises from the dungeon last night?",¿Escuchaste los ruidos de la mazmorra anoche?
@@ -206,7 +206,7 @@ PROLOGUE_5,"Seventeen years ago, there was a night without light.","Hace diecisi
 NPC_SIMON,Simón,Simón
 WAKE_1_BOY,%s! Sleepyhead. I've been throwing pebbles at your window for ten minutes.,¡%s! Dormilón. Te estoy tirando piedritas hace diez minutos.
 WAKE_1_GIRL,%s! Sleepyhead. I've been throwing pebbles at your window for ten minutes.,¡%s! Dormilona. Te estoy tirando piedritas hace diez minutos.
-WAKE_2,Old Elías is looking for you. He's making the face he makes before saying something important. The eyebrow one.,Don Elías te está buscando. Puso la cara que pone cuando va a decir algo importante. La de las cejas.
+WAKE_2,"Old Elías is looking for you. He said to meet him in the square, in front of the statue. He's making the face he makes before saying something important. The eyebrow one.","Don Elías te está buscando. Dijo que lo esperemos en la plaza, frente a la estatua. Puso la cara que pone cuando va a decir algo importante. La de las cejas."
 WAKE_3,"Come on, I'll go with you. If he's going to scold you, I'll say it was my fault. As always.","Dale, te acompaño. Si es para retarte, digo que fue mi culpa. Como siempre."
 WAKE_NEXT,…,…
 WAKE_GO,Let's go,Dale
@@ -229,7 +229,7 @@ NPC_INNKEEPER,Marga,Marga
 NPC_CARPENTER,Fermín,Fermín
 NPC_FISHER,Ramiro,Ramiro
 NPC_PATRON,Regular,Parroquiano
-SAY_MARGA_1,"Sit wherever you like, love. The stew's still hot.","Sentate donde quieras, querido. El guiso está caliente."
+SAY_MARGA_1,"Sit wherever you like, love. The stew's still hot.","Sentate donde quieras, tesoro. El guiso está caliente."
 SAY_MARGA_2,Bruno sang again last night. The cat hid under the stairs.,Anoche cantó Bruno otra vez. El gato se escondió abajo de la escalera.
 SAY_MARGA_3,"If you bring me fish from the lake, I'll make you something that heals.","Si me traés pescado del lago, te cocino algo que cura."
 SAY_FERMIN_1,"Measure twice, cut once. My father said it, and his father too.","Medí dos veces, cortá una. Lo decía mi padre, y el padre de él."
@@ -465,7 +465,7 @@ SCROLL_USE,Use,Usar
 SCROLL_NONE,You have no return scrolls,No tenés pergaminos de regreso
 SCROLL_ONLY_DUNGEON,The scroll only works in the dungeon,El pergamino solo sirve en la mazmorra
 SCROLL_BOSS,Not in the middle of this fight!,¡No en medio de esta pelea!
-SCROLL_BUSY,Stand still to read it,Quedate quieto para leerlo
+SCROLL_BUSY,Stand still to read it,No te muevas para leerlo
 SCROLL_BROKEN,The hit broke the reading,El golpe cortó la lectura
 SHOP_ASK_SCROLL,Buy a return scroll for %d gold?,¿Comprar un pergamino de regreso por %d de oro?
 BAG_AT_RISK,From the bag: you lose it if you fall.,De la bolsa: se pierde si caés.
@@ -502,3 +502,75 @@ BLESS_FORTUNE,Fortune,Fortuna
 BLESS_FORTUNE_DESC,Enemies drop 35% more gold.,Los enemigos sueltan 35% más oro.
 BLESS_LEECH,Blood,Sangre
 BLESS_LEECH_DESC,Every hit that lands heals you 2.,Cada golpe que entra te cura 2.
+NOW_LABEL,Now: %s,Ahora: %s
+NOW_WAKE,Wake up: Simón is calling you.,Despertate: Simón te está llamando.
+NOW_WAKE_SHORT,Simón is calling,Simón te llama
+NOW_PLAZA,Go to the square with Simón: Old Elías is waiting in front of the statue.,Andá con Simón a la plaza: Don Elías te espera frente a la estatua.
+NOW_PLAZA_SHORT,Go to the square,Ir a la plaza con Simón
+NOW_BAT,A bat! Hit it with your sword and dodge when it dives.,¡Un murciélago! Pegale con la espada y esquivá cuando se tire.
+NOW_BAT_SHORT,Hit the bat!,¡Pegale al murciélago!
+NOW_LEGEND,"Talk to Old Elías, in front of the statue of the Ten.","Hablá con Don Elías, frente a la estatua de los Diez."
+NOW_LEGEND_SHORT,Talk to Old Elías,Hablar con Don Elías
+NOW_FOLLOW_SIMON,"Follow Simón to the mouth of the dungeon, along the north road.","Seguí a Simón hasta la boca de la mazmorra, por el camino del norte."
+NOW_FOLLOW_SIMON_SHORT,Follow Simón north,Seguir a Simón al norte
+NOW_COMPASS,"Talk to Simón, at the mouth of the dungeon.","Hablá con Simón, en la boca de la mazmorra."
+NOW_COMPASS_SHORT,Talk to Simón,Hablar con Simón
+NOW_DESCEND,Go down into the dungeon.,Bajá a la mazmorra.
+NOW_DESCEND_SHORT,Go into the dungeon,Bajar a la mazmorra
+NOW_FLOOR1,Explore the Galleries and reach the bottom of floor 1.,Recorré Las Galerías y llegá al fondo del piso 1.
+NOW_FLOOR1_SHORT,Reach the bottom of floor 1,Llegar al fondo del piso 1
+NOW_BACK,Simón was waiting for you: talk to him.,Simón te estaba esperando: hablá con él.
+NOW_BACK_SHORT,Talk to Simón,Hablar con Simón
+NOW_TELL_ELIAS,Tell Old Elías what you saw down there.,Contale a Don Elías lo que viste allá abajo.
+NOW_TELL_ELIAS_SHORT,Tell Old Elías,Contarle a Don Elías
+NOW_DEEPER,Go deeper: reach floor %d.,Bajá más hondo: llegá al piso %d.
+NOW_DEEPER_SHORT,Reach floor %d,Llegar al piso %d
+NOW_BOSS,Defeat the boss of floor %d.,Vencé al jefe del piso %d.
+NOW_BOSS_SHORT,Defeat the boss (floor %d),Vencer al jefe (piso %d)
+STORY_SIMON_DOOR,"Finally! Come on, the square is down that way.","¡Por fin! Vamos, la plaza es para abajo."
+STORY_BAT_SIMON_1,A bat!,¡Un murciélago!
+STORY_BAT_SIMON_2,"Hit it, hit it!","¡Pegale, pegale!"
+STORY_BAT_SIMON_3,That's it! You got it!,¡Eso! ¡Le diste!
+STORY_BAT_HINT,"Attack with the sword button. When it dives, dodge with the button next to it.","Atacá con el botón de la espada. Cuando se tire, esquivá con el de al lado."
+STORY_ELIAS_ARRIVE,More and more of them come up…,Cada vez suben más…
+STORY_Z1_01,"Come, sit on the edge of the fountain. No, not there, it's wet. There.","Vení, sentate en el borde de la fuente. No, ahí no, que está mojado. Ahí."
+STORY_Z1_02,"Seventeen years. I saw you being born, did you know? Well, I saw you crying. The being born you did on your own.","Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste solo."
+STORY_Z1_02_GIRL,"Seventeen years. I saw you being born, did you know? Well, I saw you crying. The being born you did on your own.","Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste sola."
+STORY_Z1_03,"See the statue? Those are the Ten. They wrote this book. I look after it, like my grandfather did. It's missing a page. It always was.","¿Ves la estatua? Son los Diez. Este libro lo escribieron ellos. Lo cuido yo, como lo cuidó mi abuelo. Le falta una página. Siempre le faltó."
+STORY_Z1_04,"It says that when the first seal breaks, someone will be born who goes down where nobody goes. And that those who keep watch below will fall by their hand.",Dice que cuando se rompa el primer sello va a nacer quien baje donde nadie baja. Y que los que velan abajo van a caer ante su mano.
+STORY_Z1_05,"The seal broke the night you were born. The creatures coming up from the cave don't stop: you just saw. And the big ones, the ones in charge down there, get stronger every year.","El sello se rompió la noche que naciste. Los bichos que suben de la cueva no paran: ya viste. Y los grandes, los que mandan allá abajo, son cada vez más fuertes."
+STORY_Z1_06,I'm not going to ask you to go down. I'm going to ask you to think about whether you want to.,No te voy a pedir que bajes. Te voy a pedir que pienses si querés.
+STORY_Z1_07,"(closing the book) A promise doesn't break all at once, you know? It breaks one word at a time. That's how the village forgot the Ten: little by little.","(Cerrando el libro.) Una promesa no se rompe de golpe, ¿sabés? Se rompe de a una palabra. Así se olvidó la aldea de los Diez: de a poquito."
+STORY_ANS_GO,I'll go down.,Voy a bajar.
+STORY_ANS_DOUBT,What if it's not me?,¿Y si no soy yo?
+STORY_Z1_08,"Maybe it isn't you. But someone has to go and look, and you're the one who wants it most. It shows.","Puede que no seas vos. Pero alguien tiene que ir a fijarse, y vos sos el que más ganas tiene. Se te nota."
+STORY_Z1_08_GIRL,"Maybe it isn't you. But someone has to go and look, and you're the one who wants it most. It shows.","Puede que no seas vos. Pero alguien tiene que ir a fijarse, y vos sos la que más ganas tiene. Se te nota."
+STORY_Z1_GO,"I thought so. Simón, take him to the mouth. You know the way.","Eso pensé. Simón, llevalo hasta la boca. Vos conocés el camino."
+STORY_Z1_GO_GIRL,"I thought so. Simón, take her to the mouth. You know the way.","Eso pensé. Simón, llevala hasta la boca. Vos conocés el camino."
+STORY_Z1_09,"Come on, I'll take you. It's along the north road, the stone one.","Vamos, te llevo. Es por el camino del norte, el de piedra."
+STORY_WALK_SIMON,The one with the jars is Rosa's. I'll show you everything on the way back!,La de los frascos es lo de Rosa. ¡A la vuelta te muestro todo!
+STORY_Z1_10,Well. This is it.,Bueno. Acá es.
+STORY_Z1_11,"I went down to the second room with Leo once. I was eleven and he was seven. I ran off when I saw a slime. Leo didn't, Leo threw a rock at it.","Yo bajé hasta la segunda sala con Leo una vez. Yo tenía once y él siete. Salí corriendo cuando vi una baba. Leo no, Leo le tiró una piedra."
+STORY_Z1_12,Here. (He hands you the compass.) It was my mum's. Dad says she never got lost with it.,Tomá. (Te da la brújula.) Era de mi mamá. Papá dice que nunca se perdía con ella.
+STORY_Z1_13,"I never used it. I'm scared of getting lost even with it. You take it: if the needle points at something, go there. It always points at what matters.","Yo nunca la usé. Me da miedo perderme aunque la tenga. Llevala vos: si la aguja señala algo, andá para ahí. Siempre señala lo importante."
+STORY_Z1_14,"And come back, eh. You owe me a fishing trip.","Y volvé, eh. Que me debés una pesca."
+STORY_COMPASS_GOT,You got: Alma's Compass. Its needle points at your goal.,Obtuviste: Brújula de Alma. La aguja señala tu objetivo.
+STORY_Z1_15,"You're back! I brought two apples in case you came back. If you didn't, I was going to eat them both anyway.","¡Volviste! Traje dos manzanas por si volvías. Si no volvías me las iba a comer las dos, igual."
+STORY_Z1_16,Tell me everything. Do slimes make a noise when you step on them? I always wanted to know.,Contame todo. ¿Las babas hacen ruido cuando las pisás? Siempre quise saber.
+STORY_Z1_17,Skeletons cover up when you hit them head-on. Try dodging and hitting them from the side. Ramiro taught me that; an adventurer who passed by years ago taught him.,"Los esqueletos se cubren cuando les pegás de frente. Probá esquivar y pegarles de costado. Eso me lo enseñó Ramiro, que se lo enseñó un aventurero que pasó hace años."
+STORY_Z1_18,Locked doors? Gates that open with levers? Aha. The Ten were tidy people.,¿Puertas cerradas? ¿Rejas que se abren con palancas? Ajá. Los Diez eran gente prolija.
+STORY_Z1_19,"The doors that cost the most aren't there so you can't get through, eh? They're there so someone else can't.","Las puertas que más cuestan no están ahí para que no pases, ¿eh? Están para que no pase otro."
+STORY_Z1_20,"Oh, and stop by the board in the square: people are asking for help. Now that you go down there, they'll come looking for you.","Ah, y pasá por el tablero de la plaza: la gente anda pidiendo ayuda. Ahora que bajás, te van a venir a buscar."
+STORY_UNLOCKED,"New: requests on the square's board, and neighbours with a ""!"".","Novedades: pedidos en el tablero de la plaza y vecinos con ""!""."
+STORY_MOUTH_WAIT,Not yet. Old Elías is looking for you in the square.,Todavía no. Don Elías te está buscando en la plaza.
+HELLO_ELDER_BUSY,Go easy. Simón knows the way. And come back to tell me about it afterwards.,Andá tranquilo. Simón conoce el camino. Y después volvé a contarme.
+HELLO_ELDER_BUSY_GIRL,Go easy. Simón knows the way. And come back to tell me about it afterwards.,Andá tranquila. Simón conoce el camino. Y después volvé a contarme.
+OPT_WHAT_NOW,What now?,¿Y ahora qué?
+ELIAS_HINT,If I were you… %s,Yo que vos… %s
+HELLO_ELDER_EARLY,"Oh, you're here already! Head to the square, I'm on my way. In front of the statue.","¡Ah, ya estás acá! Andá yendo a la plaza, que ya salgo. Frente a la estatua."
+MOUTH_STONE_LOOK,A round stone split in half. It bears the same ring as the statue: ten figures around a flame.,Una piedra redonda partida al medio. Tiene tallada la misma ronda de la estatua: diez figuras alrededor de una llama.
+Q_HENS_END_2_GIRL,"When you were little and had a fever, your mom left you with me. You only fell asleep if I sang to the hens. Not to you: to the hens.","Cuando eras chica y tenías fiebre, tu mamá te dejaba conmigo. Solo te dormías si yo le cantaba a las gallinas. A vos no: a las gallinas."
+RETURN_SAY_1,There you are! How is it down there?,¡Ahí subió! ¿Cómo está allá abajo?
+RETURN_SAY_2,We were waiting for you. Lots of critters?,Te estábamos esperando. ¿Hay muchos bichos?
+RETURN_SAY_3,Look who came up! Tell us everything.,"¡Mirá quién subió! Contá, contá."
+RETURN_SAY_4,"You smell like cave. That's a good sign, I think.","Tenés olor a cueva. Eso es buena señal, creo."

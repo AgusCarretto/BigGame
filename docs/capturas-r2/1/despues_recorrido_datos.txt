@@ -1,0 +1,34 @@
+Recorrido v0.12.0, 2026-12-03T08:47:22
+Control del personaje desde Nueva partida: se mide al cerrar el despertar.
+Despertar terminado a los 40 s de Nueva partida (reloj real, con esperas de captura).
+Ahora: Andá con Simón a la plaza: Don Elías te espera frente a la estatua.
+Caminata → Andá con Simón a la plaza: Don Elías te espera frente a la estatua.: 3.5 s (333 px)
+Ahora: ¡Un murciélago! Pegale con la espada y esquivá cuando se tire.
+Caminata → ¡Un murciélago! Pegale con la espada y esquivá cuando se tire.: 0.8 s (21 px)
+Ahora: Hablá con Don Elías, frente a la estatua de los Diez.
+Caminata → Hablá con Don Elías, frente a la estatua de los Diez.: 3.6 s (216 px) — se trabó 1 veces
+Ahora: Hablá con Don Elías, frente a la estatua de los Diez.
+Caminata → Hablá con Don Elías, frente a la estatua de los Diez.: 6.8 s (143 px) — se trabó 4 veces
+  Don Elías: Vení, sentate en el borde de la fuente. No, ahí no, que está mojado. Ahí.
+  Don Elías: Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste sola.
+  Don Elías: ¿Ves la estatua? Son los Diez. Este libro lo escribieron ellos. Lo cuido yo, como lo cuidó mi abuelo. Le falta una página. Siempre le faltó.
+  Don Elías: Dice que cuando se rompa el primer sello va a nacer quien baje donde nadie baja. Y que los que velan abajo van a caer ante su mano.
+  Don Elías: El sello se rompió la noche que naciste. Los bichos que suben de la cueva no paran: ya viste. Y los grandes, los que mandan allá abajo, son cada vez más fuertes.
+  Don Elías: No te voy a pedir que bajes. Te voy a pedir que pienses si querés.
+  Don Elías: (Cerrando el libro.) Una promesa no se rompe de golpe, ¿sabés? Se rompe de a una palabra. Así se olvidó la aldea de los Diez: de a poquito.
+  Don Elías: Eso pensé. Simón, llevala hasta la boca. Vos conocés el camino.
+  Simón: Vamos, te llevo. Es por el camino del norte, el de piedra.
+Ahora: Seguí a Simón hasta la boca de la mazmorra, por el camino del norte.
+Caminata → Seguí a Simón hasta la boca de la mazmorra, por el camino del norte.: 14.8 s (1574 px)
+  Simón: Bueno. Acá es.
+  Simón: Yo bajé hasta la segunda sala con Leo una vez. Yo tenía once y él siete. Salí corriendo cuando vi una baba. Leo no, Leo le tiró una piedra.
+  Simón: Tomá. (Te da la brújula.) Era de mi mamá. Papá dice que nunca se perdía con ella.
+  Simón: Yo nunca la usé. Me da miedo perderme aunque la tenga. Llevala vos: si la aguja señala algo, andá para ahí. Siempre señala lo importante.
+  Simón: Y volvé, eh. Que me debés una pesca.
+Ahora: Bajá a la mazmorra.
+Caminata → Bajá a la mazmorra.: 0.0 s (0 px)
+Primera sala de la mazmorra a los 99 s de Nueva partida.
+  Simón: ¡Volviste! Traje dos manzanas por si volvías. Si no volvías me las iba a comer las dos, igual.
+  Simón: Contame todo. ¿Las babas hacen ruido cuando las pisás? Siempre quise saber.
+  Simón: Los esqueletos se cubren cuando les pegás de frente. Probá esquivar y pegarles de costado. Eso me lo enseñó Ramiro, que se lo enseñó un aventurero que pasó hace años.
+Caminata boca → plaza: 14.9 s (1587 px)

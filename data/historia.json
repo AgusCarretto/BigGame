@@ -1,0 +1,107 @@
+{
+	"_doc": "Etapas de la historia (Story, game/story.gd), en orden. Cada una: el texto 'Ahora:' (diario, HUD y Elías), adónde apunta la brújula ('objetivo': plaza, boca, murcielago, npc:<id> o vacío) y quién tiene el '!' de historia. 'libre' es el juego abierto: misiones, tablero y pesca aparecen recién ahí (presentación gradual). Una partida nueva (Progress.new_game) arranca en 'libre'; el despertar (Main.awakening) la lleva a 'despertar'. Las partidas de antes de R2 sin bajadas arrancan en 'leyenda'; con bajadas, en 'libre'.",
+	"etapas": [
+		{
+			"id": "despertar",
+			"ahora": "NOW_WAKE",
+			"objetivo": ""
+		},
+		{
+			"id": "plaza",
+			"ahora": "NOW_PLAZA",
+			"objetivo": "plaza"
+		},
+		{
+			"id": "murcielago",
+			"ahora": "NOW_BAT",
+			"objetivo": "murcielago"
+		},
+		{
+			"id": "leyenda",
+			"ahora": "NOW_LEGEND",
+			"objetivo": "npc:anciano",
+			"marca": "anciano"
+		},
+		{
+			"id": "a_la_boca",
+			"ahora": "NOW_FOLLOW_SIMON",
+			"objetivo": "boca"
+		},
+		{
+			"id": "brujula",
+			"ahora": "NOW_COMPASS",
+			"objetivo": "npc:simon",
+			"marca": "simon"
+		},
+		{
+			"id": "bajar",
+			"ahora": "NOW_DESCEND",
+			"objetivo": "boca"
+		},
+		{
+			"id": "piso1",
+			"ahora": "NOW_FLOOR1",
+			"objetivo": ""
+		},
+		{
+			"id": "volviste",
+			"ahora": "NOW_BACK",
+			"objetivo": "npc:simon",
+			"marca": "simon"
+		},
+		{
+			"id": "contale",
+			"ahora": "NOW_TELL_ELIAS",
+			"objetivo": "npc:anciano",
+			"marca": "anciano"
+		},
+		{
+			"id": "libre",
+			"ahora": "",
+			"objetivo": "boca"
+		}
+	],
+	"_libre": "En 'libre' el 'Ahora:' sale del piso más hondo: NOW_DEEPER con el piso que sigue, o NOW_BOSS al llegar al del jefe.",
+	"piso_jefe": 5,
+	"simon": {
+		"_doc": "Simón acompaña (etapa plaza) y guía (a_la_boca). Distancias en px; velocidad en veces la de caminar de un aldeano (32 px/s).",
+		"distancia": 36,
+		"espera_lejos": 150,
+		"velocidad": 3.2,
+		"frase_camino": "STORY_WALK_SIMON"
+	},
+	"murcielago": {
+		"_doc": "El murciélago de la plaza: sale cuando el jugador está a 'radio' px de la estatua, desde 'desde' px arriba de él. Pega 'dano' (menos que en la mazmorra) y no puede bajar la vida de 'vida_minima'.",
+		"radio": 300,
+		"desde": [
+			40,
+			-170
+		],
+		"dano": 6,
+		"vida_minima": 30
+	},
+	"elias": {
+		"_doc": "Elías llega a la estatua después del murciélago, desde 'desde' px de ella.",
+		"desde": [
+			190,
+			30
+		],
+		"frente": [
+			0,
+			42
+		]
+	},
+	"boca": {
+		"_doc": "La escena de la brújula salta cuando el jugador está a 'radio' px de la boca con Simón ahí.",
+		"radio": 90
+	},
+	"vuelta": {
+		"radio": 110,
+		"frases": [
+			"RETURN_SAY_1",
+			"RETURN_SAY_2",
+			"RETURN_SAY_3",
+			"RETURN_SAY_4"
+		]
+	}
+}

@@ -483,8 +483,19 @@ func _build_journal_page(panel: Panel) -> void:
 
 func _refresh_journal() -> void:
 	UiKit.clear(_journal_list)
+	# Arriba de todo, el objetivo de la historia (Story): siempre hay un "Ahora:".
+	var now := UiText.label(tr("NOW_LABEL") % Story.now_text(), UiText.SIZE, GOLD)
+	now.name = "Now"
+	now.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	now.custom_minimum_size = Vector2(296, 0)
+	_journal_list.add_child(now)
 	var act: Array = Quests.active()
-	_journal_list.add_child(UiText.label(tr("JOURNAL_TITLE") % [act.size(), int(Quests.data()["max_activas"])], UiText.SIZE, GOLD))
+	# Las misiones secundarias aparecen con el juego abierto (presentación gradual).
+	if not Story.side_open() and act.is_empty():
+		_journal_map.marks = []
+		_journal_map.queue_redraw()
+		return
+	_journal_list.add_child(UiText.label(tr("JOURNAL_TITLE") % [act.size(), int(Quests.data()["max_activas"])], UiText.SIZE, UiKit.TEXT))
 	if act.is_empty():
 		_journal_list.add_child(UiText.label(tr("JOURNAL_EMPTY"), UiText.SIZE, MUTED))
 	var marks: Array = []

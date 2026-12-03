@@ -228,6 +228,13 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Cerrar en medio de una pelea: esa sala vuelve con todos sus enemigos (`Incursion.set_fight` / `reset_fight`).
   - Pulido del piso 1 en `docs/capturas-mazmorra/m4-5/pulido/`. Capturas y FPS con `tools/capturas_m4_5.gd`.
   - Tests: `captain_test`, `floor1_extras_test`.
+- **Hito R2, rearmado antes del M5 (v0.12.x):** decisiones en `docs/decisiones-r2.md`, capturas en `docs/capturas-r2/N/`.
+  - **R2.0:** herramientas sin guardado, recorrido, menú del jugador (`GameMenu`, `OptionsPanel`) y menú de desarrollo oculto (`DevMode`).
+  - **R2.1, primer día guiado:**
+    - `Story` (etapas en `data/historia.json`, `Progress.story`) y `StoryDirector` (Simón, el murciélago de la plaza, la leyenda, la brújula, el regreso).
+    - "Ahora:" y aguja en el HUD (`Hud.set_goal`, `set_compass`). Misiones, tablero y pesca recién con `Story.side_open()`.
+    - Textos según el cuerpo: `Story.tr_key` (`CLAVE_GIRL`). Jerarquía: `Interactable.tier`, `Village.sign_color`. La boca: `MouthLandmark`.
+    - `tests/story_test.gd`.
 
 ## Pendiente de decidir
 

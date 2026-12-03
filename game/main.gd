@@ -103,6 +103,8 @@ var _altar: Altar
 @onready var menu: DebugMenu = $DebugMenu
 ## Menú del jugador: Continuar, Opciones y Volver al título.
 var game_menu: GameMenu
+## El primer día y los regresos (Story): escenas, Simón acompañando, "Ahora:" y la brújula.
+var story: StoryDirector
 @onready var shop: ShopPanel = $ShopPanel
 @onready var toast: Toast = $Toast
 @onready var choice: ChoicePanel = $ChoicePanel
@@ -111,6 +113,7 @@ var game_menu: GameMenu
 
 func _ready() -> void:
 	Progress.new_game()
+	toast.avoid = hud.goal_rect
 	var save: Node = get_node_or_null("/root/Save")
 	if save:
 		save.call("register_section", Progress.SAVE_SECTION, Progress.to_dict, Progress.from_dict)
@@ -126,6 +129,10 @@ func _ready() -> void:
 	add_child(game_menu)
 	game_menu.dev_requested.connect(menu.open)
 	game_menu.title_requested.connect(back_to_title)
+	story = StoryDirector.new()
+	story.name = "StoryDirector"
+	add_child(story)
+	story.setup(self)
 	menu.reset_dummy_requested.connect(func() -> void:
 		for d: Node in get_tree().get_nodes_in_group(&"enemies"):
 			if d is Dummy:
@@ -234,6 +241,7 @@ func _on_hero_created() -> void:
 	_save()
 	if awakening:
 		awakening = false
+		Story.begin()
 		wake_up()
 		return
 	toast.show_text((tr("WELCOME_BOY") if Progress.hero_body() == "chico" else tr("WELCOME_GIRL")) % Progress.hero_name(), HUD_GOLD)
@@ -262,7 +270,10 @@ func wake_line(i: int) -> void:
 	if text.contains("%s"):
 		text = text % Progress.display_name()
 	var last: bool = i == WAKE_LINES.size() - 1
-	var next: Callable = Callable() if last else wake_line.bind(i + 1)
+	# Al terminar, Simón espera afuera (StoryDirector): "Ahora: andá con Simón a la plaza".
+	var next: Callable = (func() -> void:
+		if Story.set_stage("plaza"):
+			story._on_stage_changed()) if last else wake_line.bind(i + 1)
 	_sfx("talk")
 	dialog.open(tr("NPC_SIMON"), "simon", text, [{"text": tr("WAKE_GO") if last else tr("WAKE_NEXT"), "action": next}])
 
@@ -271,6 +282,9 @@ func wake_line(i: int) -> void:
 func talk(id: String) -> void:
 	var npc: Dictionary = _npcs.get(id, {})
 	if npc.is_empty():
+		return
+	# Lo que la historia tiene con él (la leyenda, la brújula, el regreso, las puertas).
+	if story and story.talk(id):
 		return
 	var options: Array = []
 	# Rosa y Bruno atienden en su local, en su horario (data/horarios.json); Rosa vende pociones en la posada.
@@ -287,7 +301,8 @@ func talk(id: String) -> void:
 		["herrero", "todo"]:
 			options.append({"text": tr("OPT_SMITH"), "action": _open_smith})
 		["anciano", _]:
-			options.append({"text": tr("OPT_ELDER"), "action": _open_elder})
+			if Story.side_open():
+				options.append({"text": tr("OPT_ELDER"), "action": _open_elder})
 		["ramiro", _]:
 			# Ramiro compra los pescados y vende su caña.
 			if Progress.fish_count() > 0:
@@ -311,6 +326,10 @@ func talk(id: String) -> void:
 	if Quests.can_take_more():
 		for qid: String in Quests.offers(id):
 			options.push_front({"text": tr("Q_ASK") % tr(Quests.def(qid)["titulo"]), "action": _quest_offer.bind(qid)})
+	if id == "anciano":
+		# Elías como pista: "¿Y ahora qué?" (Story: el objetivo de ahora, en su voz).
+		options.push_front({"text": tr("OPT_WHAT_NOW"), "action": func() -> void:
+			_secret_text(story.elder_hint())})
 	options.append({"text": tr("BYE"), "action": Callable()})
 	# Los aldeanos no venden nada: dicen una de sus frases. Quien atiende un local, fuera de él, dice su horario.
 	var lines: Array = npc.get("frases", [])
@@ -318,6 +337,8 @@ func talk(id: String) -> void:
 	var shop_place: String = Hours.shop_of(id)
 	if shop_place != "" and offer == "":
 		hello = tr("SHOP_HOURS_TALK" if id == "tendera" else "SMITH_HOURS_TALK") % [Hours.opens(shop_place), Hours.closes(shop_place)]
+	if id == "anciano" and story and story.elder_hello() != "":
+		hello = story.elder_hello()
 	if hello.contains("%s"):
 		hello = hello % Progress.display_name()
 	_sfx("talk")
@@ -375,7 +396,7 @@ func _scene(lines: Array, i: int, done: Callable) -> void:
 		return
 	var who: String = lines[i][0]
 	var npc: Dictionary = _npcs.get(who, {})
-	var text: String = tr(str(lines[i][1]))
+	var text: String = Story.tr_key(str(lines[i][1]))
 	if text.contains("%s"):
 		text = text % Progress.display_name()
 	_sfx("talk")
@@ -697,6 +718,8 @@ func _build() -> void:
 		p.close()
 		_sfx("portal_open", 0.8)
 	_arrive_at = Vector2.INF
+	if story:
+		story.on_place_built.call_deferred()
 	if not _woke_after_death.is_empty():
 		_wake_after_death.call_deferred(_woke_after_death)
 		_woke_after_death = {}
@@ -937,6 +960,9 @@ func _return_home() -> void:
 ## La boca de la mazmorra: se baja al comienzo de cualquier zona alcanzada (con una sola y sin portal abierto, directo).
 ## Si hay un portal del pergamino abierto, avisa que bajar por acá lo cierra y empieza una bajada nueva.
 func _on_entrance() -> void:
+	# Antes de la brújula manda la historia (la escena en la boca, o "todavía no").
+	if story and story.on_entrance():
+		return
 	var zones: Array = Zones.unlocked()
 	var portal_open: bool = not Progress.portal.is_empty()
 	if zones.size() <= 1 and not portal_open:
@@ -1419,6 +1445,24 @@ func back_to_title() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	get_tree().change_scene_to_file.call_deferred(BOOT_SCENE)
+
+
+# --- Para StoryDirector ---
+
+func spawn_enemy(letter: String, pos: Vector2) -> Enemy:
+	return _spawn(letter, pos)
+
+
+func npc_data(id: String) -> Dictionary:
+	return _npcs.get(id, {})
+
+
+func sfx(id: String, pitch: float = 1.0) -> void:
+	_sfx(id, pitch)
+
+
+func save() -> void:
+	_save()
 
 
 func _save() -> void:

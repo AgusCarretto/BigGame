@@ -47,6 +47,9 @@ static func has_routine(id: String) -> bool:
 
 ## Dónde está `id` a la hora `h`: "aldea", un interior o "puerta:<letra>".
 static func where(id: String, h: float) -> String:
+	# Mientras la historia lo maneja (StoryDirector), está afuera, con el jugador.
+	if Story.directed(id):
+		return "aldea"
 	return str(entry_at(id, h).get("lugar", ""))
 
 
@@ -56,6 +59,9 @@ func setup(v: Village) -> void:
 	for id: String in data():
 		var e: Dictionary = entry_at(id, Progress.hour)
 		_current[id] = e
+		if Story.directed(id):
+			_current[id] = {}
+			continue
 		if str(e["lugar"]) == "aldea":
 			var who: Villager = _spawn(id, spot(e))
 			who.set_activity(str(e.get("hace", "quieto")), _look(e), _wander(e))
@@ -97,6 +103,10 @@ func _process(delta: float) -> void:
 	_t = 0.0
 	_sync_forge()
 	for id: String in data():
+		# Lo maneja la historia (StoryDirector): su rutina espera. Al soltarlo retoma desde donde quedó.
+		if Story.directed(id):
+			_current[id] = {}
+			continue
 		var e: Dictionary = entry_at(id, Progress.hour)
 		if e != _current[id]:
 			_move(id, _current[id], e)
@@ -107,8 +117,13 @@ func _process(delta: float) -> void:
 ## por su puerta.
 func _move(id: String, from: Dictionary, to: Dictionary) -> void:
 	var who: Villager = people.get(id)
+	if who == null and from.is_empty():
+		# Lo soltó la historia sin que estuviera afuera: aparece directo en su tramo.
+		if str(to["lugar"]) == "aldea":
+			_spawn(id, spot(to)).set_activity(str(to.get("hace", "quieto")), _look(to), _wander(to))
+		return
 	if who == null:
-		var door: Vector2 = village.place_door(str(from["lugar"]))
+		var door: Vector2 = village.place_door(str(from.get("lugar", "aldea")))
 		who = _spawn(id, door)
 	var target: Vector2
 	var inside: bool = str(to["lugar"]) != "aldea"
@@ -119,6 +134,16 @@ func _move(id: String, from: Dictionary, to: Dictionary) -> void:
 			people.erase(id)
 			village.villagers.erase(who)
 			who.queue_free(), CONNECT_ONE_SHOT)
+
+
+## Pone a alguien afuera (también lo usa StoryDirector para Simón y Elías).
+func spawn(id: String, at: Vector2) -> Villager:
+	var v: Villager = people.get(id)
+	if v:
+		v.global_position = at
+		v.reset_physics_interpolation()
+		return v
+	return _spawn(id, at)
 
 
 func _spawn(id: String, at: Vector2) -> Villager:

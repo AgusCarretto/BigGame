@@ -94,6 +94,7 @@ func _interact(at: Vector2, verb: Interactable.Verb, used: Callable, reach: floa
 	it.position = at
 	it.bubble_offset = Vector2(0, bubble_y)
 	it.used.connect(used)
+	it.tier = Interactable.Tier.AMBIENT
 	village.add_child(it)
 	return it
 

@@ -1174,6 +1174,17 @@
 			]
 		}
 	},
+	"empedrado": [
+		{
+			"en": [
+				57,
+				3,
+				13,
+				33
+			],
+			"de": "-"
+		}
+	],
 	"cascada": {
 		"recorte": "cascada",
 		"cuadros": [

@@ -33,3 +33,59 @@ Cada sub-hito cierra con la suite completa, commit, push, itch, capturas de ante
 15. **Test:** `tests/game_menu_test.gd` (botones, opciones, FPS, vibración, DevMode y volver al título con guardado).
 
 Capturas: [docs/capturas-r2/0/](capturas-r2/0/).
+
+---
+
+## R2.1: primer día guiado (v0.12.1)
+
+### La historia como etapas
+
+1. **`Story`** (`game/story.gd`, estático) guarda en qué parte del primer día va la partida (`Progress.story`, clave `historia` del guardado). Las etapas, sus textos de "Ahora:" y su objetivo están en `data/historia.json`: despertar → plaza → murciélago → leyenda → a la boca → brújula → bajar → piso 1 → volviste → contale → libre. Solo avanza.
+2. **`StoryDirector`** (`game/story_director.gd`, hijo de `Main`) pone a Simón y a Elías donde la historia los necesita, dispara el murciélago y las escenas. Mientras la historia los dirige, `Townsfolk` no los mueve (`Story.directed`).
+3. **Partidas de antes de R2:** con alguna bajada, el juego queda abierto (`libre`); sin bajadas, arrancan en la leyenda, para que Elías cuente la historia igual. Los tests de siempre arrancan en `libre` (una partida sin despertar es el juego abierto).
+
+### El día
+
+4. **Simón va con vos:** al salir de casa te espera en la puerta ("¡Por fin! Vamos, que Don Elías nos espera en la plaza") y te sigue a 36 px. Si te alejás mucho, corre (velocidad ×3,2).
+5. **El murciélago de la plaza:** baja cuando llegás a unos 300 px de la estatua, unos 45 s después de Nueva partida (el recorrido lo mide). Pega poco (6) y **la primera pelea no te puede matar**: la vida no baja de 30 (`Player.hp_floor`, valores en `historia.json` → `murcielago`). Atacar y esquivar laten en dorado mientras dura, Simón grita desde atrás y el aviso dice qué hacer.
+6. **La leyenda (§11.3):** vencido el murciélago, Elías llega caminando a la estatua de los Diez y la cuenta ahí, con Simón al lado. Las dos respuestas del texto (ir o dudar) llevan al mismo lugar, como dice historia.md.
+7. **La brújula (§11.4):** Simón te lleva por el camino del norte. En la boca, la escena empieza sola al acercarte. Con la brújula aparece la aguja en el HUD.
+8. **Elías saluda según el avance:** antes de bajar, "Andá tranquilo/a, Simón conoce el camino"; ya no dice "contame qué encontraste" a quien nunca bajó. Tiene una opción "¿Y ahora qué?" que repite el objetivo.
+9. **El regreso:** la primera vez, Simón te espera al salir con dos manzanas (§11.5) y después Elías abre las puertas (§11.6). Las vueltas siguientes, el primer vecino que cruzás comenta algo ("¡Mirá quién subió! Contá, contá.") y el aviso dice qué sigue.
+10. **Tono de Simón:** se usaron sus textos de historia.md tal cual. No se agregó nada que adelante el giro.
+
+### "Ahora:" y la aguja
+
+11. **HUD:** una línea chica debajo de la vida ("Seguir a Simón al norte"), con versión corta de cada objetivo. Destella al cambiar. El texto largo sale en el aviso de arriba, que **espera un momento**: si en seguida empieza una escena, no lo muestra (el diálogo ya dice qué pasa).
+12. **El aviso no tapa la línea:** `Toast.avoid` recibe el rectángulo de "Ahora:"; si se cruzan, el aviso baja.
+13. **Diario:** la pestaña empieza con "Ahora: …". Antes de la primera vuelta no muestra misiones.
+14. **La aguja:** una brújula chiquita a la izquierda de la línea, con inercia. En la superficie apunta al objetivo: la plaza, la boca o la persona. Si la persona está adentro de una casa, apunta a la puerta. En el juego abierto apunta a la boca.
+
+### La boca como hito
+
+15. **`MouthLandmark`** (`game/world/mouth_landmark.gd`): dos columnas talladas a medio enterrar y dos braseros con fuego, brasas, humo y luz que titila. También escalones, raíces sobre la roca, un resplandor tibio desde adentro y una piedra partida con la ronda de los Diez ("Mirar").
+16. **El humo:** la boca está contra el borde norte del mapa, así que el humo que sube se va de la pantalla en seguida. Lo que se ve desde lejos es **el aliento de la cueva**: una bruma tibia que baja despacio por el camino. Los braseros sí echan humo hacia arriba.
+17. **Camino del norte empedrado:** `region.js` agrega `empedrado` (el camino de tierra desde la plaza hasta la boca) y `Village` lo pinta como la plaza. El plano (`region.txt`) no cambió: no se movió nada.
+
+### Presentación gradual
+
+18. **Hasta la primera vuelta** (etapa `libre`) no hay misiones de vecinos, ni pedidos en el tablero (no se puede leer), ni pesca, ni la escena de la caña. Solo la historia tiene "!".
+19. Al abrirse, aviso: "Novedades: pedidos en el tablero de la plaza y vecinos con «!»".
+
+### Jerarquía en la aldea
+
+20. **Marcas:** "!" de la historia dorado, más grande y con brillo; el de las misiones, chico y pálido.
+21. **Globitos** (`Interactable.tier`): la historia (la boca) en dorado, los servicios (casa, tienda, herrería, posada) en blanco, y lo que solo adorna (mirar, tocar, golpear puertas de vecinos) gris y medio transparente. Los NPC con "!" de la historia también tienen el globito dorado.
+22. **Carteles:** historia en dorado (Mazmorra, tu casa, Casa de Don Elías, Simón), servicios en blanco cálido, el resto apagado (`Village.sign_color`).
+
+### Textos según el cuerpo
+
+23. `Story.tr_key(clave)` usa `clave_GIRL` si la heroína es chica y esa clave existe. Lo usan la historia y **todas las escenas** de `Main._scene` (misiones incluidas).
+24. Revisados todos los textos: "Dormilón/Dormilona" ya estaba. Se agregaron variantes a "nacer lo hiciste solo/sola", "vos sos el/la que…", "llevalo/llevala", "Andá tranquilo/tranquila" y "cuando eras chico/chica". Otros pasaron a neutros: "querida" → "corazón", "querido" → "tesoro" y "Quedate quieto" → "No te muevas".
+
+### Pruebas
+
+25. `tests/story_test.gd` (lento): reglas, presentación gradual, todo el día y las vueltas siguientes.
+26. `tools/recorrido.gd` sigue el "Ahora:" solo. Sin ayuda, de Nueva partida a la primera sala de la mazmorra: **99 s**, con las esperas de las capturas y leyendo todas las escenas. En R1 el jugador iba primero a lo de Elías (75 tiles para el otro lado) sin que nadie lo llevara. `tools/capturas_r2.gd -- 1` saca el día entero.
+
+Capturas: [docs/capturas-r2/1/](capturas-r2/1/) (`antes_r1_*` son del recorrido de R1; `despues_*` de la herramienta y `despues_recorrido_*` del recorrido nuevo).

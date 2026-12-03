@@ -13,6 +13,8 @@ signal stats_changed
 signal potions_changed(count: int)
 signal potion_used(healed: int)
 signal hurt(amount: int)
+## Vida mínima que dejan los golpes (0 = sin piso). StoryDirector la usa en la pelea del murciélago de la plaza.
+var hp_floor: int = 0
 signal hit_landed(target: Node2D, damage: int, step: Dictionary, aim: Vector2)
 signal swing(step: Dictionary, aim: Vector2)
 ## Cada toque de ataque (lo cuenta el muñeco de práctica).
@@ -495,6 +497,11 @@ func _weapon_look() -> void:
 ## Golpe de un enemigo. Devuelve true si dolió.
 func take_hit(damage: int, from: Vector2) -> bool:
 	damage = maxi(1, damage - int(stats.get("defensa", 0)))
+	# Piso de vida (la primera pelea, guionada, no puede matar): el golpe llega hasta ahí y no más.
+	if hp_floor > 0:
+		damage = mini(damage, _health.hp - hp_floor)
+		if damage <= 0:
+			return false
 	if state == State.DEAD or not _health.apply_damage(damage, from):
 		return false
 	_health.make_invulnerable(float(_cfg["player"]["hurt_invuln"]))

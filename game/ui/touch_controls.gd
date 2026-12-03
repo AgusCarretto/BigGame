@@ -102,7 +102,18 @@ func _update_stick() -> void:
 		player.move_input = v
 
 
-func _process(_delta: float) -> void:
+## Botones que se marcan con un anillo dorado que late (la primera pelea enseña atacar y esquivar).
+var hints: Array[StringName] = []
+var _hint_t: float = 0.0
+
+
+func hint(actions: Array[StringName]) -> void:
+	hints = actions
+	_hint_t = 0.0
+
+
+func _process(delta: float) -> void:
+	_hint_t += delta
 	_draw_node.queue_redraw()
 
 
@@ -119,6 +130,9 @@ func _on_draw() -> void:
 		var c: Vector2 = b.position
 		n.draw_circle(c, r, Color(1, 1, 1, 0.3) if b.is_pressed() else FILL)
 		n.draw_arc(c, r, 0, TAU, 40, LINE, 1.0)
+		if hints.has(action):
+			var pulse: float = 0.5 + 0.5 * sin(_hint_t * 6.0)
+			n.draw_arc(c, r + 3.0 + pulse * 2.0, 0, TAU, 40, Color(1.0, 0.82, 0.3, 0.55 + 0.4 * pulse), 2.0)
 		var progress: float = _cooldown_progress(action)
 		if progress < 1.0:
 			n.draw_arc(c, r - 2, -PI / 2, -PI / 2 + TAU * progress, 40, READY, 2.0)

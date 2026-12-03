@@ -21,6 +21,9 @@ var _things: Dictionary = {} # "id:i" -> nodo
 var _marks: Array[Node2D] = []
 var _t: float = 0.0
 var _player: Player
+var _board_it: Interactable
+var _board_art: Node2D
+var _board_open: bool = false
 
 
 func setup(v: Village) -> void:
@@ -57,8 +60,18 @@ func _process(delta: float) -> void:
 ## Pone al día el "!", las cosas para juntar y las marcas de tiza.
 func refresh() -> void:
 	if village.townsfolk:
+		var story_npc: String = Story.marked_npc()
 		for id: String in village.townsfolk.people:
-			_mark(village.townsfolk.people[id], Quests.has_something(id))
+			var who: Node2D = village.townsfolk.people[id]
+			# Jerarquía: el "!" de la historia (dorado, grande) le gana al de una misión (claro, chico).
+			_mark(who, Quests.has_something(id) and id != story_npc)
+			_mark(who, id == story_npc, true)
+	# El tablero se usa recién con el juego abierto (presentación gradual, Story).
+	if _board_it and _board_open != Story.side_open():
+		_board_open = Story.side_open()
+		_board_it.enabled = _board_open
+		if _board_art:
+			_board_art.queue_redraw()
 	var chalk: bool = Quests.is_active("tiza")
 	for m: Node2D in _marks:
 		m.visible = chalk
@@ -84,12 +97,18 @@ func refresh() -> void:
 			_things[k] = _spawn_thing(k, want[k])
 
 
-static func _mark(n: Node2D, on: bool) -> void:
-	var m: Node = n.get_node_or_null("QuestMark")
+static func _mark(n: Node2D, on: bool, story: bool = false) -> void:
+	var mark_name: String = "StoryMark" if story else "QuestMark"
+	var m: Node = n.get_node_or_null(mark_name)
+	if story:
+		for c: Node in n.get_children():
+			if c is Interactable:
+				(c as Interactable).tier = Interactable.Tier.STORY if on else Interactable.Tier.NORMAL
 	if on and m == null:
 		var qm := QuestMark.new()
-		qm.name = "QuestMark"
-		qm.position = Vector2(0, -70)
+		qm.name = mark_name
+		qm.story = story
+		qm.position = Vector2(0, -74 if story else -70)
 		n.add_child(qm)
 	elif not on and m != null:
 		m.queue_free()
@@ -152,8 +171,12 @@ func _build_board(c: Vector2i) -> void:
 				n.draw_rect(Rect2(px + 2, -42 + (i % 2) * 3 + ly, 5, 1), Color(0.45, 0.42, 0.38))
 			n.draw_rect(Rect2(px + 4, -42 + (i % 2) * 3, 1, 1), Color(0.7, 0.2, 0.2))
 	body.add_child(art)
+	_board_art = art
 	village.add_child(body)
 	var it := Interactable.new()
+	_board_it = it
+	_board_open = Story.side_open()
+	it.enabled = _board_open
 	it.name = "BoardRead"
 	it.verb = Interactable.Verb.READ
 	it.reach = 34.0
@@ -163,8 +186,10 @@ func _build_board(c: Vector2i) -> void:
 	village.add_child(it)
 
 
-## "!" sobre la cabeza: una placa amarilla que sube y baja apenas.
+## "!" sobre la cabeza. El de una misión: una placa clara y chica que sube y baja apenas. El de la historia: más
+## grande, dorado y con un halo que respira, para que se distinga de lejos.
 class QuestMark extends Node2D:
+	var story: bool = false
 	var _t: float = 0.0
 
 	func _process(delta: float) -> void:
@@ -174,10 +199,21 @@ class QuestMark extends Node2D:
 	func _draw() -> void:
 		var y: float = round(sin(_t * 3.0) * 1.5)
 		var o := Color(0.13, 0.09, 0.08)
-		draw_rect(Rect2(-5, -9 + y, 10, 15), o)
-		draw_rect(Rect2(-4, -8 + y, 8, 13), Color(1.0, 0.84, 0.3))
-		draw_rect(Rect2(-4, -8 + y, 8, 1), Color(1.0, 0.95, 0.65))
-		draw_rect(Rect2(-1, -6 + y, 2, 6), o)
+		if story:
+			var glow: float = 0.22 + 0.12 * sin(_t * 2.4)
+			draw_circle(Vector2(0, -1 + y), 13.0, Color(1.0, 0.8, 0.3, glow * 0.6))
+			draw_circle(Vector2(0, -1 + y), 9.0, Color(1.0, 0.85, 0.4, glow))
+			draw_rect(Rect2(-6, -11 + y, 12, 19), o)
+			draw_rect(Rect2(-5, -10 + y, 10, 17), Color(1.0, 0.78, 0.2))
+			draw_rect(Rect2(-5, -10 + y, 10, 2), Color(1.0, 0.95, 0.6))
+			draw_rect(Rect2(-5, 5 + y, 10, 2), Color(0.8, 0.5, 0.12))
+			draw_rect(Rect2(-1, -8 + y, 3, 8), o)
+			draw_rect(Rect2(-1, 2 + y, 3, 3), o)
+			return
+		draw_rect(Rect2(-4, -7 + y, 8, 13), o)
+		draw_rect(Rect2(-3, -6 + y, 6, 11), Color(0.95, 0.92, 0.84))
+		draw_rect(Rect2(-3, -6 + y, 6, 1), Color(1.0, 1.0, 0.95))
+		draw_rect(Rect2(-1, -5 + y, 2, 5), o)
 		draw_rect(Rect2(-1, 2 + y, 2, 2), o)
 
 

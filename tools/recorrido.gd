@@ -123,9 +123,8 @@ func _village() -> void:
 	await _wait(1.2)
 	await _shot("aldea_al_salir_de_casa")
 	var v: Village = main.room as Village
-	var guide: Object = _story()
-	if guide != null:
-		await _follow_story(guide)
+	if Story.stage() != "libre":
+		await _follow_story()
 	else:
 		await _route_r1(v)
 	_note("Primera sala de la mazmorra a los %.0f s de Nueva partida." % _elapsed())
@@ -161,7 +160,8 @@ func _route_r1(v: Village) -> void:
 
 ## Con guía (R2): sigue el objetivo "Ahora:" (Story.target) hasta llegar a la mazmorra. En cada parada: diálogos
 ## con la primera opción, peleas con lo que haya cerca y una captura.
-func _follow_story(guide: Object) -> void:
+## R2.1: sigue el "Ahora:" del primer día (la historia guiada) hasta entrar a la mazmorra.
+func _follow_story() -> void:
 	var guard: int = 0
 	while not (main.room is DungeonFloor) and guard < 30:
 		guard += 1
@@ -169,26 +169,19 @@ func _follow_story(guide: Object) -> void:
 			await _read_dialog("escena")
 			continue
 		await _fight_nearby(220.0)
-		var goal: String = str(guide.call("now_text"))
-		var target: Vector2 = guide.call("target_position", main)
+		var goal: String = Story.now_text()
+		var target: Vector2 = main.story.target_position()
 		_note("Ahora: %s" % goal)
 		if target == Vector2.INF:
 			await _wait(0.5)
 			continue
 		var from_room: String = main.room_id
 		await _walk(target, "→ %s" % goal)
-		await _shot("objetivo_%s" % str(guide.call("stage")))
+		await _shot("objetivo_%s" % Story.stage())
 		await _use_focused()
 		await _wait(0.5)
 		if main.room_id != from_room and not (main.room is DungeonFloor):
 			await _wait(1.0)
-
-
-func _story() -> Object:
-	for c: Dictionary in ProjectSettings.get_global_class_list():
-		if c["class"] == "Story":
-			return load(c["path"]).new()
-	return null
 
 
 func _mouth(v: Village) -> Vector2:
