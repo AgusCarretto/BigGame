@@ -12,7 +12,8 @@ extends Node
 ## Una sección puede pedir una copia de la partida antes de recibirla (para guardar la vieja antes de convertirla): ver
 ## register_section. La copia va a `<path sin extensión>.<nombre>.json` (y a la copia del navegador) y no se pisa nunca.
 ##
-## En headless (tests, CI) no persiste por defecto, para no pisar la partida del jugador.
+## En headless (tests, CI) no persiste por defecto, para no pisar la partida del jugador. Las herramientas que corren
+## con `--script` tampoco, aunque abran ventana: ver _init (ranura propia con `--ranura=<nombre>`).
 ## En la web, además del archivo (IndexedDB, que se vacía de forma asíncrona) se guarda una copia sincrónica en
 ## localStorage (`mirror`), también cuando la página se oculta o se cierra; al cargar gana la más nueva.
 
@@ -45,6 +46,45 @@ var _sections: Dictionary = {}
 var _loaded_sections: Dictionary = {}
 ## Lo que se leyó, entero, para poder guardar una copia tal como estaba.
 var _loaded_payload: Dictionary = {}
+## Corre una herramienta o un test (`godot --script ...`): la partida del jugador queda intocable.
+var _tool_run: bool = false
+
+
+## Las herramientas (`godot --script res://tools/...`, capturas, recorrido) nunca leen ni escriben la partida del
+## jugador: arrancan sin guardado, salvo que pidan una ranura propia con el argumento `--ranura=<nombre>` (después
+## de `--`), que guarda en `user://save_<nombre>.json`. Ni siquiera prendiendo `persistence_enabled` a mano se
+## puede escribir en `DEFAULT_PATH` desde una herramienta (ver save_now).
+func _init() -> void:
+	_tool_run = is_tool_run()
+	if _tool_run:
+		var slot: String = tool_slot()
+		persistence_enabled = slot != ""
+		if slot != "":
+			path = slot_path(slot)
+
+
+static func is_tool_run() -> bool:
+	var args: PackedStringArray = OS.get_cmdline_args()
+	return args.has("--script") or args.has("-s")
+
+
+## La ranura pedida con `--ranura=<nombre>` ("" si no hay). Solo letras, números, "_" y "-".
+static func tool_slot() -> String:
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--ranura="):
+			var slot: String = a.trim_prefix("--ranura=")
+			var ok: RegEx = RegEx.create_from_string("^[A-Za-z0-9_-]+$")
+			return slot if ok.search(slot) != null else ""
+	return ""
+
+
+static func slot_path(slot: String) -> String:
+	return "user://save_%s.json" % slot
+
+
+## True si este guardado puede escribir en `p`: una herramienta nunca escribe la partida del jugador.
+func may_write(p: String) -> bool:
+	return not (_tool_run and p == DEFAULT_PATH)
 
 
 func _ready() -> void:
@@ -90,7 +130,7 @@ func has_section(section: String) -> bool:
 ## Lee el archivo (y la copia, si hay) y entrega los datos del más nuevo a las secciones registradas. Devuelve
 ## true si había un save usable. Un archivo ilegible se aparta como `<path>.corrupt` (no se borra).
 func load_from_disk() -> bool:
-	if not persistence_enabled:
+	if not persistence_enabled or not may_write(path):
 		return false
 	var chosen: Dictionary = {}
 	if FileAccess.file_exists(path):
@@ -118,13 +158,27 @@ func load_from_disk() -> bool:
 ## apagada o si todavía no hay ninguna sección registrada: así un autosave temprano nunca
 ## pisa un save bueno con uno vacío.
 func save_now() -> bool:
-	if not persistence_enabled or _sections.is_empty():
+	snapshot()
+	if not persistence_enabled or _sections.is_empty() or not may_write(path):
 		return false
 	var text: String = _serialize("\t")
 	# La copia primero: es la que sobrevive si la página se está cerrando.
 	var mirrored: bool = mirror != null and bool(mirror.call("write", text))
 	var written: bool = _write_atomically(text)
 	return written or mirrored
+
+
+## Toma la foto de la partida de ahora como "lo leído": así loaded_section() y una sección que se registra de nuevo
+## (otra escena Main al volver del título) ven lo último, también sin guardado en disco (herramientas y tests).
+func snapshot() -> void:
+	if _sections.is_empty():
+		return
+	var sections: Dictionary = _loaded_sections.duplicate(true)
+	for section: String in _sections:
+		var to_dict: Callable = _sections[section]["to_dict"]
+		if to_dict.is_valid():
+			sections[section] = to_dict.call()
+	_loaded_sections = sections
 
 
 ## La partida de ahora como un texto que el jugador puede copiar y guardar donde quiera: la salida cuando el

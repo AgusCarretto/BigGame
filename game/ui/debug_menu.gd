@@ -1,39 +1,24 @@
 class_name DebugMenu
 extends CanvasLayer
-## Menú de pruebas (botón arriba a la derecha): ir a la sala de combate o a la de pruebas, prender o apagar las
-## áreas de golpe (apagadas por defecto) y reiniciar el contador del muñeco. Pausa el juego mientras está abierto.
+## Menú de desarrollo: ir a la aldea, a un piso o a las salas de prueba, abrir puertas, prender o apagar las áreas
+## de golpe (apagadas por defecto) y el contador de FPS, y reiniciar el contador del muñeco. Pausa el juego mientras
+## está abierto. No tiene botón: solo se abre con DevMode habilitado (F10 o el gesto oculto del Menú del juego, ver
+## GameMenu), así que nunca aparece en el juego exportado.
 
 signal room_requested(id: String)
 signal reset_dummy_requested
 ## Disparador de prueba de la mazmorra: abre todas las puertas de la sala actual.
 signal open_doors_requested
 
-var _open_button: Button
 var _panel: PanelContainer
 var _hitbox_button: Button
 var _screen_info: Label
 var _fps_button: Button
-## Contador de FPS en pantalla (abajo a la izquierda): para medir el rendimiento en el celu.
-var fps: FpsCounter
 
 
 func _ready() -> void:
 	layer = 8
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_open_button = Button.new()
-	_open_button.name = "MenuButton"
-	_open_button.add_to_group(&"top_buttons")
-	_open_button.text = tr("MENU")
-	_open_button.custom_minimum_size = Vector2(56, 26)
-	_open_button.add_theme_font_size_override("font_size", UiText.SIZE)
-	_open_button.anchor_left = 1.0
-	_open_button.anchor_right = 1.0
-	_open_button.offset_left = -64
-	_open_button.offset_right = -8
-	_open_button.offset_top = 8
-	_open_button.offset_bottom = 34
-	_open_button.pressed.connect(open)
-	add_child(_open_button)
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -67,9 +52,6 @@ func _ready() -> void:
 	var view_row: HBoxContainer = _row(box)
 	_hitbox_button = _add(view_row, "", toggle_hitboxes)
 	_fps_button = _add(view_row, "", toggle_fps)
-	fps = FpsCounter.new()
-	fps.name = "Fps"
-	add_child(fps)
 	_add(box, tr("MENU_CLOSE"), close)
 	# Datos de la pantalla, para ver en el celular si el navegador escala el juego por un factor que no es entero
 	# (eso deforma la letra: "Maznorra").
@@ -101,6 +83,9 @@ func is_open() -> bool:
 
 
 func open() -> void:
+	if not DevMode.enabled():
+		return
+	_refresh()
 	_screen_info.text = screen_text()
 	_panel.visible = true
 	get_tree().paused = true
@@ -135,10 +120,13 @@ func screen_text() -> String:
 
 
 func toggle_fps() -> void:
-	fps.visible = not fps.visible
+	var s: Node = OptionsPanel.settings()
+	if s:
+		s.set("show_fps", not bool(s.get("show_fps")))
 	_refresh()
 
 
 func _refresh() -> void:
-	_fps_button.text = tr("MENU_FPS_ON") if fps.visible else tr("MENU_FPS_OFF")
+	var s: Node = OptionsPanel.settings()
+	_fps_button.text = tr("MENU_FPS_ON") if s != null and bool(s.get("show_fps")) else tr("MENU_FPS_OFF")
 	_hitbox_button.text = tr("MENU_HITBOXES_ON") if HitboxDebug.enabled else tr("MENU_HITBOXES_OFF")

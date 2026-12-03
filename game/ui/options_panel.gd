@@ -1,7 +1,7 @@
 class_name OptionsPanel
 extends PanelContainer
-## Opciones: volumen de la música y de los sonidos (y la voz), "Reducir efectos" e idioma. Cambia el autoload
-## Settings, que se guarda solo y avisa a Audio. Se abre desde el título (y más adelante desde el Menú).
+## Opciones: volumen de la música y de los sonidos (y la voz), "Reducir efectos", vibración, contador de FPS e idioma. Cambia el autoload
+## Settings, que se guarda solo y avisa a Audio. Se abre desde el título y desde el Menú del juego.
 
 signal closed
 
@@ -18,13 +18,15 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_CENTER)
 	offset_left = -150
 	offset_right = 150
-	offset_top = -90
+	offset_top = -130
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	add_child(v)
 	_stepper(v, &"music_volume", tr("OPTIONS_MUSIC"))
 	_stepper(v, &"sfx_volume", tr("OPTIONS_SFX"))
 	_toggle(v, &"reduce_effects", tr("OPTIONS_REDUCE"))
+	_toggle(v, &"vibration", tr("OPTIONS_VIBRATION"))
+	_toggle(v, &"show_fps", tr("OPTIONS_FPS"))
 	_toggle(v, &"language", tr("OPTIONS_LANGUAGE"))
 	var back := UiKit.button(tr("OPTIONS_BACK"), Vector2(120, 32))
 	back.name = "Back"
@@ -116,7 +118,8 @@ func _refresh() -> void:
 		return
 	for key: StringName in [&"music_volume", &"sfx_volume"]:
 		(_values[key] as Label).text = "%d%%" % roundi(float(s.get(key)) * 100.0)
-	(_values[&"reduce_effects"] as Button).text = tr("OPTIONS_ON") if bool(s.get("reduce_effects")) else tr("OPTIONS_OFF")
+	for key: StringName in [&"reduce_effects", &"vibration", &"show_fps"]:
+		(_values[key] as Button).text = tr("OPTIONS_ON") if bool(s.get(key)) else tr("OPTIONS_OFF")
 	var lang: String = str(s.get("language"))
 	if lang == "":
 		lang = TranslationServer.get_locale().substr(0, 2)

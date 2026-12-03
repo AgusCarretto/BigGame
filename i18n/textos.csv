@@ -190,6 +190,13 @@ OPTIONS_LANGUAGE,Language,Idioma
 OPTIONS_ON,On,Sí
 OPTIONS_OFF,Off,No
 OPTIONS_BACK,Back,Volver
+OPTIONS_VIBRATION,Vibration,Vibración
+OPTIONS_FPS,Show FPS,Mostrar FPS
+GAME_MENU_CONTINUE,Continue,Continuar
+GAME_MENU_OPTIONS,Options,Opciones
+GAME_MENU_TITLE,Back to title,Volver al título
+GAME_MENU_SAVED,Game saved,Partida guardada
+GAME_MENU_VERSION,Version %s,Versión %s
 SKIP,Skip,Saltar
 PROLOGUE_1,"Three hundred years ago, ten travelers sealed away something that devours light.","Hace trescientos años, diez viajeros encerraron a algo que se come la luz."
 PROLOGUE_2,They founded a village above it and swore that no one would ever let it out.,Fundaron una aldea encima y prometieron que nadie lo dejaría salir.

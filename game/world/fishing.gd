@@ -291,7 +291,7 @@ func _bite() -> void:
 	var f: Dictionary = Progress.fish_def(fish_id)
 	var pc: Dictionary = cfg["picada"]
 	_bite_left = float(pc["ventana_tutorial"]) if tutorial else (float(pc["ventana_rara"]) if bool(f.get("raro", false)) else float(pc["ventana"]))
-	Input.vibrate_handheld(220)
+	Haptics.vibrate(220)
 	if village.water_life:
 		village.water_life.ripple(bobber, 10.0)
 	if tutorial:

@@ -69,10 +69,10 @@ func _initialize() -> void:
 	_check(village.plaza_spawn().distance_to(village.player_spawn()) > 64.0, "y no en la salida de casa")
 
 	_section("FPS")
-	var fps: FpsCounter = main.menu.fps
+	var fps: FpsCounter = main.game_menu.fps
 	_check(not fps.visible, "el contador empieza oculto")
 	main.menu.toggle_fps()
-	_check(fps.visible, "el Menú lo prende")
+	_check(fps.visible, "el menú de desarrollo lo prende (y Opciones, ver game_menu_test)")
 	await _real(1.1)
 	_check(fps.text.contains("FPS"), "muestra los FPS (%s)" % fps.text)
 	main.menu.toggle_fps()

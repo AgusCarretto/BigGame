@@ -48,6 +48,21 @@ var reduce_effects: bool = false:
 			changed.emit()
 
 
+## Vibración en el celular (al recibir un golpe, en la pesca). "Reducir efectos" también la apaga.
+var vibration: bool = true:
+	set(value):
+		if value != vibration:
+			vibration = value
+			changed.emit()
+
+## Contador de FPS en pantalla (para medir el rendimiento en el celular).
+var show_fps: bool = false:
+	set(value):
+		if value != show_fps:
+			show_fps = value
+			changed.emit()
+
+
 ## Idioma elegido (código de TranslationServer, por ejemplo "es" o "en"); "" = el del sistema.
 var language: String = "":
 	set(value):
@@ -72,6 +87,8 @@ func to_dict() -> Dictionary:
 		"muted": muted,
 		"reduce_effects": reduce_effects,
 		"language": language,
+		"vibration": vibration,
+		"show_fps": show_fps,
 	}
 
 
@@ -90,6 +107,12 @@ func from_dict(data: Dictionary) -> void:
 	var reduce: Variant = data.get("reduce_effects")
 	if reduce is bool:
 		reduce_effects = reduce
+	var vib: Variant = data.get("vibration")
+	if vib is bool:
+		vibration = vib
+	var fps: Variant = data.get("show_fps")
+	if fps is bool:
+		show_fps = fps
 	var lang: Variant = data.get("language")
 	if lang is String and (lang == "" or TranslationServer.get_loaded_locales().has(lang)):
 		language = lang

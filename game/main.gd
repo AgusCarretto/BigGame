@@ -12,6 +12,8 @@ signal level_up(level: int)
 const ROOM_SCENE: PackedScene = preload("res://game/room/room.tscn")
 const PLAYER_SCENE: PackedScene = preload("res://game/player/player.tscn")
 const ROOMS_PATH: String = "res://data/rooms/salas.json"
+## La escena de inicio (carga, título y prólogo), para Volver al título.
+const BOOT_SCENE: String = "res://game/start/boot.tscn"
 const NPCS_PATH: String = "res://data/npcs.json"
 ## Qué aparece en cada letra del plano.
 const ENEMY_SCENES: Dictionary = {
@@ -97,7 +99,10 @@ var _altar: Altar
 @onready var controls: TouchControls = $TouchControls
 @onready var panel: EndPanel = $EndPanel
 @onready var vignette: Vignette = $Vignette
+## Menú de desarrollo (solo con DevMode; se abre desde game_menu con F10 o el gesto oculto).
 @onready var menu: DebugMenu = $DebugMenu
+## Menú del jugador: Continuar, Opciones y Volver al título.
+var game_menu: GameMenu
 @onready var shop: ShopPanel = $ShopPanel
 @onready var toast: Toast = $Toast
 @onready var choice: ChoicePanel = $ChoicePanel
@@ -116,6 +121,11 @@ func _ready() -> void:
 	panel.retry_pressed.connect(_on_retry)
 	panel.next_pressed.connect(func() -> void: go_to("pruebas"))
 	menu.room_requested.connect(go_to)
+	game_menu = GameMenu.new()
+	game_menu.name = "GameMenu"
+	add_child(game_menu)
+	game_menu.dev_requested.connect(menu.open)
+	game_menu.title_requested.connect(back_to_title)
 	menu.reset_dummy_requested.connect(func() -> void:
 		for d: Node in get_tree().get_nodes_in_group(&"enemies"):
 			if d is Dummy:
@@ -1401,6 +1411,14 @@ func _refresh_hud() -> void:
 	else:
 		hud.set_keys(-1, false)
 	hud.set_place(tr(str(_room_cfg["nombre"])) if _room_cfg.has("nombre") else tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)
+
+
+## Menú → Volver al título: guarda y vuelve a la pantalla de inicio (Continuar retoma desde acá).
+func back_to_title() -> void:
+	_save()
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file.call_deferred(BOOT_SCENE)
 
 
 func _save() -> void:

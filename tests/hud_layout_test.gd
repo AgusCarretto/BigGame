@@ -22,7 +22,7 @@ func _initialize() -> void:
 		"aviso": main.toast.screen_rect(),
 		"barra del jefe": main.boss_bar.screen_rect(),
 		"Bolsa": (main.inventory.get_node("BagButton") as Control).get_global_rect(),
-		"Menú": (main.menu.get_node("MenuButton") as Control).get_global_rect(),
+		"Menú": (main.game_menu.get_node("MenuButton") as Control).get_global_rect(),
 	}
 	# Los botones táctiles se anclan abajo a la derecha. En headless la ventana no es de 640×360: se los lleva a
 	# donde quedan en la pantalla base, el peor caso (la menos alta).
@@ -42,7 +42,7 @@ func _initialize() -> void:
 
 	_section("los textos del mundo se esconden debajo de los botones")
 	var spots: Dictionary = {
-		"Menú": (main.menu.get_node("MenuButton") as Control).get_global_rect(),
+		"Menú": (main.game_menu.get_node("MenuButton") as Control).get_global_rect(),
 		"botón de ataque": touch[&"attack"],
 		"lejos de todo": Rect2(Vector2(250, 200), Vector2(60, 16)),
 	}

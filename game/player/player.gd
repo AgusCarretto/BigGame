@@ -500,6 +500,7 @@ func take_hit(damage: int, from: Vector2) -> bool:
 	_health.make_invulnerable(float(_cfg["player"]["hurt_invuln"]))
 	_knock = (global_position - from).normalized() * float(_cfg["player"]["hurt_knockback"])
 	_visual.flash(float(_cfg["feel"]["flash_time"]))
+	Haptics.vibrate(int(_cfg["feel"].get("hurt_vibration_ms", 60)))
 	hurt.emit(damage)
 	if _health.is_dead():
 		_die()
