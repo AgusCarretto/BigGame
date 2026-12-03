@@ -6,7 +6,7 @@
 
 **Reglas de historia** (vienen de [historia.md](../diseno/historia.md), que es interno):
 - Se mantienen los **easter eggs**: en el plano de los viajeros caminan **11 figuras** aunque la voz diga diez (la undécima es Amparo, la que nadie contó), y en el sellado hay **diez en ronda y una figura chica afuera, de espaldas**, como en el mural de la cascada.
-- **No se revela el giro.** En la cinemática no aparecen Simón, su familia, la brújula, el Libro de los Diez ni ninguna figura cerca de la piedra cuando se parte. El Devorador no se muestra: es oscuridad que se come la luz.
+- **No se revela el giro.** En la cinemática no aparecen personajes de la aldea de hoy, objetos de la historia (brújula, libros, llaves) ni ninguna figura cerca de la piedra cuando se parte. El Devorador no se muestra: es oscuridad que se come la luz.
 - El protagonista no aparece.
 
 ---
