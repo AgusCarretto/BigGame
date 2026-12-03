@@ -46,6 +46,14 @@ func _ready() -> void:
 	if variant.has("sin"):
 		var drop: Array = variant["sin"]
 		recipe["decoracion"] = (recipe["decoracion"] as Array).filter(func(r: Dictionary) -> bool: return not drop.has(r["pieza"]))
+		recipe["manchas"] = (recipe.get("manchas", []) as Array).filter(func(r: Dictionary) -> bool: return not drop.has(r["pieza"]))
+	# R2.3: la identidad de cada sala suma decoración propia ("con") y su propio desgaste del piso.
+	if variant.has("con"):
+		(recipe["decoracion"] as Array).append_array(variant["con"])
+	if variant.has("con_manchas"):
+		(recipe["manchas"] as Array).append_array(variant["con_manchas"])
+	if variant.has("desgaste") and recipe.has("desgaste"):
+		(recipe["desgaste"] as Dictionary).merge(variant["desgaste"], true)
 	if not layout_text.is_empty():
 		_rows = layout_text.duplicate()
 	else:
@@ -58,6 +66,7 @@ func _ready() -> void:
 	_read_markers()
 	_build_floor()
 	_build_walls()
+	_build_wear()
 	_build_decals()
 	_build_pillars()
 	_build_torches()
@@ -116,10 +125,13 @@ func _process(delta: float) -> void:
 		var frames: Array = t["frames"]
 		var f: int = int(t["t"] * float(recipe["antorcha"]["fps"])) % frames.size()
 		(t["sprite"] as Sprite2D).region_rect = frames[f]
-		var light: PointLight2D = t["light"]
 		var noise: FastNoiseLite = t["noise"]
 		var cfg: Dictionary = recipe["antorcha"]["luz"]
-		light.energy = float(cfg["energia"]) * (1.0 + noise.get_noise_1d(t["t"] * 9.0) * float(cfg["titileo"]) * 2.0)
+		var k: float = 1.0 + noise.get_noise_1d(t["t"] * 9.0) * float(cfg["titileo"]) * 2.0
+		if t.has("glow"):
+			(t["glow"] as Sprite2D).modulate.a = float(t["base"]) * k
+		else:
+			(t["light"] as PointLight2D).energy = float(cfg["energia"]) * k
 
 
 # --- Plano ---
@@ -220,6 +232,11 @@ func _build_floor() -> void:
 	for w: float in weights:
 		total += w
 	var broken: Dictionary = cfg["rotas"]
+	var shade: Dictionary = cfg.get("tonos", {})
+	var shade_noise := FastNoiseLite.new()
+	if shade:
+		shade_noise.seed = _rng.randi()
+	shade_noise.frequency = float(shade.get("frecuencia", 0.1))
 	for y: int in _size.y:
 		for x: int in _size.x:
 			var c := Vector2i(x, y)
@@ -234,9 +251,23 @@ func _build_floor() -> void:
 			while pick < weights.size() - 1 and roll > float(weights[pick]):
 				roll -= float(weights[pick])
 				pick += 1
+			var tile_name: String = tiles[pick]
+			# R2.3: zonas más gastadas (claras) y más sucias (oscuras) que siguen un ruido suave, no losa por losa.
+			if shade:
+				var n: float = shade_noise.get_noise_2d(x, y) + _rng.randf_range(-0.08, 0.08)
+				tile_name = str(shade["claro"]) if n > float(shade["umbral_claro"]) else str(shade["oscuro"]) if n < float(shade["umbral_oscuro"]) else tile_name
 			# Con "voltear", cada losa sale espejada al azar: variedad sin cambiar el tono.
 			var alt: int = _rng.randi() % 4 if cfg.get("voltear", false) else 0
-			layer.set_cell(c, sources[cfg["recorte"]], _atlas_coords(cfg["recorte"], tiles[pick]), alt)
+			layer.set_cell(c, sources[cfg["recorte"]], _atlas_coords(cfg["recorte"], tile_name), alt)
+
+
+## Desgaste del piso por sala (FloorWear): manchas, musgo y baldosas rotas de borde irregular.
+func _build_wear() -> void:
+	if not recipe.has("desgaste"):
+		return
+	var wear := FloorWear.new()
+	wear.build(recipe["desgaste"], _size * _tile, _tile, _rng.randi(), _is_floor, _next_to_wall, _reserved)
+	add_child(wear)
 
 
 func _add_source(ts: TileSet, recorte: String) -> int:
@@ -503,6 +534,59 @@ func _build_torches() -> void:
 			noise.seed = _rng.randi()
 			noise.frequency = 1.5
 			_torches.append({"sprite": s, "frames": frames, "t": _rng.randf() * 10.0, "light": light, "noise": noise})
+	if cfg.has("laterales"):
+		_build_side_torches(cfg, frames, tex)
+
+
+## R2.3: antorchas en las paredes de los costados (una por lado, en una fila que no sea de puerta), con la luz más
+## baja que las de la pared norte. El soporte se apoya en el borde de adentro de la pared.
+func _build_side_torches(cfg: Dictionary, frames: Array, tex: Texture2D) -> void:
+	var side: Dictionary = cfg["laterales"]
+	var light_cfg: Dictionary = cfg["luz"]
+	for dir: int in [-1, 1]:
+		# Del lado este, abajo quedan los botones táctiles: ahí se usa "filas_este" si está.
+		var rows: Array = side.get("filas_este", side.get("filas", [4, 9])) if dir > 0 else side.get("filas", [4, 9])
+		var options: Array[Vector2i] = []
+		for r: Variant in rows:
+			var y: int = int(r)
+			# La pared de ese costado: la última celda de pared antes del piso.
+			var x: int = 0 if dir < 0 else _size.x - 1
+			var inward: Vector2i = Vector2i(1 if dir < 0 else -1, 0)
+			var c := Vector2i(x, y)
+			if _is_wall(c) and _is_floor(c + inward) and not (c + inward) in _reserved and not _is_floor(c + Vector2i(0, 1)) and not _is_floor(c + Vector2i(0, -1)):
+				options.append(c)
+		if options.is_empty():
+			continue
+		var c: Vector2i = options[_rng.randi() % options.size()]
+		var s := Sprite2D.new()
+		s.texture = _texture(cfg["recorte"])
+		s.region_enabled = true
+		s.region_rect = frames[0]
+		s.centered = false
+		s.flip_h = dir > 0
+		s.position = Vector2(c * _tile) + Vector2(-float(dir) * float(side.get("adentro", 12)), -10.0)
+		s.z_index = -14
+		s.name = "SideTorch"
+		add_child(s)
+		# Sin PointLight2D: cada luz 2D vuelve a pintar el piso entero de la sala (con estas, la entrada bajaba de 398
+		# a 214 FPS). Un resplandor aditivo que no recibe luz se ve parecido y no cuesta casi nada.
+		var glow := Sprite2D.new()
+		glow.name = "SideGlow"
+		glow.texture = tex
+		glow.scale = Vector2.ONE * float(light_cfg["escala"]) * float(side.get("escala", 0.45))
+		glow.position = s.position + Vector2(_tile / 2.0, float(light_cfg["alto"]))
+		glow.z_index = -13
+		var mat := CanvasItemMaterial.new()
+		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		glow.material = mat
+		var base: float = float(side.get("energia", 0.35))
+		glow.modulate = Color(Color(light_cfg["color"]), base)
+		add_child(glow)
+		var noise := FastNoiseLite.new()
+		noise.seed = _rng.randi()
+		noise.frequency = 1.5
+		_torches.append({"sprite": s, "frames": frames, "t": _rng.randf() * 10.0, "glow": glow, "base": base, "noise": noise})
 
 
 ## Pista de un muro falso (mazmorra-zona1.md §8): la antorcha más cercana a ese costado (`dir` -1 oeste, 1 este)
@@ -521,8 +605,8 @@ func lean_torch(dir: int) -> Sprite2D:
 	s.position.y += h
 	s.skew = -0.3 * dir
 	s.name = "TorchLeaning"
-	var light: PointLight2D = pick["light"]
-	light.position.x += 5.0 * dir
+	var glow: Node2D = pick["light"] if pick.has("light") else pick["glow"]
+	glow.position.x += 5.0 * dir
 	var smoke := CPUParticles2D.new()
 	smoke.name = "DraftSmoke"
 	smoke.position = s.position + Vector2(_tile / 2.0 + 4.0 * dir, -h + 6.0)
@@ -585,6 +669,8 @@ func _build_decor() -> void:
 				continue
 			if _same_piece_near(piece_at, c, wide, piece):
 				continue
+			if rule.has("choca") and _under_buttons(c):
+				continue
 			for k in wide:
 				_occupied[c + Vector2i(k, 0)] = true
 				piece_at[c + Vector2i(k, 0)] = piece
@@ -644,6 +730,17 @@ func _candidates(rule: Dictionary) -> Array[Vector2i]:
 					if _is_floor(c) and not _next_to_wall(c) and _far_from_reserved(c, margin):
 						out.append(c)
 	return out
+
+
+## Pulido del piso 1, ronda 2: los objetos sólidos no van debajo de los botones táctiles (abajo a la derecha de cada
+## pantalla de la sala): un barril ahí parecía estar adentro del botón de ataque. Rectángulos de la receta
+## ("sin_solidos", [x0, y0, x1, y1] en celdas de una pantalla de 20 × 12).
+func _under_buttons(c: Vector2i) -> bool:
+	var local := Vector2i(posmod(c.x, 20), posmod(c.y, 12))
+	for r: Array in recipe.get("sin_solidos", []):
+		if local.x >= int(r[0]) and local.y >= int(r[1]) and local.x <= int(r[2]) and local.y <= int(r[3]):
+			return true
+	return false
 
 
 func _far_from_reserved(c: Vector2i, margin: int) -> bool:

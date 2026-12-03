@@ -20,10 +20,90 @@
 	],
 	"variantes": [
 		{
-			"semilla": 271
+			"semilla": 271,
+			"con": [
+				{
+					"recorte": "huesos",
+					"pieza": "colgado",
+					"donde": "pared_norte",
+					"cantidad": [
+						2,
+						2
+					]
+				},
+				{
+					"recorte": "suciedad",
+					"pieza": "telarana_b",
+					"donde": "esquina",
+					"cantidad": [
+						2,
+						2
+					]
+				},
+				{
+					"recorte": "suciedad",
+					"pieza": "cadenas",
+					"donde": "pared_norte",
+					"cantidad": [
+						2,
+						3
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					5
+				],
+				"musgo": 0.12,
+				"rotas": [
+					1,
+					2
+				]
+			}
 		},
 		{
-			"semilla": 272
+			"semilla": 272,
+			"con": [
+				{
+					"recorte": "huesos",
+					"pieza": "colgado",
+					"donde": "pared_norte",
+					"cantidad": [
+						2,
+						2
+					]
+				},
+				{
+					"recorte": "suciedad",
+					"pieza": "telarana_b",
+					"donde": "esquina",
+					"cantidad": [
+						2,
+						2
+					]
+				},
+				{
+					"recorte": "suciedad",
+					"pieza": "cadenas",
+					"donde": "pared_norte",
+					"cantidad": [
+						2,
+						3
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					5
+				],
+				"musgo": 0.12,
+				"rotas": [
+					1,
+					2
+				]
+			}
 		}
 	]
 }

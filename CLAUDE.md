@@ -236,6 +236,16 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - Textos según el cuerpo: `Story.tr_key` (`CLAVE_GIRL`). Jerarquía: `Interactable.tier`, `Village.sign_color`. La boca: `MouthLandmark`.
     - `tests/story_test.gd`.
   - **R2.2, claridad:** HUD transparente sobre lo importante (`Hud.see_through`), cartel de llegada abajo, mapa (anillo de dónde estás, contornos de salas marcadas, élite tachado, llaves, leyenda), llaves en puertas y cofres, el jugador herido se tiñe de rojo y el daño recibido va con "-", contorno de 1 px en el shader (`SheetVisual.set_outline`). `tests/clarity_test.gd`.
+  - **R2.3, mazmorra:**
+    - desgaste por semilla de sala (`FloorWear`, receta `desgaste`, sin luces);
+    - antorchas laterales (brillo aditivo, no `PointLight2D`);
+    - `identidad` por sala en `piso1.json`;
+    - ruta nueva que enseña cada mecánica sola (entrada → cerrojo este → palancas → barriles → antorchas);
+    - fuente que cura al acercarse;
+    - explosión sin blanco;
+    - escudo del Capitán: un bloqueo por segundo y empujón tras 3;
+    - nada sólido bajo los botones (`sin_solidos`).
+    - Pulido en `docs/capturas-pulido/mazmorra-piso1/`.
 
 ## Pendiente de decidir
 

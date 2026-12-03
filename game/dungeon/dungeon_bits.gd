@@ -208,6 +208,8 @@ class Lever extends Node2D:
 ## (LPC Revised, OGA-BY), con un brillo celeste mientras se puede usar. Se usa con el botón de acción ("Tocar").
 class Fountain extends StaticBody2D:
 	signal used(f: Fountain)
+	## Distancia (px, desde los pies) a la que cura sola si te falta vida.
+	const NEAR: float = 40.0
 
 	var spent: bool = false
 	var _tex: Texture2D
@@ -265,6 +267,12 @@ class Fountain extends StaticBody2D:
 		if not spent:
 			_light.energy = 0.42 + 0.08 * sin(_t * 2.5)
 			queue_redraw()
+			# R2.3: cura también al acercarse con la vida incompleta (en R1 nadie la tocaba y se iba con 66/100).
+			var p: Node2D = get_tree().get_first_node_in_group(&"player") as Node2D
+			if p and p.global_position.distance_to(global_position + Vector2(0, 14)) < NEAR and p.has_method("get_health"):
+				var h: Health = p.call("get_health")
+				if not h.is_full() and not h.is_dead():
+					used.emit(self)
 
 	func _draw() -> void:
 		var pos := Vector2(-_region.size.x / 2.0, -_region.size.y + _pie)

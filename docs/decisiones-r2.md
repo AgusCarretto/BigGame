@@ -135,3 +135,75 @@ Capturas: [docs/capturas-r2/1/](capturas-r2/1/) (`antes_r1_*` son del recorrido 
 19. `tests/clarity_test.gd`: HUD transparente, cartel de llegada, llaves (HUD, puertas, cofres), mapa (marcas con sala, élite tachado, aviso, leyenda) y el "-" del daño recibido.
 
 Capturas: [docs/capturas-r2/2/](capturas-r2/2/) (`antes_r1_*` del recorrido de R1, `despues_*` con `tools/capturas_r2.gd -- 2`).
+
+## R2.3: mazmorra, identidad y "enseñar antes de exigir" (v0.12.3)
+
+### Piso
+
+1. **Variación por semilla de sala:** `FloorWear` (`game/room/floor_wear.gd`) dibuja una vez por sala, con su semilla:
+   - manchas de borde desparejo;
+   - musgo estirado contra las paredes;
+   - baldosas rotas (polígono de piedra quebrada, sombra arriba y tierra abajo, filo claro, cascotes);
+   - grietas finas que siguen las juntas.
+   
+   Los valores están en la receta (`desgaste`), y cada sala los ajusta en su variante. Las variantes con peso de losas que ya había siguen igual.
+2. **Probé tonos de losa por ruido y los saqué:** salían bloques cuadrados que parecían un error de carga. La variación de tono la dan el desgaste y las variantes de losa.
+3. **El desgaste no recibe las luces de la sala** (`light_mask = 0`): la luz 2D es aditiva y volvía marrón claro lo oscuro (un pozo parecía un bulto).
+4. **FPS:** el desgaste se muestra en pedacitos con región. Un sprite del tamaño de la sala, con cada luz pintándolo entero, bajaba la entrada de 364 a 123 FPS.
+
+### Antorchas
+
+5. **Antorchas en las paredes de los costados** (`antorcha.laterales`): una por lado, en una fila sin puerta.
+   - Su luz es un brillo aditivo sin sombreado, no una `PointLight2D`, por los FPS.
+   - Del lado este va solo arriba (`filas_este`), porque abajo están los botones táctiles.
+
+### Identidad de cada sala
+
+6. **Cada sala tiene una frase** (`identidad` en `piso1.json`), y la decoración la acompaña (`variantes` por sala en `tools/mapas/plantillas_piso1.js`).
+   - El esqueleto colgado queda solo en los murciélagos y el élite.
+   - Las babas tienen el rastro y el eco su musgo y su charco.
+   - En los barriles hay cajas y barriles; en el élite, huesos y calaveras.
+
+### Enseñar antes de exigir
+
+7. **Recorrido nuevo:** entrada → babas → placas (llave A) → cerrojo al este → palancas → barriles → antorchas → encrucijada → murciélagos (llave B) → cerrojo → llave grande → élite → descanso.
+   - La puerta norte de la entrada pasa a ser de un lado: se abre desde las antorchas y queda como atajo.
+   - Así, la palanca de tiempo, el barril y el fuego se ven primero solos y sin presión.
+8. **Palancas:** la reja queda abierta 12 s (antes 8).
+9. **Barriles:** sin murciélagos; el barril se aprende tranquilo.
+10. **Antorchas:** sin emboscada; prenderlas abre la reja roja.
+11. **Encrucijada:** queda un solo guardia (antes había más carga).
+12. **Llave grande:** dos placas, una con bloque y la otra la pisa el jugador (antes eran tres placas y dos bloques), más el fuego. Junta lo aprendido sin apilar todo.
+13. `docs/diseno/mazmorra-zona1.md` §11 y el recorrido (`tools/recorrido.gd`) siguen la ruta nueva.
+
+### Otros pedidos
+
+14. **La fuente del descanso cura** al acercarse (40 px) si falta vida; antes había que tocarla.
+15. **Explosión:**
+    - arranca en el tercer cuadro de la hoja, teñida de fuego, y se aclara hacia la brasa sin llegar al blanco;
+    - su luz sube de a poco (pico 1,3);
+    - la explosión no recibe su propia luz.
+16. **Escudo del Capitán:**
+    - cuenta como mucho un bloqueo por segundo (`escudo_cuenta_cada`);
+    - la racha se corta si pasan 2,5 s sin bloquear (`escudo_racha_corta`);
+    - después de 3 bloqueos seguidos empuja con el escudo (`escudo_empujon_*` en `enemies.json`): retroceso de 260 y 4 de daño, con sacudida, pausa y chispas.
+    - Lo controla `captain_test`.
+
+### Pulido visual
+
+17. **Dos rondas sobre todo el piso 1:** [docs/capturas-pulido/mazmorra-piso1/](capturas-pulido/mazmorra-piso1/resumen.md), con 22 defectos y FPS antes y después.
+    - Las grietas y las manchas del pack salen de la receta (parecían ramitas y barro), igual que el charco base (parecía una baba muerta).
+    - El musgo pasa a oliva y las pilas de huesos van sin tinte.
+    - Nada sólido debajo de los botones táctiles (`sin_solidos`).
+    - El bloque de empuje lleva contorno.
+    - La biblia suma tres notas en la §6.
+
+### Pruebas
+
+18. `floor1_test`:
+    - antorchas sin emboscada y llave grande con dos placas;
+    - "enseñar antes de exigir": tipos de puerta, barriles sin enemigos, encrucijada con uno, palancas a 12 s e identidad de cada sala;
+    - la fuente que cura al acercarse.
+19. `captain_test`: un bloqueo por segundo y empujón con el escudo.
+
+Capturas: [docs/capturas-r2/3/](capturas-r2/3/) (`antes_*` antes de R2.3, `despues_*` al final, con `tools/capturas_r2.gd -- 3`).

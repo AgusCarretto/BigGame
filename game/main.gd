@@ -787,6 +787,11 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			fx.hitstop(0.04)
 			fx.sparks(at, (at - player.global_position).normalized() * -1.0)
 			_sfx("anvil", 1.5))
+		cap.shield_pushed.connect(func(at: Vector2) -> void:
+			camera.shake(3.0, 0.2)
+			fx.hitstop(0.06)
+			fx.sparks(at, (player.global_position - at).normalized())
+			_sfx("anvil", 0.9))
 		cap.shield_broken.connect(func(at: Vector2) -> void:
 			camera.shake(5.0, 0.35)
 			fx.hitstop(0.12)

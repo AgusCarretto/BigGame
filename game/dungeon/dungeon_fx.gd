@@ -82,6 +82,14 @@ static func dust(parent: Node, rect: Rect2, amount: int = 18) -> void:
 class Explosion extends Node2D:
 	const FPS: float = 40.0
 	const LAST_FRAME: int = 44
+	## R2.3: los dos primeros cuadros de la hoja son una mancha blanca: se arranca en el tercero, y la luz sube de a
+	## poco (antes empezaba en 2,2 y quemaba la sala de blanco un cuadro).
+	const FIRST_FRAME: int = 2
+	const LIGHT_PEAK: float = 1.3
+	const LIGHT_RISE: float = 0.06
+	const FIRE: Color = Color(1.0, 0.58, 0.26)
+	const EMBER: Color = Color(1.0, 0.86, 0.72)
+	const WARM_FRAMES: int = 10
 	var _tex: Texture2D
 	var _cols: int = 10
 	var _cell: float = 100.0
@@ -90,6 +98,8 @@ class Explosion extends Node2D:
 
 	func _ready() -> void:
 		z_index = 8
+		# Su propia luz no la aclara a ella: sumada al fuego, el centro quedaba blanco (ronda 1 del pulido).
+		light_mask = 0
 		var hojas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DungeonFx.HOJAS))
 		var h: Dictionary = hojas["explosion"]
 		_tex = load(h["png"])
@@ -99,19 +109,24 @@ class Explosion extends Node2D:
 		_light.texture = FirePiece._glow()
 		_light.color = Color(1.0, 0.7, 0.35)
 		_light.texture_scale = 5.0
-		_light.energy = 2.2
+		_light.energy = 0.0
 		add_child(_light)
 
 	func _process(delta: float) -> void:
 		_t += delta
-		_light.energy = maxf(0.0, 2.2 * (1.0 - _t / 0.6))
-		if int(_t * FPS) > LAST_FRAME:
+		_light.energy = LIGHT_PEAK * (_t / LIGHT_RISE if _t < LIGHT_RISE else maxf(0.0, 1.0 - (_t - LIGHT_RISE) / 0.55))
+		if frame() > LAST_FRAME:
 			queue_free()
 			return
 		queue_redraw()
 
+	func frame() -> int:
+		return FIRST_FRAME + int(_t * FPS)
+
 	func _draw() -> void:
-		var f: int = mini(int(_t * FPS), LAST_FRAME)
+		var f: int = mini(frame(), LAST_FRAME)
 		var src := Rect2((f % _cols) * _cell, (f / _cols) * _cell, _cell, _cell)
 		# La hoja apoya la explosión abajo del cuadro: el centro del estallido queda cerca del piso.
-		draw_texture_rect_region(_tex, Rect2(Vector2(-_cell / 2.0, -_cell * 0.78), Vector2(_cell, _cell)), src)
+		# Los primeros cuadros de la hoja son casi blancos: se tiñen de fuego y van aclarando (R2.3).
+		var k: float = clampf(float(f - FIRST_FRAME) / float(WARM_FRAMES), 0.0, 1.0)
+		draw_texture_rect_region(_tex, Rect2(Vector2(-_cell / 2.0, -_cell * 0.78), Vector2(_cell, _cell)), src, FIRE.lerp(EMBER, k))

@@ -29,6 +29,8 @@ func _initialize() -> void:
 			await _first_day()
 		"2":
 			await _screen_and_map()
+		"3":
+			await _dungeon()
 	quit()
 
 
@@ -176,6 +178,33 @@ func _screen_and_map() -> void:
 	await _wait(0.3)
 	await _shot("10_mapa_elite_vencido")
 	main.map.close()
+
+
+## R2.3: cada sala del piso 1 (identidad, piso, antorchas), la explosión y el escudo del Capitán.
+const ROOMS_1: Array = [["entrada", Vector2(0, 40)], ["babas", Vector2(80, 30)], ["placas", Vector2(0, 40)],
+	["palancas", Vector2(0, 50)], ["barriles", Vector2(-40, 40)], ["nicho", Vector2(0, 40)], ["antorchas", Vector2(0, 50)],
+	["encrucijada", Vector2(0, 50)], ["murcielagos", Vector2(0, 50)], ["llave_grande", Vector2(0, 50)],
+	["nicho_grieta", Vector2(0, 40)], ["elite", Vector2(-120, 40)], ["descanso", Vector2(0, 50)], ["eco", Vector2(0, 40)]]
+
+
+func _dungeon() -> void:
+	main.go_to("zona1_piso1")
+	await _wait(1.0)
+	var df: DungeonFloor = main.room as DungeonFloor
+	var i: int = 1
+	for r: Array in ROOMS_1:
+		await _room(df, r[0], r[1])
+		await _shot("%02d_%s" % [i, r[0]])
+		i += 1
+	# La explosión, en sus primeros cuadros.
+	await _room(df, "barriles", Vector2(-80, 40))
+	var at: Vector2 = main.player.global_position + Vector2(70, -10)
+	df.explode(at)
+	await process_frame
+	await process_frame
+	await _shot("%02d_explosion_cuadro_1" % i)
+	await _wait(0.1)
+	await _shot("%02d_explosion_despues" % (i + 1))
 
 
 func _room(df: DungeonFloor, id: String, off: Vector2) -> void:

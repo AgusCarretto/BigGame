@@ -18,6 +18,8 @@ signal summon(points: Array)
 signal blocked(at: Vector2)
 ## Se partió el escudo.
 signal shield_broken(at: Vector2)
+## Empujón con el escudo después de varios bloqueos seguidos (R2.3).
+signal shield_pushed(at: Vector2)
 
 const SHIELD_TEX: Texture2D = preload("res://assets/propio/escudo_capitan.png")
 const OPEN_MARK: Color = Color(1.0, 0.86, 0.35)
@@ -29,6 +31,11 @@ var shield_max: int = 0
 var guard_open: float = 0.0
 ## Si el último golpe recibido lo frenó el escudo (Main muestra chispas y "¡Bloquea!" en vez del número).
 var last_blocked: bool = false
+## R2.3: el escudo cuenta un bloqueo por segundo como mucho (golpear sin parar no lo rompe más rápido), y con
+## `escudo_empujon_tras` bloqueos seguidos empuja al jugador con el escudo.
+var block_streak: int = 0
+## Segundos (de juego) desde el último bloqueo que contó.
+var since_block: float = 100.0
 var _summoned: bool = false
 var _aura: Node2D
 var _shield: Sprite2D
@@ -111,6 +118,7 @@ func _act(p: Player) -> void:
 
 func _think(delta: float) -> void:
 	_t += delta
+	since_block += delta
 	_jolt = maxf(0.0, _jolt - delta * 6.0)
 	guard_open = maxf(0.0, guard_open - delta)
 	_aura.queue_redraw()
@@ -144,15 +152,24 @@ func apply_hit(damage: int, from: Vector2, knockback: float) -> void:
 	if stunned > 0.0:
 		damage *= 2
 	elif front and guard_up():
-		# El escudo frena el golpe: no hay daño, se raja un poco y retrocede apenas.
+		# El escudo frena el golpe: no hay daño. Se raja un poco (una vez por segundo como mucho) y retrocede apenas.
 		last_blocked = true
-		shield_hp -= 1
 		_jolt = 1.0
-		_cracks.queue_redraw()
 		blocked.emit(shield_point())
+		if since_block < float(cfg.get("escudo_cuenta_cada", 1.0)):
+			return
+		if since_block > float(cfg.get("escudo_racha_corta", 2.5)):
+			block_streak = 0
+		since_block = 0.0
+		shield_hp -= 1
+		block_streak += 1
+		_cracks.queue_redraw()
 		if shield_hp <= 0:
 			_break_shield()
+		elif block_streak >= int(cfg.get("escudo_empujon_tras", 3)):
+			_shield_push()
 		return
+	block_streak = 0
 	super(damage, from, knockback)
 	if not _summoned and not is_dead() and _health.hp <= _health.max_hp * 0.5:
 		_summoned = true
@@ -160,6 +177,18 @@ func apply_hit(damage: int, from: Vector2, knockback: float) -> void:
 		for side: float in [-1.0, 1.0]:
 			pts.append(global_position + _aim.orthogonal() * 56.0 * side)
 		summon.emit(pts)
+
+
+## Empuja con el escudo: el jugador sale despedido hacia atrás (poco daño) y el Capitán da un paso adelante.
+func _shield_push() -> void:
+	block_streak = 0
+	_jolt = 2.0
+	var p: Player = target()
+	if p:
+		var dir: Vector2 = (p.global_position - global_position).normalized()
+		knock = dir * 40.0
+		p.shove(dir * float(cfg.get("escudo_empujon_fuerza", 260.0)), int(cfg.get("escudo_empujon_dano", 4)), global_position)
+	shield_pushed.emit(shield_point())
 
 
 ## Dónde está el escudo (para las chispas del bloqueo).

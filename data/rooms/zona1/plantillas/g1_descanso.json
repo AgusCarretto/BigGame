@@ -24,16 +24,44 @@
 			"sin": [
 				"huesos",
 				"calaveras",
-				"colgado"
-			]
+				"colgado",
+				"cadenas",
+				"hueso",
+				"calavera"
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.3,
+				"rotas": [
+					0,
+					0
+				]
+			}
 		},
 		{
 			"semilla": 322,
 			"sin": [
 				"huesos",
 				"calaveras",
-				"colgado"
-			]
+				"colgado",
+				"cadenas",
+				"hueso",
+				"calavera"
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.3,
+				"rotas": [
+					0,
+					0
+				]
+			}
 		}
 	]
 }

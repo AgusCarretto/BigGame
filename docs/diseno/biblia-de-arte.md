@@ -155,3 +155,6 @@ Cada una dice qué está bien o qué está mal, y por qué.
 - Cada pieza nueva se mira en una captura del tamaño del celular, al lado de la vara de la sección 1, antes de darla por terminada.
 - Para el pulido de un lugar entero se usa la skill `/pulido-visual`.
 - **Rendimiento:** lo que se redibuja en cada cuadro (`queue_redraw` en `_process`) lo hace solo si está a la vista. Lo que tiene muchos rectángulos y no cambia (topes, pozos) se arma una vez como textura. El piso entero de la mazmorra está armado y las demás salas no se ven. Medir antes y después (`tools/capturas_m4_5.gd -- fps`).
+- **Luz 2D y lo oscuro:** la luz de las antorchas es aditiva y vuelve marrón claro lo oscuro (un pozo parece un bulto; una mancha, barro). Pozos, manchas y grietas dibujados por código van con `light_mask = 0`. Un pozo lleva la sombra arriba y lo claro abajo; al revés se lee como un bulto.
+- **Debajo de los botones táctiles** (abajo a la derecha) no va nada sólido ni ninguna luz que importe: queda tapado (`sin_solidos` en la receta de la mazmorra).
+- **Una textura del tamaño de la sala, con varias luces, cuesta caro:** cada luz la vuelve a pintar entera. Se parte en pedazos con región, y una luz que solo adorna va como brillo aditivo sin sombreado, no como `PointLight2D` (pulido del piso 1).

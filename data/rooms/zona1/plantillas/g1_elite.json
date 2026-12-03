@@ -21,10 +21,126 @@
 	],
 	"variantes": [
 		{
-			"semilla": 311
+			"semilla": 311,
+			"sin": [
+				"barril",
+				"barriles",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "huesos",
+					"pieza": "colgado",
+					"donde": "pared_norte",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "huesos",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					]
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "calaveras",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					]
+				}
+			],
+			"con_manchas": [
+				{
+					"recorte": "huesos",
+					"pieza": "hueso",
+					"prob": 0.04
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "calavera",
+					"prob": 0.012
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					6
+				],
+				"musgo": 0.05,
+				"rotas": [
+					4,
+					6
+				]
+			}
 		},
 		{
-			"semilla": 312
+			"semilla": 312,
+			"sin": [
+				"barril",
+				"barriles",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "huesos",
+					"pieza": "colgado",
+					"donde": "pared_norte",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "huesos",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					]
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "calaveras",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					]
+				}
+			],
+			"con_manchas": [
+				{
+					"recorte": "huesos",
+					"pieza": "hueso",
+					"prob": 0.04
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "calavera",
+					"prob": 0.012
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					6
+				],
+				"musgo": 0.05,
+				"rotas": [
+					4,
+					6
+				]
+			}
 		}
 	]
 }

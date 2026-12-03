@@ -198,8 +198,8 @@ Grilla de 4 × 4 celdas. Norte arriba; se entra por el sur.
  r1      |   12 ECO    % 7 MURCIÉL.  = 8 ENCRUCIJ. ¤ 9 LLAVE GR. |
          +-------------+-------------+------!------+-------------+
  r2                    |  4 PLACAS   < 5 ANTORCHAS = 6 BARRILES  |
-         +-------------+------!------+------¤------+------!------+
- r3      |        2 BABAS (M)        =  1 ENTRADA  = 3 PALANCAS  |
+         +-------------+------!------+------v------+------!------+
+ r3      |        2 BABAS (M)        =  1 ENTRADA  ¤ 3 PALANCAS  |
          +---------------------------+-------------+-------------+
 ```
 
@@ -207,9 +207,11 @@ Puertas: `=` abierta · `!` reja (de combate o de puzzle) · `¤` cerrojo · `#`
 
 ### Recorrido principal
 
-1 Entrada → 2 Babas (combate) → 4 Placas (llave chica A) → 2 → 1 → cerrojo → 5 Antorchas → 8 Encrucijada → 7 Murciélagos (llave chica B) → 8 → cerrojo → 9 Llave grande → 8 → puerta grande → 10 Élite → 11 Descanso.
+1 Entrada → 2 Babas (combate) → 4 Placas (llave chica A) → 2 → 1 → cerrojo → 3 Palancas (palanca de tiempo) → 6 Barriles (barril explosivo) → 5 Antorchas (fuego; abre el atajo de un lado a la entrada) → 8 Encrucijada → 7 Murciélagos (llave chica B) → 8 → cerrojo → 9 Llave grande (placas y fuego juntos) → 8 → puerta grande → 10 Élite → 11 Descanso.
 
-Opcional: 3 Palancas (cofre de oro; atajo a 6); 6 Barriles (nicho con la llave de sobra, que abre el cofre extra de 8); 12 Eco (muro falso). Para más adelante: el pozo de la sala 2 (gancho) y la grieta de la sala 9 (bombas).
+R2.3, "enseñar antes de exigir": cada mecánica aparece primero sola y sin presión (las palancas, el barril y las antorchas pasaron al camino principal, sin enemigos ni emboscada), y la llave grande junta lo aprendido con menos carga.
+
+Opcional: el nicho de los barriles (llave de sobra, que abre el cofre extra de 8) y 12 Eco (muro falso). Para más adelante: el pozo de la sala 2 (gancho) y la grieta de la sala 9 (bombas).
 
 ### Las salas
 
@@ -217,7 +219,7 @@ Opcional: 3 Palancas (cofre de oro; atajo a 6); 6 Barriles (nicho con la llave d
 - Escalera que baja desde la superficie (es también la escalera de subida para volver a pie, §9), dos braseros y la piedra con el dibujo de los Diez.
 - Un cartel con los controles (joystick, atacar, esquivar), con dibujos además de texto.
 - Un dibujo en tiza en la pared: un chico y uno más chiquito con espadas de palo, una "S" y una "L" (Simón y Leo bajaron hasta acá de chicos, historia.md §11.4).
-- **Puertas:** oeste → 2 (abierta), este → 3 (abierta), norte → 5 (**cerrojo**). El cerrojo se ve primero: el jugador entiende que va a necesitar una llave.
+- **Puertas:** oeste → 2 (abierta), este → 3 (**cerrojo**), norte → 5 (de un lado: se abre desde las antorchas y queda como atajo; R2.3). El cerrojo se ve primero: el jugador entiende que va a necesitar una llave.
 
 **2. Las Babas** — M horizontal (c0–c1, r3)
 - **Puzzle:** matar a todos. Al entrar se baja la reja: 3 babas, y una segunda oleada de 2 babas más un murciélago.
@@ -227,9 +229,9 @@ Opcional: 3 Palancas (cofre de oro; atajo a 6); 6 Barriles (nicho con la llave d
 
 **3. Las Palancas** — S (c3, r3)
 - La sala está partida por una reja con una gema azul. Hay dos palancas: una azul y una roja. La roja abre una reja que encierra un cofre chico (oro).
-- La azul abre la reja al norte (→ 6) por 8 s. Hay que pegarle y correr.
-- **Enseña:** palancas y colores. Es opcional.
-- **Puertas:** oeste → 1; norte → 6 (reja de palanca).
+- La azul abre la reja al norte (→ 6) por 12 s (R2.3; antes 8). Hay que pegarle y correr.
+- **Enseña:** palancas y colores. Desde R2.3 está en el camino principal.
+- **Puertas:** oeste → 1 (cerrojo); norte → 6 (reja de palanca).
 
 **4. Las Placas** — S (c1, r2)
 - Dos placas y un bloque liviano. Una placa la apretás vos; la otra, con el bloque (2 empujones).

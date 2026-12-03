@@ -48,16 +48,28 @@ func _initialize() -> void:
 	_check(main.exits.any(func(x: RoomExit) -> bool: return df.room_rect("descanso").has_point(x.global_position)), "y la de bajada en el descanso")
 	_check_eq(Progress.floor_number, 1, "cuenta como piso 1 (oro y experiencia)")
 
-	_section("emboscada de las antorchas")
+	_section("enseñar antes de exigir (R2.3)")
+	var tipo_de := func(a: String, b: String) -> String:
+		for d: Dictionary in df.plan.doors:
+			if (d["a"] == a and d["b"] == b) or (d["a"] == b and d["b"] == a):
+				return str(d["tipo"])
+		return ""
+	_check_eq(tipo_de.call("entrada", "palancas"), "cerrojo", "la llave A abre el camino a las palancas")
+	_check_eq(tipo_de.call("entrada", "antorchas"), "un_lado", "la puerta norte de la entrada es el atajo de vuelta")
+	_check_eq(df.alive_in("barriles"), 0, "el barril explosivo se aprende solo (sin murciélagos)")
+	_check_eq(df.alive_in("encrucijada"), 1, "la encrucijada, con un solo guardia")
+	_check_eq(int(df.plan.room("palancas")["cfg"]["palancas"][0]["segundos"]), 12, "la palanca de tiempo da 12 s")
+	for r: Dictionary in df.plan.rooms:
+		_check(str(r["cfg"].get("identidad", "")) != "", "la sala %s tiene identidad" % r["id"])
+
+	_section("las antorchas, sin emboscada (R2.3: el fuego se aprende solo)")
 	await _goto("antorchas")
 	var ap: RoomPuzzle = df.puzzles["antorchas"]
 	var before: int = df.alive_in("antorchas")
 	ap.torches[0].set_lit(true)
-	await _frames(2)
-	_check_eq(df.alive_in("antorchas"), before, "con una antorcha no pasa nada")
 	ap.torches[1].set_lit(true)
 	await _real(1.6)
-	_check_eq(df.alive_in("antorchas"), before + 2, "al prender la segunda salen dos esqueletos")
+	_check_eq(df.alive_in("antorchas"), 0, "sin enemigos al prender las antorchas (había %d)" % before)
 	_kill("antorchas")
 	ap.torches[2].set_lit(true)
 	await _frames(2)
@@ -78,11 +90,11 @@ func _initialize() -> void:
 	await _goto("llave_grande")
 	var lp: RoomPuzzle = df.puzzles["llave_grande"]
 	var torch_gate: InnerGate = lp.gates[0]
+	_check_eq(lp.plates.size(), 2, "R2.3: dos placas (antes tres), sin bloque pesado")
 	_move(lp, Vector2i(5, 5), Vector2i(5, 8))
-	_move(lp, Vector2i(12, 6), Vector2i(12, 8))
-	main.player.global_position = _tile(lp, Vector2i(9, 5))
+	main.player.global_position = _tile(lp, Vector2i(12, 8))
 	await _frames(4)
-	_check(torch_gate.is_open, "con las tres placas se abre la reja de la antorcha")
+	_check(torch_gate.is_open, "con el bloque en una placa y el jugador en la otra se abre la reja de la antorcha")
 	main.player.global_position = _tile(lp, Vector2i(10, 6))
 	await _frames(4)
 	_check(torch_gate.is_open, "y queda abierta al bajarse de la placa")
@@ -91,8 +103,7 @@ func _initialize() -> void:
 	await _frames(3)
 	_check(not torch_gate.is_open and _block(lp, Vector2i(5, 5)) != null, "la palanca de reinicio vuelve todo a su lugar")
 	_move(lp, Vector2i(5, 5), Vector2i(5, 8))
-	_move(lp, Vector2i(12, 6), Vector2i(12, 8))
-	main.player.global_position = _tile(lp, Vector2i(9, 5))
+	main.player.global_position = _tile(lp, Vector2i(12, 8))
 	await _frames(4)
 	lp.torches[0].set_lit(true)
 	await _real(0.6)
@@ -131,12 +142,17 @@ func _initialize() -> void:
 	_check_eq(df.alive_in("elite"), others + 2, "a media vida llama a dos esqueletos")
 
 	_section("la fuente del descanso")
+	main.player.get_health().set_hp(main.player.get_health().max_hp)
 	await _goto("descanso")
+	main.player.global_position = df.room_rect("descanso").position + Vector2(60, 300)
+	main.player.reset_physics_interpolation()
+	await _real(0.2)
 	var fountain: DungeonBits.Fountain = df.get_node("Fountain_descanso")
 	main.player.get_health().set_hp(10)
-	fountain.used.emit(fountain)
-	await _frames(2)
-	_check(main.player.get_health().is_full(), "cura toda la vida")
+	main.player.global_position = fountain.global_position + Vector2(0, 40)
+	main.player.reset_physics_interpolation()
+	await _real(0.4)
+	_check(main.player.get_health().is_full(), "al acercarse con poca vida, cura toda la vida (R2.3)")
 	_check(fountain.spent, "y se gasta (una vez por entrada al piso)")
 
 	_section("volver a pie")

@@ -25,8 +25,24 @@
 				"barril",
 				"barriles",
 				"caja_a",
-				"cajita"
-			]
+				"cajita",
+				"huesos",
+				"calaveras",
+				"hueso",
+				"calavera",
+				"cadenas"
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.05,
+				"rotas": [
+					0,
+					0
+				]
+			}
 		},
 		{
 			"semilla": 232,
@@ -34,8 +50,24 @@
 				"barril",
 				"barriles",
 				"caja_a",
-				"cajita"
-			]
+				"cajita",
+				"huesos",
+				"calaveras",
+				"hueso",
+				"calavera",
+				"cadenas"
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.05,
+				"rotas": [
+					0,
+					0
+				]
+			}
 		}
 	]
 }

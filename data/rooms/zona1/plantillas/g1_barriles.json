@@ -31,8 +31,50 @@
 				"barril",
 				"barriles",
 				"caja_a",
-				"cajita"
-			]
+				"cajita",
+				"huesos",
+				"calaveras",
+				"telarana_a"
+			],
+			"con": [
+				{
+					"recorte": "cajas",
+					"pieza": "caja_b",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"choca": [
+						28,
+						16
+					]
+				},
+				{
+					"recorte": "barriles",
+					"pieza": "barril_b",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						20,
+						20
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"musgo": 0.08,
+				"rotas": [
+					1,
+					2
+				]
+			}
 		},
 		{
 			"semilla": 252,
@@ -40,8 +82,50 @@
 				"barril",
 				"barriles",
 				"caja_a",
-				"cajita"
-			]
+				"cajita",
+				"huesos",
+				"calaveras",
+				"telarana_a"
+			],
+			"con": [
+				{
+					"recorte": "cajas",
+					"pieza": "caja_b",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"choca": [
+						28,
+						16
+					]
+				},
+				{
+					"recorte": "barriles",
+					"pieza": "barril_b",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						20,
+						20
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"musgo": 0.08,
+				"rotas": [
+					1,
+					2
+				]
+			}
 		}
 	]
 }

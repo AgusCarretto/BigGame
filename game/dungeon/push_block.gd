@@ -150,7 +150,7 @@ func _draw() -> void:
 	var jit := Vector2(roundf(sin(_shake * 90.0)) if _shake > 0.0 else 0.0, 0)
 	# El dibujo apoya su pie (lo que no es aire) en el origen.
 	var pos := Vector2(-_region.size.x / 2.0, -_region.size.y + _pie + 2.0) + jit
-	var tint := Color.WHITE
+	var tint := Color(0.9, 0.86, 0.84)
 	if kind == "pesado":
 		tint = Color(0.72, 0.7, 0.76)
 	_draw_body(pos, tint)
@@ -169,5 +169,9 @@ func _draw() -> void:
 		draw_rect(Rect2(c + Vector2(5, -2), Vector2(1, 3)), Door.STONE_LIGHT.lightened(0.1))
 
 
+## Pulido del piso 1, ronda 2: contorno oscuro de 1 px (biblia §3.2): sin él, el bloque claro se perdía en el piso
+## iluminado y parecía un almohadón.
 func _draw_body(pos: Vector2, tint: Color) -> void:
+	for d: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]:
+		draw_texture_rect_region(_tex, Rect2(pos + d, _region.size), _region, Color(Door.OUT, 0.85))
 	draw_texture_rect_region(_tex, Rect2(pos, _region.size), _region, tint)

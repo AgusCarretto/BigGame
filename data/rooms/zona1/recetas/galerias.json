@@ -14,7 +14,7 @@
 			"tiles": [
 				"roto"
 			],
-			"prob": 0.025
+			"prob": 0
 		},
 		"voltear": true
 	},
@@ -68,39 +68,51 @@
 			"titileo": 0.16,
 			"sombras": false,
 			"alto": 14
+		},
+		"laterales": {
+			"_comentario": "R2.3: una antorcha por pared de costado, en una de estas filas (al azar con la semilla de la sala; nunca en la fila de una puerta). Sin luz 2D (cuesta FPS): un resplandor aditivo de esta escala y opacidad (energia).",
+			"filas": [
+				4,
+				9
+			],
+			"adentro": 12,
+			"energia": 0.24,
+			"escala": 0.9,
+			"filas_este": [
+				4
+			]
 		}
 	},
 	"manchas": [
 		{
 			"recorte": "suciedad",
 			"pieza": "grieta",
-			"prob": 0.025,
-			"alfa": 0.85
+			"prob": 0,
+			"alfa": 0.7,
+			"color": "#7a6a6e"
 		},
 		{
 			"recorte": "suciedad",
 			"pieza": "mancha",
-			"prob": 0.02,
-			"color": "#6a5848",
-			"alfa": 0.55
-		},
-		{
-			"recorte": "suciedad",
-			"pieza": "charco",
-			"prob": 0.008,
-			"alfa": 0.8
+			"prob": 0,
+			"color": "#6a5a5e",
+			"alfa": 0.35
 		},
 		{
 			"recorte": "suciedad",
 			"pieza": "musgo_a",
-			"prob": 0.14,
-			"donde": "junto_pared"
+			"prob": 0.09,
+			"donde": "junto_pared",
+			"color": "#c4b47a",
+			"alfa": 0.75
 		},
 		{
 			"recorte": "suciedad",
 			"pieza": "musgo_b",
 			"prob": 0.08,
-			"donde": "junto_pared"
+			"donde": "junto_pared",
+			"color": "#c4b47a",
+			"alfa": 0.75
 		},
 		{
 			"recorte": "huesos",
@@ -130,15 +142,6 @@
 			"cantidad": [
 				2,
 				3
-			]
-		},
-		{
-			"recorte": "huesos",
-			"pieza": "colgado",
-			"donde": "pared_norte",
-			"cantidad": [
-				1,
-				1
 			]
 		},
 		{
@@ -200,9 +203,7 @@
 			"cantidad": [
 				1,
 				2
-			],
-			"color": "#a89c90",
-			"alfa": 0.9
+			]
 		},
 		{
 			"recorte": "huesos",
@@ -229,5 +230,35 @@
 	"vineta": {
 		"fuerza": 0.3,
 		"suavidad": 0.65
-	}
+	},
+	"desgaste": {
+		"_comentario": "R2.3, FloorWear: manchas [mín, máx] por sala, musgo (probabilidad por celda junto a la pared) y baldosas rotas de borde irregular [mín, máx]. Cada sala lo puede pisar en su variante.",
+		"manchas": [
+			3,
+			5
+		],
+		"musgo": 0.16,
+		"rotas": [
+			2,
+			3
+		],
+		"grietas": [
+			2,
+			4
+		]
+	},
+	"sin_solidos": [
+		[
+			17,
+			7,
+			19,
+			11
+		],
+		[
+			15,
+			9,
+			16,
+			11
+		]
+	]
 }

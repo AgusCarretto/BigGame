@@ -1,6 +1,7 @@
 extends "res://tests/test_base.gd"
 ## El escudo del Capitán Esqueleto (hito M4.5): bloquea de frente sin daño y se raja; la guardia se abre después de
 ## su tajo y cuando está aturdido; se parte al bloquear `escudo_aguante` golpes y desde ahí le entra todo.
+## R2.3: cuenta un bloqueo por segundo como mucho, y con tres bloqueos seguidos te empuja con el escudo.
 
 var cap: CaptainSkeleton
 
@@ -47,12 +48,37 @@ func _initialize() -> void:
 	_check_eq(cap.get_health().hp, hp - 40, "y recibe el doble")
 	cap.stunned = 0.0
 
+	_section("un bloqueo por segundo (R2.3)")
+	cap.since_block = 99.0
+	var before: int = cap.shield_hp
+	for i: int in 5:
+		cap.apply_hit(10, front, 0)
+	_check(cap.last_blocked, "golpear sin parar sigue rebotando")
+	_check_eq(cap.shield_hp, before - 1, "pero en un segundo el escudo se raja una sola vez")
+	cap.call("_think", float(cfg["escudo_cuenta_cada"]) + 0.05)
+	cap.apply_hit(10, front, 0)
+	_check_eq(cap.shield_hp, before - 2, "al segundo siguiente cuenta otra vez")
+
+	_section("empujón con el escudo (R2.3)")
+	var pushed: Array = [false]
+	cap.shield_pushed.connect(func(_at: Vector2) -> void: pushed[0] = true)
+	cap.block_streak = 0
+	cap.since_block = 99.0
+	for i: int in int(cfg["escudo_empujon_tras"]):
+		cap.state = SkeletonBoss.State.RECOVER
+		cap.guard_open = 0.0
+		cap.apply_hit(10, front, 0)
+		cap.since_block = float(cfg["escudo_cuenta_cada"]) + 0.01
+	_check(pushed[0], "con %d bloqueos seguidos empuja con el escudo" % int(cfg["escudo_empujon_tras"]))
+	_check_eq(cap.block_streak, 0, "y la racha vuelve a cero")
+
 	_section("se parte")
 	var left: int = cap.shield_hp
 	for i: int in left:
 		cap.state = SkeletonBoss.State.RECOVER
 		cap.stunned = 0.0
 		cap.guard_open = 0.0
+		cap.since_block = 99.0
 		cap.apply_hit(10, front, 0)
 	_check(broke[0] and not cap.has_shield(), "al bloquear %d golpes el escudo se parte" % int(cfg["escudo_aguante"]))
 	_check(cap.stunned > 0.0, "y el Capitán se tambalea")

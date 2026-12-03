@@ -35,8 +35,30 @@
 				"barril",
 				"barriles",
 				"caja_a",
-				"cajita"
-			]
+				"cajita",
+				"cadenas",
+				"huesos"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "mancha",
+					"prob": 0.05,
+					"color": "#2a201c",
+					"alfa": 0.6
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					6
+				],
+				"musgo": 0.02,
+				"rotas": [
+					1,
+					2
+				]
+			}
 		},
 		{
 			"semilla": 242,
@@ -44,8 +66,30 @@
 				"barril",
 				"barriles",
 				"caja_a",
-				"cajita"
-			]
+				"cajita",
+				"cadenas",
+				"huesos"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "mancha",
+					"prob": 0.05,
+					"color": "#2a201c",
+					"alfa": 0.6
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					6
+				],
+				"musgo": 0.02,
+				"rotas": [
+					1,
+					2
+				]
+			}
 		}
 	]
 }

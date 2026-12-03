@@ -20,10 +20,62 @@
 	],
 	"variantes": [
 		{
-			"semilla": 211
+			"semilla": 211,
+			"sin": [
+				"cadenas",
+				"calaveras",
+				"cajita",
+				"caja_a"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.02,
+					"alfa": 0.45,
+					"color": "#b8c49a"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					5,
+					7
+				],
+				"musgo": 0.4,
+				"rotas": [
+					1,
+					2
+				]
+			}
 		},
 		{
-			"semilla": 212
+			"semilla": 212,
+			"sin": [
+				"cadenas",
+				"calaveras",
+				"cajita",
+				"caja_a"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.02,
+					"alfa": 0.45,
+					"color": "#b8c49a"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					5,
+					7
+				],
+				"musgo": 0.4,
+				"rotas": [
+					1,
+					2
+				]
+			}
 		}
 	]
 }

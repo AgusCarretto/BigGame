@@ -16,10 +16,46 @@
 	],
 	"variantes": [
 		{
-			"semilla": 261
+			"semilla": 261,
+			"sin": [
+				"cadenas",
+				"barril",
+				"barriles",
+				"caja_a",
+				"cajita"
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.45,
+				"rotas": [
+					2,
+					3
+				]
+			}
 		},
 		{
-			"semilla": 262
+			"semilla": 262,
+			"sin": [
+				"cadenas",
+				"barril",
+				"barriles",
+				"caja_a",
+				"cajita"
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.45,
+				"rotas": [
+					2,
+					3
+				]
+			}
 		}
 	]
 }

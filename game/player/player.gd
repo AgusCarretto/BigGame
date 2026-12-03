@@ -526,6 +526,15 @@ func _hurt_tint() -> void:
 	t.tween_method(func(v: float) -> void: _visual.set_tint(v), 0.65, 0.0, float(_cfg["feel"].get("hurt_tint_time", 0.28)))
 
 
+## Un empujón (el escudo del Capitán): sale despedido con `push` y recibe `damage` (si no es invulnerable).
+func shove(push: Vector2, damage: int, from: Vector2) -> void:
+	if state == State.DEAD:
+		return
+	if damage > 0:
+		take_hit(damage, from)
+	_knock = push
+
+
 ## Leer el pergamino de regreso: quieto, con los brazos en alto, hasta que termine o lo corten de un golpe.
 func start_channel() -> void:
 	if state == State.DEAD:

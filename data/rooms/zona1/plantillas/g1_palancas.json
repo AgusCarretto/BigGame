@@ -25,8 +25,32 @@
 				"barril",
 				"barriles",
 				"caja_a",
-				"cajita"
-			]
+				"cajita",
+				"huesos",
+				"calaveras"
+			],
+			"con": [
+				{
+					"recorte": "suciedad",
+					"pieza": "cadenas",
+					"donde": "pared_norte",
+					"cantidad": [
+						2,
+						3
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.1,
+				"rotas": [
+					1,
+					1
+				]
+			}
 		},
 		{
 			"semilla": 222,
@@ -34,8 +58,32 @@
 				"barril",
 				"barriles",
 				"caja_a",
-				"cajita"
-			]
+				"cajita",
+				"huesos",
+				"calaveras"
+			],
+			"con": [
+				{
+					"recorte": "suciedad",
+					"pieza": "cadenas",
+					"donde": "pared_norte",
+					"cantidad": [
+						2,
+						3
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.1,
+				"rotas": [
+					1,
+					1
+				]
+			}
 		}
 	]
 }

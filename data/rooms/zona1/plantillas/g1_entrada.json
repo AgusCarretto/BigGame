@@ -25,10 +25,46 @@
 	],
 	"variantes": [
 		{
-			"semilla": 201
+			"semilla": 201,
+			"sin": [
+				"huesos",
+				"calaveras",
+				"hueso",
+				"calavera",
+				"cadenas"
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.06,
+				"rotas": [
+					0,
+					1
+				]
+			}
 		},
 		{
-			"semilla": 202
+			"semilla": 202,
+			"sin": [
+				"huesos",
+				"calaveras",
+				"hueso",
+				"calavera",
+				"cadenas"
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.06,
+				"rotas": [
+					0,
+					1
+				]
+			}
 		}
 	]
 }

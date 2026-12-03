@@ -1,5 +1,5 @@
 {
-	"_comentario": "Piso 1 de la zona 1, Las Galerías (docs/diseno/mazmorra-zona1.md, sección 11). Doce salas y dos nichos. Recorrido: entrada, babas (llave A en las placas), cerrojo, antorchas, encrucijada, murciélagos (llave B), cerrojo, llave grande, puerta grande, élite y descanso. Opcional: palancas (cofre de oro y atajo a los barriles), barriles (pared agrietada y nicho con la llave de sobra para el cofre extra de la encrucijada) y el eco (muro falso). Para más adelante: el cofre del pozo de las babas (gancho) y la grieta de la llave grande (bombas). Cofres \"comun\": botín que se sortea en cada bajada (cantidad = oro base). \"sorteo\": qué enemigo puede salir en cada letra (pesos), salvo en la sala del élite; se sortea en cada bajada. Cofre \"equipo\": una pieza de equipo única (no se sortea ni está en riesgo) más su oro. \"eco\": el easter egg de la sala del eco (charco y hongo en tiles de la sala, segundos quieto). \"pista\": {\"llama\": \"oeste\"|\"este\"} inclina la antorcha más cercana a ese costado hacia un muro falso.",
+	"_comentario": "Piso 1 de la zona 1, Las Galerías (docs/diseno/mazmorra-zona1.md, sección 11). Doce salas y dos nichos. Recorrido (R2.3, cada mecánica primero sola): entrada, babas (pelea), placas (placa, bloque y llave A), cerrojo al este, palancas (palanca de tiempo), barriles (barril explosivo; el nicho con la llave de sobra es opcional), antorchas (fuego), encrucijada, murciélagos (llave B), cerrojo, llave grande (placas y fuego juntos), puerta grande, élite y descanso. La puerta norte de la entrada es de un lado: se abre desde las antorchas y queda como atajo. Opcional: el nicho, el cofre extra de la encrucijada y el eco (muro falso). \"identidad\": la sala en una frase (R2.3). Para más adelante: el cofre del pozo de las babas (gancho) y la grieta de la llave grande (bombas). Cofres \"comun\": botín que se sortea en cada bajada (cantidad = oro base). \"sorteo\": qué enemigo puede salir en cada letra (pesos), salvo en la sala del élite; se sortea en cada bajada. Cofre \"equipo\": una pieza de equipo única (no se sortea ni está en riesgo) más su oro. \"eco\": el easter egg de la sala del eco (charco y hongo en tiles de la sala, segundos quieto). \"pista\": {\"llama\": \"oeste\"|\"este\"} inclina la antorcha más cercana a ese costado hacia un muro falso.",
 	"id": "zona1_piso1",
 	"nombre": "DUNGEON_FLOOR1",
 	"receta": "res://data/rooms/zona1/recetas/galerias.json",
@@ -26,7 +26,8 @@
 			"celda": [
 				2,
 				3
-			]
+			],
+			"identidad": "La bajada: escalera, dos braseros y un piso limpio y pisado."
 		},
 		{
 			"id": "babas",
@@ -46,7 +47,8 @@
 				{
 					"contenido": "bolsa_bombas"
 				}
-			]
+			],
+			"identidad": "Cueva húmeda: charcos, musgo y el pozo."
 		},
 		{
 			"id": "palancas",
@@ -63,7 +65,7 @@
 				{
 					"gema": "azul",
 					"modo": "tiempo",
-					"segundos": 8
+					"segundos": 12
 				},
 				{
 					"gema": "rojo",
@@ -76,7 +78,8 @@
 					"cantidad": 25,
 					"comun": true
 				}
-			]
+			],
+			"identidad": "Sala de mecanismos: cadenas, rejas y dos palancas."
 		},
 		{
 			"id": "placas",
@@ -91,7 +94,8 @@
 					"contenido": "llave",
 					"aparece": "resuelta"
 				}
-			]
+			],
+			"identidad": "Taller de canteros: losas parejas, sin huesos."
 		},
 		{
 			"id": "antorchas",
@@ -101,15 +105,9 @@
 				2
 			],
 			"puzzle": {
-				"abre": "rojo",
-				"emboscada": {
-					"antorchas": 2,
-					"enemigos": [
-						"E",
-						"E"
-					]
-				}
-			}
+				"abre": "rojo"
+			},
+			"identidad": "Santuario del fuego: brasero al medio y hollín en el piso."
 		},
 		{
 			"id": "barriles",
@@ -117,7 +115,8 @@
 			"celda": [
 				3,
 				2
-			]
+			],
+			"identidad": "Depósito: barriles y cajas contra las paredes."
 		},
 		{
 			"id": "nicho",
@@ -135,7 +134,8 @@
 					"cantidad": 50,
 					"comun": true
 				}
-			]
+			],
+			"identidad": "Hueco en la roca, verde de musgo."
 		},
 		{
 			"id": "murcielagos",
@@ -161,7 +161,8 @@
 			],
 			"pista": {
 				"llama": "oeste"
-			}
+			},
+			"identidad": "Calabozo: cadenas, colgados y telarañas."
 		},
 		{
 			"id": "encrucijada",
@@ -182,7 +183,8 @@
 					"cantidad": 40,
 					"comun": true
 				}
-			]
+			],
+			"identidad": "Patio de guardia: columnas, piso gastado y la puerta grande."
 		},
 		{
 			"id": "llave_grande",
@@ -208,7 +210,8 @@
 					"contenido": "llave_grande",
 					"aparece": "resuelta"
 				}
-			]
+			],
+			"identidad": "Bóveda: limpia y ordenada; la llave brilla al fondo."
 		},
 		{
 			"id": "nicho_grieta",
@@ -223,7 +226,8 @@
 					"cantidad": 60,
 					"comun": true
 				}
-			]
+			],
+			"identidad": "Hueco en la roca, verde de musgo."
 		},
 		{
 			"id": "elite",
@@ -239,7 +243,8 @@
 					"cantidad": 80,
 					"aparece": "limpia"
 				}
-			]
+			],
+			"identidad": "Osario: huesos y calaveras por todas partes."
 		},
 		{
 			"id": "descanso",
@@ -247,7 +252,8 @@
 			"celda": [
 				3,
 				0
-			]
+			],
+			"identidad": "Remanso: fuente, altar y musgo; nada de huesos."
 		},
 		{
 			"id": "eco",
@@ -273,7 +279,8 @@
 					5
 				],
 				"quieto": 20
-			}
+			},
+			"identidad": "Gruta secreta: charco quieto y musgo."
 		}
 	],
 	"puertas": [
@@ -291,7 +298,7 @@
 				3
 			],
 			"lado": "E",
-			"tipo": "abierta"
+			"tipo": "cerrojo"
 		},
 		{
 			"celda": [
@@ -299,7 +306,8 @@
 				3
 			],
 			"lado": "N",
-			"tipo": "cerrojo"
+			"tipo": "un_lado",
+			"abre_desde": "antorchas"
 		},
 		{
 			"celda": [
