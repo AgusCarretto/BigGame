@@ -42,6 +42,14 @@ var _level_pop: float = 0.0
 var _draw: Control
 ## El cartel de llegada va en su propio lienzo: no se vuelve transparente con el HUD.
 var _banner: Control
+## R2.4: monedas que vuelan al contador (posición de pantalla de salida, valor y reloj real de salida). El número
+## de la bajada (+N) sube recién cuando llegan, de a poco.
+signal coin_landed(value: int)
+const COIN_FLY: float = 0.42
+var _flying: Array[Dictionary] = []
+var _in_flight: int = 0
+var _run_shown: float = 0.0
+var _coin_at: Vector2 = Vector2(14, 50)
 var _font: Font
 ## Llaves del piso (solo en la mazmorra): chicas (ícono y número) y la grande (si la tenés).
 var _keys: int = -1
@@ -93,7 +101,7 @@ func shown_hp() -> int:
 
 
 func set_gold(banked: int, run: int) -> void:
-	if banked + run > _banked + _run:
+	if banked + run > _banked + _run and _in_flight == 0:
 		_gold_pop = 1.0
 	_banked = banked
 	_run = run
@@ -131,6 +139,51 @@ func _keys_width() -> float:
 
 func shown_gold() -> int:
 	return _banked + _run
+
+
+## R2.4: una moneda levantada en `from` (pantalla) vuela hasta el contador. El oro ya se sumó en Progress: lo que
+## espera es el número del HUD.
+func fly_coin(from: Vector2, value: int) -> void:
+	_in_flight += value
+	_flying.append({"from": from, "value": value, "t0": Time.get_ticks_msec(), "side": randf_range(-1.0, 1.0)})
+
+
+## Monedas en el aire (para los tests).
+func coins_flying() -> int:
+	return _flying.size()
+
+
+## El número de la bajada como se ve ahora (sube de a poco).
+func run_gold_shown() -> int:
+	return roundi(_run_shown)
+
+
+func _tick_coins(delta: float) -> void:
+	var now: int = Time.get_ticks_msec()
+	for c: Dictionary in _flying.duplicate():
+		if float(now - int(c["t0"])) / 1000.0 >= COIN_FLY:
+			_flying.erase(c)
+			_in_flight = maxi(0, _in_flight - int(c["value"]))
+			_gold_pop = 1.0
+			coin_landed.emit(int(c["value"]))
+	var target: float = float(maxi(0, _run - _in_flight))
+	if target < _run_shown:
+		_run_shown = target
+	else:
+		_run_shown = move_toward(_run_shown, target, maxf(25.0, (target - _run_shown) * 8.0) * delta)
+
+
+func _draw_coins() -> void:
+	var now: int = Time.get_ticks_msec()
+	for c: Dictionary in _flying:
+		var k: float = clampf(float(now - int(c["t0"])) / 1000.0 / COIN_FLY, 0.0, 1.0)
+		var e: float = k * k
+		# Sale hacia arriba y a un costado y cae en curva sobre la moneda del contador.
+		var from: Vector2 = c["from"]
+		var mid: Vector2 = from.lerp(_coin_at, 0.35) + Vector2(float(c["side"]) * 30.0, -40.0)
+		var at: Vector2 = from.lerp(mid, e).lerp(mid.lerp(_coin_at, e), e)
+		var size: float = lerpf(10.0, 8.0, e)
+		_banner.draw_texture_rect_region(COIN, Rect2((at - Vector2(size, size) / 2.0).round(), Vector2(size, size)), Rect2(0, 0, 10, 10))
 
 
 ## La hora de la región ("08:00"); vacía en interiores y en la mazmorra. De noche, en azul.
@@ -266,6 +319,7 @@ func _process(delta: float) -> void:
 	var target: float = float(_hp) / _max
 	_trail = target if _trail < target else move_toward(_trail, target, TRAIL_SPEED * delta)
 	_gold_pop = move_toward(_gold_pop, 0.0, delta * 4.0)
+	_tick_coins(delta)
 	_level_pop = move_toward(_level_pop, 0.0, delta * 1.5)
 	_xp_shown = move_toward(_xp_shown, _xp_frac, delta * 1.5)
 	_place_t = maxf(0.0, _place_t - delta)
@@ -353,11 +407,12 @@ func _on_draw() -> void:
 	# Oro: moneda, guardado y (si hay) lo de esta bajada en verde. Salta un poco al sumar.
 	var gy: float = p.y + LINE * 2 + 12 - _gold_pop * 2.0
 	_draw.draw_texture_rect_region(COIN, Rect2(Vector2(p.x, gy - 10), Vector2(10, 10)), Rect2(0, 0, 10, 10))
+	_coin_at = Vector2(p.x + 5, gy - 5)
 	var gold_text := str(_banked)
 	_text(Vector2(p.x + 14, gy), gold_text, GOLD)
 	var gx: float = p.x + 14 + _w(gold_text)
 	if _run > 0:
-		_text(Vector2(p.x + 20 + _w(gold_text), gy), "+%d" % _run, RUN_GOLD)
+		_text(Vector2(p.x + 20 + _w(gold_text), gy), "+%d" % roundi(_run_shown), RUN_GOLD)
 		gx = p.x + 20 + _w(gold_text) + _w("+%d" % _run)
 	if _keys >= 0:
 		gx += 12
@@ -376,6 +431,7 @@ func _on_draw() -> void:
 
 ## Cartel de llegada: nombre y lugar, abajo al centro, y se va solo.
 func _on_draw_banner() -> void:
+	_draw_coins()
 	if _place_t > 0.0 and _place != "":
 		var a: float = clampf(_place_t / PLACE_FADE, 0.0, 1.0)
 		var br: Rect2 = banner_rect()

@@ -26,6 +26,7 @@
 	"pergamino_enemigo": 0.01,
 	"oro_extra_por_piso": 0.35,
 	"monedas_max_por_enemigo": 6,
+	"monedas_max_jefe": 14,
 	"iman_radio": 72,
 	"iman_aceleracion": 900,
 	"recoger_radio": 9,

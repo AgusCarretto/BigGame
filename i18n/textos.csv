@@ -577,3 +577,4 @@ RETURN_SAY_4,"You smell like cave. That's a good sign, I think.","Tenés olor a 
 MAP_YOU,You,Vos
 MAP_COMPASS_SHOWS,Compass:,Brújula:
 MAP_KEY,Key,Llave
+CAPTAIN_DEFEATED,Skeleton Captain defeated!,¡Capitán Esqueleto derrotado!

@@ -207,3 +207,48 @@ Capturas: [docs/capturas-r2/2/](capturas-r2/2/) (`antes_r1_*` del recorrido de R
 19. `captain_test`: un bloqueo por segundo y empujón con el escudo.
 
 Capturas: [docs/capturas-r2/3/](capturas-r2/3/) (`antes_*` antes de R2.3, `despues_*` al final, con `tools/capturas_r2.gd -- 3`).
+
+## R2.4: sensación de movimiento y recompensa (v0.12.4)
+
+### Sonido
+
+1. **Pasos, silbido y victoria son sonidos propios**, sintetizados en `tools/arte/musica.js` (ruido filtrado más tonos cortos). En el repo no había sonidos de pasos con licencia CC0 u OGA-BY, y así no se suma ninguna fuente.
+   - Pasos (tres variantes cada uno): piedra (clic seco), tierra (golpe sordo), pasto (roce, sin golpe) y madera (toc hueco).
+   - Silbido: dos variantes.
+   - Victoria: 2,4 s.
+   - Van en `seleccion.json` (`propios`) con crédito.
+2. **Los pasos van con la animación**, no con la distancia: suenan en los cuadros de apoyo del caminar (`player.step_frames` en `combat.json`, cuadros 2 y 6). Así quedan pegados al pie aunque cambie la velocidad.
+3. **Qué piso se pisa** (`Main._ground_kind`):
+   - en la región, según la celda: pasto, tierra, plaza o roca es piedra, y agua es madera (los puentes);
+   - en las casas, madera;
+   - en la mazmorra, piedra.
+4. **Silbido:** suena cuando un corte no tocó nada, ni enemigo ni golpeable (`Player.whiff`), con el tono de cada paso del combo.
+
+### Monedas
+
+5. **El oro se suma enseguida** en `Progress`, y la lógica y los tests no cambian. Lo que se anima es la pantalla:
+   - la moneda vuela del suelo al contador en 0,42 s de reloj real, con una curva hacia un costado (`Hud.fly_coin`);
+   - suena al llegar, cada vez un poco más agudo si llegan seguidas (hasta +50%);
+   - el +N de la bajada sube de a poco.
+
+### Remate del Capitán
+
+6. **Al vencer al Capitán** (`Main._captain_finale`, valores en `combat.json` → `feel.remate`):
+   - pausa de 0,2 s, sacudida y destello blanco (no con "Reducir efectos");
+   - cámara lenta al 35% durante 0,9 s;
+   - se desarma en 16 pedazos (`BoneBurst`: calavera, costillas y huesos con contorno, que saltan, giran, rebotan dos veces y quedan un rato);
+   - la música se corta para la victoria y vuelve después;
+   - cartel grande "¡Capitán Esqueleto derrotado!" (`VictoryBanner`).
+7. **El cartel va abajo del centro:** arriba sale el aviso de subir de nivel, que llega en el mismo momento.
+8. **Los jefes sueltan más monedas y más lejos** (`monedas_max_jefe` en `economia.json` y `Coin.launch(dir, force)`): el botín salta. La Coraza sigue en su cofre de equipo.
+
+### Otros
+
+9. `fishing_test` usa semilla fija (`Fishing.set_seed`): antes la pesca sorteaba distinto en cada corrida.
+10. El contador de FPS de Opciones ya estaba desde R2.0.
+
+### Pruebas
+
+11. `tests/feel_test.gd`: pasos de piedra caminando en la mazmorra, madera en la casa y pasto, tierra y piedra en la región; los sonidos; el silbido al aire; la moneda que vuela y el número que la espera; el remate (desarmado, huesos, cámara lenta, cartel, oro y vuelta al tiempo normal).
+
+Capturas: [docs/capturas-r2/4/](capturas-r2/4/). Las `antes_*` salen de la misma captura (`tools/capturas_r2.gd -- 4`) corrida sobre el commit de R2.3.

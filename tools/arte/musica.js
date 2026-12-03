@@ -46,6 +46,22 @@ function track(seconds) {
         for (let i = 0; i < len; i++) out[i] = buf[i] + out[(i - dn + len) % len] * feedback;
       for (let i = 0; i < len; i++) buf[i] = buf[i] * (1 - wet) + out[i] * wet;
     },
+    // ruido filtrado (R2.4: pasos y silbidos): pasa banda entre lo y hi (hi puede moverse de hi a hi2 durante el
+    // sonido), con ataque y caída al cuadrado; no da la vuelta al final.
+    noise(t, dur, { vol = 0.3, a = 0.003, lo = 200, hi = 4000, hi2 = null, seed = 1 } = {}) {
+      const r = rng(seed), start = Math.round(t * RATE), n = Math.round(dur * RATE);
+      let low = 0, lowLo = 0;
+      for (let i = 0; i < n && start + i < buf.length; i++) {
+        const tt = i / RATE, k = tt / dur;
+        const env = tt < a ? tt / a : Math.pow(1 - (tt - a) / (dur - a), 2);
+        const cut = hi2 == null ? hi : hi + (hi2 - hi) * Math.sin(Math.min(1, k * 1.4) * Math.PI);
+        const kh = 1 - Math.exp(-2 * Math.PI * cut / RATE), kl = 1 - Math.exp(-2 * Math.PI * lo / RATE);
+        const w = r() * 2 - 1;
+        low += kh * (w - low);
+        lowLo += kl * (low - lowLo);
+        buf[start + i] += (low - lowLo) * env * vol;
+      }
+    },
     // pasa bajos de un polo (suaviza las ondas cuadradas)
     soften(cut) {
       const k = 1 - Math.exp(-2 * Math.PI * cut / RATE); let y = buf[buf.length - 1];
@@ -262,4 +278,53 @@ function save(file, buf, peak = 0.7) {
   T.echo(beat * 0.75, 0.38, 0.4);
   T.soften(7000);
   save('assets/propio/musica_caja.wav', T.buf, 0.55);
+})();
+
+// --- R2.4: pasos por tipo de piso (tres variantes cada uno, cortos y suaves: se repiten mucho).
+// Piedra: un clic seco y un golpe grave corto. Tierra: golpe sordo y ruido bajo. Pasto: un roce de hojas, sin golpe.
+// Madera: un toc hueco que resuena un poco.
+(function pasos() {
+  for (let v = 1; v <= 3; v++) {
+    const p = 1 + (v - 2) * 0.06;
+    let T = track(0.12);
+    T.noise(0, 0.03, { vol: 0.5, lo: 1800 * p, hi: 6500, seed: 10 + v });
+    T.note(0, 0.02, 140 * p, { wave: 'sine', vol: 0.35, a: 0.002, d: 0.03, s: 0.1, r: 0.03 });
+    save(`assets/propio/paso_piedra_${v}.wav`, T.buf, 0.5);
+    T = track(0.14);
+    T.noise(0, 0.07, { vol: 0.5, lo: 120, hi: 1100 * p, seed: 20 + v });
+    T.note(0, 0.03, 85 * p, { wave: 'sine', vol: 0.4, a: 0.003, d: 0.04, s: 0.1, r: 0.04 });
+    save(`assets/propio/paso_tierra_${v}.wav`, T.buf, 0.5);
+    T = track(0.16);
+    T.noise(0, 0.13, { vol: 0.5, a: 0.025, lo: 2200 * p, hi: 7000, seed: 30 + v });
+    save(`assets/propio/paso_pasto_${v}.wav`, T.buf, 0.4);
+    T = track(0.16);
+    T.note(0, 0.015, 230 * p, { wave: 'sine', mix: ['tri', 0.3], vol: 0.4, a: 0.002, d: 0.05, s: 0.15, r: 0.08 });
+    T.note(0, 0.01, 470 * p, { wave: 'sine', vol: 0.15, a: 0.002, d: 0.03, s: 0.1, r: 0.04 });
+    T.noise(0, 0.02, { vol: 0.25, lo: 900, hi: 4000, seed: 40 + v });
+    save(`assets/propio/paso_madera_${v}.wav`, T.buf, 0.5);
+  }
+})();
+
+// --- R2.4: silbido de la espada cuando no pega (dos variantes): ruido que se abre y se cierra, como aire cortado.
+(function silbido() {
+  for (let v = 1; v <= 2; v++) {
+    const T = track(0.22);
+    T.noise(0, 0.2, { vol: 0.6, a: 0.05, lo: 500 + v * 150, hi: 900, hi2: 4200 + v * 500, seed: 50 + v });
+    save(`assets/propio/silbido_${v}.wav`, T.buf, 0.5);
+  }
+})();
+
+// --- R2.4: victoria corta (2,4 s) al vencer al Capitán: Do mayor, tres notas que suben y un acorde que queda, con eco.
+(function victoria() {
+  const T = track(2.4);
+  const o = { wave: 'pulse', mix: ['tri', 0.6], a: 0.01, d: 0.12, s: 0.6, r: 0.12 };
+  T.note(0, 0.13, freq('G4'), { ...o, vol: 0.14 });
+  T.note(0.15, 0.13, freq('C5'), { ...o, vol: 0.14 });
+  T.note(0.3, 0.13, freq('E5'), { ...o, vol: 0.14 });
+  for (const [n, v] of [['G5', 0.13], ['E5', 0.08], ['C5', 0.08], ['C4', 0.12], ['G3', 0.08]])
+    T.note(0.48, 1.1, freq(n), { ...o, vol: v, d: 0.5, s: 0.45, r: 0.7, vib: 0.006 });
+  T.note(0.48, 0.05, freq('C2'), { wave: 'sine', vol: 0.4, a: 0.003, d: 0.2, s: 0.2, r: 0.3 });
+  T.echo(0.16, 0.3, 0.25);
+  T.soften(5000);
+  save('assets/propio/victoria.wav', T.buf, 0.6);
 })();

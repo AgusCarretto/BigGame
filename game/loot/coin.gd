@@ -27,10 +27,10 @@ var _sprite: Sprite2D
 var _shadow: GroundShadow
 
 
-## Lanza la moneda con un salto hacia un lado al azar.
-func launch(dir: Vector2) -> void:
-	velocity = dir * randf_range(20.0, 50.0)
-	_vz = randf_range(90.0, 140.0)
+## Lanza la moneda con un salto hacia un lado al azar (`force` > 1: más lejos y más alto, para los jefes).
+func launch(dir: Vector2, force: float = 1.0) -> void:
+	velocity = dir * randf_range(20.0, 50.0) * force
+	_vz = randf_range(90.0, 140.0) * sqrt(force)
 	_height = 6.0
 
 

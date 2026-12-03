@@ -253,6 +253,75 @@
 				1
 			],
 			"volume_db": -2
+		},
+		"step_piedra": {
+			"files": [
+				"res://assets/propio/paso_piedra_1.wav",
+				"res://assets/propio/paso_piedra_2.wav",
+				"res://assets/propio/paso_piedra_3.wav"
+			],
+			"pitch": [
+				0.94,
+				1.06
+			],
+			"volume_db": -14
+		},
+		"step_tierra": {
+			"files": [
+				"res://assets/propio/paso_tierra_1.wav",
+				"res://assets/propio/paso_tierra_2.wav",
+				"res://assets/propio/paso_tierra_3.wav"
+			],
+			"pitch": [
+				0.94,
+				1.06
+			],
+			"volume_db": -14
+		},
+		"step_pasto": {
+			"files": [
+				"res://assets/propio/paso_pasto_1.wav",
+				"res://assets/propio/paso_pasto_2.wav",
+				"res://assets/propio/paso_pasto_3.wav"
+			],
+			"pitch": [
+				0.94,
+				1.06
+			],
+			"volume_db": -16
+		},
+		"step_madera": {
+			"files": [
+				"res://assets/propio/paso_madera_1.wav",
+				"res://assets/propio/paso_madera_2.wav",
+				"res://assets/propio/paso_madera_3.wav"
+			],
+			"pitch": [
+				0.94,
+				1.06
+			],
+			"volume_db": -14
+		},
+		"swish": {
+			"files": [
+				"res://assets/propio/silbido_1.wav",
+				"res://assets/propio/silbido_2.wav"
+			],
+			"pitch": [
+				0.92,
+				1.1
+			],
+			"volume_db": -9
+		},
+		"victory": {
+			"files": [
+				"res://assets/propio/victoria.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -3
 		}
 	},
 	"music": {

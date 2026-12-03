@@ -29,6 +29,8 @@ func _initialize() -> void:
 			await _first_day()
 		"2":
 			await _screen_and_map()
+		"4":
+			await _feel()
 		"3":
 			await _dungeon()
 	quit()
@@ -205,6 +207,45 @@ func _dungeon() -> void:
 	await _shot("%02d_explosion_cuadro_1" % i)
 	await _wait(0.1)
 	await _shot("%02d_explosion_despues" % (i + 1))
+
+
+## R2.4: monedas volando al contador y el remate del Capitán (pausa, destello, huesos, cartel, oro que salta).
+func _feel() -> void:
+	main.go_to("zona1_piso1")
+	await _wait(1.0)
+	var df: DungeonFloor = main.room as DungeonFloor
+	await _room(df, "babas", Vector2(0, 30))
+	for k: int in 4:
+		# Dinámico: así la misma captura corre en la versión de antes (que no recibía de dónde salía la moneda).
+		if main._on_coin.get_argument_count() >= 2:
+			main.callv("_on_coin", [3, main.player.global_position + Vector2(60 + k * 14, 40 - k * 10)])
+		else:
+			main.callv("_on_coin", [3])
+	await _wait(0.2)
+	await _shot("01_monedas_volando")
+	await _wait(0.9)
+	await _shot("02_monedas_contadas")
+	await _room(df, "elite", Vector2(-60, 40))
+	var cap: CaptainSkeleton = null
+	for e: Node in main.get_tree().get_nodes_in_group(&"enemies"):
+		if e is CaptainSkeleton:
+			cap = e
+	if cap == null:
+		cap = main._spawn("W", main.player.global_position + Vector2(70, 0)) as CaptainSkeleton
+	cap.global_position = main.player.global_position + Vector2(70, 0)
+	await _wait(0.2)
+	cap.get_health().set_hp(1)
+	# Por la espalda: de frente lo frena el escudo.
+	cap.apply_hit(50, cap.global_position * 2.0 - main.player.global_position, 0.0)
+	await process_frame
+	await process_frame
+	await _shot("03_remate_destello")
+	await _wait(0.35)
+	await _shot("04_remate_huesos")
+	await _wait(1.2)
+	await _shot("05_remate_cartel")
+	await _wait(3.0)
+	await _shot("06_remate_despues")
 
 
 func _room(df: DungeonFloor, id: String, off: Vector2) -> void:

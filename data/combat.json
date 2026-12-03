@@ -5,6 +5,10 @@
 		"accel": 950,
 		"decel": 1200,
 		"walk_anim_speed": 52,
+		"step_frames": [
+			2,
+			6
+		],
 		"hurt_invuln": 0.6,
 		"hurt_knockback": 120
 	},
@@ -89,6 +93,16 @@
 		"cooldown": 1.5
 	},
 	"feel": {
+		"_remate": "R2.4: al vencer al Capitán. pausa (s reales), sacudida, destello (alfa), huesos (pedazos), camara_lenta (escala), lenta_dura (s reales), musica_vuelve (s reales después de la lenta).",
+		"remate": {
+			"pausa": 0.2,
+			"sacudida": 6,
+			"destello": 0.55,
+			"huesos": 16,
+			"camara_lenta": 0.35,
+			"lenta_dura": 0.9,
+			"musica_vuelve": 1.8
+		},
 		"hurt_vibration_ms": 60,
 		"hurt_hitstop": 0.07,
 		"shake": 2,

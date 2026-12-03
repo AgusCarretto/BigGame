@@ -246,6 +246,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - escudo del Capitán: un bloqueo por segundo y empujón tras 3;
     - nada sólido bajo los botones (`sin_solidos`).
     - Pulido en `docs/capturas-pulido/mazmorra-piso1/`.
+  - **R2.4, sensación:**
+    - pasos por piso (`Player.footstep`, `Main._ground_kind`) y silbido al fallar (`Player.whiff`), sonidos propios de `musica.js`;
+    - monedas que vuelan al contador (`Hud.fly_coin`);
+    - remate del Capitán (`Main._captain_finale`, `BoneBurst`, `VictoryBanner`, `feel.remate`).
+    - `tests/feel_test.gd`.
 
 ## Pendiente de decidir
 

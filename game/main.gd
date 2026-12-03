@@ -114,6 +114,7 @@ var story: StoryDirector
 func _ready() -> void:
 	Progress.new_game()
 	toast.avoid = hud.goal_rect
+	hud.coin_landed.connect(_on_coin_landed)
 	var save: Node = get_node_or_null("/root/Save")
 	if save:
 		save.call("register_section", Progress.SAVE_SECTION, Progress.to_dict, Progress.from_dict)
@@ -725,9 +726,30 @@ func _build() -> void:
 		_woke_after_death = {}
 
 
+## R2.4: qué piso pisa el jugador, para el sonido de los pasos. En la región, según la celda (la plaza y la roca
+## son piedra; el agua, los puentes de madera); adentro de las casas, madera; en la mazmorra, piedra.
+func _ground_kind(pos: Vector2) -> String:
+	if room is Interior:
+		return "madera"
+	if room is Village:
+		var v := room as Village
+		var c := Vector2i(((pos - v.global_position) / 32.0).floor())
+		match v.ground_at(c):
+			"pasto":
+				return "pasto"
+			"tierra":
+				return "tierra"
+			"agua":
+				return "madera"
+	return "piedra"
+
+
 func _connect_player() -> void:
 	interaction.player = player
 	interaction.refresh()
+	player.ground_at = _ground_kind
+	player.footstep.connect(func(ground: String) -> void: _sfx("step_" + ground))
+	player.whiff.connect(func(step: Dictionary) -> void: _sfx("swish", float(step["pitch"])))
 	player.hit_landed.connect(func(target: Node2D, damage: int, step: Dictionary, aim: Vector2) -> void:
 		# El escudo del Capitán frenó el golpe: chispas frías y "¡Bloquea!" en vez del número (lo pone _on_block).
 		if target is CaptainSkeleton and (target as CaptainSkeleton).last_blocked:
@@ -782,6 +804,7 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 		_boss_setup(e)
 	if e is CaptainSkeleton:
 		var cap: CaptainSkeleton = e
+		cap.defeated.connect(_captain_finale.bind(cap))
 		cap.blocked.connect(func(at: Vector2) -> void:
 			fx.number(cap, tr("SHIELD_BLOCK"), BLOCK_COLOR)
 			fx.hitstop(0.04)
@@ -1053,20 +1076,69 @@ func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D, who: Node
 		_open_exits()
 
 
-## Monedas por el oro que suelta un enemigo (más en pisos profundos).
+## R2.4, remate del Capitán: pausa, destello, cámara lenta, se desarma en huesos, el oro salta (`_drop_gold`), una
+## victoria corta en vez de la música y el cartel grande. Los valores, en `combat.json` → `feel.remate`.
+func _captain_finale(cap: CaptainSkeleton) -> void:
+	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
+	var at: Vector2 = cap.global_position
+	fx.hitstop(float(cfg["pausa"]))
+	camera.shake(float(cfg["sacudida"]), 0.5)
+	_screen_flash(float(cfg["destello"]))
+	cap.visible = false
+	var bones := BoneBurst.new()
+	room.add_child(bones)
+	bones.global_position = at
+	bones.burst(int(cfg["huesos"]))
+	_sfx("crumble", 0.8)
+	_sfx("bones", 0.7)
+	VictoryBanner.show_on(hud, tr("CAPTAIN_DEFEATED"))
+	var audio: Node = get_node_or_null("/root/Audio")
+	var music: String = str(audio.call("current_music_id")) if audio else ""
+	if audio:
+		audio.call("stop_music", 0.15)
+	_sfx("victory")
+	fx.set_base_time_scale(float(cfg["camara_lenta"]))
+	await get_tree().create_timer(float(cfg["lenta_dura"]), true, false, true).timeout
+	if not _ended:
+		fx.set_base_time_scale(1.0)
+	await get_tree().create_timer(float(cfg["musica_vuelve"]), true, false, true).timeout
+	if audio and music != "" and str(audio.call("current_music_id")) == "":
+		audio.call("play_music", music, 1.2)
+
+
+## Destello blanco de toda la pantalla que se apaga solo (no con "Reducir efectos").
+func _screen_flash(alpha: float) -> void:
+	var settings: Node = get_node_or_null("/root/Settings")
+	if alpha <= 0.0 or (settings != null and settings.get("reduce_effects") == true):
+		return
+	var r := ColorRect.new()
+	r.name = "ScreenFlash"
+	r.color = Color(1, 1, 1, alpha)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hud.add_child(r)
+	var t := r.create_tween().set_ignore_time_scale(true)
+	t.tween_property(r, "color:a", 0.0, 0.35)
+	t.tween_callback(r.queue_free)
+
+
+## Monedas por el oro que suelta un enemigo (más en pisos profundos). Los jefes sueltan más monedas y más lejos
+## (R2.4: el botín salta).
 func _drop_gold(letter: String, pos: Vector2) -> void:
 	if not ENEMY_IDS.has(letter):
 		return
 	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
 	total = roundi(total * (1.0 + Blessings.total("oro")))
-	for v: int in Coin.split(total, int(Progress.econ()["monedas_max_por_enemigo"])):
+	var boss: bool = letter == "W" or letter == "J"
+	var econ: Dictionary = Progress.econ()
+	for v: int in Coin.split(total, int(econ["monedas_max_jefe"] if boss else econ["monedas_max_por_enemigo"])):
 		var c := Coin.new()
 		c.value = v
 		c.player = player
 		room.add_child(c)
 		c.global_position = pos
-		c.launch(Vector2.from_angle(randf() * TAU))
-		c.collected.connect(_on_coin)
+		c.launch(Vector2.from_angle(randf() * TAU), 1.8 if boss else 1.0)
+		c.collected.connect(func(v: int) -> void: _on_coin(v, c.global_position))
 
 
 ## Un material que salta como las monedas (lo trae el mismo imán).
@@ -1084,10 +1156,24 @@ func _drop_material(id: String, pos: Vector2) -> void:
 		_sfx("coin", 0.8))
 
 
-func _on_coin(value: int) -> void:
+## Oro levantado: se suma enseguida, y en la pantalla la moneda vuela al contador (`Hud.fly_coin`); suena al llegar,
+## cada vez un poco más agudo si llegan seguidas (R2.4). `from`: dónde estaba, en el mundo (si no, el jugador).
+func _on_coin(value: int, from: Vector2 = Vector2.INF) -> void:
 	Progress.run_gold += value
+	var at: Vector2 = from if from != Vector2.INF else (player.global_position + Vector2(0, -16) if player else Vector2.ZERO)
+	hud.fly_coin(get_viewport().get_canvas_transform() * at, value)
 	_refresh_hud()
-	_sfx("coin")
+
+
+var _coin_combo: int = 0
+var _coin_last_ms: int = 0
+
+
+func _on_coin_landed(_value: int) -> void:
+	var now: int = Time.get_ticks_msec()
+	_coin_combo = mini(_coin_combo + 1, 10) if now - _coin_last_ms < 500 else 0
+	_coin_last_ms = now
+	_sfx("coin", 1.0 + 0.05 * _coin_combo)
 
 
 ## Morir: cámara lenta y, en la mazmorra, la pantalla de muerte (revivir pagando o volver a la aldea). En la sala de

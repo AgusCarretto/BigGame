@@ -16,6 +16,10 @@ signal hurt(amount: int)
 ## Vida mínima que dejan los golpes (0 = sin piso). StoryDirector la usa en la pelea del murciélago de la plaza.
 var hp_floor: int = 0
 signal hit_landed(target: Node2D, damage: int, step: Dictionary, aim: Vector2)
+## R2.4: un pie toca el piso (cuadros `step_frames` del caminar); `ground` es "piedra", "tierra", "pasto" o "madera".
+signal footstep(ground: String)
+## R2.4: un corte que no tocó nada (ni enemigo ni golpeable).
+signal whiff(step: Dictionary)
 signal swing(step: Dictionary, aim: Vector2)
 ## Cada toque de ataque (lo cuenta el muñeco de práctica).
 signal attack_pressed
@@ -137,6 +141,11 @@ func sword_on_fire() -> bool:
 	return fire_left > 0.0
 
 
+## Qué piso hay en un punto (lo pone Main según el lugar). Sin él, piedra.
+var ground_at: Callable
+var _last_walk_frame: int = -1
+
+
 func _physics_process(delta: float) -> void:
 	if fire_left > 0.0:
 		fire_left -= delta
@@ -168,8 +177,10 @@ func _physics_process(delta: float) -> void:
 				var look: Vector2 = input if input.length() > 0.1 else _move_vel
 				facing = _dir4(look)
 				_visual.play("walk", look, _move_vel.length() / float(p["walk_anim_speed"]))
+				_footsteps(p)
 			else:
 				_visual.play("combat_idle")
+				_last_walk_frame = -1
 		State.ATTACK:
 			_move_vel = Vector2.ZERO
 			velocity = Vector2.ZERO
@@ -335,7 +346,19 @@ func _track_target(nudge: bool) -> void:
 			_lunge_speed = minf(gap, float(_step["lunge"]) + 4.0) / _lunge_left
 
 
+## Un paso por cada cuadro de apoyo del caminar (`player.step_frames`), una vez por cuadro.
+func _footsteps(p: Dictionary) -> void:
+	var f: int = _visual.frame
+	if f == _last_walk_frame:
+		return
+	_last_walk_frame = f
+	# Los números del JSON llegan como float: has(2) no encontraría 2.0.
+	if p.get("step_frames", []).any(func(sf: Variant) -> bool: return int(sf) == f):
+		footstep.emit(str(ground_at.call(global_position)) if ground_at.is_valid() else "piedra")
+
+
 func _strike() -> void:
+	var landed: bool = false
 	var damage: int = roundi((int(_step["damage"]) + int(stats["dano"])) * float(stats["fuerza"]))
 	var half_arc: float = deg_to_rad(float(_atk["arc_deg"])) / 2.0
 	var reach: float = float(_atk["range"])
@@ -352,6 +375,7 @@ func _strike() -> void:
 				continue
 		e.apply_hit(damage, global_position, float(_step["knockback"]))
 		hit_landed.emit(e, damage, _step, _aim)
+		landed = true
 	# Lo que se golpea sin ser enemigo (palancas, cristales, barriles, muros falsos, braseros, antorchas): cada uno
 	# dice dónde recibe el golpe y no cuenta dos golpes del mismo corte.
 	for n: Node in get_tree().get_nodes_in_group(&"golpeables"):
@@ -362,6 +386,9 @@ func _strike() -> void:
 		if to.length() > 6.0 and absf(_aim.angle_to(to)) > half_arc:
 			continue
 		n.call("sword_hit", self, _aim, sword_on_fire())
+		landed = true
+	if not landed:
+		whiff.emit(_step)
 
 
 func _on_anim_finished(anim: String) -> void:

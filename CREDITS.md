@@ -752,6 +752,54 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: tema del prólogo, compuesto y sintetizado por tools/arte/musica.js
   - Archivos: 1
 
+- **propio_sonido_paso_madera_1**: Carretto.Inc
+  - Fuente: paso sobre madera (variante 1), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_madera_2**: Carretto.Inc
+  - Fuente: paso sobre madera (variante 2), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_madera_3**: Carretto.Inc
+  - Fuente: paso sobre madera (variante 3), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_pasto_1**: Carretto.Inc
+  - Fuente: paso sobre pasto (variante 1), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_pasto_2**: Carretto.Inc
+  - Fuente: paso sobre pasto (variante 2), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_pasto_3**: Carretto.Inc
+  - Fuente: paso sobre pasto (variante 3), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_piedra_1**: Carretto.Inc
+  - Fuente: paso sobre piedra (variante 1), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_piedra_2**: Carretto.Inc
+  - Fuente: paso sobre piedra (variante 2), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_piedra_3**: Carretto.Inc
+  - Fuente: paso sobre piedra (variante 3), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_tierra_1**: Carretto.Inc
+  - Fuente: paso sobre tierra (variante 1), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_tierra_2**: Carretto.Inc
+  - Fuente: paso sobre tierra (variante 2), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_paso_tierra_3**: Carretto.Inc
+  - Fuente: paso sobre tierra (variante 3), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
 - **propio_peces**: Carretto.Inc
   - Fuente: los 12 peces de la región, dibujados por tools/arte/peces.js
   - Archivos: 1
@@ -772,9 +820,21 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: puerta de madera con marco de piedra, dibujada por tools/arte/propio.js
   - Archivos: 1
 
+- **propio_sonido_silbido_1**: Carretto.Inc
+  - Fuente: silbido de la espada al fallar (variante 1), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_silbido_2**: Carretto.Inc
+  - Fuente: silbido de la espada al fallar (variante 2), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
 - **propio_simbolos**: Carretto.Inc
   - Fuente: flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js
   - Archivos: 2
+
+- **propio_sonido_victoria**: Carretto.Inc
+  - Fuente: victoria corta al vencer a un jefe, sintetizada por tools/arte/musica.js
+  - Archivos: 1
 
 - **propio_yunque**: Carretto.Inc
   - Fuente: yunque de la herreria, dibujado por tools/arte/iconos.js

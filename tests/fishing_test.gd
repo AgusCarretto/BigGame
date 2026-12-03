@@ -34,6 +34,7 @@ func _initialize() -> void:
 	await _real(0.8)
 	var v: Village = main.room
 	var fz: Fishing = v.fishing
+	fz.set_seed(20261203)
 	var p: Player = main.player
 
 	_section("dónde se pesca")

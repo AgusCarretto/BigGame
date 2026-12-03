@@ -3360,6 +3360,102 @@
 		"fuentes": "tema del prólogo, compuesto y sintetizado por tools/arte/musica.js"
 	},
 	{
+		"archivo": "assets/propio/paso_madera_1.wav",
+		"pieza": "propio_sonido_paso_madera_1",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre madera (variante 1), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_madera_2.wav",
+		"pieza": "propio_sonido_paso_madera_2",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre madera (variante 2), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_madera_3.wav",
+		"pieza": "propio_sonido_paso_madera_3",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre madera (variante 3), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_pasto_1.wav",
+		"pieza": "propio_sonido_paso_pasto_1",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre pasto (variante 1), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_pasto_2.wav",
+		"pieza": "propio_sonido_paso_pasto_2",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre pasto (variante 2), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_pasto_3.wav",
+		"pieza": "propio_sonido_paso_pasto_3",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre pasto (variante 3), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_piedra_1.wav",
+		"pieza": "propio_sonido_paso_piedra_1",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre piedra (variante 1), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_piedra_2.wav",
+		"pieza": "propio_sonido_paso_piedra_2",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre piedra (variante 2), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_piedra_3.wav",
+		"pieza": "propio_sonido_paso_piedra_3",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre piedra (variante 3), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_tierra_1.wav",
+		"pieza": "propio_sonido_paso_tierra_1",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre tierra (variante 1), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_tierra_2.wav",
+		"pieza": "propio_sonido_paso_tierra_2",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre tierra (variante 2), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/paso_tierra_3.wav",
+		"pieza": "propio_sonido_paso_tierra_3",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "paso sobre tierra (variante 3), sintetizado por tools/arte/musica.js"
+	},
+	{
 		"archivo": "assets/propio/peces.png",
 		"pieza": "propio_peces",
 		"licencia": "propio",
@@ -3400,6 +3496,22 @@
 		"fuentes": "puerta de madera con marco de piedra, dibujada por tools/arte/propio.js"
 	},
 	{
+		"archivo": "assets/propio/silbido_1.wav",
+		"pieza": "propio_sonido_silbido_1",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "silbido de la espada al fallar (variante 1), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/silbido_2.wav",
+		"pieza": "propio_sonido_silbido_2",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "silbido de la espada al fallar (variante 2), sintetizado por tools/arte/musica.js"
+	},
+	{
 		"archivo": "assets/propio/simbolos.fnt",
 		"pieza": "propio_simbolos",
 		"licencia": "propio",
@@ -3414,6 +3526,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js"
+	},
+	{
+		"archivo": "assets/propio/victoria.wav",
+		"pieza": "propio_sonido_victoria",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "victoria corta al vencer a un jefe, sintetizada por tools/arte/musica.js"
 	},
 	{
 		"archivo": "assets/propio/yunque.png",

@@ -62,6 +62,11 @@ func setup(v: Village) -> void:
 	village = v
 
 
+## Semilla fija para los tests (R2.4): sin ella, la pesca sortea distinto en cada corrida.
+func set_seed(value: int) -> void:
+	_rng.seed = value
+
+
 func _ready() -> void:
 	name = "Fishing"
 	z_index = 30
