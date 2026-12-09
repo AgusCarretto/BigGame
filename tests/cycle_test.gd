@@ -56,6 +56,10 @@ func _initialize() -> void:
 			await _walk_to(stairs[0].global_position)
 			_check_eq(main.room_id, "piso%d" % f, "piso %d: pisar la escalera no baja" % f)
 			await _use(stairs[0].use_point())
+			# M5.1: del 1 se baja a la gruta de salas (la prueba floor2_test); acá se sigue por los pisos de una sala.
+			if main.room_id == "zona1_piso%d" % (f + 1):
+				main.go_to("piso%d" % (f + 1))
+				await _real(0.6)
 		else:
 			_check_eq(stairs.size(), 0, "el último piso no tiene escalera")
 	_check(counts[3] > counts[0], "los enemigos aumentan (%s)" % [counts])

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-09, al cerrar el hito R2.6. Versión **0.12.6** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-09, al cerrar el sub-hito M5.1. Versión **0.13.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -11,6 +11,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **Región viva (v0.4–v0.7):** región de 128×96, casas por partes, nueve interiores, reloj y día y noche, rutinas de 12 NPCs, horarios, flora y fauna, secretos, pesca y misiones.
 - **Mazmorra (M1–M4.5, v0.8–v0.11.1):** motor de salas, nueve tipos de puerta, puzzles (placas, bloques, barriles, rejas, fuego, luz, pozos, palancas, oleadas), **piso 1 Las Galerías completo** con el Capitán Esqueleto, reglas de bajada (bolsa, muerte, revivir, pergamino, cofre de guardado), altar de bendiciones, eco.
 - **Rearmado R2 (v0.12.0–v0.12.6):** herramientas sin guardado y recorrido de jugador nuevo, menú del jugador, primer día guiado (Simón, murciélago, leyenda, brújula, regreso), claridad de HUD y mapa, identidad del piso 1, sonido y recompensa, los últimos detalles (R2.5) y la voz del prólogo en español e inglés, sincronizada por pausas (R2.6).
+- **Piso 2, La Gruta de los Hongos (M5.1, v0.13.0):** diez salas, gruta secreta y dos nichos; placa de baba con nido, muro falso con polvo, penumbra y apagón, puzzle largo de bloques (8 empujones), la Baba Reina con su remate y la Hoja de la Reina; dos rondas de pulido visual. → `docs/decisiones-m5.md`.
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
 ## Decisiones vigentes más importantes
@@ -44,24 +45,23 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso: M5, pisos 2 a 5
 
-Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2.
+Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1 hecho; sigue el M5.2 (piso 3, Las Minas).**
 
-**M5.1 en curso (dónde retomar).** Hecho y commiteado: motor del piso 2 (placa de baba `q`, nido `o`, polvo del muro falso, hongos que brillan, penumbra, apagón), la Baba Reina (`QueenSlime`, letra `I`, babitas, remate `GooBurst`), la Hoja de la Reina, el piso (`data/rooms/zona1/piso2.json`, `tools/mapas/plantillas_piso2.js`, receta `recetas/gruta.json`) y los tests `floor2_test` y `queen_test`. Falta: `docs/diseno/assets-faltantes.md`, capturas y ronda de `/pulido-visual` del piso 2 (10+ defectos, antes y después en `docs/capturas-mazmorra/m5-1/`), `docs/decisiones-m5.md`, `CLAUDE.md`, versión 0.13.0, suite completa, push e itch.
 
 | Sub-hito | Piso | Nombre | Nuevo | Élite o jefe |
 |---|---|---|---|---|
-| M5.1 | 2 | La Gruta de los Hongos | más pelea: emboscadas en penumbra, placas que sostiene un enemigo, muros falsos | Baba Reina |
+| ~~M5.1~~ | 2 | La Gruta de los Hongos (hecho) | más pelea: emboscadas en penumbra, placas que sostiene un enemigo, muros falsos | Baba Reina |
 | M5.2 | 3 | Las Minas | cofre grande con las Bombas, rocas y paredes agrietadas, volver a los pisos 1 y 2 | Gusano de Roca |
 | M5.3 | 4 | El Osario | más pelea: arqueros y oleadas, caminos con luz (espejos), la Encapuchada | Dos Capitanes Esqueleto |
 | M5.4 | 5 | La Cámara del Juramento | todo combinado, llave grande del jefe | El Rey Esqueleto |
 
 Cada sub-hito: piso en `data/rooms/zona1/pisoN.json` con sus plantillas (`tools/mapas/`), enemigos nuevos, test del piso, capturas, decisiones en su doc, versión y publicación. Diseño sala por sala: `docs/diseno/mazmorra-zona1.md`; assets que faltan: `docs/diseno/assets-faltantes.md`; historia de cada piso: `docs/diseno/historia.md`.
 
-Al terminar el piso 2 hay que revisar el "Ahora:" del juego abierto: hoy dice "Llegá al piso N" con el piso que sigue, y los pisos 2 a 5 todavía son los viejos de una sala.
+Pendientes que dejó el M5.1 (`docs/decisiones-m5.md`): el "Ahora:" del piso 2 sigue diciendo "Llegar al piso 3" (decidir con la historia si el piso tiene su etapa); el esqueleto de la nota (easter egg); el farol y su pasillo oscuro; babitas con hoja propia (hoy, la baba escalada a 0,65); lo que cuelga de la pared detrás de los botones de arriba, en todos los pisos. Los pisos 3 a 5 todavía son los viejos de una sala.
 
 ## Dónde está cada cosa
 
-- Decisiones por hito: `docs/decisiones-*.md` (la última, `docs/decisiones-r2.md`).
+- Decisiones por hito: `docs/decisiones-*.md` (la última, `docs/decisiones-m5.md`).
 - Revisiones de jugador nuevo: `docs/revision/` (R1 y R2).
 - Capturas: `docs/capturas-r2/<sub-hito>/`, `docs/capturas-mazmorra/`, `docs/capturas-pulido/`.
 - Diseño: `docs/gdd-roguelite.md`, `docs/diseno/` (mundo, mazmorra, historia, biblia de arte, assets que faltan).

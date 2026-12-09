@@ -132,7 +132,12 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 |---|---|---|
 | Piso, paredes y topes de cueva | EN JUEGO | receta `mazmorra.json` (LR `Gritty Dirt`, `Subfloor`, `Jagged Stone Walls`) |
 | Columnas, barriles, cajas, huesos, antorchas | EN JUEGO | LR `Stone Pillar A`, `Barrel`, `Crate`, `Skeletons A`, `Lighting, Wall` |
-| Variantes por piso: hongos (2), rieles y vigas (3), nichos y velas (4), piedra tallada (5) | CÓDIGO / EXISTE | hongos de LR; rieles, vigas, nichos y tallas por CÓDIGO; velas de LR `Lighting, Table.png` (VERIFICAR) |
+| Variantes por piso: rieles y vigas (3), nichos y velas (4), piedra tallada (5) | CÓDIGO / EXISTE | rieles, vigas, nichos y tallas por CÓDIGO; velas de LR `Lighting, Table.png` (VERIFICAR) |
+| Piso 2: hongos del piso que brillan | EN JUEGO + CÓDIGO | LR `mushrooms.png` + resplandor aditivo (`"brillo"` en la receta; M5.1) |
+| Piso 2: hongos de repisa en la pared (luz, en vez de antorchas) | EN JUEGO (CÓDIGO) | `assets/propio/hongos_pared.png` (`tools/arte/gruta.js`; M5.1). Provisorio digno: tres cuadros que laten; mejora posible: más especies y gotas que caen |
+| Piso 2: estalagmitas (en vez de columnas) | EN JUEGO (CÓDIGO) | `assets/propio/estalagmitas.png`, tres variantes (`tools/arte/gruta.js`; M5.1) |
+| Piso 2: placa de baba, nido de babas, polvo del muro falso, onda de la caída | EN JUEGO (CÓDIGO) | `PressurePlate.slime_only`, `RoomPuzzle.SlimeNest`, `DungeonFloor._dust_hint`, `DungeonFx.shockwave` (M5.1) |
+| Piso 2: charcos de baba que reflejan la luz de los hongos | CÓDIGO | hoy son manchas claras de `suciedad:charco`; falta el reflejo animado (como el charco del eco) |
 | Rejas | EXISTE | LR `Misc/Prison A.png`, `Doors/32x48px Doors/Barred Prison Door A.png` |
 | Puerta de madera con candado | EN JUEGO + CÓDIGO | `assets/propio/puerta.png` + candado propio |
 | Puerta grande con emblema | EXISTE + CÓDIGO | LR `Doors/64x64px Arched Doors/Arched Double Doors A.png` + emblema y candado grande propios |
@@ -158,7 +163,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Altar de bendiciones | EN JUEGO (CÓDIGO) | `assets/propio/altar.png` + luz y motas por código (M4.5) |
 | Charco y hongos del eco | EN JUEGO (CÓDIGO) | `game/dungeon/eco_egg.gd` (M4.5) |
 | Piedra de la boca (partida) y dibujos de los Diez | CÓDIGO | |
-| Easter eggs: nota, leche, firma, caja de música | CÓDIGO | |
+| Easter eggs: nota, leche, firma, caja de música | CÓDIGO | la caja de música, EN JUEGO (eco, M4.5); falta el esqueleto de la nota con la botella de leche (piso 2): esqueleto sentado, nota y botella |
 
 ### Personaje (M4)
 
@@ -167,6 +172,8 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Animación de leer el pergamino (brazos en alto) | EN JUEGO | `spellcast` del generador: todas las capas del protagonista con opción OGA-BY 3.0 (sombra CC0); la espada no la tiene (M4.5) |
 | Escudo del Capitán | EN JUEGO (CÓDIGO) | `assets/propio/escudo_capitan.png` (M4.5) |
 | Coraza del Capitán (ícono) | EN JUEGO (CÓDIGO) | `assets/propio/icono_coraza_capitan.png` (M4.5) |
+| Hoja de la Reina (ícono) | EN JUEGO (CÓDIGO) | `assets/propio/icono_hoja_reina.png` (`tools/arte/gruta.js`; M5.1). El arma en la mano usa la espada del jugador con tinte verde (`"tinte"`) |
+| Farol (pasillos oscuros) | CÓDIGO | todavía no existe; el pasillo oscuro del piso 2 quedó para cuando esté (M5.1) |
 
 ### Enemigos y jefe
 
@@ -178,7 +185,9 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Escudo del esqueleto | VERIFICAR | escudos del GEN, filtrar por licencia (varios son CC-BY-SA) ❓ |
 | Esqueleto arquero (arco y flecha) | VERIFICAR | arcos del GEN ❓; la flecha, CÓDIGO |
 | Gusano de roca | CÓDIGO | como la baba: forma simple, sale del piso, grietas de aviso |
-| Élites (Capitán Esqueleto, Baba Reina, Gusano grande) | CÓDIGO | los mismos sprites + aura, recolor y tamaño; la Baba Reina, dibujada al doble (no escalada) |
+| Élites (Capitán Esqueleto, Gusano grande) | CÓDIGO | los mismos sprites + aura, recolor y tamaño |
+| Baba Reina | EN JUEGO (CÓDIGO) | `assets/propio/baba_reina.png` (`tools/arte/baba.js --reina`, dibujada al doble y con corona; M5.1). Aura, aviso y remate (gotas y corona, `GooBurst`) por código |
+| Babitas (las que suelta la Reina) | EN JUEGO | la hoja de la baba a 0,65 (escala no entera: provisorio). Mejora: una hoja propia de 20 px |
 | La Encapuchada | VERIFICAR | GEN: túnica con capucha CC0/OGA-BY ❓; si no hay, COMPRAR o ENCARGAR |
 | El Rey Esqueleto (corona, capa, escudo que se parte) | EN JUEGO + CÓDIGO | `SkeletonBoss` actual + corona y escudo propios |
 | Huesos que vuela, piedras del techo, sombras de aviso | CÓDIGO | `hueso.png` ya existe |

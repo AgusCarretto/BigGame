@@ -256,6 +256,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - **R2.5, últimos detalles (v0.12.5):** "!" de historia y secundario con forma y color propios (`QuestIcon`), vida y "Ahora:" al 80 % como mínimo (`Hud.VITAL_MIN`), el "+N" solo en la mazmorra y explicado la primera vez, y la etapa `fondo` después del Capitán. `tests/details_test.gd`; capturas con `tools/capturas_r2.gd -- 5`.
   - **R2.6, voz del prólogo (v0.12.6):** una narración por idioma (`assets/voz/prologo_{es,en}.wav`, PROVISORIA) y planos sincronizados por pausas: `data/prologo.json` (planos con capas y movimiento) y `data/prologo_tiempos.json`, que genera `powershell -File tools/audio/prologo_voz.ps1` desde `assets/audio/entrantes/` (con `.gdignore`). `tests/prologue_test.gd`; arranque con `tools/medir_prologo.gd`.
   - **Cierre de R2:** recorrido en `docs/revision/recorrido-r2/` y ojos nuevos en `docs/revision/ojos-nuevos-r2.md` (qué mejoró y qué queda antes del M5).
+- **M5.1, piso 2 La Gruta de los Hongos (v0.13.0):** decisiones en `docs/decisiones-m5.md`.
+  - `data/rooms/zona1/piso2.json` (lugar `zona1_piso2`), plantillas `g2_*` de `tools/mapas/plantillas_piso2.js` (comprueba que el puzzle de bloques pida 8 empujones) y receta `recetas/gruta.json` (`atlas_extra`: arte propio fuera del importador; `columna.piezas`: estalagmitas sorteadas; `"brillo"` en la decoración: hongos que brillan).
+  - Letras nuevas: `q` placa de baba (`PressurePlate.slime_only`, `Slime.stick`), `o` nido (`RoomPuzzle.SlimeNest`; su baba, letra interna `n`, no da oro), `I` Baba Reina (`QueenSlime`; babitas, letra `b`).
+  - Sala: `"penumbra"` (luz fija), `"apagon"` (los hongos se apagan en la pelea; `Room.set_light_level`), `"pista": {"polvo": lado}` (polvo del muro falso).
+  - Remate de la Reina: `Main._queen_finale`, `GooBurst`; `BossBar` acepta cualquier `Enemy`.
+  - Arte: `tools/arte/baba.js --reina`, `tools/arte/gruta.js`. Tests: `floor2_test`, `queen_test`. Capturas: `tools/capturas_piso2.gd`; FPS: `tools/medir_fps_piso2.gd`; pulido en `docs/capturas-pulido/mazmorra-piso2/`.
 
 ## Pendiente de decidir
 

@@ -1,5 +1,5 @@
 {
-	"_comentario": "M5.1, receta del piso 2, La Gruta de los Hongos (mazmorra-zona1.md §12): la piedra de las galerías, más húmeda y verde. La luz sale de hongos: hongos de repisa en la pared (arte propio, tools/arte/gruta.js; reemplazan a las antorchas, laten despacio) y hongos en el piso que brillan con un resplandor aditivo (\"brillo\"). Ambiente verdoso que nunca baja del 60% de brillo (dungeon_test). Sin barriles ni cajas: en la gruta no vive nadie.",
+	"_comentario": "M5.1, receta del piso 2, La Gruta de los Hongos (mazmorra-zona1.md sección 12): la piedra de las galerías, más húmeda y verde. La luz sale de hongos: hongos de repisa en la pared (arte propio, tools/arte/gruta.js; reemplazan a las antorchas, laten despacio) y hongos en el piso que brillan con un resplandor aditivo (\"brillo\"). Ambiente verdoso que nunca baja del 60% de brillo (dungeon_test). Sin barriles ni cajas: en la gruta no vive nadie.",
 	"semilla": 17,
 	"piso": {
 		"recorte": "piso",
