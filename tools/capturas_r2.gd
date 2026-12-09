@@ -2,7 +2,8 @@ extends SceneTree
 ## Capturas del hito R2 (rearmado antes del M5), en docs/capturas-r2/<sub-hito>/. Uso (abre ventana; no toca la
 ## partida guardada):
 ##   godot --path . --windowed --script res://tools/capturas_r2.gd -- <sub-hito> [prefijo]
-##   sub-hito: 0 (menú y opciones), 1 (primer día), 2 (pantalla y mapa), 3 (mazmorra), 4 (movimiento y recompensa)
+##   sub-hito: 0 (menú y opciones), 1 (primer día), 2 (pantalla y mapa), 3 (mazmorra), 4 (movimiento y recompensa),
+##   5 (últimos detalles: los "!", el HUD sobre lo claro, el "+N" y el "Ahora:" después del Capitán)
 ##   prefijo: "antes" o "despues" (por defecto "despues").
 
 var main: Main
@@ -33,6 +34,8 @@ func _initialize() -> void:
 			await _feel()
 		"3":
 			await _dungeon()
+		"5":
+			await _details()
 	quit()
 
 
@@ -246,6 +249,73 @@ func _feel() -> void:
 	await _shot("05_remate_cartel")
 	await _wait(3.0)
 	await _shot("06_remate_despues")
+
+
+func _details() -> void:
+	# 1. El "!" de la historia (Elías frente a la estatua, como en el recorrido 14 y 40).
+	Progress.hour = 12.0
+	Progress.story = {"etapa": "leyenda"}
+	main.go_to("aldea")
+	await _wait(1.5)
+	var front: Vector2 = main.story._statue_front()
+	_place(front + Vector2(40, 70))
+	await _wait(1.2)
+	await _shot("01_marca_historia")
+	# 2. El "!" secundario (juego abierto): un vecino con misión, y el diario.
+	Progress.story = {"etapa": "libre"}
+	main.go_to("aldea")
+	await _wait(1.5)
+	var v: Village = main.room as Village
+	for id: String in v.townsfolk.people:
+		var who: Node2D = v.townsfolk.people[id]
+		if who.get_node_or_null("QuestMark") != null:
+			_place(who.global_position + Vector2(-50, 30))
+			break
+	await _wait(1.2)
+	await _shot("02_marca_secundaria")
+	for id: String in ["gallinas", "tiza"]:
+		Quests.start(id)
+	main.inventory.open()
+	main.inventory.show_tab("diario")
+	await _wait(0.5)
+	await _shot("03_diario")
+	main.inventory.close()
+	# 3. El HUD sobre lo más claro de la aldea (la plaza al mediodía), con el jugador debajo.
+	Progress.story = {"etapa": "contale"}
+	main.go_to("aldea")
+	await _wait(1.2)
+	v = main.room as Village
+	var statue: Node2D = v.find_child("LookStatue", true, false)
+	_place(statue.global_position + Vector2(220, 120))
+	await _wait(0.4)
+	var xf: Transform2D = main.get_viewport().get_canvas_transform()
+	_place(xf.affine_inverse() * (main.hud.screen_rect().get_center() + Vector2(0, 40)))
+	await _wait(1.2)
+	await _shot("04_hud_sobre_lo_claro")
+	# 4. El "+N" explicado la primera vez.
+	Progress.story = {"etapa": "piso1"}
+	Progress.deepest = maxi(1, Progress.deepest)
+	main.go_to("zona1_piso1")
+	await _wait(1.0)
+	var df: DungeonFloor = main.room as DungeonFloor
+	await _room(df, "babas", Vector2(0, 30))
+	main._on_coin(3, main.player.global_position + Vector2(60, 30))
+	await _wait(1.4)
+	await _shot("05_oro_de_la_bajada")
+	# 5. El "Ahora:" después del Capitán.
+	await _room(df, "elite", Vector2(-60, 40))
+	var cap: CaptainSkeleton = null
+	for e: Node in main.get_tree().get_nodes_in_group(&"enemies"):
+		if e is CaptainSkeleton:
+			cap = e
+	if cap == null:
+		cap = main._spawn("W", main.player.global_position + Vector2(70, 0)) as CaptainSkeleton
+	cap.global_position = main.player.global_position + Vector2(70, 0)
+	await _wait(0.2)
+	cap.get_health().set_hp(1)
+	cap.apply_hit(50, cap.global_position * 2.0 - main.player.global_position, 0.0)
+	await _wait(float(Story.data()["capitan"]["espera"]) + 1.0)
+	await _shot("06_ahora_despues_del_capitan")
 
 
 func _room(df: DungeonFloor, id: String, off: Vector2) -> void:
