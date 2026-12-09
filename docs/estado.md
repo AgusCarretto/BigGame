@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-09, al cerrar el hito R2.5. Versión **0.12.5** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-09, al cerrar el hito R2.6. Versión **0.12.6** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -10,7 +10,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **Ciclo y progresión (v0.2–v0.3):** aldea, bajadas, oro, tienda, herrería (+1..+5), inventario, nivel de cuenta, creación de personaje.
 - **Región viva (v0.4–v0.7):** región de 128×96, casas por partes, nueve interiores, reloj y día y noche, rutinas de 12 NPCs, horarios, flora y fauna, secretos, pesca y misiones.
 - **Mazmorra (M1–M4.5, v0.8–v0.11.1):** motor de salas, nueve tipos de puerta, puzzles (placas, bloques, barriles, rejas, fuego, luz, pozos, palancas, oleadas), **piso 1 Las Galerías completo** con el Capitán Esqueleto, reglas de bajada (bolsa, muerte, revivir, pergamino, cofre de guardado), altar de bendiciones, eco.
-- **Rearmado R2 (v0.12.0–v0.12.5):** herramientas sin guardado y recorrido de jugador nuevo, menú del jugador, primer día guiado (Simón, murciélago, leyenda, brújula, regreso), claridad de HUD y mapa, identidad del piso 1, sonido y recompensa, y los últimos detalles (R2.5).
+- **Rearmado R2 (v0.12.0–v0.12.6):** herramientas sin guardado y recorrido de jugador nuevo, menú del jugador, primer día guiado (Simón, murciélago, leyenda, brújula, regreso), claridad de HUD y mapa, identidad del piso 1, sonido y recompensa, los últimos detalles (R2.5) y la voz del prólogo en español e inglés, sincronizada por pausas (R2.6).
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
 ## Decisiones vigentes más importantes
@@ -36,7 +36,11 @@ Resumidas; el detalle está en el doc de cada una.
 1. **Prueba de un tester desde partida nueva** (sin explicarle nada), con la versión publicada en itch. Anotar dónde se traba y qué no entiende.
 2. **Pruebas en el celular:** controles táctiles, legibilidad del HUD al sol, rendimiento (FPS) en la región y en el piso 1, el campo de nombre del navegador.
 3. **Decisión sobre los assets de IA:** elegir A, B, C o D en `docs/encargos/README.md` §5. Hasta entonces el export final queda bloqueado.
-4. Los "Pendiente de decidir" de `CLAUDE.md` (iconos de objetos, lanza, bomba y piezas chicas).
+4. **Voz del prólogo en OGG Vorbis:** hoy va en WAV (Godot la comprime en QOA) porque no hay codificador Vorbis en la PC e instalar ffmpeg quedó bloqueado por permisos. Con ffmpeg en el PATH, `powershell -File tools/audio/prologo_voz.ps1` la convierte sola. → `docs/decisiones-r2.md` (R2.6).
+5. **Subtítulos del prólogo:** faltan la transcripción de las dos narraciones.
+6. **`.claude/settings.json`** (sin seguimiento; solo activa el plugin de Playwright, nada secreto): decidir si se sube. No se toca hasta entonces.
+7. **El oro de la aldea** (decisión del usuario pendiente; no se toca hasta entonces). Desde R2.5 el oro levantado en la superficie va directo al guardado y no aparece como "+N". Pero al morir, `Progress.die()` saca el 30 % de **todo** el oro que llevás (guardado + bajada; solo el cofre de guardado está a salvo), como dice M4: si juntás 50 en la aldea, bajás y caés, perdés 15. El cambio de R2.5 solo movió dónde se cuenta, no cuánto se arriesga. El texto del "+N" ("Oro de esta bajada: si caés, perdés una parte.") puede dar a entender que solo se arriesga lo verde: una opción es "Verde: oro de esta bajada. Si caés, perdés el 30 % de tu oro."
+8. Los "Pendiente de decidir" de `CLAUDE.md` (iconos de objetos, lanza, bomba y piezas chicas).
 
 ## Próximo paso: M5, pisos 2 a 5
 

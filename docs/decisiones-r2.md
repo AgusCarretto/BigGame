@@ -295,3 +295,25 @@ Los cuatro pendientes del cierre de R2. Hito corto, sin rondas de pulido.
 11. `tests/details_test.gd`: sin "!" secundario antes de la primera vuelta y con él después, el de la historia pegado a la cabeza, vida y "Ahora:" al 80 % sobre un enemigo, oro de la aldea al guardado, la línea del "+N" una sola vez y el "Ahora:" que cambia al vencer al Capitán (y Simón esperando al subir).
 
 Capturas: [docs/capturas-r2/5/](capturas-r2/5/) (`tools/capturas_r2.gd -- 5`).
+
+## R2.6: voz del prólogo es/en, sincronizada por pausas (v0.12.6)
+
+1. **Origen:** `assets/audio/entrantes/PROLOGO_ESPAÑOL.mp3` (101,16 s) y `PROLOGO_ENGLISH.mp3` (90,69 s), PROVISORIAS. La carpeta lleva `.gdignore`: los MP3 originales no entran al export.
+2. **Herramienta:** `powershell -File tools/audio/prologo_voz.ps1` decodifica con Media Foundation de Windows (sin instalar nada) y corre `tools/audio/prologo_voz.js` (Node, sin dependencias):
+   - silencio = 30 dB debajo de la voz (percentil 90) y 12 dB arriba del piso de ruido, medido en ventanas de 10 ms;
+   - los silencios de más de 1 s se achican a 0,5 s sacando el medio (quedan 0,25 s de cada lado, con fundido de 20 ms entre silencio y silencio): la voz no se toca;
+   - mono, 24 kHz; el volumen se iguala entre idiomas (el inglés venía 17 dB más bajo; ganancia de +11 dB, con tope de −1 dBFS);
+   - frases: tramos de voz separados por pausas de al menos 0,3 s (25 en cada idioma);
+   - planos: las frases se reparten en tramos contiguos lo más parejos posible (programación dinámica); el corte va en la mitad de una pausa y el último plano termina con el audio.
+3. **Resultado:** español 96,63 s (6 silencios achicados, −4,53 s), planos de 20,6 / 19,8 / 21,0 / 18,9 / 16,3 s. Inglés 89,90 s (1 silencio, −0,79 s), planos de 16,8 / 19,9 / 17,5 / 16,8 / 18,8 s.
+4. **Formato: WAV mono, que Godot importa en QOA** (compresión por defecto del proyecto; unos 0,9 MB por idioma en el export). **Pendiente:** OGG Vorbis. No hay codificador en la PC: el ffmpeg de Playwright no trae Vorbis, e instalar ffmpeg quedó bloqueado por permisos. Con ffmpeg en el PATH (o en `FFMPEG`), `prologo_voz.ps1` ya pasa las dos voces a OGG Vorbis mono y la tabla apunta al `.ogg`. Los tiempos no cambian.
+5. **Estructura:** `data/prologo.json` tiene los planos, cada uno con sus capas (de atrás hacia adelante, con `profundidad` para el parallax) y su movimiento (`zoom` y `paneo`, de punta a punta del plano); `data/prologo_tiempos.json` (generado) tiene, por idioma, el audio, las frases y el tramo de cada plano. Para los 8 planos con capas: cambiar `planos` y volver a correr la herramienta.
+6. **Movimiento:** zoom de 1,06 a 1,18 y paneo de 8 a 14 px, alternando el sentido de plano a plano, siempre en marcha. Fundido cruzado de 0,6 s centrado en el corte; fundido a negro de 1 s que termina justo con la voz.
+7. **Reloj:** el prólogo sigue a la posición de la voz (se corrige si se desfasa más de 80 ms), así la imagen no se adelanta ni se atrasa.
+8. **Arranque:** el título pide la voz y las cinco imágenes en segundo plano (`Prologue.prefetch`). Medido en escritorio con `tools/medir_prologo.gd` (primer cuadro y voz, en frío): **antes 133 ms; después, con el prefetch, 25 ms**. Sin el prefetch: 132 ms (español) y 72 ms (inglés).
+9. **Idioma:** el de Opciones (`Settings.language`); si no se eligió, el del sistema; español salvo que sea inglés (`Prologue.voice_language`).
+10. **Volumen:** la voz va en el bus de efectos (volumen y silencio de Opciones), como antes.
+11. **Subtítulos:** se sacaron. La narración nueva no es el texto de `PROLOGUE_1..5` (dura cuatro veces más) y no hay transcripción. Las claves quedan; cuando llegue el texto, se agrega un subtítulo por frase en la tabla.
+12. **Piper:** se borraron las diez voces de `assets/voz/{es,en}/` y sus créditos. `tools/voz/generar.js` queda por si hace falta regenerar.
+
+Pruebas: `tests/prologue_test.gd` (cada idioma, su audio y su tabla; planos sin huecos, cortes en pausas, la última imagen termina con la voz y el prólogo termina con ella; "Saltar" y el bus). `start_flow_test` pasa a planos.

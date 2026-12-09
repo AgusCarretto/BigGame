@@ -24,7 +24,7 @@ Datos de este relevamiento: [docs/diseno/assets-faltantes.md](../diseno/assets-f
 | Efectos sintetizados | `step_*` (pasos, 4 pisos × 3), `swish` (2), `victory`, `portal_open`, `scroll_read`, `death` | `musica.js` | se reemplazan (marcados ♻ en [efectos.md](efectos.md)) |
 | Efectos de packs | golpe, daño, huesos, poción, moneda, portal, tienda, compra, escalera, yunque, nivel, hablar, puerta, piedrita, clic, palanca, empujar, hueco, derrumbe, explosión, cristal, encender | Kenney (CC0) y otros CC0 | sirven; algunos se mejoran |
 | Imágenes grandes | `assets/prologo/carga.jpg`, `prologo_01..05.jpg`, `titulo_dia.jpg`, `titulo_noche.jpg` | Gemini | **PROVISORIA** (bloquean el export final) |
-| Voces | `assets/voz/{es,en}/prologo_01..05.wav` | Piper TTS | **PROVISORIA** |
+| Voces | `assets/voz/prologo_{es,en}.wav` (narración del prólogo, R2.6) | entregada por el usuario, sin registrar cómo se hizo | **PROVISORIA** |
 | Retratos | el diálogo dibuja el muñeco del NPC ×3 (cabeza y hombros) | paper doll LPC | no hay imágenes; el de Don Elías no coincide (se ve la camisa azul y no la capa bordó) |
 | Íconos | poción, pergamino, materiales, bendiciones | dibujados por código o sin ícono | faltan (pendiente 1 de CLAUDE.md) |
 | Tiendas | ícono de app, capturas, banners | — | faltan |
