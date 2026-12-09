@@ -590,43 +590,11 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: ilustración provisoria; se reemplaza antes de una versión final
   - Archivos: 1
 
-- **provisoria_voz_en_1**: Piper / rhasspy
+- **provisoria_voz_prologo_en**: sin registrar (provisoria)
   - Fuente: voz en off provisoria del prólogo
   - Archivos: 1
 
-- **provisoria_voz_en_2**: Piper / rhasspy
-  - Fuente: voz en off provisoria del prólogo
-  - Archivos: 1
-
-- **provisoria_voz_en_3**: Piper / rhasspy
-  - Fuente: voz en off provisoria del prólogo
-  - Archivos: 1
-
-- **provisoria_voz_en_4**: Piper / rhasspy
-  - Fuente: voz en off provisoria del prólogo
-  - Archivos: 1
-
-- **provisoria_voz_en_5**: Piper / rhasspy
-  - Fuente: voz en off provisoria del prólogo
-  - Archivos: 1
-
-- **provisoria_voz_es_1**: Piper / rhasspy
-  - Fuente: voz en off provisoria del prólogo
-  - Archivos: 1
-
-- **provisoria_voz_es_2**: Piper / rhasspy
-  - Fuente: voz en off provisoria del prólogo
-  - Archivos: 1
-
-- **provisoria_voz_es_3**: Piper / rhasspy
-  - Fuente: voz en off provisoria del prólogo
-  - Archivos: 1
-
-- **provisoria_voz_es_4**: Piper / rhasspy
-  - Fuente: voz en off provisoria del prólogo
-  - Archivos: 1
-
-- **provisoria_voz_es_5**: Piper / rhasspy
+- **provisoria_voz_prologo_es**: sin registrar (provisoria)
   - Fuente: voz en off provisoria del prólogo
   - Archivos: 1
 

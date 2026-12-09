@@ -4692,73 +4692,17 @@
 			"descripcion": "ilustración provisoria; se reemplaza antes de una versión final"
 		},
 		{
-			"archivo": "assets/voz/en/prologo_01.wav",
-			"pieza": "provisoria_voz_en_1",
-			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
+			"archivo": "assets/voz/prologo_es.wav",
+			"pieza": "provisoria_voz_prologo_es",
+			"origen": "narración del prólogo en español entregada por el usuario (assets/audio/entrantes, sin registrar cómo se hizo), recortada por tools/audio/prologo_voz.ps1",
+			"autores": "sin registrar (provisoria)",
 			"descripcion": "voz en off provisoria del prólogo"
 		},
 		{
-			"archivo": "assets/voz/en/prologo_02.wav",
-			"pieza": "provisoria_voz_en_2",
-			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
-			"descripcion": "voz en off provisoria del prólogo"
-		},
-		{
-			"archivo": "assets/voz/en/prologo_03.wav",
-			"pieza": "provisoria_voz_en_3",
-			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
-			"descripcion": "voz en off provisoria del prólogo"
-		},
-		{
-			"archivo": "assets/voz/en/prologo_04.wav",
-			"pieza": "provisoria_voz_en_4",
-			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
-			"descripcion": "voz en off provisoria del prólogo"
-		},
-		{
-			"archivo": "assets/voz/en/prologo_05.wav",
-			"pieza": "provisoria_voz_en_5",
-			"origen": "voz TTS generada con Piper (MIT) con la voz en_US-ljspeech-high (dataset LJ Speech, dominio público) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
-			"descripcion": "voz en off provisoria del prólogo"
-		},
-		{
-			"archivo": "assets/voz/es/prologo_01.wav",
-			"pieza": "provisoria_voz_es_1",
-			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
-			"descripcion": "voz en off provisoria del prólogo"
-		},
-		{
-			"archivo": "assets/voz/es/prologo_02.wav",
-			"pieza": "provisoria_voz_es_2",
-			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
-			"descripcion": "voz en off provisoria del prólogo"
-		},
-		{
-			"archivo": "assets/voz/es/prologo_03.wav",
-			"pieza": "provisoria_voz_es_3",
-			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
-			"descripcion": "voz en off provisoria del prólogo"
-		},
-		{
-			"archivo": "assets/voz/es/prologo_04.wav",
-			"pieza": "provisoria_voz_es_4",
-			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
-			"descripcion": "voz en off provisoria del prólogo"
-		},
-		{
-			"archivo": "assets/voz/es/prologo_05.wav",
-			"pieza": "provisoria_voz_es_5",
-			"origen": "voz TTS generada con Piper (MIT) con la voz es_MX-ald-medium (dataset Ald, Unlicense) por tools/voz/generar.js",
-			"autores": "Piper / rhasspy",
+			"archivo": "assets/voz/prologo_en.wav",
+			"pieza": "provisoria_voz_prologo_en",
+			"origen": "narración del prólogo en inglés entregada por el usuario (assets/audio/entrantes, sin registrar cómo se hizo), recortada por tools/audio/prologo_voz.ps1",
+			"autores": "sin registrar (provisoria)",
 			"descripcion": "voz en off provisoria del prólogo"
 		}
 	]
