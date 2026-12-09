@@ -113,7 +113,7 @@ var story: StoryDirector
 
 func _ready() -> void:
 	Progress.new_game()
-	toast.avoid = hud.goal_rect
+	toast.avoid = hud.avoid_rect
 	hud.coin_landed.connect(_on_coin_landed)
 	var save: Node = get_node_or_null("/root/Save")
 	if save:
@@ -1092,6 +1092,7 @@ func _captain_finale(cap: CaptainSkeleton) -> void:
 	_sfx("crumble", 0.8)
 	_sfx("bones", 0.7)
 	VictoryBanner.show_on(hud, tr("CAPTAIN_DEFEATED"))
+	story.on_captain_defeated()
 	var audio: Node = get_node_or_null("/root/Audio")
 	var music: String = str(audio.call("current_music_id")) if audio else ""
 	if audio:
@@ -1158,8 +1159,12 @@ func _drop_material(id: String, pos: Vector2) -> void:
 
 ## Oro levantado: se suma enseguida, y en la pantalla la moneda vuela al contador (`Hud.fly_coin`); suena al llegar,
 ## cada vez un poco más agudo si llegan seguidas (R2.4). `from`: dónde estaba, en el mundo (si no, el jugador).
+## R2.5: en la superficie (el murciélago de la plaza) va directo al guardado: el "+N" es solo el oro de una bajada.
 func _on_coin(value: int, from: Vector2 = Vector2.INF) -> void:
-	Progress.run_gold += value
+	if Progress.floor_number == 0:
+		Progress.banked += value
+	else:
+		Progress.run_gold += value
 	var at: Vector2 = from if from != Vector2.INF else (player.global_position + Vector2(0, -16) if player else Vector2.ZERO)
 	hud.fly_coin(get_viewport().get_canvas_transform() * at, value)
 	_refresh_hud()

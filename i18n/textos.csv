@@ -519,6 +519,9 @@ NOW_DESCEND,Go down into the dungeon.,Bajá a la mazmorra.
 NOW_DESCEND_SHORT,Go into the dungeon,Bajar a la mazmorra
 NOW_FLOOR1,Explore the Galleries and reach the bottom of floor 1.,Recorré Las Galerías y llegá al fondo del piso 1.
 NOW_FLOOR1_SHORT,Reach the bottom of floor 1,Llegar al fondo del piso 1
+NOW_FLOOR1_DONE,Go back to the village and tell them: take the stairs in the rest room.,Volvé a la aldea a contarlo: subí por la escalera del descanso.
+NOW_FLOOR1_DONE_SHORT,Go back and tell them,Volver a la aldea a contarlo
+RUN_GOLD_HINT,"Gold from this trip: if you fall, you lose some of it.","Oro de esta bajada: si caés, perdés una parte."
 NOW_BACK,Simón was waiting for you: talk to him.,Simón te estaba esperando: hablá con él.
 NOW_BACK_SHORT,Talk to Simón,Hablar con Simón
 NOW_TELL_ELIAS,Tell Old Elías what you saw down there.,Contale a Don Elías lo que viste allá abajo.

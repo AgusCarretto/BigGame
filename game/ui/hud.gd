@@ -67,9 +67,18 @@ var _needle_t: float = 0.0
 ## R2.2: si algo importante del mundo (el jugador, un enemigo, algo que se usa, la estatua) queda debajo del HUD o
 ## de los botones de arriba, se vuelven casi transparentes para que se lea lo de abajo.
 const SEE_THROUGH: float = 0.3
+## R2.5: la vida y "Ahora:" van en su propio lienzo (_vital) y nunca bajan de esta opacidad.
+const VITAL_MIN: float = 0.8
 ## Cartel de llegada: abajo al centro, lejos del HUD, del aviso y de los carteles del mundo de arriba.
 const BANNER_BOTTOM: float = 52.0
 var _see_through: float = 1.0
+var _vital: Control
+## R2.5: el "+N" de la bajada se explica la primera vez que aparece (Progress.seen).
+var _run_hint: float = 0.0
+var _run_hint_ms: int = 0
+## Dónde empieza la bolsita del "+N" (para el piquito de la explicación).
+var _run_tag_x: float = 0.0
+const POUCH_W: float = 10.0
 const GOAL_TEXT: Color = Color(0.93, 0.89, 0.8)
 const COMPASS_R: float = 6.0
 
@@ -82,6 +91,12 @@ func _ready() -> void:
 	_draw.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_draw.draw.connect(_on_draw)
 	add_child(_draw)
+	_vital = Control.new()
+	_vital.name = "Vital"
+	_vital.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_vital.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_vital.draw.connect(_on_draw_vital)
+	add_child(_vital)
 	_banner = Control.new()
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_banner.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -105,6 +120,67 @@ func set_gold(banked: int, run: int) -> void:
 		_gold_pop = 1.0
 	_banked = banked
 	_run = run
+
+
+## R2.5: la primera vez que se ve el "+N" (cuando llega la moneda), una línea corta debajo lo explica. Una vez por
+## partida (Progress.story["visto_oro_bajada"]).
+const RUN_HINT_TIME: float = 6.0
+const RUN_HINT_KEY: String = "visto_oro_bajada"
+
+
+func run_hint_visible() -> bool:
+	return _run_hint > 0.0
+
+
+## En reloj real: la cámara lenta o la pausa del golpe no la estiran.
+func _tick_run_hint() -> void:
+	var now: int = Time.get_ticks_msec()
+	var real: float = clampf(float(now - _run_hint_ms) / 1000.0, 0.0, 0.25)
+	_run_hint_ms = now
+	_run_hint = maxf(0.0, _run_hint - real)
+	if _run > 0 and roundi(_run_shown) > 0 and not bool(Progress.story.get(RUN_HINT_KEY, false)):
+		Progress.story[RUN_HINT_KEY] = true
+		_run_hint = RUN_HINT_TIME
+
+
+## Lo que el aviso de arriba (Toast) tiene que esquivar: "Ahora:" y, mientras se ve, la línea del "+N".
+func avoid_rect() -> Rect2:
+	var r: Rect2 = goal_rect()
+	if run_hint_visible():
+		r = r.merge(run_hint_rect()) if r.has_area() else run_hint_rect()
+	return r
+
+
+## Dónde está la línea que explica el "+N" (debajo de "Ahora:" o del bloque).
+func run_hint_rect() -> Rect2:
+	var below: Rect2 = goal_rect() if _goal != "" else screen_rect()
+	return Rect2(Vector2(ORIGIN.x, below.end.y + 6), Vector2(_w(tr("RUN_GOLD_HINT")) + PAD.x * 2, LINE + 4))
+
+
+func _draw_run_hint() -> void:
+	if _run_hint <= 0.0:
+		return
+	var a: float = clampf(_run_hint / 0.5, 0.0, 1.0) * clampf((RUN_HINT_TIME - _run_hint) / 0.25, 0.0, 1.0)
+	var r: Rect2 = run_hint_rect()
+	var c: Control = _banner
+	c.draw_rect(r, Color(PANEL, 0.85 * a))
+	# Piquito hacia el "+N".
+	var tx: float = roundf(_run_tag_x + (POUCH_W + _w("+%d" % _run)) / 2.0)
+	c.draw_colored_polygon(PackedVector2Array([Vector2(tx - 4, r.position.y), Vector2(tx + 4, r.position.y), Vector2(tx, r.position.y - 5)]), Color(PANEL, 0.85 * a))
+	_text_a(r.position + Vector2(PAD.x, 15), tr("RUN_GOLD_HINT"), RUN_GOLD, a, c)
+
+
+## Bolsita verde al lado del "+N": el oro que llevás encima en esta bajada.
+func _draw_pouch(at: Vector2) -> void:
+	var o := Color(0.08, 0.12, 0.06)
+	var g := RUN_GOLD.darkened(0.25)
+	_draw.draw_rect(Rect2(at + Vector2(1, 2), Vector2(6, 6)), o)
+	_draw.draw_rect(Rect2(at + Vector2(0, 4), Vector2(8, 4)), o)
+	_draw.draw_rect(Rect2(at + Vector2(2, 0), Vector2(4, 3)), o)
+	_draw.draw_rect(Rect2(at + Vector2(1, 4), Vector2(6, 3)), g)
+	_draw.draw_rect(Rect2(at + Vector2(2, 3), Vector2(4, 1)), g)
+	_draw.draw_rect(Rect2(at + Vector2(3, 1), Vector2(2, 1)), RUN_GOLD)
+	_draw.draw_rect(Rect2(at + Vector2(2, 4), Vector2(1, 1)), RUN_GOLD)
 
 
 ## Las llaves del piso actual al lado del oro; keys < 0 las esconde (fuera de la mazmorra).
@@ -258,7 +334,7 @@ func goal_rect() -> Rect2:
 	if _goal == "":
 		return Rect2()
 	var top: Rect2 = screen_rect()
-	var x0: float = (COMPASS_R * 2.0 + 6.0) if _compass_on else 0.0
+	var x0: float = COMPASS_R * 2.0 + 6.0
 	return Rect2(Vector2(ORIGIN.x, top.end.y + 2), Vector2(PAD.x * 2 + x0 + _w(_goal), LINE + 4))
 
 
@@ -271,14 +347,14 @@ func place_banner_visible() -> bool:
 func screen_rect() -> Rect2:
 	var w: float = BAR_SIZE.x + 8 + _w("%d/%d" % [_max, _max])
 	w = maxf(w, BAR_SIZE.x + 8 + _w(tr("LEVEL_SHORT") % _level) + _blessings_width())
-	w = maxf(w, 14 + _w(str(_banked)) + (6 + _w("+%d" % _run) if _run > 0 else 0.0) + (12 + _w(_clock) if _clock != "" else 0.0) + _keys_width())
+	w = maxf(w, 14 + _w(str(_banked)) + (POUCH_W + 6 + _w("+%d" % _run) if _run > 0 else 0.0) + (12 + _w(_clock) if _clock != "" else 0.0) + _keys_width())
 	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2))
 
 
 ## Si un rectángulo de pantalla queda debajo de la interfaz fija (el bloque del HUD, el cartel de llegada mientras
 ## se ve, los botones de arriba). Los textos del mundo (carteles, frases) se desvanecen ahí para no encimarse.
 func covers(r: Rect2) -> bool:
-	if r.intersects(screen_rect()) or (_goal != "" and r.intersects(goal_rect())) or (place_banner_visible() and r.intersects(banner_rect())):
+	if r.intersects(screen_rect()) or (_goal != "" and r.intersects(goal_rect())) or (place_banner_visible() and r.intersects(banner_rect())) or (run_hint_visible() and r.intersects(run_hint_rect())):
 		return true
 	for b: Control in get_tree().get_nodes_in_group(&"top_buttons"):
 		if b.is_visible_in_tree() and r.intersects(b.get_global_rect()):
@@ -320,6 +396,7 @@ func _process(delta: float) -> void:
 	_trail = target if _trail < target else move_toward(_trail, target, TRAIL_SPEED * delta)
 	_gold_pop = move_toward(_gold_pop, 0.0, delta * 4.0)
 	_tick_coins(delta)
+	_tick_run_hint()
 	_level_pop = move_toward(_level_pop, 0.0, delta * 1.5)
 	_xp_shown = move_toward(_xp_shown, _xp_frac, delta * 1.5)
 	_place_t = maxf(0.0, _place_t - delta)
@@ -329,6 +406,7 @@ func _process(delta: float) -> void:
 	_needle = lerp_angle(_needle, _compass_angle + sin(_needle_t * 2.3) * 0.05, minf(1.0, delta * 6.0))
 	_fade_over_world(delta)
 	_draw.queue_redraw()
+	_vital.queue_redraw()
 	_banner.queue_redraw()
 
 
@@ -353,6 +431,11 @@ func see_through() -> float:
 	return _see_through
 
 
+## Opacidad de la vida y de "Ahora:" (nunca menos de VITAL_MIN).
+func vital_alpha() -> float:
+	return _vital.modulate.a
+
+
 func _fade_over_world(delta: float) -> void:
 	var block: Rect2 = screen_rect()
 	if _goal != "":
@@ -361,6 +444,7 @@ func _fade_over_world(delta: float) -> void:
 	var under: bool = rects.any(func(r: Rect2) -> bool: return r.intersects(block))
 	_see_through = move_toward(_see_through, SEE_THROUGH if under else 1.0, delta * 5.0)
 	_draw.modulate.a = _see_through
+	_vital.modulate.a = maxf(VITAL_MIN, _see_through)
 	for b: Control in get_tree().get_nodes_in_group(&"top_buttons"):
 		if not b.is_visible_in_tree():
 			continue
@@ -374,9 +458,10 @@ func _w(s: String) -> float:
 	return _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
 
 
-func _text(pos: Vector2, s: String, color: Color) -> void:
-	_draw.draw_string_outline(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, UiText.OUTLINE)
-	_draw.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, color)
+func _text(pos: Vector2, s: String, color: Color, on: Control = null) -> void:
+	var c: Control = on if on else _draw
+	c.draw_string_outline(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, UiText.OUTLINE)
+	c.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, color)
 
 
 func _banner_text() -> String:
@@ -386,14 +471,6 @@ func _banner_text() -> String:
 func _on_draw() -> void:
 	_draw.draw_rect(screen_rect(), PANEL)
 	var p: Vector2 = ORIGIN + PAD
-	# Vida: barra y número a la derecha.
-	var r := Rect2(p + Vector2(0, 3), BAR_SIZE)
-	_draw.draw_rect(r.grow(1), FRAME)
-	_draw.draw_rect(r, BACK)
-	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _trail, r.size.y)), TRAIL)
-	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, r.size.y)), FILL)
-	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, 2)), Color(1, 1, 1, 0.25))
-	_text(p + Vector2(BAR_SIZE.x + 8, 12), "%d/%d" % [_hp, _max], Color.WHITE)
 	# Nivel: barra fina de experiencia y "Nv 4" (destella al subir).
 	var y2: float = p.y + LINE
 	var xr := Rect2(Vector2(p.x, y2 + 6), Vector2(BAR_SIZE.x, 3))
@@ -412,8 +489,11 @@ func _on_draw() -> void:
 	_text(Vector2(p.x + 14, gy), gold_text, GOLD)
 	var gx: float = p.x + 14 + _w(gold_text)
 	if _run > 0:
-		_text(Vector2(p.x + 20 + _w(gold_text), gy), "+%d" % roundi(_run_shown), RUN_GOLD)
-		gx = p.x + 20 + _w(gold_text) + _w("+%d" % _run)
+		# R2.5: bolsita verde + "+N" (lo que llevás encima en esta bajada).
+		_run_tag_x = p.x + 20 + _w(gold_text)
+		_draw_pouch(Vector2(_run_tag_x, gy - 9))
+		_text(Vector2(_run_tag_x + POUCH_W, gy), "+%d" % roundi(_run_shown), RUN_GOLD)
+		gx = _run_tag_x + POUCH_W + _w("+%d" % _run)
 	if _keys >= 0:
 		gx += 12
 		_draw.draw_texture(DungeonBits.key_texture(false), Vector2(gx, gy - 11 + _gold_pop * 2.0))
@@ -426,12 +506,26 @@ func _on_draw() -> void:
 			gx += 18
 	if _clock != "":
 		_text(Vector2(maxf(gx + 12, p.x + BAR_SIZE.x + 8), gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
+
+
+## La vida (barra y número) y "Ahora:", en su lienzo: nunca bajan de VITAL_MIN (R2.5).
+func _on_draw_vital() -> void:
+	var v: Control = _vital
+	var p: Vector2 = ORIGIN + PAD
+	var r := Rect2(p + Vector2(0, 3), BAR_SIZE)
+	v.draw_rect(r.grow(1), FRAME)
+	v.draw_rect(r, BACK)
+	v.draw_rect(Rect2(r.position, Vector2(r.size.x * _trail, r.size.y)), TRAIL)
+	v.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, r.size.y)), FILL)
+	v.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, 2)), Color(1, 1, 1, 0.25))
+	_text(p + Vector2(BAR_SIZE.x + 8, 12), "%d/%d" % [_hp, _max], Color.WHITE, v)
 	_draw_goal()
 
 
 ## Cartel de llegada: nombre y lugar, abajo al centro, y se va solo.
 func _on_draw_banner() -> void:
 	_draw_coins()
+	_draw_run_hint()
 	if _place_t > 0.0 and _place != "":
 		var a: float = clampf(_place_t / PLACE_FADE, 0.0, 1.0)
 		var br: Rect2 = banner_rect()
@@ -449,20 +543,26 @@ func _draw_goal() -> void:
 	if _goal == "":
 		return
 	var gr: Rect2 = goal_rect()
-	_draw.draw_rect(gr, Color(PANEL, PANEL.a * 0.8))
+	var v: Control = _vital
+	v.draw_rect(gr, Color(PANEL, PANEL.a * 0.8))
 	var x: float = gr.position.x + PAD.x
+	var cy: float = gr.position.y + gr.size.y / 2.0
 	if _compass_on:
-		var c := Vector2(x + COMPASS_R, gr.position.y + gr.size.y / 2.0)
-		_draw.draw_circle(c, COMPASS_R + 1.0, Color(0.16, 0.1, 0.06))
-		_draw.draw_circle(c, COMPASS_R, Color(0.72, 0.55, 0.3))
-		_draw.draw_circle(c, COMPASS_R - 1.5, Color(0.95, 0.9, 0.78))
+		# La brújula con el aro dorado de la historia (QuestIcon): señala lo mismo que el "!" dorado.
+		var c := Vector2(x + COMPASS_R, cy)
+		v.draw_circle(c, COMPASS_R + 1.0, Color(0.16, 0.1, 0.06))
+		v.draw_circle(c, COMPASS_R, QuestIcon.STORY)
+		v.draw_circle(c, COMPASS_R - 1.5, Color(0.95, 0.9, 0.78))
 		var tip: Vector2 = Vector2.from_angle(_needle) * (COMPASS_R - 1.5)
 		var side: Vector2 = tip.orthogonal().normalized() * 1.6
-		_draw.draw_colored_polygon(PackedVector2Array([c + tip, c + side, c - side]), Color(0.85, 0.2, 0.18))
-		_draw.draw_colored_polygon(PackedVector2Array([c - tip * 0.7, c + side, c - side]), Color(0.3, 0.32, 0.4))
-		_draw.draw_circle(c, 1.0, Color(0.2, 0.14, 0.08))
-		x += COMPASS_R * 2.0 + 6.0
-	_text(Vector2(x, gr.position.y + 15), _goal, GOAL_TEXT.lerp(GOLD, _goal_pop))
+		v.draw_colored_polygon(PackedVector2Array([c + tip, c + side, c - side]), Color(0.85, 0.2, 0.18))
+		v.draw_colored_polygon(PackedVector2Array([c - tip * 0.7, c + side, c - side]), Color(0.3, 0.32, 0.4))
+		v.draw_circle(c, 1.0, Color(0.2, 0.14, 0.08))
+	else:
+		# Sin brújula, el "!" dorado de la historia (el mismo que lleva quien te espera).
+		QuestIcon.paint(v, Vector2(x + COMPASS_R, roundf(cy)), true)
+	x += COMPASS_R * 2.0 + 6.0
+	_text(Vector2(x, gr.position.y + 15), _goal, GOAL_TEXT.lerp(GOLD, _goal_pop), v)
 
 
 func _text_a(pos: Vector2, s: String, color: Color, a: float, on: Control = null) -> void:

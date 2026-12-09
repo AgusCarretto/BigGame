@@ -43,6 +43,8 @@ func _initialize() -> void:
 	_check(whiffs[0] >= 1, "un corte al aire silba")
 
 	_section("Monedas")
+	main.go_to("zona1_piso1")
+	await _real(0.6)
 	var gold_before: int = Progress.run_gold
 	main._on_coin(5, main.player.global_position + Vector2(40, 0))
 	_check_eq(Progress.run_gold, gold_before + 5, "el oro se suma enseguida")
