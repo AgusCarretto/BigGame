@@ -44,6 +44,11 @@
 			"objetivo": ""
 		},
 		{
+			"id": "fondo",
+			"ahora": "NOW_FLOOR1_DONE",
+			"objetivo": ""
+		},
+		{
 			"id": "volviste",
 			"ahora": "NOW_BACK",
 			"objetivo": "npc:simon",
@@ -63,6 +68,10 @@
 	],
 	"_libre": "En 'libre' el 'Ahora:' sale del piso más hondo: NOW_DEEPER con el piso que sigue, o NOW_BOSS al llegar al del jefe.",
 	"piso_jefe": 5,
+	"capitan": {
+		"_doc": "R2.5: vencido el Capitán en la primera bajada, la etapa pasa a 'fondo' (volvé a contarlo) 'espera' s reales después, cuando ya se fue el cartel de victoria.",
+		"espera": 3.2
+	},
 	"simon": {
 		"_doc": "Simón acompaña (etapa plaza) y guía (a_la_boca). Distancias en px; velocidad en veces la de caminar de un aldeano (32 px/s).",
 		"distancia": 36,

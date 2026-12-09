@@ -60,7 +60,7 @@ func on_place_built() -> void:
 	if not is_instance_valid(v) or v != main.room or not v.people_ready():
 		return
 	# Al salir de la mazmorra la primera vez, Simón está esperando.
-	if Story.stage() == "piso1" and Progress.deepest > 0:
+	if Story.stage() in ["piso1", "fondo"] and Progress.deepest > 0:
 		_advance("volviste")
 	var p: Vector2 = main.player.global_position
 	match Story.stage():
@@ -104,6 +104,18 @@ func _return_reaction(v: Village) -> void:
 			return
 
 
+## R2.5: vencido el Capitán en la primera bajada, el "Ahora:" pasa a "volvé a contarlo" (etapa fondo), cuando el cartel
+## de victoria ya se fue.
+func on_captain_defeated() -> void:
+	if Story.stage() != "piso1":
+		return
+	var wait: float = float(_cfg.get("capitan", {}).get("espera", 3.2))
+	await get_tree().create_timer(wait, true, false, true).timeout
+	if is_instance_valid(main) and Story.stage() == "piso1":
+		_advance("fondo")
+		main.save()
+
+
 ## Hablar con un NPC: si la historia tiene algo con él, lo cuenta acá y devuelve true.
 func talk(id: String) -> bool:
 	match [id, Story.stage()]:
@@ -127,7 +139,7 @@ func elder_hello() -> String:
 	var s: String = Story.stage()
 	if s in ["despertar", "plaza", "murcielago"]:
 		return Story.tr_key("HELLO_ELDER_EARLY")
-	if s in ["a_la_boca", "brujula", "bajar", "piso1", "volviste"]:
+	if s in ["a_la_boca", "brujula", "bajar", "piso1", "fondo", "volviste"]:
 		return Story.tr_key("HELLO_ELDER_BUSY")
 	return ""
 
