@@ -37,12 +37,19 @@ var _textures: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _torches: Array[Dictionary] = [] # {sprite, frames, t}
 var _solid_decor: Array[StaticBody2D] = []
+## M5.1: resplandores de la decoración que brilla (hongos de la gruta): {sprite, base, t}.
+var _glows: Array[Dictionary] = []
+## M5.1: cuánta luz queda (1 todo prendido, 0 apagón). Lo baja DungeonFloor en la sala del apagón.
+var light_level: float = 1.0
+var _dark: ColorRect
 
 
 func _ready() -> void:
 	y_sort_enabled = true
 	_atlas = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
 	recipe = recipe_data.duplicate(true) if not recipe_data.is_empty() else JSON.parse_string(FileAccess.get_file_as_string(recipe_path))
+	# M5.1: arte propio que no sale del importador (hongos de pared de la gruta), con la misma forma que tiles.json.
+	_atlas.merge(recipe.get("atlas_extra", {}), true)
 	if variant.has("sin"):
 		var drop: Array = variant["sin"]
 		recipe["decoracion"] = (recipe["decoracion"] as Array).filter(func(r: Dictionary) -> bool: return not drop.has(r["pieza"]))
@@ -129,9 +136,29 @@ func _process(delta: float) -> void:
 		var cfg: Dictionary = recipe["antorcha"]["luz"]
 		var k: float = 1.0 + noise.get_noise_1d(t["t"] * 9.0) * float(cfg["titileo"]) * 2.0
 		if t.has("glow"):
-			(t["glow"] as Sprite2D).modulate.a = float(t["base"]) * k
+			(t["glow"] as Sprite2D).modulate.a = float(t["base"]) * k * light_level
 		else:
-			(t["light"] as PointLight2D).energy = float(cfg["energia"]) * k
+			(t["light"] as PointLight2D).energy = float(cfg["energia"]) * k * light_level
+	# Los hongos laten despacio, cada uno a su ritmo.
+	for g: Dictionary in _glows:
+		g["t"] += delta
+		(g["sprite"] as Sprite2D).modulate.a = float(g["base"]) * (0.85 + 0.15 * sin(float(g["t"]) * 1.7)) * light_level
+	if _dark:
+		_dark.color.a = (1.0 - light_level) * float(recipe.get("apagon_sombra", 0.55))
+
+
+## M5.1, sala del apagón: oscurece el piso y las paredes (los personajes y los avisos quedan claros, arriba de la
+## sombra) y baja las luces. 1 todo prendido, 0 apagado.
+func set_light_level(k: float) -> void:
+	light_level = clampf(k, 0.0, 1.0)
+	if _dark == null and light_level < 1.0:
+		_dark = ColorRect.new()
+		_dark.name = "Blackout"
+		_dark.color = Color(0, 0, 0, 0)
+		_dark.size = Vector2(_size * _tile)
+		_dark.z_index = -14
+		_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_dark)
 
 
 # --- Plano ---
@@ -627,7 +654,12 @@ func lean_torch(dir: int) -> Sprite2D:
 	return s
 
 
+static var _light_tex: GradientTexture2D
+
+
 func _light_texture() -> GradientTexture2D:
+	if _light_tex:
+		return _light_tex
 	var grad := Gradient.new()
 	grad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
 	grad.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0)])
@@ -638,6 +670,7 @@ func _light_texture() -> GradientTexture2D:
 	tex.fill_to = Vector2(1.0, 0.5)
 	tex.width = 256
 	tex.height = 256
+	_light_tex = tex
 	return tex
 
 
@@ -691,6 +724,27 @@ func _build_decor() -> void:
 						s.flip_h = _rng.randf() < 0.5
 						s.modulate = Color(rule.get("color", "#ffffff"), float(rule.get("alfa", 1.0)))
 						floor_layer.add_child(s)
+						if rule.has("brillo"):
+							_add_glow(s.position + Vector2(0, -6), rule["brillo"])
+
+
+## M5.1: resplandor aditivo de algo que brilla en el piso (hongos): {color, energia, escala}. Sin PointLight2D (cada luz
+## 2D vuelve a pintar la sala entera; ver _build_side_torches).
+func _add_glow(at: Vector2, cfg: Dictionary) -> void:
+	var glow := Sprite2D.new()
+	glow.name = "Glow"
+	glow.texture = _light_texture()
+	glow.scale = Vector2.ONE * float(cfg.get("escala", 0.5))
+	glow.position = at
+	glow.z_index = -13
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	glow.material = mat
+	var base: float = float(cfg.get("energia", 0.3))
+	glow.modulate = Color(Color(cfg.get("color", "#d8f070")), base)
+	add_child(glow)
+	_glows.append({"sprite": glow, "base": base, "t": _rng.randf() * 10.0})
 
 
 ## Si cerca de esas celdas (a dos de distancia) ya hay una pieza igual.

@@ -22,7 +22,7 @@ const ENEMY_SCENES: Dictionary = {
 	"B": preload("res://game/enemies/slime.tscn"),
 	"D": preload("res://game/enemies/dummy.tscn"),
 }
-const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan"}
+const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita"}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
@@ -601,9 +601,11 @@ func _build() -> void:
 			for en: Variant in df.enemies_in(id):
 				if en is CaptainSkeleton and not is_instance_valid(boss_bar):
 					_boss_setup(en)
+				if en is QueenSlime and not is_instance_valid(boss_bar):
+					_elite_bar(en)
 			# La barra del élite se ve solo en su sala (pulido M4.5: quedaba arriba en todo el piso).
 			if is_instance_valid(boss_bar):
-				boss_bar.visible = df.enemies_in(id).any(func(en: Variant) -> bool: return en is SkeletonBoss))
+				boss_bar.visible = df.enemies_in(id).any(func(en: Variant) -> bool: return en is SkeletonBoss or en is QueenSlime))
 		df.spawn_requested.connect(func(letter: String, pos: Vector2) -> void: _spawn(letter, pos))
 		df.exploded.connect(_on_explosion)
 		df.music_requested.connect(_music)
@@ -792,6 +794,14 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			e = SkeletonBoss.new()
 		"W":
 			e = CaptainSkeleton.new()
+		"I":
+			e = QueenSlime.new()
+		"b", "n":
+			# b: babita de la Reina (más chica); n: baba del nido (sin botín: no es una letra de ENEMY_IDS).
+			e = ENEMY_SCENES["B"].instantiate()
+			if letter == "b":
+				e.enemy_id = "babita"
+				e.add_to_group(&"babitas")
 		_:
 			e = ENEMY_SCENES[letter].instantiate()
 	room.add_child(e)
@@ -802,6 +812,8 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 	# El élite muestra su barra recién al entrar a su sala (room_entered).
 	if e is SkeletonBoss and not e is CaptainSkeleton:
 		_boss_setup(e)
+	if e is QueenSlime:
+		_queen_setup(e)
 	if e is CaptainSkeleton:
 		var cap: CaptainSkeleton = e
 		cap.defeated.connect(_captain_finale.bind(cap))
@@ -841,32 +853,64 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 
 ## Barra de vida arriba y el golpe al piso sacude la cámara y levanta polvo.
 func _boss_setup(b: SkeletonBoss) -> void:
+	_elite_bar(b)
+	b.slammed.connect(_slam_dust)
+
+
+## La barra de vida arriba (jefe o élite).
+func _elite_bar(b: Enemy) -> void:
 	var bar := BossBar.new()
 	bar.name = "BossBar"
 	add_child(bar)
 	bar.bind(b)
 	boss_bar = bar
-	b.slammed.connect(func(at: Vector2, radius: float) -> void:
-		camera.shake(5.0, 0.4)
-		_sfx("hit", 0.55)
-		var dust := CPUParticles2D.new()
-		dust.position = at
-		dust.one_shot = true
-		dust.explosiveness = 0.9
-		dust.amount = 26
-		dust.lifetime = 0.6
-		dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE
-		dust.emission_sphere_radius = radius * 0.7
-		dust.scale_amount_min = 2.0
-		dust.scale_amount_max = 4.0
-		dust.gravity = Vector2(0, -20)
-		dust.initial_velocity_min = 10.0
-		dust.initial_velocity_max = 30.0
-		dust.spread = 180.0
-		dust.color = Color(0.7, 0.65, 0.6, 0.6)
-		dust.emitting = true
-		room.add_child(dust)
-		get_tree().create_timer(1.0).timeout.connect(dust.queue_free))
+
+
+## M5.1, la Baba Reina: la caída del salto grande sacude y levanta polvo; las babitas salen despedidas en arco.
+func _queen_setup(q: QueenSlime) -> void:
+	q.defeated.connect(_queen_finale.bind(q))
+	q.slammed.connect(func(at: Vector2, radius: float) -> void:
+		if radius > 0.0:
+			_slam_dust(at, radius)
+			DungeonFx.shockwave(room, at, radius)
+		else:
+			camera.shake(1.5, 0.15)
+			_sfx("step_tierra", 0.6))
+	q.split.connect(func(from: Vector2, to: Vector2) -> void:
+		_sfx("pebble", 0.7)
+		var b: Enemy = _spawn("b", from)
+		if b == null:
+			return
+		var t := b.create_tween()
+		t.tween_property(b, "global_position", to, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		var vis: Node2D = b.get_node_or_null("Visual")
+		if vis:
+			var up := vis.create_tween()
+			up.tween_property(vis, "position:y", -14.0, 0.15).set_ease(Tween.EASE_OUT)
+			up.tween_property(vis, "position:y", 0.0, 0.15).set_ease(Tween.EASE_IN))
+
+
+func _slam_dust(at: Vector2, radius: float) -> void:
+	camera.shake(5.0, 0.4)
+	_sfx("hit", 0.55)
+	var dust := CPUParticles2D.new()
+	dust.position = at
+	dust.one_shot = true
+	dust.explosiveness = 0.9
+	dust.amount = 26
+	dust.lifetime = 0.6
+	dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE
+	dust.emission_sphere_radius = radius * 0.7
+	dust.scale_amount_min = 2.0
+	dust.scale_amount_max = 4.0
+	dust.gravity = Vector2(0, -20)
+	dust.initial_velocity_min = 10.0
+	dust.initial_velocity_max = 30.0
+	dust.spread = 180.0
+	dust.color = Color(0.7, 0.65, 0.6, 0.6)
+	dust.emitting = true
+	room.add_child(dust)
+	get_tree().create_timer(1.0).timeout.connect(dust.queue_free)
 
 
 ## El cofre del jefe: la primera vez trae la espada ósea; después, oro.
@@ -1107,6 +1151,40 @@ func _captain_finale(cap: CaptainSkeleton) -> void:
 		audio.call("play_music", music, 1.2)
 
 
+## M5.1, remate de la Baba Reina (como el del Capitán): pausa, destello, sacudida, revienta en gotas que caen y quedan
+## como charcos, la corona sale volando y rueda, y el cartel grande. Valores en combat.json → feel.remate.
+func _queen_finale(q: QueenSlime) -> void:
+	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
+	var at: Vector2 = q.global_position
+	fx.hitstop(float(cfg["pausa"]))
+	camera.shake(float(cfg["sacudida"]), 0.5)
+	_screen_flash(float(cfg["destello"]))
+	q.visible = false
+	var goo := GooBurst.new()
+	room.add_child(goo)
+	goo.global_position = at
+	goo.burst(int(cfg["huesos"]) + 6)
+	_sfx("pebble", 0.5)
+	_sfx("crumble", 0.7)
+	VictoryBanner.show_on(hud, tr("QUEEN_DEFEATED"))
+	# Las babitas que quedan se derriten con su reina.
+	for b: Node in get_tree().get_nodes_in_group(&"babitas"):
+		if b is Enemy and not (b as Enemy).is_dead():
+			(b as Enemy).apply_hit(999, at, 0.0)
+	var audio: Node = get_node_or_null("/root/Audio")
+	var music: String = str(audio.call("current_music_id")) if audio else ""
+	if audio:
+		audio.call("stop_music", 0.15)
+	_sfx("victory")
+	fx.set_base_time_scale(float(cfg["camara_lenta"]))
+	await get_tree().create_timer(float(cfg["lenta_dura"]), true, false, true).timeout
+	if not _ended:
+		fx.set_base_time_scale(1.0)
+	await get_tree().create_timer(float(cfg["musica_vuelve"]), true, false, true).timeout
+	if audio and music != "" and str(audio.call("current_music_id")) == "":
+		audio.call("play_music", music, 1.2)
+
+
 ## Destello blanco de toda la pantalla que se apaga solo (no con "Reducir efectos").
 func _screen_flash(alpha: float) -> void:
 	var settings: Node = get_node_or_null("/root/Settings")
@@ -1130,7 +1208,7 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 		return
 	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
 	total = roundi(total * (1.0 + Blessings.total("oro")))
-	var boss: bool = letter == "W" or letter == "J"
+	var boss: bool = letter in ["W", "J", "I"]
 	var econ: Dictionary = Progress.econ()
 	for v: int in Coin.split(total, int(econ["monedas_max_jefe"] if boss else econ["monedas_max_por_enemigo"])):
 		var c := Coin.new()
@@ -1298,7 +1376,7 @@ func _incursion_floor() -> String:
 func _plan_spawn(letter: String, pos: Vector2) -> void:
 	var key: String = Incursion.enemy_key(pos)
 	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
-	if df and letter == "W" and df.elite_beaten(pos):
+	if df and letter in ["W", "I"] and df.elite_beaten(pos):
 		return
 	if Progress.floor_number > 0 and Incursion.active():
 		if Incursion.is_dead(_incursion_floor(), key) and (df == null or df.cleared_at(pos)):
@@ -1391,7 +1469,7 @@ func scroll_block_reason() -> String:
 ## Pelea con un jefe o un élite en la sala actual.
 func _boss_fight() -> bool:
 	for e: Node in get_tree().get_nodes_in_group(&"enemies"):
-		if e is SkeletonBoss and is_instance_valid(e) and not (e as Enemy).get_health().is_dead():
+		if (e is SkeletonBoss or e is QueenSlime) and is_instance_valid(e) and not (e as Enemy).get_health().is_dead():
 			if not room is DungeonFloor or (room as DungeonFloor).enemies_in((room as DungeonFloor).current).has(e):
 				return true
 	return false

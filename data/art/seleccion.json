@@ -4156,6 +4156,21 @@
 			"descripcion": "baba (quieta, salto y muerte), dibujada por tools/arte/baba.js"
 		},
 		{
+			"archivo": "assets/propio/baba_reina.png",
+			"pieza": "propio_baba_reina",
+			"descripcion": "Baba Reina, élite del piso 2 (la hoja de la baba dibujada al doble, con corona), dibujada por tools/arte/baba.js --reina"
+		},
+		{
+			"archivo": "assets/propio/hongos_pared.png",
+			"pieza": "propio_hongos_pared",
+			"descripcion": "hongos de repisa que dan luz en la pared de la gruta (piso 2), dibujados por tools/arte/gruta.js"
+		},
+		{
+			"archivo": "assets/propio/icono_hoja_reina.png",
+			"pieza": "propio_icono_hoja_reina",
+			"descripcion": "ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js"
+		},
+		{
 			"archivo": "assets/propio/muneco.png",
 			"pieza": "propio_muneco",
 			"descripcion": "muñeco de práctica, dibujado por tools/arte/propio.js"

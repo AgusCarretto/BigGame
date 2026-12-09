@@ -60,6 +60,14 @@
 			"icono": "res://assets/propio/icono_coraza_capitan.png",
 			"defensa": 6,
 			"defensa_por_nivel": 3
+		},
+		"hoja_reina": {
+			"nombre": "IT_QUEEN_BLADE",
+			"ranura": "arma",
+			"icono": "res://assets/propio/icono_hoja_reina.png",
+			"dano": 16,
+			"dano_por_nivel": 5,
+			"tinte": "#a6e8bf"
 		}
 	},
 	"inventario_inicial": [
@@ -168,7 +176,9 @@
 			"bat": 5,
 			"slime": 7,
 			"boss": 150,
-			"capitan": 75
+			"capitan": 75,
+			"reina": 90,
+			"babita": 2
 		},
 		"extra_por_piso": 0.2,
 		"base": 40,

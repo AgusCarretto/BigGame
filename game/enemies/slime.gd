@@ -4,7 +4,7 @@ extends Enemy
 ## todo lo que esté a land_radius. En el aire el cuerpo sube en arco (además de lo que estira el dibujo).
 ## Al morir se desparrama en un charco que queda un rato.
 
-enum State { REST, CROUCH, AIR, LAND }
+enum State { REST, CROUCH, AIR, LAND, STUCK }
 
 ## Cuadros de la animación "salto" (hoja de la baba): agachada, despegue, sube, arriba, cae, aplaste, recupera.
 const F_CROUCH: int = 0
@@ -18,6 +18,9 @@ var _from: Vector2
 var _to: Vector2
 var _air_t: float = 0.0
 var _landed_hit: bool = false
+## M5.1: pegada a una placa de baba (no salta más; si muere, la placa se suelta).
+var _stuck_at: Vector2
+var _wobble: float = 0.0
 
 @onready var _visual: SheetVisual = $Visual
 
@@ -26,6 +29,9 @@ func _ready() -> void:
 	super()
 	fade_delay = 1.2
 	_visual.build("baba")
+	# Las babitas que suelta la Reina: la misma hoja, más chica.
+	if cfg.has("escala"):
+		_visual.scale = Vector2.ONE * float(cfg["escala"])
 	_visual.play("quieta", Vector2.DOWN)
 	_timer = _rest_time()
 
@@ -39,6 +45,13 @@ func _think(delta: float) -> void:
 	var to: Vector2 = (p.global_position - global_position) if p else Vector2.ZERO
 	_timer -= delta
 	match state:
+		State.STUCK:
+			knock = Vector2.ZERO
+			velocity = (_stuck_at - global_position) * 12.0
+			_wobble += delta
+			_visual.position.y = 0.0
+			_visual.scale = Vector2(1.0 + 0.06 * sin(_wobble * 9.0), 1.0 - 0.06 * sin(_wobble * 9.0)) * float(cfg.get("escala", 1.0))
+			_visual.play("quieta", to)
 		State.REST:
 			velocity = Vector2.ZERO
 			_visual.position.y = 0.0
@@ -75,6 +88,22 @@ func _think(delta: float) -> void:
 				_timer = _rest_time()
 
 
+## Si está en el piso (no saltando): puede pegarse a una placa de baba.
+func grounded() -> bool:
+	return state in [State.REST, State.CROUCH, State.LAND]
+
+
+func is_stuck() -> bool:
+	return state == State.STUCK
+
+
+## M5.1: queda pegada encima de la placa de baba (se acomoda al centro y tiembla).
+func stick(at: Vector2) -> void:
+	state = State.STUCK
+	_stuck_at = at
+	_wobble = 0.0
+
+
 func _land(p: Player) -> void:
 	if p and not _landed_hit and p.global_position.distance_to(global_position) <= float(cfg["land_radius"]):
 		_landed_hit = true
@@ -86,6 +115,7 @@ func _flash(seconds: float) -> void:
 
 
 func _on_death() -> void:
+	_visual.scale = Vector2.ONE * float(cfg.get("escala", 1.0))
 	_visual.position.y = 0.0
 	_visual.set_tint(0.0)
 	_visual.play("muerte", Vector2.DOWN)

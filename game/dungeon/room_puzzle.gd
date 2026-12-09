@@ -5,6 +5,8 @@ extends Node
 ##
 ## Letras: Q placa, K bloque liviano, H bloque pesado, N barril, Z barril explosivo, R reja de adentro, F brasero,
 ## A antorcha, Y rayo de luz, G cristal, V ojo de piedra, U pozo, L palanca, 2 y 3 lugares de las oleadas.
+## M5.1 (piso 2): q placa de baba (solo la aprieta una baba, que queda pegada) y o nido de babas (mientras la sala no
+## está resuelta y no queda ninguna baba viva, sale otra: el puzzle nunca se traba).
 ## Configuración de la sala ("cfg" en el piso):
 ## - "palancas": [{gema, modo: fija | tiempo | alterna, segundos, alterna: [color, color]}] (o "palanca": color, fija);
 ## - "rejas": colores de las tiras de R, en orden de lectura;
@@ -23,8 +25,10 @@ signal explode_at(barrel: ExplosiveBarrel, pos: Vector2)
 signal ambush(letters: Array)
 ## Una reja con cerrojo pide una llave chica.
 signal unlock_requested(gate: InnerGate, index: int)
+## El nido larga una baba nueva en esa posición (sin botín).
+signal nest_spawn(pos: Vector2)
 
-const LETTERS: String = "QKHNZRFAYGVU23L$^W&"
+const LETTERS: String = "QKHNZRFAYGVU23L$^W&qoI"
 const TILE: int = 32
 const DIRS: Dictionary = {"N": Vector2i(0, -1), "S": Vector2i(0, 1), "W": Vector2i(-1, 0), "E": Vector2i(1, 0)}
 
@@ -44,6 +48,8 @@ var levers: Array[DungeonBits.Lever] = []
 var light: LightPuzzle
 var pits: LightPuzzle.PitField
 var wave_points: Dictionary = {} # "2" | "3" -> Array[Vector2]
+var nests: Array[SlimeNest] = []
+var _nest_wait: float = 0.0
 var _pcfg: Dictionary = {}
 var _rect: Rect2i
 var _text: PackedStringArray
@@ -92,6 +98,19 @@ func build() -> void:
 		p.sfx = sfx
 		host.add_child(p)
 		plates.append(p)
+	for t: Vector2i in FloorPlan.letters(room, "q"):
+		var p := PressurePlate.new()
+		p.tile = t
+		p.slime_only = true
+		p.position = Vector2(t * TILE) + Vector2(16, 16)
+		p.sfx = sfx
+		host.add_child(p)
+		plates.append(p)
+	for t: Vector2i in FloorPlan.letters(room, "o"):
+		var n := SlimeNest.new()
+		n.position = Vector2(t * TILE) + Vector2(16, 22)
+		host.add_child(n)
+		nests.append(n)
 	for pair: Array in [["K", "liviano"], ["H", "pesado"], ["N", "barril"], ["Z", "explosivo"]]:
 		for t: Vector2i in FloorPlan.letters(room, pair[0]):
 			var b: PushBlock = ExplosiveBarrel.new() if pair[1] == "explosivo" else PushBlock.new()
@@ -307,9 +326,40 @@ func _build_mural(order: Array) -> void:
 
 # --- Cada cuadro (solo la sala actual) ---
 
-func update(_delta: float) -> void:
+func update(delta: float) -> void:
 	_update_plates()
 	_touch_braziers()
+	_update_nests(delta)
+
+
+## Babas vivas de la sala (para las placas de baba y el nido).
+func _slimes() -> Array[Slime]:
+	var out: Array[Slime] = []
+	if enemies.is_valid():
+		for e: Variant in enemies.call():
+			if is_instance_valid(e) and e is Slime and not (e as Enemy).is_dead():
+				out.append(e)
+	return out
+
+
+## Sin ninguna baba viva y con la sala sin resolver, el nido burbujea y larga una nueva ("nido": {cada} de puzzles.json).
+func _update_nests(delta: float) -> void:
+	if nests.is_empty() or is_solved() or _plates_latched:
+		return
+	if not _slimes().is_empty():
+		_nest_wait = 0.0
+		for n: SlimeNest in nests:
+			n.busy = false
+		return
+	_nest_wait += delta
+	var every: float = float(values.get("nido", {}).get("cada", 2.5))
+	for n: SlimeNest in nests:
+		n.busy = _nest_wait > every * 0.4
+	if _nest_wait >= every:
+		_nest_wait = -999.0 # hasta que la baba nueva esté anotada
+		var n: SlimeNest = nests[0]
+		n.pop()
+		nest_spawn.emit(n.global_position + Vector2(0, 4))
 
 
 func _update_plates() -> void:
@@ -324,8 +374,22 @@ func _update_plates() -> void:
 			if is_instance_valid(e) and not e is Bat and not (e as Enemy).is_dead():
 				feet.append((e as Node2D).global_position)
 	var all: bool = true
+	var slimes: Array[Slime] = _slimes()
+	var pull: float = float(values.get("placa", {}).get("baba_atrae", 20))
 	for p: PressurePlate in plates:
 		var down: bool = false
+		if p.slime_only:
+			# Solo una baba: si está apoyada cerca, se pega encima y la sostiene.
+			for sl: Slime in slimes:
+				if sl.is_stuck() and sl.global_position.distance_to(p.global_position) < 6.0:
+					down = true
+				elif not down and sl.grounded() and sl.global_position.distance_to(p.global_position) <= pull:
+					sl.stick(p.global_position)
+					sound.emit("pebble", 0.55)
+					down = true
+			p.set_down(down)
+			all = all and down
+			continue
 		for b: PushBlock in blocks:
 			if not b.gone and b.tile == p.tile:
 				down = true
@@ -532,3 +596,39 @@ class Mural extends Node2D:
 				draw_rect(Rect2(a, Vector2(5, 1)), chalk)
 				draw_rect(Rect2(a + Vector2(3, -1), Vector2(1, 3)), chalk)
 			x += 22.0
+
+
+## M5.1: nido de babas (letra o). Un montículo de baba con burbujas; tiembla y burbujea más cuando va a salir una.
+class SlimeNest extends Node2D:
+	var busy: bool = false
+	var _t: float = 0.0
+	var _pop: float = 0.0
+
+	func _ready() -> void:
+		z_index = -12
+
+	func pop() -> void:
+		_pop = 1.0
+
+	func _process(delta: float) -> void:
+		_t += delta * (3.0 if busy else 1.0)
+		_pop = maxf(0.0, _pop - delta * 2.0)
+		queue_redraw()
+
+	func _draw() -> void:
+		var dark := Color(0.14, 0.3, 0.17)
+		var mid := Color(0.29, 0.56, 0.3)
+		var light := Color(0.55, 0.82, 0.42)
+		var squash: float = 1.0 + 0.08 * sin(_t * 5.0) * (1.0 if busy else 0.4) + _pop * 0.25
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(squash, 2.0 - squash))
+		draw_circle(Vector2(0, -2), 13.0, Color(0.06, 0.1, 0.07))
+		draw_circle(Vector2(0, -3), 12.0, dark)
+		draw_circle(Vector2(-1, -5), 9.0, mid)
+		draw_circle(Vector2(-4, -8), 3.0, light)
+		draw_set_transform(Vector2.ZERO)
+		# Burbujas que suben y revientan.
+		for i: int in 3:
+			var k: float = fmod(_t * 0.6 + i * 0.37, 1.0)
+			var p := Vector2(-6 + i * 6, -8 - k * 10).floor()
+			if k < 0.85:
+				draw_rect(Rect2(p, Vector2(2, 2)), Color(light, 1.0 - k))

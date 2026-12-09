@@ -7,16 +7,24 @@
 //   4-7  salto, 7 cuadros: se agacha, despega estirada, sube, arriba, cae, aplaste al caer, se recupera
 //   8    muerte, 6 cuadros (solo de frente): aplaste, se desparrama, salpica, charco, charco que se seca
 // Con un segundo argumento arma además una lámina para comparar con el esqueleto y el murciélago (x3).
+// Con --reina dibuja la Baba Reina (élite del piso 2): la misma hoja dibujada al doble (cuadros de 64×64, no
+// escalada), verde azulado, con corona de oro en la punta.
+//   node tools/arte/baba.js assets/propio/baba_reina.png --reina
 const fs = require('fs'), path = require('path');
 const { decode, encode, canvas, blit } = require('./png.js');
 const ROOT = path.resolve(__dirname, '../..');
-const S = 32;
+const REINA = process.argv.includes('--reina');
+const K = REINA ? 2 : 1; // escala del dibujo (no del píxel)
+const S = 32 * K;
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).concat(255);
 const C = {
   outlineDark: hex('#16301f'),
   outlineLight: hex('#2f5f3b'),
-  tones: [hex('#24583a'), hex('#357a45'), hex('#4fa052'), hex('#74c45e'), hex('#a8e27f')], // oscuro → claro
+  tones: REINA ? [hex('#1d4a4a'), hex('#2a6e62'), hex('#3f9a7c'), hex('#66c296'), hex('#a6e8bf')]
+    : [hex('#24583a'), hex('#357a45'), hex('#4fa052'), hex('#74c45e'), hex('#a8e27f')], // oscuro → claro
+  gold: [hex('#6a4a12'), hex('#b8841e'), hex('#f0c040'), hex('#fff0a0')],
+  gem: hex('#d8405a'),
   shine: hex('#effff0'),
   eye: hex('#0f1d16'),
   eyeShine: hex('#ffffff'),
@@ -69,7 +77,7 @@ function body(c, ox, oy, { cx, baseY, w, h, dir, alpha = 1, eyes = true, blink =
       const nx = (x + 0.5 - cx) / rx, ny = (y + 0.5 - cy) / ry;
       const p = ny < 0 ? 2.1 : 3.4;
       let ins = Math.abs(nx) ** p + Math.abs(ny) ** p <= 1;
-      if (tip && h >= 12 && !ins && y >= tipTop && y < cy - ry + 1 && (x === tipX || (x === tipX + 1 && y > tipTop))) ins = true;
+      if (tip && h >= 12 && !ins && y >= tipTop && y < cy - ry + 1 && (x >= tipX && x < tipX + K || (x === tipX + K && y > tipTop))) ins = true;
       if (ins) mask.add(x + ',' + y);
     }
   for (const k of mask) {
@@ -88,23 +96,42 @@ function body(c, ox, oy, { cx, baseY, w, h, dir, alpha = 1, eyes = true, blink =
   }
   // Brillo grande arriba a la izquierda.
   const hx = Math.round(cx - rx * 0.5), hy = Math.round(cy - ry * 0.45);
-  for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, -1]]) if (mask.has(hx + dx + ',' + (hy + dy))) put(c, ox + hx + dx, oy + hy + dy, C.shine, alpha);
+  for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, -1]]) for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
+    const X = hx + dx * K + a, Y = hy + dy * K + b;
+    if (mask.has(X + ',' + Y)) put(c, ox + X, oy + Y, C.shine, alpha);
+  }
   if (mask.has(hx + 4 + ',' + (hy - 1))) put(c, ox + hx + 4, oy + hy - 1, C.shine, alpha * 0.7);
   // Cara: ojos de 2×3 con reflejo, y boquita de frente. De espaldas no se ve.
   if (eyes && dir !== UP && h >= 9) {
     const ey = Math.round(cy - ry * 0.05) - 1;
-    const shift = dir === LEFT ? -4 : dir === RIGHT ? 4 : 0;
-    const gap = dir === DOWN ? 3 : 2;
-    const xs = [Math.round(cx + shift - gap - 1), Math.round(cx + shift + gap - 1)];
+    const shift = (dir === LEFT ? -4 : dir === RIGHT ? 4 : 0) * K;
+    const gap = (dir === DOWN ? 3 : 2) * K;
+    const xs = [Math.round(cx + shift - gap - K), Math.round(cx + shift + gap - K)];
     for (const ex of xs) {
-      if (blink) { put(c, ox + ex, oy + ey + 2, C.eye, alpha); put(c, ox + ex + 1, oy + ey + 2, C.eye, alpha); continue; }
-      for (let yy = 0; yy < 3; yy++) for (let xx = 0; xx < 2; xx++) put(c, ox + ex + xx, oy + ey + yy, C.eye, alpha);
-      put(c, ox + ex, oy + ey, C.eyeShine, alpha);
+      if (blink) { for (let xx = 0; xx < 2 * K; xx++) for (let yy = 0; yy < K; yy++) put(c, ox + ex + xx, oy + ey + 2 * K + yy, C.eye, alpha); continue; }
+      for (let yy = 0; yy < 3 * K; yy++) for (let xx = 0; xx < 2 * K; xx++) put(c, ox + ex + xx, oy + ey + yy, C.eye, alpha);
+      for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) put(c, ox + ex + a, oy + ey + b, C.eyeShine, alpha);
     }
-    if (dir === DOWN) { put(c, ox + Math.round(cx - 1), oy + ey + 4, C.mouth, alpha); put(c, ox + Math.round(cx), oy + ey + 4, C.mouth, alpha); }
+    if (dir === DOWN) for (let xx = -K; xx < K; xx++) for (let yy = 0; yy < K; yy++) put(c, ox + Math.round(cx + xx), oy + ey + 4 * K + yy, C.mouth, alpha);
   }
   outline(c, ox, oy, mask, alpha, cx, cy);
+  if (REINA && eyes) crown(c, ox, oy, Math.round(cx), Math.round(cy - ry) - 1, alpha);
   return mask;
+}
+
+// Corona de la Reina: aro de oro con tres puntas y una gema roja, apoyada en la punta de la gota.
+function crown(c, ox, oy, cx, top, alpha) {
+  const rows = [
+    '.y.....y.....y.',
+    'oyo...oyo...oyo',
+    'oyyo.oyyyo.oyyo',
+    'oyyyoyyyyyoyyyo',
+    'ohhhhhhrhhhhhho',
+    'ommmmmmrmmmmmmo',
+    '.ooooooooooooo.',
+  ];
+  const pal = { o: C.gold[0], m: C.gold[1], h: C.gold[2], y: C.gold[2], r: C.gem };
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) put(c, ox + cx - 7 + x, oy + top - rows.length + 3 + y, ch === 'y' && y === 0 ? C.gold[3] : pal[ch], alpha); }));
 }
 
 // Charco: gelatina aplastada con volumen (superficie clara arriba, borde oscuro abajo) y gotas con contorno.
@@ -134,47 +161,49 @@ function puddle(c, ox, oy, { cx, baseY, w, h, alpha = 1, drops = [] }) {
   }
 }
 
-const CX = 16, BASE = 28;
+const CX = 16 * K, BASE = 28 * K;
 // [ancho, alto] quieta: respira; el último cuadro parpadea.
-const IDLE = [[24, 17], [25, 16], [24, 17], [23, 18]];
+const IDLE = [[24, 17], [25, 16], [24, 17], [23, 18]].map(([w, h]) => [w * K, h * K]);
 // [ancho, alto, altura en el aire]
 // La altura del salto en el arte es corta (el motor suma el arco); así nada se sale del cuadro.
-const HOP = [[28, 12, 0], [19, 21, 2], [20, 19, 6], [22, 17, 8], [20, 19, 4], [30, 10, 0], [25, 16, 0]];
+const HOP = [[28, 12, 0], [19, 21, 2], [20, 19, 6], [22, 17, 8], [20, 19, 4], [30, 10, 0], [25, 16, 0]].map(([w, h, a]) => [w * K, h * K, a * K]);
 
 function sheet() {
   const c = canvas(7 * S, 9 * S);
   for (const dir of [UP, LEFT, DOWN, RIGHT]) {
     IDLE.forEach(([w, h], f) => {
       const ox = f * S, oy = dir * S;
-      clip = [ox, oy]; shadow(c, ox, oy, CX, BASE, 22);
+      clip = [ox, oy]; shadow(c, ox, oy, CX, BASE, 22 * K);
       body(c, ox, oy, { cx: CX, baseY: BASE, w, h, dir, blink: f === 3 });
     });
     HOP.forEach(([w, h, air], f) => {
       const ox = f * S, oy = (4 + dir) * S;
-      clip = [ox, oy]; shadow(c, ox, oy, CX, BASE, Math.max(10, 22 - air * 0.9));
+      clip = [ox, oy]; shadow(c, ox, oy, CX, BASE, Math.max(10 * K, 22 * K - air * 0.9));
       body(c, ox, oy, { cx: CX, baseY: BASE - air, w, h, dir });
     });
   }
   const oy = 8 * S;
   const cell = f => { clip = [f * S, oy]; };
-  cell(0); shadow(c, 0, oy, CX, BASE, 24); body(c, 0, oy, { cx: CX, baseY: BASE, w: 28, h: 12, dir: DOWN, blink: true });
-  cell(1); shadow(c, S, oy, CX, BASE, 26); body(c, S, oy, { cx: CX, baseY: BASE, w: 30, h: 9, dir: DOWN, eyes: false, tip: false });
-  cell(2); puddle(c, 2 * S, oy, { cx: CX, baseY: BASE, w: 28, h: 8, drops: [[-13, -9], [11, -11], [2, -13]] });
-  cell(3); puddle(c, 3 * S, oy, { cx: CX, baseY: BASE, w: 29, h: 7, drops: [[-14, -2], [13, -3]] });
-  cell(4); puddle(c, 4 * S, oy, { cx: CX, baseY: BASE, w: 29, h: 6, alpha: 0.7 });
-  cell(5); puddle(c, 5 * S, oy, { cx: CX, baseY: BASE, w: 29, h: 6, alpha: 0.35 });
+  const d = (v) => v.map(([x, y]) => [x * K, y * K]);
+  cell(0); shadow(c, 0, oy, CX, BASE, 24 * K); body(c, 0, oy, { cx: CX, baseY: BASE, w: 28 * K, h: 12 * K, dir: DOWN, blink: true });
+  cell(1); shadow(c, S, oy, CX, BASE, 26 * K); body(c, S, oy, { cx: CX, baseY: BASE, w: 30 * K, h: 9 * K, dir: DOWN, eyes: false, tip: false });
+  cell(2); puddle(c, 2 * S, oy, { cx: CX, baseY: BASE, w: 28 * K, h: 8 * K, drops: d([[-13, -9], [11, -11], [2, -13]]) });
+  cell(3); puddle(c, 3 * S, oy, { cx: CX, baseY: BASE, w: 29 * K, h: 7 * K, drops: d([[-14, -2], [13, -3]]) });
+  cell(4); puddle(c, 4 * S, oy, { cx: CX, baseY: BASE, w: 29 * K, h: 6 * K, alpha: 0.7 });
+  cell(5); puddle(c, 5 * S, oy, { cx: CX, baseY: BASE, w: 29 * K, h: 6 * K, alpha: 0.35 });
   clip = null;
   return c;
 }
 
-const out = process.argv[2] || path.join(ROOT, 'assets_src/lpc/_previews/baba.png');
+const ARGS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const out = ARGS[0] || path.join(ROOT, 'assets_src/lpc/_previews/baba.png');
 const hoja = sheet();
 fs.mkdirSync(path.dirname(out), { recursive: true });
 encode(out, hoja);
 console.log('baba:', path.relative(ROOT, out));
 
 // --- Lámina de comparación con el esqueleto (generador) y el murciélago (Evert), sobre el piso del juego ---
-const cmp = process.argv[3];
+const cmp = ARGS[1];
 if (cmp) {
   const Z = 3, BG = decode(path.join(ROOT, 'assets/lpc/tiles/piso.png'));
   const parts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art/parts.json'), 'utf8'));

@@ -118,5 +118,59 @@
 		"rotura_aturdido": 1.4,
 		"sin_escudo_rapidez": 1.2,
 		"sin_escudo_embestida": 0.06
+	},
+	"babita": {
+		"_comentario": "M5.1: las babas chicas que suelta la Baba Reina con cada golpe fuerte. La misma baba, más chica (escala).",
+		"max_hp": 18,
+		"speed": 100,
+		"damage": 6,
+		"sight": 220,
+		"knockback_resist": 0.0,
+		"hop_distance": 38,
+		"hop_time": 0.38,
+		"hop_height": 10,
+		"crouch": 0.2,
+		"rest": 0.55,
+		"rest_jitter": 0.35,
+		"land_radius": 15,
+		"escala": 0.65,
+		"gold": [
+			0,
+			1
+		]
+	},
+	"reina": {
+		"_comentario": "M5.1, élite del piso 2 (QueenSlime). Saltos con aviso de dónde cae; cada salto_grande_cada saltos, el salto grande (aviso largo, cae donde estaba el jugador, onda de salto_grande_radio). golpe_fuerte: retroceso mínimo de un golpe que le arranca babitas (el remate del combo tiene 170).",
+		"max_hp": 460,
+		"speed": 60,
+		"damage": 14,
+		"sight": 320,
+		"knockback_resist": 0.92,
+		"hop_distance": 64,
+		"hop_time": 0.6,
+		"hop_height": 22,
+		"crouch": 0.45,
+		"aplaste": 0.35,
+		"rest": 0.7,
+		"rest_jitter": 0.4,
+		"land_radius": 30,
+		"salto_grande_cada": 4,
+		"salto_grande_cada_enojada": 3,
+		"salto_grande_aviso": 0.9,
+		"salto_grande_tiempo": 0.85,
+		"salto_grande_alto": 90,
+		"salto_grande_radio": 58,
+		"salto_grande_dano": 22,
+		"aplaste_grande": 0.9,
+		"enojo_bajo": 0.5,
+		"enojo_rapidez": 1.2,
+		"golpe_fuerte": 120,
+		"babitas_por_golpe": 2,
+		"babitas_max": 4,
+		"babitas_lejos": 40,
+		"gold": [
+			35,
+			50
+		]
 	}
 }

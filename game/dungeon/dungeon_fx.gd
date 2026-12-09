@@ -130,3 +130,36 @@ class Explosion extends Node2D:
 		# Los primeros cuadros de la hoja son casi blancos: se tiñen de fuego y van aclarando (R2.3).
 		var k: float = clampf(float(f - FIRST_FRAME) / float(WARM_FRAMES), 0.0, 1.0)
 		draw_texture_rect_region(_tex, Rect2(Vector2(-_cell / 2.0, -_cell * 0.78), Vector2(_cell, _cell)), src, FIRE.lerp(EMBER, k))
+
+
+## M5.1: onda expansiva de la caída grande de la Baba Reina: un anillo en el piso que se abre hasta `radius` y se
+## apaga, más un segundo anillo, más tenue, detrás.
+static func shockwave(parent: Node, at: Vector2, radius: float) -> Node2D:
+	var ring := Shockwave.new()
+	ring.name = "Shockwave"
+	ring.radius = radius
+	parent.add_child(ring)
+	ring.global_position = at
+	return ring
+
+
+class Shockwave extends Node2D:
+	var radius: float = 56.0
+	var _t: float = 0.0
+	const LIFE: float = 0.45
+
+	func _ready() -> void:
+		z_index = -11
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= LIFE:
+			queue_free()
+		queue_redraw()
+
+	func _draw() -> void:
+		var k: float = clampf(_t / LIFE, 0.0, 1.0)
+		var e: float = 1.0 - pow(1.0 - k, 3.0)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
+		draw_arc(Vector2.ZERO, radius * e, 0.0, TAU, 48, Color(0.85, 1.0, 0.75, 0.8 * (1.0 - k)), 3.0)
+		draw_arc(Vector2.ZERO, radius * e * 0.7, 0.0, TAU, 40, Color(0.6, 0.9, 0.55, 0.45 * (1.0 - k)), 2.0)

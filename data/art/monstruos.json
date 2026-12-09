@@ -21,6 +21,16 @@
 			"muerte": { "filas": [8], "cuadros": 6, "fps": 10, "loop": false }
 		}
 	},
+	"baba_reina": {
+		"png": "res://assets/propio/baba_reina.png",
+		"cuadro": [64, 64],
+		"suelo": 56,
+		"anims": {
+			"quieta": { "filas": [0, 1, 2, 3], "cuadros": 4, "fps": 4, "loop": true },
+			"salto": { "filas": [4, 5, 6, 7], "cuadros": 7, "fps": 10, "loop": false },
+			"muerte": { "filas": [8], "cuadros": 6, "fps": 8, "loop": false }
+		}
+	},
 	"muneco": {
 		"png": "res://assets/propio/muneco.png",
 		"cuadro": [32, 48],

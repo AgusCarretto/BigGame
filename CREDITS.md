@@ -620,6 +620,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: gallina, pato y mariposa (hito 4), dibujados por tools/arte/animales.js
   - Archivos: 1
 
+- **propio_baba_reina**: Carretto.Inc
+  - Fuente: Baba Reina, élite del piso 2 (la hoja de la baba dibujada al doble, con corona), dibujada por tools/arte/baba.js --reina
+  - Archivos: 1
+
 - **propio_baba**: Carretto.Inc
   - Fuente: baba (quieta, salto y muerte), dibujada por tools/arte/baba.js
   - Archivos: 1
@@ -668,6 +672,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: globitos de interacción (hablar, entrar, bajar), dibujados por tools/arte/propio.js
   - Archivos: 1
 
+- **propio_hongos_pared**: Carretto.Inc
+  - Fuente: hongos de repisa que dan luz en la pared de la gruta (piso 2), dibujados por tools/arte/gruta.js
+  - Archivos: 1
+
 - **propio_hueso**: Carretto.Inc
   - Fuente: material hueso, dibujado por tools/arte/iconos.js
   - Archivos: 1
@@ -686,6 +694,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_icono_espada**: Carretto.Inc
   - Fuente: icono de espada, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
+- **propio_icono_hoja_reina**: Carretto.Inc
+  - Fuente: ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js
   - Archivos: 1
 
 - **propio_sonido_lectura**: Carretto.Inc

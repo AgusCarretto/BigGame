@@ -67,6 +67,11 @@ var _waves: Dictionary = {}
 var _wave_pending: Dictionary = {}
 ## Puertas que tienen que cerrarse cuando el jugador salga del hueco.
 var _close_pending: Array[Door] = []
+## M5.1, sala del apagón ("apagon" en la sala): los hongos se apagan y vuelven mientras hay pelea.
+var _blackout_t: float = 0.0
+var _blackout_on: bool = false
+var _blackout_k: float = 1.0
+var _brng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -92,6 +97,10 @@ func _ready() -> void:
 		_build_fountain(r)
 		_build_altar(r)
 		_build_eco(r)
+		# M5.1: en la gruta la pista de un muro falso es el polvo que cae de la grieta.
+		var dust: String = str((r["cfg"].get("pista", {}) as Dictionary).get("polvo", ""))
+		if dust != "":
+			_dust_hint(r, dust)
 
 
 # --- Lo mismo que Room ---
@@ -301,6 +310,8 @@ func _build_puzzle(r: Dictionary) -> void:
 	p.solved.connect(_on_solved)
 	p.explode_at.connect(func(_b: ExplosiveBarrel, pos: Vector2) -> void: explode(pos))
 	p.ambush.connect(func(letters: Array) -> void: _ambush(str(r["id"]), letters))
+	# El nido: "n" es una baba sin botín (no se puede juntar oro con el nido).
+	p.nest_spawn.connect(func(pos: Vector2) -> void: spawn_requested.emit("n", pos))
 	p.unlock_requested.connect(func(g: InnerGate, i: int) -> void:
 		if DungeonState.use_key(floor_id):
 			g.set_open(true)
@@ -386,6 +397,7 @@ func _physics_process(delta: float) -> void:
 			_close_gates(_gate_pending)
 	if puzzles.has(current):
 		(puzzles[current] as RoomPuzzle).update(delta)
+	_update_blackout(delta)
 	for door: Door in _close_pending.duplicate():
 		if not FloorPlan.gap_px(door.info).grow(GATE_CLEAR).has_point(_player.global_position):
 			_close_pending.erase(door)
@@ -815,3 +827,95 @@ func map_info() -> Dictionary:
 	for r: Dictionary in plan.rooms:
 		size = size.max((r["celda"] as Vector2i) + (r["tam"] as Vector2i))
 	return {"salas": out_rooms, "puertas": out_doors, "cofres": out_chests, "brujula": marks, "tam": size, "llaves": DungeonState.keys(floor_id), "llave_grande": DungeonState.has_big_key(floor_id), "jugador": _player.global_position / (Vector2(FloorPlan.CELL) * FloorPlan.TILE) if _player and is_instance_valid(_player) else Vector2(-1, -1)}
+
+
+# --- Gruta (M5.1) ---
+
+## Pista de un muro falso sin antorcha: un hilo de polvo que cae de la junta y un montoncito al pie.
+## "oeste", "este" o "norte": el muro falso de ese lado de la sala.
+func _dust_hint(r: Dictionary, side: String) -> void:
+	var want: String = {"oeste": "W", "este": "E", "norte": "N", "sur": "S"}.get(side, "")
+	for d: Dictionary in plan.doors_of(r["id"]):
+		if d["tipo"] != "muro_falso" or FloorPlan.side_from(d, r["id"]) != want:
+			continue
+		var gap: Rect2 = FloorPlan.gap_px(d)
+		var top: Vector2
+		var pile_at: Vector2
+		match want:
+			"W":
+				top = Vector2(gap.end.x + 3.0, gap.position.y + 4.0)
+				pile_at = Vector2(gap.end.x + 6.0, gap.end.y - 6.0)
+			"E":
+				top = Vector2(gap.position.x - 3.0, gap.position.y + 4.0)
+				pile_at = Vector2(gap.position.x - 6.0, gap.end.y - 6.0)
+			_:
+				top = Vector2(gap.get_center().x, gap.end.y - 6.0)
+				pile_at = Vector2(gap.get_center().x, gap.end.y + 8.0)
+		var fall := CPUParticles2D.new()
+		fall.name = "DustHint"
+		fall.position = top
+		fall.z_index = -13
+		fall.amount = 16
+		fall.lifetime = 1.2
+		fall.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		fall.emission_rect_extents = Vector2(2, 10) if want in ["W", "E"] else Vector2(12, 1)
+		fall.direction = Vector2.DOWN
+		fall.spread = 6.0
+		fall.gravity = Vector2(0, 50)
+		fall.initial_velocity_min = 2.0
+		fall.initial_velocity_max = 8.0
+		fall.scale_amount_min = 1.0
+		fall.scale_amount_max = 1.0
+		var ramp := Gradient.new()
+		ramp.colors = PackedColorArray([Color(0.95, 0.88, 0.72, 0.95), Color(0.85, 0.78, 0.62, 0.0)])
+		fall.color_ramp = ramp
+		add_child(fall)
+		var pile := DustPile.new()
+		pile.name = "DustPile"
+		pile.position = pile_at
+		add_child(pile)
+
+
+## La sala del apagón: con enemigos vivos, cada tanto los hongos se apagan un rato y vuelven (titilan al volver).
+## Sin pelea, todo prendido.
+func _update_blackout(delta: float) -> void:
+	var r: Dictionary = plan.room(current) if current != "" else {}
+	if r.is_empty() or not r["cfg"].has("apagon"):
+		return
+	var cfg: Dictionary = r["cfg"]["apagon"]
+	var room: Room = rooms[current]
+	var fight: bool = alive_in(current) > 0
+	_blackout_t -= delta
+	if not fight:
+		_blackout_on = false
+	elif _blackout_t <= 0.0:
+		_blackout_on = not _blackout_on
+		var span: Array = cfg.get("dura" if _blackout_on else "cada", [1.5, 2.0])
+		_blackout_t = _brng.randf_range(float(span[0]), float(span[1]))
+		sound.emit("hollow", 0.6 if _blackout_on else 0.9)
+	var want: float = float(cfg.get("nivel", 0.15)) if _blackout_on else 1.0
+	# Se apaga rápido; al volver titila un poco.
+	_blackout_k = move_toward(_blackout_k, want, delta * (6.0 if _blackout_on else 3.0))
+	var flicker: float = 0.0
+	if not _blackout_on and _blackout_k < 0.95:
+		flicker = 0.15 * sin(Time.get_ticks_msec() * 0.05)
+	room.set_light_level(_blackout_k + flicker)
+
+
+func blackout_on() -> bool:
+	return _blackout_on
+
+
+## Montoncito de polvo al pie del muro falso.
+class DustPile extends Node2D:
+	func _ready() -> void:
+		z_index = -18
+
+	func _draw() -> void:
+		var c := Color(0.82, 0.76, 0.62, 0.85)
+		var d := Color(0.58, 0.52, 0.44, 0.85)
+		draw_rect(Rect2(-5, -1, 10, 2), d)
+		draw_rect(Rect2(-3, -2, 6, 1), c)
+		draw_rect(Rect2(-1, -3, 3, 1), c)
+		draw_rect(Rect2(6, 0, 1, 1), c)
+		draw_rect(Rect2(-8, 1, 1, 1), d)
