@@ -88,9 +88,12 @@ func _draw() -> void:
 			# Charquito: elipse chata con brillo, que se achica con el tiempo.
 			var w: float = r * (1.0 + float(d["puddle"])) * shrink
 			draw_set_transform(p, 0.0, Vector2(1.0, 0.45))
+			# Charquito con tres tonos: borde oscuro, cuerpo, centro claro y un brillo de 1 px arriba a la izquierda.
 			draw_circle(Vector2.ZERO, w + 1.0, OUT)
-			draw_circle(Vector2.ZERO, w, GOO[1])
-			draw_circle(Vector2(-w * 0.3, -w * 0.3), w * 0.45, GOO[2])
+			draw_circle(Vector2.ZERO, w, GOO[0])
+			draw_circle(Vector2(-w * 0.15, -w * 0.15), w * 0.7, GOO[1])
+			draw_circle(Vector2(-w * 0.3, -w * 0.3), w * 0.35, GOO[2])
+			draw_rect(Rect2(Vector2(-w * 0.5, -w * 0.6).round(), Vector2(1, 1)), GOO[3])
 			draw_set_transform(Vector2.ZERO)
 			continue
 		var h: float = float(d["h"])
@@ -106,6 +109,12 @@ func _draw() -> void:
 		draw_set_transform((p - Vector2(0, h + 4.0)).round(), float(_crown["rot"]))
 		_draw_crown()
 		draw_set_transform(Vector2.ZERO)
+		# Ya quieta, la corona destella cada tanto (se lee como botín en el piso).
+		if crown_resting() and fmod(_t, 1.2) < 0.25:
+			var g: Vector2 = (p - Vector2(-4, h + 8.0)).round()
+			var a: float = 1.0 - fmod(_t, 1.2) / 0.25
+			draw_rect(Rect2(g + Vector2(-2, 0), Vector2(5, 1)), Color(GOLD[3], a))
+			draw_rect(Rect2(g + Vector2(0, -2), Vector2(1, 5)), Color(GOLD[3], a))
 
 
 ## La corona de la hoja (baba.js --reina), en 15 × 7.

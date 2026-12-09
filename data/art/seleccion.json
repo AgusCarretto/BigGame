@@ -4166,6 +4166,11 @@
 			"descripcion": "hongos de repisa que dan luz en la pared de la gruta (piso 2), dibujados por tools/arte/gruta.js"
 		},
 		{
+			"archivo": "assets/propio/estalagmitas.png",
+			"pieza": "propio_estalagmitas",
+			"descripcion": "estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js"
+		},
+		{
 			"archivo": "assets/propio/icono_hoja_reina.png",
 			"pieza": "propio_icono_hoja_reina",
 			"descripcion": "ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js"

@@ -46,8 +46,8 @@
 					],
 					"brillo": {
 						"color": "#9ad8ff",
-						"energia": 0.26,
-						"escala": 0.36
+						"energia": 0.2,
+						"escala": 0.3
 					}
 				}
 			],
@@ -58,8 +58,8 @@
 				],
 				"musgo": 0.25,
 				"rotas": [
-					1,
-					2
+					0,
+					1
 				]
 			}
 		},
@@ -85,8 +85,8 @@
 					],
 					"brillo": {
 						"color": "#9ad8ff",
-						"energia": 0.26,
-						"escala": 0.36
+						"energia": 0.2,
+						"escala": 0.3
 					}
 				}
 			],
@@ -97,8 +97,8 @@
 				],
 				"musgo": 0.25,
 				"rotas": [
-					1,
-					2
+					0,
+					1
 				]
 			}
 		}

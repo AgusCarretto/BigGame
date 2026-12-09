@@ -487,7 +487,12 @@ func _build_pillars() -> void:
 			var c := Vector2i(x, y)
 			if _char(c) == "P":
 				_occupied[c] = true
-				_add_solid(cfg["recorte"], cfg["pieza"], _cell_center(c) + Vector2(0, _tile / 2.0 - 2), cfg["choca"], cfg["sombra"], "Pillar")
+				# M5.1: "piezas" sortea entre varias (las estalagmitas de la gruta no son todas iguales; biblia, regla 4).
+				var pieces: Array = cfg.get("piezas", [cfg["pieza"]])
+				var piece: String = str(pieces[_rng.randi() % pieces.size()])
+				var body := _add_solid(cfg["recorte"], piece, _cell_center(c) + Vector2(0, _tile / 2.0 - 2), cfg["choca"], cfg["sombra"], "Pillar")
+				if pieces.size() > 1 and _rng.randf() < 0.5:
+					(body.get_child(0) as Sprite2D).flip_h = true
 
 
 ## Algo que choca y se ordena por Y con los personajes: el origen es la base (los pies).
@@ -702,7 +707,7 @@ func _build_decor() -> void:
 				continue
 			if _same_piece_near(piece_at, c, wide, piece):
 				continue
-			if rule.has("choca") and _under_buttons(c):
+			if (rule.has("choca") or rule.has("brillo")) and _under_buttons(c):
 				continue
 			for k in wide:
 				_occupied[c + Vector2i(k, 0)] = true

@@ -39,9 +39,9 @@
 				{
 					"recorte": "suciedad",
 					"pieza": "charco",
-					"prob": 0.06,
-					"alfa": 0.55,
-					"color": "#a8d0b0"
+					"prob": 0.02,
+					"alfa": 0.4,
+					"color": "#c0e4c8"
 				}
 			],
 			"desgaste": {
@@ -51,8 +51,8 @@
 				],
 				"musgo": 0.4,
 				"rotas": [
-					2,
-					3
+					0,
+					1
 				]
 			}
 		},
@@ -65,9 +65,9 @@
 				{
 					"recorte": "suciedad",
 					"pieza": "charco",
-					"prob": 0.06,
-					"alfa": 0.55,
-					"color": "#a8d0b0"
+					"prob": 0.02,
+					"alfa": 0.4,
+					"color": "#c0e4c8"
 				}
 			],
 			"desgaste": {
@@ -77,8 +77,8 @@
 				],
 				"musgo": 0.4,
 				"rotas": [
-					2,
-					3
+					0,
+					1
 				]
 			}
 		}

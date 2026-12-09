@@ -42,8 +42,8 @@
 					],
 					"brillo": {
 						"color": "#d4f07a",
-						"energia": 0.32,
-						"escala": 0.42
+						"energia": 0.24,
+						"escala": 0.34
 					}
 				},
 				{
@@ -54,26 +54,104 @@
 						1,
 						2
 					]
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "perla",
+					"donde": "libre",
+					"cantidad": [
+						5,
+						6
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.24,
+						"escala": 0.34
+					}
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "azul",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#9ad8ff",
+						"energia": 0.2,
+						"escala": 0.3
+					}
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "verde",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.24,
+						"escala": 0.34
+					}
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "ramo_blanco",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "chato_lila",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "huesos",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "esporas",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					]
 				}
 			],
 			"con_manchas": [
 				{
 					"recorte": "suciedad",
 					"pieza": "charco",
-					"prob": 0.05,
-					"alfa": 0.6,
-					"color": "#8fd0a8"
+					"prob": 0.02,
+					"alfa": 0.4,
+					"color": "#c0e4c8"
 				}
 			],
 			"desgaste": {
 				"manchas": [
-					6,
-					8
+					4,
+					5
 				],
 				"musgo": 0.3,
 				"rotas": [
-					4,
-					6
+					0,
+					1
 				]
 			}
 		},
@@ -94,8 +172,8 @@
 					],
 					"brillo": {
 						"color": "#d4f07a",
-						"energia": 0.32,
-						"escala": 0.42
+						"energia": 0.24,
+						"escala": 0.34
 					}
 				},
 				{
@@ -106,26 +184,104 @@
 						1,
 						2
 					]
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "perla",
+					"donde": "libre",
+					"cantidad": [
+						5,
+						6
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.24,
+						"escala": 0.34
+					}
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "azul",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#9ad8ff",
+						"energia": 0.2,
+						"escala": 0.3
+					}
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "verde",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.24,
+						"escala": 0.34
+					}
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "ramo_blanco",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "chato_lila",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "huesos",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "esporas",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					]
 				}
 			],
 			"con_manchas": [
 				{
 					"recorte": "suciedad",
 					"pieza": "charco",
-					"prob": 0.05,
-					"alfa": 0.6,
-					"color": "#8fd0a8"
+					"prob": 0.02,
+					"alfa": 0.4,
+					"color": "#c0e4c8"
 				}
 			],
 			"desgaste": {
 				"manchas": [
-					6,
-					8
+					4,
+					5
 				],
 				"musgo": 0.3,
 				"rotas": [
-					4,
-					6
+					0,
+					1
 				]
 			}
 		}

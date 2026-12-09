@@ -42,14 +42,19 @@
 		}
 	},
 	"columna": {
-		"recorte": "columna",
-		"pieza": "columna",
+		"recorte": "estalagmitas",
+		"pieza": "a",
+		"piezas": [
+			"a",
+			"b",
+			"c"
+		],
 		"choca": [
 			22,
 			12
 		],
 		"sombra": [
-			18,
+			20,
 			8
 		]
 	},
@@ -128,14 +133,14 @@
 		{
 			"recorte": "suciedad",
 			"pieza": "charco",
-			"prob": 0.012,
-			"alfa": 0.5,
-			"color": "#a8d0b0"
+			"prob": 0.006,
+			"alfa": 0.35,
+			"color": "#c0e4c8"
 		},
 		{
 			"recorte": "hongos",
 			"pieza": "esporas_b",
-			"prob": 0.01
+			"prob": 0.004
 		}
 	],
 	"decoracion": [
@@ -158,8 +163,8 @@
 			],
 			"brillo": {
 				"color": "#d4f07a",
-				"energia": 0.32,
-				"escala": 0.42
+				"energia": 0.24,
+				"escala": 0.34
 			}
 		},
 		{
@@ -172,8 +177,8 @@
 			],
 			"brillo": {
 				"color": "#d4f07a",
-				"energia": 0.32,
-				"escala": 0.42
+				"energia": 0.24,
+				"escala": 0.34
 			}
 		},
 		{
@@ -186,8 +191,8 @@
 			],
 			"brillo": {
 				"color": "#9ad8ff",
-				"energia": 0.26,
-				"escala": 0.36
+				"energia": 0.2,
+				"escala": 0.3
 			}
 		},
 		{
@@ -200,8 +205,8 @@
 			],
 			"brillo": {
 				"color": "#d4f07a",
-				"energia": 0.32,
-				"escala": 0.42
+				"energia": 0.24,
+				"escala": 0.34
 			}
 		},
 		{
@@ -218,8 +223,8 @@
 			"pieza": "esporas",
 			"donde": "libre",
 			"cantidad": [
-				1,
-				2
+				0,
+				1
 			]
 		},
 		{
@@ -234,8 +239,8 @@
 	],
 	"lejos_de_spawn": 3,
 	"luz": {
-		"ambiente": "#d6e6c4",
-		"brillo": 1.28
+		"ambiente": "#ece2ac",
+		"brillo": 1.2
 	},
 	"polvo": {
 		"cantidad": 34,
@@ -256,8 +261,8 @@
 		],
 		"musgo": 0.3,
 		"rotas": [
-			1,
-			2
+			0,
+			1
 		],
 		"grietas": [
 			2,
@@ -302,7 +307,36 @@
 					32
 				]
 			}
+		},
+		"estalagmitas": {
+			"png": "res://assets/propio/estalagmitas.png",
+			"tamano": 32,
+			"piezas": {
+				"a": [
+					0,
+					0,
+					32,
+					64
+				],
+				"b": [
+					32,
+					0,
+					32,
+					64
+				],
+				"c": [
+					64,
+					0,
+					32,
+					64
+				]
+			},
+			"pie": {
+				"a": 2,
+				"b": 2,
+				"c": 2
+			}
 		}
 	},
-	"apagon_sombra": 0.6
+	"apagon_sombra": 0.7
 }

@@ -3248,6 +3248,14 @@
 		"fuentes": "escudo del Capitán Esqueleto (blasón rojo con calavera y borde de hierro), dibujado por tools/arte/propio.js"
 	},
 	{
+		"archivo": "assets/propio/estalagmitas.png",
+		"pieza": "propio_estalagmitas",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js"
+	},
+	{
 		"archivo": "assets/propio/gelatina.png",
 		"pieza": "propio_gelatina",
 		"licencia": "propio",

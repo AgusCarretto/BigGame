@@ -664,6 +664,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: escudo del Capitán Esqueleto (blasón rojo con calavera y borde de hierro), dibujado por tools/arte/propio.js
   - Archivos: 1
 
+- **propio_estalagmitas**: Carretto.Inc
+  - Fuente: estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js
+  - Archivos: 1
+
 - **propio_gelatina**: Carretto.Inc
   - Fuente: material gelatina, dibujado por tools/arte/iconos.js
   - Archivos: 1

@@ -858,8 +858,8 @@ func _dust_hint(r: Dictionary, side: String) -> void:
 		fall.name = "DustHint_" + str(r["id"])
 		fall.position = top
 		fall.z_index = -13
-		fall.amount = 16
-		fall.lifetime = 1.2
+		fall.amount = 28
+		fall.lifetime = 1.4
 		fall.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 		fall.emission_rect_extents = Vector2(2, 10) if want in ["W", "E"] else Vector2(12, 1)
 		fall.direction = Vector2.DOWN
@@ -868,7 +868,7 @@ func _dust_hint(r: Dictionary, side: String) -> void:
 		fall.initial_velocity_min = 2.0
 		fall.initial_velocity_max = 8.0
 		fall.scale_amount_min = 1.0
-		fall.scale_amount_max = 1.0
+		fall.scale_amount_max = 2.0
 		var ramp := Gradient.new()
 		ramp.colors = PackedColorArray([Color(0.95, 0.88, 0.72, 0.95), Color(0.85, 0.78, 0.62, 0.0)])
 		fall.color_ramp = ramp

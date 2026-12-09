@@ -29,16 +29,9 @@
 				{
 					"recorte": "suciedad",
 					"pieza": "charco",
-					"prob": 0.03,
-					"alfa": 0.5,
-					"color": "#a8d0b0"
-				},
-				{
-					"recorte": "suciedad",
-					"pieza": "charco",
-					"prob": 0.02,
-					"alfa": 0.4,
-					"color": "#9cd48a"
+					"prob": 0.01,
+					"alfa": 0.35,
+					"color": "#c0e4c8"
 				}
 			],
 			"desgaste": {
@@ -63,16 +56,9 @@
 				{
 					"recorte": "suciedad",
 					"pieza": "charco",
-					"prob": 0.03,
-					"alfa": 0.5,
-					"color": "#a8d0b0"
-				},
-				{
-					"recorte": "suciedad",
-					"pieza": "charco",
-					"prob": 0.02,
-					"alfa": 0.4,
-					"color": "#9cd48a"
+					"prob": 0.01,
+					"alfa": 0.35,
+					"color": "#c0e4c8"
 				}
 			],
 			"desgaste": {

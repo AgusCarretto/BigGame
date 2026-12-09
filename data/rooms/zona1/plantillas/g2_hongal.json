@@ -30,8 +30,8 @@
 					],
 					"brillo": {
 						"color": "#9ad8ff",
-						"energia": 0.26,
-						"escala": 0.36
+						"energia": 0.2,
+						"escala": 0.3
 					}
 				},
 				{
@@ -44,8 +44,8 @@
 					],
 					"brillo": {
 						"color": "#d4f07a",
-						"energia": 0.32,
-						"escala": 0.42
+						"energia": 0.24,
+						"escala": 0.34
 					}
 				}
 			],
@@ -53,9 +53,9 @@
 				{
 					"recorte": "suciedad",
 					"pieza": "charco",
-					"prob": 0.03,
-					"alfa": 0.5,
-					"color": "#a8d0b0"
+					"prob": 0.01,
+					"alfa": 0.35,
+					"color": "#c0e4c8"
 				}
 			],
 			"desgaste": {
@@ -65,8 +65,8 @@
 				],
 				"musgo": 0.55,
 				"rotas": [
-					1,
-					2
+					0,
+					1
 				]
 			}
 		},
@@ -86,8 +86,8 @@
 					],
 					"brillo": {
 						"color": "#9ad8ff",
-						"energia": 0.26,
-						"escala": 0.36
+						"energia": 0.2,
+						"escala": 0.3
 					}
 				},
 				{
@@ -100,8 +100,8 @@
 					],
 					"brillo": {
 						"color": "#d4f07a",
-						"energia": 0.32,
-						"escala": 0.42
+						"energia": 0.24,
+						"escala": 0.34
 					}
 				}
 			],
@@ -109,9 +109,9 @@
 				{
 					"recorte": "suciedad",
 					"pieza": "charco",
-					"prob": 0.03,
-					"alfa": 0.5,
-					"color": "#a8d0b0"
+					"prob": 0.01,
+					"alfa": 0.35,
+					"color": "#c0e4c8"
 				}
 			],
 			"desgaste": {
@@ -121,8 +121,8 @@
 				],
 				"musgo": 0.55,
 				"rotas": [
-					1,
-					2
+					0,
+					1
 				]
 			}
 		}

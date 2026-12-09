@@ -34,9 +34,10 @@ const col = (ch, x, y0, y1) => Array.from({ length: y1 - y0 + 1 }, (_, i) => [ch
 const vars = (s, sin, extra) => [0, 1].map(i => ({ semilla: s + i, ...(sin ? { sin } : {}), ...(extra || {}) }));
 const R = (recorte, pieza, donde, cantidad, mas) => ({ recorte, pieza, donde, cantidad, ...(mas || {}) });
 const M = (recorte, pieza, prob, mas) => ({ recorte, pieza, prob, ...(mas || {}) });
-const GLOW = { color: '#d4f07a', energia: 0.32, escala: 0.42 };
-const BLUE = { color: '#9ad8ff', energia: 0.26, escala: 0.36 };
-const CHARCO = M('suciedad', 'charco', 0.03, { alfa: 0.5, color: '#a8d0b0' });
+const GLOW = { color: '#d4f07a', energia: 0.24, escala: 0.34 };
+const BLUE = { color: '#9ad8ff', energia: 0.2, escala: 0.3 };
+// Charcos claros y pocos (pulido M5.1: oscuros y muchos parecían hojas repetidas).
+const CHARCO = M('suciedad', 'charco', 0.01, { alfa: 0.35, color: '#c0e4c8' });
 
 // Mínimo de empujones de un puzzle de bloques K sobre placas Q (BFS: bloques y región del jugador). P, U y las paredes
 // frenan los bloques; el jugador arranca en la puerta sur.
@@ -99,7 +100,7 @@ const T = {
     tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'E'], [0, 0, 'N']],
     marcas: [['o', 4, 8], ['q', 13, 5]],
     variantes: vars(411, ['huesos', 'esporas'], {
-      con_manchas: [CHARCO, M('suciedad', 'charco', 0.02, { alfa: 0.4, color: '#9cd48a' })],
+      con_manchas: [CHARCO],
       desgaste: { manchas: [4, 5], musgo: 0.35, rotas: [0, 1] },
     }),
   },
@@ -110,7 +111,7 @@ const T = {
     marcas: [['M', 6, 4], ['M', 13, 5], ['2', 5, 7], ['2', 15, 7], ['2', 10, 9], ['C', 10, 4]],
     variantes: vars(421, null, {
       con: [R('suciedad', 'telarana_a', 'esquina', [2, 2]), R('hongos', 'azul', 'libre', [1, 2], { brillo: BLUE })],
-      desgaste: { manchas: [3, 5], musgo: 0.25, rotas: [1, 2] },
+      desgaste: { manchas: [3, 5], musgo: 0.25, rotas: [0, 1] },
     }),
   },
   // 4. Los Charcos: la sala del medio; babas que caen del techo en dos tandas, columnas y charcos.
@@ -118,8 +119,8 @@ const T = {
     tam: [1, 1], etiquetas: ['combate', 'paso'], puertas: [[0, 0, 'W'], [0, 0, 'E'], [0, 0, 'N'], [0, 0, 'S']],
     marcas: [['B', 5, 5], ['B', 14, 5], ['B', 10, 9], ['P', 5, 8], ['P', 14, 8], ['2', 7, 6], ['2', 12, 6], ['2', 10, 4], ['C', 17, 4]],
     variantes: vars(431, ['telarana_b'], {
-      con_manchas: [M('suciedad', 'charco', 0.06, { alfa: 0.55, color: '#a8d0b0' })],
-      desgaste: { manchas: [5, 7], musgo: 0.4, rotas: [2, 3] },
+      con_manchas: [M('suciedad', 'charco', 0.02, { alfa: 0.4, color: '#c0e4c8' })],
+      desgaste: { manchas: [5, 7], musgo: 0.4, rotas: [0, 1] },
     }),
   },
   // 5. El Polvo (enseña la otra mecánica nueva, sin enemigos): sala cerrada; por la junta de la pared norte cae polvo.
@@ -129,7 +130,7 @@ const T = {
     marcas: [],
     variantes: vars(441, ['huesos', 'telarana_b'], {
       con: [R('hongos', 'chato_lila', 'junto_pared', [1, 2], { brillo: { color: '#c8a0ff', energia: 0.26, escala: 0.38 } })],
-      desgaste: { manchas: [1, 2], musgo: 0.15, rotas: [3, 4] },
+      desgaste: { manchas: [2, 3], musgo: 0.15, rotas: [1, 1] },
     }),
   },
   // 6. Los Bloques: el único puzzle largo del piso (dos bloques, dos placas metidas entre columnas: 8 empujones). Al
@@ -148,7 +149,7 @@ const T = {
     marcas: [['E', 10, 6], ['B', 5, 8], ['B', 14, 8], ['2', 6, 5], ['2', 13, 5], ['C', 10, 4]],
     variantes: vars(461, ['telarana_b'], {
       con: [R('hongos', 'verde', 'libre', [2, 3], { brillo: GLOW }), R('huesos', 'calaveras', 'junto_pared', [1, 1])],
-      desgaste: { manchas: [3, 4], musgo: 0.2, rotas: [2, 3] },
+      desgaste: { manchas: [3, 4], musgo: 0.2, rotas: [0, 1] },
     }),
   },
   // 8. La Combinación: placa de baba + bloque sobre placa (lo del piso 1) con dos murciélagos molestando. Las dos placas
@@ -158,7 +159,7 @@ const T = {
     marcas: [...col('R', 2, 3, 10), ['q', 7, 5], ['Q', 13, 4], ['K', 13, 7], ['o', 16, 9], ['M', 9, 8], ['M', 12, 10]],
     variantes: vars(471, ['huesos'], {
       con_manchas: [CHARCO],
-      desgaste: { manchas: [2, 3], musgo: 0.3, rotas: [1, 2] },
+      desgaste: { manchas: [2, 3], musgo: 0.3, rotas: [0, 1] },
     }),
   },
   // 9. La Reina: sala L (2 x 2) con columnas rotas y charcos de baba; la Baba Reina al medio. Cofre de equipo al
@@ -167,9 +168,13 @@ const T = {
     tam: [2, 2], etiquetas: ['elite', 'combate'], puertas: [[1, 1, 'E'], [1, 0, 'E'], [0, 1, 'W']],
     marcas: [['I', 20, 13], ['P', 9, 7], ['P', 30, 7], ['P', 9, 18], ['P', 30, 18], ['C', 20, 5]],
     variantes: vars(481, ['huesos', 'telarana_b'], {
-      con: [R('hongos', 'ramo_verde', 'junto_pared', [3, 4], { brillo: GLOW }), R('huesos', 'calaveras', 'junto_pared', [1, 2])],
-      con_manchas: [M('suciedad', 'charco', 0.05, { alfa: 0.6, color: '#8fd0a8' })],
-      desgaste: { manchas: [6, 8], musgo: 0.3, rotas: [4, 6] },
+      // Sala grande: más cosas en el medio para que ninguna pantalla quede vacía (pulido M5.1).
+      con: [R('hongos', 'ramo_verde', 'junto_pared', [3, 4], { brillo: GLOW }), R('huesos', 'calaveras', 'junto_pared', [1, 2]),
+        R('hongos', 'perla', 'libre', [5, 6], { brillo: GLOW }), R('hongos', 'azul', 'libre', [3, 4], { brillo: BLUE }),
+        R('hongos', 'verde', 'libre', [3, 4], { brillo: GLOW }), R('hongos', 'ramo_blanco', 'libre', [2, 3]),
+        R('hongos', 'chato_lila', 'libre', [2, 3]), R('huesos', 'huesos', 'libre', [2, 3]), R('hongos', 'esporas', 'libre', [2, 3])],
+      con_manchas: [M('suciedad', 'charco', 0.02, { alfa: 0.4, color: '#c0e4c8' })],
+      desgaste: { manchas: [4, 5], musgo: 0.3, rotas: [0, 1] },
     }),
   },
   // 10. El Descanso: fuente, altar y la escalera al piso 3; un claro de hongos grandes.
@@ -188,19 +193,19 @@ const T = {
     variantes: vars(501, ['huesos'], {
       con: [R('hongos', 'azul', 'libre', [2, 3], { brillo: BLUE }), R('hongos', 'ramo_verde', 'junto_pared', [2, 3], { brillo: GLOW })],
       con_manchas: [CHARCO],
-      desgaste: { manchas: [2, 3], musgo: 0.55, rotas: [1, 2] },
+      desgaste: { manchas: [2, 3], musgo: 0.55, rotas: [0, 1] },
     }),
   },
   // Nichos de las paredes agrietadas (para volver con bombas): materiales y oro.
   g2_nicho_a: {
     tam: [1, 1], etiquetas: ['tesoro', 'secreto'], puertas: [[0, 0, 'W']],
     marcas: [['C', 10, 6]],
-    variantes: vars(511, ['huesos'], { desgaste: { manchas: [2, 3], musgo: 0.5, rotas: [2, 3] } }),
+    variantes: vars(511, ['huesos'], { desgaste: { manchas: [2, 3], musgo: 0.5, rotas: [0, 1] } }),
   },
   g2_nicho_b: {
     tam: [1, 1], etiquetas: ['tesoro', 'secreto'], puertas: [[0, 0, 'E']],
     marcas: [['C', 10, 6]],
-    variantes: vars(521, ['huesos'], { desgaste: { manchas: [2, 3], musgo: 0.5, rotas: [2, 3] } }),
+    variantes: vars(521, ['huesos'], { desgaste: { manchas: [2, 3], musgo: 0.5, rotas: [0, 1] } }),
   },
 };
 
