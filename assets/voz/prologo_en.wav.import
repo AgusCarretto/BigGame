@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bcyp05632wrbl"
-path="res://.godot/imported/prologo_04.wav-d2e08c27405f167544e2c67ea2b602ca.sample"
+uid="uid://bmo3i35sphrrt"
+path="res://.godot/imported/prologo_en.wav-2ff47e7492a6bb09ab3bd7e2c88df2b3.sample"
 
 [deps]
 
-source_file="res://assets/voz/es/prologo_04.wav"
-dest_files=["res://.godot/imported/prologo_04.wav-d2e08c27405f167544e2c67ea2b602ca.sample"]
+source_file="res://assets/voz/prologo_en.wav"
+dest_files=["res://.godot/imported/prologo_en.wav-2ff47e7492a6bb09ab3bd7e2c88df2b3.sample"]
 
 [params]
 
