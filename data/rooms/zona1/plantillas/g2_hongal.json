@@ -1,0 +1,130 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"secreto"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 501,
+			"sin": [
+				"huesos"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "azul",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					],
+					"brillo": {
+						"color": "#9ad8ff",
+						"energia": 0.26,
+						"escala": 0.36
+					}
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "ramo_verde",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.32,
+						"escala": 0.42
+					}
+				}
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.03,
+					"alfa": 0.5,
+					"color": "#a8d0b0"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.55,
+				"rotas": [
+					1,
+					2
+				]
+			}
+		},
+		{
+			"semilla": 502,
+			"sin": [
+				"huesos"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "azul",
+					"donde": "libre",
+					"cantidad": [
+						2,
+						3
+					],
+					"brillo": {
+						"color": "#9ad8ff",
+						"energia": 0.26,
+						"escala": 0.36
+					}
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "ramo_verde",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.32,
+						"escala": 0.42
+					}
+				}
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.03,
+					"alfa": 0.5,
+					"color": "#a8d0b0"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.55,
+				"rotas": [
+					1,
+					2
+				]
+			}
+		}
+	]
+}

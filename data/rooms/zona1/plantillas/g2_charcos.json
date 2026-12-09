@@ -1,0 +1,86 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate",
+		"paso"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"E"
+		],
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"S"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 431,
+			"sin": [
+				"telarana_b"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.06,
+					"alfa": 0.55,
+					"color": "#a8d0b0"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					5,
+					7
+				],
+				"musgo": 0.4,
+				"rotas": [
+					2,
+					3
+				]
+			}
+		},
+		{
+			"semilla": 432,
+			"sin": [
+				"telarana_b"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.06,
+					"alfa": 0.55,
+					"color": "#a8d0b0"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					5,
+					7
+				],
+				"musgo": 0.4,
+				"rotas": [
+					2,
+					3
+				]
+			}
+		}
+	]
+}

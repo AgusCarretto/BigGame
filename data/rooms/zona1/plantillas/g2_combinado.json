@@ -1,0 +1,81 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle",
+		"combate"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 471,
+			"sin": [
+				"huesos"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.03,
+					"alfa": 0.5,
+					"color": "#a8d0b0"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.3,
+				"rotas": [
+					1,
+					2
+				]
+			}
+		},
+		{
+			"semilla": 472,
+			"sin": [
+				"huesos"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.03,
+					"alfa": 0.5,
+					"color": "#a8d0b0"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.3,
+				"rotas": [
+					1,
+					2
+				]
+			}
+		}
+	]
+}

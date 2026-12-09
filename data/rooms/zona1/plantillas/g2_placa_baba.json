@@ -1,0 +1,91 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"E"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 411,
+			"sin": [
+				"huesos",
+				"esporas"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.03,
+					"alfa": 0.5,
+					"color": "#a8d0b0"
+				},
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.02,
+					"alfa": 0.4,
+					"color": "#9cd48a"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					5
+				],
+				"musgo": 0.35,
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 412,
+			"sin": [
+				"huesos",
+				"esporas"
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.03,
+					"alfa": 0.5,
+					"color": "#a8d0b0"
+				},
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.02,
+					"alfa": 0.4,
+					"color": "#9cd48a"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					5
+				],
+				"musgo": 0.35,
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,378 @@
+{
+	"_comentario": "Piso 2 de la zona 1, La Gruta de los Hongos (docs/diseno/mazmorra-zona1.md, §12; M5.1, decisiones en docs/decisiones-m5.md). Diez salas, una gruta secreta y dos nichos. Recorrido: entrada, placa de baba (enseña la placa que solo aprieta una baba, sin apuro), murciélagos (emboscada en penumbra, llave A), charcos (oleadas de babas, la sala del medio; atajo de un lado a la entrada), cerrojo al este, polvo (enseña el muro falso sin antorcha: la pista es el polvo), bloques (el puzzle largo, 8 empujones: llave grande; atajo de un lado al apagón), apagón (pelea con los hongos que se apagan, llave B; se puede hacer antes), cerrojo al norte, combinación (placa de baba y bloque sobre placa, con murciélagos: abren la reja de la puerta grande), la Reina (élite, sala L) y el descanso. Opcional: la gruta secreta (muro falso con polvo en los murciélagos) y dos paredes agrietadas sin barril (para volver con bombas). \"penumbra\": luz fija de la sala (1 todo prendido). \"apagon\": {cada, dura: segundos [mín, máx], nivel}: mientras hay pelea, los hongos se apagan y vuelven. \"pista\": {\"polvo\": \"oeste\"|\"este\"|\"norte\"}: cae polvo de la junta del muro falso de ese lado.",
+	"id": "zona1_piso2",
+	"nombre": "DUNGEON_FLOOR2",
+	"receta": "res://data/rooms/zona1/recetas/gruta.json",
+	"inicio": "entrada",
+	"piso": 2,
+	"sorteo": {
+		"E": {
+			"E": 3,
+			"B": 1
+		},
+		"B": {
+			"B": 4,
+			"M": 1
+		},
+		"M": {
+			"M": 3,
+			"B": 1
+		}
+	},
+	"salas": [
+		{
+			"id": "entrada",
+			"plantilla": "g2_entrada",
+			"celda": [
+				2,
+				4
+			],
+			"identidad": "La bajada a la gruta: escalera, hongos naranjas y musgo; ni un hueso."
+		},
+		{
+			"id": "placa_baba",
+			"plantilla": "g2_placa_baba",
+			"celda": [
+				1,
+				4
+			],
+			"rejas": [],
+			"puzzle": {
+				"abre": "verde"
+			},
+			"identidad": "Charcal: un nido de babas que burbujea y una losa verdosa."
+		},
+		{
+			"id": "murcielagos",
+			"plantilla": "g2_murcielagos",
+			"celda": [
+				1,
+				3
+			],
+			"penumbra": 0.55,
+			"oleadas": [
+				[
+					"M",
+					"M",
+					"B",
+					"B"
+				]
+			],
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				}
+			],
+			"pista": {
+				"polvo": "oeste"
+			},
+			"identidad": "Penumbra: telarañas y hongos azules; lo único que brilla."
+		},
+		{
+			"id": "charcos",
+			"plantilla": "g2_charcos",
+			"celda": [
+				2,
+				3
+			],
+			"oleadas": [
+				[
+					"B",
+					"B",
+					"M"
+				]
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 35,
+					"comun": true
+				}
+			],
+			"identidad": "Encrucijada inundada: charcos por todos lados y dos columnas."
+		},
+		{
+			"id": "polvo",
+			"plantilla": "g2_polvo",
+			"celda": [
+				3,
+				3
+			],
+			"pista": {
+				"polvo": "norte"
+			},
+			"identidad": "Sala cerrada y seca, con baldosas partidas; por una junta cae polvo."
+		},
+		{
+			"id": "bloques",
+			"plantilla": "g2_bloques",
+			"celda": [
+				3,
+				2
+			],
+			"palancas": [
+				{
+					"modo": "reinicio"
+				}
+			],
+			"puzzle": {},
+			"cofres": [
+				{
+					"contenido": "llave_grande",
+					"aparece": "resuelta"
+				}
+			],
+			"identidad": "Cantera: columnas puestas a propósito y dos bloques."
+		},
+		{
+			"id": "apagon",
+			"plantilla": "g2_apagon",
+			"celda": [
+				2,
+				2
+			],
+			"apagon": {
+				"cada": [
+					2.5,
+					4
+				],
+				"dura": [
+					1.4,
+					2.2
+				],
+				"nivel": 0.12
+			},
+			"oleadas": [
+				[
+					"M",
+					"M",
+					"B"
+				]
+			],
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				}
+			],
+			"identidad": "Bosque de hongos verdes que titilan: cuando se apagan, solo se ven los ojos."
+		},
+		{
+			"id": "combinado",
+			"plantilla": "g2_combinado",
+			"celda": [
+				3,
+				1
+			],
+			"rejas": [
+				"amarillo"
+			],
+			"puzzle": {
+				"abre": "amarillo"
+			},
+			"cofres": [],
+			"identidad": "Antesala: la reja amarilla, una losa de baba y una de piedra."
+		},
+		{
+			"id": "elite",
+			"plantilla": "g2_elite",
+			"celda": [
+				1,
+				0
+			],
+			"cofres": [
+				{
+					"contenido": "equipo",
+					"objeto": "hoja_reina",
+					"cantidad": 90,
+					"aparece": "limpia"
+				}
+			],
+			"identidad": "El trono de la Reina: charcos de baba, columnas comidas y hongos enormes."
+		},
+		{
+			"id": "descanso",
+			"plantilla": "g2_descanso",
+			"celda": [
+				3,
+				0
+			],
+			"identidad": "Claro de hongos perla: fuente, altar y la escalera al piso 3."
+		},
+		{
+			"id": "hongal",
+			"plantilla": "g2_hongal",
+			"celda": [
+				0,
+				3
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 45,
+					"comun": true
+				}
+			],
+			"identidad": "Gruta secreta: hongos azules y verdes que iluminan el charco."
+		},
+		{
+			"id": "nicho_a",
+			"plantilla": "g2_nicho_a",
+			"celda": [
+				4,
+				3
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 70,
+					"comun": true
+				}
+			],
+			"identidad": "Hueco húmedo detrás de la grieta, verde de musgo."
+		},
+		{
+			"id": "nicho_b",
+			"plantilla": "g2_nicho_b",
+			"celda": [
+				0,
+				1
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 70,
+					"comun": true
+				}
+			],
+			"identidad": "Hueco húmedo detrás de la grieta, verde de musgo."
+		}
+	],
+	"puertas": [
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "W",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				1,
+				4
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "verde"
+		},
+		{
+			"celda": [
+				1,
+				3
+			],
+			"lado": "E",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				1,
+				3
+			],
+			"lado": "W",
+			"tipo": "muro_falso"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "S",
+			"tipo": "un_lado",
+			"abre_desde": "charcos"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "E",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "N",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				3,
+				3
+			],
+			"lado": "N",
+			"tipo": "muro_falso"
+		},
+		{
+			"celda": [
+				3,
+				3
+			],
+			"lado": "E",
+			"tipo": "agrietada"
+		},
+		{
+			"celda": [
+				3,
+				2
+			],
+			"lado": "W",
+			"tipo": "un_lado",
+			"abre_desde": "bloques"
+		},
+		{
+			"celda": [
+				3,
+				2
+			],
+			"lado": "N",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				3,
+				1
+			],
+			"lado": "W",
+			"tipo": "grande"
+		},
+		{
+			"celda": [
+				3,
+				1
+			],
+			"lado": "N",
+			"tipo": "un_lado",
+			"abre_desde": "descanso"
+		},
+		{
+			"celda": [
+				2,
+				0
+			],
+			"lado": "E",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				1,
+				1
+			],
+			"lado": "W",
+			"tipo": "agrietada"
+		}
+	]
+}

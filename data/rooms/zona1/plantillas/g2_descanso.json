@@ -1,0 +1,93 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"descanso"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"S"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 491,
+			"sin": [
+				"huesos",
+				"esporas",
+				"telarana_b"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "perla",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.32,
+						"escala": 0.42
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.4,
+				"rotas": [
+					0,
+					0
+				]
+			}
+		},
+		{
+			"semilla": 492,
+			"sin": [
+				"huesos",
+				"esporas",
+				"telarana_b"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "perla",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.32,
+						"escala": 0.42
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.4,
+				"rotas": [
+					0,
+					0
+				]
+			}
+		}
+	]
+}

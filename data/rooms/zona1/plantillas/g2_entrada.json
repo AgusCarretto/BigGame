@@ -1,0 +1,79 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"entrada"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 401,
+			"sin": [
+				"huesos"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "ramo_naranja",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.2,
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 402,
+			"sin": [
+				"huesos"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "ramo_naranja",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.2,
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

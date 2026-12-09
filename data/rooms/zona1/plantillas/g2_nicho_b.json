@@ -1,0 +1,53 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"tesoro",
+		"secreto"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 521,
+			"sin": [
+				"huesos"
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.5,
+				"rotas": [
+					2,
+					3
+				]
+			}
+		},
+		{
+			"semilla": 522,
+			"sin": [
+				"huesos"
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"musgo": 0.5,
+				"rotas": [
+					2,
+					3
+				]
+			}
+		}
+	]
+}

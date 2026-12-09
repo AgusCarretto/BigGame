@@ -1,0 +1,65 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle",
+		"tesoro"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 451,
+			"sin": [
+				"huesos",
+				"esporas"
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.12,
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 452,
+			"sin": [
+				"huesos",
+				"esporas"
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.12,
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

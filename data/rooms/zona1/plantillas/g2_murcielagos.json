@@ -1,0 +1,106 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"E"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 421,
+			"con": [
+				{
+					"recorte": "suciedad",
+					"pieza": "telarana_a",
+					"donde": "esquina",
+					"cantidad": [
+						2,
+						2
+					]
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "azul",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#9ad8ff",
+						"energia": 0.26,
+						"escala": 0.36
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					5
+				],
+				"musgo": 0.25,
+				"rotas": [
+					1,
+					2
+				]
+			}
+		},
+		{
+			"semilla": 422,
+			"con": [
+				{
+					"recorte": "suciedad",
+					"pieza": "telarana_a",
+					"donde": "esquina",
+					"cantidad": [
+						2,
+						2
+					]
+				},
+				{
+					"recorte": "hongos",
+					"pieza": "azul",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#9ad8ff",
+						"energia": 0.26,
+						"escala": 0.36
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					5
+				],
+				"musgo": 0.25,
+				"rotas": [
+					1,
+					2
+				]
+			}
+		}
+	]
+}

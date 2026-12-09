@@ -1,0 +1,133 @@
+{
+	"tamano": [
+		2,
+		2
+	],
+	"etiquetas": [
+		"elite",
+		"combate"
+	],
+	"puertas": [
+		[
+			1,
+			1,
+			"E"
+		],
+		[
+			1,
+			0,
+			"E"
+		],
+		[
+			0,
+			1,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 481,
+			"sin": [
+				"huesos",
+				"telarana_b"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "ramo_verde",
+					"donde": "junto_pared",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.32,
+						"escala": 0.42
+					}
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "calaveras",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.05,
+					"alfa": 0.6,
+					"color": "#8fd0a8"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					6,
+					8
+				],
+				"musgo": 0.3,
+				"rotas": [
+					4,
+					6
+				]
+			}
+		},
+		{
+			"semilla": 482,
+			"sin": [
+				"huesos",
+				"telarana_b"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "ramo_verde",
+					"donde": "junto_pared",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#d4f07a",
+						"energia": 0.32,
+						"escala": 0.42
+					}
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "calaveras",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"con_manchas": [
+				{
+					"recorte": "suciedad",
+					"pieza": "charco",
+					"prob": 0.05,
+					"alfa": 0.6,
+					"color": "#8fd0a8"
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					6,
+					8
+				],
+				"musgo": 0.3,
+				"rotas": [
+					4,
+					6
+				]
+			}
+		}
+	]
+}

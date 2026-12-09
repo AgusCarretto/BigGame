@@ -152,6 +152,9 @@ func _build_room(r: Dictionary) -> void:
 	var hint: String = str((r["cfg"].get("pista", {}) as Dictionary).get("llama", ""))
 	if hint != "":
 		room.lean_torch(-1 if hint == "oeste" else 1)
+	# M5.1: sala en penumbra (luz fija más baja).
+	if r["cfg"].has("penumbra"):
+		room.set_light_level(float(r["cfg"]["penumbra"]))
 	var sp: Dictionary = room.spawns()
 	for letter: String in sp:
 		if not _spawns.has(letter):
@@ -852,7 +855,7 @@ func _dust_hint(r: Dictionary, side: String) -> void:
 				top = Vector2(gap.get_center().x, gap.end.y - 6.0)
 				pile_at = Vector2(gap.get_center().x, gap.end.y + 8.0)
 		var fall := CPUParticles2D.new()
-		fall.name = "DustHint"
+		fall.name = "DustHint_" + str(r["id"])
 		fall.position = top
 		fall.z_index = -13
 		fall.amount = 16
@@ -871,7 +874,7 @@ func _dust_hint(r: Dictionary, side: String) -> void:
 		fall.color_ramp = ramp
 		add_child(fall)
 		var pile := DustPile.new()
-		pile.name = "DustPile"
+		pile.name = "DustPile_" + str(r["id"])
 		pile.position = pile_at
 		add_child(pile)
 

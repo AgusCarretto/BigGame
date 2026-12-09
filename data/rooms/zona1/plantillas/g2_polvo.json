@@ -1,0 +1,97 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle",
+		"secreto"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 441,
+			"sin": [
+				"huesos",
+				"telarana_b"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "chato_lila",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#c8a0ff",
+						"energia": 0.26,
+						"escala": 0.38
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.15,
+				"rotas": [
+					3,
+					4
+				]
+			}
+		},
+		{
+			"semilla": 442,
+			"sin": [
+				"huesos",
+				"telarana_b"
+			],
+			"con": [
+				{
+					"recorte": "hongos",
+					"pieza": "chato_lila",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#c8a0ff",
+						"energia": 0.26,
+						"escala": 0.38
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"musgo": 0.15,
+				"rotas": [
+					3,
+					4
+				]
+			}
+		}
+	]
+}
