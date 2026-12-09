@@ -96,8 +96,11 @@ static func talk_steps(npc: String) -> Array:
 	return out
 
 
-## El "!" sobre la cabeza: tiene una misión nueva o un paso para hacer con vos.
+## El "!" sobre la cabeza: tiene una misión nueva o un paso para hacer con vos. Antes de la primera vuelta de la
+## mazmorra no hay "!" secundarios (R2.1 y R2.5): solo la historia marca, aunque una partida vieja traiga algo activo.
 static func has_something(npc: String) -> bool:
+	if not Story.side_open():
+		return false
 	return (not offers(npc).is_empty() and can_take_more()) or not talk_steps(npc).is_empty()
 
 

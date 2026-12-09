@@ -13,6 +13,9 @@ signal board_used
 signal quest_moved(id: String, finished: bool)
 
 const OUT: Color = Color(0.13, 0.09, 0.08)
+## Altura del "!" sobre los pies del NPC (la cabeza llega a unos -46).
+const STORY_MARK_Y: float = -62.0
+const SIDE_MARK_Y: float = -58.0
 const SHEET: Texture2D = preload("res://assets/propio/animales.png")
 
 var village: Village
@@ -108,7 +111,8 @@ static func _mark(n: Node2D, on: bool, story: bool = false) -> void:
 		var qm := QuestMark.new()
 		qm.name = mark_name
 		qm.story = story
-		qm.position = Vector2(0, -74 if story else -70)
+		# R2.5: pegado a la cabeza (a -74 flotaba tan alto que parecía del cofre de la plaza).
+		qm.position = Vector2(0, STORY_MARK_Y if story else SIDE_MARK_Y)
 		n.add_child(qm)
 	elif not on and m != null:
 		m.queue_free()
@@ -186,8 +190,8 @@ func _build_board(c: Vector2i) -> void:
 	village.add_child(it)
 
 
-## "!" sobre la cabeza. El de una misión: una placa clara y chica que sube y baja apenas. El de la historia: más
-## grande, dorado y con un halo que respira, para que se distinga de lejos.
+## "!" sobre la cabeza (QuestIcon): el de una misión, celeste, redondo y chico; el de la historia, más grande, dorado,
+## con piquito hacia la cabeza y un halo que respira, para que se distinga de lejos. Los dos suben y bajan apenas.
 class QuestMark extends Node2D:
 	var story: bool = false
 	var _t: float = 0.0
@@ -198,23 +202,8 @@ class QuestMark extends Node2D:
 
 	func _draw() -> void:
 		var y: float = round(sin(_t * 3.0) * 1.5)
-		var o := Color(0.13, 0.09, 0.08)
-		if story:
-			var glow: float = 0.22 + 0.12 * sin(_t * 2.4)
-			draw_circle(Vector2(0, -1 + y), 13.0, Color(1.0, 0.8, 0.3, glow * 0.6))
-			draw_circle(Vector2(0, -1 + y), 9.0, Color(1.0, 0.85, 0.4, glow))
-			draw_rect(Rect2(-6, -11 + y, 12, 19), o)
-			draw_rect(Rect2(-5, -10 + y, 10, 17), Color(1.0, 0.78, 0.2))
-			draw_rect(Rect2(-5, -10 + y, 10, 2), Color(1.0, 0.95, 0.6))
-			draw_rect(Rect2(-5, 5 + y, 10, 2), Color(0.8, 0.5, 0.12))
-			draw_rect(Rect2(-1, -8 + y, 3, 8), o)
-			draw_rect(Rect2(-1, 2 + y, 3, 3), o)
-			return
-		draw_rect(Rect2(-4, -7 + y, 8, 13), o)
-		draw_rect(Rect2(-3, -6 + y, 6, 11), Color(0.95, 0.92, 0.84))
-		draw_rect(Rect2(-3, -6 + y, 6, 1), Color(1.0, 1.0, 0.95))
-		draw_rect(Rect2(-1, -5 + y, 2, 5), o)
-		draw_rect(Rect2(-1, 2 + y, 2, 2), o)
+		var glow: float = (0.3 + 0.14 * sin(_t * 2.4)) if story else 0.0
+		QuestIcon.paint(self, Vector2(0, y), story, true, glow)
 
 
 ## Gallina escapada: la de las gallinas del corral, quieta y picoteando; si llegás corriendo se espanta (dos veces).

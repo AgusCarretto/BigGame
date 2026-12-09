@@ -487,8 +487,8 @@ func _refresh_journal() -> void:
 	var now := UiText.label(tr("NOW_LABEL") % Story.now_text(), UiText.SIZE, GOLD)
 	now.name = "Now"
 	now.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	now.custom_minimum_size = Vector2(296, 0)
-	_journal_list.add_child(now)
+	now.custom_minimum_size = Vector2(282, 0)
+	_journal_list.add_child(QuestIcon.row(now, true))
 	var act: Array = Quests.active()
 	# Las misiones secundarias aparecen con el juego abierto (presentación gradual).
 	if not Story.side_open() and act.is_empty():
@@ -502,14 +502,16 @@ func _refresh_journal() -> void:
 	for i: int in act.size():
 		var id: String = act[i]
 		var row := VBoxContainer.new()
-		row.name = "Quest_" + id
 		row.add_theme_constant_override("separation", 0)
 		row.add_child(UiText.label("%d. %s" % [i + 1, tr(Quests.def(id)["titulo"])], UiText.SIZE, UiKit.TEXT))
 		var step := UiText.label(Quests.step_text(id), UiText.SIZE, MUTED)
 		step.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		step.custom_minimum_size = Vector2(296, 0)
+		step.custom_minimum_size = Vector2(282, 0)
 		row.add_child(step)
-		_journal_list.add_child(row)
+		# R2.5: el "!" celeste de lo secundario, el mismo que llevan los vecinos.
+		var line: HBoxContainer = QuestIcon.row(row, false)
+		line.name = "Quest_" + id
+		_journal_list.add_child(line)
 		var m: Vector2i = Quests.marker(id)
 		if m.x >= 0:
 			marks.append([m, i + 1])
@@ -673,5 +675,5 @@ class JournalMap extends Control:
 		for m: Array in marks:
 			var p: Vector2 = Vector2(m[0]) * 2.0 + Vector2(1, 1)
 			draw_rect(Rect2(p - Vector2(7, 9), Vector2(14, 18)), Color(0.13, 0.09, 0.08))
-			draw_rect(Rect2(p - Vector2(6, 8), Vector2(12, 16)), Color(1.0, 0.84, 0.3))
+			draw_rect(Rect2(p - Vector2(6, 8), Vector2(12, 16)), QuestIcon.SIDE)
 			draw_string(UiText.font(), p + Vector2(-4, 5), str(m[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(0.13, 0.09, 0.08))
