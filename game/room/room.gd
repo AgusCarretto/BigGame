@@ -204,13 +204,13 @@ func _read_markers() -> void:
 				"S":
 					_player_spawn = _cell_center(c)
 					_reserved.append(c)
-				"E", "M", "B", "D", "J", "W":
+				"E", "M", "B", "D", "J", "W", "I":
 					_enemy_spawns.append(_cell_center(c))
 					if not _spawns.has(_char(c)):
 						_spawns[_char(c)] = [] as Array[Vector2]
 					(_spawns[_char(c)] as Array[Vector2]).append(_cell_center(c))
 					_reserved.append(c)
-				"P", "C", "L":
+				"P", "C", "L", "q", "o":
 					_reserved.append(c)
 				"X", "O", "^":
 					_exits[_char(c)] = _cell_center(c)

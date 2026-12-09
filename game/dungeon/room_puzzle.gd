@@ -50,6 +50,8 @@ var pits: LightPuzzle.PitField
 var wave_points: Dictionary = {} # "2" | "3" -> Array[Vector2]
 var nests: Array[SlimeNest] = []
 var _nest_wait: float = 0.0
+## Ya avisó que la placa de baba no la aprieta el jugador (una vez por entrada a la sala).
+var _told_slime_plate: bool = false
 var _pcfg: Dictionary = {}
 var _rect: Rect2i
 var _text: PackedStringArray
@@ -379,6 +381,10 @@ func _update_plates() -> void:
 	for p: PressurePlate in plates:
 		var down: bool = false
 		if p.slime_only:
+			if not _told_slime_plate and player and is_instance_valid(player) and p.covers(player.global_position, margin):
+				_told_slime_plate = true
+				message.emit(tr("DUNGEON_SLIME_PLATE"))
+				sound.emit("hollow", 1.1)
 			# Solo una baba: si está apoyada cerca, se pega encima y la sostiene.
 			for sl: Slime in slimes:
 				if sl.is_stuck() and sl.global_position.distance_to(p.global_position) < 6.0:
@@ -487,6 +493,7 @@ func _check() -> void:
 
 ## Al entrar: si no está resuelta, todo vuelve a su lugar; los barriles que explotaron vuelven siempre.
 func on_enter() -> void:
+	_told_slime_plate = false
 	var solved_now: bool = is_solved()
 	for b: PushBlock in blocks:
 		if not solved_now or b.gone:
