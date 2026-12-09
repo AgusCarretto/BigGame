@@ -46,6 +46,8 @@ Resumidas; el detalle está en el doc de cada una.
 
 Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2.
 
+**M5.1 en curso (dónde retomar).** Hecho y commiteado: motor del piso 2 (placa de baba `q`, nido `o`, polvo del muro falso, hongos que brillan, penumbra, apagón), la Baba Reina (`QueenSlime`, letra `I`, babitas, remate `GooBurst`), la Hoja de la Reina, el piso (`data/rooms/zona1/piso2.json`, `tools/mapas/plantillas_piso2.js`, receta `recetas/gruta.json`) y los tests `floor2_test` y `queen_test`. Falta: `docs/diseno/assets-faltantes.md`, capturas y ronda de `/pulido-visual` del piso 2 (10+ defectos, antes y después en `docs/capturas-mazmorra/m5-1/`), `docs/decisiones-m5.md`, `CLAUDE.md`, versión 0.13.0, suite completa, push e itch.
+
 | Sub-hito | Piso | Nombre | Nuevo | Élite o jefe |
 |---|---|---|---|---|
 | M5.1 | 2 | La Gruta de los Hongos | más pelea: emboscadas en penumbra, placas que sostiene un enemigo, muros falsos | Baba Reina |
