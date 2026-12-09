@@ -52,16 +52,13 @@ func _initialize() -> void:
 	await process_frame
 	var pr: Prologue = boot.prologue
 	_check(pr != null, "Nueva partida empieza el prólogo")
-	_check_eq(pr.frame_count(), 5, "5 cuadros")
+	_check_eq(pr.frame_count(), 5, "5 planos")
 	_check(pr.skip_visible(), "Saltar está a la vista")
 	await _real(0.6)
-	_check_eq(pr.subtitle(), tr("PROLOGUE_1"), "subtítulo del primer cuadro")
+	_check(pr.index == 0, "arranca en el primer plano")
 	for i: int in pr.frame_count():
-		var cfg: Dictionary = pr.data["cuadros"][i]
-		_check(ResourceLoader.exists(cfg["imagen"]), "cuadro %d: imagen" % (i + 1))
-		for lang: String in ["es", "en"]:
-			_check(ResourceLoader.exists("res://assets/voz/%s/%s.wav" % [lang, cfg["voz"]]), "cuadro %d: voz en %s" % [i + 1, lang])
-		_check(pr.frame_length(i) >= float(pr.data["minimo"]), "cuadro %d dura al menos el mínimo (%.1f s)" % [i + 1, pr.frame_length(i)])
+		for layer: Dictionary in pr.data["planos"][i]["capas"]:
+			_check(ResourceLoader.exists(layer["imagen"]), "plano %d: imagen" % (i + 1))
 	var ended: Array = [false]
 	pr.finished.connect(func() -> void: ended[0] = true)
 	pr.skip()

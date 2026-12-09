@@ -1,14 +1,12 @@
 {
-	"_comentario": "Prólogo (historia.md, 11.1): un cuadro por frase. La voz es assets/voz/<idioma>/<voz>.wav (tools/voz/generar.js). Cada cuadro dura lo que la voz más 'pausa' (como mínimo 'minimo' segundos); la imagen entra con un fundido de 'fundido' segundos y se acerca despacio hasta 'zoom'. El cuadro 1 tiene 11 viajeros a propósito (Amparo, historia.md, sección 3).",
-	"minimo": 4.5,
-	"pausa": 1.4,
-	"fundido": 1.2,
-	"zoom": 1.07,
-	"cuadros": [
-		{"imagen": "res://assets/prologo/prologo_01.jpg", "texto": "PROLOGUE_1", "voz": "prologo_01"},
-		{"imagen": "res://assets/prologo/prologo_02.jpg", "texto": "PROLOGUE_2", "voz": "prologo_02"},
-		{"imagen": "res://assets/prologo/prologo_03.jpg", "texto": "PROLOGUE_3", "voz": "prologo_03"},
-		{"imagen": "res://assets/prologo/prologo_04.jpg", "texto": "PROLOGUE_4", "voz": "prologo_04"},
-		{"imagen": "res://assets/prologo/prologo_05.jpg", "texto": "PROLOGUE_5", "voz": "prologo_05"}
+	"_comentario": "Prólogo (historia.md, 11.1). Una narración por idioma (assets/voz/prologo_<idioma>.wav) y los tiempos de cada plano en data/prologo_tiempos.json (tools/audio/prologo_voz.js), en el mismo orden que 'planos'. Cada plano tiene una o más 'capas' (de atrás hacia adelante); 'profundidad' multiplica el paneo de esa capa (parallax: el fondo poco, el frente más; con una sola capa, 1). Durante el plano la cámara va de zoom[0] a zoom[1] y de paneo[0] a paneo[1] (px de la pantalla de 640×360), sin parar. Entre planos, fundido cruzado de 'fundido' s centrado en el corte; al terminar la voz, fundido a negro de 'fundido_final' s. El plano 1 tiene 11 viajeros a propósito (Amparo, historia.md, sección 3). Para los 8 planos con capas: cambiar 'planos' acá y volver a correr tools/audio/prologo_voz.ps1.",
+	"fundido": 0.6,
+	"fundido_final": 1.0,
+	"planos": [
+		{"capas": [{"imagen": "res://assets/prologo/prologo_01.jpg", "profundidad": 1.0}], "zoom": [1.06, 1.16], "paneo": [[-14, 4], [14, -4]]},
+		{"capas": [{"imagen": "res://assets/prologo/prologo_02.jpg", "profundidad": 1.0}], "zoom": [1.16, 1.06], "paneo": [[10, -6], [-10, 6]]},
+		{"capas": [{"imagen": "res://assets/prologo/prologo_03.jpg", "profundidad": 1.0}], "zoom": [1.06, 1.14], "paneo": [[0, 8], [0, -8]]},
+		{"capas": [{"imagen": "res://assets/prologo/prologo_04.jpg", "profundidad": 1.0}], "zoom": [1.08, 1.18], "paneo": [[12, 0], [-12, 0]]},
+		{"capas": [{"imagen": "res://assets/prologo/prologo_05.jpg", "profundidad": 1.0}], "zoom": [1.18, 1.06], "paneo": [[-8, -6], [8, 6]]}
 	]
 }

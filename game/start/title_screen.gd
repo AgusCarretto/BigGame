@@ -28,6 +28,8 @@ func setup(hour: float, has_save: bool) -> void:
 
 func _ready() -> void:
 	layer = 10
+	# R2.6: la voz y las imágenes del prólogo se cargan en segundo plano mientras se mira el título.
+	Prologue.prefetch()
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_root)

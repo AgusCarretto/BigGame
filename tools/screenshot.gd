@@ -23,8 +23,8 @@ func _initialize() -> void:
 			screen = p
 		root.add_child(screen)
 		var frame: int = int(mode.get_slice(":", 1)) if mode.contains(":") and mode.begins_with("prologo") else 1
-		for i: int in frame - 1:
-			(screen as Prologue).call("_next")
+		if screen is Prologue:
+			(screen as Prologue).seek((screen as Prologue).frame_start(frame - 1) + 1.0)
 		await _wait(3.2)
 		_save_shot(out)
 		return

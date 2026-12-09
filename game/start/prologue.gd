@@ -1,32 +1,83 @@
 class_name Prologue
 extends CanvasLayer
-## Prólogo (historia.md §11.1, datos en data/prologo.json): cuadros de imagen que entran con un fundido y se acercan
-## despacio, un subtítulo por cuadro que aparece al ritmo de la voz en off (provisoria, TTS) y música suave. "Saltar"
-## siempre a la vista. Al terminar (o al saltar) funde a negro y avisa con `finished`.
+## Prólogo (historia.md §11.1). Una narración por idioma (provisoria) y planos que la acompañan (R2.6):
+## - data/prologo.json: los planos, cada uno con sus capas (de atrás hacia adelante, con su profundidad para el
+##   parallax) y su movimiento (zoom y paneo, de punta a punta del plano, sin parar);
+## - data/prologo_tiempos.json (tools/audio/prologo_voz.ps1): por idioma, el audio y cuándo empieza y termina cada
+##   plano. Los cortes caen en las pausas de la voz, con un fundido cruzado corto; el último plano termina con la voz.
+## El reloj es la voz misma (posición de reproducción), así la imagen nunca se adelanta ni se atrasa. "Saltar" está
+## a la vista desde el principio. Al terminar (o al saltar) funde a negro y avisa con `finished`.
+## La voz y las imágenes se piden en segundo plano desde el título (`prefetch`), para que el arranque no se trabe.
 
 signal finished
 
 const DATA_PATH: String = "res://data/prologo.json"
-const VOICE_DIR: String = "res://assets/voz/%s/%s.wav"
-const END_FADE: float = 0.8
+const TIMES_PATH: String = "res://data/prologo_tiempos.json"
+const SKIP_FADE: float = 0.6
 
 var data: Dictionary
+## Lo del idioma que suena: {"audio", "duracion", "frases", "planos"}.
+var times: Dictionary
+var lang: String = "es"
+## El plano que se está viendo (el último que empezó a entrar).
 var index: int = -1
 var _root: Control
-var _images: Array[TextureRect] = []
-var _subtitle: Label
+var _planes: Dictionary = {} # índice -> Control con sus capas
 var _black: ColorRect
 var _voice: AudioStreamPlayer
 var _skip: Button
 var _done: bool = false
 var _t: float = 0.0
-var _length: float = 0.0
-var _tweens: Array[Tween] = []
+var _started: bool = false
+
+
+## El idioma de la voz: el de Opciones; si no se eligió, el del sistema. Español salvo que sea inglés.
+static func voice_language() -> String:
+	var chosen: String = ""
+	var settings: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Settings")
+	if settings:
+		chosen = str(settings.get("language"))
+	if chosen == "":
+		chosen = TranslationServer.get_locale()
+	return "en" if chosen.begins_with("en") else "es"
+
+
+static func load_json(p: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(p))
+
+
+## Lo de un idioma en la tabla de tiempos (en español si no está).
+static func times_for(language: String) -> Dictionary:
+	var all: Dictionary = load_json(TIMES_PATH)["idiomas"]
+	return all.get(language, all["es"])
+
+
+## Pide en segundo plano la voz y las imágenes del idioma actual (lo llama el título, mientras se lo mira).
+static func prefetch() -> void:
+	var t: Dictionary = times_for(voice_language())
+	_request(str(t["audio"]))
+	for plane: Dictionary in load_json(DATA_PATH)["planos"]:
+		for layer: Dictionary in plane["capas"]:
+			_request(str(layer["imagen"]))
+
+
+static func _request(p: String) -> void:
+	if ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		ResourceLoader.load_threaded_request(p)
+
+
+## Lo pedido con `prefetch` (espera si todavía no está), o se carga ahora.
+static func _fetch(p: String) -> Resource:
+	if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		return ResourceLoader.load_threaded_get(p)
+	return load(p)
 
 
 func _ready() -> void:
 	layer = 12
-	data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+	data = load_json(DATA_PATH)
+	lang = voice_language()
+	times = times_for(lang)
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -35,32 +86,6 @@ func _ready() -> void:
 	back.color = Color(0.02, 0.01, 0.03)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(back)
-	for i: int in 2:
-		var img := TextureRect.new()
-		img.set_anchors_preset(Control.PRESET_FULL_RECT)
-		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		img.modulate.a = 0.0
-		_root.add_child(img)
-		_images.append(img)
-	# Franja oscura abajo para que el subtítulo se lea sobre cualquier imagen.
-	var band := ColorRect.new()
-	band.color = Color(0.02, 0.01, 0.03, 0.55)
-	band.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	band.offset_top = -64
-	_root.add_child(band)
-	_subtitle = UiText.label("", UiText.SIZE, Color(0.97, 0.93, 0.84))
-	_subtitle.name = "Subtitle"
-	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_subtitle.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_subtitle.offset_top = -60
-	_subtitle.offset_bottom = -6
-	_subtitle.offset_left = 40
-	_subtitle.offset_right = -40
-	_root.add_child(_subtitle)
 	_black = ColorRect.new()
 	_black.color = Color(0.02, 0.01, 0.03)
 	_black.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -76,90 +101,151 @@ func _ready() -> void:
 	_skip.pressed.connect(skip)
 	_root.add_child(_skip)
 	_voice = AudioStreamPlayer.new()
+	_voice.name = "Voice"
 	_voice.bus = &"SFX"
+	_voice.stream = _fetch(str(times["audio"]))
 	add_child(_voice)
 	var audio: Node = get_node_or_null("/root/Audio")
 	if audio:
 		audio.call("play_music", "prologo", 1.0, true)
-	_next()
+	_update()
+	_voice.play()
+	_started = true
 
 
 func frame_count() -> int:
-	return (data["cuadros"] as Array).size()
+	return (data["planos"] as Array).size()
 
 
-func subtitle() -> String:
-	return _subtitle.text
+## Cuánto dura el audio de este idioma (la voz entera).
+func length() -> float:
+	return float(times["duracion"])
+
+
+func audio_path() -> String:
+	return str(times["audio"])
+
+
+## Cuándo empieza y termina el plano `i` (sin contar los fundidos).
+func frame_start(i: int) -> float:
+	return float(times["planos"][i]["desde"])
+
+
+func frame_end(i: int) -> float:
+	return float(times["planos"][i]["hasta"])
+
+
+func frame_length(i: int) -> float:
+	return frame_end(i) - frame_start(i)
+
+
+## El reloj del prólogo (s desde que empezó la voz).
+func time() -> float:
+	return _t
 
 
 func skip_visible() -> bool:
 	return _skip.is_visible_in_tree()
 
 
-## La voz del cuadro `i` en el idioma actual (en inglés si no hay en ese idioma).
-func voice_path(i: int) -> String:
-	var lang: String = "es" if TranslationServer.get_locale().begins_with("es") else "en"
-	var id: String = data["cuadros"][i]["voz"]
-	var p: String = VOICE_DIR % [lang, id]
-	return p if ResourceLoader.exists(p) else VOICE_DIR % ["en", id]
-
-
-## Cuánto dura el cuadro `i`: la voz más la pausa, nunca menos del mínimo.
-func frame_length(i: int) -> float:
-	var stream: AudioStream = load(voice_path(i))
-	var voice: float = stream.get_length() if stream else 0.0
-	return maxf(float(data["minimo"]), voice + float(data["pausa"]))
+## Salta a `seconds` (herramientas de captura).
+func seek(seconds: float) -> void:
+	_t = clampf(seconds, 0.0, length())
+	_voice.play(_t)
+	_update()
 
 
 func skip() -> void:
 	if _done:
 		return
 	_done = true
-	for t: Tween in _tweens:
-		t.kill()
-	_voice.stop()
-	var tw := create_tween()
-	tw.tween_property(_black, "modulate:a", 1.0, END_FADE)
-	tw.tween_callback(func() -> void: finished.emit())
+	var tw := create_tween().set_parallel()
+	tw.tween_property(_black, "modulate:a", 1.0, SKIP_FADE)
+	tw.tween_property(_voice, "volume_db", -40.0, SKIP_FADE)
+	tw.chain().tween_callback(func() -> void:
+		_voice.stop()
+		finished.emit())
 
 
 func _process(delta: float) -> void:
-	if _done or index < 0:
+	if _done or not _started:
 		return
+	# El reloj avanza solo y se corrige con la posición de la voz (si el audio corre), así no se desfasan.
 	_t += delta
-	if _t >= _length:
-		_next()
+	if _voice.playing:
+		var pos: float = _voice.get_playback_position()
+		if pos > 0.0 and absf(pos - _t) > 0.08:
+			_t = pos
+	_update()
+	# Termina con la voz: el fundido final cierra justo cuando ella termina.
+	var end_fade: float = float(data["fundido_final"])
+	_black.modulate.a = clampf((_t - (length() - end_fade)) / end_fade, 0.0, 1.0)
+	if _t >= length():
+		_done = true
+		_voice.stop()
+		finished.emit()
 
 
-func _next() -> void:
-	index += 1
-	if index >= frame_count():
-		skip()
-		return
-	var cfg: Dictionary = data["cuadros"][index]
-	var img: TextureRect = _images[index % 2]
-	var old: TextureRect = _images[(index + 1) % 2]
-	img.texture = load(cfg["imagen"])
-	_root.move_child(img, 2)
-	img.pivot_offset = _root.size / 2.0
-	img.scale = Vector2.ONE
-	_t = 0.0
-	_length = frame_length(index)
+## Arma, mueve y desvanece los planos según el reloj.
+func _update() -> void:
 	var fade: float = float(data["fundido"])
-	var tw := create_tween().set_parallel()
-	tw.tween_property(img, "modulate:a", 1.0, fade)
-	tw.tween_property(old, "modulate:a", 0.0, fade)
-	tw.tween_property(img, "scale", Vector2.ONE * float(data["zoom"]), _length + fade).set_trans(Tween.TRANS_SINE)
-	_tweens.append(tw)
-	# Subtítulo: entra con la voz, letra a letra, y termina un poco antes que ella.
-	_subtitle.text = tr(cfg["texto"])
-	_subtitle.visible_ratio = 0.0
-	var stream: AudioStream = load(voice_path(index))
-	var talk: float = stream.get_length() if stream else _length - 1.0
-	var st := create_tween()
-	st.tween_interval(0.3)
-	st.tween_property(_subtitle, "visible_ratio", 1.0, maxf(0.5, talk * 0.85))
-	_tweens.append(st)
-	if stream:
-		_voice.stream = stream
-		_voice.play()
+	index = -1
+	for i: int in frame_count():
+		var a0: float = frame_start(i) - fade / 2.0
+		var a1: float = frame_end(i) + fade / 2.0
+		if i == 0:
+			a0 = 0.0
+		if _t < a0 - 1.0 or _t > a1:
+			# Fuera de su tramo: no ocupa memoria de video.
+			if _planes.has(i):
+				(_planes[i] as Node).queue_free()
+				_planes.erase(i)
+			continue
+		var node: Control = _planes.get(i)
+		if node == null:
+			node = _build(i)
+			_planes[i] = node
+		var alpha: float = clampf((_t - a0) / fade, 0.0, 1.0)
+		node.modulate.a = alpha
+		node.visible = _t >= a0
+		if _t >= a0:
+			index = i
+		_move(i, node, clampf((_t - a0) / (a1 - a0), 0.0, 1.0))
+
+
+func _build(i: int) -> Control:
+	var plane: Dictionary = data["planos"][i]
+	var node := Control.new()
+	node.name = "Plane%d" % (i + 1)
+	node.set_anchors_preset(Control.PRESET_FULL_RECT)
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for layer: Dictionary in plane["capas"]:
+		var img := TextureRect.new()
+		img.set_anchors_preset(Control.PRESET_FULL_RECT)
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		img.texture = _fetch(str(layer["imagen"]))
+		img.set_meta(&"depth", float(layer.get("profundidad", 1.0)))
+		node.add_child(img)
+	_root.add_child(node)
+	# Los planos que entran van arriba de los que salen; el negro y "Saltar", arriba de todo.
+	_root.move_child(node, 1 + _planes.size())
+	_root.move_child(_black, -1)
+	_root.move_child(_skip, -1)
+	return node
+
+
+## Movimiento continuo de punta a punta del plano: zoom y paneo, cada capa según su profundidad.
+func _move(i: int, node: Control, u: float) -> void:
+	var plane: Dictionary = data["planos"][i]
+	var z: Array = plane.get("zoom", [1.0, 1.0])
+	var p: Array = plane.get("paneo", [[0, 0], [0, 0]])
+	var s: float = lerpf(float(z[0]), float(z[1]), u)
+	var pan := Vector2(lerpf(float(p[0][0]), float(p[1][0]), u), lerpf(float(p[0][1]), float(p[1][1]), u))
+	for c: Node in node.get_children():
+		var img := c as TextureRect
+		img.pivot_offset = _root.size / 2.0
+		img.scale = Vector2.ONE * s
+		img.position = pan * float(img.get_meta(&"depth", 1.0))

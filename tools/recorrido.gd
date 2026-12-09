@@ -74,9 +74,8 @@ func _start() -> void:
 	await process_frame
 	var pr: Prologue = boot.prologue
 	for i: int in pr.frame_count():
-		await _until(func() -> bool: return pr.index >= i, 30.0)
-		# Casi al final del cuadro, con el subtítulo entero.
-		await _wait(maxf(0.5, pr.frame_length(i) - 0.5))
+		# Casi al final de cada plano (antes del fundido al siguiente).
+		await _until(func() -> bool: return pr.time() >= pr.frame_end(i) - 1.0, 40.0)
 		if i in [0, 2, 4]:
 			await _shot("prologo_cuadro%d" % (i + 1))
 	pr.skip()
