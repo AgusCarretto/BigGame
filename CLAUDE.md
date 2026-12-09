@@ -2,6 +2,7 @@
 
 Acción y aventura de aldea y mazmorra (con bajadas; ya no es roguelite), Godot 4.7, celular en horizontal, resolución base 640×360, pixel art nítido (filtro Nearest).
 
+- **Estado actual, decisiones vigentes y próximo paso: [docs/estado.md](docs/estado.md)** (leerlo al empezar).
 - Diseño: [docs/gdd-roguelite.md](docs/gdd-roguelite.md)
 - Guía visual (paleta, luz, reglas y vara de calidad): [docs/diseno/biblia-de-arte.md](docs/diseno/biblia-de-arte.md). La skill `/pulido-visual` la aplica, pero es manual: solo corre cuando el usuario la escribe. Hasta tener la base jugable, a los hitos les alcanza con un visual aceptable.
 - Arte, qué se usa y qué falta: [docs/arte-inventario.md](docs/arte-inventario.md)
@@ -16,11 +17,12 @@ Se responde en español.
 
 - **Modo ahorro de límite:**
   - Respuestas cortas.
-  - Sin subagentes.
+  - Sin subagentes salvo que lo pida.
   - Leer los archivos por partes y solo lo necesario; no volver a leer lo que ya se leyó en la sesión.
   - Mientras se trabaja, correr solo los tests relacionados; la suite completa (`-All`) antes de cada commit de fase.
   - Preguntar antes de tareas grandes.
 - Antes de cambios grandes, proponer el plan en pocas líneas y esperar el OK.
+- Al cerrar cada hito, actualizá `docs/estado.md`.
 - **Decisiones chicas:** las toma Claude y las lista al final de la fase.
 - Commits chicos y descriptivos, uno por funcionalidad. Al cerrar una fase: commit, push, captura, lista de decisiones y **publicar en itch** (`tools/publish_itch.ps1`).
 - Después de cada cambio, correr los tests headless que corresponden y revisar errores en la salida.
@@ -251,6 +253,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - monedas que vuelan al contador (`Hud.fly_coin`);
     - remate del Capitán (`Main._captain_finale`, `BoneBurst`, `VictoryBanner`, `feel.remate`).
     - `tests/feel_test.gd`.
+  - **R2.5, últimos detalles (v0.12.5):** "!" de historia y secundario con forma y color propios (`QuestIcon`), vida y "Ahora:" al 80 % como mínimo (`Hud.VITAL_MIN`), el "+N" solo en la mazmorra y explicado la primera vez, y la etapa `fondo` después del Capitán. `tests/details_test.gd`; capturas con `tools/capturas_r2.gd -- 5`.
   - **Cierre de R2:** recorrido en `docs/revision/recorrido-r2/` y ojos nuevos en `docs/revision/ojos-nuevos-r2.md` (qué mejoró y qué queda antes del M5).
 
 ## Pendiente de decidir

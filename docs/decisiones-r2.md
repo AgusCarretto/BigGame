@@ -263,3 +263,35 @@ Capturas: [docs/capturas-r2/4/](capturas-r2/4/). Las `antes_*` salen de la misma
     - el HUD se transparenta de más;
     - el "+N" del oro no se explica;
     - el objetivo no cambia después del élite.
+
+## R2.5: últimos detalles antes del M5 (v0.12.5)
+
+Los cuatro pendientes del cierre de R2. Hito corto, sin rondas de pulido.
+
+### El "!"
+
+1. **Qué pasaba de verdad:** el "!" de las capturas 14 y 40 del recorrido no era de una misión del cofre: era el dorado de la historia, sobre Elías, pero a −74 px de sus pies (la cabeza llega a −46). Flotaba tan alto que caía sobre el cofre de la plaza, que está detrás.
+2. **Ahora va pegado a la cabeza** (−62 la historia, −58 la secundaria; `QuestWorld.STORY_MARK_Y`, `SIDE_MARK_Y`), y el de la historia tiene un piquito hacia abajo que señala a quien lo lleva.
+3. **Forma y color** (`QuestIcon`, una sola pieza para el mundo, el HUD y el diario): historia dorada, alta, con piquito y halo; secundaria celeste y redonda (más chica que el de historia, pero no tanto: más chica se leía como un "0").
+4. **Coherencia:** en el HUD, "Ahora:" lleva el "!" dorado mientras no hay brújula, y después la brújula con el aro dorado. En el diario, "Ahora:" va con el dorado y cada misión con el celeste; los números del mapa del diario pasan a celeste.
+5. **Antes de la primera vuelta no hay "!" secundario:** ya lo decía R2.1 (`Quests.unlocked`). Ahora `Quests.has_something` también lo exige, así una partida vieja con algo activo no lo muestra.
+
+### HUD
+
+6. **La vida y "Ahora:" nunca bajan del 80 %** (`Hud.VITAL_MIN`): van en su propio lienzo (`_vital`). El resto del bloque (nivel, oro, hora) y el fondo siguen bajando al 30 % sobre lo importante. "Ahora:" conserva su franja oscura, que es lo que lo hace legible sobre la plaza al mediodía (captura 04).
+
+### El "+N" del oro
+
+7. **En la superficie el oro va directo al guardado** (`Main._on_coin`): el "+1" del murciélago de la plaza era el primer "+N" que veía un jugador nuevo, y ahí "oro de esta bajada" no tiene sentido. El "+N" es solo de la mazmorra.
+8. **Bolsita verde** al lado del "+N" y, **la primera vez** que llega una moneda abajo, una línea debajo de "Ahora:" con piquito: "Oro de esta bajada: si caés, perdés una parte." Dura 6 s en reloj real y queda vista en la partida (`Progress.story["visto_oro_bajada"]`). El aviso de arriba la esquiva (`Hud.avoid_rect`).
+
+### Después del Capitán
+
+9. **Etapa nueva `fondo`** entre `piso1` y `volviste` (`data/historia.json`): vencido el Capitán en la primera bajada, cuando se fue el cartel de victoria (`capitan.espera`, 3,2 s), "Ahora:" pasa a "Volvé a la aldea a contarlo: subí por la escalera del descanso." Apunta a lo que ya existe (la escalera del descanso, Simón esperando en la boca, Elías) y sigue historia.md §11.5 y §11.6 sin adelantar nada.
+10. En el juego abierto no cambia: después del primer regreso "Ahora:" ya sale del piso más hondo.
+
+### Pruebas
+
+11. `tests/details_test.gd`: sin "!" secundario antes de la primera vuelta y con él después, el de la historia pegado a la cabeza, vida y "Ahora:" al 80 % sobre un enemigo, oro de la aldea al guardado, la línea del "+N" una sola vez y el "Ahora:" que cambia al vencer al Capitán (y Simón esperando al subir).
+
+Capturas: [docs/capturas-r2/5/](capturas-r2/5/) (`tools/capturas_r2.gd -- 5`).
