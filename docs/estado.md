@@ -57,6 +57,8 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso: M5, pisos 2 a 5
 
+**M5.4a en curso (2026-12-10):** hechos el "Ahora:" por piso, el test de la reja de la Encapuchada, el piso 5 (salas, Caballero del Juramento, nota de Simón, firma, Sala del Rey vacía) y sus tests (commit 507a0b6). Falta: dos rondas de pulido con la skill (`docs/capturas-pulido/mazmorra-piso5/`), FPS antes y después, docs (decisiones, CLAUDE.md, assets que faltan), v0.16.0, suite, push e itch.
+
 Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1, M5.2 y M5.3 hechos; sigue el M5.4 (piso 5, La Cámara del Juramento, con el Rey Esqueleto).**
 
 | Sub-hito | Piso | Nombre | Nuevo | Élite o jefe |
