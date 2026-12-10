@@ -8,9 +8,9 @@
 	"revivir": {
 		"base": 150,
 		"por_piso": 50,
-		"factor_repetido": 2.0,
+		"factor_repetido": 2,
 		"vida": 0.5,
-		"invulnerable": 2.0
+		"invulnerable": 2
 	},
 	"pergamino": {
 		"precio": 60,
@@ -18,7 +18,10 @@
 		"canalizar": 1.2
 	},
 	"cofre_comun": {
-		"oro": [15, 35],
+		"oro": [
+			15,
+			35
+		],
 		"pocion": 0.2,
 		"pergamino": 0.08,
 		"material": 0.35,
@@ -29,7 +32,24 @@
 		"bolsa_grande": 5,
 		"precio": 30,
 		"paquete": 5,
-		"cofre": [2, 3]
+		"cofre": [
+			2,
+			3
+		]
+	},
+	"vasija": {
+		"_comentario": "M5.3: vasijas de barro (todos los pisos). por_sala: cuántas se sortean contra la pared en las salas sin puzzle (además de las letras v del plano). Al romperla: oro (entre min y max, por piso como los cofres) con chance oro_prob, una bomba con chance bomba_prob (solo con la bolsa), una poción con chance pocion_prob.",
+		"por_sala": [
+			0,
+			2
+		],
+		"oro": [
+			1,
+			4
+		],
+		"oro_prob": 0.65,
+		"bomba_prob": 0.15,
+		"pocion_prob": 0.04
 	},
 	"pergamino_enemigo": 0.01,
 	"oro_extra_por_piso": 0.35,

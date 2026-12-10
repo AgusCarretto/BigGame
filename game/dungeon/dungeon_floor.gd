@@ -34,6 +34,8 @@ signal fountain_used
 signal altar_touched(a: Altar)
 ## Cambiar la música (el easter egg del eco pide la caja de música).
 signal music_requested(id: String)
+## M5.3: se rompió una vasija: el botín chico que suelta ({oro, bombas, pocion}).
+signal pot_broken(pos: Vector2, loot: Dictionary)
 
 const SLIDE: float = 0.3
 const PUZZLES_PATH: String = "res://data/puzzles.json"
@@ -74,6 +76,8 @@ var _blackout_t: float = 0.0
 var _blackout_on: bool = false
 var _blackout_k: float = 1.0
 var _brng := RandomNumberGenerator.new()
+## M5.3: las vasijas del piso.
+var pots: Array[Pot] = []
 
 
 func _ready() -> void:
@@ -99,6 +103,7 @@ func _ready() -> void:
 		_build_fountain(r)
 		_build_altar(r)
 		_build_eco(r)
+		_build_pots(r)
 		# M5.1: en la gruta la pista de un muro falso es el polvo que cae de la grieta.
 		var dust: String = str((r["cfg"].get("pista", {}) as Dictionary).get("polvo", ""))
 		if dust != "":
@@ -225,6 +230,55 @@ func _build_things(r: Dictionary) -> void:
 			continue
 		_make_chest(r["id"], i, false)
 
+
+## M5.3: vasijas. Las de la letra v del plano y, en las salas sin puzzle de piezas (placas, bloques, barriles, luz,
+## pozos, nidos), unas pocas sorteadas contra la pared ("vasija" → "por_sala" en data/economia.json). El sorteo es por
+## bajada: cada vez están en otro lado. Rotas, quedan rotas hasta la próxima bajada.
+const POT_FREE_LETTERS: String = "QqKHNZYGVUo"
+
+func _build_pots(r: Dictionary) -> void:
+	var cfg: Dictionary = Progress.econ().get("vasija", {})
+	var cells: Array[Vector2i] = FloorPlan.letters(r, "v")
+	var rid: String = str(r["id"])
+	var text: PackedStringArray = r["texto"]
+	var puzzle: bool = false
+	for line: String in text:
+		for ch: String in POT_FREE_LETTERS:
+			puzzle = puzzle or line.contains(ch)
+	var range_: Array = r["cfg"].get("vasijas", cfg.get("por_sala", [0, 0]))
+	if not puzzle and not (r.get("etiquetas", []) as Array).has("elite"):
+		var rng := Incursion.rng(floor_id, "vasijas:" + rid) if Incursion.active() else RandomNumberGenerator.new()
+		if not Incursion.active():
+			rng.seed = hash([floor_id, rid])
+		var room: Room = rooms[rid]
+		var rect: Rect2i = r["rect"]
+		for c: Vector2i in room.free_wall_cells(rng, rng.randi_range(int(range_[0]), int(range_[1]))):
+			cells.append(c + rect.position)
+	for t: Vector2i in cells:
+		var pot := Pot.new()
+		pot.tile = t
+		pot.key = "vasija:%s:%d,%d" % [rid, t.x, t.y]
+		pot.broken = Incursion.chest_taken(floor_id, pot.key)
+		pot.position = Vector2(t * 32) + Vector2(16, 16)
+		pot.broke.connect(_on_pot)
+		add_child(pot)
+		pots.append(pot)
+
+
+## Botín de una vasija rota: se sortea con la bajada (la misma vasija da lo mismo si se vuelve a armar el piso).
+func _on_pot(pot: Pot) -> void:
+	Incursion.take_chest(floor_id, pot.key)
+	sound.emit("crumble", 1.6)
+	var cfg: Dictionary = Progress.econ().get("vasija", {})
+	var rng := Incursion.rng(floor_id, pot.key) if Incursion.active() else RandomNumberGenerator.new()
+	var gold_r: Array = cfg.get("oro", [1, 3])
+	var floor_n: int = int(plan.data.get("piso", 1))
+	var gold: int = 0
+	if rng.randf() < float(cfg.get("oro_prob", 0.6)):
+		gold = roundi(rng.randi_range(int(gold_r[0]), int(gold_r[1])) * (1.0 + float(Progress.econ()["oro_extra_por_piso"]) * maxi(0, floor_n - 1)))
+	var bomb: bool = rng.randf() < float(cfg.get("bomba_prob", 0.0)) and Progress.has_bombs()
+	var potion: bool = rng.randf() < float(cfg.get("pocion_prob", 0.0))
+	pot_broken.emit(pot.global_position, {"oro": gold, "bombas": 1 if bomb else 0, "pocion": potion})
 
 ## Fuente del descanso ($): cura una vez por entrada al piso (el piso se arma de nuevo cada vez que se entra).
 func _build_fountain(r: Dictionary) -> void:
@@ -705,6 +759,9 @@ func explode(pos: Vector2, kind: String = "barril") -> void:
 				(b as ExplosiveBarrel).light_fuse(float(cfg.get("cadena", 0.15)))
 	if crumbled:
 		sound.emit("crumble", 0.8)
+	for pot: Pot in pots:
+		if not pot.broken and pot.global_position.distance_to(pos) <= radius:
+			pot.shatter()
 
 
 ## Un golpe de espada a un muro falso (suena hueco y cae polvo; a los tres golpes se rompe) o a una pared agrietada

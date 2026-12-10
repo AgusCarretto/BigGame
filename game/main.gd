@@ -609,6 +609,7 @@ func _build() -> void:
 				boss_bar.visible = df.enemies_in(id).any(func(en: Variant) -> bool: return en is SkeletonBoss or en is QueenSlime or en is BigWorm))
 		df.spawn_requested.connect(func(letter: String, pos: Vector2) -> void: _spawn(letter, pos))
 		df.exploded.connect(_on_explosion)
+		df.pot_broken.connect(_on_pot_loot)
 		df.music_requested.connect(_music)
 		df.altar_touched.connect(func(a: Altar) -> void:
 			_sfx("portal", 0.75)
@@ -1355,6 +1356,20 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 		c.launch(Vector2.from_angle(randf() * TAU), 1.8 if boss else 1.0)
 		c.collected.connect(func(v: int) -> void: _on_coin(v, c.global_position))
 
+
+## M5.3: lo que suelta una vasija rota: monedas que saltan (las trae el imán) y, a veces, una bomba o una poción.
+func _on_pot_loot(at: Vector2, loot: Dictionary) -> void:
+	var gold: int = int(loot.get("oro", 0))
+	for v: int in Coin.split(gold, 3):
+		var c := Coin.new()
+		c.value = v
+		c.player = player
+		room.add_child(c)
+		c.global_position = at
+		c.launch(Vector2.from_angle(randf() * TAU), 0.7)
+		c.collected.connect(func(v2: int) -> void: _on_coin(v2, c.global_position))
+	if int(loot.get("bombas", 0)) > 0 or bool(loot.get("pocion", false)):
+		_on_loot({"bombas": int(loot.get("bombas", 0)), "pocion": bool(loot.get("pocion", false))})
 
 ## Un material que salta como las monedas (lo trae el mismo imán).
 func _drop_material(id: String, pos: Vector2) -> void:

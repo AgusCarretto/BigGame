@@ -208,13 +208,13 @@ func _read_markers() -> void:
 				"S":
 					_player_spawn = _cell_center(c)
 					_reserved.append(c)
-				"E", "M", "B", "D", "J", "W", "I", "g", "w", "c":
+				"E", "M", "B", "D", "J", "W", "I", "g", "w", "c", "a", "t":
 					_enemy_spawns.append(_cell_center(c))
 					if not _spawns.has(_char(c)):
 						_spawns[_char(c)] = [] as Array[Vector2]
 					(_spawns[_char(c)] as Array[Vector2]).append(_cell_center(c))
 					_reserved.append(c)
-				"P", "C", "L", "q", "o", "r":
+				"P", "C", "L", "q", "o", "r", "v", "h", "d":
 					_reserved.append(c)
 				"X", "O", "^":
 					_exits[_char(c)] = _cell_center(c)
@@ -901,6 +901,24 @@ func _under_buttons(c: Vector2i) -> bool:
 			return true
 	return false
 
+
+## M5.3: celdas libres contra la pared, sorteadas con `rng` (para las vasijas): piso sin letra, sin decoración, lejos
+## de las marcas y de las puertas, y no debajo de los botones táctiles.
+func free_wall_cells(rng: RandomNumberGenerator, n: int) -> Array[Vector2i]:
+	var cand: Array[Vector2i] = []
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if _char(c) == "." and not _occupied.has(c) and _next_to_wall(c) and _far_from_reserved(c, 2) and not _under_buttons(c):
+				cand.append(c)
+	var out: Array[Vector2i] = []
+	while out.size() < n and not cand.is_empty():
+		var c: Vector2i = cand.pop_at(rng.randi() % cand.size())
+		if out.any(func(o: Vector2i) -> bool: return absi(o.x - c.x) + absi(o.y - c.y) <= 2):
+			continue
+		out.append(c)
+		_occupied[c] = true
+	return out
 
 func _far_from_reserved(c: Vector2i, margin: int) -> bool:
 	for r: Vector2i in _reserved:

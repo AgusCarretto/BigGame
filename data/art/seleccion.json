@@ -69,6 +69,23 @@
 				"hurt"
 			]
 		},
+		"arquero": {
+			"tipo": "enemigo",
+			"cuerpo": "male",
+			"piezas": [
+				"shadow",
+				"body_skeleton",
+				"heads_skeleton",
+				"weapon_ranged_bow_normal:light",
+				"weapon_ranged_bow_arrow:arrow"
+			],
+			"animaciones": [
+				"idle",
+				"walk",
+				"shoot",
+				"hurt"
+			]
+		},
 		"tendera": {
 			"tipo": "npc",
 			"cuerpo": "female",
@@ -4194,6 +4211,11 @@
 			"archivo": "assets/propio/rocas.png",
 			"pieza": "propio_rocas",
 			"descripcion": "rocas que se rompen con bombas y sus escombros, dibujadas por tools/arte/minas.js"
+		},
+		{
+			"archivo": "assets/propio/vasijas.png",
+			"pieza": "propio_vasijas",
+			"descripcion": "vasijas de barro que se rompen (tres) y sus pedazos, dibujadas por tools/arte/vasijas.js"
 		},
 		{
 			"archivo": "assets/propio/gusano.png",
