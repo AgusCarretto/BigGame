@@ -83,7 +83,7 @@ func _think(delta: float) -> void:
 			if pick >= 0:
 				_start(pick as Attack, to)
 			else:
-				velocity = to.normalized() * float(cfg["speed"]) * _speedup()
+				velocity = _chase_velocity(to)
 				_visual.play("walk", to, 0.6 * _speedup())
 		State.WINDUP:
 			velocity = Vector2.ZERO
@@ -109,6 +109,11 @@ func _think(delta: float) -> void:
 			velocity = Vector2.ZERO
 			if _timer <= 0.0:
 				state = State.CHASE
+
+
+## Cómo camina mientras persigue (los gemelos lo cambian para tomar distancia).
+func _chase_velocity(to: Vector2) -> Vector2:
+	return to.normalized() * float(cfg["speed"]) * _speedup()
 
 
 ## Qué ataque usar a esa distancia (-1 = seguir caminando). No repite el mismo tres veces seguidas.

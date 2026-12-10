@@ -11,6 +11,8 @@ const BACK: Color = Color(0.12, 0.08, 0.14, 0.9)
 const FRAME: Color = Color(0.79, 0.66, 0.42)
 
 var boss: Enemy
+## M5.3: los Capitanes gemelos comparten una barra (la vida de los dos sumada).
+var group: Array[Enemy] = []
 var _shown: float = 1.0
 var _trail: float = 1.0
 var _alpha: float = 0.0
@@ -49,7 +51,18 @@ func bind(b: Enemy) -> void:
 		_name.text = tr("QUEEN_NAME")
 	if b is BigWorm and _name:
 		_name.text = tr("WORM_NAME")
-	boss.defeated.connect(func() -> void: _gone = true)
+	boss.defeated.connect(func() -> void: _gone = group.all(func(e: Enemy) -> bool: return not is_instance_valid(e) or e.is_dead()))
+
+
+## Una barra para varios (los gemelos): se va cuando caen todos.
+func bind_group(list: Array) -> void:
+	for e: Variant in list:
+		group.append(e)
+	boss = group[0]
+	if _name:
+		_name.text = tr("TWINS_NAME")
+	for e: Enemy in group:
+		e.defeated.connect(func() -> void: _gone = group.all(func(x: Enemy) -> bool: return not is_instance_valid(x) or x.is_dead()))
 
 
 func fraction() -> float:
@@ -57,7 +70,15 @@ func fraction() -> float:
 
 
 func _process(delta: float) -> void:
-	if boss and is_instance_valid(boss):
+	if not group.is_empty():
+		var hp: int = 0
+		var most: int = 0
+		for e: Enemy in group:
+			if is_instance_valid(e):
+				hp += maxi(0, e.get_health().hp)
+				most += e.get_health().max_hp
+		_shown = float(hp) / maxi(1, most)
+	elif boss and is_instance_valid(boss):
 		_shown = float(boss.get_health().hp) / maxi(1, boss.get_health().max_hp)
 	elif not _gone:
 		_gone = true
@@ -67,6 +88,14 @@ func _process(delta: float) -> void:
 	_draw.queue_redraw()
 	if _gone and _alpha <= 0.0:
 		queue_free()
+
+
+func _raging() -> bool:
+	var list: Array = group.duplicate() if not group.is_empty() else [boss]
+	for e: Variant in list:
+		if e != null and is_instance_valid(e) and not (e as Enemy).is_dead() and (e as Enemy).has_method("raging") and bool((e as Enemy).call("raging")):
+			return true
+	return false
 
 
 ## Lo que ocupa (nombre arriba y barra debajo), arriba al centro.
@@ -81,6 +110,6 @@ func _on_draw() -> void:
 	_draw.draw_rect(r.grow(2), Color(FRAME, a))
 	_draw.draw_rect(r.grow(1), Color(BACK, a * BACK.a))
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _trail, r.size.y)), Color(TRAIL, a))
-	var fill: Color = RAGE if boss and is_instance_valid(boss) and boss.has_method("raging") and bool(boss.call("raging")) else FILL
+	var fill: Color = RAGE if _raging() else FILL
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _shown, r.size.y)), Color(fill, a))
 	_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * _shown, 2)), Color(1, 1, 1, 0.25 * a))

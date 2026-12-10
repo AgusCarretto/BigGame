@@ -58,6 +58,8 @@ var exits: Array[RoomExit] = []
 ## Vida que se conserva entre pisos durante una bajada (0 = llena).
 var run_hp: int = 0
 var boss_bar: BossBar
+## M5.3: el primer Capitán gemelo espera al segundo para formar la pareja.
+var _twin_wait: TwinCaptain
 var _rooms: Array = []
 var _room_cfg: Dictionary
 var _alive_enemies: int = 0
@@ -600,7 +602,9 @@ func _build() -> void:
 		df.room_entered.connect(func(id: String) -> void:
 			_save()
 			for en: Variant in df.enemies_in(id):
-				if en is CaptainSkeleton and not is_instance_valid(boss_bar):
+				if en is TwinCaptain and not is_instance_valid(boss_bar):
+					_twins_bar(df.enemies_in(id).filter(func(x: Variant) -> bool: return x is TwinCaptain))
+				elif en is CaptainSkeleton and not is_instance_valid(boss_bar):
 					_boss_setup(en)
 				if (en is QueenSlime or en is BigWorm) and not is_instance_valid(boss_bar):
 					_elite_bar(en)
@@ -853,6 +857,15 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			e = SkeletonBoss.new()
 		"W":
 			e = CaptainSkeleton.new()
+		"t":
+			var tw := TwinCaptain.new()
+			# M5.3: se juntan de a dos (el primero que aparece espera al segundo).
+			if is_instance_valid(_twin_wait) and _twin_wait.partner == null and not _twin_wait.is_dead():
+				TwinCaptain.pair(_twin_wait, tw)
+				_twin_wait = null
+			else:
+				_twin_wait = tw
+			e = tw
 		"I":
 			e = QueenSlime.new()
 		"g":
@@ -893,7 +906,10 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 		_queen_setup(e)
 	if e is CaptainSkeleton:
 		var cap: CaptainSkeleton = e
-		cap.defeated.connect(_captain_finale.bind(cap))
+		if cap is TwinCaptain:
+			cap.defeated.connect(_twin_finale.bind(cap))
+		else:
+			cap.defeated.connect(_captain_finale.bind(cap))
 		cap.blocked.connect(func(at: Vector2) -> void:
 			fx.number(cap, tr("SHIELD_BLOCK"), BLOCK_COLOR)
 			fx.hitstop(0.04)
@@ -1262,6 +1278,59 @@ func _captain_finale(cap: CaptainSkeleton) -> void:
 		audio.call("play_music", music, 1.2)
 
 
+## M5.3: una barra para los dos Capitanes gemelos (y el golpe al piso levanta polvo, como el del Capitán).
+func _twins_bar(list: Array) -> void:
+	var bar := BossBar.new()
+	bar.name = "BossBar"
+	add_child(bar)
+	bar.bind_group(list)
+	boss_bar = bar
+	for t: Variant in list:
+		(t as SkeletonBoss).slammed.connect(_slam_dust)
+
+
+## M5.3: cae un gemelo. Si queda el otro: se desarma en huesos con una pausa corta y el otro se enoja (aviso). Si era
+## el último: el remate entero del Capitán, con su cartel.
+func _twin_finale(t: TwinCaptain) -> void:
+	if not t.alone():
+		var at: Vector2 = t.global_position
+		fx.hitstop(0.12)
+		camera.shake(4.0, 0.3)
+		t.visible = false
+		var bones := BoneBurst.new()
+		room.add_child(bones)
+		bones.global_position = at
+		bones.burst(10)
+		_sfx("crumble", 0.9)
+		_sfx("bones", 0.8)
+		toast.show_text(tr("TWIN_RAGE"), HUD_GOLD)
+		return
+	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
+	var at2: Vector2 = t.global_position
+	fx.hitstop(float(cfg["pausa"]))
+	camera.shake(float(cfg["sacudida"]), 0.5)
+	_screen_flash(float(cfg["destello"]))
+	t.visible = false
+	var b2 := BoneBurst.new()
+	room.add_child(b2)
+	b2.global_position = at2
+	b2.burst(int(cfg["huesos"]))
+	_sfx("crumble", 0.8)
+	_sfx("bones", 0.7)
+	VictoryBanner.show_on(hud, tr("TWINS_DEFEATED"))
+	var audio: Node = get_node_or_null("/root/Audio")
+	var music: String = str(audio.call("current_music_id")) if audio else ""
+	if audio:
+		audio.call("stop_music", 0.15)
+	_sfx("victory")
+	fx.set_base_time_scale(float(cfg["camara_lenta"]))
+	await get_tree().create_timer(float(cfg["lenta_dura"]), true, false, true).timeout
+	if not _ended:
+		fx.set_base_time_scale(1.0)
+	await get_tree().create_timer(float(cfg["musica_vuelve"]), true, false, true).timeout
+	if audio and music != "" and str(audio.call("current_music_id")) == "":
+		audio.call("play_music", music, 1.2)
+
 ## M5.1, remate de la Baba Reina (como el del Capitán): pausa, destello, sacudida, revienta en gotas que caen y quedan
 ## como charcos, la corona sale volando y rueda, y el cartel grande. Valores en combat.json → feel.remate.
 func _queen_finale(q: QueenSlime) -> void:
@@ -1353,7 +1422,7 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 		return
 	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
 	total = roundi(total * (1.0 + Blessings.total("oro")))
-	var boss: bool = letter in ["W", "J", "I", "w"]
+	var boss: bool = letter in ["W", "J", "I", "w", "t"]
 	var econ: Dictionary = Progress.econ()
 	for v: int in Coin.split(total, int(econ["monedas_max_jefe"] if boss else econ["monedas_max_por_enemigo"])):
 		var c := Coin.new()
@@ -1535,7 +1604,7 @@ func _incursion_floor() -> String:
 func _plan_spawn(letter: String, pos: Vector2) -> void:
 	var key: String = Incursion.enemy_key(pos)
 	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
-	if df and letter in ["W", "I", "w"] and df.elite_beaten(pos):
+	if df and letter in ["W", "I", "w", "t"] and df.elite_beaten(pos):
 		return
 	# La baba coronada aparece hasta que le sacás la corona.
 	if letter == "c" and Progress.cosmetics.has("corona_baba"):

@@ -298,6 +298,9 @@
 		"sin_escudo_embestida": 0.06,
 		"_comentario": "M5.3, los Capitanes gemelos (élite del piso 4): el Capitán con menos vida, sin refuerzos, y se turnan para embestir: el que tiene el turno embiste cuando pasaron turno_espera s; el otro solo pega de cerca. Solo, embiste más (sin_pareja_embestida) y se apura (sin_pareja_rapidez).",
 		"turno_espera": 2.2,
+		"turno_apuro": 2.0,
+		"turno_carrera": 0.6,
+		"embestida_carrera": 110,
 		"embestida_minima": 60,
 		"sin_pareja_embestida": 0.05,
 		"sin_pareja_rapidez": 1.25
