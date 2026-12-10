@@ -530,6 +530,14 @@ NOW_DEEPER,Go deeper: reach floor %d.,Bajá más hondo: llegá al piso %d.
 NOW_DEEPER_SHORT,Reach floor %d,Llegar al piso %d
 NOW_BOSS,Defeat the boss of floor %d.,Vencé al jefe del piso %d.
 NOW_BOSS_SHORT,Defeat the boss (floor %d),Vencer al jefe (piso %d)
+NOW_FLOOR2,Follow the compass through the mushrooms.,Seguí la brújula entre los hongos.
+NOW_FLOOR2_SHORT,Follow the compass,Seguir la brújula entre los hongos
+NOW_FLOOR3,Follow the tracks to the bottom.,Seguí las vías hasta el fondo.
+NOW_FLOOR3_SHORT,Follow the tracks down,Seguir las vías hasta el fondo
+NOW_FLOOR4,Follow the light of the stained glass.,Seguí la luz de los vitrales.
+NOW_FLOOR4_SHORT,Follow the window light,Seguir la luz de los vitrales
+NOW_FLOOR5,Reach the bottom of the Caves.,Llegá al fondo de las Cuevas.
+NOW_FLOOR5_SHORT,Reach the Caves bottom,Llegar al fondo de las Cuevas
 STORY_SIMON_DOOR,"Finally! Come on, the square is down that way.","¡Por fin! Vamos, la plaza es para abajo."
 STORY_BAT_SIMON_1,A bat!,¡Un murciélago!
 STORY_BAT_SIMON_2,"Hit it, hit it!","¡Pegale, pegale!"

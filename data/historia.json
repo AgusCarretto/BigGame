@@ -68,6 +68,7 @@
 	],
 	"_libre": "En 'libre' el 'Ahora:' sale del piso más hondo: NOW_DEEPER con el piso que sigue, o NOW_BOSS al llegar al del jefe.",
 	"piso_jefe": 5,
+	"ahora_piso": {"2": "NOW_FLOOR2", "3": "NOW_FLOOR3", "4": "NOW_FLOOR4", "5": "NOW_FLOOR5"},
 	"capitan": {
 		"_doc": "R2.5: vencido el Capitán en la primera bajada, la etapa pasa a 'fondo' (volvé a contarlo) 'espera' s reales después, cuando ya se fue el cartel de victoria.",
 		"espera": 3.2

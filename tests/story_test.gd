@@ -137,6 +137,11 @@ func _initialize() -> void:
 	await _real(0.5)
 	_check((v.find_child("BoardRead", true, false) as Interactable).enabled, "y el tablero")
 	_check(main.hud.shown_goal() == tr("NOW_DEEPER_SHORT") % 2, "Ahora: llegar al piso 2")
+	var was_deep: int = Progress.deepest
+	for f: int in [2, 3, 4, 5]:
+		Progress.deepest = f
+		_check_eq(Story.now_text(true), tr("NOW_FLOOR%d_SHORT" % f), "Ahora: la pista del piso %d" % f)
+	Progress.deepest = was_deep
 
 	_section("Las vueltas siguientes")
 	main.call("_on_entrance")

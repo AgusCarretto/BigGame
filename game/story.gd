@@ -83,6 +83,11 @@ static func now_text(short: bool = false) -> String:
 	if key != "":
 		return tr_key(key + tail)
 	var boss: int = int(data().get("piso_jefe", 5))
+	# Mientras el piso más hondo es uno de los nuevos, una pista propia del piso (ahora_piso).
+	var by_floor: Dictionary = data().get("ahora_piso", {})
+	var own: String = str(by_floor.get(str(Progress.deepest), ""))
+	if own != "" and int(Progress.kills.get("boss", 0)) <= 0:
+		return tr_key(own + tail)
 	var next_floor: int = mini(Progress.deepest + 1, boss)
 	if Progress.deepest >= boss and int(Progress.kills.get("boss", 0)) <= 0:
 		return tr_key("NOW_BOSS" + tail) % boss
