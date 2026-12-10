@@ -45,7 +45,8 @@
 			"alfa": 0.55,
 			"lateral": 10,
 			"alfa_lateral": 0.35
-		}
+		},
+		"tinte": "#bfa894"
 	},
 	"columna": {
 		"recorte": "puntales",
@@ -75,7 +76,7 @@
 		"fps": 5,
 		"luz": {
 			"color": "#ffc070",
-			"energia": 1.1,
+			"energia": 1.2,
 			"escala": 2.6,
 			"titileo": 0.07,
 			"sombras": false,
@@ -88,7 +89,7 @@
 				9
 			],
 			"adentro": 12,
-			"energia": 0.24,
+			"energia": 0.36,
 			"escala": 0.9,
 			"filas_este": [
 				4
@@ -181,9 +182,10 @@
 			"pieza": "mineral",
 			"donde": "junto_pared",
 			"cantidad": [
-				1,
-				2
-			]
+				0,
+				1
+			],
+			"lejos_de_botones": true
 		},
 		{
 			"recorte": "minas",
@@ -192,7 +194,8 @@
 			"cantidad": [
 				0,
 				1
-			]
+			],
+			"lejos_de_botones": true
 		},
 		{
 			"recorte": "cajas",
@@ -223,8 +226,8 @@
 	],
 	"lejos_de_spawn": 3,
 	"luz": {
-		"ambiente": "#f0caa0",
-		"brillo": 1.22
+		"ambiente": "#e6cfb6",
+		"brillo": 1.08
 	},
 	"polvo": {
 		"cantidad": 46,
@@ -407,6 +410,18 @@
 					0,
 					32,
 					32
+				],
+				"tope_h": [
+					256,
+					0,
+					32,
+					32
+				],
+				"tope_v": [
+					288,
+					0,
+					32,
+					32
 				]
 			},
 			"pie": {
@@ -441,5 +456,6 @@
 				]
 			}
 		}
-	}
+	},
+	"_comentario_pulido": "Pulido M5.2 (ronda 1): la piedra de la pared teñida (tinte), luz menos naranja (1.22 -> 1.08), faroles laterales más fuertes, topes al final de las vías, menos mineral y nada de decoración bajo los botones táctiles (lejos_de_botones)."
 }

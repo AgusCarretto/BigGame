@@ -34,6 +34,10 @@ var _t: float = 0.0
 var _bit: bool = false
 var _bite_cd: float = 0.0
 var _crack_lines: Array = []
+## Surco que deja bajo tierra: [posición global, momento] cada TRAIL_STEP segundos.
+var _trail: Array = []
+const TRAIL_STEP: float = 0.08
+const TRAIL_LIFE: float = 0.9
 var _visual: SheetVisual
 var _mound: Node2D
 var _cracks: Node2D
@@ -125,6 +129,10 @@ func _think(delta: float) -> void:
 	_t += delta
 	_timer -= delta
 	_bite_cd = maxf(0.0, _bite_cd - delta)
+	if state == State.UNDER and (_trail.is_empty() or _t - float(_trail[-1][1]) >= TRAIL_STEP):
+		_trail.append([global_position, _t])
+		if _trail.size() > 12:
+			_trail.pop_front()
 	_mound.queue_redraw()
 	_cracks.queue_redraw()
 	var p: Player = target()
@@ -273,9 +281,21 @@ func _draw_mound() -> void:
 	if _dead or state != State.UNDER:
 		return
 	var k: float = size_k
-	_mound.draw_set_transform(Vector2(0, -1), 0.0, Vector2(1.0, 0.45))
-	_mound.draw_circle(Vector2.ZERO, 8.0 * k, Color(DIRT[0], 0.55))
-	_mound.draw_circle(Vector2(-1, -2) * k, 5.0 * k, Color(DIRT[1], 0.8))
+	# Pulido M5.2: antes era una mancha plana que se confundía con las del piso. Ahora deja un surco de tierra removida
+	# detrás y el montículo tiene volumen (sombra, cuerpo, cima clara y contorno), con un temblor mientras avanza.
+	var now: float = _t
+	for p: Array in _trail:
+		var age: float = now - float(p[1])
+		if age < TRAIL_LIFE:
+			var a: float = 0.45 * (1.0 - age / TRAIL_LIFE)
+			var at: Vector2 = (to_local(p[0]) - Vector2(2, 1) * k).round()
+			_mound.draw_rect(Rect2(at, Vector2(4, 2) * k), Color(DIRT[0], a))
+	var wob: float = roundf(sin(_t * 18.0)) * 0.5
+	_mound.draw_set_transform(Vector2(wob, 0), 0.0, Vector2(1.0, 0.5))
+	_mound.draw_circle(Vector2(1, 2) * k, 9.0 * k, Color(0.0, 0.0, 0.0, 0.3))
+	_mound.draw_circle(Vector2.ZERO, 8.0 * k, Color(0.12, 0.09, 0.07, 0.9))
+	_mound.draw_circle(Vector2.ZERO, 7.0 * k, DIRT[1])
+	_mound.draw_circle(Vector2(-1.5, -2) * k, 4.0 * k, DIRT[2])
 	_mound.draw_set_transform(Vector2.ZERO)
 	for i: int in 3:
 		var ph: float = fmod(_t * 3.0 + i * 0.33, 1.0)

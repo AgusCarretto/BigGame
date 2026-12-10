@@ -31,11 +31,14 @@ function outline(c, x0, y0, w, h, col) {
   add.forEach(([x, y]) => put(c, x, y, col));
 }
 
-const WOOD = [hex('#4a2c18'), hex('#6e4426'), hex('#946234'), hex('#ba8a50'), hex('#d8ac70')];
+// Pulido M5.2: madera vieja y gris (antes naranja saturado, competía con todo).
+const WOOD = [hex('#36261c'), hex('#503a2a'), hex('#6c523a'), hex('#8a6e50'), hex('#a68c6a')];
 const WOOD_OUT = hex('#24140c');
 const IRON = [hex('#2c2c36'), hex('#4a4a58'), hex('#727284'), hex('#a8a8bc')];
 const ROCK = [hex('#3e342e'), hex('#5a4c42'), hex('#7a6858'), hex('#9a8670'), hex('#bca88e')];
 const ROCK_OUT = hex('#1e1814');
+// Roca que se rompe: gris frío, para que no se confunda con el piso ni con el mineral (pulido M5.2).
+const ROCK_G = [hex('#20222c'), hex('#343846'), hex('#4c505f'), hex('#6a6e80'), hex('#8c90a2')];
 const FLAME = [hex('#ff7a24'), hex('#ffb040'), hex('#ffe08a'), hex('#fff8d8')];
 const GOLD = [hex('#b08a2a'), hex('#e8c45a'), hex('#fff0a8')];
 const BLUE = [hex('#2e6a8a'), hex('#5ab4d8'), hex('#c4f2ff')];
@@ -78,28 +81,38 @@ function disc(c, cx, cy, rx, ry, tones, line, bias = 0) {
   const c = canvas(96, 32);
   for (let f = 0; f < 3; f++) {
     const ox = f * 32;
+    // Pulido M5.2: más grande (vidrio de 11 × 12, antes 9 × 9) y con un halo tenue: la llama se perdía.
     // gancho de hierro clavado en la pared
-    rect(c, ox + 14, 4, 4, 2, IRON[1]); put(c, ox + 15, 4, IRON[3]);
-    put(c, ox + 16, 6, IRON[2]); put(c, ox + 16, 7, IRON[2]);
+    rect(c, ox + 14, 2, 4, 2, IRON[1]); put(c, ox + 15, 2, IRON[3]);
+    put(c, ox + 16, 4, IRON[2]); put(c, ox + 16, 5, IRON[2]);
     // asa
-    for (const [x, y] of [[13, 9], [14, 8], [15, 8], [17, 8], [18, 8], [19, 9]]) put(c, ox + x, y, IRON[2]);
+    for (const [x, y] of [[12, 8], [13, 7], [14, 6], [15, 6], [17, 6], [18, 6], [19, 7], [20, 8]]) put(c, ox + x, y, IRON[2]);
     // techo
-    rect(c, ox + 11, 10, 11, 2, IRON[1]); rect(c, ox + 12, 10, 9, 1, IRON[2]); put(c, ox + 13, 10, IRON[3]);
+    rect(c, ox + 9, 8, 15, 3, IRON[1]); rect(c, ox + 10, 8, 13, 1, IRON[2]); put(c, ox + 11, 8, IRON[3]);
     // vidrio con la llama
-    rect(c, ox + 12, 12, 9, 9, hex('#ffd27a', 255));
-    rect(c, ox + 13, 13, 7, 7, hex('#ffe6a8'));
-    const fl = [[[16, 14], [16, 15], [15, 16], [16, 16], [17, 16], [15, 17], [16, 17], [17, 17], [16, 18]],
-      [[17, 14], [16, 15], [17, 15], [15, 16], [16, 16], [17, 16], [16, 17], [15, 17], [17, 17], [16, 18]],
-      [[16, 13], [16, 14], [15, 15], [16, 15], [16, 16], [17, 16], [15, 17], [16, 17], [17, 17], [16, 18]]][f];
-    fl.forEach(([x, y], i) => put(c, ox + x, y, i < 2 ? FLAME[3] : i < 6 ? FLAME[2] : FLAME[1]));
-    put(c, ox + 16, 19, FLAME[0]);
+    rect(c, ox + 10, 11, 13, 12, hex('#e8a040'));
+    rect(c, ox + 11, 12, 11, 10, hex('#ffd27a'));
+    rect(c, ox + 13, 13, 7, 8, hex('#ffe6a8'));
+    const fl = [
+      [[16, 13], [16, 14], [15, 15], [16, 15], [17, 15], [15, 16], [16, 16], [17, 16], [14, 17], [15, 17], [16, 17], [17, 17], [18, 17], [15, 18], [16, 18], [17, 18], [16, 19]],
+      [[17, 13], [16, 14], [17, 14], [15, 15], [16, 15], [17, 15], [15, 16], [16, 16], [17, 16], [14, 17], [15, 17], [16, 17], [17, 17], [18, 17], [15, 18], [16, 18], [17, 18]],
+      [[16, 12], [16, 13], [15, 14], [16, 14], [17, 14], [15, 15], [16, 15], [17, 15], [14, 16], [15, 16], [16, 16], [17, 16], [18, 16], [15, 17], [16, 17], [17, 17], [16, 18]]][f];
+    fl.forEach(([x, y], i) => put(c, ox + x, y, i < 3 ? FLAME[3] : i < 8 ? FLAME[2] : FLAME[1]));
+    rect(c, ox + 15, 20, 3, 1, FLAME[0]);
+    // mecha
+    put(c, ox + 16, 21, IRON[0]);
     // barrotes
-    for (let y = 12; y < 21; y++) { put(c, ox + 12, y, IRON[1]); put(c, ox + 20, y, IRON[1]); }
-    rect(c, ox + 12, 15, 9, 1, IRON[1]);
+    for (let y = 11; y < 23; y++) { put(c, ox + 10, y, IRON[1]); put(c, ox + 22, y, IRON[1]); put(c, ox + 16, y, y > 11 && y < 21 ? hex('#c88838') : IRON[1]); }
     // base
-    rect(c, ox + 11, 21, 11, 2, IRON[1]); rect(c, ox + 12, 21, 9, 1, IRON[2]);
-    rect(c, ox + 14, 23, 5, 1, IRON[0]);
+    rect(c, ox + 9, 23, 15, 2, IRON[1]); rect(c, ox + 10, 23, 13, 1, IRON[2]);
+    rect(c, ox + 13, 25, 7, 1, IRON[0]);
     outline(c, ox, 0, 32, 32, hex('#100c10'));
+    // halo: un anillo de ámbar muy transparente alrededor del vidrio
+    for (let y = 8; y < 27; y++) for (let x = 6; x < 27; x++) {
+      if (get(c, ox + x, y)) continue;
+      const d = Math.hypot(x - 16, (y - 16) * 1.1);
+      if (d < 11.5) put(c, ox + x, y, hex('#ffb850', Math.round(70 * (1 - d / 11.5)) + 10));
+    }
   }
   encode(out('farol_pared.png'), c);
 })();
@@ -148,9 +161,10 @@ function plank(c, x, y, w, h, vertical, seed = 0) {
 })();
 
 // --- Piezas de la mina (hoja de 32×32; la viga ocupa dos alto) ---
-// Columnas: 0 vagoneta, 1 vagoneta cargada, 2 riel h, 3 riel v, 4 viga (32×64), 5 carretilla, 6 pico, 7 mineral
+// Columnas: 0 vagoneta, 1 vagoneta cargada, 2 riel h, 3 riel v, 4 viga (32×64), 5 carretilla, 6 pico, 7 mineral,
+// 8 tope de la vía horizontal, 9 tope de la vía vertical
 (function minas() {
-  const c = canvas(256, 64);
+  const c = canvas(320, 64);
   // Vagoneta (vista de tres cuartos, de frente): caja de hierro y madera sobre dos ruedas.
   for (let v = 0; v < 2; v++) {
     const ox = v * 32;
@@ -173,27 +187,49 @@ function plank(c, x, y, w, h, vertical, seed = 0) {
     }
     outline(c, ox, 0, 32, 32, hex('#100c0a'));
   }
-  // Rieles: dos barras de hierro sobre durmientes de madera (se dibujan en el piso, se repiten tile a tile).
-  for (let i = 0; i < 32; i++) {
-    for (const y of [11, 20]) { put(c, 64 + i, y, IRON[3]); put(c, 64 + i, y + 1, IRON[1]); }
-    for (const x of [11, 20]) { put(c, 96 + x, i, IRON[3]); put(c, 96 + x + 1, i, IRON[1]); }
-  }
-  for (const s of [3, 19]) {
-    for (let j = 8; j < 25; j++) for (let k = 0; k < 5; k++) {
-      if (get(c, 64 + s + k, j)) continue;
-      put(c, 64 + s + k, j, WOOD[k === 0 ? 3 : k === 4 ? 0 : 1 + (j % 5 === 0 ? 0 : 1)]);
+  // Rieles: dos barras de hierro sobre durmientes de madera (se dibujan en el piso, se repiten tile a tile). Pulido M5.2:
+  // hierro gastado con un brillo cada tanto (antes una línea blanca entera) y durmientes oscuros. `len` corta la vía
+  // (para los topes).
+  const rail = (ox, horizontal, len = 32, sleepers = [3, 19]) => {
+    for (let i = 0; i < len; i++) for (const a of [11, 20]) {
+      const top = i % 9 === 4 ? IRON[3] : IRON[2];
+      if (horizontal) { put(c, ox + i, a, top); put(c, ox + i, a + 1, IRON[0]); }
+      else { put(c, ox + a, i, top); put(c, ox + a + 1, i, IRON[0]); }
     }
-    for (let j = 8; j < 25; j++) for (let k = 0; k < 5; k++) {
-      if (get(c, 96 + j, s + k)) continue;
-      put(c, 96 + j, s + k, WOOD[k === 0 ? 3 : k === 4 ? 0 : 1 + (j % 5 === 0 ? 0 : 1)]);
+    for (const s of sleepers) for (let j = 8; j < 25; j++) for (let k = 0; k < 5; k++) {
+      const [x, y] = horizontal ? [ox + s + k, j] : [ox + j, s + k];
+      if (get(c, x, y)) continue;
+      put(c, x, y, WOOD[k === 0 ? 2 : k === 4 ? 0 : (j % 5 === 0 ? 0 : 1)]);
+    }
+  };
+  rail(64, true);
+  rail(96, false);
+  // Topes (fin de la vía en medio del piso): la vía hacia la derecha o hacia abajo y un paragolpes de madera.
+  rail(256, true, 22, [3]);
+  plank(c, 256 + 21, 6, 6, 21, true, 3);
+  rect(c, 256 + 21, 6, 6, 1, WOOD[4]);
+  for (const y of [9, 23]) put(c, 256 + 23, y, IRON[3]);
+  for (const y of [10, 19]) { rect(c, 256 + 18, y, 3, 3, IRON[1]); put(c, 256 + 18, y, IRON[3]); }
+  outline(c, 256 + 16, 4, 14, 25, WOOD_OUT);
+  rail(288, false, 20, [3]);
+  plank(c, 288 + 6, 20, 21, 6, false, 5);
+  rect(c, 288 + 6, 20, 21, 1, WOOD[4]);
+  for (const x of [8, 24]) put(c, 288 + x, 22, IRON[3]);
+  for (const x of [10, 19]) { rect(c, 288 + x, 17, 3, 3, IRON[1]); put(c, 288 + x, 17, IRON[3]); }
+  outline(c, 288 + 4, 15, 25, 14, WOOD_OUT);
+  // Viga de pared (32×64). Pulido M5.2: un poste al medio con cabezal y dos riostras en diagonal (las dos patas con el
+  // cabezal parecían el marco de una puerta).
+  plank(c, 128 + 12, 6, 8, 58, true, 2);
+  for (let i = 0; i < 14; i++) {
+    const y = 20 - i;
+    for (const [x0, dir] of [[12, -1], [19, 1]]) {
+      put(c, 128 + x0 + dir * i, y, WOOD[2]); put(c, 128 + x0 + dir * i, y + 1, WOOD[1]); put(c, 128 + x0 + dir * (i + 1), y + 1, WOOD[1]);
     }
   }
-  // Viga de pared (32×64): poste a la izquierda y derecha y cabezal arriba, contra la piedra.
-  plank(c, 128 + 2, 6, 6, 58, true, 2);
-  plank(c, 128 + 24, 6, 6, 58, true, 4);
   plank(c, 128 + 0, 2, 32, 6, false, 1);
-  rect(c, 128, 2, 32, 1, WOOD[4]);
-  for (const x of [4, 27]) { put(c, 128 + x, 4, IRON[3]); put(c, 128 + x, 5, IRON[0]); }
+  rect(c, 128, 2, 32, 1, WOOD[3]);
+  for (const x of [3, 28]) { put(c, 128 + x, 4, IRON[3]); put(c, 128 + x, 5, IRON[0]); }
+  for (const y of [9, 30, 50]) { put(c, 128 + 15, y, IRON[3]); put(c, 128 + 16, y + 1, IRON[0]); }
   outline(c, 128, 0, 32, 64, WOOD_OUT);
   // Carretilla de piedras
   plank(c, 160 + 6, 14, 18, 8, false, 6);
@@ -218,21 +254,22 @@ function plank(c, x, y, w, h, vertical, seed = 0) {
 // --- Rocas que se rompen (dos) y escombros ---
 (function rocas() {
   const c = canvas(96, 32);
+  // Pulido M5.2: más grandes y en gris frío (ROCK_G): eran del color del piso y del mineral.
   const shapes = [
-    [[16, 18, 11, 9], [10, 15, 6, 5], [21, 13, 6, 5]],
-    [[15, 19, 10, 8.5], [22, 17, 6, 6], [12, 12, 6, 5]],
+    [[16, 19, 13, 10], [9, 14, 7, 6], [22, 12, 7, 6.5]],
+    [[16, 20, 12.5, 9.5], [23, 15, 7, 7], [11, 12, 7, 6]],
   ];
   shapes.forEach((parts, v) => {
     const ox = v * 32;
-    for (const [x, y, rx, ry] of parts) disc(c, ox + x, y, rx, ry, ROCK, null, 0.15);
+    for (const [x, y, rx, ry] of parts) disc(c, ox + x, y, rx, ry, ROCK_G, null, 0.15);
     // grietas claras: se rompe con bombas
     const cr = v === 0 ? [[12, 14], [13, 15], [14, 15], [15, 16], [15, 17], [16, 18], [18, 17], [19, 16]] : [[18, 13], [17, 14], [17, 15], [16, 16], [15, 17], [14, 18], [16, 19], [17, 20]];
     cr.forEach(([x, y]) => put(c, ox + x, y, ROCK_OUT));
-    cr.forEach(([x, y]) => put(c, ox + x + 1, y + 1, ROCK[4]));
+    cr.forEach(([x, y]) => put(c, ox + x + 1, y + 1, ROCK_G[4]));
     outline(c, ox, 0, 32, 32, ROCK_OUT);
   });
   // escombros
-  for (const [x, y, r] of [[8, 22, 3], [14, 24, 2.5], [21, 21, 3.5], [25, 25, 2], [11, 27, 2], [18, 27, 2.4]]) disc(c, 64 + x, y, r, r * 0.75, ROCK.slice(0, 4), null);
+  for (const [x, y, r] of [[8, 22, 3], [14, 24, 2.5], [21, 21, 3.5], [25, 25, 2], [11, 27, 2], [18, 27, 2.4]]) disc(c, 64 + x, y, r, r * 0.75, ROCK_G.slice(0, 4), null);
   outline(c, 64, 0, 32, 32, ROCK_OUT);
   encode(out('rocas.png'), c);
 })();

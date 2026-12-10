@@ -95,15 +95,26 @@ func _on_death() -> void:
 	crown_dropped.emit(global_position)
 
 
-## La corona, chiquita y dorada, con una gema roja; brilla un píxel de vez en cuando.
+## La corona dorada con una gema roja, de 11 × 7 con contorno oscuro (pulido M5.2: la de 9 × 5 sin contorno se perdía
+## contra la baba); brilla un píxel de vez en cuando.
 func _draw_crown() -> void:
-	var y: float = -22.0 + (1.0 if _hop < 0.0 and fmod(_t, 0.8) < 0.4 else 0.0)
-	var o := Vector2(-4, y)
-	_crown.draw_rect(Rect2(o + Vector2(0, 2), Vector2(9, 3)), GOLD[0])
-	_crown.draw_rect(Rect2(o + Vector2(1, 2), Vector2(7, 2)), GOLD[2])
-	for x: float in [1.0, 4.0, 7.0]:
-		_crown.draw_rect(Rect2(o + Vector2(x, 0), Vector2(1, 2)), GOLD[2])
-	_crown.draw_rect(Rect2(o + Vector2(4, 3), Vector2(1, 1)), GEM)
-	_crown.draw_rect(Rect2(o + Vector2(1, 2), Vector2(2, 1)), GOLD[3])
+	var y: float = -24.0 + (1.0 if _hop < 0.0 and fmod(_t, 0.8) < 0.4 else 0.0)
+	var o := Vector2(-5, y)
+	var line := Color("#2a1a08")
+	# contorno: base y tres puntas
+	_crown.draw_rect(Rect2(o + Vector2(-1, 3), Vector2(13, 5)), line)
+	var points: Array = [[0.0, 2.0], [4.0, 3.0], [9.0, 2.0]]
+	for pt: Array in points:
+		_crown.draw_rect(Rect2(o + Vector2(pt[0] - 1.0, -1), Vector2(pt[1] + 2.0, 5)), line)
+	# oro
+	_crown.draw_rect(Rect2(o + Vector2(0, 4), Vector2(11, 3)), GOLD[1])
+	_crown.draw_rect(Rect2(o + Vector2(0, 4), Vector2(11, 1)), GOLD[2])
+	for pt: Array in points:
+		_crown.draw_rect(Rect2(o + Vector2(pt[0], 0), Vector2(pt[1], 4)), GOLD[2])
+	_crown.draw_rect(Rect2(o + Vector2(0, 0), Vector2(1, 4)), GOLD[3])
+	_crown.draw_rect(Rect2(o + Vector2(0, 6), Vector2(11, 1)), GOLD[0])
+	_crown.draw_rect(Rect2(o + Vector2(5, 4), Vector2(1, 2)), GEM)
+	_crown.draw_rect(Rect2(o + Vector2(2, 5), Vector2(1, 1)), GEM.lightened(0.2))
+	_crown.draw_rect(Rect2(o + Vector2(8, 5), Vector2(1, 1)), GEM.lightened(0.2))
 	if fmod(_t, 1.6) < 0.15:
-		_crown.draw_rect(Rect2(o + Vector2(7, -1), Vector2(1, 1)), Color.WHITE)
+		_crown.draw_rect(Rect2(o + Vector2(9, -1), Vector2(1, 1)), Color.WHITE)

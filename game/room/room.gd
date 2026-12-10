@@ -335,6 +335,8 @@ func _build_walls() -> void:
 	faces.name = "WallFaces"
 	faces.tile_set = ts
 	faces.z_index = -17
+	# Pulido M5.2: la receta puede teñir la piedra (en las minas, la de las galerías queda más oscura y terrosa).
+	faces.modulate = Color(str(cfg.get("tinte", "#ffffff")))
 	add_child(faces)
 	var tops: Array[Vector2i] = []
 	for y: int in _size.y:
@@ -692,6 +694,19 @@ func _build_rails() -> void:
 	layer.name = "Rails"
 	layer.z_index = -18
 	add_child(layer)
+	# Pulido M5.2: donde la vía termina en medio del piso (no contra una pared ni cruzando otra vía) lleva un tope de
+	# madera; antes los rieles se cortaban en seco.
+	var cells: Dictionary = {}
+	for seg: Array in rails:
+		var a := Vector2i(int(seg[0]), int(seg[1]))
+		var b := Vector2i(int(seg[2]), int(seg[3]))
+		var step := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
+		var c: Vector2i = a
+		while true:
+			cells[c] = true
+			if c == b or step == Vector2i.ZERO:
+				break
+			c += step
 	for seg: Array in rails:
 		var a := Vector2i(int(seg[0]), int(seg[1]))
 		var b := Vector2i(int(seg[2]), int(seg[3]))
@@ -700,7 +715,15 @@ func _build_rails() -> void:
 		var c: Vector2i = a
 		while true:
 			if _is_floor(c) or _char(c) in ["P", "r"]:
-				var s: Sprite2D = _sprite("minas", piece)
+				var end_dir := Vector2i.ZERO
+				if step != Vector2i.ZERO and c == b and _is_floor(b + step) and not cells.has(b + step):
+					end_dir = step
+				elif step != Vector2i.ZERO and c == a and _is_floor(a - step) and not cells.has(a - step):
+					end_dir = -step
+				var s: Sprite2D = _sprite("minas", piece if end_dir == Vector2i.ZERO or not (_atlas["minas"]["piezas"] as Dictionary).has("tope_h") else ("tope_v" if step.x == 0 else "tope_h"))
+				# El tope está dibujado al final de la vía hacia la derecha (horizontal) o hacia abajo (vertical).
+				s.flip_h = end_dir.x < 0
+				s.flip_v = end_dir.y < 0
 				s.position = _cell_center(c)
 				layer.add_child(s)
 				_occupied[c] = true
@@ -737,7 +760,7 @@ func _build_decor() -> void:
 				continue
 			if _same_piece_near(piece_at, c, wide, piece):
 				continue
-			if (rule.has("choca") or rule.has("brillo")) and _under_buttons(c):
+			if (rule.has("choca") or rule.has("brillo") or bool(rule.get("lejos_de_botones", false))) and _under_buttons(c):
 				continue
 			for k in wide:
 				_occupied[c + Vector2i(k, 0)] = true

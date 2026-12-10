@@ -90,6 +90,7 @@ class Explosion extends Node2D:
 	const FIRE: Color = Color(1.0, 0.58, 0.26)
 	const EMBER: Color = Color(1.0, 0.86, 0.72)
 	const WARM_FRAMES: int = 10
+	const SMOKE_FROM: int = 22
 	var _tex: Texture2D
 	var _cols: int = 10
 	var _cell: float = 100.0
@@ -129,7 +130,9 @@ class Explosion extends Node2D:
 		# La hoja apoya la explosión abajo del cuadro: el centro del estallido queda cerca del piso.
 		# Los primeros cuadros de la hoja son casi blancos: se tiñen de fuego y van aclarando (R2.3).
 		var k: float = clampf(float(f - FIRST_FRAME) / float(WARM_FRAMES), 0.0, 1.0)
-		draw_texture_rect_region(_tex, Rect2(Vector2(-_cell / 2.0, -_cell * 0.78), Vector2(_cell, _cell)), src, FIRE.lerp(EMBER, k))
+		# Pulido M5.2: el humo del final (cuadros oscuros de borde negro) se desvanece en vez de quedar como una mancha.
+		var fade: float = 1.0 - clampf(float(f - SMOKE_FROM) / float(LAST_FRAME - SMOKE_FROM), 0.0, 1.0) * 0.85
+		draw_texture_rect_region(_tex, Rect2(Vector2(-_cell / 2.0, -_cell * 0.78), Vector2(_cell, _cell)), src, Color(FIRE.lerp(EMBER, k), fade))
 
 
 ## M5.1: onda expansiva de la caída grande de la Baba Reina: un anillo en el piso que se abre hasta `radius` y se
@@ -145,6 +148,9 @@ static func shockwave(parent: Node, at: Vector2, radius: float) -> Node2D:
 
 class Shockwave extends Node2D:
 	var radius: float = 56.0
+	## Colores de los dos anillos (el de la Reina es verde; el de las explosiones, polvo).
+	var tint: Color = Color(0.85, 1.0, 0.75)
+	var tint_back: Color = Color(0.6, 0.9, 0.55)
 	var _t: float = 0.0
 	const LIFE: float = 0.45
 
@@ -161,5 +167,54 @@ class Shockwave extends Node2D:
 		var k: float = clampf(_t / LIFE, 0.0, 1.0)
 		var e: float = 1.0 - pow(1.0 - k, 3.0)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-		draw_arc(Vector2.ZERO, radius * e, 0.0, TAU, 48, Color(0.85, 1.0, 0.75, 0.8 * (1.0 - k)), 3.0)
-		draw_arc(Vector2.ZERO, radius * e * 0.7, 0.0, TAU, 40, Color(0.6, 0.9, 0.55, 0.45 * (1.0 - k)), 2.0)
+		draw_arc(Vector2.ZERO, radius * e, 0.0, TAU, 48, Color(tint, 0.8 * (1.0 - k)), 3.0)
+		draw_arc(Vector2.ZERO, radius * e * 0.7, 0.0, TAU, 40, Color(tint_back, 0.45 * (1.0 - k)), 2.0)
+
+
+## Pulido M5.2: la explosión deja el piso quemado un rato (mancha oscura de borde irregular, con brasas que se apagan)
+## y levanta un anillo de polvo del tamaño de su alcance. Antes solo quedaba el humo de la hoja.
+static func blast_marks(parent: Node, at: Vector2, radius: float) -> void:
+	var ring := shockwave(parent, at, radius)
+	ring.set("tint", Color(0.95, 0.82, 0.62))
+	ring.set("tint_back", Color(0.7, 0.58, 0.44))
+	var s := Scorch.new()
+	s.name = "Scorch"
+	parent.add_child(s)
+	s.global_position = at
+
+
+class Scorch extends Node2D:
+	const LIFE: float = 9.0
+	var _t: float = 0.0
+	var _blobs: Array = []
+	var _embers: Array = []
+
+	func _ready() -> void:
+		z_index = -17
+		for i: int in 9:
+			var a: float = TAU * float(i) / 9.0 + randf_range(-0.3, 0.3)
+			_blobs.append([Vector2.from_angle(a) * Vector2(randf_range(5, 11), randf_range(3, 6)), randf_range(4.0, 7.0)])
+		for i: int in 6:
+			_embers.append(Vector2(randf_range(-12, 12), randf_range(-6, 6)).round())
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _t >= LIFE:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var fade: float = clampf((LIFE - _t) / 2.5, 0.0, 1.0)
+		var dark := Color(0.08, 0.05, 0.04, 0.5 * fade)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.55))
+		draw_circle(Vector2.ZERO, 11.0, dark)
+		draw_set_transform(Vector2.ZERO)
+		for b: Array in _blobs:
+			draw_circle((b[0] as Vector2).round(), float(b[1]) * 0.6, Color(dark, dark.a * 0.7))
+		var glow: float = clampf(1.0 - _t / 2.2, 0.0, 1.0)
+		if glow > 0.0:
+			for i: int in _embers.size():
+				var on: bool = sin(_t * 9.0 + float(i) * 1.7) > -0.3
+				if on:
+					draw_rect(Rect2(_embers[i], Vector2.ONE), Color(1.0, 0.55 + 0.3 * glow, 0.2, glow))

@@ -669,6 +669,7 @@ func explode(pos: Vector2, kind: String = "barril") -> void:
 	var fx := DungeonFx.Explosion.new()
 	fx.position = pos
 	add_child(fx)
+	DungeonFx.blast_marks(self, pos, radius)
 	sound.emit("boom", 1.0)
 	exploded.emit(pos, kind)
 	for e: Variant in _enemies.keys():
