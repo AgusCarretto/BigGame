@@ -45,7 +45,9 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso: M5, pisos 2 a 5
 
-Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1 hecho; sigue el M5.2 (piso 3, Las Minas).**
+Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1 hecho; M5.2 (piso 3, Las Minas) en curso.**
+
+**Dónde retomar el M5.2 (2026-12-10):** ya están commiteados las bombas (bolsa, botón, explosión, rocas, tienda, cofres; `bombs_test`), los gusanos de roca chico y grande (`worm_test`), el piso 3 entero con sus 13 salas, la receta `minas.json`, los rieles, el suelo propio y la baba coronada (`floor3_test`), y el arte (`tools/arte/minas.js`). Falta: el pulido visual en dos rondas (`docs/capturas-pulido/mazmorra-piso3/`; capturas con `tools/capturas_piso3.gd`). Ya se vio que las vigas de la pared parecen puertas y que la luz está demasiado naranja. Después: el FPS, `docs/decisiones-m5.md` (sección M5.2), `assets-faltantes.md`, `CLAUDE.md`, la v0.14.0, la suite completa, el push y la publicación en itch.
 
 
 | Sub-hito | Piso | Nombre | Nuevo | Élite o jefe |
