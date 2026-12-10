@@ -53,7 +53,7 @@
 			18,
 			8
 		],
-		"color": "#bfb09c"
+		"color": "#96a0a6"
 	},
 	"antorcha": {
 		"recorte": "candelabro",
@@ -246,7 +246,7 @@
 			11
 		]
 	],
-	"_comentario_pulido": "Pulido M5.3 (ronda 1): columnas teñidas (el mármol blanco encandilaba), ambiente más cálido (el piso se veía violáceo), sin el montón de huesos LPC (parecía paja: va la huesera propia).",
+	"_comentario_pulido": "Pulido M5.3: columnas teñidas de gris (el mármol blanco encandilaba; con el ambiente cálido, un tinte cálido las volvía arena), ambiente más cálido (el piso se veía violáceo), sin el montón de huesos LPC (parecía paja: va la huesera propia).",
 	"atlas_extra": {
 		"osario": {
 			"png": "res://assets/propio/osario.png",

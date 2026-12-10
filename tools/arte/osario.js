@@ -226,6 +226,14 @@ function bigSkull(c, x, y, look = 0) {
     for (const x of [7, 15, 23]) { rect(c, ox + x - 1, 20, 4, 2, IRON[2]); put(c, ox + x - 1, 20, IRON[3]); }
     rect(c, ox + 13, 24, 6, 2, IRON[0]);
     candle(c, ox + 7, 20, 5, f); candle(c, ox + 15, 20, 7, f + 1); candle(c, ox + 23, 20, 4, f + 2);
+    // Pulido M5.3: llamas más anchas (de 1 px no se veían y el candelabro parecía un tridente gris).
+    for (const [x, h, k] of [[7, 5, f], [15, 7, f + 1], [23, 4, f + 2]]) {
+      const top = 20 - h, lean = (k % 3) - 1;
+      put(c, ox + x, top - 3, FLAME[1]); put(c, ox + x + 2, top - 3, FLAME[1]);
+      put(c, ox + x, top - 4, FLAME[0]); put(c, ox + x + 2, top - 4, FLAME[0]);
+      put(c, ox + x + 1, top - 3, FLAME[3]); put(c, ox + x + 1, top - 4, FLAME[2]);
+      put(c, ox + x + 1, top - 5, FLAME[2]); put(c, ox + x + 1 + lean, top - 6, FLAME[1]); put(c, ox + x + 1 + lean, top - 7, FLAME[0]);
+    }
     // cera chorreada
     put(c, ox + 9, 21, WAX[1]); put(c, ox + 17, 21, WAX[1]);
     outline(c, ox, 0, 32, 32, hex('#100c10'));
@@ -233,7 +241,7 @@ function bigSkull(c, x, y, look = 0) {
     for (let y = 4; y < 26; y++) for (let x = 2; x < 30; x++) {
       if (get(c, ox + x, y)) continue;
       const d = Math.hypot(x - 16, (y - 14) * 1.3);
-      if (d < 13) put(c, ox + x, y, hex('#ffc060', Math.round(50 * (1 - d / 13)) + 6));
+      if (d < 13) put(c, ox + x, y, hex('#ffc060', Math.round(80 * (1 - d / 13)) + 8));
     }
   }
   encode(out('candelabro.png'), c);

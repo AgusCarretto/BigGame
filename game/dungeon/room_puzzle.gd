@@ -340,6 +340,9 @@ func _build_mural(order: Array) -> void:
 	m.order = order
 	var cols: int = (_rect.size.x - 6) / 2
 	m.position = Vector2((_rect.position.x + cols + 6) * TILE, (_rect.position.y + 1) * TILE + 16)
+	# M5.3: "mural_x" (columna del centro, en la sala) lo saca de debajo de los botones de arriba a la derecha.
+	if _pcfg.has("mural_x"):
+		m.position.x = (_rect.position.x + float(_pcfg["mural_x"])) * TILE
 	host.add_child(m)
 
 

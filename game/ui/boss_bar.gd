@@ -13,6 +13,7 @@ const FRAME: Color = Color(0.79, 0.66, 0.42)
 var boss: Enemy
 ## M5.3: los Capitanes gemelos comparten una barra (la vida de los dos sumada).
 var group: Array[Enemy] = []
+var _group_max: int = 0
 var _shown: float = 1.0
 var _trail: float = 1.0
 var _alpha: float = 0.0
@@ -51,7 +52,7 @@ func bind(b: Enemy) -> void:
 		_name.text = tr("QUEEN_NAME")
 	if b is BigWorm and _name:
 		_name.text = tr("WORM_NAME")
-	boss.defeated.connect(func() -> void: _gone = group.all(func(e: Enemy) -> bool: return not is_instance_valid(e) or e.is_dead()))
+	boss.defeated.connect(func() -> void: _gone = group.all(func(e: Variant) -> bool: return not is_instance_valid(e) or (e as Enemy).is_dead()))
 
 
 ## Una barra para varios (los gemelos): se va cuando caen todos.
@@ -62,7 +63,8 @@ func bind_group(list: Array) -> void:
 	if _name:
 		_name.text = tr("TWINS_NAME")
 	for e: Enemy in group:
-		e.defeated.connect(func() -> void: _gone = group.all(func(x: Enemy) -> bool: return not is_instance_valid(x) or x.is_dead()))
+		_group_max += e.get_health().max_hp
+		e.defeated.connect(func() -> void: _gone = group.all(func(x: Variant) -> bool: return not is_instance_valid(x) or (x as Enemy).is_dead()))
 
 
 func fraction() -> float:
@@ -72,12 +74,11 @@ func fraction() -> float:
 func _process(delta: float) -> void:
 	if not group.is_empty():
 		var hp: int = 0
-		var most: int = 0
-		for e: Enemy in group:
+		for e: Variant in group:
 			if is_instance_valid(e):
-				hp += maxi(0, e.get_health().hp)
-				most += e.get_health().max_hp
-		_shown = float(hp) / maxi(1, most)
+				hp += maxi(0, (e as Enemy).get_health().hp)
+		# El total es el de cuando aparecieron: si uno ya no está, cuenta como cero (la barra no salta).
+		_shown = float(hp) / maxi(1, _group_max)
 	elif boss and is_instance_valid(boss):
 		_shown = float(boss.get_health().hp) / maxi(1, boss.get_health().max_hp)
 	elif not _gone:

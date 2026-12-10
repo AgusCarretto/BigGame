@@ -146,7 +146,7 @@ const T = {
   g4_orden: {
     tam: [1, 1], etiquetas: ['puzzle', 'tesoro'], puertas: [[0, 0, 'S'], [0, 0, 'W']],
     marcas: [['A', 3, 5], ['A', 7, 9], ['A', 13, 9], ['A', 16, 5], ['F', 10, 5], ['C', 10, 8]],
-    variantes: vars(901, ['barril', 'caja_a'], { con: [VELAS, R('osario', 'urna', 'junto_pared', [1, 2], { choca: [16, 10] })], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(901, ['barril', 'caja_a', 'nicho'], { con: [VELAS, R('osario', 'urna', 'junto_pared', [1, 2], { choca: [16, 10] })], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
   },
   // 12. Los Capitanes gemelos: sala grande (2 x 2) con columnas donde se aturden al embestir. Cofre de equipo al
   // limpiarla.
