@@ -336,6 +336,9 @@ func _hooded_ambush(rid: String) -> void:
 	_ambush_closed[rid] = closed
 	if _waves_left(rid) > 0:
 		_next_wave(rid)
+	elif alive_in(rid) == 0:
+		# Nada que pelear: la sala se da por limpia y las rejas suben (nunca deja trabado al jugador).
+		_room_clear(rid)
 
 
 ## M5.3, el pozo de los deseos (d).
