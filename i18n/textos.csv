@@ -602,3 +602,12 @@ GOT_SLIME_CROWN,You caught it! The slime crown is yours,¡La alcanzaste! La coro
 TWINS_NAME,The Twin Captains,Los Capitanes Gemelos
 TWINS_DEFEATED,Twin Captains defeated!,¡Capitanes Gemelos derrotados!
 TWIN_RAGE,The other twin is furious!,¡El otro gemelo se enfurece!
+DUNGEON_FLOOR4,The Ossuary,El Osario
+IT_TWIN_BLADE,Twin blade,Hoja Gemela
+HOODED_SIMON_1,A hooded woman? And she shut the gates on you?,¿Una encapuchada? ¿Y te cerró las rejas?
+HOODED_SIMON_2,"Elías always said something woke the ones below. I hope it isn't her. I hope she's just some madwoman living in the cave... No, I don't buy that either.","Elías siempre dijo que algo despertó a los de abajo. Ojalá no sea ella. Ojalá sea solo una loca que vive en la cueva... No, no me convence tampoco."
+WELL_COIN,A coin falls into the dark water.,Una moneda cae al agua oscura.
+WELL_GLOW,"The coins at the bottom shine for a moment, as if something were counting them.","Las monedas del fondo brillan un momento, como si algo las contara."
+WELL_PRIZE,An old gold coin rises from the water. It has the emblem of the Ten. (+%d gold in your savings),Una moneda vieja de oro sube del agua. Tiene el emblema de los Diez. (+%d de oro guardado)
+WELL_DONE,The water is still. The well already gave what it had.,El agua está quieta. El pozo ya dio lo que tenía.
+WELL_NO_GOLD,You don't have a coin to throw.,No tenés una moneda para tirar.

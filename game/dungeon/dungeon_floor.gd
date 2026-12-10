@@ -36,12 +36,17 @@ signal altar_touched(a: Altar)
 signal music_requested(id: String)
 ## M5.3: se rompió una vasija: el botín chico que suelta ({oro, bombas, pocion}).
 signal pot_broken(pos: Vector2, loot: Dictionary)
+## M5.3: la Encapuchada levantó la mano (Main lo anota para la historia).
+signal hooded_seen(room_id: String)
+## M5.3: se tocó el pozo de los deseos.
+signal well_used(w: WishingWell)
 
 const SLIDE: float = 0.3
 const PUZZLES_PATH: String = "res://data/puzzles.json"
 ## Cuánto tiene que alejarse el jugador del hueco de la puerta antes de que baje la reja (px).
 const GATE_CLEAR: float = 14.0
 const TILES_PATH: String = "res://data/art/tiles.json"
+const OSARIO_TEX: Texture2D = preload("res://assets/propio/osario.png")
 
 var plan_path: String = "res://data/rooms/zona1/prueba.json"
 var plan: FloorPlan
@@ -78,6 +83,9 @@ var _blackout_k: float = 1.0
 var _brng := RandomNumberGenerator.new()
 ## M5.3: las vasijas del piso.
 var pots: Array[Pot] = []
+## M5.3: la Encapuchada (si sigue en el piso).
+var hooded: Array[HoodedFigure] = []
+var _ambush_closed: Dictionary = {} # sala -> rejas de puzzle que bajó la Encapuchada
 
 
 func _ready() -> void:
@@ -104,6 +112,10 @@ func _ready() -> void:
 		_build_altar(r)
 		_build_eco(r)
 		_build_pots(r)
+		_build_hooded(r)
+		_build_well(r)
+		_build_niches(r)
+		_build_window(r)
 		# M5.1: en la gruta la pista de un muro falso es el polvo que cae de la grieta.
 		var dust: String = str((r["cfg"].get("pista", {}) as Dictionary).get("polvo", ""))
 		if dust != "":
@@ -294,6 +306,103 @@ func _build_fountain(r: Dictionary) -> void:
 		add_child(f)
 
 
+## M5.3, la Encapuchada (h): está mientras la sala no se limpió. Al levantar la mano bajan las rejas de combate y salen
+## las oleadas de la sala ("oleadas" en el JSON del piso), desde los lugares 2 (los nichos).
+func _build_hooded(r: Dictionary) -> void:
+	var rid: String = str(r["id"])
+	if DungeonState.is_cleared(floor_id, rid):
+		return
+	for t: Vector2i in FloorPlan.letters(r, "h"):
+		var h := HoodedFigure.new()
+		h.name = "Hooded_" + rid
+		h.cfg = values.get("encapuchada", {})
+		h.position = Vector2(t * FloorPlan.TILE) + Vector2(16, 28)
+		h.triggered.connect(func(_h: HoodedFigure) -> void: _hooded_ambush(rid))
+		add_child(h)
+		hooded.append(h)
+
+
+func _hooded_ambush(rid: String) -> void:
+	hooded_seen.emit(rid)
+	sound.emit("portal", 0.45)
+	_close_gates(rid)
+	# También baja las rejas de puzzle abiertas (la de la entrada): no hay por dónde salir.
+	var closed: Array = []
+	for d: Dictionary in plan.doors_of(rid):
+		var door: Door = doors[d["id"]]
+		if d["tipo"] == "reja_puzzle" and door.is_open:
+			door.close()
+			closed.append(door)
+	_ambush_closed[rid] = closed
+	if _waves_left(rid) > 0:
+		_next_wave(rid)
+
+
+## M5.3, el pozo de los deseos (d).
+func _build_well(r: Dictionary) -> void:
+	for t: Vector2i in FloorPlan.letters(r, "d"):
+		var w := WishingWell.new()
+		w.name = "Well_" + str(r["id"])
+		w.position = Vector2(t * FloorPlan.TILE) + Vector2(16, 28)
+		w.used.connect(func(ww: WishingWell) -> void: well_used.emit(ww))
+		add_child(w)
+
+
+## M5.3: en las salas con "nichos", cada lugar de oleada pegado a la pared norte tiene su nicho de huesos encima (de ahí
+## salen los esqueletos).
+func _build_niches(r: Dictionary) -> void:
+	if not bool(r["cfg"].get("nichos", false)):
+		return
+	var top: int = int(FloorPlan.px_rect(r).position.y) / FloorPlan.TILE
+	for k: String in ["2", "3"]:
+		for t: Vector2i in FloorPlan.letters(r, k):
+			if posmod(t.y - top, FloorPlan.CELL.y) != 3:
+				continue
+			var s := Sprite2D.new()
+			s.name = "Niche_%s_%d_%d" % [r["id"], t.x, t.y]
+			s.texture = _osario_piece(Rect2(0, 0, 32, 64))
+			s.centered = false
+			s.position = Vector2(t.x * FloorPlan.TILE, (t.y - 2) * FloorPlan.TILE)
+			s.z_index = -15
+			add_child(s)
+
+
+## M5.3: el rayo de luz de la sala entra por un vitral roto ("vitral": true en el puzzle): el vitral en la pared, arriba
+## de la fuente (Y), y un haz pálido hasta el piso.
+func _build_window(r: Dictionary) -> void:
+	if not bool((r["cfg"].get("puzzle", {}) as Dictionary).get("vitral", false)):
+		return
+	for t: Vector2i in FloorPlan.letters(r, "Y"):
+		var s := Sprite2D.new()
+		s.name = "Window_%s" % r["id"]
+		s.texture = _osario_piece(Rect2(32, 0, 32, 64))
+		s.centered = false
+		s.position = Vector2(t.x * FloorPlan.TILE, (t.y - 3) * FloorPlan.TILE)
+		s.z_index = -15
+		add_child(s)
+		var beam := Polygon2D.new()
+		beam.name = "Shaft"
+		var x0: float = t.x * FloorPlan.TILE
+		var y0: float = (t.y - 2) * FloorPlan.TILE + 8
+		var y1: float = (t.y + 1) * FloorPlan.TILE
+		beam.polygon = PackedVector2Array([Vector2(x0 + 9, y0), Vector2(x0 + 23, y0), Vector2(x0 + 30, y1), Vector2(x0 + 2, y1)])
+		beam.vertex_colors = PackedColorArray([Color(1, 0.93, 0.75, 0.22), Color(1, 0.93, 0.75, 0.22), Color(1, 0.93, 0.75, 0.0), Color(1, 0.93, 0.75, 0.0)])
+		var mat := CanvasItemMaterial.new()
+		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		beam.material = mat
+		beam.z_index = -14
+		add_child(beam)
+
+
+## M5.3: una pieza de assets/propio/osario.png.
+func _osario_piece(region: Rect2) -> AtlasTexture:
+	var a := AtlasTexture.new()
+	a.atlas = OSARIO_TEX
+	a.region = region
+	return a
+
+
 ## Altar de bendiciones (&): uno por piso por incursión.
 func _build_altar(r: Dictionary) -> void:
 	for t: Vector2i in FloorPlan.letters(r, "&"):
@@ -422,6 +531,9 @@ func start(player: Node2D, cam: GameCamera) -> void:
 	camera = cam
 	if eco:
 		eco.player = player
+	for h: HoodedFigure in hooded:
+		if is_instance_valid(h):
+			h.player = player
 	for p: RoomPuzzle in puzzles.values():
 		p.player = player
 		for b: PushBlock in p.blocks:
@@ -626,6 +738,12 @@ func _room_clear(room_id: String) -> void:
 		if d["tipo"] == "reja_combate" and not door.is_open:
 			door.open()
 			raised = true
+	# M5.3: las rejas de puzzle que bajó la Encapuchada vuelven a subir.
+	for door: Door in _ambush_closed.get(room_id, []):
+		if is_instance_valid(door) and not door.is_open:
+			door.open()
+			raised = true
+	_ambush_closed.erase(room_id)
 	if raised:
 		sound.emit("door", 0.8)
 	if first:

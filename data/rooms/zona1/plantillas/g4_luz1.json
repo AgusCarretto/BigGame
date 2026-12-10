@@ -1,0 +1,91 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 831,
+			"sin": [
+				"barril",
+				"caja_a"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 832,
+			"sin": [
+				"barril",
+				"caja_a"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

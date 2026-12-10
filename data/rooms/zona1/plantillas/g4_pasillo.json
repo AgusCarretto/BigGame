@@ -1,0 +1,141 @@
+{
+	"tamano": [
+		2,
+		1
+	],
+	"etiquetas": [
+		"combate",
+		"paso"
+	],
+	"puertas": [
+		[
+			1,
+			0,
+			"S"
+		],
+		[
+			1,
+			0,
+			"E"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 871,
+			"sin": [
+				"barril",
+				"caja_a"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "lapida",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "osario",
+					"pieza": "huesera",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					6
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		},
+		{
+			"semilla": 872,
+			"sin": [
+				"barril",
+				"caja_a"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "lapida",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "osario",
+					"pieza": "huesera",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					6
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		}
+	]
+}

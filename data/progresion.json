@@ -75,6 +75,14 @@
 			"icono": "res://assets/propio/icono_coraza_cristal.png",
 			"defensa": 10,
 			"defensa_por_nivel": 3
+		},
+		"hoja_gemela": {
+			"nombre": "IT_TWIN_BLADE",
+			"ranura": "arma",
+			"icono": "res://assets/propio/icono_hoja_gemela.png",
+			"dano": 22,
+			"dano_por_nivel": 5,
+			"tinte": "#f0e4cc"
 		}
 	},
 	"inventario_inicial": [

@@ -4218,6 +4218,26 @@
 			"descripcion": "vasijas de barro que se rompen (tres) y sus pedazos, dibujadas por tools/arte/vasijas.js"
 		},
 		{
+			"archivo": "assets/propio/osario.png",
+			"pieza": "propio_osario",
+			"descripcion": "piezas del osario: nicho con huesos, vitral roto, velas, huesera, urna y lápida, dibujadas por tools/arte/osario.js"
+		},
+		{
+			"archivo": "assets/propio/candelabro.png",
+			"pieza": "propio_candelabro",
+			"descripcion": "candelabro de pared con tres velas (tres cuadros), dibujado por tools/arte/osario.js"
+		},
+		{
+			"archivo": "assets/propio/pozo_deseos.png",
+			"pieza": "propio_pozo_deseos",
+			"descripcion": "el pozo de los deseos del osario, dibujado por tools/arte/osario.js"
+		},
+		{
+			"archivo": "assets/propio/encapuchada.png",
+			"pieza": "propio_encapuchada",
+			"descripcion": "la Encapuchada (de espaldas, se da vuelta y levanta la mano), dibujada por tools/arte/osario.js"
+		},
+		{
 			"archivo": "assets/propio/gusano.png",
 			"pieza": "propio_gusano",
 			"descripcion": "gusano de roca (salir, quieto, morder, muerte), dibujado por tools/arte/minas.js"
@@ -4241,6 +4261,11 @@
 			"archivo": "assets/propio/icono_hoja_reina.png",
 			"pieza": "propio_icono_hoja_reina",
 			"descripcion": "ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js"
+		},
+		{
+			"archivo": "assets/propio/icono_hoja_gemela.png",
+			"pieza": "propio_icono_hoja_gemela",
+			"descripcion": "ícono de la Hoja Gemela, dibujado por tools/arte/osario.js"
 		},
 		{
 			"archivo": "assets/propio/muneco.png",

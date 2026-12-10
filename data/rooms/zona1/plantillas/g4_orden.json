@@ -1,0 +1,118 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle",
+		"tesoro"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 901,
+			"sin": [
+				"barril",
+				"caja_a"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "urna",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						16,
+						10
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 902,
+			"sin": [
+				"barril",
+				"caja_a"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "urna",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						16,
+						10
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

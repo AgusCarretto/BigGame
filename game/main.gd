@@ -289,6 +289,11 @@ func talk(id: String) -> void:
 	# Lo que la historia tiene con él (la leyenda, la brújula, el regreso, las puertas).
 	if story and story.talk(id):
 		return
+	# M5.3: si viste a la Encapuchada, Simón lo comenta una vez (historia.md §11.8).
+	if id == "simon" and int(Progress.story.get("encapuchada", 0)) == 1:
+		Progress.story["encapuchada"] = 2
+		_scene([["simon", "HOODED_SIMON_1"], ["simon", "HOODED_SIMON_2"]], 0, _save)
+		return
 	var options: Array = []
 	# Rosa y Bruno atienden en su local, en su horario (data/horarios.json); Rosa vende pociones en la posada.
 	var offer: String = Hours.offer(id, room_id, Progress.hour)
@@ -614,6 +619,12 @@ func _build() -> void:
 		df.spawn_requested.connect(func(letter: String, pos: Vector2) -> void: _spawn(letter, pos))
 		df.exploded.connect(_on_explosion)
 		df.pot_broken.connect(_on_pot_loot)
+		df.hooded_seen.connect(func(_rid: String) -> void:
+			# M5.3: Simón lo comenta al volver (historia.md §11.8).
+			if int(Progress.story.get("encapuchada", 0)) == 0:
+				Progress.story["encapuchada"] = 1
+			camera.shake(2.0, 0.4))
+		df.well_used.connect(_wish)
 		df.music_requested.connect(_music)
 		df.altar_touched.connect(func(a: Altar) -> void:
 			_sfx("portal", 0.75)
@@ -1435,6 +1446,36 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 
 
 ## M5.3: lo que suelta una vasija rota: monedas que saltan (las trae el imán) y, a veces, una bomba o una poción.
+## M5.3, el pozo de los deseos: una moneda por toque (de lo que llevás). A las `aviso` el agua brilla; a las `monedas`
+## sube la moneda vieja de oro (una vez; suma `premio` al oro guardado).
+func _wish(w: WishingWell) -> void:
+	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/secretos.json"))["pozo_deseos"]
+	var n: int = int(Progress.secrets.get("pozo_deseos", 0))
+	if n >= int(cfg["monedas"]):
+		_secret_text(tr("WELL_DONE"))
+		return
+	var cost: int = int(cfg["costo"])
+	if Progress.run_gold < cost:
+		_secret_text(tr("WELL_NO_GOLD"))
+		return
+	Progress.run_gold -= cost
+	hud.set_gold(Progress.banked, Progress.run_gold)
+	n += 1
+	Progress.secrets["pozo_deseos"] = n
+	w.splash()
+	_sfx("coin", 0.7)
+	if n >= int(cfg["monedas"]):
+		Progress.banked += int(cfg["premio"])
+		hud.set_gold(Progress.banked, Progress.run_gold)
+		_sfx("victory")
+		_secret_text(tr("WELL_PRIZE") % int(cfg["premio"]))
+	elif n == int(cfg["aviso"]):
+		_secret_text(tr("WELL_GLOW"))
+	else:
+		toast.show_text(tr("WELL_COIN"), HUD_GOLD)
+	_save()
+
+
 func _on_pot_loot(at: Vector2, loot: Dictionary) -> void:
 	var gold: int = int(loot.get("oro", 0))
 	for v: int in Coin.split(gold, 3):

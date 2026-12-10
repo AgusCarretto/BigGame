@@ -1,0 +1,104 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 811,
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "lapida",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 812,
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "lapida",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

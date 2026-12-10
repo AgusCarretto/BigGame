@@ -1,0 +1,92 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate",
+		"puzzle"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 841,
+			"sin": [
+				"barril",
+				"caja_a"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 842,
+			"sin": [
+				"barril",
+				"caja_a"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

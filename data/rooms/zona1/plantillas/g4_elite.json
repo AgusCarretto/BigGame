@@ -1,0 +1,158 @@
+{
+	"tamano": [
+		2,
+		2
+	],
+	"etiquetas": [
+		"elite",
+		"combate"
+	],
+	"puertas": [
+		[
+			1,
+			0,
+			"E"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 911,
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "huesera",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "osario",
+					"pieza": "lapida",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					5,
+					7
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		},
+		{
+			"semilla": 912,
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "huesera",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					]
+				},
+				{
+					"recorte": "osario",
+					"pieza": "lapida",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					5,
+					7
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		}
+	]
+}

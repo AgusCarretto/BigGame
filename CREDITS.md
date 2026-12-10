@@ -644,6 +644,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js
   - Archivos: 1
 
+- **propio_candelabro**: Carretto.Inc
+  - Fuente: candelabro de pared con tres velas (tres cuadros), dibujado por tools/arte/osario.js
+  - Archivos: 1
+
 - **propio_cofre_aldea**: Carretto.Inc
   - Fuente: cofre de guardado de la plaza (tapa abombada, zunchos, cerradura y sol grabado), dibujado por tools/arte/propio.js
   - Archivos: 1
@@ -658,6 +662,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_empedrado**: Carretto.Inc
   - Fuente: empedrado de la plaza, dibujado por tools/arte/empedrado.js
+  - Archivos: 1
+
+- **propio_encapuchada**: Carretto.Inc
+  - Fuente: la Encapuchada (de espaldas, se da vuelta y levanta la mano), dibujada por tools/arte/osario.js
   - Archivos: 1
 
 - **propio_entrada**: Carretto.Inc
@@ -728,6 +736,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: icono de espada, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_icono_hoja_gemela**: Carretto.Inc
+  - Fuente: ícono de la Hoja Gemela, dibujado por tools/arte/osario.js
+  - Archivos: 1
+
 - **propio_icono_hoja_reina**: Carretto.Inc
   - Fuente: ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js
   - Archivos: 1
@@ -766,6 +778,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_musica_prologo**: Carretto.Inc
   - Fuente: tema del prólogo, compuesto y sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_osario**: Carretto.Inc
+  - Fuente: piezas del osario: nicho con huesos, vitral roto, velas, huesera, urna y lápida, dibujadas por tools/arte/osario.js
   - Archivos: 1
 
 - **propio_sonido_paso_madera_1**: Carretto.Inc
@@ -830,6 +846,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_sonido_portal**: Carretto.Inc
   - Fuente: sonido del portal del pergamino, sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_pozo_deseos**: Carretto.Inc
+  - Fuente: el pozo de los deseos del osario, dibujado por tools/arte/osario.js
   - Archivos: 1
 
 - **propio_puerta**: Carretto.Inc

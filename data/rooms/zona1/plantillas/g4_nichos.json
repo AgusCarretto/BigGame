@@ -1,0 +1,119 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 861,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "urna",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						16,
+						10
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					5
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 862,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "urna",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						16,
+						10
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					5
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		}
+	]
+}

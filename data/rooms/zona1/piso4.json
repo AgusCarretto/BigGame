@@ -1,0 +1,396 @@
+{
+	"_comentario": "Piso 4 de la zona 1, El Osario (docs/diseno/mazmorra-zona1.md, sección 12; M5.3, decisiones en docs/decisiones-m5.md). Trece salas, el pozo de los deseos y un nicho. Recorrido: entrada, capilla del arquero (enseña el arquero, solo: llave A), nave (la sala del medio), primer vitral al este (enseña el camino de luz: reja azul), galería de los arqueros (arqueros detrás de una reja que abre una palanca: llave B; al este, la cripta de la bolsa grande, opcional), cerrojo A al norte de la nave, sala de los nichos (oleadas de tres desde los nichos), pasillo de las tumbas (largo, con emboscadas), cerrojo B al este, segundo vitral (dos cristales: reja verde), capilla de la Encapuchada (baja las rejas y llama esqueletos; historia.md §11.8), relicario (antorchas en orden: llave grande), puerta grande al oeste, los Capitanes gemelos (élite, sala 2 x 2) y el descanso. Opcional: la cripta de la bolsa (tres antorchas en islas que se apagan: dos bombas casi a la vez; la bolsa grande), el pozo de los deseos (muro falso con llama al oeste del pasillo) y el nicho de la pared agrietada de la nave. \"nichos\": los lugares de oleada pegados a la pared norte tienen un nicho de huesos encima. \"vitral\" (en el puzzle): el rayo entra por un vitral roto.",
+	"id": "zona1_piso4",
+	"nombre": "DUNGEON_FLOOR4",
+	"receta": "res://data/rooms/zona1/recetas/osario.json",
+	"inicio": "entrada",
+	"piso": 4,
+	"sorteo": {
+		"E": {
+			"E": 3,
+			"a": 1
+		},
+		"M": {
+			"M": 3,
+			"E": 1
+		},
+		"a": {
+			"a": 3,
+			"E": 1
+		}
+	},
+	"salas": [
+		{
+			"id": "entrada",
+			"plantilla": "g4_entrada",
+			"celda": [
+				2,
+				5
+			],
+			"identidad": "La entrada del osario: velas en el piso, nichos con huesos y la escalera de subida."
+		},
+		{
+			"id": "arquero",
+			"plantilla": "g4_arquero",
+			"celda": [
+				1,
+				5
+			],
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				}
+			],
+			"sin_sorteo": true,
+			"identidad": "Capilla chica: un solo arquero al fondo, dos columnas para cubrirse y lápidas."
+		},
+		{
+			"id": "nave",
+			"plantilla": "g4_nave",
+			"celda": [
+				2,
+				4
+			],
+			"identidad": "La nave: cuatro columnas, velas en los rincones y un arquero entre los esqueletos."
+		},
+		{
+			"id": "luz1",
+			"plantilla": "g4_luz1",
+			"celda": [
+				3,
+				4
+			],
+			"puzzle": {
+				"abre": "azul",
+				"rayo": "S",
+				"cristales": [
+					"/"
+				],
+				"vitral": true
+			},
+			"identidad": "El primer vitral: un haz de luz entra por el vidrio roto y cae sobre un cristal."
+		},
+		{
+			"id": "arqueros",
+			"plantilla": "g4_arqueros",
+			"celda": [
+				3,
+				3
+			],
+			"palancas": [
+				{
+					"gema": "rojo",
+					"modo": "fija"
+				}
+			],
+			"rejas": [
+				"rojo"
+			],
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				}
+			],
+			"sin_sorteo": true,
+			"identidad": "Galería de los arqueros: tiran desde atrás de una reja; la palanca está abajo, entre los esqueletos."
+		},
+		{
+			"id": "bolsa",
+			"plantilla": "g4_bolsa",
+			"celda": [
+				4,
+				3
+			],
+			"puzzle": {
+				"apagan": 6
+			},
+			"cofres": [
+				{
+					"contenido": "bolsa_grande",
+					"aparece": "resuelta"
+				}
+			],
+			"identidad": "Cripta de la bolsa: tres antorchas en islas de piedra sobre una fosa; se apagan solas."
+		},
+		{
+			"id": "nichos",
+			"plantilla": "g4_nichos",
+			"celda": [
+				2,
+				3
+			],
+			"nichos": true,
+			"oleadas": [
+				[
+					"E",
+					"E",
+					"a"
+				],
+				[
+					"E",
+					"E",
+					"E"
+				]
+			],
+			"identidad": "La sala de los nichos: la pared norte llena de huecos con huesos; de ahí salen."
+		},
+		{
+			"id": "pasillo",
+			"plantilla": "g4_pasillo",
+			"celda": [
+				1,
+				2
+			],
+			"oleadas": [
+				[
+					"M",
+					"M",
+					"E"
+				],
+				[
+					"E",
+					"a",
+					"E"
+				]
+			],
+			"pista": {
+				"llama": "oeste"
+			},
+			"identidad": "El pasillo de las tumbas: largo, columnas a los dos lados y lápidas contra las paredes."
+		},
+		{
+			"id": "luz2",
+			"plantilla": "g4_luz2",
+			"celda": [
+				3,
+				2
+			],
+			"puzzle": {
+				"abre": "verde",
+				"rayo": "S",
+				"cristales": [
+					"/",
+					"\\"
+				],
+				"vitral": true
+			},
+			"identidad": "El segundo vitral: el haz cruza una fosa; dos cristales lo llevan al ojo."
+		},
+		{
+			"id": "encapuchada",
+			"plantilla": "g4_encapuchada",
+			"celda": [
+				3,
+				1
+			],
+			"nichos": true,
+			"sin_sorteo": true,
+			"oleadas": [
+				[
+					"E",
+					"E",
+					"E"
+				],
+				[
+					"E",
+					"a",
+					"E"
+				]
+			],
+			"identidad": "Capilla de la Encapuchada: velas por todos lados y una figura de espaldas al fondo."
+		},
+		{
+			"id": "orden",
+			"plantilla": "g4_orden",
+			"celda": [
+				3,
+				0
+			],
+			"puzzle": {
+				"apagan": 14,
+				"orden": [
+					2,
+					0,
+					3,
+					1
+				]
+			},
+			"cofres": [
+				{
+					"contenido": "llave_grande",
+					"aparece": "resuelta"
+				}
+			],
+			"identidad": "El relicario: un brasero, cuatro antorchas apagadas y el mural que dice el orden."
+		},
+		{
+			"id": "elite",
+			"plantilla": "g4_elite",
+			"celda": [
+				1,
+				0
+			],
+			"cofres": [
+				{
+					"contenido": "equipo",
+					"objeto": "hoja_gemela",
+					"cantidad": 130,
+					"aparece": "limpia"
+				}
+			],
+			"identidad": "La cripta de los Capitanes: cinco columnas, huesos apilados y dos escudos."
+		},
+		{
+			"id": "descanso",
+			"plantilla": "g4_descanso",
+			"celda": [
+				0,
+				0
+			],
+			"identidad": "Capilla del descanso: fuente, altar y la escalera al piso 5."
+		},
+		{
+			"id": "pozo",
+			"plantilla": "g4_pozo",
+			"celda": [
+				0,
+				2
+			],
+			"penumbra": 0.75,
+			"identidad": "Una capilla escondida con un pozo viejo; en el fondo brillan monedas."
+		},
+		{
+			"id": "nicho",
+			"plantilla": "g4_nicho",
+			"celda": [
+				1,
+				4
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 70
+				}
+			],
+			"identidad": "Un osario escondido detrás de la pared rajada."
+		}
+	],
+	"puertas": [
+		{
+			"celda": [
+				2,
+				5
+			],
+			"lado": "N",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				5
+			],
+			"lado": "W",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "N",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "E",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "W",
+			"tipo": "agrietada"
+		},
+		{
+			"celda": [
+				3,
+				4
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "azul"
+		},
+		{
+			"celda": [
+				3,
+				3
+			],
+			"lado": "E",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "N",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				2,
+				2
+			],
+			"lado": "E",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				1,
+				2
+			],
+			"lado": "W",
+			"tipo": "muro_falso"
+		},
+		{
+			"celda": [
+				3,
+				2
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "verde"
+		},
+		{
+			"celda": [
+				3,
+				1
+			],
+			"lado": "N",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				3,
+				0
+			],
+			"lado": "W",
+			"tipo": "grande"
+		},
+		{
+			"celda": [
+				1,
+				0
+			],
+			"lado": "W",
+			"tipo": "reja_combate"
+		}
+	]
+}

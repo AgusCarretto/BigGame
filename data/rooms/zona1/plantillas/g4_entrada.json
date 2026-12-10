@@ -1,0 +1,83 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"entrada"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 801,
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"rotas": [
+					0,
+					0
+				]
+			}
+		},
+		{
+			"semilla": 802,
+			"con": [
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					},
+					"lejos_de_botones": true
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"rotas": [
+					0,
+					0
+				]
+			}
+		}
+	]
+}

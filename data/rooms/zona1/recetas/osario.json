@@ -1,0 +1,322 @@
+{
+	"_comentario": "M5.3, receta del piso 4, El Osario (mazmorra-zona1.md sección 12): la piedra de las galerías más pálida (hueso y ceniza, \"tinte\"), candelabros de tres velas en lugar de antorchas (luz cálida y quieta), nichos con huesos en la pared norte, vitrales rotos, velas en el piso que brillan, huesos y urnas. Las salas con oleadas tienen sus nichos encima de los lugares de aparición (\"nichos\" en el piso). Ambiente cálido que nunca baja del 60% de brillo (dungeon_test).",
+	"semilla": 31,
+	"piso": {
+		"recorte": "piso",
+		"tiles": [
+			"base_1"
+		],
+		"pesos": [
+			1
+		],
+		"rotas": {
+			"recorte": "tierra",
+			"tiles": [
+				"roto"
+			],
+			"prob": 0
+		},
+		"voltear": true
+	},
+	"pared": {
+		"recorte": "pared",
+		"cara": [
+			[
+				"sup_1"
+			],
+			[
+				"med_1"
+			],
+			[
+				"inf_1"
+			]
+		],
+		"tope": "#1c140f",
+		"borde": "#6a5242",
+		"borde_ancho": 2,
+		"sombra": {
+			"alto": 20,
+			"alfa": 0.55,
+			"lateral": 10,
+			"alfa_lateral": 0.35
+		},
+		"tinte": "#cdc2b6"
+	},
+	"columna": {
+		"recorte": "columna",
+		"pieza": "columna",
+		"choca": [
+			22,
+			12
+		],
+		"sombra": [
+			18,
+			8
+		]
+	},
+	"antorcha": {
+		"recorte": "candelabro",
+		"cuadros": [
+			"f0",
+			"f1",
+			"f2",
+			"f1"
+		],
+		"fps": 6,
+		"luz": {
+			"color": "#ffc878",
+			"energia": 1.1,
+			"escala": 2.5,
+			"titileo": 0.08,
+			"sombras": false,
+			"alto": 12
+		},
+		"laterales": {
+			"_comentario": "R2.3: una antorcha por pared de costado, en una de estas filas (al azar con la semilla de la sala; nunca en la fila de una puerta). Sin luz 2D (cuesta FPS): un resplandor aditivo de esta escala y opacidad (energia).",
+			"filas": [
+				4,
+				9
+			],
+			"adentro": 12,
+			"energia": 0.3,
+			"escala": 0.9,
+			"filas_este": [
+				4
+			]
+		}
+	},
+	"manchas": [
+		{
+			"recorte": "suciedad",
+			"pieza": "grieta",
+			"prob": 0,
+			"alfa": 0.7,
+			"color": "#7a6a6e"
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "mancha",
+			"prob": 0,
+			"color": "#6a5a5e",
+			"alfa": 0.35
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "musgo_a",
+			"prob": 0.04,
+			"donde": "junto_pared",
+			"color": "#a8a078",
+			"alfa": 0.6
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "hueso",
+			"prob": 0.03
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "calavera",
+			"prob": 0.008
+		}
+	],
+	"decoracion": [
+		{
+			"recorte": "suciedad",
+			"pieza": "telarana_a",
+			"donde": "esquina",
+			"cantidad": [
+				1,
+				2
+			]
+		},
+		{
+			"recorte": "osario",
+			"pieza": "nicho",
+			"donde": "pared_norte",
+			"cantidad": [
+				1,
+				2
+			]
+		},
+		{
+			"recorte": "osario",
+			"pieza": "velas",
+			"donde": "junto_pared",
+			"cantidad": [
+				1,
+				2
+			],
+			"lejos_de_botones": true,
+			"brillo": {
+				"color": "#ffc070",
+				"energia": 0.32,
+				"escala": 0.4
+			}
+		},
+		{
+			"recorte": "osario",
+			"pieza": "huesera",
+			"donde": "junto_pared",
+			"cantidad": [
+				0,
+				1
+			],
+			"lejos_de_botones": true
+		},
+		{
+			"recorte": "osario",
+			"pieza": "urna",
+			"donde": "junto_pared",
+			"cantidad": [
+				0,
+				1
+			],
+			"choca": [
+				16,
+				10
+			]
+		},
+		{
+			"recorte": "osario",
+			"pieza": "lapida",
+			"donde": "junto_pared",
+			"cantidad": [
+				0,
+				1
+			],
+			"choca": [
+				18,
+				8
+			]
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "huesos",
+			"donde": "libre",
+			"cantidad": [
+				0,
+				1
+			]
+		}
+	],
+	"lejos_de_spawn": 3,
+	"luz": {
+		"ambiente": "#eedcc4",
+		"brillo": 1.2
+	},
+	"polvo": {
+		"cantidad": 36,
+		"color": "#f2e6d0",
+		"alfa": 0.45,
+		"vida": 8,
+		"velocidad": 3
+	},
+	"vineta": {
+		"fuerza": 0.34,
+		"suavidad": 0.62
+	},
+	"desgaste": {
+		"_comentario": "R2.3, FloorWear: manchas [mín, máx] por sala, musgo (probabilidad por celda junto a la pared) y baldosas rotas de borde irregular [mín, máx]. Cada sala lo puede pisar en su variante.",
+		"manchas": [
+			3,
+			5
+		],
+		"musgo": 0.16,
+		"rotas": [
+			2,
+			3
+		],
+		"grietas": [
+			2,
+			4
+		]
+	},
+	"sin_solidos": [
+		[
+			17,
+			7,
+			19,
+			11
+		],
+		[
+			15,
+			9,
+			16,
+			11
+		]
+	],
+	"atlas_extra": {
+		"osario": {
+			"png": "res://assets/propio/osario.png",
+			"tamano": 32,
+			"piezas": {
+				"nicho": [
+					0,
+					0,
+					32,
+					64
+				],
+				"vitral": [
+					32,
+					0,
+					32,
+					64
+				],
+				"velas": [
+					64,
+					0,
+					32,
+					32
+				],
+				"huesera": [
+					96,
+					0,
+					32,
+					32
+				],
+				"urna": [
+					128,
+					0,
+					32,
+					32
+				],
+				"lapida": [
+					160,
+					0,
+					32,
+					32
+				]
+			},
+			"pie": {
+				"velas": 5,
+				"huesera": 4,
+				"urna": 2,
+				"lapida": 2
+			}
+		},
+		"candelabro": {
+			"png": "res://assets/propio/candelabro.png",
+			"tamano": 32,
+			"piezas": {
+				"f0": [
+					0,
+					0,
+					32,
+					32
+				],
+				"f1": [
+					32,
+					0,
+					32,
+					32
+				],
+				"f2": [
+					64,
+					0,
+					32,
+					32
+				]
+			}
+		}
+	}
+}
