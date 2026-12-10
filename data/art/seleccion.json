@@ -4211,6 +4211,11 @@
 			"descripcion": "ícono de la Coraza de cristal, dibujado por tools/arte/minas.js"
 		},
 		{
+			"archivo": "assets/propio/suelo_mina.png",
+			"pieza": "propio_suelo_mina",
+			"descripcion": "suelo de tierra apisonada de las minas (cuatro tiles), dibujado por tools/arte/minas.js"
+		},
+		{
 			"archivo": "assets/propio/icono_hoja_reina.png",
 			"pieza": "propio_icono_hoja_reina",
 			"descripcion": "ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js"

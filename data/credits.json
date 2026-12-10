@@ -3624,6 +3624,14 @@
 		"fuentes": "flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js"
 	},
 	{
+		"archivo": "assets/propio/suelo_mina.png",
+		"pieza": "propio_suelo_mina",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "suelo de tierra apisonada de las minas (cuatro tiles), dibujado por tools/arte/minas.js"
+	},
+	{
 		"archivo": "assets/propio/victoria.wav",
 		"pieza": "propio_sonido_victoria",
 		"licencia": "propio",

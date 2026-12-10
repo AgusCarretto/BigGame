@@ -97,11 +97,14 @@ func _go_under(wait: float) -> void:
 
 
 func _spit(p: Player) -> void:
+	# Una al jugador y las otras a los costados (abanico en píxeles: aunque esté cerca, no caen todas juntas).
 	var n: int = int(cfg["piedras"])
-	var base: Vector2 = p.global_position - global_position
+	var dir: Vector2 = (p.global_position - global_position).normalized()
+	if dir == Vector2.ZERO:
+		dir = Vector2.DOWN
 	for i: int in n:
-		var off: float = (float(i) - (n - 1) / 2.0) * 0.45
-		var to: Vector2 = global_position + base.rotated(off) * randf_range(0.9, 1.1)
+		var side: float = float(i) - (n - 1) / 2.0
+		var to: Vector2 = p.global_position + dir.orthogonal() * side * float(cfg.get("piedra_abanico", 40.0)) + dir * absf(side) * 12.0
 		spat.emit(global_position + Vector2(0, -60), to)
 
 

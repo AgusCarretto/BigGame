@@ -86,6 +86,13 @@
 			"piso": 2
 		},
 		{
+			"id": "zona1_piso3",
+			"tipo": "mazmorra",
+			"piso_json": "res://data/rooms/zona1/piso3.json",
+			"nombre": "DUNGEON_FLOOR3",
+			"piso": 3
+		},
+		{
 			"id": "piso1",
 			"plano": "res://data/rooms/piso1.txt",
 			"receta": "res://data/rooms/recetas/mazmorra.json",

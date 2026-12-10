@@ -1,0 +1,445 @@
+{
+	"_comentario": "M5.2, receta del piso 3, Las Minas (mazmorra-zona1.md sección 12): suelo de tierra apisonada (arte propio), la piedra de las galerías en la pared con vigas de madera, puntales en lugar de columnas y faroles de minero colgados (luz cálida y pareja, titilan poco). Vagonetas, carretillas, picos y montones de mineral; los rieles los dibuja cada sala (\"rieles\" en el piso). Ambiente cálido que nunca baja del 60% de brillo (dungeon_test).",
+	"semilla": 23,
+	"piso": {
+		"recorte": "suelo_mina",
+		"tiles": [
+			"a",
+			"b",
+			"c",
+			"d"
+		],
+		"pesos": [
+			3,
+			2,
+			2,
+			1
+		],
+		"rotas": {
+			"recorte": "tierra",
+			"tiles": [
+				"roto"
+			],
+			"prob": 0
+		},
+		"voltear": true
+	},
+	"pared": {
+		"recorte": "pared",
+		"cara": [
+			[
+				"sup_1"
+			],
+			[
+				"med_1"
+			],
+			[
+				"inf_1"
+			]
+		],
+		"tope": "#1c140f",
+		"borde": "#6a5242",
+		"borde_ancho": 2,
+		"sombra": {
+			"alto": 20,
+			"alfa": 0.55,
+			"lateral": 10,
+			"alfa_lateral": 0.35
+		}
+	},
+	"columna": {
+		"recorte": "puntales",
+		"pieza": "a",
+		"piezas": [
+			"a",
+			"b",
+			"c"
+		],
+		"choca": [
+			18,
+			10
+		],
+		"sombra": [
+			18,
+			8
+		]
+	},
+	"antorcha": {
+		"recorte": "farol_pared",
+		"cuadros": [
+			"f0",
+			"f1",
+			"f2",
+			"f1"
+		],
+		"fps": 5,
+		"luz": {
+			"color": "#ffc070",
+			"energia": 1.1,
+			"escala": 2.6,
+			"titileo": 0.07,
+			"sombras": false,
+			"alto": 14
+		},
+		"laterales": {
+			"_comentario": "R2.3: una antorcha por pared de costado, en una de estas filas (al azar con la semilla de la sala; nunca en la fila de una puerta). Sin luz 2D (cuesta FPS): un resplandor aditivo de esta escala y opacidad (energia).",
+			"filas": [
+				4,
+				9
+			],
+			"adentro": 12,
+			"energia": 0.24,
+			"escala": 0.9,
+			"filas_este": [
+				4
+			]
+		}
+	},
+	"manchas": [
+		{
+			"recorte": "suciedad",
+			"pieza": "grieta",
+			"prob": 0,
+			"alfa": 0.7,
+			"color": "#7a6a6e"
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "mancha",
+			"prob": 0,
+			"color": "#2a2220",
+			"alfa": 0.4
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "musgo_a",
+			"prob": 0.05,
+			"donde": "junto_pared",
+			"color": "#8a7a5a",
+			"alfa": 0.6
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "mancha",
+			"prob": 0.012,
+			"color": "#1a1614",
+			"alfa": 0.35
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "hueso",
+			"prob": 0.004
+		}
+	],
+	"decoracion": [
+		{
+			"recorte": "suciedad",
+			"pieza": "telarana_a",
+			"donde": "esquina",
+			"cantidad": [
+				1,
+				2
+			]
+		},
+		{
+			"recorte": "minas",
+			"pieza": "viga",
+			"donde": "pared_norte",
+			"cantidad": [
+				1,
+				2
+			]
+		},
+		{
+			"recorte": "minas",
+			"pieza": "vagoneta",
+			"donde": "junto_pared",
+			"cantidad": [
+				0,
+				1
+			],
+			"choca": [
+				24,
+				14
+			]
+		},
+		{
+			"recorte": "minas",
+			"pieza": "carretilla",
+			"donde": "junto_pared",
+			"cantidad": [
+				0,
+				1
+			],
+			"choca": [
+				22,
+				12
+			]
+		},
+		{
+			"recorte": "minas",
+			"pieza": "mineral",
+			"donde": "junto_pared",
+			"cantidad": [
+				1,
+				2
+			]
+		},
+		{
+			"recorte": "minas",
+			"pieza": "pico",
+			"donde": "junto_pared",
+			"cantidad": [
+				0,
+				1
+			]
+		},
+		{
+			"recorte": "cajas",
+			"pieza": "caja_a",
+			"donde": "junto_pared",
+			"cantidad": [
+				0,
+				1
+			],
+			"choca": [
+				28,
+				16
+			]
+		},
+		{
+			"recorte": "barriles",
+			"pieza": "barril",
+			"donde": "junto_pared",
+			"cantidad": [
+				0,
+				1
+			],
+			"choca": [
+				20,
+				20
+			]
+		}
+	],
+	"lejos_de_spawn": 3,
+	"luz": {
+		"ambiente": "#f0caa0",
+		"brillo": 1.22
+	},
+	"polvo": {
+		"cantidad": 46,
+		"color": "#e8c8a0",
+		"alfa": 0.5,
+		"vida": 7,
+		"velocidad": 3
+	},
+	"vineta": {
+		"fuerza": 0.32,
+		"suavidad": 0.65
+	},
+	"desgaste": {
+		"manchas": [
+			2,
+			4
+		],
+		"musgo": 0.06,
+		"rotas": [
+			0,
+			1
+		],
+		"grietas": [
+			2,
+			4
+		]
+	},
+	"sin_solidos": [
+		[
+			17,
+			7,
+			19,
+			11
+		],
+		[
+			15,
+			9,
+			16,
+			11
+		],
+		[
+			15,
+			6,
+			16,
+			8
+		]
+	],
+	"atlas_extra": {
+		"suelo_mina": {
+			"png": "res://assets/propio/suelo_mina.png",
+			"tamano": 32,
+			"piezas": {
+				"a": [
+					0,
+					0,
+					32,
+					32
+				],
+				"b": [
+					32,
+					0,
+					32,
+					32
+				],
+				"c": [
+					64,
+					0,
+					32,
+					32
+				],
+				"d": [
+					96,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		"farol_pared": {
+			"png": "res://assets/propio/farol_pared.png",
+			"tamano": 32,
+			"piezas": {
+				"f0": [
+					0,
+					0,
+					32,
+					32
+				],
+				"f1": [
+					32,
+					0,
+					32,
+					32
+				],
+				"f2": [
+					64,
+					0,
+					32,
+					32
+				]
+			}
+		},
+		"puntales": {
+			"png": "res://assets/propio/puntales.png",
+			"tamano": 32,
+			"piezas": {
+				"a": [
+					0,
+					0,
+					32,
+					64
+				],
+				"b": [
+					32,
+					0,
+					32,
+					64
+				],
+				"c": [
+					64,
+					0,
+					32,
+					64
+				]
+			},
+			"pie": {
+				"a": 1,
+				"b": 1,
+				"c": 1
+			}
+		},
+		"minas": {
+			"png": "res://assets/propio/minas.png",
+			"tamano": 32,
+			"piezas": {
+				"vagoneta": [
+					0,
+					0,
+					32,
+					32
+				],
+				"vagoneta_carga": [
+					32,
+					0,
+					32,
+					32
+				],
+				"riel_h": [
+					64,
+					0,
+					32,
+					32
+				],
+				"riel_v": [
+					96,
+					0,
+					32,
+					32
+				],
+				"viga": [
+					128,
+					0,
+					32,
+					64
+				],
+				"carretilla": [
+					160,
+					0,
+					32,
+					32
+				],
+				"pico": [
+					192,
+					0,
+					32,
+					32
+				],
+				"mineral": [
+					224,
+					0,
+					32,
+					32
+				]
+			},
+			"pie": {
+				"vagoneta": 2,
+				"vagoneta_carga": 2,
+				"carretilla": 4,
+				"pico": 5,
+				"mineral": 4
+			}
+		},
+		"rocas": {
+			"png": "res://assets/propio/rocas.png",
+			"tamano": 32,
+			"piezas": {
+				"a": [
+					0,
+					0,
+					32,
+					32
+				],
+				"b": [
+					32,
+					0,
+					32,
+					32
+				],
+				"escombro": [
+					64,
+					0,
+					32,
+					32
+				]
+			}
+		}
+	}
+}

@@ -848,6 +848,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js
   - Archivos: 2
 
+- **propio_suelo_mina**: Carretto.Inc
+  - Fuente: suelo de tierra apisonada de las minas (cuatro tiles), dibujado por tools/arte/minas.js
+  - Archivos: 1
+
 - **propio_sonido_victoria**: Carretto.Inc
   - Fuente: victoria corta al vencer a un jefe, sintetizada por tools/arte/musica.js
   - Archivos: 1

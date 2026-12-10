@@ -1,0 +1,89 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"S"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 691,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "pico",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					5
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		},
+		{
+			"semilla": 692,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "pico",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					5
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,78 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle",
+		"tesoro"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 711,
+			"sin": [
+				"barril"
+			],
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 712,
+			"sin": [
+				"barril"
+			],
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

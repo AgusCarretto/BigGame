@@ -1,0 +1,105 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"E"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 631,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						24,
+						14
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta_carga",
+					"donde": "junto_pared",
+					"cantidad": [
+						0,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 632,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						24,
+						14
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta_carga",
+					"donde": "junto_pared",
+					"cantidad": [
+						0,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

@@ -20,6 +20,9 @@ var layout_text: PackedStringArray = []
 var recipe_data: Dictionary = {}
 var variant: Dictionary = {}
 var reserved_extra: Array[Vector2i] = []
+## M5.2: rieles de la mina, [x0, y0, x1, y1] en celdas locales (horizontales o verticales, de punta a punta). Se dibujan
+## en el piso (recorte "minas", riel_h y riel_v) y la decoración no va encima.
+var rails: Array = []
 var own_ambient: bool = true
 
 var recipe: Dictionary
@@ -75,6 +78,7 @@ func _ready() -> void:
 	_build_walls()
 	_build_wear()
 	_build_decals()
+	_build_rails()
 	_build_pillars()
 	_build_torches()
 	_build_decor()
@@ -677,6 +681,32 @@ func _light_texture() -> GradientTexture2D:
 	tex.height = 256
 	_light_tex = tex
 	return tex
+
+
+# --- Rieles (M5.2) ---
+
+func _build_rails() -> void:
+	if rails.is_empty() or not _atlas.has("minas"):
+		return
+	var layer := Node2D.new()
+	layer.name = "Rails"
+	layer.z_index = -18
+	add_child(layer)
+	for seg: Array in rails:
+		var a := Vector2i(int(seg[0]), int(seg[1]))
+		var b := Vector2i(int(seg[2]), int(seg[3]))
+		var step := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
+		var piece: String = "riel_v" if step.x == 0 else "riel_h"
+		var c: Vector2i = a
+		while true:
+			if _is_floor(c) or _char(c) in ["P", "r"]:
+				var s: Sprite2D = _sprite("minas", piece)
+				s.position = _cell_center(c)
+				layer.add_child(s)
+				_occupied[c] = true
+			if c == b or step == Vector2i.ZERO:
+				break
+			c += step
 
 
 # --- Decoración ---

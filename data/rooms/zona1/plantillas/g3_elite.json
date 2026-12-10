@@ -1,0 +1,196 @@
+{
+	"tamano": [
+		2,
+		2
+	],
+	"etiquetas": [
+		"elite",
+		"combate"
+	],
+	"puertas": [
+		[
+			1,
+			1,
+			"S"
+		],
+		[
+			1,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 721,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						24,
+						14
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta_carga",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#ffd890",
+						"energia": 0.14,
+						"escala": 0.26
+					}
+				},
+				{
+					"recorte": "minas",
+					"pieza": "pico",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						2
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "carretilla",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						22,
+						12
+					]
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "huesos",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					5,
+					7
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		},
+		{
+			"semilla": 722,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"choca": [
+						24,
+						14
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta_carga",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#ffd890",
+						"energia": 0.14,
+						"escala": 0.26
+					}
+				},
+				{
+					"recorte": "minas",
+					"pieza": "pico",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						2
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "carretilla",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						22,
+						12
+					]
+				},
+				{
+					"recorte": "huesos",
+					"pieza": "huesos",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						2
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					5,
+					7
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		}
+	]
+}

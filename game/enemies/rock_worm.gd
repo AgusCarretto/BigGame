@@ -115,7 +115,9 @@ func _emerge() -> void:
 	var p: Player = target()
 	var radius: float = float(cfg["sale_radio"])
 	if p and p.global_position.distance_to(spot) <= radius:
-		p.take_hit(int(cfg["sale_dano"]), spot + Vector2(0, 4))
+		# El golpe lo tira hacia afuera (hacia abajo si estaba justo encima): nunca queda metido en el cuerpo.
+		var away: Vector2 = p.global_position - spot
+		p.take_hit(int(cfg["sale_dano"]), spot - (away.normalized() if away.length() > 3.0 else Vector2.UP) * 10.0)
 	emerged.emit(spot, radius)
 
 

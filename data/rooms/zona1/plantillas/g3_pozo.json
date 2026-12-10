@@ -1,0 +1,81 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"secreto"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 641,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffd890",
+						"energia": 0.14,
+						"escala": 0.26
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 642,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						2
+					],
+					"brillo": {
+						"color": "#ffd890",
+						"energia": 0.14,
+						"escala": 0.26
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

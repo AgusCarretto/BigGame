@@ -1,0 +1,97 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"paso"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 701,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 702,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta",
+					"donde": "libre",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		}
+	]
+}

@@ -808,6 +808,16 @@ func _drop_bomb(at: Vector2) -> void:
 			df.explode(pos, "bomba"))
 
 
+## M5.2: la baba coronada soltó la corona (cosmético; no vuelve a aparecer).
+func _on_crown(_at: Vector2) -> void:
+	if not Progress.cosmetics.has("corona_baba"):
+		Progress.cosmetics.append("corona_baba")
+	_sfx("crystal", 1.2)
+	_sfx("levelup")
+	toast.show_text(tr("GOT_SLIME_CROWN"), HUD_GOLD)
+	_save()
+
+
 ## M5.2: el cofre grande de la zona. La bolsa de bombas llega llena: el botón aparece marcado y un cartel explica cómo
 ## se usa. La Bolsa grande suma lugar.
 func _on_special(id: String) -> void:
@@ -848,6 +858,10 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			e = RockWorm.new()
 		"w":
 			e = BigWorm.new()
+		"c":
+			var cs := CrownedSlime.new()
+			cs.crown_dropped.connect(_on_crown)
+			e = cs
 		"b", "n":
 			# b: babita de la Reina (más chica); n: baba del nido (sin botín: no es una letra de ENEMY_IDS).
 			e = ENEMY_SCENES["B"].instantiate()
@@ -1499,6 +1513,9 @@ func _plan_spawn(letter: String, pos: Vector2) -> void:
 	var key: String = Incursion.enemy_key(pos)
 	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
 	if df and letter in ["W", "I", "w"] and df.elite_beaten(pos):
+		return
+	# La baba coronada aparece hasta que le sacás la corona.
+	if letter == "c" and Progress.cosmetics.has("corona_baba"):
 		return
 	if Progress.floor_number > 0 and Incursion.active():
 		if Incursion.is_dead(_incursion_floor(), key) and (df == null or df.cleared_at(pos)):

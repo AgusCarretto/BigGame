@@ -7,7 +7,7 @@
 	"fuego": {"espada": 4.0, "antorcha_apagan": 10.0, "tocar_brasero": 24},
 	"barril": {"mecha": 2.0, "cadena": 0.15, "radio": 56, "dano_enemigo": 60, "dano_jugador": 8, "prende": 72, "rompe": 40},
 	"bomba": {"mecha": 1.5, "radio": 48, "dano_enemigo": 45, "dano_jugador": 6, "prende": 64, "rompe": 40, "empuje": 150},
-	"roca": {"rompe": 30},
+	"roca": {"rompe": 40},
 	"muro_falso": {"golpes": 3},
 	"golpe": {"margen": 10, "rebote": 0.3}
 }

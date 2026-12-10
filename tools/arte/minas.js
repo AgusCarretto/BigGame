@@ -374,4 +374,38 @@ encode(out('gusano_grande.png'), worm(2, true));
   encode(out('icono_coraza_cristal.png'), c);
 })();
 
+// --- Suelo de la mina (cuatro tiles de 32×32 que se repiten sin costura): tierra apisonada en tres tonos, piedritas con
+// sombra abajo y motas de carbón. Valor medio-oscuro y poco contraste: el piso no compite con lo que está encima.
+(function suelo() {
+  const T = [hex('#3a302a'), hex('#43382f'), hex('#4c4036'), hex('#574a3e')];
+  const PEB = [hex('#2a221d'), hex('#6a5a4a'), hex('#7e6c5a')];
+  const COAL = hex('#221c1a');
+  const c = canvas(128, 32);
+  let seed = 7;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  for (let v = 0; v < 4; v++) {
+    const ox = v * 32;
+    // manchas suaves: ruido de valor sobre una grilla de 4×4 que se repite; los puntos del borde son iguales en los cuatro
+    // tiles (no hay costura al mezclarlos) y los de adentro cambian con cada uno
+    const G = [];
+    for (let j = 0; j < 4; j++) { G.push([]); for (let i = 0; i < 4; i++) G[j].push(i === 0 || j === 0 ? ((i * 7 + j * 11) % 5) / 4 - 0.5 : rnd() - 0.5); }
+    const g = (i, j) => G[j & 3][i & 3];
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+      const fx = x / 8, fy = y / 8, i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j;
+      const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+      const v0 = g(i, j) * (1 - sx) + g(i + 1, j) * sx, v1 = g(i, j + 1) * (1 - sx) + g(i + 1, j + 1) * sx;
+      const n = (v0 * (1 - sy) + v1 * sy) * 1.6 + (((x * 13 + y * 7 + v * 31) % 17) / 17 - 0.5) * 0.9;
+      put(c, ox + x, y, T[Math.max(0, Math.min(3, Math.round(1.4 + n)))]);
+    }
+    // piedritas (lejos del borde para no cortarse)
+    const n = 4 + v;
+    for (let i = 0; i < n; i++) {
+      const x = 3 + Math.floor(rnd() * 26), y = 3 + Math.floor(rnd() * 26), big = rnd() < 0.35;
+      put(c, ox + x, y, PEB[2]); if (big) { put(c, ox + x + 1, y, PEB[1]); put(c, ox + x, y + 1, PEB[1]); put(c, ox + x + 1, y + 1, PEB[0]); } else put(c, ox + x, y + 1, PEB[0]);
+    }
+    for (let i = 0; i < 6; i++) put(c, ox + 2 + Math.floor(rnd() * 28), 2 + Math.floor(rnd() * 28), COAL);
+  }
+  encode(out('suelo_mina.png'), c);
+})();
+
 console.log('minas: bomba, farol_pared, puntales, minas, rocas, gusano, gusano_grande');

@@ -1,0 +1,77 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"tesoro",
+		"secreto"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 741,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"brillo": {
+						"color": "#ffd890",
+						"energia": 0.14,
+						"escala": 0.26
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 742,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "mineral",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"brillo": {
+						"color": "#ffd890",
+						"energia": 0.14,
+						"escala": 0.26
+					}
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

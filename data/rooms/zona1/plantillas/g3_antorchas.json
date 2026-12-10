@@ -1,0 +1,72 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle",
+		"combate"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 661,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "pico",
+					"donde": "junto_pared",
+					"cantidad": [
+						0,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 662,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "pico",
+					"donde": "junto_pared",
+					"cantidad": [
+						0,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

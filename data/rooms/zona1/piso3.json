@@ -1,0 +1,469 @@
+{
+	"_comentario": "Piso 3 de la zona 1, Las Minas (docs/diseno/mazmorra-zona1.md, sección 12; M5.2, decisiones en docs/decisiones-m5.md). Doce salas, la guarida de la baba coronada y un nicho. Recorrido: entrada, socavón (enseña el gusano de roca, solo: llave A), cruce (la sala del medio), cerrojo al norte, antorchas (brasero y tres antorchas; al prender dos, emboscada de gusanos: abre la reja amarilla), emboscada (la pelea grande, dos tandas: el cofre grande con las bombas), rocas (enseña la bomba sin enemigos: rocas que tapan el sur y el este), derrumbe (pelea entre rocas sueltas: llave B y la reja de la vía muerta), vía muerta (la pared agrietada al cruce: el atajo a la entrada), cerrojo al este de las rocas, explosivos (antorchas en islas de pozos: se prenden con bombas; llave grande), puerta grande al norte de la emboscada, el Gusano de Roca grande (élite, sala L) y el descanso. Opcional: el depósito de vagonetas (placa y placa de baba: reja verde), el pozo (cofre en la saliente: la promesa del gancho) con un muro falso con polvo (la baba coronada) y el nicho de la pared agrietada de los explosivos. \"rieles\": [x0, y0, x1, y1] en celdas de la sala.",
+	"id": "zona1_piso3",
+	"nombre": "DUNGEON_FLOOR3",
+	"receta": "res://data/rooms/zona1/recetas/minas.json",
+	"inicio": "entrada",
+	"piso": 3,
+	"sorteo": {
+		"E": {
+			"E": 3,
+			"g": 2
+		},
+		"M": {
+			"M": 3,
+			"g": 1
+		},
+		"B": {
+			"B": 3,
+			"g": 1
+		},
+		"g": {
+			"g": 3,
+			"E": 1
+		}
+	},
+	"salas": [
+		{
+			"id": "entrada",
+			"plantilla": "g3_entrada",
+			"celda": [
+				2,
+				5
+			],
+			"rieles": [
+				[
+					10,
+					3,
+					10,
+					7
+				],
+				[
+					11,
+					7,
+					17,
+					7
+				]
+			],
+			"identidad": "La boca de la mina: las vías entran al norte, una vagoneta cargada y la escalera de subida."
+		},
+		{
+			"id": "gusano",
+			"plantilla": "g3_gusano",
+			"celda": [
+				1,
+				5
+			],
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				}
+			],
+			"rieles": [
+				[
+					2,
+					9,
+					14,
+					9
+				]
+			],
+			"identidad": "Socavón de vías cortadas: un solo agujero en el piso, un pico y una carretilla."
+		},
+		{
+			"id": "cruce",
+			"plantilla": "g3_cruce",
+			"celda": [
+				2,
+				4
+			],
+			"rieles": [
+				[
+					1,
+					7,
+					18,
+					7
+				],
+				[
+					10,
+					3,
+					10,
+					10
+				]
+			],
+			"identidad": "El cruce de vías: dos líneas que se cruzan entre cuatro puntales."
+		},
+		{
+			"id": "vagonetas",
+			"plantilla": "g3_vagonetas",
+			"celda": [
+				1,
+				4
+			],
+			"rejas": [],
+			"puzzle": {
+				"abre": "verde"
+			},
+			"rieles": [
+				[
+					1,
+					10,
+					18,
+					10
+				],
+				[
+					3,
+					3,
+					3,
+					9
+				]
+			],
+			"identidad": "Depósito de vagonetas: una losa de piedra, una placa de baba con su nido y vagonetas vacías."
+		},
+		{
+			"id": "pozo",
+			"plantilla": "g3_pozo",
+			"celda": [
+				1,
+				3
+			],
+			"pista": {
+				"polvo": "oeste"
+			},
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 120,
+					"gancho": true
+				}
+			],
+			"identidad": "El pozo de la mina: un hueco que corta la esquina; del otro lado, un cofre en la saliente."
+		},
+		{
+			"id": "coronada",
+			"plantilla": "g3_coronada",
+			"celda": [
+				0,
+				3
+			],
+			"penumbra": 0.7,
+			"identidad": "Una veta escondida que brilla; ahí vive la baba coronada."
+		},
+		{
+			"id": "antorchas",
+			"plantilla": "g3_antorchas",
+			"celda": [
+				2,
+				3
+			],
+			"rejas": [],
+			"puzzle": {
+				"abre": "amarillo",
+				"emboscada": {
+					"antorchas": 2,
+					"enemigos": [
+						"g",
+						"g"
+					]
+				}
+			},
+			"rieles": [
+				[
+					10,
+					8,
+					10,
+					10
+				]
+			],
+			"identidad": "Galería de las antorchas: un brasero en el medio y tres antorchas apagadas."
+		},
+		{
+			"id": "emboscada",
+			"plantilla": "g3_emboscada",
+			"celda": [
+				2,
+				2
+			],
+			"oleadas": [
+				[
+					"M",
+					"M",
+					"g",
+					"g",
+					"E"
+				]
+			],
+			"cofres": [
+				{
+					"contenido": "bombas",
+					"aparece": "limpia"
+				}
+			],
+			"rieles": [
+				[
+					1,
+					10,
+					18,
+					10
+				]
+			],
+			"identidad": "La playa de maniobras: puntales, calaveras de mineros y, al final, el cofre grande."
+		},
+		{
+			"id": "rocas",
+			"plantilla": "g3_rocas",
+			"celda": [
+				3,
+				2
+			],
+			"rieles": [
+				[
+					1,
+					6,
+					16,
+					6
+				]
+			],
+			"identidad": "El derrumbe chico: rocas que tapan las dos salidas y vetas de mineral."
+		},
+		{
+			"id": "derrumbe",
+			"plantilla": "g3_derrumbe",
+			"celda": [
+				3,
+				3
+			],
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				},
+				{
+					"contenido": "oro",
+					"cantidad": 30,
+					"comun": true
+				}
+			],
+			"identidad": "Galería medio caída: rocas sueltas, picos abandonados y un cofre atrapado."
+		},
+		{
+			"id": "atajo",
+			"plantilla": "g3_atajo",
+			"celda": [
+				3,
+				4
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 20,
+					"comun": true
+				}
+			],
+			"rieles": [
+				[
+					1,
+					6,
+					16,
+					6
+				]
+			],
+			"identidad": "Vía muerta: la vagoneta descarrilada y la pared rajada que da al cruce."
+		},
+		{
+			"id": "explosivos",
+			"plantilla": "g3_explosivos",
+			"celda": [
+				4,
+				2
+			],
+			"puzzle": {},
+			"cofres": [
+				{
+					"contenido": "llave_grande",
+					"aparece": "resuelta"
+				}
+			],
+			"identidad": "El polvorín: dos antorchas en islas de piedra, rodeadas de pozos."
+		},
+		{
+			"id": "elite",
+			"plantilla": "g3_elite",
+			"celda": [
+				1,
+				0
+			],
+			"cofres": [
+				{
+					"contenido": "equipo",
+					"objeto": "coraza_cristal",
+					"cantidad": 110,
+					"aparece": "limpia"
+				}
+			],
+			"rieles": [
+				[
+					1,
+					12,
+					38,
+					12
+				],
+				[
+					20,
+					3,
+					20,
+					22
+				]
+			],
+			"identidad": "La cantera del Gusano: vías cruzadas, puntales y el piso lleno de agujeros."
+		},
+		{
+			"id": "descanso",
+			"plantilla": "g3_descanso",
+			"celda": [
+				3,
+				0
+			],
+			"identidad": "Cámara del capataz: fuente, altar y la escalera al piso 4."
+		},
+		{
+			"id": "nicho",
+			"plantilla": "g3_nicho",
+			"celda": [
+				5,
+				2
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 60
+				}
+			],
+			"identidad": "Una veta escondida detrás de la pared rajada."
+		}
+	],
+	"puertas": [
+		{
+			"celda": [
+				2,
+				5
+			],
+			"lado": "N",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				5
+			],
+			"lado": "W",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "W",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "N",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "E",
+			"tipo": "agrietada"
+		},
+		{
+			"celda": [
+				1,
+				4
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "verde"
+		},
+		{
+			"celda": [
+				1,
+				3
+			],
+			"lado": "W",
+			"tipo": "muro_falso"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "amarillo"
+		},
+		{
+			"celda": [
+				2,
+				2
+			],
+			"lado": "E",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				2,
+				2
+			],
+			"lado": "N",
+			"tipo": "grande"
+		},
+		{
+			"celda": [
+				3,
+				2
+			],
+			"lado": "S",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				3,
+				2
+			],
+			"lado": "E",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				3,
+				3
+			],
+			"lado": "S",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				4,
+				2
+			],
+			"lado": "E",
+			"tipo": "agrietada"
+		},
+		{
+			"celda": [
+				2,
+				0
+			],
+			"lado": "E",
+			"tipo": "reja_combate"
+		}
+	]
+}

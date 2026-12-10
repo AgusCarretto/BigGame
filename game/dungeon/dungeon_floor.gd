@@ -148,6 +148,7 @@ func _build_room(r: Dictionary) -> void:
 	room.own_ambient = false
 	room.reserved_extra = _door_cells(r) + RoomPuzzle.reserved_cells(r) + _eco_cells(r)
 	room.position = FloorPlan.px_rect(r).position
+	room.rails = r["cfg"].get("rieles", [])
 	add_child(room)
 	rooms[r["id"]] = room
 	# Pista de un muro falso: la llama de la antorcha más cercana se inclina hacia él.
@@ -338,7 +339,7 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 	chest.name = "Chest_%s_%d" % [room_id, i]
 	chest.drop = dropping
 	chest.is_open = chest_open(room_id, i)
-	chest.shiny = c["contenido"] in ["llave_grande", "equipo", "llave"]
+	chest.shiny = c["contenido"] in ["llave_grande", "equipo", "llave", "bombas", "bolsa_grande"]
 	if c["contenido"] in ["llave", "llave_grande"]:
 		chest.hint_icon = DungeonBits.key_texture(c["contenido"] == "llave_grande")
 	match str(c["contenido"]):
@@ -348,6 +349,8 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 			chest.prize_icon = DungeonBits.key_texture(false)
 		"llave_grande":
 			chest.prize_icon = DungeonBits.key_texture(true)
+		"bombas", "bolsa_grande":
+			chest.prize_icon = ShopPanel._bomb_icon()
 		_:
 			chest.prize_icon = UiKit.COIN_TEX
 	chest.position = (Vector2(spot) + Vector2(0.5, 0.75)) * FloorPlan.TILE

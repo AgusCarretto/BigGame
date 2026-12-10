@@ -1,0 +1,103 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate",
+		"tesoro"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"E"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 671,
+			"con": [
+				{
+					"recorte": "huesos",
+					"pieza": "calaveras",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "carretilla",
+					"donde": "junto_pared",
+					"cantidad": [
+						0,
+						1
+					],
+					"choca": [
+						22,
+						12
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					5
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 672,
+			"con": [
+				{
+					"recorte": "huesos",
+					"pieza": "calaveras",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "minas",
+					"pieza": "carretilla",
+					"donde": "junto_pared",
+					"cantidad": [
+						0,
+						1
+					],
+					"choca": [
+						22,
+						12
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					5
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,80 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"descanso"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 731,
+			"sin": [
+				"barril"
+			],
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta_carga",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"rotas": [
+					0,
+					0
+				]
+			}
+		},
+		{
+			"semilla": 732,
+			"sin": [
+				"barril"
+			],
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta_carga",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"rotas": [
+					0,
+					0
+				]
+			}
+		}
+	]
+}

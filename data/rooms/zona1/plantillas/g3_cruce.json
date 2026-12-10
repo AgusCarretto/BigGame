@@ -1,0 +1,90 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate",
+		"paso"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 621,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 622,
+			"con": [
+				{
+					"recorte": "minas",
+					"pieza": "vagoneta",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"choca": [
+						24,
+						14
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}
