@@ -46,7 +46,9 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso: M5, pisos 2 a 5
 
-Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1 y M5.2 hechos; sigue el M5.3 (piso 4, El Osario).**
+Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1 y M5.2 hechos; el M5.3 (piso 4, El Osario) está en curso.**
+
+**Dónde retomar el M5.3 (si la sesión se cortó):** ya están commiteados las vasijas, el arquero, los Capitanes gemelos, el piso 4 entero (`piso4.json`, plantillas `g4_*`, arte `tools/arte/osario.js`, la Encapuchada, el pozo de los deseos, la Hoja Gemela, `floor4_test`) y la ronda 1 de pulido (`docs/capturas-pulido/mazmorra-piso4/ronda-1/`). Falta: la ronda 2 de pulido, el FPS de después (`tools/medir_fps_piso4.gd`; antes: 273 de promedio), las propuestas de "Ahora:", la sección M5.3 de `docs/decisiones-m5.md`, `assets-faltantes.md`, `CLAUDE.md`, la versión 0.15.0, la suite completa, el push y la publicación en itch.
 
 
 
