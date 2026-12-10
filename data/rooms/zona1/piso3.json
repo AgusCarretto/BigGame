@@ -1,5 +1,5 @@
 {
-	"_comentario": "Piso 3 de la zona 1, Las Minas (docs/diseno/mazmorra-zona1.md, sección 12; M5.2, decisiones en docs/decisiones-m5.md). Doce salas, la guarida de la baba coronada y un nicho. Recorrido: entrada, socavón (enseña el gusano de roca, solo: llave A), cruce (la sala del medio), cerrojo al norte, antorchas (brasero y tres antorchas; al prender dos, emboscada de gusanos: abre la reja amarilla), emboscada (la pelea grande, dos tandas: el cofre grande con las bombas), rocas (enseña la bomba sin enemigos: rocas que tapan el sur y el este), derrumbe (pelea entre rocas sueltas: llave B y la reja de la vía muerta), vía muerta (la pared agrietada al cruce: el atajo a la entrada), cerrojo al este de las rocas, explosivos (antorchas en islas de pozos: se prenden con bombas; llave grande), puerta grande al norte de la emboscada, el Gusano de Roca grande (élite, sala L) y el descanso. Opcional: el depósito de vagonetas (placa y placa de baba: reja verde), el pozo (cofre en la saliente: la promesa del gancho) con un muro falso con polvo (la baba coronada) y el nicho de la pared agrietada de los explosivos. \"rieles\": [x0, y0, x1, y1] en celdas de la sala.",
+	"_comentario": "Piso 3 de la zona 1, Las Minas (docs/diseno/mazmorra-zona1.md, sección 12; M5.2, decisiones en docs/decisiones-m5.md). Doce salas, la guarida de la baba coronada y un nicho. Recorrido: entrada, socavón (enseña el gusano de roca, solo: llave A), cruce (la sala del medio), cerrojo al norte, antorchas (brasero y tres antorchas; al prender dos, emboscada de gusanos: abre la reja amarilla), emboscada (la pelea grande, dos tandas: el cofre grande con las bombas), rocas (enseña la bomba sin enemigos: rocas que tapan el sur y el este), derrumbe (pelea entre rocas sueltas: llave B y la reja de la vía muerta), vía muerta (la pared agrietada al cruce: el atajo a la entrada), cerrojo al este de las rocas, explosivos (antorchas en islas de pozos: se prenden con bombas; llave grande), puerta grande al norte de la emboscada, el Gusano de Roca grande (élite, sala L) y el descanso. Opcional: el depósito de vagonetas (placa y placa de baba: reja verde), el pozo (cofre en la saliente: la promesa del gancho) con un muro falso con polvo (la baba coronada) y el nicho de la pared agrietada de los explosivos. \"rieles\": [x0, y0, x1, y1] en celdas de la sala. \"sin_sorteo\": la sala no sortea sus enemigos (la que enseña el gusano).",
 	"id": "zona1_piso3",
 	"nombre": "DUNGEON_FLOOR3",
 	"receta": "res://data/rooms/zona1/recetas/minas.json",
@@ -68,7 +68,8 @@
 					9
 				]
 			],
-			"identidad": "Socavón de vías cortadas: un solo agujero en el piso, un pico y una carretilla."
+			"identidad": "Socavón de vías cortadas: un solo agujero en el piso, un pico y una carretilla.",
+			"sin_sorteo": true
 		},
 		{
 			"id": "cruce",

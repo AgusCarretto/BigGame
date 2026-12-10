@@ -765,10 +765,11 @@ func _on_chest(cid: String, c: Dictionary) -> void:
 				gold_found.emit(int(c["cantidad"]))
 
 
-## Tabla de sorteo de enemigos del piso ("sorteo" en su JSON) para un lugar. La sala del élite no sortea.
+## Tabla de sorteo de enemigos del piso ("sorteo" en su JSON) para un lugar. La sala del élite no sortea, ni la que
+## enseña un enemigo nuevo ("sin_sorteo": true en la sala; M5.2).
 func enemy_table(pos: Vector2) -> Dictionary:
 	var r: Dictionary = plan.room_at(pos)
-	if r.is_empty() or (r.get("etiquetas", []) as Array).has("elite"):
+	if r.is_empty() or (r.get("etiquetas", []) as Array).has("elite") or bool(r["cfg"].get("sin_sorteo", false)):
 		return {}
 	return plan.data.get("sorteo", {})
 

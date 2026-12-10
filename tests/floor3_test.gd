@@ -76,6 +76,7 @@ func _initialize() -> void:
 	_section("el socavón enseña el gusano, solo")
 	var sg: Array = df.enemies_in("gusano")
 	_check(sg.size() == 1 and sg[0] is RockWorm, "un gusano y nada más")
+	_check(df.enemy_table(df.room_rect("gusano").get_center()).is_empty(), "sin sorteo: siempre el gusano")
 	_check(str(plan.room("gusano")["cfg"]["cofres"][0]["contenido"]) == "llave", "al vencerlo, la llave A")
 
 	_section("la emboscada da las bombas")
