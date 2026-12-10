@@ -90,9 +90,9 @@ function disc(c, cx, cy, rx, ry, tones, line, bias = 0) {
     // techo
     rect(c, ox + 9, 8, 15, 3, IRON[1]); rect(c, ox + 10, 8, 13, 1, IRON[2]); put(c, ox + 11, 8, IRON[3]);
     // vidrio con la llama
-    rect(c, ox + 10, 11, 13, 12, hex('#e8a040'));
-    rect(c, ox + 11, 12, 11, 10, hex('#ffd27a'));
-    rect(c, ox + 13, 13, 7, 8, hex('#ffe6a8'));
+    rect(c, ox + 10, 11, 13, 12, hex('#d87a28'));
+    rect(c, ox + 11, 12, 11, 10, hex('#f8a848'));
+    rect(c, ox + 13, 13, 7, 8, hex('#ffd078'));
     const fl = [
       [[16, 13], [16, 14], [15, 15], [16, 15], [17, 15], [15, 16], [16, 16], [17, 16], [14, 17], [15, 17], [16, 17], [17, 17], [18, 17], [15, 18], [16, 18], [17, 18], [16, 19]],
       [[17, 13], [16, 14], [17, 14], [15, 15], [16, 15], [17, 15], [15, 16], [16, 16], [17, 16], [14, 17], [15, 17], [16, 17], [17, 17], [18, 17], [15, 18], [16, 18], [17, 18]],
@@ -144,14 +144,14 @@ function plank(c, x, y, w, h, vertical, seed = 0) {
       if (v === 1) {
         for (let i = 0; i < 12; i++) { put(c, ox + 20 + Math.floor(i / 2), 14 + i, WOOD[2]); put(c, ox + 21 + Math.floor(i / 2), 14 + i, WOOD[1]); }
         // cuerda
-        rect(c, ox + 12, 30, 8, 2, hex('#a48858')); rect(c, ox + 12, 30, 8, 1, hex('#c8ac78'));
+        rect(c, ox + 12, 30, 8, 2, hex('#6e5e44')); rect(c, ox + 12, 30, 8, 1, hex('#8a785a'));
       }
     } else {
       plank(c, ox + 8, 8, 7, 54, true, 5);
       plank(c, ox + 16, 12, 7, 50, true, 8);
       plank(c, ox + 6, 6, 18, 5, false, 2);
       rect(c, ox + 6, 6, 18, 1, WOOD[4]);
-      for (const y of [24, 44]) { rect(c, ox + 8, y, 15, 2, hex('#a48858')); rect(c, ox + 8, y, 15, 1, hex('#c8ac78')); }
+      for (const y of [24, 44]) { rect(c, ox + 8, y, 15, 2, hex('#6e5e44')); rect(c, ox + 8, y, 15, 1, hex('#8a785a')); }
     }
     // pie: piedritas y polvo
     for (const [x, y, t] of [[9, 61, 2], [10, 61, 3], [21, 61, 2], [22, 62, 1], [7, 62, 1]]) put(c, ox + x, y, ROCK[t]);
@@ -162,9 +162,9 @@ function plank(c, x, y, w, h, vertical, seed = 0) {
 
 // --- Piezas de la mina (hoja de 32×32; la viga ocupa dos alto) ---
 // Columnas: 0 vagoneta, 1 vagoneta cargada, 2 riel h, 3 riel v, 4 viga (32×64), 5 carretilla, 6 pico, 7 mineral,
-// 8 tope de la vía horizontal, 9 tope de la vía vertical
+// 8 tope de la vía horizontal, 9 tope de la vía vertical, 10 cruce de vías, 11 curva de norte a este
 (function minas() {
-  const c = canvas(320, 64);
+  const c = canvas(384, 64);
   // Vagoneta (vista de tres cuartos, de frente): caja de hierro y madera sobre dos ruedas.
   for (let v = 0; v < 2; v++) {
     const ox = v * 32;
@@ -217,6 +217,27 @@ function plank(c, x, y, w, h, vertical, seed = 0) {
   for (const x of [8, 24]) put(c, 288 + x, 22, IRON[3]);
   for (const x of [10, 19]) { rect(c, 288 + x, 17, 3, 3, IRON[1]); put(c, 288 + x, 17, IRON[3]); }
   outline(c, 288 + 4, 15, 25, 14, WOOD_OUT);
+  // Pulido M5.2, ronda 2: cruce (las dos vías, durmientes solo en las esquinas) y curva de norte a este (Room la voltea
+  // para las otras tres). La curva: dos arcos de elipse con centro en la esquina noreste que llegan a las barras de las
+  // piezas rectas (x 11 y 20 arriba, y 11 y 20 a la derecha), y durmientes en diagonal.
+  rail(320, true, 32, [1, 26]);
+  rail(320, false, 32, []);
+  const C = [352 + 32, 0];
+  for (const [rx, ry] of [[12, 11], [21, 20]]) for (let k = 0; k <= 128; k++) {
+    const th = Math.PI / 2 + (k / 128) * Math.PI / 2;
+    const x = C[0] + rx * Math.cos(th), y = C[1] + ry * Math.sin(th);
+    if (x >= 384 || y < 0) continue;
+    put(c, x, y, k % 28 === 14 ? IRON[3] : IRON[2]);
+    if (th > 3 * Math.PI / 4) put(c, x + 1, y, IRON[0]); else put(c, x, y + 1, IRON[0]);
+  }
+  for (const f of [0.2, 0.75]) {
+    const th = Math.PI / 2 + f * Math.PI / 2, t = [-Math.sin(th), Math.cos(th)];
+    for (let r = 9; r <= 24; r += 0.5) for (let w = -1.5; w <= 1.5; w += 0.5) {
+      const x = C[0] + r * Math.cos(th) + w * t[0], y = C[1] + r * Math.sin(th) + w * t[1];
+      if (x < 352 || x >= 384 || y < 0 || y >= 32 || get(c, x, y)) continue;
+      put(c, x, y, WOOD[w <= -1 ? 2 : w >= 1 ? 0 : 1]);
+    }
+  }
   // Viga de pared (32×64). Pulido M5.2: un poste al medio con cabezal y dos riostras en diagonal (las dos patas con el
   // cabezal parecían el marco de una puerta).
   plank(c, 128 + 12, 6, 8, 58, true, 2);

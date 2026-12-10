@@ -20,7 +20,16 @@ func burst(count: int) -> void:
 	z_index = 1
 	for i: int in count:
 		var ang: float = randf() * TAU
-		_rocks.append(_piece(ang, randf_range(30.0, 100.0), randf_range(2.5, 5.0)))
+		var r: Dictionary = _piece(ang, randf_range(30.0, 100.0), randf_range(2.5, 5.0))
+		# Pulido M5.2: lajas de borde irregular que giran al volar (eran bolitas marrones).
+		var pts := PackedVector2Array()
+		var n: int = randi_range(5, 6)
+		for k: int in n:
+			pts.append(Vector2.from_angle(TAU * k / n + randf_range(-0.3, 0.3)) * float(r["size"]) * randf_range(0.7, 1.25))
+		r["shape"] = pts
+		r["ang"] = randf() * TAU
+		r["turn"] = randf_range(-8.0, 8.0)
+		_rocks.append(r)
 	for i: int in 4:
 		var g: Dictionary = _piece(TAU * i / 4.0 + randf_range(-0.4, 0.4), randf_range(50.0, 90.0), 3.0)
 		g["vz"] = randf_range(220.0, 280.0)
@@ -84,10 +93,13 @@ func _draw() -> void:
 	for d: Dictionary in _rocks:
 		var at: Vector2 = ((d["pos"] as Vector2) + Vector2(0, -float(d["h"]) - d["size"])).round()
 		var s: float = float(d["size"])
-		draw_circle(at, s + 1.0, OUT)
-		draw_circle(at, s, ROCK[1])
-		draw_circle(at + Vector2(-1, -1), s * 0.6, ROCK[2])
-		draw_rect(Rect2(at + Vector2(-s * 0.5, -s * 0.6).round(), Vector2(2, 1)), ROCK[3])
+		var ang: float = snappedf(float(d["ang"]), PI / 8.0)
+		var shape: PackedVector2Array = Transform2D(ang, at) * (d["shape"] as PackedVector2Array)
+		var lit: PackedVector2Array = Transform2D(ang, at + Vector2(-0.5, -0.5)) * (Transform2D.IDENTITY.scaled(Vector2(0.55, 0.55)) * (d["shape"] as PackedVector2Array))
+		draw_colored_polygon(shape, ROCK[1])
+		draw_colored_polygon(lit, ROCK[2])
+		draw_polyline(shape + PackedVector2Array([shape[0]]), OUT, 1.0)
+		draw_rect(Rect2(at + Vector2(-s * 0.4, -s * 0.5).round(), Vector2(2, 1)), ROCK[3])
 	for g: Dictionary in _gems:
 		var at: Vector2 = ((g["pos"] as Vector2) + Vector2(0, -float(g["h"]) - 4.0)).round()
 		draw_set_transform(at, float(g["rot"]), Vector2.ONE)
@@ -97,4 +109,4 @@ func _draw() -> void:
 		draw_line(Vector2(-1, -3), Vector2(-1, 1), CRYSTAL[2], 1.0)
 		draw_set_transform(Vector2.ZERO)
 		if int(g["bounces"]) >= 2 and fmod(_t * 2.0 + float(g["size"]), 1.0) < 0.2:
-			draw_rect(Rect2(at + Vector2(1, -6), Vector2(1, 1)), Color.WHITE)
+			draw_rect(Rect2(at + Vector2(2, -8), Vector2(1, 1)), Color.WHITE)

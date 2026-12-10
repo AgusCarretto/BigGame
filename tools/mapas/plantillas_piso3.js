@@ -38,7 +38,8 @@ const col = (ch, x, y0, y1) => Array.from({ length: y1 - y0 + 1 }, (_, i) => [ch
 const row = (ch, y, x0, x1) => Array.from({ length: x1 - x0 + 1 }, (_, i) => [ch, x0 + i, y]);
 const vars = (s, sin, extra) => [0, 1].map(i => ({ semilla: s + i, ...(sin ? { sin } : {}), ...(extra || {}) }));
 const R = (recorte, pieza, donde, cantidad, mas) => ({ recorte, pieza, donde, cantidad, ...(mas || {}) });
-const ORE = { color: '#ffd890', energia: 0.14, escala: 0.26 };
+// Pulido M5.2: el brillo del mineral no se veía (0,14); ahora se lee como tesoro en la penumbra.
+const ORE = { color: '#ffd890', energia: 0.3, escala: 0.34 };
 
 // ¿Se puede llegar de `from` a `to` caminando (sin pasar por paredes, rocas, columnas, pozos)? `to` puede ser el hueco
 // de una puerta (en la plantilla todavía es pared).
@@ -153,8 +154,10 @@ const T = {
   g3_derrumbe: {
     tam: [1, 1], etiquetas: ['combate'], puertas: [[0, 0, 'N'], [0, 0, 'S']],
     marcas: [['C', 10, 5], ['g', 6, 7], ['g', 13, 8], ['E', 8, 4],
-      ['r', 15, 9], ['r', 15, 10], ['r', 16, 8], ['r', 17, 8], ['r', 18, 8], ['C', 17, 10],
-      ['r', 4, 9], ['r', 3, 4]],
+      ['r', 4, 9], ['r', 4, 10], ['r', 3, 8], ['r', 2, 8], ['r', 1, 8], ['C', 2, 10],
+      ['r', 14, 4], ['r', 3, 4]],
+    // Pulido M5.2: el cofre entre rocas estaba en la esquina sureste, debajo de los botones táctiles; pasó al suroeste.
+    tapa: [[10, 6], [[2, 10]]],
     variantes: vars(691, null, {
       con: [R('minas', 'pico', 'libre', [1, 1]), R('minas', 'mineral', 'junto_pared', [1, 2])],
       desgaste: { manchas: [4, 5], rotas: [1, 2] },

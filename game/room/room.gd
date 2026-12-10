@@ -687,6 +687,12 @@ func _light_texture() -> GradientTexture2D:
 
 # --- Rieles (M5.2) ---
 
+## Pulido M5.2: cada celda de vía sabe hacia dónde sigue (norte, este, sur, oeste) y se dibuja según eso: recta,
+## curva (dos lados perpendiculares; la pieza va de norte a este y se voltea), cruce (tres o cuatro) o tope de madera
+## donde la vía termina en medio del piso. Una vía que termina pegada a otra perpendicular dobla hacia ella, y la que
+## llega a una puerta sigue por el hueco (sin tope). Antes eran rectas sueltas: cortes en seco y huecos en las esquinas.
+const RAIL_BITS: Dictionary = {Vector2i.UP: 1, Vector2i.RIGHT: 2, Vector2i.DOWN: 4, Vector2i.LEFT: 8}
+
 func _build_rails() -> void:
 	if rails.is_empty() or not _atlas.has("minas"):
 		return
@@ -694,42 +700,83 @@ func _build_rails() -> void:
 	layer.name = "Rails"
 	layer.z_index = -18
 	add_child(layer)
-	# Pulido M5.2: donde la vía termina en medio del piso (no contra una pared ni cruzando otra vía) lleva un tope de
-	# madera; antes los rieles se cortaban en seco.
-	var cells: Dictionary = {}
+	var links: Dictionary = {}
 	for seg: Array in rails:
 		var a := Vector2i(int(seg[0]), int(seg[1]))
 		var b := Vector2i(int(seg[2]), int(seg[3]))
 		var step := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
 		var c: Vector2i = a
-		while true:
-			cells[c] = true
-			if c == b or step == Vector2i.ZERO:
-				break
+		if not links.has(c):
+			links[c] = 0
+		while c != b and step != Vector2i.ZERO:
+			links[c] = int(links[c]) | int(RAIL_BITS[step])
 			c += step
-	for seg: Array in rails:
-		var a := Vector2i(int(seg[0]), int(seg[1]))
-		var b := Vector2i(int(seg[2]), int(seg[3]))
-		var step := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
-		var piece: String = "riel_v" if step.x == 0 else "riel_h"
-		var c: Vector2i = a
-		while true:
-			if _is_floor(c) or _char(c) in ["P", "r"]:
-				var end_dir := Vector2i.ZERO
-				if step != Vector2i.ZERO and c == b and _is_floor(b + step) and not cells.has(b + step):
-					end_dir = step
-				elif step != Vector2i.ZERO and c == a and _is_floor(a - step) and not cells.has(a - step):
-					end_dir = -step
-				var s: Sprite2D = _sprite("minas", piece if end_dir == Vector2i.ZERO or not (_atlas["minas"]["piezas"] as Dictionary).has("tope_h") else ("tope_v" if step.x == 0 else "tope_h"))
-				# El tope está dibujado al final de la vía hacia la derecha (horizontal) o hacia abajo (vertical).
-				s.flip_h = end_dir.x < 0
-				s.flip_v = end_dir.y < 0
-				s.position = _cell_center(c)
-				layer.add_child(s)
-				_occupied[c] = true
-			if c == b or step == Vector2i.ZERO:
+			links[c] = int(links.get(c, 0)) | int(RAIL_BITS[-step])
+	# Puntas pegadas a una vía perpendicular (que no sigue por nuestro eje): doblan hacia ella.
+	for c: Vector2i in links.keys():
+		var m: int = int(links[c])
+		if m not in [1, 2, 4, 8]:
+			continue
+		var vertical: bool = m in [1, 4]
+		var sides: Array = [Vector2i.LEFT, Vector2i.RIGHT] if vertical else [Vector2i.UP, Vector2i.DOWN]
+		for d: Vector2i in sides:
+			if links.has(c + d) and (int(links[c + d]) & (5 if vertical else 10)) == 0:
+				links[c] = int(links[c]) | int(RAIL_BITS[d])
+				links[c + d] = int(links[c + d]) | int(RAIL_BITS[-d])
 				break
-			c += step
+	var pieces: Dictionary = _atlas["minas"]["piezas"]
+	for c: Vector2i in links.keys():
+		if not (_is_floor(c) or _char(c) in ["P", "r"]):
+			continue
+		var m: int = int(links[c])
+		var n: int = (m & 1) + (m >> 1 & 1) + (m >> 2 & 1) + (m >> 3 & 1)
+		var piece: String = "riel_h"
+		var flip := Vector2i.ZERO
+		if n >= 3:
+			piece = "riel_x"
+		elif n == 2:
+			if m == 5:
+				piece = "riel_v"
+			elif m == 10:
+				piece = "riel_h"
+			else:
+				piece = "curva"
+				flip = Vector2i(1 if m & 8 else 0, 1 if m & 4 else 0)
+		elif n == 1:
+			# Punta: la vía viene de `m` y sigue (o no) hacia `into`.
+			var into := Vector2i.ZERO
+			for d: Vector2i in RAIL_BITS:
+				if m & int(RAIL_BITS[d]):
+					into = -d
+			piece = "riel_v" if into.x == 0 else "riel_h"
+			var beyond: Vector2i = c + into
+			if _is_floor(beyond) and not links.has(beyond):
+				if _at_edge(beyond):
+					# Llega a una puerta: sigue por el hueco hasta el borde de la sala.
+					var g: Vector2i = beyond
+					while _is_floor(g) and g.x >= 0 and g.y >= 0 and g.x < _size.x and g.y < _size.y:
+						_add_rail_sprite(layer, piece, g, Vector2i.ZERO)
+						g += into
+				else:
+					piece = "tope_v" if into.x == 0 else "tope_h"
+					flip = Vector2i(1 if into.x < 0 else 0, 1 if into.y < 0 else 0)
+		if not pieces.has(piece):
+			piece = "riel_v" if piece == "tope_v" else "riel_h"
+		_add_rail_sprite(layer, piece, c, flip)
+		_occupied[c] = true
+
+
+func _add_rail_sprite(layer: Node2D, piece: String, c: Vector2i, flip: Vector2i) -> void:
+	var s: Sprite2D = _sprite("minas", piece)
+	s.flip_h = flip.x == 1
+	s.flip_v = flip.y == 1
+	s.position = _cell_center(c)
+	layer.add_child(s)
+
+
+## Si la celda está en el borde de la sala (el hueco de una puerta); arriba, la pared norte es de tres de alto.
+func _at_edge(c: Vector2i) -> bool:
+	return c.x <= 0 or c.y <= 2 or c.x >= _size.x - 1 or c.y >= _size.y - 1
 
 
 # --- Decoración ---
