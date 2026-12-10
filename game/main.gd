@@ -22,7 +22,7 @@ const ENEMY_SCENES: Dictionary = {
 	"B": preload("res://game/enemies/slime.tscn"),
 	"D": preload("res://game/enemies/dummy.tscn"),
 }
-const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita", "g": "gusano", "w": "gusano_grande"}
+const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita", "g": "gusano", "w": "gusano_grande", "a": "arquero", "t": "gemelo"}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
@@ -859,6 +859,14 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			e = RockWorm.new()
 		"w":
 			e = BigWorm.new()
+		"a":
+			var ar := ArcherSkeleton.new()
+			ar.shot.connect(func(arrow: Arrow) -> void:
+				_sfx("swish", 1.5)
+				arrow.parried.connect(func(at: Vector2) -> void:
+					fx.sparks(at, (at - player.global_position).normalized())
+					_sfx("anvil", 1.9)))
+			e = ar
 		"c":
 			var cs := CrownedSlime.new()
 			cs.crown_dropped.connect(_on_crown)

@@ -54,7 +54,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **shadow**: drjamgo@hotmail.com; JaidynReiman
   - Fuente: https://opengameart.org/content/shadow-for-lpc-sprite
-  - Archivos: 10
+  - Archivos: 11
 
 - **explosion_7**: BenHickling
   - Fuente: https://opengameart.org/content/explosion-7
@@ -90,7 +90,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **body_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
-  - Archivos: 4
+  - Archivos: 5
 
 - **cape_solid**: Nila122; JaidynReiman; bluecarrot16
   - Fuente: https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more https://opengameart.org/content/lpc-roman-armor http://opengameart.org/content/lpc-clothing-updates
@@ -150,7 +150,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **heads_skeleton**: bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases
-  - Archivos: 4
+  - Archivos: 5
 
 - **legs_pants**: bluecarrot16; JaidynReiman; ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-expanded-pants http://opengameart.org/content/lpc-clothing-updates
@@ -179,6 +179,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **torso_clothes_sleeveless2**: ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)
   - Fuente: http://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts
   - Archivos: 6
+
+- **weapon_ranged_bow_arrow**: Johannes Sjölund (wulax)
+  - Fuente: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - Archivos: 1
 
 - **weapon_sword_arming**: ElizaWy; walk and down by JaidynReiman
   - Fuente: https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword https://opengameart.org/content/lpc-expanded-sit-run-jump-more
@@ -556,6 +560,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://opengameart.org/content/lpc-1-hairstyle-2-hair-extensions-3-previously-unofficially-released-hairstyles https://github.com/jrconway3/Universal-LPC-spritesheet/commit/46ddcf05a0e43e7aa6ffd47d350eef0eb529ac24
   - Archivos: 3
 
+- **weapon_ranged_bow_normal**: Johannes Sjölund (wulax); Pierre Vigier (pvigier)
+  - Fuente: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-walk-animations-for-bows
+  - Archivos: 6
+
 ## PROVISORIA
 
 - **provisoria_carga**: generada con IA (Gemini)
@@ -850,6 +858,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_suelo_mina**: Carretto.Inc
   - Fuente: suelo de tierra apisonada de las minas (cuatro tiles), dibujado por tools/arte/minas.js
+  - Archivos: 1
+
+- **propio_vasijas**: Carretto.Inc
+  - Fuente: vasijas de barro que se rompen (tres) y sus pedazos, dibujadas por tools/arte/vasijas.js
   - Archivos: 1
 
 - **propio_sonido_victoria**: Carretto.Inc

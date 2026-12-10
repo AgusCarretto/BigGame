@@ -187,6 +187,8 @@
 			"reina": 90,
 			"babita": 2,
 			"gusano": 9,
+			"arquero": 10,
+			"gemelo": 60,
 			"gusano_grande": 110
 		},
 		"extra_por_piso": 0.2,

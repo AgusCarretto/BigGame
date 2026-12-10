@@ -16,7 +16,7 @@ const FEET_OFFSET: float = 28.0
 ## Cuadros por segundo de cada animación del generador (ritmo del arte, no del combate).
 const FPS: Dictionary = {
 	"idle": 3.0, "combat_idle": 3.0, "walk": 10.0, "slash": 14.0, "backslash": 20.0,
-	"halfslash": 14.0, "jump": 14.0, "hurt": 9.0, "spellcast": 9.0,
+	"halfslash": 14.0, "jump": 14.0, "hurt": 9.0, "spellcast": 9.0, "shoot": 13.0,
 	# "sit" no es una animación: sus cuadros son poses distintas (en el piso, de rodillas, en una silla). Se queda fija.
 	"sit": 0.0,
 }

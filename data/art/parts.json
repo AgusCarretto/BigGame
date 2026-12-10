@@ -2475,6 +2475,180 @@
 			}
 		]
 	},
+	"arquero": {
+		"capas": [
+			{
+				"id": "weapon_ranged_bow_normal_layer_1",
+				"z": -1,
+				"anims": {
+					"shoot": {
+						"png": "res://assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/universal/background/shoot/light.png",
+						"frame": 64,
+						"frames": 13,
+						"filas": 4
+					},
+					"hurt": {
+						"png": "res://assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/universal/background/hurt/light.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 1
+					}
+				},
+				"rampa": null
+			},
+			{
+				"id": "weapon_ranged_bow_normal_layer_3",
+				"z": -1,
+				"anims": {
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/walk/background/light.png",
+						"frame": 128,
+						"frames": 13,
+						"filas": 4
+					}
+				},
+				"rampa": null
+			},
+			{
+				"id": "shadow_layer_1",
+				"z": 0,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					},
+					"shoot": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/shoot.png",
+						"frame": 64,
+						"frames": 13,
+						"filas": 4
+					},
+					"hurt": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/hurt.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 1
+					}
+				},
+				"rampa": null
+			},
+			{
+				"id": "body_skeleton_layer_1",
+				"z": 10,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/skeleton/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/skeleton/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					},
+					"shoot": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/skeleton/shoot.png",
+						"frame": 64,
+						"frames": 13,
+						"filas": 4
+					},
+					"hurt": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/skeleton/hurt.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 1
+					}
+				},
+				"rampa": null
+			},
+			{
+				"id": "heads_skeleton_layer_1",
+				"z": 100,
+				"anims": {
+					"idle": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/skeleton/adult/idle.png",
+						"frame": 64,
+						"frames": 2,
+						"filas": 4
+					},
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/skeleton/adult/walk.png",
+						"frame": 64,
+						"frames": 9,
+						"filas": 4
+					},
+					"shoot": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/skeleton/adult/shoot.png",
+						"frame": 64,
+						"frames": 13,
+						"filas": 4
+					},
+					"hurt": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/skeleton/adult/hurt.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 1
+					}
+				},
+				"rampa": null
+			},
+			{
+				"id": "weapon_ranged_bow_normal_layer_2",
+				"z": 140,
+				"anims": {
+					"shoot": {
+						"png": "res://assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/universal/foreground/shoot/light.png",
+						"frame": 64,
+						"frames": 13,
+						"filas": 4
+					},
+					"hurt": {
+						"png": "res://assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/universal/foreground/hurt/light.png",
+						"frame": 64,
+						"frames": 6,
+						"filas": 1
+					}
+				},
+				"rampa": null
+			},
+			{
+				"id": "weapon_ranged_bow_normal_layer_4",
+				"z": 141,
+				"anims": {
+					"walk": {
+						"png": "res://assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/walk/foreground/light.png",
+						"frame": 128,
+						"frames": 13,
+						"filas": 4
+					}
+				},
+				"rampa": null
+			},
+			{
+				"id": "weapon_ranged_bow_arrow_layer_1",
+				"z": 150,
+				"anims": {
+					"shoot": {
+						"png": "res://assets/lpc/generator/spritesheets/weapon/ranged/bow/arrow/shoot/arrow.png",
+						"frame": 64,
+						"frames": 13,
+						"filas": 4
+					}
+				},
+				"rampa": null
+			}
+		]
+	},
 	"tendera": {
 		"capas": [
 			{

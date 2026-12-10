@@ -408,6 +408,14 @@
 		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/body/bodies/skeleton/shoot.png",
+		"pieza": "body_skeleton",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/body/bodies/skeleton/slash.png",
 		"pieza": "body_skeleton",
 		"licencia": "OGA-BY 3.0",
@@ -1472,6 +1480,14 @@
 		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/head/heads/skeleton/adult/shoot.png",
+		"pieza": "heads_skeleton",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "bluecarrot16; Napsio; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-skeleton https://opengameart.org/content/lpc-character-bases"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/head/heads/skeleton/adult/slash.png",
 		"pieza": "heads_skeleton",
 		"licencia": "OGA-BY 3.0",
@@ -1713,6 +1729,14 @@
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/shadow/adult/jump.png",
+		"pieza": "shadow",
+		"licencia": "CC0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "drjamgo@hotmail.com; JaidynReiman",
+		"fuentes": "https://opengameart.org/content/shadow-for-lpc-sprite"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/shadow/adult/shoot.png",
 		"pieza": "shadow",
 		"licencia": "CC0",
 		"verificacion": "archivo por archivo contra CREDITS",
@@ -2014,6 +2038,62 @@
 		"verificacion": "archivo por archivo contra CREDITS",
 		"autores": "ElizaWy; JaidynReiman; Stephen Challener (Redshrike); Johannes Sjölund (wulax)",
 		"fuentes": "http://opengameart.org/content/lpc-revised-character-basics https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing https://opengameart.org/content/lpc-expanded-sit-run-jump-more https://opengameart.org/content/lpc-expanded-simple-shirts"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/weapon/ranged/bow/arrow/shoot/arrow.png",
+		"pieza": "weapon_ranged_bow_arrow",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Johannes Sjölund (wulax)",
+		"fuentes": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/universal/background/hurt/light.png",
+		"pieza": "weapon_ranged_bow_normal",
+		"licencia": "OGA-BY 3.0+",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Johannes Sjölund (wulax); Pierre Vigier (pvigier)",
+		"fuentes": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-walk-animations-for-bows"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/universal/background/shoot/light.png",
+		"pieza": "weapon_ranged_bow_normal",
+		"licencia": "OGA-BY 3.0+",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Johannes Sjölund (wulax); Pierre Vigier (pvigier)",
+		"fuentes": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-walk-animations-for-bows"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/universal/foreground/hurt/light.png",
+		"pieza": "weapon_ranged_bow_normal",
+		"licencia": "OGA-BY 3.0+",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Johannes Sjölund (wulax); Pierre Vigier (pvigier)",
+		"fuentes": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-walk-animations-for-bows"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/universal/foreground/shoot/light.png",
+		"pieza": "weapon_ranged_bow_normal",
+		"licencia": "OGA-BY 3.0+",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Johannes Sjölund (wulax); Pierre Vigier (pvigier)",
+		"fuentes": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-walk-animations-for-bows"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/walk/background/light.png",
+		"pieza": "weapon_ranged_bow_normal",
+		"licencia": "OGA-BY 3.0+",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Johannes Sjölund (wulax); Pierre Vigier (pvigier)",
+		"fuentes": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-walk-animations-for-bows"
+	},
+	{
+		"archivo": "assets/lpc/generator/spritesheets/weapon/ranged/bow/normal/walk/foreground/light.png",
+		"pieza": "weapon_ranged_bow_normal",
+		"licencia": "OGA-BY 3.0+",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "Johannes Sjölund (wulax); Pierre Vigier (pvigier)",
+		"fuentes": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites https://opengameart.org/content/lpc-walk-animations-for-bows"
 	},
 	{
 		"archivo": "assets/lpc/generator/spritesheets/weapon/sword/arming/attack_backslash/bg/steel.png",
@@ -3630,6 +3710,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "suelo de tierra apisonada de las minas (cuatro tiles), dibujado por tools/arte/minas.js"
+	},
+	{
+		"archivo": "assets/propio/vasijas.png",
+		"pieza": "propio_vasijas",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "vasijas de barro que se rompen (tres) y sus pedazos, dibujadas por tools/arte/vasijas.js"
 	},
 	{
 		"archivo": "assets/propio/victoria.wav",
