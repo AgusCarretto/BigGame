@@ -1,0 +1,176 @@
+{
+	"tamano": [
+		2,
+		2
+	],
+	"etiquetas": [
+		"elite",
+		"combate"
+	],
+	"puertas": [
+		[
+			1,
+			0,
+			"E"
+		],
+		[
+			1,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 1091,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "brasero",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"brillo": {
+						"color": "#ff9a40",
+						"energia": 0.4,
+						"escala": 0.55
+					},
+					"lejos_de_botones": true,
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "brasero",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"brillo": {
+						"color": "#ff9a40",
+						"energia": 0.4,
+						"escala": 0.55
+					},
+					"lejos_de_botones": true,
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					6
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		},
+		{
+			"semilla": 1092,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "brasero",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"brillo": {
+						"color": "#ff9a40",
+						"energia": 0.4,
+						"escala": 0.55
+					},
+					"lejos_de_botones": true,
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "brasero",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"brillo": {
+						"color": "#ff9a40",
+						"energia": 0.4,
+						"escala": 0.55
+					},
+					"lejos_de_botones": true,
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					4,
+					6
+				],
+				"rotas": [
+					1,
+					2
+				]
+			}
+		}
+	]
+}

@@ -83,6 +83,13 @@
 			"dano": 22,
 			"dano_por_nivel": 5,
 			"tinte": "#f0e4cc"
+		},
+		"coraza_juramento": {
+			"nombre": "IT_OATH_PLATE",
+			"ranura": "armadura",
+			"icono": "res://assets/propio/icono_coraza_juramento.png",
+			"defensa": 14,
+			"defensa_por_nivel": 3
 		}
 	},
 	"inventario_inicial": [

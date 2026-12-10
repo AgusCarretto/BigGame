@@ -1,0 +1,114 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"entrada"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 1001,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "brasero",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"brillo": {
+						"color": "#ff9a40",
+						"energia": 0.4,
+						"escala": 0.55
+					},
+					"lejos_de_botones": true,
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"rotas": [
+					0,
+					0
+				]
+			}
+		},
+		{
+			"semilla": 1002,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "brasero",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"brillo": {
+						"color": "#ff9a40",
+						"energia": 0.4,
+						"escala": 0.55
+					},
+					"lejos_de_botones": true,
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					2
+				],
+				"rotas": [
+					0,
+					0
+				]
+			}
+		}
+	]
+}

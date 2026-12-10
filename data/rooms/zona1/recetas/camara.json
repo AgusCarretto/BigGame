@@ -1,0 +1,258 @@
+{
+	"_comentario": "M5.4a, receta del piso 5, La Cámara del Juramento (mazmorra-zona1.md sección 12; biblia de arte: dorado, braseros grandes y el emblema de los Diez, piedra tallada y oro). La antesala del Rey: más oscura que los otros pisos (sin bajar del 60% de brillo, dungeon_test), más quieta (su propia música, menos polvo) y con menos decoración y más intención: estandartes y emblemas en la pared norte, braseros de pared de bronce en lugar de antorchas, braseros de pie y nada suelto (ni barriles ni cajas). Las puertas de arriba y abajo llevan el emblema de los Diez con un brillo dorado (\"emblema_puertas\").",
+	"semilla": 41,
+	"piso": {
+		"recorte": "piso",
+		"tiles": [
+			"base_1"
+		],
+		"pesos": [
+			1
+		],
+		"rotas": {
+			"recorte": "tierra",
+			"tiles": [
+				"roto"
+			],
+			"prob": 0
+		},
+		"voltear": true
+	},
+	"pared": {
+		"recorte": "pared",
+		"cara": [
+			[
+				"sup_1"
+			],
+			[
+				"med_1"
+			],
+			[
+				"inf_1"
+			]
+		],
+		"tope": "#1c140f",
+		"borde": "#6a5242",
+		"borde_ancho": 2,
+		"sombra": {
+			"alto": 20,
+			"alfa": 0.55,
+			"lateral": 10,
+			"alfa_lateral": 0.35
+		},
+		"tinte": "#d8c8b0"
+	},
+	"columna": {
+		"recorte": "columna",
+		"pieza": "columna",
+		"choca": [
+			22,
+			12
+		],
+		"sombra": [
+			18,
+			8
+		],
+		"color": "#b4a68e"
+	},
+	"antorcha": {
+		"recorte": "brasero_pared",
+		"cuadros": [
+			"f0",
+			"f1",
+			"f2",
+			"f1"
+		],
+		"fps": 7,
+		"luz": {
+			"color": "#ffb25a",
+			"energia": 1.15,
+			"escala": 2.6,
+			"titileo": 0.12,
+			"sombras": false,
+			"alto": 12
+		},
+		"laterales": {
+			"_comentario": "R2.3: una antorcha por pared de costado, en una de estas filas (al azar con la semilla de la sala; nunca en la fila de una puerta). Sin luz 2D (cuesta FPS): un resplandor aditivo de esta escala y opacidad (energia).",
+			"filas": [
+				4,
+				9
+			],
+			"adentro": 12,
+			"energia": 0.26,
+			"escala": 0.9,
+			"filas_este": [
+				4
+			]
+		}
+	},
+	"manchas": [
+		{
+			"recorte": "suciedad",
+			"pieza": "grieta",
+			"prob": 0,
+			"alfa": 0.7,
+			"color": "#7a6a6e"
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "mancha",
+			"prob": 0,
+			"color": "#6a5a5e",
+			"alfa": 0.35
+		},
+		{
+			"recorte": "suciedad",
+			"pieza": "musgo_a",
+			"prob": 0.02,
+			"donde": "junto_pared",
+			"color": "#a89a6a",
+			"alfa": 0.5
+		},
+		{
+			"recorte": "huesos",
+			"pieza": "calavera",
+			"prob": 0.004
+		}
+	],
+	"decoracion": [
+		{
+			"recorte": "suciedad",
+			"pieza": "telarana_a",
+			"donde": "esquina",
+			"cantidad": [
+				0,
+				1
+			]
+		},
+		{
+			"recorte": "camara",
+			"pieza": "emblema",
+			"donde": "pared_norte",
+			"cantidad": [
+				1,
+				1
+			]
+		}
+	],
+	"lejos_de_spawn": 3,
+	"luz": {
+		"ambiente": "#ecc898",
+		"brillo": 1.02
+	},
+	"polvo": {
+		"cantidad": 22,
+		"color": "#ffe0a8",
+		"alfa": 0.4,
+		"vida": 9,
+		"velocidad": 2
+	},
+	"vineta": {
+		"fuerza": 0.42,
+		"suavidad": 0.58
+	},
+	"desgaste": {
+		"_comentario": "R2.3, FloorWear: manchas [mín, máx] por sala, musgo (probabilidad por celda junto a la pared) y baldosas rotas de borde irregular [mín, máx]. Cada sala lo puede pisar en su variante.",
+		"manchas": [
+			3,
+			5
+		],
+		"musgo": 0.05,
+		"rotas": [
+			2,
+			3
+		],
+		"grietas": [
+			1,
+			2
+		]
+	},
+	"sin_solidos": [
+		[
+			17,
+			7,
+			19,
+			11
+		],
+		[
+			15,
+			9,
+			16,
+			11
+		]
+	],
+	"emblema_puertas": {
+		"pos": [
+			24,
+			34
+		],
+		"brillo": "#ffc860",
+		"alfa": 0.35,
+		"escala": 0.35
+	},
+	"atlas_extra": {
+		"camara": {
+			"png": "res://assets/propio/camara.png",
+			"tamano": 32,
+			"piezas": {
+				"estandarte": [
+					0,
+					0,
+					32,
+					64
+				],
+				"emblema": [
+					32,
+					0,
+					32,
+					32
+				],
+				"mochila": [
+					64,
+					0,
+					32,
+					32
+				],
+				"firma": [
+					96,
+					0,
+					32,
+					32
+				],
+				"brasero": [
+					128,
+					0,
+					32,
+					32
+				]
+			},
+			"pie": {
+				"brasero": 2
+			}
+		},
+		"brasero_pared": {
+			"png": "res://assets/propio/brasero_pared.png",
+			"tamano": 32,
+			"piezas": {
+				"f0": [
+					0,
+					0,
+					32,
+					32
+				],
+				"f1": [
+					32,
+					0,
+					32,
+					32
+				],
+				"f2": [
+					64,
+					0,
+					32,
+					32
+				]
+			}
+		}
+	}
+}

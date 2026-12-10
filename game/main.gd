@@ -22,7 +22,7 @@ const ENEMY_SCENES: Dictionary = {
 	"B": preload("res://game/enemies/slime.tscn"),
 	"D": preload("res://game/enemies/dummy.tscn"),
 }
-const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita", "g": "gusano", "w": "gusano_grande", "a": "arquero", "t": "gemelo"}
+const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita", "g": "gusano", "w": "gusano_grande", "a": "arquero", "t": "gemelo", "j": "caballero"}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
@@ -60,6 +60,7 @@ var run_hp: int = 0
 var boss_bar: BossBar
 ## M5.3: el primer Capitán gemelo espera al segundo para formar la pareja.
 var _twin_wait: TwinCaptain
+var _knight_blocks: int = 0
 var _rooms: Array = []
 var _room_cfg: Dictionary
 var _alive_enemies: int = 0
@@ -517,7 +518,8 @@ func go_to(id: String) -> void:
 	toast.reveal()
 	if bool(_room_cfg.get("jefe", false)):
 		toast.show_text(tr("BOSS_WARNING"), Color(1.0, 0.55, 0.5))
-	_music("mazmorra" if Progress.floor_number > 0 else "aldea")
+	# M5.4a: un lugar puede pedir su música ("musica" en salas.json; el piso 5, la de la Cámara, más quieta).
+	_music(str(_room_cfg.get("musica", "mazmorra")) if Progress.floor_number > 0 else "aldea")
 	place_changed.emit(id)
 
 
@@ -625,6 +627,7 @@ func _build() -> void:
 				Progress.story["encapuchada"] = 1
 			camera.shake(2.0, 0.4))
 		df.well_used.connect(_wish)
+		df.read_requested.connect(_read_spot)
 		df.music_requested.connect(_music)
 		df.altar_touched.connect(func(a: Altar) -> void:
 			_sfx("portal", 0.75)
@@ -868,6 +871,8 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			e = SkeletonBoss.new()
 		"W":
 			e = CaptainSkeleton.new()
+		"j":
+			e = OathKnight.new()
 		"t":
 			var tw := TwinCaptain.new()
 			# M5.3: se juntan de a dos (el primero que aparece espera al segundo).
@@ -919,13 +924,20 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 		var cap: CaptainSkeleton = e
 		if cap is TwinCaptain:
 			cap.defeated.connect(_twin_finale.bind(cap))
+		elif cap is OathKnight:
+			cap.defeated.connect(_knight_finale.bind(cap))
 		else:
 			cap.defeated.connect(_captain_finale.bind(cap))
 		cap.blocked.connect(func(at: Vector2) -> void:
 			fx.number(cap, tr("SHIELD_BLOCK"), BLOCK_COLOR)
 			fx.hitstop(0.04)
 			fx.sparks(at, (at - player.global_position).normalized() * -1.0)
-			_sfx("anvil", 1.5))
+			_sfx("anvil", 1.5)
+			# M5.4a: al Caballero la espada no le raja el escudo; al tercer bloqueo, una pista (las bombas).
+			if cap is OathKnight:
+				_knight_blocks += 1
+				if _knight_blocks == 3:
+					toast.show_text(tr("KNIGHT_SHIELD_HINT"), HUD_GOLD))
 		cap.shield_pushed.connect(func(at: Vector2) -> void:
 			camera.shake(3.0, 0.2)
 			fx.hitstop(0.06)
@@ -938,15 +950,16 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			_sfx("crumble", 1.1)
 			_sfx("anvil", 0.7)
 			toast.show_text(tr("SHIELD_BROKEN"), HUD_GOLD))
-		# A media vida llama a dos esqueletos: humo de aviso y salen.
+		# A media vida llama a dos esqueletos (el Caballero, arqueros y después gusanos): humo de aviso y salen.
 		(e as CaptainSkeleton).summon.connect(func(points: Array) -> void:
+			var letters: Array = cap.summon_letters.duplicate()
 			for p: Vector2 in points:
 				DungeonFx.smoke(room, p, 0.8)
 			_sfx("portal", 0.6)
 			await get_tree().create_timer(0.8, false).timeout
 			if is_instance_valid(e) and e.is_inside_tree():
-				for p: Vector2 in points:
-					_spawn("E", p))
+				for k: int in points.size():
+					_spawn(str(letters[k % letters.size()]), points[k]))
 	if not e is Dummy:
 		_alive_enemies += 1
 		e.defeated.connect(_on_enemy_defeated.bind(letter, pos, room, e))
@@ -1260,7 +1273,7 @@ func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D, who: Node
 
 ## R2.4, remate del Capitán: pausa, destello, cámara lenta, se desarma en huesos, el oro salta (`_drop_gold`), una
 ## victoria corta en vez de la música y el cartel grande. Los valores, en `combat.json` → `feel.remate`.
-func _captain_finale(cap: CaptainSkeleton) -> void:
+func _captain_finale(cap: CaptainSkeleton, banner: String = "") -> void:
 	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
 	var at: Vector2 = cap.global_position
 	fx.hitstop(float(cfg["pausa"]))
@@ -1273,8 +1286,9 @@ func _captain_finale(cap: CaptainSkeleton) -> void:
 	bones.burst(int(cfg["huesos"]))
 	_sfx("crumble", 0.8)
 	_sfx("bones", 0.7)
-	VictoryBanner.show_on(hud, tr("CAPTAIN_DEFEATED"))
-	story.on_captain_defeated()
+	VictoryBanner.show_on(hud, banner if banner != "" else tr("CAPTAIN_DEFEATED"))
+	if banner == "":
+		story.on_captain_defeated()
 	var audio: Node = get_node_or_null("/root/Audio")
 	var music: String = str(audio.call("current_music_id")) if audio else ""
 	if audio:
@@ -1287,6 +1301,11 @@ func _captain_finale(cap: CaptainSkeleton) -> void:
 	await get_tree().create_timer(float(cfg["musica_vuelve"]), true, false, true).timeout
 	if audio and music != "" and str(audio.call("current_music_id")) == "":
 		audio.call("play_music", music, 1.2)
+
+
+## M5.4a: cae el Caballero del Juramento: el remate del Capitán, con su cartel y sin la etapa de la historia.
+func _knight_finale(k: OathKnight) -> void:
+	_captain_finale(k, tr("KNIGHT_DEFEATED"))
 
 
 ## M5.3: una barra para los dos Capitanes gemelos (y el golpe al piso levanta polvo, como el del Capitán).
@@ -1433,7 +1452,7 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 		return
 	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
 	total = roundi(total * (1.0 + Blessings.total("oro")))
-	var boss: bool = letter in ["W", "J", "I", "w", "t"]
+	var boss: bool = letter in ["W", "J", "I", "w", "t", "j"]
 	var econ: Dictionary = Progress.econ()
 	for v: int in Coin.split(total, int(econ["monedas_max_jefe"] if boss else econ["monedas_max_por_enemigo"])):
 		var c := Coin.new()
@@ -1448,6 +1467,19 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 ## M5.3: lo que suelta una vasija rota: monedas que saltan (las trae el imán) y, a veces, una bomba o una poción.
 ## M5.3, el pozo de los deseos: una moneda por toque (de lo que llevás). A las `aviso` el agua brilla; a las `monedas`
 ## sube la moneda vieja de oro (una vez; suma `premio` al oro guardado).
+## M5.4a: la nota de Simón (historia.md §11.9) y la piedra de la firma.
+func _read_spot(kind: String) -> void:
+	_sfx("talk")
+	if kind == "firma":
+		Progress.secrets["firma"] = 1
+		_secret_text(tr("SIGNATURE_STONE"))
+		return
+	var simon: Dictionary = _npcs.get("simon", {})
+	dialog.open("", "", tr("SIMON_NOTE_INTRO"), [{"text": tr("WAKE_NEXT"), "action": func() -> void:
+		Progress.story["nota_simon"] = 1
+		dialog.open(tr(simon.get("nombre", "simon")), str(simon.get("personaje", "")), tr("SIMON_NOTE"), [{"text": tr("SECRET_OK"), "action": _save}])}])
+
+
 func _wish(w: WishingWell) -> void:
 	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/secretos.json"))["pozo_deseos"]
 	var n: int = int(Progress.secrets.get("pozo_deseos", 0))
@@ -1645,7 +1677,7 @@ func _incursion_floor() -> String:
 func _plan_spawn(letter: String, pos: Vector2) -> void:
 	var key: String = Incursion.enemy_key(pos)
 	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
-	if df and letter in ["W", "I", "w", "t"] and df.elite_beaten(pos):
+	if df and letter in ["W", "I", "w", "t", "j"] and df.elite_beaten(pos):
 		return
 	# La baba coronada aparece hasta que le sacás la corona.
 	if letter == "c" and Progress.cosmetics.has("corona_baba"):

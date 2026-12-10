@@ -3264,12 +3264,28 @@
 		"fuentes": "la bomba (dos cuadros: normal y a punto de explotar), dibujada por tools/arte/minas.js"
 	},
 	{
+		"archivo": "assets/propio/brasero_pared.png",
+		"pieza": "propio_brasero_pared",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "brasero de pared de bronce con llama (tres cuadros), dibujado por tools/arte/camara.js"
+	},
+	{
 		"archivo": "assets/propio/caer.wav",
 		"pieza": "propio_sonido_caer",
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/camara.png",
+		"pieza": "propio_camara",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "piezas de la Cámara del Juramento: estandarte, emblema de los Diez (grande y chico), mochila de Simón, piedra de la firma y brasero de pie, dibujadas por tools/arte/camara.js"
 	},
 	{
 		"archivo": "assets/propio/candelabro.png",
@@ -3350,6 +3366,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "escudo del Capitán Esqueleto (blasón rojo con calavera y borde de hierro), dibujado por tools/arte/propio.js"
+	},
+	{
+		"archivo": "assets/propio/escudo_juramento.png",
+		"pieza": "propio_escudo_juramento",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "escudo del Caballero del Juramento, dibujado por tools/arte/camara.js"
 	},
 	{
 		"archivo": "assets/propio/estalagmitas.png",
@@ -3440,6 +3464,14 @@
 		"fuentes": "ícono de la Coraza de cristal, dibujado por tools/arte/minas.js"
 	},
 	{
+		"archivo": "assets/propio/icono_coraza_juramento.png",
+		"pieza": "propio_icono_coraza_juramento",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de la Coraza del Juramento, dibujado por tools/arte/camara.js"
+	},
+	{
 		"archivo": "assets/propio/icono_espada_osea.png",
 		"pieza": "propio_icono_espada_osea",
 		"licencia": "propio",
@@ -3526,6 +3558,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "el tema de la mazmorra en caja de música (easter egg del eco), compuesto y sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/musica_camara.wav",
+		"pieza": "propio_musica_camara",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "música de la Cámara del Juramento (piso 5): bordón grave y una campana lenta, compuesta por tools/arte/musica.js"
 	},
 	{
 		"archivo": "assets/propio/musica_mazmorra.wav",

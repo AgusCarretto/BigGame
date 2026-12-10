@@ -1,0 +1,350 @@
+{
+	"_comentario": "Piso 5 de la zona 1, La Cámara del Juramento (docs/diseno/mazmorra-zona1.md, sección 12; M5.4a, decisiones en docs/decisiones-m5.md). El examen de la zona: combina todo lo aprendido y enseña una sola cosa nueva, sola en su sala (un bloque que corta el rayo). Recorrido: entrada, la guardia (pelea mezclada: esqueletos, arquero y gusano), el rayo cortado al este (enseña: correr el bloque; reja azul), las placas de las babas (placa de baba y placa con bloque; reja verde), la galería de la palanca (arqueros detrás de una reja que abre la palanca: llave A; al este, el pozo del gancho), el cerrojo A al norte de la guardia, la sala de las bombas (antorchas que se apagan: una con la espada en llamas y dos en islas con bombas; reja amarilla), la sala de los gusanos (oleadas: llave B; atajo de un lado a la palanca), los cristales al norte (cuatro cristales y un bloque que corta el rayo; el puente de luz cruza el foso: llave grande), el cerrojo B al oeste de los gusanos, el Caballero del Juramento (élite, sala 2 x 2: solo las bombas le parten el escudo), la antesala (fuente, altar, la mochila con la nota de Simón, historia.md sección 11.9) y la puerta grande de la Sala del Rey (3 x 2, vacía hasta el M5.4b). Opcional: el pozo (gancho, zona 2) y la firma (pared agrietada al oeste de la antesala). La antesala tiene un atajo de un lado a los cristales.",
+	"id": "zona1_piso5",
+	"nombre": "DUNGEON_FLOOR5",
+	"receta": "res://data/rooms/zona1/recetas/camara.json",
+	"inicio": "entrada",
+	"piso": 5,
+	"sorteo": {
+		"E": {
+			"E": 3,
+			"a": 1
+		},
+		"M": {
+			"M": 2,
+			"E": 1
+		},
+		"a": {
+			"a": 3,
+			"E": 1
+		},
+		"g": {
+			"g": 3,
+			"E": 1
+		},
+		"B": {
+			"B": 2,
+			"M": 1
+		}
+	},
+	"salas": [
+		{
+			"id": "entrada",
+			"plantilla": "g5_entrada",
+			"celda": [
+				2,
+				6
+			],
+			"identidad": "La entrada de la Cámara: dos columnas enteras, un estandarte con el emblema de los Diez y la escalera de subida."
+		},
+		{
+			"id": "guardia",
+			"plantilla": "g5_guardia",
+			"celda": [
+				2,
+				5
+			],
+			"identidad": "La guardia: cuatro columnas, esqueletos, un arquero al fondo y un gusano bajo las losas."
+		},
+		{
+			"id": "rayo",
+			"plantilla": "g5_rayo",
+			"celda": [
+				3,
+				5
+			],
+			"puzzle": {
+				"abre": "azul",
+				"rayo": "S",
+				"cristales": []
+			},
+			"identidad": "El rayo cortado: la luz baja del techo y choca contra un bloque de piedra."
+		},
+		{
+			"id": "babas",
+			"plantilla": "g5_babas",
+			"celda": [
+				3,
+				4
+			],
+			"puzzle": {
+				"abre": "verde"
+			},
+			"identidad": "Las placas de las babas: un nido, una placa de baba y otra que pide el bloque."
+		},
+		{
+			"id": "palancas",
+			"plantilla": "g5_palancas",
+			"celda": [
+				3,
+				3
+			],
+			"palancas": [
+				{
+					"gema": "rojo",
+					"modo": "fija"
+				}
+			],
+			"rejas": [
+				"rojo"
+			],
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				}
+			],
+			"sin_sorteo": true,
+			"identidad": "La galería de la palanca: arqueros detrás de una reja; la palanca abajo, entre esqueletos."
+		},
+		{
+			"id": "pozo",
+			"plantilla": "g5_pozo",
+			"celda": [
+				4,
+				3
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 200,
+					"gancho": true
+				}
+			],
+			"identidad": "El foso: lo cruza de punta a punta; del otro lado, un cofre sobre una saliente."
+		},
+		{
+			"id": "bombas",
+			"plantilla": "g5_bombas",
+			"celda": [
+				2,
+				4
+			],
+			"puzzle": {
+				"abre": "amarillo",
+				"apagan": 10
+			},
+			"identidad": "La sala de las bombas: un brasero encerrado por rocas y dos antorchas en islas sobre un foso."
+		},
+		{
+			"id": "gusanos",
+			"plantilla": "g5_gusanos",
+			"celda": [
+				2,
+				3
+			],
+			"oleadas": [
+				[
+					"g",
+					"E",
+					"a"
+				],
+				[
+					"g",
+					"g",
+					"E"
+				]
+			],
+			"cofres": [
+				{
+					"contenido": "llave",
+					"aparece": "limpia"
+				}
+			],
+			"identidad": "La sala de los gusanos: el piso se levanta por todos lados; dos columnas."
+		},
+		{
+			"id": "cristales",
+			"plantilla": "g5_cristales",
+			"celda": [
+				2,
+				2
+			],
+			"puzzle": {
+				"rayo": "S",
+				"cristales": [
+					"\\",
+					"/",
+					"/",
+					"\\"
+				]
+			},
+			"cofres": [
+				{
+					"contenido": "llave_grande",
+					"aparece": "resuelta"
+				}
+			],
+			"identidad": "La galería de los cristales: cuatro cristales, un bloque que corta el rayo y un foso que cruza el puente de luz."
+		},
+		{
+			"id": "elite",
+			"plantilla": "g5_elite",
+			"celda": [
+				0,
+				3
+			],
+			"cofres": [
+				{
+					"contenido": "equipo",
+					"objeto": "coraza_juramento",
+					"cantidad": 160,
+					"aparece": "limpia"
+				}
+			],
+			"identidad": "La sala del Caballero: cuatro columnas enteras, estandartes y braseros grandes."
+		},
+		{
+			"id": "descanso",
+			"plantilla": "g5_descanso",
+			"celda": [
+				1,
+				2
+			],
+			"identidad": "La antesala: la fuente, el altar y una mochila frente a la puerta grande."
+		},
+		{
+			"id": "firma",
+			"plantilla": "g5_firma",
+			"celda": [
+				0,
+				2
+			],
+			"cofres": [
+				{
+					"contenido": "oro",
+					"cantidad": 90
+				}
+			],
+			"identidad": "Un cuarto escondido: una piedra tallada con una firma y una baba dibujada."
+		},
+		{
+			"id": "jefe",
+			"plantilla": "g5_jefe",
+			"celda": [
+				0,
+				0
+			],
+			"identidad": "La Sala del Rey: enorme, columnas a los costados, estandartes. Por ahora, vacía."
+		}
+	],
+	"puertas": [
+		{
+			"celda": [
+				2,
+				6
+			],
+			"lado": "N",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				2,
+				5
+			],
+			"lado": "E",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				2,
+				5
+			],
+			"lado": "N",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				3,
+				5
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "azul"
+		},
+		{
+			"celda": [
+				3,
+				4
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "verde"
+		},
+		{
+			"celda": [
+				3,
+				3
+			],
+			"lado": "E",
+			"tipo": "abierta"
+		},
+		{
+			"celda": [
+				3,
+				3
+			],
+			"lado": "W",
+			"tipo": "un_lado",
+			"abre_desde": "gusanos"
+		},
+		{
+			"celda": [
+				2,
+				4
+			],
+			"lado": "N",
+			"tipo": "reja_puzzle",
+			"gema": "amarillo"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "N",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				2,
+				3
+			],
+			"lado": "W",
+			"tipo": "cerrojo"
+		},
+		{
+			"celda": [
+				1,
+				3
+			],
+			"lado": "N",
+			"tipo": "reja_combate"
+		},
+		{
+			"celda": [
+				1,
+				2
+			],
+			"lado": "N",
+			"tipo": "grande"
+		},
+		{
+			"celda": [
+				1,
+				2
+			],
+			"lado": "W",
+			"tipo": "agrietada"
+		},
+		{
+			"celda": [
+				1,
+				2
+			],
+			"lado": "E",
+			"tipo": "un_lado",
+			"abre_desde": "descanso"
+		}
+	]
+}

@@ -4238,6 +4238,26 @@
 			"descripcion": "la Encapuchada (de espaldas, se da vuelta y levanta la mano), dibujada por tools/arte/osario.js"
 		},
 		{
+			"archivo": "assets/propio/camara.png",
+			"pieza": "propio_camara",
+			"descripcion": "piezas de la Cámara del Juramento: estandarte, emblema de los Diez (grande y chico), mochila de Simón, piedra de la firma y brasero de pie, dibujadas por tools/arte/camara.js"
+		},
+		{
+			"archivo": "assets/propio/brasero_pared.png",
+			"pieza": "propio_brasero_pared",
+			"descripcion": "brasero de pared de bronce con llama (tres cuadros), dibujado por tools/arte/camara.js"
+		},
+		{
+			"archivo": "assets/propio/escudo_juramento.png",
+			"pieza": "propio_escudo_juramento",
+			"descripcion": "escudo del Caballero del Juramento, dibujado por tools/arte/camara.js"
+		},
+		{
+			"archivo": "assets/propio/icono_coraza_juramento.png",
+			"pieza": "propio_icono_coraza_juramento",
+			"descripcion": "ícono de la Coraza del Juramento, dibujado por tools/arte/camara.js"
+		},
+		{
 			"archivo": "assets/propio/gusano.png",
 			"pieza": "propio_gusano",
 			"descripcion": "gusano de roca (salir, quieto, morder, muerte), dibujado por tools/arte/minas.js"
@@ -4326,6 +4346,11 @@
 			"archivo": "assets/propio/musica_caja.wav",
 			"pieza": "propio_musica_caja",
 			"descripcion": "el tema de la mazmorra en caja de música (easter egg del eco), compuesto y sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/musica_camara.wav",
+			"pieza": "propio_musica_camara",
+			"descripcion": "música de la Cámara del Juramento (piso 5): bordón grave y una campana lenta, compuesta por tools/arte/musica.js"
 		},
 		{
 			"archivo": "assets/propio/lectura.wav",

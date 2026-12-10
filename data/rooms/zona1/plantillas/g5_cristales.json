@@ -1,0 +1,120 @@
+{
+	"tamano": [
+		2,
+		1
+	],
+	"etiquetas": [
+		"puzzle",
+		"tesoro"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"W"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 1081,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "brasero",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"brillo": {
+						"color": "#ff9a40",
+						"energia": 0.4,
+						"escala": 0.55
+					},
+					"lejos_de_botones": true,
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 1082,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "brasero",
+					"donde": "junto_pared",
+					"cantidad": [
+						1,
+						1
+					],
+					"brillo": {
+						"color": "#ff9a40",
+						"energia": 0.4,
+						"escala": 0.55
+					},
+					"lejos_de_botones": true,
+					"choca": [
+						18,
+						8
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,59 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"puzzle"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"N"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 1061,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 1062,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"desgaste": {
+				"manchas": [
+					2,
+					3
+				],
+				"rotas": [
+					0,
+					1
+				]
+			}
+		}
+	]
+}

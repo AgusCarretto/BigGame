@@ -100,6 +100,14 @@
 			"piso": 4
 		},
 		{
+			"id": "zona1_piso5",
+			"tipo": "mazmorra",
+			"piso_json": "res://data/rooms/zona1/piso5.json",
+			"nombre": "DUNGEON_FLOOR5",
+			"piso": 5,
+			"musica": "camara"
+		},
+		{
 			"id": "piso1",
 			"plano": "res://data/rooms/piso1.txt",
 			"receta": "res://data/rooms/recetas/mazmorra.json",

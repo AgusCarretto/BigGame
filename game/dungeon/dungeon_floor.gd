@@ -40,6 +40,8 @@ signal pot_broken(pos: Vector2, loot: Dictionary)
 signal hooded_seen(room_id: String)
 ## M5.3: se tocó el pozo de los deseos.
 signal well_used(w: WishingWell)
+## M5.4a: se leyó algo del piso 5 (la nota de Simón o la piedra de la firma).
+signal read_requested(kind: String)
 
 const SLIDE: float = 0.3
 const PUZZLES_PATH: String = "res://data/puzzles.json"
@@ -114,6 +116,7 @@ func _ready() -> void:
 		_build_pots(r)
 		_build_hooded(r)
 		_build_well(r)
+		_build_reading(r)
 		_build_niches(r)
 		_build_window(r)
 		# M5.1: en la gruta la pista de un muro falso es el polvo que cae de la grieta.
@@ -228,6 +231,34 @@ func _build_door(d: Dictionary, faces: Array) -> void:
 	door.struck.connect(_on_door_struck)
 	add_child(door)
 	doors[d["id"]] = door
+	_door_emblem(door, d)
+
+
+## M5.4a: en el piso 5 ("emblema_puertas" en la receta), el emblema de los Diez arriba del arco de cada puerta de arriba
+## y abajo, con un brillo dorado (la grande ya trae el suyo; las paredes secretas tienen que parecer pared).
+func _door_emblem(door: Door, d: Dictionary) -> void:
+	var cfg: Dictionary = recipe.get("emblema_puertas", {})
+	if cfg.is_empty() or d["eje"] != "N" or d["tipo"] in ["grande", "muro_falso", "agrietada", "bloqueada"]:
+		return
+	var at := Vector2(cfg.get("pos", [24, 34])[0], cfg.get("pos", [24, 34])[1])
+	var glow := Sprite2D.new()
+	glow.name = "EmblemGlow"
+	glow.texture = FirePiece._glow()
+	glow.modulate = Color(cfg.get("brillo", "#ffc860"), float(cfg.get("alfa", 0.35)))
+	glow.scale = Vector2.ONE * float(cfg.get("escala", 0.35))
+	glow.position = at + Vector2(8, 8)
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.material = add
+	door.add_child(glow)
+	var s := Sprite2D.new()
+	s.name = "Emblem"
+	s.texture = ReadingSpot.TEX
+	s.region_enabled = true
+	s.region_rect = Rect2(32, 32, 16, 16)
+	s.centered = false
+	s.position = at
+	door.add_child(s)
 
 
 func _build_things(r: Dictionary) -> void:
@@ -349,6 +380,18 @@ func _build_well(r: Dictionary) -> void:
 		w.position = Vector2(t * FloorPlan.TILE) + Vector2(16, 28)
 		w.used.connect(func(ww: WishingWell) -> void: well_used.emit(ww))
 		add_child(w)
+
+
+## M5.4a: la mochila de Simón (m) y la piedra de la firma (f).
+func _build_reading(r: Dictionary) -> void:
+	for k: String in ["m", "f"]:
+		for t: Vector2i in FloorPlan.letters(r, k):
+			var spot := ReadingSpot.new()
+			spot.kind = "nota" if k == "m" else "firma"
+			spot.name = "Read_%s_%s" % [spot.kind, r["id"]]
+			spot.position = Vector2(t * FloorPlan.TILE) + Vector2(16, 26)
+			spot.read.connect(func(kind: String) -> void: read_requested.emit(kind))
+			add_child(spot)
 
 
 ## M5.3: en las salas con "nichos", cada lugar de oleada pegado a la pared norte tiene su nicho de huesos encima (de ahí

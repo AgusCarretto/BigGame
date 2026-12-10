@@ -640,8 +640,16 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: la bomba (dos cuadros: normal y a punto de explotar), dibujada por tools/arte/minas.js
   - Archivos: 1
 
+- **propio_brasero_pared**: Carretto.Inc
+  - Fuente: brasero de pared de bronce con llama (tres cuadros), dibujado por tools/arte/camara.js
+  - Archivos: 1
+
 - **propio_sonido_caer**: Carretto.Inc
   - Fuente: sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_camara**: Carretto.Inc
+  - Fuente: piezas de la Cámara del Juramento: estandarte, emblema de los Diez (grande y chico), mochila de Simón, piedra de la firma y brasero de pie, dibujadas por tools/arte/camara.js
   - Archivos: 1
 
 - **propio_candelabro**: Carretto.Inc
@@ -682,6 +690,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_escudo_capitan**: Carretto.Inc
   - Fuente: escudo del Capitán Esqueleto (blasón rojo con calavera y borde de hierro), dibujado por tools/arte/propio.js
+  - Archivos: 1
+
+- **propio_escudo_juramento**: Carretto.Inc
+  - Fuente: escudo del Caballero del Juramento, dibujado por tools/arte/camara.js
   - Archivos: 1
 
 - **propio_estalagmitas**: Carretto.Inc
@@ -728,6 +740,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: ícono de la Coraza de cristal, dibujado por tools/arte/minas.js
   - Archivos: 1
 
+- **propio_icono_coraza_juramento**: Carretto.Inc
+  - Fuente: ícono de la Coraza del Juramento, dibujado por tools/arte/camara.js
+  - Archivos: 1
+
 - **propio_icono_espada_osea**: Carretto.Inc
   - Fuente: icono de espada osea, dibujado por tools/arte/iconos.js
   - Archivos: 1
@@ -770,6 +786,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_musica_caja**: Carretto.Inc
   - Fuente: el tema de la mazmorra en caja de música (easter egg del eco), compuesto y sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_musica_camara**: Carretto.Inc
+  - Fuente: música de la Cámara del Juramento (piso 5): bordón grave y una campana lenta, compuesta por tools/arte/musica.js
   - Archivos: 1
 
 - **propio_musica_mazmorra**: Carretto.Inc

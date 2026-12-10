@@ -141,6 +141,27 @@ function save(file, buf, peak = 0.7) {
   save('assets/propio/musica_mazmorra.wav', T.buf);
 })();
 
+// --- La Cámara del Juramento (piso 5, M5.4a): Re menor, 50 negras por minuto, 8 compases (Dm Bb Gm A ×2). Más quieto
+// que la mazmorra: solo el bordón grave, una campana lenta cada compás y mucho aire. La antesala de algo grande.
+(function camara() {
+  const beat = 60 / 50, bar = beat * 4, T = track(bar * 8), rand = rng(11);
+  const chords = ['Dm', 'Bb', 'Gm', 'A', 'Dm', 'Bb', 'Gm', 'A'];
+  const tones = { Dm: ['D2', 'A2', 'F3'], Bb: ['Bb1', 'F2', 'D3'], Gm: ['G1', 'D2', 'Bb2'], A: ['A1', 'E2', 'C#3'] };
+  const bell = [['A4', 0], ['F4', 0], ['G4', 0, 'D4', 2], ['E4', 0], ['D5', 0], ['D4', 0, 'F4', 2], ['Bb4', 0], ['C#5', 0, 'A4', 3]];
+  for (let b = 0; b < 8; b++) {
+    const t0 = b * bar, ch = tones[chords[b]];
+    T.note(t0, bar, freq(ch[0]), { wave: 'tri', vol: 0.3, a: 1.2, d: 0.8, s: 0.85, r: 1.2, vib: 0.0015 });
+    T.note(t0, bar, freq(ch[1]), { wave: 'sine', vol: 0.12, a: 1.4, d: 0.8, s: 0.8, r: 1.2 });
+    T.note(t0 + beat, bar - beat, freq(ch[2]), { wave: 'sine', vol: 0.05, a: 1.6, d: 0.5, s: 0.9, r: 1.0 });
+    const L = bell[b];
+    for (let i = 0; i < L.length; i += 2) T.note(t0 + L[i + 1] * beat, beat * 1.6, freq(L[i]), { wave: 'sine', mix: ['tri', 0.25], vol: 0.09, a: 0.004, d: 1.2, s: 0.0, r: 0.8 });
+    if (rand() < 0.5) T.note(t0 + 3 * beat, 0.05, freq(['D6', 'A5'][Math.floor(rand() * 2)]), { wave: 'sine', vol: 0.03, a: 0.002, d: 0.1, s: 0, r: 0.08 });
+  }
+  T.soften(1800);
+  T.echo(beat * 2, 0.5, 0.55);
+  save('assets/propio/musica_camara.wav', T.buf, 0.5);
+})();
+
 // --- Prólogo: Re menor, 60 negras por minuto, 8 compases (Dm Bb F C Dm Bb Gm A): colchón de senos, celesta lenta
 // con mucho eco. Suave para que la voz se escuche encima.
 (function prologo() {

@@ -37,6 +37,11 @@ var block_streak: int = 0
 ## Segundos (de juego) desde el último bloqueo que contó.
 var since_block: float = 100.0
 var _summoned: bool = false
+## Qué letras llama con summon (M5.4a: el Caballero del Juramento llama arqueros y gusanos).
+var summon_letters: Array = ["E", "E"]
+## Color del aura y de su luz (el Caballero del Juramento es dorado).
+var aura_color: Color = Color(1.0, 0.2, 0.15)
+var light_color: Color = Color(1.0, 0.3, 0.25)
 var _aura: Node2D
 var _shield: Sprite2D
 var _cracks: Node2D
@@ -74,7 +79,7 @@ func _ready() -> void:
 	_visual.modulate = Color(0.86, 0.74, 0.7)
 	var light := PointLight2D.new()
 	light.texture = FirePiece._glow()
-	light.color = Color(1.0, 0.3, 0.25)
+	light.color = light_color
 	light.energy = 0.35
 	light.texture_scale = 1.4
 	light.position = Vector2(0, -20)
@@ -170,7 +175,7 @@ func apply_hit(damage: int, from: Vector2, knockback: float) -> void:
 		if since_block > float(cfg.get("escudo_racha_corta", 2.5)):
 			block_streak = 0
 		since_block = 0.0
-		shield_hp -= 1
+		shield_hp -= _block_cracks()
 		block_streak += 1
 		_cracks.queue_redraw()
 		if shield_hp <= 0:
@@ -186,6 +191,11 @@ func apply_hit(damage: int, from: Vector2, knockback: float) -> void:
 		for side: float in [-1.0, 1.0]:
 			pts.append(global_position + _aim.orthogonal() * 56.0 * side)
 		summon.emit(pts)
+
+
+## Cuánto raja el escudo un bloqueo (el Caballero del Juramento: nada; solo las bombas).
+func _block_cracks() -> int:
+	return 1
 
 
 ## Empuja con el escudo: el jugador sale despedido hacia atrás (poco daño) y el Capitán da un paso adelante.
@@ -301,7 +311,7 @@ func _draw_aura() -> void:
 	var a: float = 0.22 + 0.08 * sin(_t * 4.0)
 	for i: int in 3:
 		_aura.draw_set_transform(Vector2(0, -2), 0.0, Vector2(1.0, 0.45))
-		_aura.draw_circle(Vector2.ZERO, 22.0 - i * 6.0, Color(1.0, 0.2, 0.15, a * (0.5 + i * 0.25)))
+		_aura.draw_circle(Vector2.ZERO, 22.0 - i * 6.0, Color(aura_color, a * (0.5 + i * 0.25)))
 	_aura.draw_set_transform(Vector2.ZERO)
 	if stunned > 0.0:
 		for i: int in 3:

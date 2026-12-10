@@ -1,0 +1,109 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"descanso"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 1101,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					1
+				],
+				"rotas": [
+					0,
+					0
+				]
+			}
+		},
+		{
+			"semilla": 1102,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				},
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					1,
+					1
+				],
+				"rotas": [
+					0,
+					0
+				]
+			}
+		}
+	]
+}

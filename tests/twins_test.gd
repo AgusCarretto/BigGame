@@ -50,6 +50,7 @@ func _initialize() -> void:
 	_check_eq(a.get_health().hp, int(CombatData.enemy("gemelo")["max_hp"]), "vida del gemelo (data/enemies.json)")
 
 	_section("se turnan")
+	var plain0: int = main.get_tree().get_nodes_in_group("enemies").filter(func(e: Variant) -> bool: return e is Skeleton and not e is SkeletonBoss).size()
 	var first: TwinCaptain = a if a.has_turn else b
 	var charged: Array = []
 	for i: int in 900:
@@ -62,7 +63,7 @@ func _initialize() -> void:
 			break
 	_check(charged.size() >= 1 and charged[0] == first, "embiste primero el del turno")
 	_check(charged.size() >= 2 and charged[1] != charged[0], "y después el otro")
-	_check(not main.get_tree().get_nodes_in_group("enemigos").any(func(e: Variant) -> bool: return e is Skeleton and not e is SkeletonBoss), "sin refuerzos")
+	_check_eq(main.get_tree().get_nodes_in_group("enemies").filter(func(e: Variant) -> bool: return e is Skeleton and not e is SkeletonBoss).size(), plain0, "sin refuerzos")
 
 	_section("una barra para los dos")
 	main.call("_twins_bar", [a, b])

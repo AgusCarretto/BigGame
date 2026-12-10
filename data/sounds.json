@@ -339,6 +339,9 @@
 		},
 		"caja": {
 			"file": "res://assets/propio/musica_caja.wav"
+		},
+		"camara": {
+			"file": "res://assets/propio/musica_camara.wav"
 		}
 	}
 }

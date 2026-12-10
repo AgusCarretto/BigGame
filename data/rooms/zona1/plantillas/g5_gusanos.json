@@ -1,0 +1,91 @@
+{
+	"tamano": [
+		1,
+		1
+	],
+	"etiquetas": [
+		"combate"
+	],
+	"puertas": [
+		[
+			0,
+			0,
+			"S"
+		],
+		[
+			0,
+			0,
+			"N"
+		],
+		[
+			0,
+			0,
+			"W"
+		],
+		[
+			0,
+			0,
+			"E"
+		]
+	],
+	"variantes": [
+		{
+			"semilla": 1071,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		},
+		{
+			"semilla": 1072,
+			"sin": [
+				"barril",
+				"caja_a",
+				"cajita"
+			],
+			"con": [
+				{
+					"recorte": "camara",
+					"pieza": "estandarte",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						1
+					]
+				}
+			],
+			"desgaste": {
+				"manchas": [
+					3,
+					4
+				],
+				"rotas": [
+					1,
+					1
+				]
+			}
+		}
+	]
+}

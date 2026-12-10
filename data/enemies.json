@@ -298,11 +298,60 @@
 		"sin_escudo_embestida": 0.06,
 		"_comentario": "M5.3, los Capitanes gemelos (élite del piso 4): el Capitán con menos vida, sin refuerzos, y se turnan para embestir: el que tiene el turno embiste cuando pasaron turno_espera s; el otro solo pega de cerca. Solo, embiste más (sin_pareja_embestida) y se apura (sin_pareja_rapidez).",
 		"turno_espera": 2.2,
-		"turno_apuro": 2.0,
+		"turno_apuro": 2,
 		"turno_carrera": 0.6,
 		"embestida_carrera": 110,
 		"embestida_minima": 60,
 		"sin_pareja_embestida": 0.05,
 		"sin_pareja_rapidez": 1.25
+	},
+	"caballero": {
+		"max_hp": 640,
+		"speed": 46,
+		"damage": 18,
+		"sight": 300,
+		"knockback_resist": 0.85,
+		"windup": 0.6,
+		"recover": 0.75,
+		"gold": [
+			40,
+			56
+		],
+		"tajo_alcance": 44,
+		"tajo_aviso": 0.6,
+		"golpe_radio": 60,
+		"golpe_aviso": 1,
+		"golpe_dano": 22,
+		"embestida_aviso": 0.8,
+		"embestida_velocidad": 250,
+		"embestida_tiempo": 0.7,
+		"embestida_dano": 22,
+		"embestida_chance": 0.03,
+		"enojo_bajo": 0.5,
+		"enojo_rapidez": 1.15,
+		"aturdido": 2,
+		"escudo_arco": 110,
+		"escudo_aguante": 2,
+		"escudo_cuenta_cada": 1,
+		"escudo_racha_corta": 2.5,
+		"escudo_empujon_tras": 3,
+		"escudo_empujon_fuerza": 260,
+		"escudo_empujon_dano": 4,
+		"guardia_tajo": 1,
+		"rotura_aturdido": 1.4,
+		"sin_escudo_rapidez": 1.2,
+		"sin_escudo_embestida": 0.06,
+		"bomba_raja": 1,
+		"bomba_aturde": 3.5,
+		"refuerzos": [
+			"a",
+			"a"
+		],
+		"refuerzos_2": [
+			"g",
+			"g"
+		],
+		"refuerzos_2_vida": 0.25,
+		"_comentario": "M5.4a, el Caballero del Juramento (élite del piso 5): el Capitán dorado, más vida; la espada no le raja el escudo, solo las bombas (bomba_raja por bomba, escudo_aguante en total); a media vida llama dos arqueros (refuerzos) y al cuarto de vida dos gusanos (refuerzos_2)."
 	}
 }
