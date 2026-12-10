@@ -50,6 +50,9 @@ const EMBER = { color: '#ff9a40', energia: 0.4, escala: 0.55 };
 // Lo de la receta alcanza en casi todas las salas: cada una suma lo suyo, poco y con intención.
 const BRASERO = R('camara', 'brasero', 'junto_pared', [1, 1], { brillo: EMBER, lejos_de_botones: true, choca: [18, 8] });
 const ESTANDARTE = R('camara', 'estandarte', 'pared_norte', [1, 1]);
+// Pulido, ronda 1: en las salas grandes, braseros y candelabros de pie adentro (el centro quedaba vacío y oscuro).
+const BRASERO_LIBRE = R('camara', 'brasero', 'libre', [2, 3], { brillo: EMBER, choca: [18, 8], lejos_de_botones: true });
+const CANDELABRO = R('luz_pie', 'candelabro', 'libre', [1, 2], { brillo: { color: '#ffd890', energia: 0.35, escala: 0.6 }, choca: [10, 6], lejos_de_botones: true });
 const SIN = ['barril', 'caja_a', 'cajita'];
 
 // Sigue el rayo desde Y (dirección dir) con los cristales en `faces` (en el orden en que aparecen en la plantilla,
@@ -75,7 +78,7 @@ const T = {
   // 1. La Entrada de la Cámara: escalera de subida, dos estandartes y un brasero. Puerta: norte (la guardia).
   g5_entrada: {
     tam: [1, 1], etiquetas: ['entrada'], puertas: [[0, 0, 'N']],
-    marcas: [['S', 10, 8], ['^', 2, 3], ['P', 6, 5], ['P', 13, 5]],
+    marcas: [['S', 10, 8], ['^', 16, 3], ['P', 6, 5], ['P', 13, 5]],
     variantes: vars(1001, SIN, { con: [ESTANDARTE, BRASERO], desgaste: { manchas: [1, 2], rotas: [0, 0] } }),
   },
   // 2. La Guardia: la primera pelea mezcla todo (esqueletos, un arquero al fondo y un gusano que sale del piso). La
@@ -149,7 +152,7 @@ const T = {
     tam: [2, 2], etiquetas: ['elite', 'combate'], puertas: [[1, 0, 'E'], [1, 0, 'N']],
     marcas: [['j', 20, 13], ['P', 9, 7], ['P', 30, 7], ['P', 9, 18], ['P', 30, 18], ['C', 20, 6]],
     variantes: vars(1091, SIN, {
-      con: [ESTANDARTE, ESTANDARTE, BRASERO, BRASERO],
+      con: [ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO_LIBRE, CANDELABRO],
       desgaste: { manchas: [4, 6], rotas: [1, 2] },
     }),
   },
@@ -172,7 +175,7 @@ const T = {
     tam: [3, 2], etiquetas: ['jefe'], puertas: [[1, 1, 'S']],
     marcas: [...[10, 20, 39, 49].flatMap(x => [['P', x, 6], ['P', x, 17]])],
     variantes: vars(1121, SIN, {
-      con: [ESTANDARTE, ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO, BRASERO],
+      con: [ESTANDARTE, ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO, BRASERO, BRASERO_LIBRE, BRASERO_LIBRE, CANDELABRO, CANDELABRO],
       desgaste: { manchas: [4, 6], rotas: [1, 2] },
     }),
   },

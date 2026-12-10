@@ -201,6 +201,11 @@
 				1,
 				2
 			],
+			"alfombra": [
+				9,
+				3,
+				10
+			],
 			"identidad": "La antesala: la fuente, el altar y una mochila frente a la puerta grande."
 		},
 		{
@@ -224,6 +229,11 @@
 			"celda": [
 				0,
 				0
+			],
+			"alfombra": [
+				29,
+				4,
+				22
 			],
 			"identidad": "La Sala del Rey: enorme, columnas a los costados, estandartes. Por ahora, vacía."
 		}

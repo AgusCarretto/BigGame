@@ -117,6 +117,7 @@ func _ready() -> void:
 		_build_hooded(r)
 		_build_well(r)
 		_build_reading(r)
+		_build_carpet(r)
 		_build_niches(r)
 		_build_window(r)
 		# M5.1: en la gruta la pista de un muro falso es el polvo que cae de la grieta.
@@ -240,22 +241,29 @@ func _door_emblem(door: Door, d: Dictionary) -> void:
 	var cfg: Dictionary = recipe.get("emblema_puertas", {})
 	if cfg.is_empty() or d["eje"] != "N" or d["tipo"] in ["grande", "muro_falso", "agrietada", "bloqueada"]:
 		return
+	var region: Array = cfg.get("region", [32, 32, 16, 16])
 	var at := Vector2(cfg.get("pos", [24, 34])[0], cfg.get("pos", [24, 34])[1])
+	var half := Vector2(float(region[2]), float(region[3])) / 2.0
 	var glow := Sprite2D.new()
 	glow.name = "EmblemGlow"
 	glow.texture = FirePiece._glow()
 	glow.modulate = Color(cfg.get("brillo", "#ffc860"), float(cfg.get("alfa", 0.35)))
 	glow.scale = Vector2.ONE * float(cfg.get("escala", 0.35))
-	glow.position = at + Vector2(8, 8)
+	glow.position = at + half
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	glow.material = add
 	door.add_child(glow)
+	# El brillo respira despacio (biblia §3.8: las luces respiran; nada parpadea fuerte).
+	var a: float = glow.modulate.a
+	var tw := glow.create_tween().set_loops()
+	tw.tween_property(glow, "modulate:a", a * 0.55, 1.8).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(glow, "modulate:a", a, 1.8).set_trans(Tween.TRANS_SINE)
 	var s := Sprite2D.new()
 	s.name = "Emblem"
 	s.texture = ReadingSpot.TEX
 	s.region_enabled = true
-	s.region_rect = Rect2(32, 32, 16, 16)
+	s.region_rect = Rect2(region[0], region[1], region[2], region[3])
 	s.centered = false
 	s.position = at
 	door.add_child(s)
@@ -380,6 +388,29 @@ func _build_well(r: Dictionary) -> void:
 		w.position = Vector2(t * FloorPlan.TILE) + Vector2(16, 28)
 		w.used.connect(func(ww: WishingWell) -> void: well_used.emit(ww))
 		add_child(w)
+
+
+## M5.4a, pulido: una alfombra roja con bordes de oro marca el eje de la sala ("alfombra": [columna, fila de arriba,
+## fila de abajo], en tiles de la sala; dos tiles de ancho). Las puntas llevan flecos.
+func _build_carpet(r: Dictionary) -> void:
+	var cfg: Array = r["cfg"].get("alfombra", [])
+	if cfg.size() < 3:
+		return
+	var origin: Vector2 = FloorPlan.px_rect(r).position
+	var y0: int = int(cfg[1])
+	var y1: int = int(cfg[2])
+	for y: int in range(y0, y1 + 1):
+		var s := Sprite2D.new()
+		s.name = "Carpet_%s_%d" % [r["id"], y]
+		s.texture = ReadingSpot.TEX
+		s.region_enabled = true
+		var end: bool = y == y0 or y == y1
+		s.region_rect = Rect2(64 if end else 0, 64, 64, 32)
+		s.flip_v = y == y1 and y != y0
+		s.centered = false
+		s.position = origin + Vector2(int(cfg[0]), y) * FloorPlan.TILE
+		s.z_index = -19
+		add_child(s)
 
 
 ## M5.4a: la mochila de Simón (m) y la piedra de la firma (f).
@@ -565,6 +596,16 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 	chest.position = (Vector2(spot) + Vector2(0.5, 0.75)) * FloorPlan.TILE
 	chest.opened.connect(_on_chest.bind(cid, c))
 	add_child(chest)
+	# M5.4a, pulido: el cofre del otro lado del pozo tiene al lado el poste donde se va a enganchar el gancho (zona 2).
+	if bool(c.get("gancho", false)):
+		var post := Sprite2D.new()
+		post.name = "HookPost_" + room_id
+		post.texture = ReadingSpot.TEX
+		post.region_enabled = true
+		post.region_rect = Rect2(128, 64, 32, 64)
+		post.centered = false
+		post.position = chest.position + Vector2(-56, -58)
+		add_child(post)
 	chests[cid] = chest
 	return chest
 

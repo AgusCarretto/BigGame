@@ -256,6 +256,8 @@ func _build_floor() -> void:
 	layer.name = "Floor"
 	layer.tile_set = ts
 	layer.z_index = -20
+	# M5.4a: "tinte" oscurece o tiñe el piso entero (el piso tallado de la Cámara es claro de origen).
+	layer.modulate = Color(str(cfg.get("tinte", "#ffffff")))
 	add_child(layer)
 	var tiles: Array = cfg["tiles"]
 	var weights: Array = cfg["pesos"]

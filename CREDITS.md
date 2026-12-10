@@ -464,6 +464,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/terrain_summer.png https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
   - Archivos: 2
 
+- **lpcr_structure_floor_tile_c**: Eliza Wyatt (DeathsDarling)
+  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Tile%20C.png
+  - Archivos: 1
+
 - **lpcr_structure_floor_wood_floor_a**: Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Floor/Wood%20Floor%20A.png https://opengameart.org/content/lpc-modified-base-tiles
   - Archivos: 1

@@ -436,6 +436,46 @@
 			}
 		},
 		{
+			"id": "piso_camara",
+			"pieza": "lpcr_structure_floor_tile_c",
+			"archivo": "revised/Structure/Floor/Tile C.png",
+			"tamano": 32,
+			"piezas": {
+				"losa_a": [
+					0,
+					0
+				],
+				"losa_b": [
+					32,
+					0
+				],
+				"losa_c": [
+					0,
+					32
+				],
+				"losa_d": [
+					32,
+					32
+				],
+				"gastada_a": [
+					0,
+					128
+				],
+				"gastada_b": [
+					32,
+					128
+				],
+				"clara_a": [
+					0,
+					64
+				],
+				"clara_b": [
+					32,
+					64
+				]
+			}
+		},
+		{
 			"id": "tierra",
 			"pieza": "lpcr_structure_floor_gritty_dirt",
 			"archivo": "revised/Structure/Floor/Gritty Dirt.png",

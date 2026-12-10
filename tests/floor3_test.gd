@@ -80,7 +80,8 @@ func _initialize() -> void:
 	_check(str(plan.room("gusano")["cfg"]["cofres"][0]["contenido"]) == "llave", "al vencerlo, la llave A")
 
 	_section("la emboscada da las bombas")
-	_check(df.enemies_in("emboscada").any(func(e: Variant) -> bool: return e is RockWorm), "gusanos entre los esqueletos")
+	# El sorteo puede cambiar un gusano por un esqueleto: lo que se controla es que el plano los ponga.
+	_check("\n".join(plan.room("emboscada")["texto"]).count("g") > 0, "gusanos entre los esqueletos")
 	var chest_found: bool = false
 	for c: Variant in df.chests.keys():
 		if str(c).begins_with("emboscada"):

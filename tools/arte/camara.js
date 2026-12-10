@@ -1,7 +1,9 @@
 // Arte propio del piso 5, La Cámara del Juramento (M5.4a):
 // - assets/propio/camara.png: piezas de 32 px. Estandarte con el emblema de los Diez colgado de la pared (32×64),
-//   emblema tallado en una placa de piedra (32×32), emblema chico para el arco de las puertas (16×16, en 32,32),
-//   mochila de Simón con la nota (32×32), la piedra de la firma (32×32) y brasero de pie con brasas (32×32).
+//   emblema tallado en una placa de piedra (32×32), emblema chico (16×16, en 32,32), mochila de Simón con la nota
+//   (32×32), la piedra de la firma (32×32), brasero de pie con brasas (32×32); abajo (y 64): alfombra roja con bordes
+//   de oro (64×32, se repite) y su punta con flecos (64×32), poste del gancho (32×64) y la clave de piedra de las
+//   puertas con el emblema (24×24, en 160,64).
 // - assets/propio/brasero_pared.png: brasero de pared, cuenco de bronce con llama grande. Tres cuadros de 32×32.
 // - assets/propio/escudo_juramento.png: escudo del Caballero del Juramento (18×22), bronce y rojo con el emblema.
 // - assets/propio/icono_coraza_juramento.png: ícono de 16×16 de la Coraza del Juramento (botín del Caballero).
@@ -76,7 +78,7 @@ function emblem(c, cx, cy, r, tones = GOLD, line = GOLD_OUT) {
 
 // --- camara.png ---
 (function atlas() {
-  const c = canvas(192, 64);
+  const c = canvas(192, 128);
   // Estandarte (0,0, 32×64): varilla de hierro, tela roja con borde de oro, el emblema y la punta de golondrina.
   rect(c, 3, 5, 26, 2, IRON[2]); rect(c, 3, 7, 26, 1, IRON[0]);
   disc(c, 3, 6, 2, 2, IRON, IRON[0]); disc(c, 28, 6, 2, 2, IRON, IRON[0]);
@@ -103,19 +105,21 @@ function emblem(c, cx, cy, r, tones = GOLD, line = GOLD_OUT) {
   // Emblema chico (32,32, 16×16) para el arco de las puertas.
   disc(c, 40, 40, 7, 7, [STONE[1], STONE[2], STONE[3]], STONE_OUT, 0.1);
   emblem(c, 40, 40, 5.5);
-  // Mochila de Simón (64,0): cuero gastado, solapa, correa y un papelito doblado que asoma.
-  disc(c, 80, 21, 10, 8, LEATHER, LEATHER[0]);
-  rect(c, 71, 19, 18, 9, LEATHER[1]);
-  for (let x = 71; x < 89; x++) put(c, x, 19, LEATHER[3]);
-  disc(c, 80, 17, 9, 5, LEATHER.slice(1), LEATHER[0]);
-  rect(c, 79, 14, 2, 12, LEATHER[0]); put(c, 79, 21, GOLD[3]); put(c, 80, 21, GOLD[2]);
-  // El papel.
-  rect(c, 84, 9, 7, 6, PAPER[1]); rect(c, 84, 9, 7, 1, PAPER[2]); rect(c, 90, 10, 1, 5, PAPER[0]);
-  put(c, 85, 11, PAPER[0]); put(c, 86, 11, PAPER[0]); put(c, 85, 13, PAPER[0]);
-  outline(c, 83, 8, 9, 8, LEATHER[0]);
-  // Una manzana al lado (Simón siempre trae).
-  disc(c, 70, 27, 3, 3, [hex('#6a1a14'), hex('#a8281e'), hex('#d8483a'), hex('#f08a6a')], hex('#2a0c08'));
-  put(c, 70, 23, LEATHER[1]);
+  // Mochila de Simón (64,0): cuero gastado con solapa, hebilla de bronce y un papel blanco doblado que asoma bien a la
+  // vista (pulido: era una mancha marrón chica). Al lado, una manzana.
+  disc(c, 80, 20, 12, 10, LEATHER, LEATHER[0]);
+  rect(c, 69, 18, 23, 11, LEATHER[1]);
+  for (let x = 69; x < 92; x++) { put(c, x, 18, LEATHER[3]); put(c, x, 28, LEATHER[0]); }
+  disc(c, 80, 15, 11, 6, LEATHER.slice(1), LEATHER[0]);
+  for (let x = 72; x < 89; x++) put(c, x, 20, LEATHER[0]);
+  rect(c, 78, 12, 4, 15, LEATHER[0]); rect(c, 79, 12, 2, 15, LEATHER[2]);
+  rect(c, 78, 19, 4, 3, GOLD[3]); put(c, 79, 20, GOLD[1]); put(c, 80, 20, GOLD[4]);
+  // El papel: más grande y claro, con renglones.
+  rect(c, 84, 3, 10, 9, PAPER[1]); rect(c, 84, 3, 10, 1, PAPER[2]); rect(c, 84, 3, 1, 9, PAPER[2]); rect(c, 93, 4, 1, 8, PAPER[0]);
+  for (const [x0, y, w] of [[86, 5, 6], [86, 7, 5], [86, 9, 4]]) for (let i = 0; i < w; i++) put(c, x0 + i, y, PAPER[0]);
+  outline(c, 83, 2, 12, 11, LEATHER[0]);
+  disc(c, 68, 26, 3.5, 3.5, [hex('#6a1a14'), hex('#a8281e'), hex('#d8483a'), hex('#f08a6a')], hex('#2a0c08'));
+  put(c, 68, 21, LEATHER[1]); put(c, 69, 21, hex('#5a8a2a'));
   outline(c, 64, 0, 32, 32, LEATHER[0]);
   // Piedra de la firma (96,0): bloque tallado con renglones grabados y una baba dibujada.
   for (let y = 8; y < 29; y++) for (let x = 100; x < 124; x++) {
@@ -133,24 +137,56 @@ function emblem(c, cx, cy, r, tones = GOLD, line = GOLD_OUT) {
   disc(c, 144, 16, 8.5, 2.5, [hex('#3a1208'), hex('#7a2a10'), hex('#c4501a'), hex('#ff9a3a')], null, -0.6);
   for (let k = 0; k < 7; k++) put(c, 137 + rnd() * 14, 15 + rnd() * 2, rnd() < 0.5 ? FLAME[2] : FLAME[1]);
   outline(c, 128, 0, 32, 32, GOLD_OUT);
+  // Alfombra (0,64, 64×32, se repite hacia abajo): roja, con dos bordes de oro y rombos dorados en el medio.
+  const carpet = (x0, y0, end) => {
+    for (let y = 0; y < 32; y++) for (let x = 4; x < 60; x++) {
+      if (end && y < 6 && (x % 3 === 0 || y < 2)) { if (y >= 2 && x % 3 === 0) put(c, x0 + x, y0 + y, GOLD[y < 4 ? 3 : 2]); continue; }
+      let col = RED[2];
+      if (x < 6 || x > 57) col = RED[0];
+      else if (x < 9 || x > 54) col = GOLD[x < 9 ? 3 : 1];
+      else if (x === 9 || x === 54) col = RED[0];
+      else if ((x + y * 3) % 17 === 0) col = RED[1];
+      else if (x < 20 || x > 43) col = RED[3 - (x > 43 ? 1 : 0)];
+      put(c, x0 + x, y0 + y, col);
+    }
+    // Rombo dorado del centro.
+    for (let k = -6; k <= 6; k++) { const w = 6 - Math.abs(k); for (let i = -w; i <= w; i++) put(c, x0 + 32 + i, y0 + 16 + k, Math.abs(i) === w ? GOLD[1] : (k < 0 ? GOLD[3] : GOLD[2])); }
+    put(c, x0 + 32, y0 + 16, RED[1]);
+    if (end) for (let x = 6; x < 58; x++) put(c, x0 + x, y0 + 6, GOLD[1]);
+  };
+  carpet(0, 64, false);
+  carpet(64, 64, true);
+  // Poste del gancho (128,64, 32×64): madera vieja clavada en una base de piedra, con una argolla de hierro arriba.
+  const WOOD = [hex('#3a2616'), hex('#5a3c22'), hex('#7a5632'), hex('#9a7246')];
+  rect(c, 141, 74, 7, 44, WOOD[1]); rect(c, 141, 74, 2, 44, WOOD[3]); rect(c, 146, 74, 2, 44, WOOD[0]);
+  for (let y = 78; y < 116; y += 7) put(c, 144, y, WOOD[0]);
+  disc(c, 144.5, 72, 4, 2, WOOD, WOOD[0]);
+  for (let a = 0; a < 40; a++) { const t = a / 40 * Math.PI * 2; put(c, 144 + Math.cos(t) * 5, 84 + Math.sin(t) * 5, a < 20 ? IRON[3] : IRON[1]); }
+  disc(c, 144.5, 119, 10, 4, STONE, STONE_OUT, 0.2);
+  outline(c, 128, 64, 32, 64, STONE_OUT);
+  // Clave de la puerta (160,64, 24×24): piedra tallada en trapecio con el sol de oro.
+  for (let y = 0; y < 22; y++) { const half = 11.8 - y * 0.18; for (let x = Math.ceil(12 - half); x <= Math.floor(11 + half); x++) put(c, 160 + x, 65 + y, STONE[y === 0 || x <= 12 - half + 1 ? 4 : (y > 18 ? 1 : 2 + (rnd() < 0.15 ? 1 : 0))]); }
+  emblem(c, 172, 76, 7.5);
+  outline(c, 160, 64, 24, 24, STONE_OUT);
   encode(out('camara.png'), c);
 })();
 
 // --- brasero_pared.png: tres cuadros de 32×32 ---
 (function braseroPared() {
   const c = canvas(96, 32);
-  const shapes = [[6, 9, 4], [7, 11, 5], [5, 10, 3]];
+  const shapes = [[9, 14, 4], [10, 16, 5], [8, 15, 3]];
   for (let f = 0; f < 3; f++) {
     const x0 = f * 32;
     // Ménsula de hierro contra la pared.
-    rect(c, x0 + 14, 24, 4, 7, IRON[1]); rect(c, x0 + 14, 24, 1, 7, IRON[3]);
-    // Cuenco de bronce.
-    disc(c, x0 + 16, 22, 8, 3.5, GOLD, GOLD_OUT, 0.25);
-    disc(c, x0 + 16, 20, 6, 1.6, [hex('#5a1a08'), hex('#b4401a'), hex('#ff8a30')], null, -0.5);
+    rect(c, x0 + 13, 25, 6, 7, IRON[1]); rect(c, x0 + 13, 25, 2, 7, IRON[3]); rect(c, x0 + 11, 30, 10, 2, IRON[0]);
+    // Cuenco de bronce, ancho, con un aro de oro.
+    disc(c, x0 + 16, 23, 12, 4.5, GOLD, GOLD_OUT, 0.25);
+    for (let x = -11; x <= 11; x++) put(c, x0 + 16 + x, 21, GOLD[4 - (x > 4 ? 2 : 0)]);
+    disc(c, x0 + 16, 20.5, 9, 1.8, [hex('#5a1a08'), hex('#b4401a'), hex('#ff8a30')], null, -0.5);
     // La llama: tres capas que cambian de forma.
     const [w, h, lean] = shapes[f];
     for (let layer = 0; layer < 4; layer++) {
-      const lw = w - layer * 1.4, lh = h - layer * 2.2;
+      const lw = w - layer * 2.0, lh = h - layer * 3.0;
       for (let y = 0; y < lh; y++) {
         const t = y / lh, half = Math.max(0.5, lw * (1 - t) * (0.6 + 0.4 * Math.sin(t * 3.1)));
         const cx = x0 + 16 + (lean - 4) * t * 0.8;

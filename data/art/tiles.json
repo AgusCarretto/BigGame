@@ -30,6 +30,61 @@
 		},
 		"pie": {}
 	},
+	"piso_camara": {
+		"png": "res://assets/lpc/tiles/piso_camara.png",
+		"tamano": 32,
+		"piezas": {
+			"losa_a": [
+				0,
+				0,
+				32,
+				32
+			],
+			"losa_b": [
+				32,
+				0,
+				32,
+				32
+			],
+			"losa_c": [
+				64,
+				0,
+				32,
+				32
+			],
+			"losa_d": [
+				96,
+				0,
+				32,
+				32
+			],
+			"gastada_a": [
+				128,
+				0,
+				32,
+				32
+			],
+			"gastada_b": [
+				160,
+				0,
+				32,
+				32
+			],
+			"clara_a": [
+				192,
+				0,
+				32,
+				32
+			],
+			"clara_b": [
+				224,
+				0,
+				32,
+				32
+			]
+		},
+		"pie": {}
+	},
 	"tierra": {
 		"png": "res://assets/lpc/tiles/tierra.png",
 		"tamano": 32,

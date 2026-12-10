@@ -2,11 +2,17 @@
 	"_comentario": "M5.4a, receta del piso 5, La Cámara del Juramento (mazmorra-zona1.md sección 12; biblia de arte: dorado, braseros grandes y el emblema de los Diez, piedra tallada y oro). La antesala del Rey: más oscura que los otros pisos (sin bajar del 60% de brillo, dungeon_test), más quieta (su propia música, menos polvo) y con menos decoración y más intención: estandartes y emblemas en la pared norte, braseros de pared de bronce en lugar de antorchas, braseros de pie y nada suelto (ni barriles ni cajas). Las puertas de arriba y abajo llevan el emblema de los Diez con un brillo dorado (\"emblema_puertas\").",
 	"semilla": 41,
 	"piso": {
-		"recorte": "piso",
+		"recorte": "piso_camara",
 		"tiles": [
-			"base_1"
+			"losa_a",
+			"losa_b",
+			"losa_c",
+			"losa_d"
 		],
 		"pesos": [
+			1,
+			1,
+			1,
 			1
 		],
 		"rotas": {
@@ -16,7 +22,8 @@
 			],
 			"prob": 0
 		},
-		"voltear": true
+		"voltear": true,
+		"tinte": "#8e8272"
 	},
 	"pared": {
 		"recorte": "pared",
@@ -53,7 +60,7 @@
 			18,
 			8
 		],
-		"color": "#b4a68e"
+		"color": "#b09a80"
 	},
 	"antorcha": {
 		"recorte": "brasero_pared",
@@ -108,11 +115,6 @@
 			"donde": "junto_pared",
 			"color": "#a89a6a",
 			"alfa": 0.5
-		},
-		{
-			"recorte": "huesos",
-			"pieza": "calavera",
-			"prob": 0.004
 		}
 	],
 	"decoracion": [
@@ -138,7 +140,7 @@
 	"lejos_de_spawn": 3,
 	"luz": {
 		"ambiente": "#ecc898",
-		"brillo": 1.02
+		"brillo": 0.98
 	},
 	"polvo": {
 		"cantidad": 22,
@@ -148,8 +150,8 @@
 		"velocidad": 2
 	},
 	"vineta": {
-		"fuerza": 0.42,
-		"suavidad": 0.58
+		"fuerza": 0.38,
+		"suavidad": 0.6
 	},
 	"desgaste": {
 		"_comentario": "R2.3, FloorWear: manchas [mín, máx] por sala, musgo (probabilidad por celda junto a la pared) y baldosas rotas de borde irregular [mín, máx]. Cada sala lo puede pisar en su variante.",
@@ -181,14 +183,21 @@
 			11
 		]
 	],
+	"_comentario_pulido": "Pulido M5.4a, ronda 1: piso propio de losas talladas con borde de oro (Tile C de LPC Revised, OGA-BY) en lugar de la losa gris de las galerías (con el dorado se veía lila), sin calaveras sueltas, columnas de piedra más oscura (las de arena parecían de plástico), menos viñeta (el centro de las salas grandes quedaba oscuro), y la clave de piedra con el sol arriba de cada puerta (el punto de 16 px parecía una moneda).",
 	"emblema_puertas": {
-		"pos": [
+		"region": [
+			160,
+			64,
 			24,
-			34
+			24
+		],
+		"pos": [
+			20,
+			30
 		],
 		"brillo": "#ffc860",
-		"alfa": 0.35,
-		"escala": 0.35
+		"alfa": 0.45,
+		"escala": 0.5
 	},
 	"atlas_extra": {
 		"camara": {
@@ -224,6 +233,12 @@
 					0,
 					32,
 					32
+				],
+				"poste": [
+					128,
+					64,
+					32,
+					64
 				]
 			},
 			"pie": {
