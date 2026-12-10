@@ -269,6 +269,16 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Sala: `"rieles"` (`Room._build_rails`: rectas, curvas, cruces, topes), `"sin_sorteo"` (sus enemigos no cambian con el sorteo).
   - Remate del gusano: `Main._worm_finale`, `RockBurst`. Botín: Coraza de Cristal.
   - Arte: `tools/arte/minas.js`. Tests: `bombs_test`, `worm_test`, `floor3_test`. Capturas: `tools/capturas_piso3.gd`; FPS: `tools/medir_fps_piso3.gd`; pulido en `docs/capturas-pulido/mazmorra-piso3/`.
+- **M5.3, piso 4 El Osario (v0.15.0):** decisiones en `docs/decisiones-m5.md` (sección M5.3).
+  - `data/rooms/zona1/piso4.json` (lugar `zona1_piso4`), plantillas `g4_*` de `tools/mapas/plantillas_piso4.js` (comprueba que los rayos lleguen al ojo y que la reja encierre a los arqueros) y receta `recetas/osario.json` (`"color"` en la columna).
+  - **Vasijas en todos los pisos** (`Pot`, letra `v` y sorteadas contra las paredes): se rompen con espada, explosión o flecha; botín chico en `data/economia.json` → `vasija`; rotas hasta la próxima bajada.
+  - Letras nuevas:
+    - `a` esqueleto arquero (`ArcherSkeleton`, `Arrow`; arco OGA-BY del generador);
+    - `t` Capitán gemelo (`TwinCaptain`: se turnan para embestir; `BossBar.bind_group`; `Main._twin_finale`; botín: Hoja Gemela);
+    - `h` la Encapuchada (`HoodedFigure`; `DungeonFloor._hooded_ambush`; Simón lo comenta con `Progress.story["encapuchada"]`);
+    - `d` pozo de los deseos (`WishingWell`, `Main._wish`, `data/secretos.json` → `pozo_deseos`).
+  - Sala: `"nichos"` (nicho encima de cada lugar de oleada pegado a la pared norte). Puzzle: `"vitral"` (el rayo entra por un vitral roto) y `"mural_x"`. La Bolsa grande de bombas está en la cripta de la bolsa.
+  - Arte: `tools/arte/osario.js`, `tools/arte/vasijas.js`. Tests: `pots_test`, `archer_test`, `twins_test`, `floor4_test`. Capturas: `tools/capturas_piso4.gd`; FPS: `tools/medir_fps_piso4.gd`; pulido en `docs/capturas-pulido/mazmorra-piso4/`.
 
 ## Pendiente de decidir
 

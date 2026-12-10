@@ -183,13 +183,14 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Murciélago | EN JUEGO | EVERT |
 | Esqueleto | EN JUEGO | GEN |
 | Escudo del esqueleto | VERIFICAR | escudos del GEN, filtrar por licencia (varios son CC-BY-SA) ❓ |
-| Esqueleto arquero (arco y flecha) | VERIFICAR | arcos del GEN ❓; la flecha, CÓDIGO |
+| Esqueleto arquero (arco y flecha) | EN JUEGO | GEN: arco normal (OGA-BY 3.0+; el recurvo y el largo son CC-BY-SA y no se usan) con la animación `shoot` (M5.3). La flecha, la línea de aviso y la flecha partida, CÓDIGO |
 | Gusano de roca | EN JUEGO (CÓDIGO) | `assets/propio/gusano.png` (`tools/arte/minas.js`, M5.2): salir, quieto, morder, muerte. Montículo con surco, grietas de aviso y piedras por código. Falta: un material propio (vetas, brillo) y sonido de excavar |
+| Capitanes gemelos (élite del piso 4) | EN JUEGO (CÓDIGO) | los sprites del Capitán; el rombo rojo del turno, por código (M5.3) |
 | Élites (Capitán Esqueleto, Gusano grande) | EN JUEGO (CÓDIGO) | el Capitán: sprites del esqueleto + escudo y aura. El Gusano de Roca: `gusano_grande.png`, dibujado al doble con cristales en el lomo (M5.2); remate en lajas y cristales (`RockBurst`) |
 | Baba coronada | EN JUEGO (CÓDIGO) | la hoja de la baba + corona dibujada por código (M5.2) |
 | Baba Reina | EN JUEGO (CÓDIGO) | `assets/propio/baba_reina.png` (`tools/arte/baba.js --reina`, dibujada al doble y con corona; M5.1). Aura, aviso y remate (gotas y corona, `GooBurst`) por código |
 | Babitas (las que suelta la Reina) | EN JUEGO | la hoja de la baba a 0,65 (escala no entera: provisorio). Mejora: una hoja propia de 20 px |
-| La Encapuchada | VERIFICAR | GEN: túnica con capucha CC0/OGA-BY ❓; si no hay, COMPRAR o ENCARGAR |
+| La Encapuchada | EN JUEGO (CÓDIGO) | `assets/propio/encapuchada.png` (`tools/arte/osario.js`, M5.3): de espaldas (dos cuadros), se da vuelta y levanta la mano; luz del sello y jirones por código. Mejora para las zonas 2 y 3: una hoja propia con más cuadros (caminar, huir) |
 | El Rey Esqueleto (corona, capa, escudo que se parte) | EN JUEGO + CÓDIGO | `SkeletonBoss` actual + corona y escudo propios |
 | Huesos que vuela, piedras del techo, sombras de aviso | CÓDIGO | `hueso.png` ya existe |
 
@@ -201,10 +202,24 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Rocas que se rompen y escombros | EN JUEGO (CÓDIGO) | `rocas.png` |
 | Bomba (y su ícono en el botón) | EN JUEGO (CÓDIGO) | `bomba.png`, dos cuadros |
 | Ícono de la Coraza de Cristal | EN JUEGO (CÓDIGO) | `icono_coraza_cristal.png` |
-| Pared de mina | PROVISORIO | la piedra de las galerías teñida (`"tinte"`). Mejora: una pared de roca con vetas y entibado propio |
-| Vasijas que se rompen | FALTA | pedidas por el diseño del piso 3; no están. Se pueden dibujar por código como las rocas |
-| Curva amplia de la vía | PROVISORIO | hoy, una curva de una celda (radio de media celda). Mejora: curva de 2 × 2 |
+| Pared de mina | PROVISORIO | la piedra de las galerías teñida (`"tinte"`). Mejora: una pared de roca con vetas y entibado propio (pide redibujar las tres filas de la cara y los topes; no salió barata en el M5.3) |
+| Vasijas que se rompen | EN JUEGO (CÓDIGO) | `assets/propio/vasijas.png` (`tools/arte/vasijas.js`, M5.3): redonda, ánfora, jarra y pedazos; en todos los pisos |
+| Curva amplia de la vía | PROVISORIO | hoy, una curva de una celda (radio de media celda). Mejora: curva de 2 × 2 (pide otra forma de leer `"rieles"`; no salió barata en el M5.3) |
 | Sonido de la mecha y de la roca que se parte | PROVISORIO | se usan el "boom" y los golpes que ya estaban |
+
+### Piso 4, El Osario (M5.3)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Nichos con huesos, vitral roto, velas, huesera, urna, lápida | EN JUEGO (CÓDIGO) | `tools/arte/osario.js` → `osario.png` |
+| Candelabro de pared (tres velas, tres cuadros) | EN JUEGO (CÓDIGO) | `candelabro.png` |
+| Haz de luz del vitral | EN JUEGO (CÓDIGO) | polígono aditivo (`DungeonFloor._build_window`) |
+| Pozo de los deseos | EN JUEGO (CÓDIGO) | `pozo_deseos.png`; la onda del agua, por código |
+| Ícono de la Hoja Gemela | EN JUEGO (CÓDIGO) | `icono_hoja_gemela.png` |
+| Agua honda (aletas) | FALTA | el diseño la pide en el piso 4; necesita el objeto (aletas) y su arte. Quedó para cuando estén |
+| Pasillo oscuro (farol) | FALTA | igual que en el piso 2: espera el farol |
+| Piso propio del osario | PROVISORIO | las losas de las galerías con ambiente cálido. Mejora: losas con inscripciones y tumbas en el piso |
+| Sonido del arco y de la flecha | PROVISORIO | se usan el silbido y el yunque que ya estaban |
 
 ## 7. Historia (historia.md)
 

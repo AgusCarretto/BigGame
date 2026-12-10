@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-10, al cerrar el sub-hito M5.2. Versión **0.14.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-10, al cerrar el sub-hito M5.3. Versión **0.15.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -13,6 +13,17 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **Rearmado R2 (v0.12.0–v0.12.6):** herramientas sin guardado y recorrido de jugador nuevo, menú del jugador, primer día guiado (Simón, murciélago, leyenda, brújula, regreso), claridad de HUD y mapa, identidad del piso 1, sonido y recompensa, los últimos detalles (R2.5) y la voz del prólogo en español e inglés, sincronizada por pausas (R2.6).
 - **Piso 2, La Gruta de los Hongos (M5.1, v0.13.0):** diez salas, gruta secreta y dos nichos; placa de baba con nido, muro falso con polvo, penumbra y apagón, puzzle largo de bloques (8 empujones), la Baba Reina con su remate y la Hoja de la Reina; dos rondas de pulido visual. → `docs/decisiones-m5.md`.
 - **Piso 3, Las Minas (M5.2, v0.14.0):** trece salas, la guarida de la baba coronada y un nicho; las **bombas** (bolsa, botón propio, rocas y paredes agrietadas, también en los pisos 1 y 2), los gusanos de roca y el Gusano de Roca con su remate y la Coraza de Cristal; vías con curvas, cruces y topes; dos rondas de pulido visual. → `docs/decisiones-m5.md`.
+- **Piso 4, El Osario (M5.3, v0.15.0):** trece salas, el pozo de los deseos y un nicho:
+  - el esqueleto arquero, enseñado solo y después detrás de una reja con palanca;
+  - dos vitrales con caminos de luz (1 y 2 cristales) y nichos de donde salen las oleadas;
+  - la Encapuchada (baja las rejas, llama esqueletos y se desvanece; Simón lo comenta al volver);
+  - el relicario de antorchas en orden;
+  - la **Bolsa grande de bombas** en la cripta de las antorchas que se apagan;
+  - los Capitanes gemelos (se turnan para embestir) y la Hoja Gemela;
+  - **vasijas que se rompen en todos los pisos**;
+  - dos rondas de pulido visual.
+
+  → `docs/decisiones-m5.md`.
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
 ## Decisiones vigentes más importantes
@@ -46,24 +57,46 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso: M5, pisos 2 a 5
 
-Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1 y M5.2 hechos; el M5.3 (piso 4, El Osario) está en curso.**
-
-**Dónde retomar el M5.3 (si la sesión se cortó):** ya están commiteados las vasijas, el arquero, los Capitanes gemelos, el piso 4 entero (`piso4.json`, plantillas `g4_*`, arte `tools/arte/osario.js`, la Encapuchada, el pozo de los deseos, la Hoja Gemela, `floor4_test`) y la ronda 1 de pulido (`docs/capturas-pulido/mazmorra-piso4/ronda-1/`). Falta: la ronda 2 de pulido, el FPS de después (`tools/medir_fps_piso4.gd`; antes: 273 de promedio), las propuestas de "Ahora:", la sección M5.3 de `docs/decisiones-m5.md`, `assets-faltantes.md`, `CLAUDE.md`, la versión 0.15.0, la suite completa, el push y la publicación en itch.
-
-
+Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1, M5.2 y M5.3 hechos; sigue el M5.4 (piso 5, La Cámara del Juramento, con el Rey Esqueleto).**
 
 | Sub-hito | Piso | Nombre | Nuevo | Élite o jefe |
 |---|---|---|---|---|
 | ~~M5.1~~ | 2 | La Gruta de los Hongos (hecho) | más pelea: emboscadas en penumbra, placas que sostiene un enemigo, muros falsos | Baba Reina |
 | ~~M5.2~~ | 3 | Las Minas (hecho) | cofre grande con las Bombas, rocas y paredes agrietadas, volver a los pisos 1 y 2 | Gusano de Roca |
-| M5.3 | 4 | El Osario | más pelea: arqueros y oleadas, caminos con luz (espejos), la Encapuchada | Dos Capitanes Esqueleto |
+| ~~M5.3~~ | 4 | El Osario (hecho) | más pelea: arqueros y oleadas, caminos con luz (espejos), la Encapuchada | Dos Capitanes Esqueleto |
 | M5.4 | 5 | La Cámara del Juramento | todo combinado, llave grande del jefe | El Rey Esqueleto |
 
 Cada sub-hito: piso en `data/rooms/zona1/pisoN.json` con sus plantillas (`tools/mapas/`), enemigos nuevos, test del piso, capturas, decisiones en su doc, versión y publicación. Diseño sala por sala: `docs/diseno/mazmorra-zona1.md`; assets que faltan: `docs/diseno/assets-faltantes.md`; historia de cada piso: `docs/diseno/historia.md`.
 
-Pendientes que dejó el M5.1 (`docs/decisiones-m5.md`): el "Ahora:" del piso 2 sigue diciendo "Llegar al piso 3" (decidir con la historia si el piso tiene su etapa); el esqueleto de la nota (easter egg); el farol y su pasillo oscuro; babitas con hoja propia (hoy, la baba escalada a 0,65); lo que cuelga de la pared detrás de los botones de arriba, en todos los pisos. Los pisos 4 y 5 todavía son los viejos de una sala.
+Pendientes que dejó el M5.1 (`docs/decisiones-m5.md`): el "Ahora:" del piso 2 sigue diciendo "Llegar al piso 3" (decidir con la historia si el piso tiene su etapa); el esqueleto de la nota (easter egg); el farol y su pasillo oscuro; babitas con hoja propia (hoy, la baba escalada a 0,65); lo que cuelga de la pared detrás de los botones de arriba, en todos los pisos.
 
-Pendientes que dejó el M5.2: la Bolsa grande de bombas (+5) todavía no está en ningún cofre (va en el piso 4 o 5); vasijas que se rompen; pared de mina propia (hoy, la de las galerías teñida); curva amplia de la vía; el "Ahora:" del piso 3 ("Llegar al piso 4").
+Pendientes que dejó el M5.2: pared de mina propia (hoy, la de las galerías teñida) y curva amplia de la vía (no salieron baratas en el M5.3; ver `docs/decisiones-m5.md`).
+
+Pendientes que dejó el M5.3:
+- agua honda (aletas) y pasillo oscuro (farol), que esperan sus objetos;
+- piso propio del osario y sonido del arco;
+- el "Ahora:" de los pisos 2 a 5 (abajo, para que elijas).
+
+Los pisos 2 a 4 ya son los nuevos; el piso 5 todavía es el viejo de una sala.
+
+## "Ahora:" de los pisos 2 a 5 (propuestas, sin implementar)
+
+Hoy, en el juego abierto, el "Ahora:" sale del piso más hondo: "Llegar al piso N" y, en el piso del jefe, "Vencer al jefe (piso 5)" (`NOW_DEEPER_SHORT`, `NOW_BOSS_SHORT`). Abajo van dos opciones por piso: lo que diría mientras el piso más hondo es ese.
+
+Las propuestas siguen dos reglas:
+- son coherentes con `docs/diseno/historia.md`;
+- usan solo lo que sabe todo el mundo (la leyenda, §2) y lo que el jugador ya vio, sin nada del giro.
+
+Las cortas entran en el HUD (unas 24 letras).
+
+| Piso | Opción A (lugar) | Opción B (pista de lo que hay) | Por qué |
+|---|---|---|---|
+| 2, La Gruta | Cruzar la gruta de los hongos | Seguir la brújula entre los hongos | La brújula de Alma "siempre señala lo importante" (§11.4); B la vuelve a poner en juego |
+| 3, Las Minas | Atravesar las minas viejas | Seguir las vías hasta el fondo | Las vías guían de verdad hacia la puerta grande; nadie de la aldea sabe quién cavó las minas |
+| 4, El Osario | Atravesar el osario | Seguir la luz de los vitrales | B nombra lo que el jugador ve (los vitrales), no a la Encapuchada: ella tiene que sorprender |
+| 5, La Cámara | Llegar al fondo de las Cuevas | Encontrar el primer sello | "El primer sello" es de la leyenda que todos repiten (§2); no dice que los jefes sean los Diez |
+
+Mi recomendación: la **B** en los pisos 2 a 4 (dan una pista de juego) y la **A** en el 5 (la B del 5 anticipa demasiado justo antes del jefe).
 
 ## Dónde está cada cosa
 

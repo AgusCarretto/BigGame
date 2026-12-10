@@ -110,3 +110,108 @@ Diseño de base: `docs/diseno/mazmorra-zona1.md` §12 (piso 3). Capturas y pulid
 
 - **"Ahora:" en el piso 3** dice "Llegar al piso 4", como en el piso 2: decidirlo con la historia.
 - `.claude/settings.json` y la regla del oro de la aldea siguen pendientes de tu decisión (`docs/estado.md`).
+
+## M5.3, piso 4: El Osario (v0.15.0)
+
+Diseño de base: `docs/diseno/mazmorra-zona1.md` §12 (piso 4) e `historia.md` §11.8 (la Encapuchada). Capturas en `docs/capturas-mazmorra/m5-3/`; pulido en `docs/capturas-pulido/mazmorra-piso4/` (dos rondas, 15 defectos, FPS de 273 a 285).
+
+### El piso
+
+- **Trece salas, el pozo de los deseos y un nicho** (`data/rooms/zona1/piso4.json`, plantillas `g4_*` de `tools/mapas/plantillas_piso4.js`). El diseño pedía once: se sumaron la capilla que enseña el arquero y la cripta de la bolsa grande.
+- **Recorrido:**
+  1. entrada → capilla del arquero (enseña el arquero, solo; llave A) → nave (la sala del medio);
+  2. primer vitral al este (camino de luz con 1 cristal; reja azul) → galería de los arqueros (arqueros detrás de una reja que abre una palanca; llave B);
+  3. rama opcional: la cripta de la bolsa, al este de los arqueros;
+  4. cerrojo A al norte de la nave → sala de los nichos (oleadas de tres) → pasillo de las tumbas (largo, 2 × 1, con emboscadas) → cerrojo B → segundo vitral (2 cristales; reja verde);
+  5. capilla de la Encapuchada → relicario (antorchas en el orden del mural; llave grande) → puerta grande → los Capitanes gemelos → descanso.
+  6. Secretos: el pozo de los deseos (muro falso con la llama inclinada, al oeste del pasillo) y un osario escondido (pared agrietada de la nave, con bomba).
+- **Seis salas de combate y tres de puzzle** (más pelea que puzzle, como pide el diseño).
+- **Enseñar antes de exigir:**
+  - el arquero aparece solo en su capilla, con dos columnas para cubrirse (`"sin_sorteo"`);
+  - el camino de luz se enseña con un cristal antes de pedir dos.
+  - Después se combina todo: arqueros con esqueletos y una palanca (piso 1), antorchas con bombas (piso 3) y el orden de las antorchas (M2).
+- **Los rayos llegan:** el script de plantillas sigue el rayo con los cristales bien puestos y falla si no llega al ojo. También comprueba que la reja de los arqueros los encierre.
+- **Nichos:** en las salas con `"nichos": true`, cada lugar de oleada pegado a la pared norte lleva un nicho de huesos encima (`DungeonFloor._build_niches`); de ahí salen los esqueletos.
+- **Vitrales:** con `"vitral": true` en el puzzle, el rayo sale de un vitral roto en la pared, con un haz pálido hasta el piso (`DungeonFloor._build_window`).
+- **Agua honda (aletas) y pasillo oscuro (farol): no van todavía.** Piden objetos que no existen y no eran baratos; quedan para cuando estén las aletas y el farol (`assets-faltantes.md`).
+
+### La Bolsa grande de bombas (+5)
+
+- En la **cripta de la bolsa**, un cofre único que aparece al resolver el puzzle:
+  - tres antorchas en islas sobre una fosa, que se apagan solas a los 6 s;
+  - dos están juntas, y una bomba en el medio prende las dos;
+  - la tercera está lejos: hay que tirar dos bombas casi a la vez.
+- Es opcional: el piso se termina sin ella.
+
+### Vasijas (todos los pisos)
+
+- **Letra `v`** en las plantillas, y además de 0 a 2 por sala, sorteadas contra las paredes:
+  - nunca en salas con piezas de puzzle ni en la del élite;
+  - nunca debajo de los botones táctiles.
+- **Se rompen** con la espada, una explosión o una flecha. Quedan rotas hasta la próxima bajada (`Incursion`, como los cofres comunes).
+- **Botín chico** (`data/economia.json` → `vasija`):
+  - 1 a 4 de oro, más en los pisos hondos (65 %);
+  - una bomba (15 %, solo con la bolsa);
+  - una poción (4 %).
+- Arte propio: `tools/arte/vasijas.js` (redonda, ánfora y jarra, con sus pedazos).
+
+### El esqueleto arquero
+
+- Letra `a` (`ArcherSkeleton`, 60 de vida). El arco es el normal del generador LPC (OGA-BY 3.0+); el recurvo y el largo son CC-BY-SA y no se usan.
+- **Guarda distancia:** huye si te acercás a menos de 86 px y se acerca si no tiene tiro.
+- **Aviso:** apunta 0,85 s, se tiñe de rojo y muestra una línea roja punteada. La puntería se fija 0,22 s antes de tirar, así se puede esquivar.
+- **La flecha** (`Arrow`):
+  - 200 px/s, 9 de daño;
+  - el esquive la atraviesa;
+  - la espada la parte;
+  - pasa entre los barrotes de las rejas;
+  - frena en paredes, rocas y columnas, y rompe vasijas.
+- Un golpe le corta el aviso.
+
+### Los Capitanes gemelos (élite)
+
+- Letra `t` (`TwinCaptain`): dos Capitanes con escudo (300 de vida cada uno, sin refuerzos), en una sala grande con cinco columnas.
+- **Se turnan para embestir.** El del turno lleva un rombo rojo sobre la cabeza.
+  - Cuando le toca, retrocede para tomar carrera y embiste.
+  - Al terminar (o al quedar aturdido contra una columna) le pasa el turno al otro, que espera 2,2 s.
+  - El que no tiene el turno solo tira tajos de cerca.
+  - Así el jugador siempre sabe de quién cuidarse.
+- Si lleva más de 2 s sin lograr distancia (arrinconado), embiste de más cerca.
+- **Cae uno:** se desarma con una pausa corta y el otro se enoja ("¡El otro gemelo se enfurece!"). Embiste más seguido y es más rápido.
+- **Caen los dos:** el remate del Capitán con el cartel "¡Capitanes Gemelos derrotados!".
+- **Una barra para los dos** (`BossBar.bind_group`).
+- Botín: la **Hoja Gemela** (arma, daño 22, +5 por nivel; mejor que la Hoja de la Reina).
+
+### La Encapuchada
+
+- Letra `h` (`HoodedFigure`), en la capilla anterior a la llave grande (historia.md §11.8).
+- De espaldas al fondo. Al acercarte a 96 px se da vuelta y levanta la mano, con la luz pálida del sello. Entonces:
+  - bajan todas las rejas de la sala, también la de puzzle por la que entraste (`DungeonFloor._hooded_ambush`);
+  - salen esqueletos de los nichos, en dos oleadas de tres;
+  - ella se desvanece en jirones oscuros.
+- Vuelve mientras la sala no se limpie.
+- **Sin voz ni texto en la mazmorra:** el diseño la quiere muda. Que levante la mano y desaparezca ya dice "pista falsa"; un texto adelantaría demasiado.
+- **Simón lo comenta al volver**, una sola vez y con sus dos frases de §11.8: `Progress.story["encapuchada"]` pasa de 1 (vista) a 2 (contada).
+- Arte propio: capa verde muy oscura, capucha sin cara y un cordón pálido. Nada de violeta: es la zona 1.
+
+### El pozo de los deseos
+
+- Letra `d` (`WishingWell`), en una capilla secreta. Cada toque tira 1 moneda de lo que llevás.
+- A las 5 monedas, el agua brilla. A las 10 sube una **moneda vieja de oro con el emblema de los Diez**: suma 60 de oro guardado, una sola vez.
+- Valores en `data/secretos.json` → `pozo_deseos`.
+- El emblema es un guiño a la historia, sin adelantar nada.
+
+### Arte (todo propio, por código)
+
+- `tools/arte/osario.js` dibuja:
+  - los nichos con huesos, el vitral roto (rombos emplomados), las velas, la huesera, la urna y la lápida;
+  - el candelabro de pared de tres velas, que reemplaza a la antorcha;
+  - el pozo de los deseos, la Encapuchada y el ícono de la Hoja Gemela.
+- La receta `recetas/osario.json` usa la piedra de las galerías, más pálida (`"tinte"`), y un ambiente cálido.
+- Las columnas van teñidas de gris (`"color"` nuevo en la columna de la receta): el mármol blanco encandilaba.
+
+### Lo que no se tocó
+
+- **"Ahora:"** de los pisos 2 a 5: no se implementó; las propuestas están en `docs/estado.md`.
+- **La curva amplia de la vía y la pared de mina propia** (piso 3): quedan pendientes. No salían baratas: la curva amplia pide piezas de 2 × 2 y otra forma de leer `"rieles"`, y la pared propia pide redibujar las tres filas de la cara y los topes.
+- `.claude/settings.json` y la regla del oro de la aldea siguen pendientes de tu decisión (`docs/estado.md`).
