@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-09, al cerrar el sub-hito M5.1. Versión **0.13.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-10, al cerrar el sub-hito M5.2. Versión **0.14.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -12,6 +12,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **Mazmorra (M1–M4.5, v0.8–v0.11.1):** motor de salas, nueve tipos de puerta, puzzles (placas, bloques, barriles, rejas, fuego, luz, pozos, palancas, oleadas), **piso 1 Las Galerías completo** con el Capitán Esqueleto, reglas de bajada (bolsa, muerte, revivir, pergamino, cofre de guardado), altar de bendiciones, eco.
 - **Rearmado R2 (v0.12.0–v0.12.6):** herramientas sin guardado y recorrido de jugador nuevo, menú del jugador, primer día guiado (Simón, murciélago, leyenda, brújula, regreso), claridad de HUD y mapa, identidad del piso 1, sonido y recompensa, los últimos detalles (R2.5) y la voz del prólogo en español e inglés, sincronizada por pausas (R2.6).
 - **Piso 2, La Gruta de los Hongos (M5.1, v0.13.0):** diez salas, gruta secreta y dos nichos; placa de baba con nido, muro falso con polvo, penumbra y apagón, puzzle largo de bloques (8 empujones), la Baba Reina con su remate y la Hoja de la Reina; dos rondas de pulido visual. → `docs/decisiones-m5.md`.
+- **Piso 3, Las Minas (M5.2, v0.14.0):** trece salas, la guarida de la baba coronada y un nicho; las **bombas** (bolsa, botón propio, rocas y paredes agrietadas, también en los pisos 1 y 2), los gusanos de roca y el Gusano de Roca con su remate y la Coraza de Cristal; vías con curvas, cruces y topes; dos rondas de pulido visual. → `docs/decisiones-m5.md`.
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
 ## Decisiones vigentes más importantes
@@ -45,21 +46,22 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso: M5, pisos 2 a 5
 
-Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1 hecho; M5.2 (piso 3, Las Minas) en curso.**
+Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1 y M5.2 hechos; sigue el M5.3 (piso 4, El Osario).**
 
-**Dónde retomar el M5.2 (2026-12-10):** ya están commiteados las bombas (bolsa, botón, explosión, rocas, tienda, cofres; `bombs_test`), los gusanos de roca chico y grande (`worm_test`), el piso 3 entero con sus 13 salas, la receta `minas.json`, los rieles, el suelo propio y la baba coronada (`floor3_test`), y el arte (`tools/arte/minas.js`). Falta: el pulido visual en dos rondas (`docs/capturas-pulido/mazmorra-piso3/`; capturas con `tools/capturas_piso3.gd`). Ya se vio que las vigas de la pared parecen puertas y que la luz está demasiado naranja. Después: el FPS, `docs/decisiones-m5.md` (sección M5.2), `assets-faltantes.md`, `CLAUDE.md`, la v0.14.0, la suite completa, el push y la publicación en itch.
 
 
 | Sub-hito | Piso | Nombre | Nuevo | Élite o jefe |
 |---|---|---|---|---|
 | ~~M5.1~~ | 2 | La Gruta de los Hongos (hecho) | más pelea: emboscadas en penumbra, placas que sostiene un enemigo, muros falsos | Baba Reina |
-| M5.2 | 3 | Las Minas | cofre grande con las Bombas, rocas y paredes agrietadas, volver a los pisos 1 y 2 | Gusano de Roca |
+| ~~M5.2~~ | 3 | Las Minas (hecho) | cofre grande con las Bombas, rocas y paredes agrietadas, volver a los pisos 1 y 2 | Gusano de Roca |
 | M5.3 | 4 | El Osario | más pelea: arqueros y oleadas, caminos con luz (espejos), la Encapuchada | Dos Capitanes Esqueleto |
 | M5.4 | 5 | La Cámara del Juramento | todo combinado, llave grande del jefe | El Rey Esqueleto |
 
 Cada sub-hito: piso en `data/rooms/zona1/pisoN.json` con sus plantillas (`tools/mapas/`), enemigos nuevos, test del piso, capturas, decisiones en su doc, versión y publicación. Diseño sala por sala: `docs/diseno/mazmorra-zona1.md`; assets que faltan: `docs/diseno/assets-faltantes.md`; historia de cada piso: `docs/diseno/historia.md`.
 
-Pendientes que dejó el M5.1 (`docs/decisiones-m5.md`): el "Ahora:" del piso 2 sigue diciendo "Llegar al piso 3" (decidir con la historia si el piso tiene su etapa); el esqueleto de la nota (easter egg); el farol y su pasillo oscuro; babitas con hoja propia (hoy, la baba escalada a 0,65); lo que cuelga de la pared detrás de los botones de arriba, en todos los pisos. Los pisos 3 a 5 todavía son los viejos de una sala.
+Pendientes que dejó el M5.1 (`docs/decisiones-m5.md`): el "Ahora:" del piso 2 sigue diciendo "Llegar al piso 3" (decidir con la historia si el piso tiene su etapa); el esqueleto de la nota (easter egg); el farol y su pasillo oscuro; babitas con hoja propia (hoy, la baba escalada a 0,65); lo que cuelga de la pared detrás de los botones de arriba, en todos los pisos. Los pisos 4 y 5 todavía son los viejos de una sala.
+
+Pendientes que dejó el M5.2: la Bolsa grande de bombas (+5) todavía no está en ningún cofre (va en el piso 4 o 5); vasijas que se rompen; pared de mina propia (hoy, la de las galerías teñida); curva amplia de la vía; el "Ahora:" del piso 3 ("Llegar al piso 4").
 
 ## Dónde está cada cosa
 

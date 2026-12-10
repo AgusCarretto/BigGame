@@ -184,13 +184,27 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Esqueleto | EN JUEGO | GEN |
 | Escudo del esqueleto | VERIFICAR | escudos del GEN, filtrar por licencia (varios son CC-BY-SA) ❓ |
 | Esqueleto arquero (arco y flecha) | VERIFICAR | arcos del GEN ❓; la flecha, CÓDIGO |
-| Gusano de roca | CÓDIGO | como la baba: forma simple, sale del piso, grietas de aviso |
-| Élites (Capitán Esqueleto, Gusano grande) | CÓDIGO | los mismos sprites + aura, recolor y tamaño |
+| Gusano de roca | EN JUEGO (CÓDIGO) | `assets/propio/gusano.png` (`tools/arte/minas.js`, M5.2): salir, quieto, morder, muerte. Montículo con surco, grietas de aviso y piedras por código. Falta: un material propio (vetas, brillo) y sonido de excavar |
+| Élites (Capitán Esqueleto, Gusano grande) | EN JUEGO (CÓDIGO) | el Capitán: sprites del esqueleto + escudo y aura. El Gusano de Roca: `gusano_grande.png`, dibujado al doble con cristales en el lomo (M5.2); remate en lajas y cristales (`RockBurst`) |
+| Baba coronada | EN JUEGO (CÓDIGO) | la hoja de la baba + corona dibujada por código (M5.2) |
 | Baba Reina | EN JUEGO (CÓDIGO) | `assets/propio/baba_reina.png` (`tools/arte/baba.js --reina`, dibujada al doble y con corona; M5.1). Aura, aviso y remate (gotas y corona, `GooBurst`) por código |
 | Babitas (las que suelta la Reina) | EN JUEGO | la hoja de la baba a 0,65 (escala no entera: provisorio). Mejora: una hoja propia de 20 px |
 | La Encapuchada | VERIFICAR | GEN: túnica con capucha CC0/OGA-BY ❓; si no hay, COMPRAR o ENCARGAR |
 | El Rey Esqueleto (corona, capa, escudo que se parte) | EN JUEGO + CÓDIGO | `SkeletonBoss` actual + corona y escudo propios |
 | Huesos que vuela, piedras del techo, sombras de aviso | CÓDIGO | `hueso.png` ya existe |
+
+### Piso 3, Las Minas (M5.2)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Suelo de tierra, puntales, viga, faroles, vagonetas, vías (rectas, topes, curva, cruce), carretilla, pico, mineral | EN JUEGO (CÓDIGO) | `tools/arte/minas.js` → `suelo_mina.png`, `puntales.png`, `farol_pared.png`, `minas.png` |
+| Rocas que se rompen y escombros | EN JUEGO (CÓDIGO) | `rocas.png` |
+| Bomba (y su ícono en el botón) | EN JUEGO (CÓDIGO) | `bomba.png`, dos cuadros |
+| Ícono de la Coraza de Cristal | EN JUEGO (CÓDIGO) | `icono_coraza_cristal.png` |
+| Pared de mina | PROVISORIO | la piedra de las galerías teñida (`"tinte"`). Mejora: una pared de roca con vetas y entibado propio |
+| Vasijas que se rompen | FALTA | pedidas por el diseño del piso 3; no están. Se pueden dibujar por código como las rocas |
+| Curva amplia de la vía | PROVISORIO | hoy, una curva de una celda (radio de media celda). Mejora: curva de 2 × 2 |
+| Sonido de la mecha y de la roca que se parte | PROVISORIO | se usan el "boom" y los golpes que ya estaban |
 
 ## 7. Historia (historia.md)
 

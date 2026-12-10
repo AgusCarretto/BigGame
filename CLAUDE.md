@@ -262,6 +262,13 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Sala: `"penumbra"` (luz fija), `"apagon"` (los hongos se apagan en la pelea; `Room.set_light_level`), `"pista": {"polvo": lado}` (polvo del muro falso).
   - Remate de la Reina: `Main._queen_finale`, `GooBurst`; `BossBar` acepta cualquier `Enemy`.
   - Arte: `tools/arte/baba.js --reina`, `tools/arte/gruta.js`. Tests: `floor2_test`, `queen_test`. Capturas: `tools/capturas_piso2.gd`; FPS: `tools/medir_fps_piso2.gd`; pulido en `docs/capturas-pulido/mazmorra-piso2/`.
+- **M5.2, piso 3 Las Minas (v0.14.0):** decisiones en `docs/decisiones-m5.md` (sección M5.2).
+  - `data/rooms/zona1/piso3.json` (lugar `zona1_piso3`), plantillas `g3_*` de `tools/mapas/plantillas_piso3.js` (comprueba con `tapa` que las rocas encierren lo que tienen que encerrar) y receta `recetas/minas.json` (`"tinte"` de la pared, `"lejos_de_botones"` en la decoración).
+  - **Bombas:** `Bomb`, botón propio (`TouchControls.sync_bomb`, teclas Q y B), `Progress.bombs` y `bomb_bag` (no se pierden al morir), `DungeonFloor.explode(pos, "bomba")` (rompe rocas y paredes agrietadas, prende antorchas; `DungeonFx.blast_marks`). Valores en `data/puzzles.json` → `bomba`, `data/combat.json` → `bomb` y `data/economia.json` → `bombas`.
+  - Letras nuevas: `r` roca (`Rock`), `g` gusano (`RockWorm`), `w` Gusano de Roca (`BigWorm`, `RockShot`), `c` baba coronada (`CrownedSlime`). `bombed(at)` en los enemigos que reaccionan a la bomba.
+  - Sala: `"rieles"` (`Room._build_rails`: rectas, curvas, cruces, topes), `"sin_sorteo"` (sus enemigos no cambian con el sorteo).
+  - Remate del gusano: `Main._worm_finale`, `RockBurst`. Botín: Coraza de Cristal.
+  - Arte: `tools/arte/minas.js`. Tests: `bombs_test`, `worm_test`, `floor3_test`. Capturas: `tools/capturas_piso3.gd`; FPS: `tools/medir_fps_piso3.gd`; pulido en `docs/capturas-pulido/mazmorra-piso3/`.
 
 ## Pendiente de decidir
 

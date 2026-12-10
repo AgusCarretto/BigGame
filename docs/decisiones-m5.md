@@ -45,3 +45,68 @@ Diseño de base: `docs/diseno/mazmorra-zona1.md` §12 (piso 2) y §1 (reglas de 
 
 - **"Ahora:" en el piso 2** sigue diciendo "Llegar al piso 3" (el objetivo general del juego abierto). Decidir con la historia si el piso 2 tiene una etapa propia ("Vencer a la Reina").
 - `.claude/settings.json` y la regla del oro de la aldea: pendientes de tu decisión (`docs/estado.md`).
+
+## M5.2, piso 3: Las Minas (v0.14.0)
+
+Diseño de base: `docs/diseno/mazmorra-zona1.md` §12 (piso 3). Capturas y pulido en `docs/capturas-pulido/mazmorra-piso3/` (dos rondas, 25 defectos, FPS de 302 a 313).
+
+### El piso
+
+- **Trece salas, la guarida de la baba coronada y un nicho** (`data/rooms/zona1/piso3.json`, plantillas `g3_*` de `tools/mapas/plantillas_piso3.js`). El diseño pedía doce: se sumó el cruce de vías como sala del medio, con un atajo a la entrada por la pared rajada de la vía muerta.
+- **Recorrido:**
+  1. entrada → socavón (enseña el gusano, solo; llave A) → cruce (cerrojo);
+  2. rama opcional: vagonetas (placa y placa de baba, reja verde) → pozo (cofre detrás del hueco: la promesa del gancho) → muro falso → coronada;
+  3. antorchas (tres antorchas y emboscada de gusanos, reja amarilla) → emboscada (oleadas; **cofre de las bombas** al limpiarla);
+  4. rocas (enseña la bomba, sin enemigos) → derrumbe (llave B) y vía muerta → polvorín (antorchas en islas, se prenden con bombas; llave grande) → puerta grande → el Gusano de Roca → descanso.
+- **Enseñar antes de exigir:**
+  - El gusano aparece solo en el socavón, sin apuro. Esa sala no entra al sorteo de enemigos (`"sin_sorteo": true`; `DungeonFloor.enemy_table`): antes, a veces el sorteo ponía un esqueleto en su lugar.
+  - La bomba se enseña en una sala sin enemigos (las rocas tapan las dos salidas; la espada rebota y avisa una vez).
+  - Después se combina todo: antorchas con bombas en el polvorín y gusanos en las emboscadas.
+- **Las rocas tapan de verdad:** el script de plantillas busca un camino desde la entrada de cada sala y falla si las rocas no encierran lo que tienen que encerrar (`tapa`).
+- **Volver a los pisos 1 y 2:** sus paredes agrietadas ya se abren con bombas (además de con barriles).
+- **Rieles por sala** (`"rieles"` en el JSON del piso): `Room._build_rails` arma rectas, curvas, cruces, topes y la salida por las puertas.
+
+### Bombas
+
+- **Botón propio**, a la izquierda del de ataque, solo en la mazmorra y solo con la bolsa (teclas Q o B). No se mezcla con el de objeto (la poción): se usan en momentos distintos y el pulgar no tiene que elegir.
+- Valores en `data/puzzles.json` → `bomba` y `data/combat.json` → `bomb`:
+  - mecha de 1,5 s y radio de 48;
+  - 45 de daño a enemigos y 6 al jugador;
+  - prende antorchas, rompe rocas y paredes agrietadas y empuja;
+  - hasta 2 vivas a la vez, con 0,5 s entre bombas.
+- **No se pierden al morir.** Son herramienta, no botín: perderlas podía trabar un puzzle en la bajada siguiente.
+- **Bolsa de 10.** En lo de Rosa, un paquete de 5 por 30 de oro (solo con la bolsa). Los cofres chicos dan 2 o 3, con un 30 % de chance, cuando ya tenés la bolsa. La **Bolsa grande** (+5) existe en el código pero todavía no está en ningún cofre: va en el piso 4 o 5.
+- **El Capitán y la bomba:** la bomba lo aturde 3 s aunque tenga el escudo arriba.
+
+### Gusanos de roca
+
+- **Gusano chico** (`RockWorm`, letra `g`, 70 de vida):
+  - Bajo tierra es intocable; un montículo con surco lo sigue.
+  - Avisa con grietas rojas (0,75 s) y sale pegando en un radio de 20, empujando al jugador hacia afuera.
+  - Muerde y se vuelve a hundir.
+  - Una bomba lo saca aturdido 2 s, y aturdido recibe un 50 % más de daño.
+- **El Gusano de Roca** (élite, `BigWorm`, letra `w`, 520 de vida):
+  - Sale justo debajo del jugador.
+  - Escupe un abanico de 3 piedras con aviso rojo donde caen (`RockShot`).
+  - A media vida se enoja: aviso más corto, sale dos veces seguidas y llama a 2 gusanos chicos una vez.
+  - Remate (`Main._worm_finale`): pausa, destello, se desarma en lajas y cristales (`RockBurst`), cámara lenta y cartel; los gusanos chicos que quedan mueren con él.
+  - Botín: la **Coraza de Cristal** (armadura, defensa 10, +3 por nivel; cofre de equipo, fuera de la bolsa).
+
+### La baba coronada
+
+- Letra `c`, en la guarida secreta detrás del muro falso del pozo. No pelea: huye a saltos.
+- Al vencerla suelta la corona (`GOT_SLIME_CROWN`), que queda en `Progress` como cosmético `corona_baba`. Con la corona ya ganada, no vuelve a aparecer.
+- **Tamaño normal**, no gigante: la gracia es la corona y la persecución, y un tamaño escalado no entero se ve mal.
+
+### Arte (todo propio, por código)
+
+- `tools/arte/minas.js` dibuja:
+  - la bomba, los faroles, los puntales y las piezas de la mina (vagonetas, vías con topes, curva y cruce, viga, carretilla, pico, mineral);
+  - las rocas, los dos gusanos, el ícono de la coraza y el suelo de tierra (`suelo_mina.png`, ruido de valor sin costura).
+- La receta `recetas/minas.json` usa la piedra de las galerías teñida (`"tinte"` nuevo en la pared) y `"lejos_de_botones"` en la decoración chica.
+- Provisorios en `docs/diseno/assets-faltantes.md`: vasijas, material propio del gusano y sonido propio de la mecha.
+
+### Lo que no se tocó
+
+- **"Ahora:" en el piso 3** dice "Llegar al piso 4", como en el piso 2: decidirlo con la historia.
+- `.claude/settings.json` y la regla del oro de la aldea siguen pendientes de tu decisión (`docs/estado.md`).
