@@ -4171,6 +4171,46 @@
 			"descripcion": "estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js"
 		},
 		{
+			"archivo": "assets/propio/bomba.png",
+			"pieza": "propio_bomba",
+			"descripcion": "la bomba (dos cuadros: normal y a punto de explotar), dibujada por tools/arte/minas.js"
+		},
+		{
+			"archivo": "assets/propio/farol_pared.png",
+			"pieza": "propio_farol_pared",
+			"descripcion": "farol de minero colgado en la pared de las minas (piso 3), dibujado por tools/arte/minas.js"
+		},
+		{
+			"archivo": "assets/propio/puntales.png",
+			"pieza": "propio_puntales",
+			"descripcion": "puntales de madera de las minas (tres variantes, en lugar de las columnas), dibujados por tools/arte/minas.js"
+		},
+		{
+			"archivo": "assets/propio/minas.png",
+			"pieza": "propio_minas",
+			"descripcion": "piezas de las minas: vagonetas, rieles, viga de pared, carretilla, pico y mineral, dibujadas por tools/arte/minas.js"
+		},
+		{
+			"archivo": "assets/propio/rocas.png",
+			"pieza": "propio_rocas",
+			"descripcion": "rocas que se rompen con bombas y sus escombros, dibujadas por tools/arte/minas.js"
+		},
+		{
+			"archivo": "assets/propio/gusano.png",
+			"pieza": "propio_gusano",
+			"descripcion": "gusano de roca (salir, quieto, morder, muerte), dibujado por tools/arte/minas.js"
+		},
+		{
+			"archivo": "assets/propio/gusano_grande.png",
+			"pieza": "propio_gusano_grande",
+			"descripcion": "Gusano de Roca grande, élite del piso 3 (el gusano dibujado al doble, con cristales), dibujado por tools/arte/minas.js"
+		},
+		{
+			"archivo": "assets/propio/icono_coraza_cristal.png",
+			"pieza": "propio_icono_coraza_cristal",
+			"descripcion": "ícono de la Coraza de cristal, dibujado por tools/arte/minas.js"
+		},
+		{
 			"archivo": "assets/propio/icono_hoja_reina.png",
 			"pieza": "propio_icono_hoja_reina",
 			"descripcion": "ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js"

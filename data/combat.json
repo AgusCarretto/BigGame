@@ -87,6 +87,11 @@
 		"invuln": 0.3,
 		"cooldown": 0.8
 	},
+	"bomb": {
+		"cooldown": 0.5,
+		"adelante": 12,
+		"vivas": 2
+	},
 	"potion": {
 		"count": 3,
 		"heal": 40,

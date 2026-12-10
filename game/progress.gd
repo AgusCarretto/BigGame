@@ -65,6 +65,10 @@ static var portal: Dictionary = {}
 static var storage: Dictionary = {}
 ## Pergaminos de regreso que llevás.
 static var scrolls: int = 0
+## Bombas (M5.2): cuántas llevás y cuántas entran en la bolsa (0 = todavía no tenés la bolsa: el cofre grande del
+## piso 3). No se pierden al morir.
+static var bombs: int = 0
+static var bomb_bag: int = 0
 ## Zonas de la mazmorra alcanzadas además de la 1 (data/zonas.json).
 static var zones: Array = []
 ## La historia (Story): {"etapa": id de data/historia.json}. Partida nueva: el juego abierto ("libre"); el despertar
@@ -103,6 +107,8 @@ static func new_game() -> void:
 	portal = {}
 	storage = empty_storage()
 	scrolls = 0
+	bombs = 0
+	bomb_bag = 0
 	zones = []
 	story = {"etapa": "libre"}
 	level = 1
@@ -185,6 +191,47 @@ static func buy_scroll() -> bool:
 	return true
 
 
+# --- Bombas (M5.2) ---
+
+static func has_bombs() -> bool:
+	return bomb_bag > 0
+
+
+## El cofre grande del piso 3: la bolsa, llena.
+static func unlock_bombs() -> void:
+	bomb_bag = maxi(bomb_bag, int(econ()["bombas"]["bolsa"]))
+	bombs = bomb_bag
+
+
+## La Bolsa de bombas grande (el cofre del pozo del piso 1): entran más.
+static func grow_bomb_bag() -> void:
+	bomb_bag = maxi(bomb_bag, int(econ()["bombas"]["bolsa"])) + int(econ()["bombas"]["bolsa_grande"])
+	bombs = bomb_bag
+
+
+## Suma bombas sin pasarse de la bolsa; devuelve cuántas entraron.
+static func add_bombs(n: int) -> int:
+	var before: int = bombs
+	bombs = clampi(bombs + n, 0, bomb_bag)
+	return bombs - before
+
+
+static func bomb_price() -> int:
+	return int(econ()["bombas"]["precio"])
+
+
+static func can_buy_bombs() -> bool:
+	return has_bombs() and banked >= bomb_price() and bombs < bomb_bag
+
+
+static func buy_bombs() -> bool:
+	if not can_buy_bombs():
+		return false
+	banked -= bomb_price()
+	add_bombs(int(econ()["bombas"]["paquete"]))
+	return true
+
+
 static func potion_price() -> int:
 	return int(econ()["precio_pocion"])
 
@@ -209,7 +256,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "zonas": zones.duplicate(), "historia": story.duplicate(true)}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "bombas": bombs, "bolsa_bombas": bomb_bag, "zonas": zones.duplicate(), "historia": story.duplicate(true)}
 
 
 static func from_dict(d: Dictionary) -> void:
@@ -244,6 +291,8 @@ static func from_dict(d: Dictionary) -> void:
 	portal = (d.get("portal_abierto", {}) as Dictionary).duplicate(true) if d.get("portal_abierto", {}) is Dictionary else {}
 	storage = clean_storage(d.get("guardado", {}))
 	scrolls = clampi(int(d.get("pergaminos", scrolls)), 0, int(econ()["pergamino"]["max"]))
+	bomb_bag = maxi(0, int(d.get("bolsa_bombas", 0)))
+	bombs = clampi(int(d.get("bombas", 0)), 0, bomb_bag)
 	zones = []
 	var zl: Variant = d.get("zonas", [])
 	if zl is Array:

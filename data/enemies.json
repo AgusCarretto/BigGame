@@ -172,5 +172,60 @@
 			35,
 			50
 		]
+	},
+	"gusano": {
+		"_comentario": "M5.2, gusano de roca (RockWorm, letra g). Bajo tierra va hacia el jugador a bajo_velocidad; pasada la espera (bajo_tiempo, la primera vez primera_espera) y a menos de sale_cerca, avisa con grietas (aviso s) y sale donde estaba el jugador: pega sale_dano en sale_radio. Afuera arriba s; muerde (damage) a morder_alcance con windup. Una explosión lo saca aturdido (aturdido s, recibe aturdido_dano veces el daño).",
+		"max_hp": 70,
+		"speed": 0,
+		"damage": 10,
+		"sight": 260,
+		"knockback_resist": 1.0,
+		"bajo_velocidad": 70,
+		"bajo_tiempo": 1.6,
+		"primera_espera": 0.8,
+		"sale_cerca": 40,
+		"aviso": 0.75,
+		"sale_radio": 20,
+		"sale_dano": 12,
+		"arriba": 2.2,
+		"morder_alcance": 30,
+		"windup": 0.35,
+		"aturdido": 2.0,
+		"aturdido_dano": 1.5,
+		"gold": [
+			4,
+			8
+		]
+	},
+	"gusano_grande": {
+		"_comentario": "M5.2, élite del piso 3 (BigWorm, letra w). Como el gusano, pero va justo debajo del jugador (sale_cerca chico; si tarda más de bajo_max s, avisa donde esté). Afuera escupe piedras piedras (piedra_dano en piedra_radio, vuelan piedra_tiempo s). A media vida (enojo_bajo) avisa en aviso_enojado, sale dos veces seguidas y llama a dos gusanos chicos.",
+		"max_hp": 520,
+		"speed": 0,
+		"damage": 18,
+		"sight": 400,
+		"knockback_resist": 1.0,
+		"bajo_velocidad": 120,
+		"bajo_tiempo": 1.3,
+		"bajo_max": 2.5,
+		"primera_espera": 1.2,
+		"sale_cerca": 8,
+		"aviso": 0.95,
+		"aviso_enojado": 0.7,
+		"sale_radio": 40,
+		"sale_dano": 22,
+		"arriba": 3.0,
+		"morder_alcance": 46,
+		"windup": 0.45,
+		"aturdido": 2.8,
+		"aturdido_dano": 1.5,
+		"piedras": 3,
+		"piedra_dano": 10,
+		"piedra_radio": 14,
+		"piedra_tiempo": 0.75,
+		"enojo_bajo": 0.5,
+		"gold": [
+			40,
+			60
+		]
 	}
 }

@@ -12,6 +12,9 @@ signal hp_changed(hp: int, max_hp: int)
 signal stats_changed
 signal potions_changed(count: int)
 signal potion_used(healed: int)
+## M5.2: cuántas bombas quedan, y dónde va a caer la que acaba de poner (Main la arma en la sala).
+signal bombs_changed(count: int)
+signal bomb_dropped(at: Vector2)
 signal hurt(amount: int)
 ## Vida mínima que dejan los golpes (0 = sin piso). StoryDirector la usa en la pelea del murciélago de la plaza.
 var hp_floor: int = 0
@@ -37,13 +40,16 @@ const ENEMY_LAYER: int = 4
 const GHOSTS: int = 3
 const KNOCK_FRICTION: float = 900.0
 const CHEST: Vector2 = Vector2(0, -18)
-const BUFFERED: Array[StringName] = [&"attack", &"dodge", &"item"]
+const BUFFERED: Array[StringName] = [&"attack", &"dodge", &"item", &"bomb"]
 
 ## Dirección del joystick táctil (largo 0 a 1). El teclado se suma.
 var move_input: Vector2 = Vector2.ZERO
 ## Lo que se puede usar ahora (lo elige Interaction): el botón de ataque lo usa en vez de pegar.
 var interact_target: Interactable
 var potions: int = 0
+var bombs: int = 0
+## Solo en la mazmorra y con la bolsa (Main): afuera el botón de bomba no está.
+var bombs_enabled: bool = false
 var state: State = State.FREE
 ## Hacia dónde mira (la última dirección en que caminó): la usa la pesca para saber si mira al agua.
 var facing: Vector2 = Vector2.DOWN
@@ -54,6 +60,7 @@ var _atk: Dictionary
 var _health := Health.new()
 var _dodge_cd := Cooldown.new()
 var _potion_cd := Cooldown.new()
+var _bomb_cd := Cooldown.new()
 var _move_vel: Vector2 = Vector2.ZERO
 ## Segundos que le quedan a la espada en llamas (brasero de la mazmorra).
 var fire_left: float = 0.0
@@ -118,6 +125,10 @@ func potion_cooldown() -> Cooldown:
 	return _potion_cd
 
 
+func bomb_cooldown() -> Cooldown:
+	return _bomb_cd
+
+
 ## El enemigo que recibiría el próximo golpe (o el del combo en curso).
 func current_target() -> Node2D:
 	return _locked if state == State.ATTACK else _pick_target()
@@ -160,6 +171,7 @@ func _physics_process(delta: float) -> void:
 	_health.tick(delta)
 	_dodge_cd.tick(delta)
 	_potion_cd.tick(delta)
+	_bomb_cd.tick(delta)
 	_chain_left = maxf(0.0, _chain_left - delta)
 	if (_chain_left <= 0.0 and state == State.FREE) or not is_instance_valid(_locked):
 		_locked = null
@@ -258,6 +270,8 @@ func _read_actions() -> void:
 		try_dodge()
 	if _take_buffered(&"item"):
 		try_potion()
+	if _take_buffered(&"bomb"):
+		try_bomb()
 	# Con algo para usar a tiro (NPC, puerta, salida, cofre), el botón de ataque lo usa; mantenerlo no pega.
 	if is_instance_valid(interact_target) and state == State.FREE:
 		if _take_buffered(&"attack"):
@@ -473,6 +487,28 @@ func try_potion() -> bool:
 
 ## Vuelve a leer el equipo y el nivel (después de equipar, mejorar o repartir puntos). Conserva la vida que faltaba.
 ## Vuelve a armar el paper doll con el personaje de la partida (al terminar de crearlo).
+## Pone una bomba delante de los pies (hacia donde mira). Devuelve false si no puede: sin bolsa o fuera de la mazmorra,
+## sin bombas, en recarga, pescando o con demasiadas bombas encendidas.
+func try_bomb() -> bool:
+	var cfg: Dictionary = _cfg["bomb"]
+	if not bombs_enabled or bombs <= 0 or not _bomb_cd.ready() or state in [State.DEAD, State.FISH, State.CHANNEL]:
+		return false
+	if get_tree().get_nodes_in_group(&"bombs").size() >= int(cfg["vivas"]):
+		return false
+	bombs -= 1
+	_bomb_cd.start(float(cfg["cooldown"]))
+	bombs_changed.emit(bombs)
+	var dir: Vector2 = _facing_vector()
+	var to: Vector2 = global_position + dir * float(cfg["adelante"])
+	# Nunca adentro de una pared: si hay una en el medio, queda pegada a ella.
+	var q := PhysicsRayQueryParameters2D.create(global_position, to + dir * 6.0, WALL_LAYER)
+	var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		to = (hit["position"] as Vector2) - dir * 6.0
+	bomb_dropped.emit(to)
+	return true
+
+
 func refresh_look() -> void:
 	var anim: String = _visual.anim
 	_build_look()
@@ -621,7 +657,7 @@ func _facing_vector() -> Vector2:
 func _enemies() -> Array[Node2D]:
 	var out: Array[Node2D] = []
 	for n: Node in get_tree().get_nodes_in_group(&"enemies"):
-		if n is Node2D:
+		if n is Node2D and not (n is Enemy and (n as Enemy).burrowed):
 			out.append(n)
 	return out
 

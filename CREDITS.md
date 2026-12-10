@@ -628,6 +628,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: baba (quieta, salto y muerte), dibujada por tools/arte/baba.js
   - Archivos: 1
 
+- **propio_bomba**: Carretto.Inc
+  - Fuente: la bomba (dos cuadros: normal y a punto de explotar), dibujada por tools/arte/minas.js
+  - Archivos: 1
+
 - **propio_sonido_caer**: Carretto.Inc
   - Fuente: sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js
   - Archivos: 1
@@ -668,12 +672,24 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js
   - Archivos: 1
 
+- **propio_farol_pared**: Carretto.Inc
+  - Fuente: farol de minero colgado en la pared de las minas (piso 3), dibujado por tools/arte/minas.js
+  - Archivos: 1
+
 - **propio_gelatina**: Carretto.Inc
   - Fuente: material gelatina, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
 - **propio_globos**: Carretto.Inc
   - Fuente: globitos de interacción (hablar, entrar, bajar), dibujados por tools/arte/propio.js
+  - Archivos: 1
+
+- **propio_gusano_grande**: Carretto.Inc
+  - Fuente: Gusano de Roca grande, élite del piso 3 (el gusano dibujado al doble, con cristales), dibujado por tools/arte/minas.js
+  - Archivos: 1
+
+- **propio_gusano**: Carretto.Inc
+  - Fuente: gusano de roca (salir, quieto, morder, muerte), dibujado por tools/arte/minas.js
   - Archivos: 1
 
 - **propio_hongos_pared**: Carretto.Inc
@@ -692,6 +708,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: ícono de la Coraza del Capitán, dibujado por tools/arte/propio.js
   - Archivos: 1
 
+- **propio_icono_coraza_cristal**: Carretto.Inc
+  - Fuente: ícono de la Coraza de cristal, dibujado por tools/arte/minas.js
+  - Archivos: 1
+
 - **propio_icono_espada_osea**: Carretto.Inc
   - Fuente: icono de espada osea, dibujado por tools/arte/iconos.js
   - Archivos: 1
@@ -706,6 +726,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_sonido_lectura**: Carretto.Inc
   - Fuente: sonido de leer el pergamino, sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_minas**: Carretto.Inc
+  - Fuente: piezas de las minas: vagonetas, rieles, viga de pared, carretilla, pico y mineral, dibujadas por tools/arte/minas.js
   - Archivos: 1
 
 - **propio_moneda**: Carretto.Inc
@@ -802,6 +826,14 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_puerta**: Carretto.Inc
   - Fuente: puerta de madera con marco de piedra, dibujada por tools/arte/propio.js
+  - Archivos: 1
+
+- **propio_puntales**: Carretto.Inc
+  - Fuente: puntales de madera de las minas (tres variantes, en lugar de las columnas), dibujados por tools/arte/minas.js
+  - Archivos: 1
+
+- **propio_rocas**: Carretto.Inc
+  - Fuente: rocas que se rompen con bombas y sus escombros, dibujadas por tools/arte/minas.js
   - Archivos: 1
 
 - **propio_sonido_silbido_1**: Carretto.Inc

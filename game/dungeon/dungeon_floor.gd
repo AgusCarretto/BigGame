@@ -25,7 +25,9 @@ signal compass_chime(room_id: String)
 ## Una oleada nueva: Main pone el enemigo (con la letra del plano) y lo anota con register_enemy.
 signal spawn_requested(letter: String, pos: Vector2)
 ## Una explosión (barril): Main sacude la cámara y lastima al jugador si está cerca.
-signal exploded(pos: Vector2)
+signal exploded(pos: Vector2, kind: String)
+## Un cofre grande con un objeto de la zona ("bombas": la bolsa de bombas; "bolsa_grande": más lugar). M5.2.
+signal special_found(id: String)
 ## La fuente del descanso: Main cura toda la vida.
 signal fountain_used
 ## Se tocó el altar de bendiciones (Main abre la pantalla de elegir).
@@ -654,18 +656,26 @@ func _on_solved(room_id: String) -> void:
 
 # --- Explosiones y paredes ---
 
-## Explota un barril: rompe paredes agrietadas, prende antorchas, lastima a los enemigos y prende los otros barriles.
-func explode(pos: Vector2) -> void:
-	var cfg: Dictionary = values.get("barril", {})
+## Explota un barril o una bomba (kind: "barril" o "bomba", sus números en data/puzzles.json): rompe paredes
+## agrietadas y rocas, prende antorchas, lastima a los enemigos (a la bomba, el Capitán no la frena con el escudo: se lo
+## baja) y prende los otros barriles y bombas.
+func explode(pos: Vector2, kind: String = "barril") -> void:
+	var cfg: Dictionary = (values.get("barril", {}) as Dictionary).duplicate()
+	cfg.merge(values.get(kind, {}), true)
 	var radius: float = float(cfg.get("radio", 56))
 	var fx := DungeonFx.Explosion.new()
 	fx.position = pos
 	add_child(fx)
 	sound.emit("boom", 1.0)
-	exploded.emit(pos)
+	exploded.emit(pos, kind)
 	for e: Variant in _enemies.keys():
 		if is_instance_valid(e) and not (e as Enemy).is_dead() and (e as Node2D).global_position.distance_to(pos) <= radius:
-			(e as Enemy).apply_hit(int(cfg.get("dano_enemigo", 60)), pos, 160.0)
+			if e.has_method("bombed"):
+				e.call("bombed", pos)
+			(e as Enemy).apply_hit(int(cfg.get("dano_enemigo", 60)), pos, float(cfg.get("empuje", 160)))
+	for b: Node in get_tree().get_nodes_in_group(&"bombs"):
+		if (b as Node2D).global_position.distance_to(pos) <= radius:
+			(b as Bomb).chain(float(cfg.get("cadena", 0.15)))
 	for d: Dictionary in plan.doors:
 		var door: Door = doors[d["id"]]
 		if d["tipo"] == "agrietada" and not door.is_open:
@@ -675,13 +685,22 @@ func explode(pos: Vector2) -> void:
 				sound.emit("crumble", 0.9)
 				DungeonFx.dust(self, FloorPlan.gap_px(d), 40)
 				message.emit(tr("DUNGEON_WALL_BROKEN"))
+	var rock_reach: float = radius + float(values.get("roca", {}).get("rompe", 20))
+	var crumbled: bool = false
 	for p: RoomPuzzle in puzzles.values():
+		for rk: Rock in p.rocks:
+			if not rk.broken and rk.global_position.distance_to(pos) <= rock_reach:
+				rk.set_broken(true)
+				DungeonState.set_open(floor_id, rk.key)
+				crumbled = true
 		for t: FirePiece in p.torches:
 			if not t.lit and t.global_position.distance_to(pos) <= float(cfg.get("prende", 72)):
 				t.set_lit(true)
 		for b: PushBlock in p.blocks:
 			if b is ExplosiveBarrel and not b.gone and b.global_position.distance_to(pos) <= radius:
 				(b as ExplosiveBarrel).light_fuse(float(cfg.get("cadena", 0.15)))
+	if crumbled:
+		sound.emit("crumble", 0.8)
 
 
 ## Un golpe de espada a un muro falso (suena hueco y cae polvo; a los tres golpes se rompe) o a una pared agrietada
@@ -735,6 +754,8 @@ func _on_chest(cid: String, c: Dictionary) -> void:
 			keys_changed.emit()
 		"oro":
 			gold_found.emit(int(c.get("cantidad", 10)))
+		"bombas", "bolsa_grande":
+			special_found.emit(str(c["contenido"]))
 		"equipo":
 			item_found.emit(str(c["objeto"]))
 			if int(c.get("cantidad", 0)) > 0:

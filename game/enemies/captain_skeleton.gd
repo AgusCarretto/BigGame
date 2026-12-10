@@ -91,6 +91,15 @@ func guard_up() -> bool:
 	return has_shield() and stunned <= 0.0 and guard_open <= 0.0 and not is_dead()
 
 
+## Una bomba cerca (M5.2, mazmorra-zona1.md §7): el escudo no la frena; queda aturdido, con la guardia abierta
+## ("bomba_aturde" segundos).
+func bombed(_at: Vector2) -> void:
+	if is_dead():
+		return
+	stunned = maxf(stunned, float(cfg.get("bomba_aturde", 3.0)))
+	velocity = Vector2.ZERO
+
+
 ## Si ahora se le puede pegar de frente (para la flecha dorada).
 func is_open() -> bool:
 	return not is_dead() and (stunned > 0.0 or (has_shield() and guard_open > 0.0))

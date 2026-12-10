@@ -1,7 +1,8 @@
 class_name TouchControls
 extends CanvasLayer
 ## Controles táctiles: joystick que aparece donde toca el primer dedo en la mitad izquierda, y botones de
-## ataque, esquive y objeto (TouchScreenButton con su acción: cada dedo va por su lado).
+## ataque, esquive, objeto y bomba (TouchScreenButton con su acción: cada dedo va por su lado). El de bomba aparece solo
+## en la mazmorra y con la bolsa (Player.bombs_enabled, M5.2).
 ## Con mouse también andan (project.godot emula toques).
 
 const STICK_RADIUS: float = 34.0
@@ -12,6 +13,7 @@ const FILL: Color = Color(1, 1, 1, 0.16)
 const LINE: Color = Color(1, 1, 1, 0.55)
 const READY: Color = Color(1.0, 0.85, 0.45, 0.9)
 const POTION_ICON: Texture2D = preload("res://assets/propio/pocion.png")
+const BOMB_ICON: Texture2D = preload("res://assets/propio/bomba.png")
 
 var player: Player
 
@@ -26,7 +28,7 @@ var interact_text: String = ""
 
 func _ready() -> void:
 	add_to_group(&"touch_controls")
-	for spec: Array in [[&"attack", ATTACK_RADIUS], [&"dodge", SMALL_RADIUS], [&"item", SMALL_RADIUS]]:
+	for spec: Array in [[&"attack", ATTACK_RADIUS], [&"dodge", SMALL_RADIUS], [&"item", SMALL_RADIUS], [&"bomb", SMALL_RADIUS]]:
 		var b := TouchScreenButton.new()
 		b.action = spec[0]
 		var shape := CircleShape2D.new()
@@ -35,6 +37,7 @@ func _ready() -> void:
 		b.passby_press = false
 		add_child(b)
 		_buttons[spec[0]] = b
+	_buttons[&"bomb"].visible = false
 	_draw_node.draw.connect(_on_draw)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -45,6 +48,8 @@ func button_rects() -> Dictionary:
 	var out: Dictionary = {}
 	for action: StringName in _buttons:
 		var b: TouchScreenButton = _buttons[action]
+		if not b.visible:
+			continue
 		var r: float = (b.shape as CircleShape2D).radius
 		out[action] = Rect2(b.position - Vector2(r, r), Vector2(r, r) * 2.0)
 	return out
@@ -60,6 +65,11 @@ func _bubble_hit(pos: Vector2) -> bool:
 	return inter != null and inter.call("bubble_hit", pos)
 
 
+## El botón de bomba: solo si el jugador puede poner bombas (en la mazmorra y con la bolsa).
+func sync_bomb() -> void:
+	_buttons[&"bomb"].visible = player != null and is_instance_valid(player) and player.bombs_enabled
+
+
 func attack_button_center() -> Vector2:
 	return _buttons[&"attack"].position
 
@@ -70,6 +80,7 @@ func _layout() -> void:
 	_buttons[&"attack"].position = attack
 	_buttons[&"dodge"].position = attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 14, 10)
 	_buttons[&"item"].position = attack + Vector2(-6, -ATTACK_RADIUS - SMALL_RADIUS - 14)
+	_buttons[&"bomb"].position = attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 8, -ATTACK_RADIUS - SMALL_RADIUS + 2)
 
 
 func _input(event: InputEvent) -> void:
@@ -114,6 +125,7 @@ func hint(actions: Array[StringName]) -> void:
 
 func _process(delta: float) -> void:
 	_hint_t += delta
+	sync_bomb()
 	_draw_node.queue_redraw()
 
 
@@ -126,6 +138,8 @@ func _on_draw() -> void:
 		n.draw_circle(knob, 12, Color(1, 1, 1, 0.45))
 	for action: StringName in _buttons:
 		var b: TouchScreenButton = _buttons[action]
+		if not b.visible:
+			continue
 		var r: float = (b.shape as CircleShape2D).radius
 		var c: Vector2 = b.position
 		n.draw_circle(c, r, Color(1, 1, 1, 0.3) if b.is_pressed() else FILL)
@@ -153,6 +167,11 @@ func _on_draw() -> void:
 				n.draw_texture_rect(POTION_ICON, Rect2(c - Vector2(16, 16), Vector2(32, 32)), false, Color(1, 1, 1, 0.9 if player == null or player.potions > 0 else 0.3))
 				if player:
 					n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.potions), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color.WHITE)
+			&"bomb":
+				var has: bool = player != null and player.bombs > 0
+				n.draw_texture_rect_region(BOMB_ICON, Rect2(c - Vector2(16, 16), Vector2(32, 32)), Rect2(0, 0, 16, 16), Color(1, 1, 1, 0.9 if has else 0.3))
+				if player:
+					n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.bombs), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color.WHITE)
 
 
 func _draw_sword(n: Node2D, c: Vector2) -> void:
@@ -169,4 +188,6 @@ func _cooldown_progress(action: StringName) -> float:
 			return player.dodge_cooldown().progress()
 		&"item":
 			return player.potion_cooldown().progress()
+		&"bomb":
+			return player.bomb_cooldown().progress()
 	return 1.0

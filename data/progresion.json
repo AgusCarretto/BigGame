@@ -68,6 +68,13 @@
 			"dano": 16,
 			"dano_por_nivel": 5,
 			"tinte": "#a6e8bf"
+		},
+		"coraza_cristal": {
+			"nombre": "IT_CRYSTAL_PLATE",
+			"ranura": "armadura",
+			"icono": "res://assets/propio/icono_coraza_cristal.png",
+			"defensa": 10,
+			"defensa_por_nivel": 3
 		}
 	},
 	"inventario_inicial": [
@@ -178,7 +185,9 @@
 			"boss": 150,
 			"capitan": 75,
 			"reina": 90,
-			"babita": 2
+			"babita": 2,
+			"gusano": 9,
+			"gusano_grande": 110
 		},
 		"extra_por_piso": 0.2,
 		"base": 40,

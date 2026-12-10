@@ -3176,6 +3176,14 @@
 		"fuentes": "baba (quieta, salto y muerte), dibujada por tools/arte/baba.js"
 	},
 	{
+		"archivo": "assets/propio/bomba.png",
+		"pieza": "propio_bomba",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "la bomba (dos cuadros: normal y a punto de explotar), dibujada por tools/arte/minas.js"
+	},
+	{
 		"archivo": "assets/propio/caer.wav",
 		"pieza": "propio_sonido_caer",
 		"licencia": "propio",
@@ -3256,6 +3264,14 @@
 		"fuentes": "estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js"
 	},
 	{
+		"archivo": "assets/propio/farol_pared.png",
+		"pieza": "propio_farol_pared",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "farol de minero colgado en la pared de las minas (piso 3), dibujado por tools/arte/minas.js"
+	},
+	{
 		"archivo": "assets/propio/gelatina.png",
 		"pieza": "propio_gelatina",
 		"licencia": "propio",
@@ -3270,6 +3286,22 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "globitos de interacción (hablar, entrar, bajar), dibujados por tools/arte/propio.js"
+	},
+	{
+		"archivo": "assets/propio/gusano_grande.png",
+		"pieza": "propio_gusano_grande",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "Gusano de Roca grande, élite del piso 3 (el gusano dibujado al doble, con cristales), dibujado por tools/arte/minas.js"
+	},
+	{
+		"archivo": "assets/propio/gusano.png",
+		"pieza": "propio_gusano",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "gusano de roca (salir, quieto, morder, muerte), dibujado por tools/arte/minas.js"
 	},
 	{
 		"archivo": "assets/propio/hongos_pared.png",
@@ -3304,6 +3336,14 @@
 		"fuentes": "ícono de la Coraza del Capitán, dibujado por tools/arte/propio.js"
 	},
 	{
+		"archivo": "assets/propio/icono_coraza_cristal.png",
+		"pieza": "propio_icono_coraza_cristal",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de la Coraza de cristal, dibujado por tools/arte/minas.js"
+	},
+	{
 		"archivo": "assets/propio/icono_espada_osea.png",
 		"pieza": "propio_icono_espada_osea",
 		"licencia": "propio",
@@ -3334,6 +3374,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "sonido de leer el pergamino, sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/minas.png",
+		"pieza": "propio_minas",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "piezas de las minas: vagonetas, rieles, viga de pared, carretilla, pico y mineral, dibujadas por tools/arte/minas.js"
 	},
 	{
 		"archivo": "assets/propio/moneda.png",
@@ -3526,6 +3574,22 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "puerta de madera con marco de piedra, dibujada por tools/arte/propio.js"
+	},
+	{
+		"archivo": "assets/propio/puntales.png",
+		"pieza": "propio_puntales",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "puntales de madera de las minas (tres variantes, en lugar de las columnas), dibujados por tools/arte/minas.js"
+	},
+	{
+		"archivo": "assets/propio/rocas.png",
+		"pieza": "propio_rocas",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "rocas que se rompen con bombas y sus escombros, dibujadas por tools/arte/minas.js"
 	},
 	{
 		"archivo": "assets/propio/silbido_1.wav",

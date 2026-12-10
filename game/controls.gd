@@ -10,6 +10,7 @@ const KEYS: Dictionary = {
 	&"attack": [KEY_J, KEY_SPACE],
 	&"dodge": [KEY_K, KEY_SHIFT],
 	&"item": [KEY_L, KEY_E],
+	&"bomb": [KEY_Q, KEY_B],
 }
 
 

@@ -1,5 +1,5 @@
 {
-	"_comentario": "Oro, precios y castigos del ciclo aldea-mazmorra (docs/decisiones-m4.md). perdida_oro: parte del oro que llevás encima que se pierde al morir y volver a la aldea. revivir: costo = (base + por_piso × piso) × factor_repetido^(veces que ya reviviste en esta bajada); vida = parte de la vida con que te levantás; invulnerable = segundos. pergamino: precio en lo de Rosa, cuántos podés llevar y segundos de canalización. cofre_comun: botín de los cofres chicos, que se sortea en cada bajada (oro entre min y max, más el extra por piso, y la chance de cada cosa).",
+	"_comentario": "Oro, precios y castigos del ciclo aldea-mazmorra (docs/decisiones-m4.md). perdida_oro: parte del oro que llevás encima que se pierde al morir y volver a la aldea. revivir: costo = (base + por_piso × piso) × factor_repetido^(veces que ya reviviste en esta bajada); vida = parte de la vida con que te levantás; invulnerable = segundos. pergamino: precio en lo de Rosa, cuántos podés llevar y segundos de canalización. cofre_comun: botín de los cofres chicos, que se sortea en cada bajada (oro entre min y max, más el extra por piso, y la chance de cada cosa; las bombas, solo si ya tenés la bolsa). bombas (M5.2): bolsa = cuántas entran, bolsa_grande = lo que suma la Bolsa grande, precio de un paquete de N en lo de Rosa, cofre = cuántas da un cofre chico [mín, máx].",
 	"oro_inicial": 0,
 	"pociones_iniciales": 3,
 	"pociones_max": 6,
@@ -21,7 +21,15 @@
 		"oro": [15, 35],
 		"pocion": 0.2,
 		"pergamino": 0.08,
-		"material": 0.35
+		"material": 0.35,
+		"bombas": 0.3
+	},
+	"bombas": {
+		"bolsa": 10,
+		"bolsa_grande": 5,
+		"precio": 30,
+		"paquete": 5,
+		"cofre": [2, 3]
 	},
 	"pergamino_enemigo": 0.01,
 	"oro_extra_por_piso": 0.35,

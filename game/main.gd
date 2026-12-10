@@ -22,7 +22,7 @@ const ENEMY_SCENES: Dictionary = {
 	"B": preload("res://game/enemies/slime.tscn"),
 	"D": preload("res://game/enemies/dummy.tscn"),
 }
-const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita"}
+const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita", "g": "gusano", "w": "gusano_grande"}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
@@ -591,6 +591,7 @@ func _build() -> void:
 			_save())
 		df.gold_found.connect(_on_coin)
 		df.loot_found.connect(_on_loot)
+		df.special_found.connect(_on_special)
 		df.item_found.connect(func(id: String) -> void:
 			# El cofre del élite es permanente: su pieza no va a la bolsa (si no, al morir se perdería para siempre).
 			Progress.add_item(id)
@@ -601,11 +602,11 @@ func _build() -> void:
 			for en: Variant in df.enemies_in(id):
 				if en is CaptainSkeleton and not is_instance_valid(boss_bar):
 					_boss_setup(en)
-				if en is QueenSlime and not is_instance_valid(boss_bar):
+				if (en is QueenSlime or en is BigWorm) and not is_instance_valid(boss_bar):
 					_elite_bar(en)
 			# La barra del élite se ve solo en su sala (pulido M4.5: quedaba arriba en todo el piso).
 			if is_instance_valid(boss_bar):
-				boss_bar.visible = df.enemies_in(id).any(func(en: Variant) -> bool: return en is SkeletonBoss or en is QueenSlime))
+				boss_bar.visible = df.enemies_in(id).any(func(en: Variant) -> bool: return en is SkeletonBoss or en is QueenSlime or en is BigWorm))
 		df.spawn_requested.connect(func(letter: String, pos: Vector2) -> void: _spawn(letter, pos))
 		df.exploded.connect(_on_explosion)
 		df.music_requested.connect(_music)
@@ -694,6 +695,11 @@ func _build() -> void:
 	controls.player = player
 	player.potions = Progress.potions
 	player.potions_changed.connect(func(n: int) -> void: Progress.potions = n)
+	player.bombs = Progress.bombs
+	player.bombs_enabled = room is DungeonFloor and Progress.has_bombs()
+	player.bombs_changed.connect(func(n: int) -> void: Progress.bombs = n)
+	player.bomb_dropped.connect(_drop_bomb)
+	controls.sync_bomb()
 	_refresh_hud()
 	_alive_enemies = 0
 	var spawns: Dictionary = room.spawns()
@@ -780,11 +786,53 @@ func _connect_player() -> void:
 
 
 ## Un barril explotó: sacude la cámara y, si el jugador está cerca, lo lastima un poco.
-func _on_explosion(pos: Vector2) -> void:
-	var cfg: Dictionary = (room as DungeonFloor).values.get("barril", {}) if room is DungeonFloor else {}
+func _on_explosion(pos: Vector2, kind: String = "barril") -> void:
+	var cfg: Dictionary = (room as DungeonFloor).values.get(kind, {}) if room is DungeonFloor else {}
 	camera.shake(6.0, 0.35)
 	if is_instance_valid(player) and player.global_position.distance_to(pos) <= float(cfg.get("radio", 56)):
 		player.take_hit(int(cfg.get("dano_jugador", 8)), pos)
+
+
+## M5.2: la bomba que puso el jugador; al explotar, la explosión de la sala con los números de "bomba".
+func _drop_bomb(at: Vector2) -> void:
+	if not room is DungeonFloor:
+		return
+	var df: DungeonFloor = room
+	var b := Bomb.new()
+	b.fuse = float(df.values.get("bomba", {}).get("mecha", 1.5))
+	df.add_child(b)
+	b.global_position = at
+	_sfx("ignite", 1.3)
+	b.boom.connect(func(pos: Vector2) -> void:
+		if is_instance_valid(df):
+			df.explode(pos, "bomba"))
+
+
+## M5.2: el cofre grande de la zona. La bolsa de bombas llega llena: el botón aparece marcado y un cartel explica cómo
+## se usa. La Bolsa grande suma lugar.
+func _on_special(id: String) -> void:
+	match id:
+		"bombas":
+			Progress.unlock_bombs()
+			_sync_bombs()
+			_sfx("victory")
+			VictoryBanner.show_on(hud, tr("GOT_BOMBS"))
+			controls.hint([&"bomb"])
+			dialog.open(tr("BOMBS_TITLE"), "", tr("BOMBS_HELP"), [{"text": tr("SECRET_OK"), "action": Callable()}])
+		"bolsa_grande":
+			Progress.grow_bomb_bag()
+			_sync_bombs()
+			_sfx("levelup")
+			toast.show_text(tr("GOT_BIG_BAG") % Progress.bomb_bag, HUD_GOLD)
+	_save()
+
+
+## Las bombas en la mano: el contador del jugador y el botón (solo en la mazmorra y con la bolsa).
+func _sync_bombs() -> void:
+	if is_instance_valid(player):
+		player.bombs = Progress.bombs
+		player.bombs_enabled = room is DungeonFloor and Progress.has_bombs()
+	controls.sync_bomb()
 
 
 func _spawn(letter: String, pos: Vector2) -> Enemy:
@@ -796,6 +844,10 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			e = CaptainSkeleton.new()
 		"I":
 			e = QueenSlime.new()
+		"g":
+			e = RockWorm.new()
+		"w":
+			e = BigWorm.new()
 		"b", "n":
 			# b: babita de la Reina (más chica); n: baba del nido (sin botín: no es una letra de ENEMY_IDS).
 			e = ENEMY_SCENES["B"].instantiate()
@@ -812,6 +864,8 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 	# El élite muestra su barra recién al entrar a su sala (room_entered).
 	if e is SkeletonBoss and not e is CaptainSkeleton:
 		_boss_setup(e)
+	if e is RockWorm:
+		_worm_setup(e)
 	if e is QueenSlime:
 		_queen_setup(e)
 	if e is CaptainSkeleton:
@@ -864,6 +918,40 @@ func _elite_bar(b: Enemy) -> void:
 	add_child(bar)
 	bar.bind(b)
 	boss_bar = bar
+
+
+## M5.2, gusanos de roca: al salir sacuden y levantan polvo (el grande, con onda y piedras que caen). El grande
+## escupe piedras (RockShot), llama a dos gusanos chicos y al morir se desarma (_worm_finale).
+func _worm_setup(w: RockWorm) -> void:
+	w.emerged.connect(func(at: Vector2, radius: float) -> void:
+		if w is BigWorm:
+			_slam_dust(at, radius)
+			DungeonFx.shockwave(room, at, radius)
+			_sfx("crumble", 0.6)
+		else:
+			camera.shake(2.0, 0.18)
+			_sfx("crumble", 1.1)
+			DungeonFx.dust(room, Rect2(at - Vector2(12, 8), Vector2(24, 12)), 14))
+	if not w is BigWorm:
+		return
+	var big: BigWorm = w
+	big.defeated.connect(_worm_finale.bind(big))
+	big.spat.connect(func(from: Vector2, to: Vector2) -> void:
+		_sfx("pebble", 0.6)
+		var shot := RockShot.new()
+		shot.from = from
+		shot.to = to
+		shot.time = float(big.cfg["piedra_tiempo"])
+		shot.radius = float(big.cfg["piedra_radio"])
+		shot.damage = int(big.cfg["piedra_dano"])
+		shot.landed.connect(func(at: Vector2) -> void:
+			_sfx("pebble", 0.9)
+			DungeonFx.dust(room, Rect2(at - Vector2(8, 5), Vector2(16, 10)), 8))
+		room.add_child(shot))
+	big.summon.connect(func(points: Array) -> void:
+		_sfx("crumble", 1.2)
+		for at: Vector2 in points:
+			_spawn("g", at))
 
 
 ## M5.1, la Baba Reina: la caída del salto grande sacude y levanta polvo; las babitas salen despedidas en arco.
@@ -1185,6 +1273,40 @@ func _queen_finale(q: QueenSlime) -> void:
 		audio.call("play_music", music, 1.2)
 
 
+## M5.2: el Gusano de Roca grande se desarma en piedras y cristales; los gusanos chicos que quedan se hunden con él.
+func _worm_finale(w: BigWorm) -> void:
+	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
+	var at: Vector2 = w.global_position
+	fx.hitstop(float(cfg["pausa"]))
+	camera.shake(float(cfg["sacudida"]), 0.6)
+	_screen_flash(float(cfg["destello"]))
+	w.visible = false
+	var rocks := RockBurst.new()
+	room.add_child(rocks)
+	rocks.global_position = at
+	rocks.burst(int(cfg["huesos"]) + 4)
+	_slam_dust(at, 40.0)
+	_sfx("crumble", 0.5)
+	_sfx("crystal", 0.8)
+	VictoryBanner.show_on(hud, tr("WORM_DEFEATED"))
+	for e: Node in get_tree().get_nodes_in_group(&"enemies"):
+		if e is RockWorm and e != w and not (e as Enemy).is_dead():
+			(e as Enemy).burrowed = false
+			(e as Enemy).apply_hit(999, at, 0.0)
+	var audio: Node = get_node_or_null("/root/Audio")
+	var music: String = str(audio.call("current_music_id")) if audio else ""
+	if audio:
+		audio.call("stop_music", 0.15)
+	_sfx("victory")
+	fx.set_base_time_scale(float(cfg["camara_lenta"]))
+	await get_tree().create_timer(float(cfg["lenta_dura"]), true, false, true).timeout
+	if not _ended:
+		fx.set_base_time_scale(1.0)
+	await get_tree().create_timer(float(cfg["musica_vuelve"]), true, false, true).timeout
+	if audio and music != "" and str(audio.call("current_music_id")) == "":
+		audio.call("play_music", music, 1.2)
+
+
 ## Destello blanco de toda la pantalla que se apaga solo (no con "Reducir efectos").
 func _screen_flash(alpha: float) -> void:
 	var settings: Node = get_node_or_null("/root/Settings")
@@ -1208,7 +1330,7 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 		return
 	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
 	total = roundi(total * (1.0 + Blessings.total("oro")))
-	var boss: bool = letter in ["W", "J", "I"]
+	var boss: bool = letter in ["W", "J", "I", "w"]
 	var econ: Dictionary = Progress.econ()
 	for v: int in Coin.split(total, int(econ["monedas_max_jefe"] if boss else econ["monedas_max_por_enemigo"])):
 		var c := Coin.new()
@@ -1376,7 +1498,7 @@ func _incursion_floor() -> String:
 func _plan_spawn(letter: String, pos: Vector2) -> void:
 	var key: String = Incursion.enemy_key(pos)
 	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
-	if df and letter in ["W", "I"] and df.elite_beaten(pos):
+	if df and letter in ["W", "I", "w"] and df.elite_beaten(pos):
 		return
 	if Progress.floor_number > 0 and Incursion.active():
 		if Incursion.is_dead(_incursion_floor(), key) and (df == null or df.cleared_at(pos)):
@@ -1399,6 +1521,10 @@ func _on_loot(loot: Dictionary) -> void:
 		Progress.scrolls += 1
 		Incursion.add_to_bag("pergamino")
 		got.append(tr("ITEM_SCROLL"))
+	var nb: int = Progress.add_bombs(int(loot.get("bombas", 0)))
+	if nb > 0:
+		_sync_bombs()
+		got.append(tr("ITEM_BOMBS") % nb)
 	var mat: String = str(loot.get("material", ""))
 	if mat != "":
 		Progress.add_run_mat(mat)
@@ -1469,7 +1595,7 @@ func scroll_block_reason() -> String:
 ## Pelea con un jefe o un élite en la sala actual.
 func _boss_fight() -> bool:
 	for e: Node in get_tree().get_nodes_in_group(&"enemies"):
-		if (e is SkeletonBoss or e is QueenSlime) and is_instance_valid(e) and not (e as Enemy).get_health().is_dead():
+		if (e is SkeletonBoss or e is QueenSlime or e is BigWorm) and is_instance_valid(e) and not (e as Enemy).get_health().is_dead():
 			if not room is DungeonFloor or (room as DungeonFloor).enemies_in((room as DungeonFloor).current).has(e):
 				return true
 	return false

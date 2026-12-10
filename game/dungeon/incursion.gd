@@ -134,12 +134,18 @@ static func chest_loot(p: String, cid: String, base_gold: int, floor_n: int) -> 
 	var gold: int = base_gold + r.randi_range(int(range_[0]), int(range_[1])) - int(range_[0])
 	gold = roundi(gold * (1.0 + float(Progress.econ()["oro_extra_por_piso"]) * maxi(0, floor_n - 1)))
 	var mats: Array = (Progress.prog()["materiales"] as Dictionary).keys()
-	return {
+	var out: Dictionary = {
 		"oro": gold,
 		"pocion": r.randf() < float(cfg["pocion"]),
 		"pergamino": r.randf() < float(cfg["pergamino"]),
 		"material": mats[r.randi() % mats.size()] if r.randf() < float(cfg["material"]) else "",
 	}
+	# M5.2: con la bolsa, a veces bombas (el sorteo va al final: no cambia lo de antes).
+	var nb: Array = Progress.econ()["bombas"]["cofre"]
+	var roll: float = r.randf()
+	var n: int = r.randi_range(int(nb[0]), int(nb[1]))
+	out["bombas"] = n if Progress.has_bombs() and roll < float(cfg.get("bombas", 0.0)) else 0
+	return out
 
 
 # --- Bolsa ---

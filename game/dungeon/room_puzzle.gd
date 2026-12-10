@@ -7,6 +7,7 @@ extends Node
 ## A antorcha, Y rayo de luz, G cristal, V ojo de piedra, U pozo, L palanca, 2 y 3 lugares de las oleadas.
 ## M5.1 (piso 2): q placa de baba (solo la aprieta una baba, que queda pegada) y o nido de babas (mientras la sala no
 ## está resuelta y no queda ninguna baba viva, sale otra: el puzzle nunca se traba).
+## M5.2 (piso 3): r roca (tapa el paso; solo la rompe una explosión: Rock).
 ## Configuración de la sala ("cfg" en el piso):
 ## - "palancas": [{gema, modo: fija | tiempo | alterna, segundos, alterna: [color, color]}] (o "palanca": color, fija);
 ## - "rejas": colores de las tiras de R, en orden de lectura;
@@ -28,7 +29,7 @@ signal unlock_requested(gate: InnerGate, index: int)
 ## El nido larga una baba nueva en esa posición (sin botín).
 signal nest_spawn(pos: Vector2)
 
-const LETTERS: String = "QKHNZRFAYGVU23L$^W&qoI"
+const LETTERS: String = "QKHNZRFAYGVU23L$^W&qoIr"
 const TILE: int = 32
 const DIRS: Dictionary = {"N": Vector2i(0, -1), "S": Vector2i(0, 1), "W": Vector2i(-1, 0), "E": Vector2i(1, 0)}
 
@@ -49,6 +50,9 @@ var light: LightPuzzle
 var pits: LightPuzzle.PitField
 var wave_points: Dictionary = {} # "2" | "3" -> Array[Vector2]
 var nests: Array[SlimeNest] = []
+var rocks: Array[Rock] = []
+## Ya avisó que la espada no parte la roca (una vez por entrada a la sala).
+var _told_rock: bool = false
 var _nest_wait: float = 0.0
 ## Ya avisó que la placa de baba no la aprieta el jugador (una vez por entrada a la sala).
 var _told_slime_plate: bool = false
@@ -113,6 +117,19 @@ func build() -> void:
 		n.position = Vector2(t * TILE) + Vector2(16, 22)
 		host.add_child(n)
 		nests.append(n)
+	for t: Vector2i in FloorPlan.letters(room, "r"):
+		var rk := Rock.new()
+		rk.tile = t
+		rk.key = "roca:%s:%d,%d" % [id(), t.x, t.y]
+		rk.broken = DungeonState.is_open(floor_id, rk.key)
+		rk.position = Vector2(t * TILE) + Vector2(16, 16)
+		rk.struck.connect(func(_r: Rock) -> void:
+			sound.emit("hit", 0.55)
+			if not _told_rock:
+				_told_rock = true
+				message.emit(tr("DUNGEON_ROCK")))
+		host.add_child(rk)
+		rocks.append(rk)
 	for pair: Array in [["K", "liviano"], ["H", "pesado"], ["N", "barril"], ["Z", "explosivo"]]:
 		for t: Vector2i in FloorPlan.letters(room, pair[0]):
 			var b: PushBlock = ExplosiveBarrel.new() if pair[1] == "explosivo" else PushBlock.new()
@@ -494,6 +511,7 @@ func _check() -> void:
 ## Al entrar: si no está resuelta, todo vuelve a su lugar; los barriles que explotaron vuelven siempre.
 func on_enter() -> void:
 	_told_slime_plate = false
+	_told_rock = false
 	var solved_now: bool = is_solved()
 	for b: PushBlock in blocks:
 		if not solved_now or b.gone:

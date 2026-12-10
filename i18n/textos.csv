@@ -586,3 +586,15 @@ QUEEN_NAME,The Slime Queen,La Baba Reina
 QUEEN_DEFEATED,Slime Queen defeated!,¡Baba Reina derrotada!
 DUNGEON_FLOOR2,The Mushroom Grotto,La Gruta de los Hongos
 DUNGEON_SLIME_PLATE,Only a slime can hold this plate down.,Esta placa solo la aprieta una baba.
+GOT_BOMBS,Bombs!,¡Bombas!
+BOMBS_TITLE,Bomb bag,Bolsa de bombas
+BOMBS_HELP,"Press the bomb button (Q) to set one at your feet. It blows up cracked walls and rocks, lights torches and stuns shields. Careful: it hurts you too.","Tocá el botón de bomba (Q) para dejar una a tus pies. Rompe paredes agrietadas y rocas, prende antorchas y tira escudos. Cuidado: a vos también te lastima."
+GOT_BIG_BAG,Big bomb bag! Now %d fit,¡Bolsa de bombas grande! Ahora entran %d
+ITEM_BOMBS,%d bombs,%d bombas
+BOMBS_SHORT,Break cracked walls and rocks.,Rompen paredes agrietadas y rocas.
+SHOP_ASK_BOMBS,Buy %d bombs for %d gold?,¿Comprar %d bombas por %d de oro?
+DUNGEON_ROCK,The sword bounces off. Something stronger is needed.,La espada rebota. Hace falta algo más fuerte.
+WORM_NAME,The Great Rock Worm,El Gusano de Roca
+WORM_DEFEATED,The Rock Worm crumbles!,¡El Gusano de Roca se desarma!
+IT_CRYSTAL_PLATE,Crystal plate,Coraza de cristal
+DUNGEON_FLOOR3,The Mines,Las Minas

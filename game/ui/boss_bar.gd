@@ -47,6 +47,8 @@ func bind(b: Enemy) -> void:
 		_name.text = tr("CAPTAIN_NAME")
 	if b is QueenSlime and _name:
 		_name.text = tr("QUEEN_NAME")
+	if b is BigWorm and _name:
+		_name.text = tr("WORM_NAME")
 	boss.defeated.connect(func() -> void: _gone = true)
 
 

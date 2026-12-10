@@ -159,6 +159,26 @@ func _buy_view() -> void:
 	var sprice: int = Progress.scroll_price()
 	var swhy: String = tr("SHOP_FULL") if Progress.scrolls >= smax else (tr("SHOP_NO_GOLD") % (sprice - Progress.banked) if Progress.banked < sprice else "")
 	_buy_card(SCROLL, tr("ITEM_SCROLL"), tr("SCROLL_SHORT"), tr("SHOP_OWNED") % [Progress.scrolls, smax], sprice, Progress.can_buy_scroll(), "BuyScrollButton", tr("SHOP_ASK_SCROLL") % sprice, _on_buy_scroll, swhy)
+	# M5.2: las bombas, recién cuando tenés la bolsa (el cofre grande del piso 3).
+	if not Progress.has_bombs():
+		return
+	var bprice: int = Progress.bomb_price()
+	var pack: int = int(Progress.econ()["bombas"]["paquete"])
+	var bwhy: String = tr("SHOP_FULL") if Progress.bombs >= Progress.bomb_bag else (tr("SHOP_NO_GOLD") % (bprice - Progress.banked) if Progress.banked < bprice else "")
+	_buy_card(_bomb_icon(), tr("ITEM_BOMBS") % pack, tr("BOMBS_SHORT"), tr("SHOP_OWNED") % [Progress.bombs, Progress.bomb_bag], bprice, Progress.can_buy_bombs(), "BuyBombsButton", tr("SHOP_ASK_BOMBS") % [pack, bprice], _on_buy_bombs, bwhy)
+
+
+static func _bomb_icon() -> Texture2D:
+	var t := AtlasTexture.new()
+	t.atlas = Bomb.TEX
+	t.region = Rect2(0, 0, 16, 16)
+	return t
+
+
+func _on_buy_bombs() -> void:
+	if Progress.buy_bombs():
+		bought.emit()
+	_refresh()
 
 
 ## Una tarjeta de compra: ícono grande, nombre, para qué sirve, cuántas llevás, precio y "Comprar" (con confirmación).

@@ -19,6 +19,8 @@ var cfg: Dictionary
 var knock: Vector2 = Vector2.ZERO
 ## Cuánto espera antes de desvanecerse al morir (la baba deja el charco un rato).
 var fade_delay: float = 0.1
+## Bajo tierra (el gusano de roca, M5.2): no se le puede pegar ni apuntar.
+var burrowed: bool = false
 var _health := Health.new()
 var _dead: bool = false
 var _feel: Dictionary
@@ -43,7 +45,7 @@ func is_dead() -> bool:
 
 
 func apply_hit(damage: int, from: Vector2, knockback: float) -> void:
-	if _dead or not _health.apply_damage(damage, from):
+	if _dead or burrowed or not _health.apply_damage(damage, from):
 		return
 	var away: Vector2 = global_position - from
 	knock = (away.normalized() if away.length() > 0.5 else Vector2.DOWN) * knockback * (1.0 - float(cfg["knockback_resist"]))

@@ -2,41 +2,232 @@
 	"_comentario": "Animaciones de las hojas sueltas (no del generador). filas: una por dirección (arriba, izquierda, abajo, derecha) o una sola. suelo: fila de píxeles del cuadro que toca el piso (o el centro del cuerpo si vuela).",
 	"murcielago": {
 		"png": "res://assets/lpc/hojas/murcielago.png",
-		"cuadro": [32, 32],
+		"cuadro": [
+			32,
+			32
+		],
 		"suelo": 20,
 		"anims": {
-			"vuelo": { "filas": [0, 1, 2, 3], "cuadros": 4, "fps": 9, "loop": true },
-			"ataque": { "filas": [4, 5, 6, 7], "cuadros": 3, "fps": 12, "loop": false },
-			"muerte": { "filas": [8], "cuadros": 4, "fps": 9, "loop": false },
-			"colgado": { "filas": [9], "cuadros": 1, "fps": 1, "loop": true }
+			"vuelo": {
+				"filas": [
+					0,
+					1,
+					2,
+					3
+				],
+				"cuadros": 4,
+				"fps": 9,
+				"loop": true
+			},
+			"ataque": {
+				"filas": [
+					4,
+					5,
+					6,
+					7
+				],
+				"cuadros": 3,
+				"fps": 12,
+				"loop": false
+			},
+			"muerte": {
+				"filas": [
+					8
+				],
+				"cuadros": 4,
+				"fps": 9,
+				"loop": false
+			},
+			"colgado": {
+				"filas": [
+					9
+				],
+				"cuadros": 1,
+				"fps": 1,
+				"loop": true
+			}
 		}
 	},
 	"baba": {
 		"png": "res://assets/propio/baba.png",
-		"cuadro": [32, 32],
+		"cuadro": [
+			32,
+			32
+		],
 		"suelo": 28,
 		"anims": {
-			"quieta": { "filas": [0, 1, 2, 3], "cuadros": 4, "fps": 5, "loop": true },
-			"salto": { "filas": [4, 5, 6, 7], "cuadros": 7, "fps": 12, "loop": false },
-			"muerte": { "filas": [8], "cuadros": 6, "fps": 10, "loop": false }
+			"quieta": {
+				"filas": [
+					0,
+					1,
+					2,
+					3
+				],
+				"cuadros": 4,
+				"fps": 5,
+				"loop": true
+			},
+			"salto": {
+				"filas": [
+					4,
+					5,
+					6,
+					7
+				],
+				"cuadros": 7,
+				"fps": 12,
+				"loop": false
+			},
+			"muerte": {
+				"filas": [
+					8
+				],
+				"cuadros": 6,
+				"fps": 10,
+				"loop": false
+			}
 		}
 	},
 	"baba_reina": {
 		"png": "res://assets/propio/baba_reina.png",
-		"cuadro": [64, 64],
+		"cuadro": [
+			64,
+			64
+		],
 		"suelo": 56,
 		"anims": {
-			"quieta": { "filas": [0, 1, 2, 3], "cuadros": 4, "fps": 4, "loop": true },
-			"salto": { "filas": [4, 5, 6, 7], "cuadros": 7, "fps": 10, "loop": false },
-			"muerte": { "filas": [8], "cuadros": 6, "fps": 8, "loop": false }
+			"quieta": {
+				"filas": [
+					0,
+					1,
+					2,
+					3
+				],
+				"cuadros": 4,
+				"fps": 4,
+				"loop": true
+			},
+			"salto": {
+				"filas": [
+					4,
+					5,
+					6,
+					7
+				],
+				"cuadros": 7,
+				"fps": 10,
+				"loop": false
+			},
+			"muerte": {
+				"filas": [
+					8
+				],
+				"cuadros": 6,
+				"fps": 8,
+				"loop": false
+			}
 		}
 	},
 	"muneco": {
 		"png": "res://assets/propio/muneco.png",
-		"cuadro": [32, 48],
+		"cuadro": [
+			32,
+			48
+		],
 		"suelo": 45,
 		"anims": {
-			"quieto": { "filas": [0], "cuadros": 1, "fps": 1, "loop": true }
+			"quieto": {
+				"filas": [
+					0
+				],
+				"cuadros": 1,
+				"fps": 1,
+				"loop": true
+			}
+		}
+	},
+	"gusano": {
+		"png": "res://assets/propio/gusano.png",
+		"cuadro": [
+			32,
+			48
+		],
+		"suelo": 44,
+		"anims": {
+			"salir": {
+				"filas": [
+					0
+				],
+				"cuadros": 5,
+				"fps": 12,
+				"loop": false
+			},
+			"quieto": {
+				"filas": [
+					1
+				],
+				"cuadros": 4,
+				"fps": 6,
+				"loop": true
+			},
+			"morder": {
+				"filas": [
+					2
+				],
+				"cuadros": 4,
+				"fps": 12,
+				"loop": false
+			},
+			"muerte": {
+				"filas": [
+					3
+				],
+				"cuadros": 5,
+				"fps": 10,
+				"loop": false
+			}
+		}
+	},
+	"gusano_grande": {
+		"png": "res://assets/propio/gusano_grande.png",
+		"cuadro": [
+			64,
+			96
+		],
+		"suelo": 88,
+		"anims": {
+			"salir": {
+				"filas": [
+					0
+				],
+				"cuadros": 5,
+				"fps": 10,
+				"loop": false
+			},
+			"quieto": {
+				"filas": [
+					1
+				],
+				"cuadros": 4,
+				"fps": 5,
+				"loop": true
+			},
+			"morder": {
+				"filas": [
+					2
+				],
+				"cuadros": 4,
+				"fps": 10,
+				"loop": false
+			},
+			"muerte": {
+				"filas": [
+					3
+				],
+				"cuadros": 5,
+				"fps": 8,
+				"loop": false
+			}
 		}
 	}
 }
