@@ -52,7 +52,8 @@
 		"sombra": [
 			18,
 			8
-		]
+		],
+		"color": "#bfb09c"
 	},
 	"antorcha": {
 		"recorte": "candelabro",
@@ -190,8 +191,8 @@
 			]
 		},
 		{
-			"recorte": "huesos",
-			"pieza": "huesos",
+			"recorte": "osario",
+			"pieza": "huesera",
 			"donde": "libre",
 			"cantidad": [
 				0,
@@ -201,8 +202,8 @@
 	],
 	"lejos_de_spawn": 3,
 	"luz": {
-		"ambiente": "#eedcc4",
-		"brillo": 1.2
+		"ambiente": "#f6d6ac",
+		"brillo": 1.16
 	},
 	"polvo": {
 		"cantidad": 36,
@@ -245,6 +246,7 @@
 			11
 		]
 	],
+	"_comentario_pulido": "Pulido M5.3 (ronda 1): columnas teñidas (el mármol blanco encandilaba), ambiente más cálido (el piso se veía violáceo), sin el montón de huesos LPC (parecía paja: va la huesera propia).",
 	"atlas_extra": {
 		"osario": {
 			"png": "res://assets/propio/osario.png",

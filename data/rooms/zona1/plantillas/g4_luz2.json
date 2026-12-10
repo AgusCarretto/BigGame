@@ -23,7 +23,8 @@
 			"semilla": 881,
 			"sin": [
 				"barril",
-				"caja_a"
+				"caja_a",
+				"nicho"
 			],
 			"con": [
 				{
@@ -57,7 +58,8 @@
 			"semilla": 882,
 			"sin": [
 				"barril",
-				"caja_a"
+				"caja_a",
+				"nicho"
 			],
 			"con": [
 				{

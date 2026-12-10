@@ -499,6 +499,9 @@ func _build_pillars() -> void:
 				var body := _add_solid(cfg["recorte"], piece, _cell_center(c) + Vector2(0, _tile / 2.0 - 2), cfg["choca"], cfg["sombra"], "Pillar")
 				if pieces.size() > 1 and _rng.randf() < 0.5:
 					(body.get_child(0) as Sprite2D).flip_h = true
+				# M5.3: "color" tiñe la columna (el mármol blanco de las galerías encandilaba en el osario).
+				if cfg.has("color"):
+					(body.get_child(0) as Sprite2D).modulate = Color(str(cfg["color"]))
 
 
 ## Algo que choca y se ordena por Y con los personajes: el origen es la base (los pies).

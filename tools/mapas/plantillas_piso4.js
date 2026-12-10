@@ -91,9 +91,9 @@ const T = {
   // Abre la reja azul del norte.
   g4_luz1: {
     tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'W'], [0, 0, 'N']],
-    marcas: [['Y', 7, 3], ['G', 7, 8], ['V', 15, 8]],
+    marcas: [['Y', 8, 3], ['G', 8, 8], ['V', 15, 8]],
     luz: ['S', ['\\']],
-    variantes: vars(831, ['barril', 'caja_a'], { con: [VELAS], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(831, ['barril', 'caja_a', 'nicho'], { con: [VELAS], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
   },
   // 5. La Galería de los Arqueros: dos arqueros detrás de una reja, arriba; dos esqueletos abajo. La palanca del sur
   // abre la reja. Al limpiarla aparece la llave B. Al este, la cripta de la bolsa.
@@ -116,7 +116,7 @@ const T = {
   g4_nichos: {
     tam: [1, 1], etiquetas: ['combate'], puertas: [[0, 0, 'S'], [0, 0, 'N']],
     marcas: [['E', 6, 7], ['E', 13, 7], ['P', 5, 9], ['P', 14, 9], ['2', 2, 3], ['2', 7, 3], ['2', 12, 3], ['2', 17, 3]],
-    variantes: vars(861, ['barril', 'caja_a', 'cajita'], { con: [VELAS, R('osario', 'urna', 'junto_pared', [1, 1], { choca: [16, 10] })], desgaste: { manchas: [3, 5], rotas: [1, 1] } }),
+    variantes: vars(861, ['barril', 'caja_a', 'cajita', 'nicho'], { con: [VELAS, R('osario', 'urna', 'junto_pared', [1, 1], { choca: [16, 10] })], desgaste: { manchas: [3, 5], rotas: [1, 1] } }),
   },
   // 8. El Pasillo de las Tumbas: largo (2 x 1), con columnas a los dos lados; emboscadas de murciélagos, esqueletos y un
   // arquero al fondo. Al este, el cerrojo B (los vitrales de arriba); al oeste, un muro falso (el pozo de los deseos).
@@ -130,16 +130,16 @@ const T = {
   // se cruza por arriba (o por el puente de luz). Abre la reja verde del norte.
   g4_luz2: {
     tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'W'], [0, 0, 'N']],
-    marcas: [['Y', 6, 3], ['G', 6, 9], ['G', 15, 9], ['V', 15, 4], ...[7, 8, 9, 10].flatMap(y => [['U', 10, y], ['U', 11, y]])],
+    marcas: [['Y', 7, 3], ['G', 7, 9], ['G', 14, 9], ['V', 14, 4], ...[7, 8, 9, 10].flatMap(y => [['U', 10, y], ['U', 11, y]])],
     luz: ['S', ['\\', '/']],
-    variantes: vars(881, ['barril', 'caja_a'], { con: [VELAS], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(881, ['barril', 'caja_a', 'nicho'], { con: [VELAS], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
   },
   // 10. La Capilla de la Encapuchada: una figura con capucha, de espaldas, al fondo. Al acercarte levanta la mano: se
   // cierran las rejas y salen esqueletos de los nichos. Se desvanece.
   g4_encapuchada: {
     tam: [1, 1], etiquetas: ['combate', 'historia'], puertas: [[0, 0, 'S'], [0, 0, 'N']],
     marcas: [['h', 12, 4], ['P', 5, 8], ['P', 14, 8], ['2', 2, 3], ['2', 7, 3], ['2', 17, 3]],
-    variantes: vars(891, ['barril', 'caja_a', 'cajita'], { con: [VELAS, VELAS], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(891, ['barril', 'caja_a', 'cajita', 'nicho'], { con: [VELAS, VELAS], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
   },
   // 11. El Relicario: cuatro antorchas en el orden que marca el mural; se apagan solas. Prendidas en orden, aparece la
   // llave grande. Al oeste, la puerta grande de los Capitanes.
@@ -154,7 +154,7 @@ const T = {
     tam: [2, 2], etiquetas: ['elite', 'combate'], puertas: [[1, 0, 'E'], [0, 0, 'W']],
     marcas: [['t', 13, 12], ['t', 26, 12], ['P', 9, 7], ['P', 30, 7], ['P', 9, 18], ['P', 30, 18], ['P', 20, 12], ['C', 20, 5]],
     variantes: vars(911, null, {
-      con: [VELAS, VELAS, R('osario', 'huesera', 'junto_pared', [2, 3]), R('osario', 'lapida', 'junto_pared', [1, 2], { choca: [18, 8] })],
+      con: [VELAS, VELAS, R('osario', 'velas', 'libre', [3, 4], { brillo: CANDLE }), R('osario', 'huesera', 'junto_pared', [2, 3]), R('osario', 'lapida', 'junto_pared', [1, 2], { choca: [18, 8] })],
       desgaste: { manchas: [5, 7], rotas: [1, 2] },
     }),
   },

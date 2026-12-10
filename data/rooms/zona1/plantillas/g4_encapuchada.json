@@ -25,7 +25,8 @@
 			"sin": [
 				"barril",
 				"caja_a",
-				"cajita"
+				"cajita",
+				"nicho"
 			],
 			"con": [
 				{
@@ -75,7 +76,8 @@
 			"sin": [
 				"barril",
 				"caja_a",
-				"cajita"
+				"cajita",
+				"nicho"
 			],
 			"con": [
 				{

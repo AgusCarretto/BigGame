@@ -55,6 +55,20 @@
 				},
 				{
 					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					}
+				},
+				{
+					"recorte": "osario",
 					"pieza": "huesera",
 					"donde": "junto_pared",
 					"cantidad": [
@@ -119,6 +133,20 @@
 						"escala": 0.4
 					},
 					"lejos_de_botones": true
+				},
+				{
+					"recorte": "osario",
+					"pieza": "velas",
+					"donde": "libre",
+					"cantidad": [
+						3,
+						4
+					],
+					"brillo": {
+						"color": "#ffc070",
+						"energia": 0.32,
+						"escala": 0.4
+					}
 				},
 				{
 					"recorte": "osario",
