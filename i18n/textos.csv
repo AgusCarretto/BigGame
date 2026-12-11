@@ -637,11 +637,11 @@ KING_DEFEATED,The Skeleton King falls!,¡Cae el Rey Esqueleto!
 ZONE1_DONE,Zone 1 complete,Zona 1 completada
 IT_KING_SWORD,King's Sword,Espada del Rey
 MAT_KING_CROWN,Broken crown,Corona rota
-NOW_KING_PARTY,"Go to the Lantern inn: the village is celebrating.","Andá a la posada El Farol: la aldea festeja."
-NOW_KING_PARTY_SHORT,Go to the party (inn),Ir a la fiesta (posada)
+NOW_KING_PARTY,Go back to the village: they are waiting for you.,Volvé a la aldea: te esperan.
+NOW_KING_PARTY_SHORT,Go back to the village,Volver a la aldea
 NOW_KING_ELIAS,Tell Don Elías about the King.,Contale a Don Elías lo del Rey.
 NOW_KING_ELIAS_SHORT,Talk to Don Elías,Hablar con Don Elías
-NOW_MOONFLOWER,Bring Don Elías the moonflower.,Llevale a Don Elías la flor de luna.
+NOW_MOONFLOWER,"The moonflower: find it at night among the lake reeds and take it to Marta's grave.","La flor de luna: buscala de noche entre los juncos del lago y llevala a la tumba de Marta."
 NOW_MOONFLOWER_SHORT,Find the moonflower,Buscar la flor de luna
 NOW_ZONE1_DONE,"Zone 1 is complete. The Hollow is yours: fish, help out, explore.","La zona 1 está completa. La Hondonada es tuya: pescá, ayudá, explorá."
 NOW_ZONE1_DONE_SHORT,Explore the Hollow,Explorar la Hondonada
@@ -653,4 +653,4 @@ STORY_KING_PARTY_5,"Later, outside, Simón speaks softly.","Más tarde, afuera, 
 STORY_KING_PARTY_6,I was so scared you wouldn't come back. Don't tell anyone.,Tenía tanto miedo de que no volvieras. No le digas a nadie.
 STORY_KING_ELIAS_1,"They told me about the party. Bruno still has no voice left, poor thing.","Me contaron de la fiesta. Bruno todavía no tiene voz, pobre."
 STORY_KING_ELIAS_2,"The Book says those who keep watch below will fall by your hand. One has fallen.","El Libro dice que los que velan abajo van a caer ante tu mano. Uno ya cayó."
-STORY_KING_ELIAS_3,"Rest a few days. The cave is not going anywhere. And come see me: I have a favor to ask.","Descansá unos días. La cueva no se va a ningún lado. Y vení a verme, que te quiero pedir un favor."
+STORY_KING_ELIAS_3,"Rest a few days: the cave is not going anywhere. But first, I have a favor to ask.","Descansá unos días: la cueva no se va a ningún lado. Pero antes, te quiero pedir un favor."

@@ -82,6 +82,10 @@ static func now_text(short: bool = false) -> String:
 	var key: String = str(entry().get("ahora", ""))
 	if key != "":
 		return tr_key(key + tail)
+	# M5.4b: después del Rey, el cierre de la zona 1 (volver, Elías, la flor de luna y la Hondonada).
+	var rey: int = int(Progress.story.get("rey", 0))
+	if rey > 0:
+		return tr_key(king_now(rey) + tail)
 	var boss: int = int(data().get("piso_jefe", 5))
 	# Mientras el piso más hondo es uno de los nuevos, una pista propia del piso (ahora_piso).
 	var by_floor: Dictionary = data().get("ahora_piso", {})
@@ -96,13 +100,34 @@ static func now_text(short: bool = false) -> String:
 	return tr_key("NOW_DEEPER" + tail) % maxi(1, next_floor)
 
 
+## M5.4b: el "Ahora:" después de vencer al Rey (Progress.story["rey"]): 1 volver a la aldea (la fiesta), 2 contarle
+## a Elías, 3 la flor de luna (su misión) y, hecha, la Hondonada.
+static func king_now(rey: int) -> String:
+	match rey:
+		1:
+			return "NOW_KING_PARTY"
+		2:
+			return "NOW_KING_ELIAS"
+	return "NOW_ZONE1_DONE" if Quests.is_done("flor") else "NOW_MOONFLOWER"
+
+
 ## Adónde apunta la brújula: "plaza", "boca", "murcielago", "npc:<id>" o "".
 static func target() -> String:
+	if stage() == FREE:
+		match int(Progress.story.get("rey", 0)):
+			0:
+				pass
+			2:
+				return "npc:anciano"
+			_:
+				return ""
 	return str(entry().get("objetivo", ""))
 
 
 ## Quién tiene el "!" de historia ahora ("" = nadie).
 static func marked_npc() -> String:
+	if stage() == FREE and int(Progress.story.get("rey", 0)) == 2:
+		return "anciano"
 	return str(entry().get("marca", ""))
 
 

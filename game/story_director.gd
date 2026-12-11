@@ -62,6 +62,11 @@ func on_place_built() -> void:
 	# Al salir de la mazmorra la primera vez, Simón está esperando.
 	if Story.stage() in ["piso1", "fondo"] and Progress.deepest > 0:
 		_advance("volviste")
+	# M5.4b: la primera vuelta después del Rey: esa noche, la fiesta (historia.md §11.11).
+	if Story.stage() == Story.FREE and int(Progress.story.get("rey", 0)) == 1:
+		_party()
+		_refresh_hud()
+		return
 	var p: Vector2 = main.player.global_position
 	match Story.stage():
 		"despertar", "plaza":
@@ -118,6 +123,9 @@ func on_captain_defeated() -> void:
 
 ## Hablar con un NPC: si la historia tiene algo con él, lo cuenta acá y devuelve true.
 func talk(id: String) -> bool:
+	if id == "anciano" and Story.stage() == Story.FREE and int(Progress.story.get("rey", 0)) == 2:
+		_king_elias()
+		return true
 	match [id, Story.stage()]:
 		["anciano", "leyenda"]:
 			_legend()
@@ -419,6 +427,36 @@ func _doors() -> void:
 		_advance(Story.FREE)
 		main.sfx("levelup")
 		main.toast.show_text(tr("STORY_UNLOCKED"), Color(1.0, 0.85, 0.35))
+		main.save())
+
+
+## M5.4b, la vuelta después del Rey (historia.md §11.11): se hace de noche y, en la posada El Farol, la fiesta: Bruno
+## canta, Leo hace del Rey con una olla, Clara festeja el silencio de la cueva, Simón brinda y, más tarde, afuera, dice
+## lo que no le dice a nadie. Después, el "Ahora:" apunta a Elías.
+func _party() -> void:
+	_busy = true
+	await get_tree().create_timer(1.0, true, false, true).timeout
+	if not is_instance_valid(main) or not (main.room is Village) or int(Progress.story.get("rey", 0)) != 1:
+		_busy = false
+		return
+	# "Esa noche": si todavía es de día, el reloj salta a la noche.
+	if Progress.hour >= float(Clock.cfg()["amanecer"]) and Progress.hour < 21.0:
+		Clock.set_hour(21.0)
+	main.sfx("levelup", 0.7)
+	_scene([["", "STORY_KING_PARTY_1"], ["", "STORY_KING_PARTY_2"], ["aldeana", "STORY_KING_PARTY_3"], ["simon", "STORY_KING_PARTY_4"], ["", "STORY_KING_PARTY_5"], ["simon", "STORY_KING_PARTY_6"]], func() -> void:
+		Progress.story["rey"] = 2
+		_on_stage_changed()
+		main.save())
+
+
+## M5.4b (PROPUESTA, docs/decisiones-m5.md): Elías, al otro día. Lo que cree de buena fe (los que velan abajo caen ante
+## tu mano) y el favor que abre "La flor de luna" (la misión ya existía; ahí está su frase de Marta, §7 #3).
+func _king_elias() -> void:
+	_scene([["anciano", "STORY_KING_ELIAS_1"], ["anciano", "STORY_KING_ELIAS_2"], ["anciano", "STORY_KING_ELIAS_3"], ["anciano", "Q_MOON_INTRO_1"], ["anciano", "Q_MOON_INTRO_2"]], func() -> void:
+		Progress.story["rey"] = 3
+		if Quests.start("flor"):
+			main.toast.show_text(tr("Q_STARTED") % tr(str(Quests.def("flor")["titulo"])))
+		_on_stage_changed()
 		main.save())
 
 
