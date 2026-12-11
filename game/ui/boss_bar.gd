@@ -47,7 +47,7 @@ func _ready() -> void:
 func bind(b: Enemy) -> void:
 	boss = b
 	if b is CaptainSkeleton and _name:
-		_name.text = tr("KNIGHT_NAME") if b is OathKnight else tr("CAPTAIN_NAME")
+		_name.text = tr("KING_NAME") if b is SkeletonKing else (tr("KNIGHT_NAME") if b is OathKnight else tr("CAPTAIN_NAME"))
 	if b is QueenSlime and _name:
 		_name.text = tr("QUEEN_NAME")
 	if b is BigWorm and _name:

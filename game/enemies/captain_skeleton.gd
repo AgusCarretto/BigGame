@@ -42,6 +42,10 @@ var summon_letters: Array = ["E", "E"]
 ## Color del aura y de su luz (el Caballero del Juramento es dorado).
 var aura_color: Color = Color(1.0, 0.2, 0.15)
 var light_color: Color = Color(1.0, 0.3, 0.25)
+## Tamaño del escudo (el dibujo se escala así) y cuánto más arriba van las estrellas y la flecha dorada (M5.4b: el Rey
+## es más grande).
+var shield_scale: float = 1.4
+var mark_lift: float = 0.0
 var _aura: Node2D
 var _shield: Sprite2D
 var _cracks: Node2D
@@ -250,7 +254,8 @@ func _place_shield() -> void:
 		_shield.visible = false
 		return
 	_shield.visible = true
-	var s: float = 1.4
+	var s: float = shield_scale
+	var k: float = shield_scale / 1.4
 	var f: int = CharacterVisual.dir_to_facing(_aim)
 	var pos := Vector2.ZERO
 	var rot: float = 0.0
@@ -268,15 +273,16 @@ func _place_shield() -> void:
 		_:
 			pos = Vector2(12, -13)
 			sx = s * 0.6
+	pos *= k
 	if stunned > 0.0:
 		# Se le cayó: tirado en el piso, al costado.
-		pos = Vector2(16 if f != CharacterVisual.RIGHT else -16, 2)
+		pos = Vector2(16 if f != CharacterVisual.RIGHT else -16, 2) * k
 		rot = 1.35
 		sx = s
 		behind = true
 	elif guard_open > 0.0:
 		# Bajo y hacia un costado, abierto.
-		pos += Vector2(signf(pos.x) * 4.0, 10.0)
+		pos += Vector2(signf(pos.x) * 4.0, 10.0) * k
 		rot = 0.55 * signf(pos.x)
 	pos += -_aim * 2.0 * _jolt
 	_shield.position = pos
@@ -317,12 +323,12 @@ func _draw_aura() -> void:
 		for i: int in 3:
 			var ang: float = _t * 5.0 + i * TAU / 3.0
 			# Arriba de la calavera (el Capitán es 1,4 veces más grande).
-			var p := Vector2(cos(ang) * 13.0, -88.0 + sin(ang) * 4.0).floor()
+			var p := Vector2(cos(ang) * 13.0, -88.0 - mark_lift + sin(ang) * 4.0).floor()
 			_aura.draw_rect(Rect2(p - Vector2(1, 0), Vector2(3, 1)), Color(1, 0.95, 0.5))
 			_aura.draw_rect(Rect2(p - Vector2(0, 1), Vector2(1, 3)), Color(1, 0.95, 0.5))
 	if is_open():
 		var bob: float = floorf(2.0 * sin(_t * 8.0))
-		var top := Vector2(0, -100 + bob)
+		var top := Vector2(0, -100 - mark_lift + bob)
 		var tri := PackedVector2Array([top + Vector2(-5, 0), top + Vector2(5, 0), top + Vector2(0, 6)])
 		_aura.draw_colored_polygon(PackedVector2Array([tri[0] + Vector2(-1, -1), tri[1] + Vector2(1, -1), tri[2] + Vector2(0, 2)]), Color(0.25, 0.12, 0.0, 0.9))
 		_aura.draw_colored_polygon(tri, OPEN_MARK)

@@ -700,6 +700,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: escudo del Caballero del Juramento, dibujado por tools/arte/camara.js
   - Archivos: 1
 
+- **propio_escudo_rey**: Carretto.Inc
+  - Fuente: escudo del Rey Esqueleto, dibujado por tools/arte/rey.js
+  - Archivos: 1
+
 - **propio_estalagmitas**: Carretto.Inc
   - Fuente: estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js
   - Archivos: 1
@@ -748,8 +752,16 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: ícono de la Coraza del Juramento, dibujado por tools/arte/camara.js
   - Archivos: 1
 
+- **propio_icono_corona_rey**: Carretto.Inc
+  - Fuente: ícono de la corona rota del Rey, dibujado por tools/arte/rey.js
+  - Archivos: 1
+
 - **propio_icono_espada_osea**: Carretto.Inc
   - Fuente: icono de espada osea, dibujado por tools/arte/iconos.js
+  - Archivos: 1
+
+- **propio_icono_espada_rey**: Carretto.Inc
+  - Fuente: ícono de la Espada del Rey, dibujado por tools/arte/rey.js
   - Archivos: 1
 
 - **propio_icono_espada**: Carretto.Inc
@@ -802,6 +814,14 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_musica_prologo**: Carretto.Inc
   - Fuente: tema del prólogo, compuesto y sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_musica_rey_furia**: Carretto.Inc
+  - Fuente: música de la fase 3 del Rey Esqueleto, compuesta por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_musica_rey**: Carretto.Inc
+  - Fuente: música de la pelea con el Rey Esqueleto (fases 1 y 2), compuesta por tools/arte/musica.js
   - Archivos: 1
 
 - **propio_osario**: Carretto.Inc
@@ -882,6 +902,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_puntales**: Carretto.Inc
   - Fuente: puntales de madera de las minas (tres variantes, en lugar de las columnas), dibujados por tools/arte/minas.js
+  - Archivos: 1
+
+- **propio_rey**: Carretto.Inc
+  - Fuente: trono, tumbas y corona de la Sala del Rey, dibujados por tools/arte/rey.js
   - Archivos: 1
 
 - **propio_rocas**: Carretto.Inc

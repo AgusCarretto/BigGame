@@ -627,3 +627,30 @@ IT_OATH_PLATE,Oath plate,Coraza del Juramento
 SIMON_NOTE_INTRO,"In the backpack, among the apples Simón packed for you before you left, there is a folded slip of paper.","En la mochila, entre las manzanas que Simón te metió antes de salir, hay un papelito doblado."
 SIMON_NOTE,"""If you're reading this, you're about to walk into something big. You can do it. I'll keep the rod for you. — S.""","""Si estás leyendo esto, estás por entrar a algo grande. Vamos que se puede. Te guardo la caña. — S."""
 SIGNATURE_STONE,"Carved into the stone, in careful letters: ""Carretto Inc."" Below, someone drew a little slime. It looks happy.","Grabado en la piedra, con letras prolijas: ""Carretto Inc."" Abajo, alguien dibujó una baba chiquita. Parece contenta."
+KING_NAME,The Skeleton King,El Rey Esqueleto
+KING_INTRO,Nobody… shall pass.,Nadie… pasa.
+KING_LAST,…the oath… who… will keep watch… now…?,…el juramento… ¿quién… va a velar… ahora…?
+KING_PHASE2,The tombs are opening!,¡Se abren las tumbas!
+KING_PHASE3,The King's shield shatters!,¡Se parte el escudo del Rey!
+KING_SHIELD_HINT,"Hit him after his swing, from the side, or with a bomb.","Pegale después del tajo, de costado o con una bomba."
+KING_DEFEATED,The Skeleton King falls!,¡Cae el Rey Esqueleto!
+ZONE1_DONE,Zone 1 complete,Zona 1 completada
+IT_KING_SWORD,King's Sword,Espada del Rey
+MAT_KING_CROWN,Broken crown,Corona rota
+NOW_KING_PARTY,"Go to the Lantern inn: the village is celebrating.","Andá a la posada El Farol: la aldea festeja."
+NOW_KING_PARTY_SHORT,Go to the party (inn),Ir a la fiesta (posada)
+NOW_KING_ELIAS,Tell Don Elías about the King.,Contale a Don Elías lo del Rey.
+NOW_KING_ELIAS_SHORT,Talk to Don Elías,Hablar con Don Elías
+NOW_MOONFLOWER,Bring Don Elías the moonflower.,Llevale a Don Elías la flor de luna.
+NOW_MOONFLOWER_SHORT,Find the moonflower,Buscar la flor de luna
+NOW_ZONE1_DONE,"Zone 1 is complete. The Hollow is yours: fish, help out, explore.","La zona 1 está completa. La Hondonada es tuya: pescá, ayudá, explorá."
+NOW_ZONE1_DONE_SHORT,Explore the Hollow,Explorar la Hondonada
+STORY_KING_PARTY_1,"That night, at the Lantern inn, there is a party. Bruno sings. Badly.","Esa noche, en la posada El Farol, hay fiesta. Bruno canta. Mal."
+STORY_KING_PARTY_2,Leo puts a pot on his head and walks around stiffly: he is the Skeleton King.,Leo se pone una olla en la cabeza y camina tieso: es el Rey Esqueleto.
+STORY_KING_PARTY_3,Listen! Not a sound from the cave. A quiet night at last!,¿Escuchan? Ni un ruido de la cueva. ¡Por fin una noche tranquila!
+STORY_KING_PARTY_4,"To %s, who went down and came back!","¡Por %s, que bajó y volvió!"
+STORY_KING_PARTY_5,"Later, outside, Simón speaks softly.","Más tarde, afuera, Simón habla bajito."
+STORY_KING_PARTY_6,I was so scared you wouldn't come back. Don't tell anyone.,Tenía tanto miedo de que no volvieras. No le digas a nadie.
+STORY_KING_ELIAS_1,"They told me about the party. Bruno still has no voice left, poor thing.","Me contaron de la fiesta. Bruno todavía no tiene voz, pobre."
+STORY_KING_ELIAS_2,"The Book says those who keep watch below will fall by your hand. One has fallen.","El Libro dice que los que velan abajo van a caer ante tu mano. Uno ya cayó."
+STORY_KING_ELIAS_3,"Rest a few days. The cave is not going anywhere. And come see me: I have a favor to ask.","Descansá unos días. La cueva no se va a ningún lado. Y vení a verme, que te quiero pedir un favor."

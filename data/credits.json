@@ -3384,6 +3384,14 @@
 		"fuentes": "escudo del Caballero del Juramento, dibujado por tools/arte/camara.js"
 	},
 	{
+		"archivo": "assets/propio/escudo_rey.png",
+		"pieza": "propio_escudo_rey",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "escudo del Rey Esqueleto, dibujado por tools/arte/rey.js"
+	},
+	{
 		"archivo": "assets/propio/estalagmitas.png",
 		"pieza": "propio_estalagmitas",
 		"licencia": "propio",
@@ -3480,12 +3488,28 @@
 		"fuentes": "ícono de la Coraza del Juramento, dibujado por tools/arte/camara.js"
 	},
 	{
+		"archivo": "assets/propio/icono_corona_rey.png",
+		"pieza": "propio_icono_corona_rey",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de la corona rota del Rey, dibujado por tools/arte/rey.js"
+	},
+	{
 		"archivo": "assets/propio/icono_espada_osea.png",
 		"pieza": "propio_icono_espada_osea",
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "icono de espada osea, dibujado por tools/arte/iconos.js"
+	},
+	{
+		"archivo": "assets/propio/icono_espada_rey.png",
+		"pieza": "propio_icono_espada_rey",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de la Espada del Rey, dibujado por tools/arte/rey.js"
 	},
 	{
 		"archivo": "assets/propio/icono_espada.png",
@@ -3590,6 +3614,22 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "tema del prólogo, compuesto y sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/musica_rey_furia.wav",
+		"pieza": "propio_musica_rey_furia",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "música de la fase 3 del Rey Esqueleto, compuesta por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/musica_rey.wav",
+		"pieza": "propio_musica_rey",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "música de la pelea con el Rey Esqueleto (fases 1 y 2), compuesta por tools/arte/musica.js"
 	},
 	{
 		"archivo": "assets/propio/osario.png",
@@ -3750,6 +3790,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "puntales de madera de las minas (tres variantes, en lugar de las columnas), dibujados por tools/arte/minas.js"
+	},
+	{
+		"archivo": "assets/propio/rey.png",
+		"pieza": "propio_rey",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "trono, tumbas y corona de la Sala del Rey, dibujados por tools/arte/rey.js"
 	},
 	{
 		"archivo": "assets/propio/rocas.png",

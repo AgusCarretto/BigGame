@@ -342,6 +342,12 @@
 		},
 		"camara": {
 			"file": "res://assets/propio/musica_camara.wav"
+		},
+		"rey": {
+			"file": "res://assets/propio/musica_rey.wav"
+		},
+		"rey_furia": {
+			"file": "res://assets/propio/musica_rey_furia.wav"
 		}
 	}
 }

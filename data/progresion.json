@@ -15,6 +15,11 @@
 			"nombre": "MAT_JELLY",
 			"icono": "res://assets/propio/gelatina.png",
 			"precio": 4
+		},
+		"corona_rey": {
+			"nombre": "MAT_KING_CROWN",
+			"icono": "res://assets/propio/icono_corona_rey.png",
+			"precio": 150
 		}
 	},
 	"botin": {
@@ -29,6 +34,10 @@
 		"slime": {
 			"material": "gelatina",
 			"prob": 0.65
+		},
+		"boss": {
+			"material": "corona_rey",
+			"prob": 1
 		}
 	},
 	"objetos": {
@@ -90,6 +99,14 @@
 			"icono": "res://assets/propio/icono_coraza_juramento.png",
 			"defensa": 14,
 			"defensa_por_nivel": 3
+		},
+		"espada_rey": {
+			"nombre": "IT_KING_SWORD",
+			"ranura": "arma",
+			"icono": "res://assets/propio/icono_espada_rey.png",
+			"dano": 28,
+			"dano_por_nivel": 5,
+			"tinte": "#ffd36a"
 		}
 	},
 	"inventario_inicial": [

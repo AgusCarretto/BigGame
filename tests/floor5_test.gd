@@ -4,7 +4,7 @@ extends "res://tests/test_base.gd"
 ## El plano (llaves justas, sin clones), la bajada (más oscuro y más quieto, braseros de pared y el emblema en las
 ## puertas), la guardia mezclada, lo único nuevo (el bloque que corta el rayo), las placas de las babas, la palanca y
 ## los arqueros, las bombas, los gusanos, los cuatro cristales (llave grande), el Caballero, la antesala con la nota de
-## Simón, la firma y la Sala del Rey (vacía, detrás de la puerta grande).
+## Simón, la firma y la Sala del Rey (detrás de la puerta grande; el Rey, en king_test).
 
 const PLAN: String = "res://data/rooms/zona1/piso5.json"
 
@@ -45,9 +45,10 @@ func _initialize() -> void:
 	_check([grande["a"], grande["b"]].has("jefe") and [grande["a"], grande["b"]].has("descanso"), "la puerta grande va de la antesala al Rey")
 	var boss_letters: int = 0
 	for row: String in plan.room("jefe")["texto"]:
-		for ch: String in ["E", "M", "B", "a", "g", "j", "J", "W", "t", "I", "w", "C"]:
+		for ch: String in ["E", "M", "B", "a", "g", "j", "J", "W", "t", "I", "w"]:
 			boss_letters += row.count(ch)
-	_check_eq(boss_letters, 0, "la Sala del Rey está vacía por ahora")
+	_check_eq(boss_letters, 0, "en la Sala del Rey no hay otros enemigos")
+	_check_eq("".join(plan.room("jefe")["texto"]).count("k"), 1, "solo el Rey (M5.4b)")
 
 	_section("bajar a la Cámara")
 	main = load("res://game/main.tscn").instantiate()
@@ -194,7 +195,7 @@ func _initialize() -> void:
 	df.call("_on_door_use", gdoor)
 	await _frames(2)
 	_check(gdoor.is_open, "con la llave grande se abre")
-	_check(df.enemies_in("jefe").is_empty(), "y la Sala del Rey está vacía (M5.4b)")
+	_check(df.enemies_in("jefe").any(func(e: Variant) -> bool: return e is SkeletonKing), "y adentro espera el Rey (M5.4b)")
 
 	_section("Ahora:")
 	Progress.deepest = 5

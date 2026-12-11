@@ -88,6 +88,8 @@ var pots: Array[Pot] = []
 ## M5.3: la Encapuchada (si sigue en el piso).
 var hooded: Array[HoodedFigure] = []
 var _ambush_closed: Dictionary = {} # sala -> rejas de puzzle que bajó la Encapuchada
+## M5.4b: la Sala del Rey (trono, tumbas y sello), si el piso la tiene.
+var king_hall: KingHall
 
 
 func _ready() -> void:
@@ -119,6 +121,7 @@ func _ready() -> void:
 		_build_reading(r)
 		_build_mosaic(r)
 		_build_carpet(r)
+		_build_king_hall(r)
 		_build_niches(r)
 		_build_window(r)
 		# M5.1: en la gruta la pista de un muro falso es el polvo que cae de la grieta.
@@ -733,7 +736,7 @@ func _arm_gate(room_id: String) -> void:
 	if alive_in(room_id) <= 0 or DungeonState.is_cleared(floor_id, room_id):
 		return
 	for d: Dictionary in plan.doors_of(room_id):
-		if d["tipo"] == "reja_combate" and (doors[d["id"]] as Door).is_open:
+		if (d["tipo"] == "reja_combate" or _boss_door(room_id, d)) and (doors[d["id"]] as Door).is_open:
 			_gate_pending = room_id
 			return
 
@@ -748,9 +751,25 @@ func _in_gap(pos: Vector2) -> bool:
 func _close_gates(room_id: String) -> void:
 	_gate_pending = ""
 	for d: Dictionary in plan.doors_of(room_id):
-		if d["tipo"] == "reja_combate":
+		if d["tipo"] == "reja_combate" or _boss_door(room_id, d):
 			(doors[d["id"]] as Door).close()
 	sound.emit("anvil", 0.7)
+
+
+## M5.4b: la puerta grande de la sala del jefe se cierra detrás mientras dura la pelea (como una reja de combate).
+func _boss_door(room_id: String, d: Dictionary) -> bool:
+	return d["tipo"] == "grande" and (plan.room(room_id).get("etiquetas", []) as Array).has("jefe")
+
+
+## M5.4b: la Sala del Rey ("trono" en el JSON del piso). Con la sala ya limpia, el sello queda roto.
+func _build_king_hall(r: Dictionary) -> void:
+	if not r["cfg"].has("trono"):
+		return
+	king_hall = KingHall.new()
+	king_hall.setup(FloorPlan.px_rect(r), r["cfg"])
+	add_child(king_hall)
+	if DungeonState.is_cleared(floor_id, str(r["id"])):
+		king_hall.set_broken()
 
 
 func _set_active(e: Node, on: bool) -> void:
@@ -839,7 +858,7 @@ func _room_clear(room_id: String) -> void:
 	var raised: bool = false
 	for d: Dictionary in plan.doors_of(room_id):
 		var door: Door = doors[d["id"]]
-		if d["tipo"] == "reja_combate" and not door.is_open:
+		if (d["tipo"] == "reja_combate" or _boss_door(room_id, d)) and not door.is_open:
 			door.open()
 			raised = true
 	# M5.3: las rejas de puzzle que bajó la Encapuchada vuelven a subir.
@@ -1064,7 +1083,8 @@ func cleared_at(pos: Vector2) -> bool:
 ## El élite vencido no vuelve nunca (su sala quedó limpia para siempre).
 func elite_beaten(pos: Vector2) -> bool:
 	var r: Dictionary = plan.room_at(pos)
-	return not r.is_empty() and (r.get("etiquetas", []) as Array).has("elite") and DungeonState.is_cleared(floor_id, str(r["id"]))
+	var tags: Array = r.get("etiquetas", []) if not r.is_empty() else []
+	return (tags.has("elite") or tags.has("jefe")) and DungeonState.is_cleared(floor_id, str(r["id"]))
 
 
 ## Disparador de prueba (menú): abre todas las puertas cerradas de la sala actual, de cualquier tipo.

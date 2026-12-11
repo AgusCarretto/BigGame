@@ -349,3 +349,44 @@ function save(file, buf, peak = 0.7) {
   T.soften(5000);
   save('assets/propio/victoria.wav', T.buf, 0.6);
 })();
+
+// --- El Rey Esqueleto (M5.4b): Re menor como la Cámara, para que la pelea nazca de ella. 'rey' (fases 1 y 2): 92 negras
+// por minuto, timbales en 1 y 3, ostinato grave en corcheas y una melodía de metal que retoma la campana de la Cámara.
+// 'rey_furia' (fase 3): lo mismo a 118, con semicorcheas, tambor en todos los tiempos y la melodía una octava arriba.
+function king(file, bpm, fury) {
+  const beat = 60 / bpm, bar = beat * 4, T = track(bar * 8), rand = rng(fury ? 31 : 23);
+  const chords = ['Dm', 'Dm', 'Bb', 'A', 'Dm', 'Gm', 'A', 'A'];
+  const tones = { Dm: ['D2', 'A2', 'D3', 'F3'], Bb: ['Bb1', 'F2', 'Bb2', 'D3'], Gm: ['G1', 'D2', 'G2', 'Bb2'], A: ['A1', 'E2', 'A2', 'C#3'] };
+  const lead = [
+    ['D4', 0, 'F4', 1.5, 'E4', 2, 'D4', 3], ['A4', 0, 'G4', 1, 'F4', 2, 'E4', 3], ['F4', 0, 'D4', 1.5, 'Bb3', 2], ['C#4', 0, 'E4', 2, 'A3', 3],
+    ['D4', 0, 'A4', 1, 'F4', 2, 'D4', 3], ['G4', 0, 'Bb4', 1.5, 'A4', 2, 'G4', 3], ['E4', 0, 'C#4', 1, 'E4', 2, 'G4', 3], ['A4', 0, 'C#5', 2],
+  ];
+  const up = fury ? 2 : 1;
+  for (let b = 0; b < 8; b++) {
+    const t0 = b * bar, ch = tones[chords[b]];
+    T.note(t0, bar, freq(ch[0]), { wave: 'tri', vol: 0.26, a: 0.3, d: 0.5, s: 0.8, r: 0.5, vib: 0.0015 });
+    T.note(t0, bar, freq(ch[1]), { wave: 'sine', vol: 0.1, a: 0.5, d: 0.5, s: 0.8, r: 0.5 });
+    // Ostinato grave: corcheas (o semicorcheas en la furia) entre la fundamental y la octava.
+    const steps = fury ? 16 : 8;
+    for (let k = 0; k < steps; k++) {
+      const n = k % 4 === 2 ? ch[3] : (k % 2 ? ch[2] : ch[1]);
+      T.note(t0 + k * bar / steps, bar / steps * 0.6, freq(n), { wave: 'pulse', mix: ['tri', 0.7], vol: fury ? 0.07 : 0.08, a: 0.003, d: 0.1, s: 0.3, r: 0.05 });
+    }
+    // Timbal: grave, en 1 y 3 (en la furia, en los cuatro tiempos y un repique al final del compás).
+    const hits = fury ? [0, 1, 2, 3, 3.5] : [0, 2, 2.5];
+    for (const h of hits) T.note(t0 + h * beat, 0.18, freq(h % 2 === 0 ? 'D2' : 'A1'), { wave: 'sine', vol: 0.34, a: 0.002, d: 0.16, s: 0.0, r: 0.08 });
+    for (const h of (fury ? [1, 3] : [1, 3])) T.noise(t0 + h * beat, 0.12, { vol: fury ? 0.16 : 0.1, lo: 700, hi: 4500, seed: 7 + b * 4 + h });
+    // Metal: la melodía.
+    const L = lead[b];
+    for (let i = 0; i < L.length; i += 2) {
+      const f = freq(L[i]) * up;
+      T.note(t0 + L[i + 1] * beat, beat * 0.9, f, { wave: 'pulse', mix: ['tri', 0.55], vol: 0.1, a: 0.02, d: 0.3, s: 0.5, r: 0.3, vib: 0.004 });
+    }
+    if (rand() < 0.5) T.note(t0 + 3 * beat, 0.05, freq(['D6', 'A5'][Math.floor(rand() * 2)]), { wave: 'sine', vol: 0.03, a: 0.002, d: 0.1, s: 0, r: 0.08 });
+  }
+  T.soften(fury ? 3200 : 2600);
+  T.echo(beat * (fury ? 0.75 : 1.5), 0.32, 0.35);
+  save(file, T.buf, 0.6);
+}
+king('assets/propio/musica_rey.wav', 92, false);
+king('assets/propio/musica_rey_furia.wav', 118, true);

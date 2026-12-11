@@ -99,4 +99,5 @@ static func sleep() -> void:
 
 ## Sellos rotos hasta ahora (un jefe por zona de 5 pisos): alargan la noche.
 static func seals() -> int:
-	return int(Progress.deepest / 5)
+	# M5.4b: un sello por jefe de zona vencido (por ahora, el Rey Esqueleto de la zona 1). Antes contaba los pisos.
+	return 1 if int(Progress.story.get("rey", 0)) > 0 else 0

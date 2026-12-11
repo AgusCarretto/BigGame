@@ -170,13 +170,14 @@ const T = {
     marcas: [['f', 9, 5], ['C', 13, 7]],
     variantes: vars(1111, SIN, { con: [BRASERO], desgaste: { manchas: [1, 2], rotas: [0, 0] } }),
   },
-  // 12. La Sala del Rey (3 x 2): vacía por ahora (M5.4b). Columnas enteras a los costados y las tumbas de donde van a
-  // salir los esqueletos de la fase 2.
+  // 12. La Sala del Rey (3 x 2, M5.4b): el Rey (k) delante del trono, el cofre del jefe (C) en el centro. Columnas
+  // enteras a los costados; el trono, las tumbas y el sello los arma KingHall desde el JSON del piso. Sin braseros
+  // sueltos en el medio: la pelea se lee mejor con el piso libre.
   g5_jefe: {
     tam: [3, 2], etiquetas: ['jefe'], puertas: [[1, 1, 'S']],
-    marcas: [...[10, 20, 39, 49].flatMap(x => [['P', x, 6], ['P', x, 17]])],
+    marcas: [...[10, 20, 39, 49].flatMap(x => [['P', x, 6], ['P', x, 17]]), ['k', 29, 6], ['C', 29, 13]],
     variantes: vars(1121, SIN, {
-      con: [ESTANDARTE, ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO, BRASERO, BRASERO_LIBRE, BRASERO_LIBRE, CANDELABRO, CANDELABRO],
+      con: [ESTANDARTE, ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO, BRASERO],
       desgaste: { manchas: [4, 6], rotas: [0, 0] },
     }),
   },

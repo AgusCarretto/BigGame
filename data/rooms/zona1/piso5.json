@@ -1,5 +1,5 @@
 {
-	"_comentario": "Piso 5 de la zona 1, La Cámara del Juramento (docs/diseno/mazmorra-zona1.md, sección 12; M5.4a, decisiones en docs/decisiones-m5.md). El examen de la zona: combina todo lo aprendido y enseña una sola cosa nueva, sola en su sala (un bloque que corta el rayo). Recorrido: entrada, la guardia (pelea mezclada: esqueletos, arquero y gusano), el rayo cortado al este (enseña: correr el bloque; reja azul), las placas de las babas (placa de baba y placa con bloque; reja verde), la galería de la palanca (arqueros detrás de una reja que abre la palanca: llave A; al este, el pozo del gancho), el cerrojo A al norte de la guardia, la sala de las bombas (antorchas que se apagan: una con la espada en llamas y dos en islas con bombas; reja amarilla), la sala de los gusanos (oleadas: llave B; atajo de un lado a la palanca), los cristales al norte (cuatro cristales y un bloque que corta el rayo; el puente de luz cruza el foso: llave grande), el cerrojo B al oeste de los gusanos, el Caballero del Juramento (élite, sala 2 x 2: solo las bombas le parten el escudo), la antesala (fuente, altar, la mochila con la nota de Simón, historia.md sección 11.9) y la puerta grande de la Sala del Rey (3 x 2, vacía hasta el M5.4b). Opcional: el pozo (gancho, zona 2) y la firma (pared agrietada al oeste de la antesala). La antesala tiene un atajo de un lado a los cristales.",
+	"_comentario": "Piso 5 de la zona 1, La Cámara del Juramento (docs/diseno/mazmorra-zona1.md, sección 12; M5.4a, decisiones en docs/decisiones-m5.md). El examen de la zona: combina todo lo aprendido y enseña una sola cosa nueva, sola en su sala (un bloque que corta el rayo). Recorrido: entrada, la guardia (pelea mezclada: esqueletos, arquero y gusano), el rayo cortado al este (enseña: correr el bloque; reja azul), las placas de las babas (placa de baba y placa con bloque; reja verde), la galería de la palanca (arqueros detrás de una reja que abre la palanca: llave A; al este, el pozo del gancho), el cerrojo A al norte de la guardia, la sala de las bombas (antorchas que se apagan: una con la espada en llamas y dos en islas con bombas; reja amarilla), la sala de los gusanos (oleadas: llave B; atajo de un lado a la palanca), los cristales al norte (cuatro cristales y un bloque que corta el rayo; el puente de luz cruza el foso: llave grande), el cerrojo B al oeste de los gusanos, el Caballero del Juramento (élite, sala 2 x 2: solo las bombas le parten el escudo), la antesala (fuente, altar, la mochila con la nota de Simón, historia.md sección 11.9) y la puerta grande de la Sala del Rey (3 x 2, M5.4b: el Rey Esqueleto, el trono, las tumbas y el sello; al vencerlo, el portal y el cofre con la Espada del Rey). Opcional: el pozo (gancho, zona 2) y la firma (pared agrietada al oeste de la antesala). La antesala tiene un atajo de un lado a los cristales.",
 	"id": "zona1_piso5",
 	"nombre": "DUNGEON_FLOOR5",
 	"receta": "res://data/rooms/zona1/recetas/camara.json",
@@ -236,14 +236,48 @@
 			],
 			"mosaico": [
 				30,
-				5.5
+				8
 			],
 			"alfombra": [
 				29,
-				7,
+				11,
 				22
 			],
-			"identidad": "La Sala del Rey: enorme, columnas a los costados, estandartes. Por ahora, vacía."
+			"identidad": "La Sala del Rey: el trono al norte con la luz del sello detrás, el sol de los Diez en el piso, cuatro tumbas a los costados y columnas enteras.",
+			"trono": [
+				30,
+				4.9
+			],
+			"tumbas": [
+				[
+					4,
+					9
+				],
+				[
+					4,
+					16
+				],
+				[
+					56,
+					9
+				],
+				[
+					56,
+					16
+				]
+			],
+			"portal": [
+				30,
+				8
+			],
+			"cofres": [
+				{
+					"contenido": "equipo",
+					"objeto": "espada_rey",
+					"cantidad": 200,
+					"aparece": "limpia"
+				}
+			]
 		}
 	],
 	"puertas": [

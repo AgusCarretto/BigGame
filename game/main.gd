@@ -22,7 +22,7 @@ const ENEMY_SCENES: Dictionary = {
 	"B": preload("res://game/enemies/slime.tscn"),
 	"D": preload("res://game/enemies/dummy.tscn"),
 }
-const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita", "g": "gusano", "w": "gusano_grande", "a": "arquero", "t": "gemelo", "j": "caballero"}
+const ENEMY_IDS: Dictionary = {"E": "skeleton", "M": "bat", "B": "slime", "J": "boss", "W": "capitan", "I": "reina", "b": "babita", "g": "gusano", "w": "gusano_grande", "a": "arquero", "t": "gemelo", "j": "caballero", "k": "boss"}
 const DEATH_SLOWMO: float = 0.35
 const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
@@ -60,6 +60,8 @@ var run_hp: int = 0
 var boss_bar: BossBar
 ## M5.3: el primer Capitán gemelo espera al segundo para formar la pareja.
 var _twin_wait: TwinCaptain
+## M5.4b: el portal de la Sala del Rey (se abre al vencerlo).
+var _king_portal: RoomExit
 var _knight_blocks: int = 0
 var _rooms: Array = []
 var _room_cfg: Dictionary
@@ -735,6 +737,7 @@ func _build() -> void:
 		# Un piso de una sala que ya limpiaste en esta incursión (subiste o volviste por el portal): salidas abiertas.
 		for ex: RoomExit in exits:
 			ex.open()
+	_build_king_portal()
 	if room is Village:
 		_village_things(room as Village)
 	if _arrive_at != Vector2.INF:
@@ -873,6 +876,12 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			e = CaptainSkeleton.new()
 		"j":
 			e = OathKnight.new()
+		"k":
+			e = SkeletonKing.new()
+		"e":
+			# M5.4b: esqueleto de las tumbas del Rey (sin botín: "e" no está en ENEMY_IDS).
+			e = ENEMY_SCENES["E"].instantiate()
+			e.add_to_group(&"rey_esbirros")
 		"t":
 			var tw := TwinCaptain.new()
 			# M5.3: se juntan de a dos (el primero que aparece espera al segundo).
@@ -926,6 +935,8 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			cap.defeated.connect(_twin_finale.bind(cap))
 		elif cap is OathKnight:
 			cap.defeated.connect(_knight_finale.bind(cap))
+		elif cap is SkeletonKing:
+			_king_setup(cap as SkeletonKing)
 		else:
 			cap.defeated.connect(_captain_finale.bind(cap))
 		cap.blocked.connect(func(at: Vector2) -> void:
@@ -934,10 +945,10 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			fx.sparks(at, (at - player.global_position).normalized() * -1.0)
 			_sfx("anvil", 1.5)
 			# M5.4a: al Caballero la espada no le raja el escudo; al tercer bloqueo, una pista (las bombas).
-			if cap is OathKnight:
+			if cap is OathKnight or cap is SkeletonKing:
 				_knight_blocks += 1
 				if _knight_blocks == 3:
-					toast.show_text(tr("KNIGHT_SHIELD_HINT"), HUD_GOLD))
+					toast.show_text(tr("KING_SHIELD_HINT" if cap is SkeletonKing else "KNIGHT_SHIELD_HINT"), HUD_GOLD))
 		cap.shield_pushed.connect(func(at: Vector2) -> void:
 			camera.shake(3.0, 0.2)
 			fx.hitstop(0.06)
@@ -949,7 +960,9 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 			fx.sparks(at, Vector2.UP)
 			_sfx("crumble", 1.1)
 			_sfx("anvil", 0.7)
-			toast.show_text(tr("SHIELD_BROKEN"), HUD_GOLD))
+			# Al Rey se le parte en la transición a la fase 3: ese aviso lo pone _king_setup.
+			if not cap is SkeletonKing:
+				toast.show_text(tr("SHIELD_BROKEN"), HUD_GOLD))
 		# A media vida llama a dos esqueletos (el Caballero, arqueros y después gusanos): humo de aviso y salen.
 		(e as CaptainSkeleton).summon.connect(func(points: Array) -> void:
 			var letters: Array = cap.summon_letters.duplicate()
@@ -1308,6 +1321,166 @@ func _knight_finale(k: OathKnight) -> void:
 	_captain_finale(k, tr("KNIGHT_DEFEATED"))
 
 
+# --- M5.4b: el Rey Esqueleto ---
+
+## El Rey en su sala: se para delante del trono, sabe dónde están las tumbas y la sala (para el salto y las piedras), y
+## cada señal pone su efecto: la presentación ("Nadie… pasa." y su música), las transiciones (pausa, sacudida, aviso,
+## luz de otro color; en la 2 se abren las tumbas, en la 3 se parte el escudo y la música se apura) y el remate.
+func _king_setup(k: SkeletonKing) -> void:
+	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
+	var hall: KingHall = df.king_hall if df else null
+	if hall:
+		k.global_position = hall.king_spot()
+		k.reset_physics_interpolation()
+		k.tombs = hall.tomb_points()
+	if df:
+		var rid: String = str(df.plan.room_at(k.global_position).get("id", ""))
+		if rid != "":
+			k.arena = df.room_rect(rid)
+	k.defeated.connect(_king_finale.bind(k))
+	k.woke.connect(func() -> void:
+		var b := SpeechBubble.new()
+		room.add_child(b)
+		b.global_position = k.global_position + Vector2(0, -124)
+		b.say(tr("KING_INTRO"), 2.4)
+		camera.shake(2.5, 0.4)
+		_sfx("anvil", 0.45)
+		_music("rey"))
+	k.phase_changing.connect(func(n: int) -> void:
+		fx.hitstop(0.15)
+		camera.shake(4.0, 0.5)
+		_sfx("crumble", 0.7)
+		toast.show_text(tr("KING_PHASE2" if n == 2 else "KING_PHASE3"), HUD_GOLD)
+		if n == 3:
+			var audio: Node = get_node_or_null("/root/Audio")
+			if audio:
+				audio.call("stop_music", 0.4))
+	k.phase_event.connect(func(n: int) -> void:
+		if hall:
+			hall.set_mood(n)
+		if df and df.rooms.has(df.current):
+			(df.rooms[df.current] as Room).set_light_level(0.82 if n == 2 else 0.72)
+		if n == 2:
+			_sfx("crumble", 0.55)
+			if hall:
+				hall.open_tombs()
+				for p: Vector2 in hall.tomb_points():
+					DungeonFx.dust(room, Rect2(p - Vector2(14, 20), Vector2(28, 40)), 14)
+		else:
+			DungeonFx.shockwave(room, k.global_position, 90.0))
+	k.phase_started.connect(func(n: int) -> void:
+		if n == 3:
+			_music("rey_furia"))
+	k.bones_thrown.connect(func(_from: Vector2) -> void: _sfx("bones", 1.4))
+	k.leaped.connect(func(at: Vector2) -> void:
+		DungeonFx.shockwave(room, at, float(k.cfg["salto_radio"]))
+		_sfx("crumble", 0.6))
+
+
+## El portal de la Sala del Rey: escondido hasta que cae el Rey (y abierto desde ahí, para siempre).
+func _build_king_portal() -> void:
+	_king_portal = null
+	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
+	if df == null or df.king_hall == null:
+		return
+	_king_portal = _make_exit(RoomExit.Kind.PORTAL, df.king_hall.portal_pos, _return_home)
+	if df.king_hall.broken:
+		_king_portal.open()
+
+
+## Cae el Rey (historia.md §11.10): sus esqueletos y lo que está en el aire se van con él; pausa, destello y cámara
+## lenta; de rodillas dice su última frase; se desarma (la corona rueda); el sello del piso se rompe y la luz del fondo
+## se apaga; el cartel del Rey y el de la zona completada; se abre el portal. Valores en combat.json → feel.remate.
+func _king_finale(k: SkeletonKing) -> void:
+	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
+	var at: Vector2 = k.global_position
+	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
+	var hall: KingHall = df.king_hall if df else null
+	var my_room: Node = room
+	Progress.story["rey"] = maxi(1, int(Progress.story.get("rey", 0)))
+	for e: Node in get_tree().get_nodes_in_group(&"rey_esbirros"):
+		if is_instance_valid(e) and not (e as Enemy).is_dead():
+			(e as Enemy).apply_hit(9999, (e as Node2D).global_position + Vector2(0, -1), 0.0)
+	for n: Node in get_tree().get_nodes_in_group(&"piedras_rey"):
+		n.queue_free()
+	for n: Node in get_tree().get_nodes_in_group(&"flechas"):
+		if n is BoneShot:
+			n.queue_free()
+	fx.hitstop(float(cfg["pausa"]) * 1.5)
+	camera.shake(float(cfg["sacudida"]) * 1.3, 0.7)
+	_screen_flash(float(cfg["destello"]))
+	var audio: Node = get_node_or_null("/root/Audio")
+	if audio:
+		audio.call("stop_music", 0.3)
+	_sfx("bones", 0.6)
+	fx.set_base_time_scale(float(cfg["camara_lenta"]))
+	var b := SpeechBubble.new()
+	room.add_child(b)
+	b.global_position = at + Vector2(0, -96)
+	b.say(tr("KING_LAST"), float(cfg.get("rey_frase", 2.6)))
+	await get_tree().create_timer(float(cfg.get("rey_frase", 2.6)), true, false, true).timeout
+	if room != my_room:
+		fx.set_base_time_scale(1.0)
+		return
+	# Se desarma: huesos, y la corona sale rodando.
+	if is_instance_valid(k):
+		k.visible = false
+	var bones := BoneBurst.new()
+	room.add_child(bones)
+	bones.global_position = at
+	bones.burst(int(cfg["huesos"]) + 8)
+	_king_crown(at)
+	_sfx("crumble", 0.8)
+	camera.shake(float(cfg["sacudida"]), 0.5)
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	if room != my_room:
+		fx.set_base_time_scale(1.0)
+		return
+	# El sello se rompe y la luz del fondo se apaga.
+	var seal_time: float = float(cfg.get("sello", 2.6))
+	if hall:
+		hall.break_seal(seal_time)
+		_sfx("anvil", 0.4)
+		get_tree().create_timer(seal_time * 0.25, true, false, true).timeout.connect(func() -> void:
+			if room == my_room:
+				_screen_flash(float(cfg["destello"]) * 1.4)
+				camera.shake(6.0, 0.6)
+				DungeonFx.shockwave(room, hall.seal_pos, 140.0)
+				_sfx("crumble", 0.5)
+				_sfx("portal", 0.5))
+	fx.set_base_time_scale(1.0)
+	_sfx("victory")
+	VictoryBanner.show_on(hud, tr("KING_DEFEATED"))
+	await get_tree().create_timer(seal_time + 0.5, true, false, true).timeout
+	if room != my_room:
+		return
+	VictoryBanner.show_on(hud, tr("ZONE1_DONE"))
+	_sfx("levelup", 0.8)
+	if is_instance_valid(_king_portal):
+		_king_portal.open()
+		_sfx("portal")
+	_save()
+	await get_tree().create_timer(float(cfg["musica_vuelve"]) + 2.0, true, false, true).timeout
+	if audio and room == my_room and str(audio.call("current_music_id")) == "":
+		audio.call("play_music", str(_room_cfg.get("musica", "mazmorra")), 1.2)
+
+
+## La corona del Rey: sale volando en arco, rebota y queda en el piso.
+func _king_crown(at: Vector2) -> void:
+	var c := Sprite2D.new()
+	c.texture = preload("res://assets/propio/rey.png")
+	c.region_enabled = true
+	c.region_rect = Rect2(112, 0, 16, 12)
+	c.scale = Vector2(1.5, 1.5)
+	room.add_child(c)
+	c.global_position = at + Vector2(0, -100)
+	var land: Vector2 = at + Vector2(30, 6)
+	var t := c.create_tween().set_ignore_time_scale(true)
+	t.tween_property(c, "global_position:x", land.x, 0.7)
+	t.parallel().tween_property(c, "global_position:y", land.y, 0.7).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(c, "rotation", 1.2, 0.7)
+
+
 ## M5.3: una barra para los dos Capitanes gemelos (y el golpe al piso levanta polvo, como el del Capitán).
 func _twins_bar(list: Array) -> void:
 	var bar := BossBar.new()
@@ -1452,7 +1625,7 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 		return
 	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
 	total = roundi(total * (1.0 + Blessings.total("oro")))
-	var boss: bool = letter in ["W", "J", "I", "w", "t", "j"]
+	var boss: bool = letter in ["W", "J", "I", "w", "t", "j", "k"]
 	var econ: Dictionary = Progress.econ()
 	for v: int in Coin.split(total, int(econ["monedas_max_jefe"] if boss else econ["monedas_max_por_enemigo"])):
 		var c := Coin.new()
@@ -1677,7 +1850,7 @@ func _incursion_floor() -> String:
 func _plan_spawn(letter: String, pos: Vector2) -> void:
 	var key: String = Incursion.enemy_key(pos)
 	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
-	if df and letter in ["W", "I", "w", "t", "j"] and df.elite_beaten(pos):
+	if df and letter in ["W", "I", "w", "t", "j", "k"] and df.elite_beaten(pos):
 		return
 	# La baba coronada aparece hasta que le sacás la corona.
 	if letter == "c" and Progress.cosmetics.has("corona_baba"):

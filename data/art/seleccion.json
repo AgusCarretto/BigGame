@@ -4586,6 +4586,36 @@
 			"archivo": "assets/propio/peces.png",
 			"pieza": "propio_peces",
 			"descripcion": "los 12 peces de la región, dibujados por tools/arte/peces.js"
+		},
+		{
+			"archivo": "assets/propio/rey.png",
+			"pieza": "propio_rey",
+			"descripcion": "trono, tumbas y corona de la Sala del Rey, dibujados por tools/arte/rey.js"
+		},
+		{
+			"archivo": "assets/propio/escudo_rey.png",
+			"pieza": "propio_escudo_rey",
+			"descripcion": "escudo del Rey Esqueleto, dibujado por tools/arte/rey.js"
+		},
+		{
+			"archivo": "assets/propio/icono_espada_rey.png",
+			"pieza": "propio_icono_espada_rey",
+			"descripcion": "ícono de la Espada del Rey, dibujado por tools/arte/rey.js"
+		},
+		{
+			"archivo": "assets/propio/icono_corona_rey.png",
+			"pieza": "propio_icono_corona_rey",
+			"descripcion": "ícono de la corona rota del Rey, dibujado por tools/arte/rey.js"
+		},
+		{
+			"archivo": "assets/propio/musica_rey.wav",
+			"pieza": "propio_musica_rey",
+			"descripcion": "música de la pelea con el Rey Esqueleto (fases 1 y 2), compuesta por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/musica_rey_furia.wav",
+			"pieza": "propio_musica_rey_furia",
+			"descripcion": "música de la fase 3 del Rey Esqueleto, compuesta por tools/arte/musica.js"
 		}
 	],
 	"externos": [
