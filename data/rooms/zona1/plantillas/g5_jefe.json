@@ -173,8 +173,8 @@
 					],
 					"brillo": {
 						"color": "#ffd890",
-						"energia": 0.35,
-						"escala": 0.6
+						"energia": 0.6,
+						"escala": 0.9
 					},
 					"choca": [
 						10,
@@ -192,8 +192,8 @@
 					],
 					"brillo": {
 						"color": "#ffd890",
-						"energia": 0.35,
-						"escala": 0.6
+						"energia": 0.6,
+						"escala": 0.9
 					},
 					"choca": [
 						10,
@@ -208,8 +208,8 @@
 					6
 				],
 				"rotas": [
-					1,
-					2
+					0,
+					0
 				]
 			}
 		},
@@ -372,8 +372,8 @@
 					],
 					"brillo": {
 						"color": "#ffd890",
-						"energia": 0.35,
-						"escala": 0.6
+						"energia": 0.6,
+						"escala": 0.9
 					},
 					"choca": [
 						10,
@@ -391,8 +391,8 @@
 					],
 					"brillo": {
 						"color": "#ffd890",
-						"energia": 0.35,
-						"escala": 0.6
+						"energia": 0.6,
+						"escala": 0.9
 					},
 					"choca": [
 						10,
@@ -407,8 +407,8 @@
 					6
 				],
 				"rotas": [
-					1,
-					2
+					0,
+					0
 				]
 			}
 		}

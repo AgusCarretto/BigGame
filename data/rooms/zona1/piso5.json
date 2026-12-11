@@ -184,6 +184,10 @@
 				0,
 				3
 			],
+			"mosaico": [
+				20,
+				12
+			],
 			"cofres": [
 				{
 					"contenido": "equipo",
@@ -230,9 +234,13 @@
 				0,
 				0
 			],
+			"mosaico": [
+				30,
+				5.5
+			],
 			"alfombra": [
 				29,
-				4,
+				7,
 				22
 			],
 			"identidad": "La Sala del Rey: enorme, columnas a los costados, estandartes. Por ahora, vacía."

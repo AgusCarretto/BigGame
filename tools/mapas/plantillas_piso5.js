@@ -52,7 +52,8 @@ const BRASERO = R('camara', 'brasero', 'junto_pared', [1, 1], { brillo: EMBER, l
 const ESTANDARTE = R('camara', 'estandarte', 'pared_norte', [1, 1]);
 // Pulido, ronda 1: en las salas grandes, braseros y candelabros de pie adentro (el centro quedaba vacío y oscuro).
 const BRASERO_LIBRE = R('camara', 'brasero', 'libre', [2, 3], { brillo: EMBER, choca: [18, 8], lejos_de_botones: true });
-const CANDELABRO = R('luz_pie', 'candelabro', 'libre', [1, 2], { brillo: { color: '#ffd890', energia: 0.35, escala: 0.6 }, choca: [10, 6], lejos_de_botones: true });
+const CANDELABRO = R('luz_pie', 'candelabro', 'libre', [1, 2], { brillo: { color: '#ffd890', energia: 0.6, escala: 0.9 }, choca: [10, 6], lejos_de_botones: true });
+// Pulido, ronda 2: sin baldosas rotas en todo el piso (sobre la losa clara se leían como agujeros negros).
 const SIN = ['barril', 'caja_a', 'cajita'];
 
 // Sigue el rayo desde Y (dirección dir) con los cristales en `faces` (en el orden en que aparecen en la plantilla,
@@ -86,7 +87,7 @@ const T = {
   g5_guardia: {
     tam: [1, 1], etiquetas: ['combate', 'paso'], puertas: [[0, 0, 'S'], [0, 0, 'E'], [0, 0, 'N']],
     marcas: [['P', 5, 5], ['P', 14, 5], ['P', 5, 9], ['P', 14, 9], ['E', 8, 6], ['E', 12, 8], ['a', 10, 4], ['g', 7, 9]],
-    variantes: vars(1011, SIN, { con: [ESTANDARTE], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(1011, SIN, { con: [ESTANDARTE], desgaste: { manchas: [2, 3], rotas: [0, 0] } }),
   },
   // 3. El Rayo Cortado (lo único nuevo del piso, solo): el rayo baja del techo y choca contra un bloque. Corriendo el
   // bloque, llega al ojo. Abre la reja azul del norte.
@@ -94,14 +95,14 @@ const T = {
     tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'W'], [0, 0, 'N']],
     marcas: [['Y', 8, 4], ['K', 8, 7], ['V', 8, 10], ['P', 4, 5], ['P', 13, 8]],
     luz: ['S', [], [[8, 7], [9, 7]]],
-    variantes: vars(1021, SIN, { con: [ESTANDARTE], desgaste: { manchas: [1, 2], rotas: [0, 1] } }),
+    variantes: vars(1021, SIN, { con: [ESTANDARTE], desgaste: { manchas: [1, 2], rotas: [0, 0] } }),
   },
   // 4. Las Placas de las Babas (examen de placas): una placa de baba (el nido la llena si atraés a la baba), otra que
   // pide el bloque y un murciélago que molesta. Las dos a la vez abren la reja verde del norte.
   g5_babas: {
     tam: [1, 1], etiquetas: ['puzzle', 'combate'], puertas: [[0, 0, 'S'], [0, 0, 'N']],
     marcas: [['q', 5, 5], ['o', 4, 9], ['Q', 14, 4], ['K', 12, 7], ['M', 10, 6], ['P', 8, 8], ['P', 15, 7]],
-    variantes: vars(1031, SIN, { desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(1031, SIN, { desgaste: { manchas: [2, 3], rotas: [0, 0] } }),
   },
   // 5. La Galería de la Palanca (examen de palanca y arquero): dos arqueros arriba, detrás de una reja que abre la
   // palanca del sur, entre esqueletos. Al limpiarla aparece la llave A. Al este, el pozo; al oeste, el atajo de los
@@ -110,13 +111,13 @@ const T = {
     tam: [1, 1], etiquetas: ['combate', 'puzzle'], puertas: [[0, 0, 'S'], [0, 0, 'E'], [0, 0, 'W']],
     marcas: [...row('R', 5, 1, 18), ['a', 6, 4], ['a', 13, 3], ['E', 7, 8], ['E', 13, 8], ['L', 4, 9], ['C', 12, 9]],
     encierra: [[10, 8], [[6, 4], [13, 3]]],
-    variantes: vars(1041, SIN, { con: [BRASERO], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(1041, SIN, { con: [BRASERO], desgaste: { manchas: [2, 3], rotas: [0, 0] } }),
   },
   // 6. El Pozo (gancho, zona 2): un foso corta la sala; del otro lado, sobre una saliente, un cofre con un poste.
   g5_pozo: {
     tam: [1, 1], etiquetas: ['secreto'], puertas: [[0, 0, 'W']],
     marcas: [...col('U', 11, 3, 10), ...col('U', 12, 3, 10), ['C', 15, 5], ['B', 6, 5], ['B', 7, 9]],
-    variantes: vars(1051, SIN, { con: [BRASERO], desgaste: { manchas: [1, 2], rotas: [0, 1] } }),
+    variantes: vars(1051, SIN, { con: [BRASERO], desgaste: { manchas: [1, 2], rotas: [0, 0] } }),
   },
   // 7. La Sala de las Bombas (examen de bombas): tres antorchas apagadas. Una se prende con la espada en llamas (el
   // brasero está en el rincón, detrás de unas rocas: una bomba); las otras dos están en islas en medio del foso: con bombas. Se apagan solas. Las tres
@@ -126,7 +127,7 @@ const T = {
     marcas: [['F', 2, 9], ...row('r', 7, 1, 4), ...col('r', 4, 8, 10), ['A', 8, 5],
       ...row('U', 4, 11, 16), ['U', 11, 5], ['A', 12, 5], ['U', 13, 5], ['U', 14, 5], ['A', 15, 5], ['U', 16, 5], ...row('U', 6, 11, 16),
       ['P', 13, 9]],
-    variantes: vars(1061, SIN, { desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(1061, SIN, { desgaste: { manchas: [2, 3], rotas: [0, 0] } }),
   },
   // 8. La Sala de los Gusanos: oleadas de gusanos, esqueletos y un arquero; la reja de combate (al norte, los
   // cristales) baja la primera vez. Al limpiarla aparece la llave B. Al oeste, el cerrojo B (el Caballero); al este,
@@ -134,7 +135,7 @@ const T = {
   g5_gusanos: {
     tam: [1, 1], etiquetas: ['combate'], puertas: [[0, 0, 'S'], [0, 0, 'N'], [0, 0, 'W'], [0, 0, 'E']],
     marcas: [['g', 6, 7], ['g', 13, 7], ['E', 10, 5], ['P', 4, 4], ['P', 15, 4], ['2', 5, 9], ['2', 14, 8], ['2', 10, 7]],
-    variantes: vars(1071, SIN, { con: [ESTANDARTE], desgaste: { manchas: [3, 4], rotas: [1, 1] } }),
+    variantes: vars(1071, SIN, { con: [ESTANDARTE], desgaste: { manchas: [3, 4], rotas: [0, 0] } }),
   },
   // 9. La Galería de los Cristales (el puzzle de luz más largo, 2 x 1): el rayo baja, cuatro cristales lo llevan al ojo
   // y un bloque lo corta a mitad de camino. Un foso parte la sala: el puente de luz lo cruza. Resuelto, aparece la
@@ -144,7 +145,7 @@ const T = {
     marcas: [['Y', 6, 3], ['G', 6, 8], ['K', 15, 8], ['G', 21, 8], ['G', 21, 4], ['G', 33, 4], ['V', 33, 9],
       ...col('U', 26, 3, 10), ...col('U', 27, 3, 10), ['C', 35, 6], ['P', 12, 5], ['P', 30, 7]],
     luz: ['S', ['/', '\\', '\\', '/'], [[15, 8], [15, 9]]],
-    variantes: vars(1081, SIN, { con: [ESTANDARTE, BRASERO], desgaste: { manchas: [3, 4], rotas: [1, 1] } }),
+    variantes: vars(1081, SIN, { con: [ESTANDARTE, BRASERO], desgaste: { manchas: [3, 4], rotas: [0, 0] } }),
   },
   // 10. El Caballero del Juramento: sala grande (2 x 2), columnas enteras donde se aturde al embestir. Cofre de equipo
   // al limpiarla.
@@ -153,7 +154,7 @@ const T = {
     marcas: [['j', 20, 13], ['P', 9, 7], ['P', 30, 7], ['P', 9, 18], ['P', 30, 18], ['C', 20, 6]],
     variantes: vars(1091, SIN, {
       con: [ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO_LIBRE, CANDELABRO],
-      desgaste: { manchas: [4, 6], rotas: [1, 2] },
+      desgaste: { manchas: [4, 6], rotas: [0, 0] },
     }),
   },
   // 11. La Antesala: fuente, altar y, frente a la puerta grande del jefe, la mochila con la nota de Simón. Al oeste,
@@ -167,7 +168,7 @@ const T = {
   g5_firma: {
     tam: [1, 1], etiquetas: ['secreto', 'tesoro'], puertas: [[0, 0, 'E']],
     marcas: [['f', 9, 5], ['C', 13, 7]],
-    variantes: vars(1111, SIN, { con: [BRASERO], desgaste: { manchas: [1, 2], rotas: [0, 1] } }),
+    variantes: vars(1111, SIN, { con: [BRASERO], desgaste: { manchas: [1, 2], rotas: [0, 0] } }),
   },
   // 12. La Sala del Rey (3 x 2): vacía por ahora (M5.4b). Columnas enteras a los costados y las tumbas de donde van a
   // salir los esqueletos de la fase 2.
@@ -176,7 +177,7 @@ const T = {
     marcas: [...[10, 20, 39, 49].flatMap(x => [['P', x, 6], ['P', x, 17]])],
     variantes: vars(1121, SIN, {
       con: [ESTANDARTE, ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO, BRASERO, BRASERO_LIBRE, BRASERO_LIBRE, CANDELABRO, CANDELABRO],
-      desgaste: { manchas: [4, 6], rotas: [1, 2] },
+      desgaste: { manchas: [4, 6], rotas: [0, 0] },
     }),
   },
 };

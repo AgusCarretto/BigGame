@@ -470,8 +470,11 @@ func _build_decals() -> void:
 					continue
 				if _rng.randf() < float(rule["prob"]):
 					var s: Sprite2D = _sprite(rule["recorte"], rule["pieza"])
-					s.position = _cell_center(c) + Vector2(_rng.randi_range(-4, 4), _rng.randi_range(-4, 4))
-					s.flip_h = _rng.randf() < 0.5
+					# "centrado": en el medio justo de la losa (los grabados de oro del piso 5 siguen la grilla).
+					var off := Vector2(_rng.randi_range(-4, 4), _rng.randi_range(-4, 4))
+					var flip: bool = _rng.randf() < 0.5
+					s.position = _cell_center(c) + (Vector2.ZERO if rule.get("centrado", false) else off)
+					s.flip_h = flip and not rule.get("centrado", false)
 					# Tinte y transparencia opcionales, para que la mancha no grite más que el piso.
 					s.modulate = Color(rule.get("color", "#ffffff"), float(rule.get("alfa", 1.0)))
 					layer.add_child(s)

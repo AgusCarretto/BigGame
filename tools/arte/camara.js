@@ -3,7 +3,8 @@
 //   emblema tallado en una placa de piedra (32×32), emblema chico (16×16, en 32,32), mochila de Simón con la nota
 //   (32×32), la piedra de la firma (32×32), brasero de pie con brasas (32×32); abajo (y 64): alfombra roja con bordes
 //   de oro (64×32, se repite) y su punta con flecos (64×32), poste del gancho (32×64) y la clave de piedra de las
-//   puertas con el emblema (24×24, en 160,64).
+//   puertas con el emblema (24×24, en 160,64); más abajo (y 128): el mosaico del piso (96×96), dos grabados de oro
+//   para el centro de las losas (32×32) y la piedra de la firma alta (32×48, en 160,128).
 // - assets/propio/brasero_pared.png: brasero de pared, cuenco de bronce con llama grande. Tres cuadros de 32×32.
 // - assets/propio/escudo_juramento.png: escudo del Caballero del Juramento (18×22), bronce y rojo con el emblema.
 // - assets/propio/icono_coraza_juramento.png: ícono de 16×16 de la Coraza del Juramento (botín del Caballero).
@@ -78,7 +79,7 @@ function emblem(c, cx, cy, r, tones = GOLD, line = GOLD_OUT) {
 
 // --- camara.png ---
 (function atlas() {
-  const c = canvas(192, 128);
+  const c = canvas(192, 224);
   // Estandarte (0,0, 32×64): varilla de hierro, tela roja con borde de oro, el emblema y la punta de golondrina.
   rect(c, 3, 5, 26, 2, IRON[2]); rect(c, 3, 7, 26, 1, IRON[0]);
   disc(c, 3, 6, 2, 2, IRON, IRON[0]); disc(c, 28, 6, 2, 2, IRON, IRON[0]);
@@ -168,6 +169,52 @@ function emblem(c, cx, cy, r, tones = GOLD, line = GOLD_OUT) {
   for (let y = 0; y < 22; y++) { const half = 11.8 - y * 0.18; for (let x = Math.ceil(12 - half); x <= Math.floor(11 + half); x++) put(c, 160 + x, 65 + y, STONE[y === 0 || x <= 12 - half + 1 ? 4 : (y > 18 ? 1 : 2 + (rnd() < 0.15 ? 1 : 0))]); }
   emblem(c, 172, 76, 7.5);
   outline(c, 160, 64, 24, 24, STONE_OUT);
+  // Pulido, ronda 2. Mosaico del piso (0,128, 96×96): el sol de los Diez embutido en oro en la piedra, para el centro
+  // de las salas grandes. Solo líneas de oro y piedra oscura entre ellas (el piso se ve a través).
+  const MC = [48, 176], ring = (r0, r1, col) => {
+    for (let y = 128; y < 224; y++) for (let x = 0; x < 96; x++) {
+      const d = Math.hypot(x + 0.5 - MC[0], y + 0.5 - MC[1]);
+      if (d >= r0 && d < r1) put(c, x, y, typeof col === 'function' ? col(x, y) : col);
+    }
+  };
+  const lit = (x, y) => (x + y < MC[0] + MC[1] - 6 ? GOLD[3] : GOLD[2]);
+  ring(44, 47, hex('#1e1610', 150));
+  ring(45, 46.6, lit);
+  ring(38, 39.6, lit);
+  // Diez marcas entre los dos anillos, una por cada uno del juramento.
+  for (let k = 0; k < 10; k++) {
+    const a = -Math.PI / 2 + k * Math.PI / 5;
+    for (let d = 39.5; d < 45; d += 0.5) put(c, MC[0] + Math.cos(a) * d, MC[1] + Math.sin(a) * d, GOLD[1]);
+    disc(c, MC[0] + Math.cos(a) * 42.2, MC[1] + Math.sin(a) * 42.2, 1.6, 1.6, GOLD, null);
+  }
+  // Diez rayos finos que salen del sol y se afinan.
+  for (let k = 0; k < 10; k++) {
+    const a = -Math.PI / 2 + k * Math.PI / 5 + Math.PI / 10;
+    for (let d = 16; d < 36; d += 0.4) {
+      const w = (36 - d) / 20 * 2.2;
+      for (let s = -w; s <= w; s += 0.5) put(c, MC[0] + Math.cos(a) * d - Math.sin(a) * s, MC[1] + Math.sin(a) * d + Math.cos(a) * s, Math.abs(s) > w - 0.6 ? GOLD[1] : lit(MC[0] + Math.cos(a) * d, MC[1] + Math.sin(a) * d));
+    }
+  }
+  ring(12, 15, hex('#1e1610', 150));
+  emblem(c, MC[0], MC[1], 13);
+  // Grabados (96,128 y 128,128): un rombo y un anillo de oro embutidos en el centro de la losa.
+  for (let k = -5; k <= 5; k++) { const w = 5 - Math.abs(k); put(c, 112 - w, 144 + k, GOLD[k < 0 ? 3 : 2]); put(c, 112 + w, 144 + k, GOLD[k < 0 ? 2 : 1]); }
+  put(c, 112, 144, GOLD[3]); put(c, 111, 144, GOLD[1]); put(c, 113, 144, GOLD[1]); put(c, 112, 143, GOLD[1]); put(c, 112, 145, GOLD[1]);
+  for (let a = 0; a < 48; a++) { const t = a / 48 * Math.PI * 2; put(c, 144 + Math.cos(t) * 5.5, 144 + Math.sin(t) * 5.5, Math.cos(t) + Math.sin(t) < 0 ? GOLD[3] : GOLD[1]); }
+  for (let k = 0; k < 4; k++) { const t = k * Math.PI / 2; put(c, 144 + Math.cos(t) * 8, 144 + Math.sin(t) * 8, GOLD[2]); }
+  // Piedra de la firma alta (160,128, 32×48): estela de punta redonda, renglones con oro en el surco, el sol arriba y
+  // la baba dibujada abajo.
+  for (let y = 132; y < 174; y++) for (let x = 165; x < 187; x++) {
+    if (y < 142 && Math.hypot(x + 0.5 - 176, (y + 0.5 - 142) * 1.1) > 11) continue;
+    const e = (x === 165 || Math.hypot(x + 0.5 - 176, y + 0.5 - 142) > 10 && y < 142) ? 4 : x === 186 ? 1 : y > 170 ? 1 : 2 + (rnd() < 0.18 ? 1 : 0);
+    put(c, x, y, STONE[e]);
+  }
+  emblem(c, 176, 140, 5.5);
+  for (const [x0, y, w] of [[169, 150, 14], [169, 154, 10], [169, 158, 13]]) for (let i = 0; i < w; i++) if (rnd() > 0.12) { put(c, x0 + i, y, GOLD[1]); put(c, x0 + i, y - 1, STONE[1]); }
+  for (const [x, y] of [[178, 163], [179, 162], [180, 162], [181, 163], [182, 164], [177, 164], [177, 165], [182, 165], [178, 166], [179, 166], [180, 166], [181, 166]]) put(c, x, y, GOLD[2]);
+  put(c, 179, 164, GOLD[1]); put(c, 181, 164, GOLD[1]);
+  rect(c, 163, 172, 26, 4, STONE[1]); rect(c, 163, 172, 26, 1, STONE[3]);
+  outline(c, 160, 128, 32, 48, STONE_OUT);
   encode(out('camara.png'), c);
 })();
 

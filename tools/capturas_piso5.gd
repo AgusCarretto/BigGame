@@ -89,6 +89,8 @@ func _initialize() -> void:
 		k.apply_hit(99999, k.global_position + Vector2(0, -30), 0.0)
 		await _wait(0.4)
 		await _shot("10e_remate")
+		# Que termine el remate y se vaya el cartel antes de seguir (si no, queda detrás del texto de la firma).
+		await _wait(6.0)
 	# La nota de Simón y la firma.
 	await _goto("descanso", Vector2(40, -30))
 	main.call("_read_spot", "nota")

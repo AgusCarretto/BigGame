@@ -23,7 +23,7 @@
 			"prob": 0
 		},
 		"voltear": true,
-		"tinte": "#8e8272"
+		"tinte": "#7a6e60"
 	},
 	"pared": {
 		"recorte": "pared",
@@ -73,8 +73,8 @@
 		"fps": 7,
 		"luz": {
 			"color": "#ffb25a",
-			"energia": 1.15,
-			"escala": 2.6,
+			"energia": 0.85,
+			"escala": 2.3,
 			"titileo": 0.12,
 			"sombras": false,
 			"alto": 12
@@ -109,12 +109,11 @@
 			"alfa": 0.35
 		},
 		{
-			"recorte": "suciedad",
-			"pieza": "musgo_a",
-			"prob": 0.02,
-			"donde": "junto_pared",
-			"color": "#a89a6a",
-			"alfa": 0.5
+			"recorte": "camara",
+			"pieza": "grabado_a",
+			"prob": 0.045,
+			"centrado": true,
+			"alfa": 0.8
 		}
 	],
 	"decoracion": [
@@ -132,7 +131,7 @@
 			"pieza": "emblema",
 			"donde": "pared_norte",
 			"cantidad": [
-				1,
+				0,
 				1
 			]
 		}
@@ -140,7 +139,7 @@
 	"lejos_de_spawn": 3,
 	"luz": {
 		"ambiente": "#ecc898",
-		"brillo": 0.98
+		"brillo": 0.9
 	},
 	"polvo": {
 		"cantidad": 22,
@@ -159,14 +158,14 @@
 			3,
 			5
 		],
-		"musgo": 0.05,
+		"musgo": 0,
 		"rotas": [
 			2,
 			3
 		],
 		"grietas": [
-			1,
-			2
+			2,
+			3
 		]
 	},
 	"sin_solidos": [
@@ -184,6 +183,7 @@
 		]
 	],
 	"_comentario_pulido": "Pulido M5.4a, ronda 1: piso propio de losas talladas con borde de oro (Tile C de LPC Revised, OGA-BY) en lugar de la losa gris de las galerías (con el dorado se veía lila), sin calaveras sueltas, columnas de piedra más oscura (las de arena parecían de plástico), menos viñeta (el centro de las salas grandes quedaba oscuro), y la clave de piedra con el sol arriba de cada puerta (el punto de 16 px parecía una moneda).",
+	"_comentario_pulido2": "Pulido M5.4a, ronda 2: más oscura (braseros de pared con menos alcance, piso más oscuro y ambiente más bajo: se ven charcos de luz), sin baldosas rotas ni musgo (en la antesala del Rey se leían como agujeros negros y suciedad), rombos de oro en el centro de algunas losas (el anillo se leía como una C suelta) (\"centrado\"), grietas finas en las juntas y el medallón de la pared en algunas salas, no en todas.",
 	"emblema_puertas": {
 		"region": [
 			160,
@@ -239,6 +239,18 @@
 					64,
 					32,
 					64
+				],
+				"grabado_a": [
+					96,
+					128,
+					32,
+					32
+				],
+				"grabado_b": [
+					128,
+					128,
+					32,
+					32
 				]
 			},
 			"pie": {

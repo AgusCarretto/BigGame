@@ -8,7 +8,7 @@ extends StaticBody2D
 signal read(kind: String)
 
 const TEX: Texture2D = preload("res://assets/propio/camara.png")
-const REGIONS: Dictionary = {"nota": Rect2(64, 0, 32, 32), "firma": Rect2(96, 0, 32, 32)}
+const REGIONS: Dictionary = {"nota": Rect2(64, 0, 32, 32), "firma": Rect2(160, 128, 32, 48)}
 
 var kind: String = "nota"
 
@@ -33,9 +33,11 @@ func _ready() -> void:
 	s.region_enabled = true
 	s.region_rect = REGIONS.get(kind, REGIONS["nota"])
 	s.centered = false
-	s.position = Vector2(-16, -30)
+	s.position = Vector2(-16, -46 if kind == "firma" else -30)
 	s.show_behind_parent = true
 	add_child(s)
+	if kind == "firma":
+		_glow()
 	var use := Interactable.new()
 	use.name = "Use"
 	use.verb = Interactable.Verb.READ if kind == "firma" else Interactable.Verb.LOOK
@@ -44,3 +46,21 @@ func _ready() -> void:
 	use.bubble_offset = Vector2(0, -44)
 	use.used.connect(func() -> void: read.emit(kind))
 	add_child(use)
+
+
+## Pulido, ronda 2: la firma brilla apenas, para que se distinga de la pared y llame a leerla.
+func _glow() -> void:
+	var g := Sprite2D.new()
+	g.name = "Glow"
+	g.texture = FirePiece._glow()
+	g.modulate = Color(1.0, 0.8, 0.45, 0.32)
+	g.scale = Vector2.ONE * 0.45
+	g.position = Vector2(0, -24)
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	g.material = add
+	g.show_behind_parent = true
+	add_child(g)
+	var tw := g.create_tween().set_loops()
+	tw.tween_property(g, "modulate:a", 0.16, 2.2).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(g, "modulate:a", 0.32, 2.2).set_trans(Tween.TRANS_SINE)

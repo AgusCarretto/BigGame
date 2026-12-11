@@ -117,6 +117,7 @@ func _ready() -> void:
 		_build_hooded(r)
 		_build_well(r)
 		_build_reading(r)
+		_build_mosaic(r)
 		_build_carpet(r)
 		_build_niches(r)
 		_build_window(r)
@@ -392,6 +393,22 @@ func _build_well(r: Dictionary) -> void:
 
 ## M5.4a, pulido: una alfombra roja con bordes de oro marca el eje de la sala ("alfombra": [columna, fila de arriba,
 ## fila de abajo], en tiles de la sala; dos tiles de ancho). Las puntas llevan flecos.
+## Pulido M5.4a, ronda 2: el sol de los Diez embutido en el piso (camara.png, 96 x 96), centrado en "mosaico":
+## [x, y] en tiles de la sala (acepta medios). Va debajo de la alfombra.
+func _build_mosaic(r: Dictionary) -> void:
+	var cfg: Array = r["cfg"].get("mosaico", [])
+	if cfg.size() < 2:
+		return
+	var s := Sprite2D.new()
+	s.name = "Mosaic_%s" % r["id"]
+	s.texture = ReadingSpot.TEX
+	s.region_enabled = true
+	s.region_rect = Rect2(0, 128, 96, 96)
+	s.position = FloorPlan.px_rect(r).position + Vector2(float(cfg[0]), float(cfg[1])) * FloorPlan.TILE
+	s.z_index = -19
+	add_child(s)
+
+
 func _build_carpet(r: Dictionary) -> void:
 	var cfg: Array = r["cfg"].get("alfombra", [])
 	if cfg.size() < 3:
