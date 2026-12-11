@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-11, al cerrar el sub-hito M5.4a. Versión **0.16.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-11, al cerrar el sub-hito M5.4b. Versión **0.17.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -33,6 +33,14 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
   - dos rondas de pulido visual.
 
   → `docs/decisiones-m5.md`.
+- **El Rey Esqueleto y el cierre de la zona 1 (M5.4b, v0.17.0):**
+  - el Rey en tres fases (escudo; tumbas, esqueletos y huesos; sin escudo, combo y salto con piedras), con transiciones claras;
+  - el remate: cámara lenta, el sello que se parte, la Espada y la Corona del Rey, "Zona 1 completada" y el portal de vuelta;
+  - al volver, la fiesta en la posada, Simón, Elías y la flor de luna; el "Ahora:" final;
+  - dos rondas de pulido visual (`docs/capturas-pulido/rey/`).
+
+  → `docs/decisiones-m5.md`.
+- **El contenido de la zona 1 está completo:** cinco pisos, cinco jefes o élites, el Rey y el cierre de la historia de la zona.
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
 ## Decisiones vigentes más importantes
@@ -64,11 +72,14 @@ Resumidas; el detalle está en el doc de cada una.
 7. **El oro de la aldea** (decisión del usuario pendiente; no se toca hasta entonces). Desde R2.5 el oro levantado en la superficie va directo al guardado y no aparece como "+N". Pero al morir, `Progress.die()` saca el 30 % de **todo** el oro que llevás (guardado + bajada; solo el cofre de guardado está a salvo), como dice M4: si juntás 50 en la aldea, bajás y caés, perdés 15. El cambio de R2.5 solo movió dónde se cuenta, no cuánto se arriesga. El texto del "+N" ("Oro de esta bajada: si caés, perdés una parte.") puede dar a entender que solo se arriesga lo verde: una opción es "Verde: oro de esta bajada. Si caés, perdés el 30 % de tu oro."
 8. Los "Pendiente de decidir" de `CLAUDE.md` (iconos de objetos, lanza, bomba y piezas chicas).
 
-## Próximo paso: M5, pisos 2 a 5
+## Próximo paso
 
-**Sigue el M5.4b: el Rey Esqueleto** en la Sala del Rey (`g5_jefe`, vacía; columnas a los costados, alfombra y mosaico al norte). Del diseño: corona, capa y escudo que se parte, fase 2 con esqueletos que salen de las tumbas, el trono, su remate y el cierre de la zona 1 con la historia (`docs/diseno/historia.md`). El "Ahora:" del piso 5 ya está; falta el del jefe vencido.
+**La zona 1 está completa (M5 cerrado).** Lo que sigue, a decidir:
+- una prueba de un tester de punta a punta (desde partida nueva hasta el Rey), sobre todo para medir la dificultad del Rey (pensado para 2 a 4 intentos);
+- los pendientes de abajo;
+- la zona 2.
 
-Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1, M5.2, M5.3 y M5.4a hechos; sigue el M5.4b (el Rey Esqueleto).**
+M5, un sub-hito por piso (todos hechos):
 
 | Sub-hito | Piso | Nombre | Nuevo | Élite o jefe |
 |---|---|---|---|---|
@@ -76,7 +87,7 @@ Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1, M5.
 | ~~M5.2~~ | 3 | Las Minas (hecho) | cofre grande con las Bombas, rocas y paredes agrietadas, volver a los pisos 1 y 2 | Gusano de Roca |
 | ~~M5.3~~ | 4 | El Osario (hecho) | más pelea: arqueros y oleadas, caminos con luz (espejos), la Encapuchada | Dos Capitanes Esqueleto |
 | ~~M5.4a~~ | 5 | La Cámara del Juramento (hecho, sin el Rey) | todo combinado, llave grande del jefe | Caballero del Juramento (élite) |
-| M5.4b | 5 | La Sala del Rey | el jefe de la zona y el cierre de la historia | El Rey Esqueleto |
+| ~~M5.4b~~ | 5 | La Sala del Rey (hecho) | el jefe de la zona y el cierre de la historia | El Rey Esqueleto |
 
 Cada sub-hito: piso en `data/rooms/zona1/pisoN.json` con sus plantillas (`tools/mapas/`), enemigos nuevos, test del piso, capturas, decisiones en su doc, versión y publicación. Diseño sala por sala: `docs/diseno/mazmorra-zona1.md`; assets que faltan: `docs/diseno/assets-faltantes.md`; historia de cada piso: `docs/diseno/historia.md`.
 
@@ -90,6 +101,8 @@ Pendientes que dejó el M5.3:
 - el "Ahora:" de los pisos 2 a 5 (hecho en el M5.4a).
 
 Pendientes que dejó el M5.4a: la pared y las columnas propias de la Cámara (hoy, las de las galerías teñidas), una hoja propia para el Caballero y la luz de las velas de los candelabros de pie (hoy, solo brillo).
+
+Pendientes que dejó el M5.4b: hoja propia del Rey (hoy, el esqueleto LPC al doble con corona, capa y escudo propios); probar la dificultad con un tester; el HUD tapa el respaldo del trono durante la pelea; las PROPUESTAS de historia (la fiesta, Elías, el botín) en `docs/decisiones-m5.md`.
 
 ## "Ahora:" de los pisos 2 a 5 (aplicado en el M5.4a: B en los pisos 2 a 4, A en el 5)
 

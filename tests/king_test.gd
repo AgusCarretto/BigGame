@@ -187,9 +187,13 @@ func _initialize() -> void:
 	_check(p.get_health().hp < php, "el combo pega si te quedás")
 	_check_eq(int(king.get("_combo_i")), (cfg["combo_avisos"] as Array).size(), "tres cortes, cada uno con su aviso")
 	_check_eq(int(king.get("_sp_step")), 2, "después queda quieto un rato: la ventana para pegarle")
-	p.global_position = king.global_position + Vector2(0, 300)
+	p.global_position = king.global_position + Vector2(240, 0)
 	p.reset_physics_interpolation()
-	await _real(float(cfg["combo_recupera"]) + 0.2)
+	# Lejos pero dentro de la sala (fuera de ella los enemigos se quedan quietos).
+	var waited: float = 0.0
+	while king.special() == SkeletonKing.Special.COMBO and waited < float(cfg["combo_recupera"]) * 4.0:
+		await _real(0.1)
+		waited += 0.1
 	_check(king.special() != SkeletonKing.Special.COMBO, "y después vuelve a perseguir")
 
 	_section("fase 3: el salto y las piedras")

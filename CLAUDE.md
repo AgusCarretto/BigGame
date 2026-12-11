@@ -285,6 +285,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Letras nuevas: `j` Caballero del Juramento (`OathKnight`: el escudo solo lo parte una bomba; botín: Coraza del Juramento), `m` mochila de Simón y `f` firma (`ReadingSpot`, `Main._read_spot`).
   - Sala: `"alfombra": [x, y0, y1]`, `"mosaico": [x, y]`, `"musica"` en `salas.json`. La puerta grande abre a la Sala del Rey, vacía hasta el M5.4b.
   - Arte: `tools/arte/camara.js`; piso Tile C de LPC Revised. Tests: `floor5_test`, `knight_test`, `hooded_gate_test`. Capturas: `tools/capturas_piso5.gd`; FPS: `tools/medir_fps_piso5.gd`; pulido en `docs/capturas-pulido/mazmorra-piso5/`.
+- **M5.4b, el Rey Esqueleto y el cierre de la zona 1 (v0.17.0):** decisiones en `docs/decisiones-m5.md` (sección M5.4b). Con esto, el contenido de la zona 1 está completo.
+  - `SkeletonKing` (letra `k`, `data/enemies.json` → `rey`): fase 1 escudo (solo la bomba lo aturde de verdad), fase 2 tumbas (`"e"`, grupo `rey_esbirros`) y huesos (`BoneShot`), fase 3 sin escudo, combo y salto con piedras (`FallingRock`). Transiciones invulnerables con el daño cortado en el umbral.
+  - `KingHall` (`game/dungeon/king_hall.gd`): trono, tumbas, sello y luz, desde `"trono"`, `"tumbas"`, `"mosaico"` y `"portal"` de la sala. La puerta `grande` de una sala `jefe` se cierra en la pelea (`DungeonFloor._boss_door`).
+  - Remate: `Main._king_finale` (sello que se parte, Espada y Corona del Rey, "Zona 1 completada", portal). `GameCamera.focus` encuadra al Rey y al sello.
+  - Historia: `Progress.story["rey"]` 0 a 3; la fiesta (`StoryDirector._party`) y Elías (`_king_elias`, misión `flor`). `Clock.seals()` cuenta jefes de zona vencidos.
+  - Arte: `tools/arte/rey.js`; música `king()` en `musica.js`. Tests: `king_test`, `king_story_test`. Capturas: `tools/capturas_rey.gd`; FPS: `tools/medir_fps_rey.gd`; pulido en `docs/capturas-pulido/rey/`.
 
 ## Pendiente de decidir
 

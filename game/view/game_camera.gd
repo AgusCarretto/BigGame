@@ -10,6 +10,13 @@ var smoothing: float = 9.0
 var lead: float = 10.0
 var kick_return: float = 14.0
 var reduce_effects: bool = false
+## M5.4b: algo que también tiene que verse (el Rey en su pelea, el sello en el remate). La cámara se corre hacia ahí
+## `focus_weight` de la distancia, sin dejar al jugador afuera de la pantalla (FOCUS_MAX).
+var focus: Node2D
+var focus_weight: float = 0.0
+## Mirar solo el foco, sin el límite (la presentación del Rey, la rotura del sello).
+var focus_full: bool = false
+const FOCUS_MAX: Vector2 = Vector2(200, 100)
 
 var _pos: Vector2
 var _kick: Vector2 = Vector2.ZERO
@@ -120,6 +127,9 @@ func _target_point() -> Vector2:
 		# Se adelanta hasta `lead` px hacia donde camina, proporcional a la velocidad (llega al máximo a 110 px/s).
 		var v: Vector2 = target.get("velocity")
 		p += v / maxf(110.0, v.length()) * lead
+	if focus != null and is_instance_valid(focus) and focus_weight > 0.0:
+		var d: Vector2 = (focus.global_position + Vector2(0, -40) - p) * focus_weight
+		p += d if focus_full else d.clamp(-FOCUS_MAX, FOCUS_MAX)
 	return p
 
 

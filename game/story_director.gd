@@ -439,12 +439,27 @@ func _party() -> void:
 	if not is_instance_valid(main) or not (main.room is Village) or int(Progress.story.get("rey", 0)) != 1:
 		_busy = false
 		return
+	# Un corte: la pantalla se oscurece (la escena pasa en la posada, esa noche) y vuelve con la aldea de noche.
+	var veil := CanvasLayer.new()
+	veil.layer = 11
+	main.add_child(veil)
+	var card := ColorRect.new()
+	card.color = Color(0.04, 0.03, 0.05, 0.0)
+	card.set_anchors_preset(Control.PRESET_FULL_RECT)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	veil.add_child(card)
+	var t := card.create_tween().set_ignore_time_scale(true)
+	t.tween_property(card, "color:a", 0.93, 0.6)
+	await t.finished
 	# "Esa noche": si todavía es de día, el reloj salta a la noche.
 	if Progress.hour >= float(Clock.cfg()["amanecer"]) and Progress.hour < 21.0:
 		Clock.set_hour(21.0)
 	main.sfx("levelup", 0.7)
 	_scene([["", "STORY_KING_PARTY_1"], ["", "STORY_KING_PARTY_2"], ["aldeana", "STORY_KING_PARTY_3"], ["simon", "STORY_KING_PARTY_4"], ["", "STORY_KING_PARTY_5"], ["simon", "STORY_KING_PARTY_6"]], func() -> void:
 		Progress.story["rey"] = 2
+		var back := card.create_tween().set_ignore_time_scale(true)
+		back.tween_property(card, "color:a", 0.0, 0.8)
+		back.tween_callback(veil.queue_free)
 		_on_stage_changed()
 		main.save())
 

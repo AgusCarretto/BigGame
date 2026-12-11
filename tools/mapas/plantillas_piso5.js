@@ -177,8 +177,13 @@ const T = {
     tam: [3, 2], etiquetas: ['jefe'], puertas: [[1, 1, 'S']],
     marcas: [...[10, 20, 39, 49].flatMap(x => [['P', x, 6], ['P', x, 17]]), ['k', 29, 6], ['C', 29, 13]],
     variantes: vars(1121, SIN, {
-      con: [ESTANDARTE, ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO, BRASERO],
-      desgaste: { manchas: [4, 6], rotas: [0, 0] },
+      // Pulido M5.4b: candelabros contra las paredes (luz en los costados, donde están las tumbas), cascotes del techo
+      // (en la fase 3 caen piedras) y cadenas en la pared del fondo.
+      con: [ESTANDARTE, ESTANDARTE, ESTANDARTE, BRASERO, BRASERO, BRASERO, BRASERO,
+        R('luz_pie', 'candelabro', 'junto_pared', [2, 3], { brillo: { color: '#ffd890', energia: 0.6, escala: 0.9 }, choca: [10, 6], lejos_de_botones: true }),
+        R('rocas', 'piedrita_a', 'libre', [5, 7], { lejos_de_botones: true }), R('rocas', 'guijarro_a', 'libre', [4, 6], { lejos_de_botones: true }),
+        R('suciedad', 'cadenas', 'pared_norte', [1, 2])],
+      desgaste: { manchas: [6, 8], rotas: [0, 0] },
     }),
   },
 };

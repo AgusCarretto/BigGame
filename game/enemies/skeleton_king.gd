@@ -175,7 +175,8 @@ func _begin_transition(n: int) -> void:
 	state = State.RECOVER
 	_timer = 0.4
 	_visual.set_tint(0.0)
-	_visual.play("hurt", Vector2.DOWN, 1.0, false)
+	# De pie, de frente: levanta la espada despacio (se lee como "está por pasar algo", no como si cayera).
+	_visual.play_for("slash", Vector2.DOWN, _trans_len * 0.55)
 	phase_changing.emit(n)
 
 
@@ -234,8 +235,8 @@ func _transition(delta: float) -> void:
 	_trans -= delta
 	velocity = Vector2.ZERO
 	_aura.queue_redraw()
-	# Late en rojo mientras dura: está cambiando.
-	_visual.set_tint(0.25 + 0.25 * sin(_t * 14.0))
+	# Destellos cortos mientras dura (no un tinte fijo: la silueta se tiene que leer).
+	_visual.set_tint(0.35 if fmod(_t, 0.5) < 0.08 else 0.0)
 	if not _event_done and _trans <= _trans_len * 0.55:
 		_event_done = true
 		if _next == 3:
@@ -532,7 +533,7 @@ func _place_crown() -> void:
 			dx = -2.0
 		CharacterVisual.RIGHT:
 			dx = 2.0
-	_crown.position = Vector2(dx, -112.0 + _visual.position.y)
+	_crown.position = Vector2(dx, -97.0 + _visual.position.y)
 	_crown.scale = Vector2(1.5, 1.5)
 	_crown.z_index = 1
 
@@ -547,7 +548,7 @@ func _draw_cape() -> void:
 	var top: float = -78.0 + lift
 	var bottom: float = -10.0 + lift
 	var w_top: float = 15.0
-	var w_bot: float = 22.0 if f in [CharacterVisual.UP, CharacterVisual.DOWN] else 16.0
+	var w_bot: float = 27.0 if f in [CharacterVisual.UP, CharacterVisual.DOWN] else 18.0
 	var shift: float = 0.0
 	match f:
 		CharacterVisual.LEFT:

@@ -1341,8 +1341,17 @@ func _king_setup(k: SkeletonKing) -> void:
 	k.woke.connect(func() -> void:
 		var b := SpeechBubble.new()
 		room.add_child(b)
-		b.global_position = k.global_position + Vector2(0, -124)
+		# Al costado de la cabeza: arriba quedaría debajo del HUD (y el HUD lo transparenta).
+		b.global_position = k.global_position + Vector2(76, -44)
 		b.say(tr("KING_INTRO"), 2.4)
+		# La cámara lo mira mientras habla y después lo mantiene a la vista (sin dejar al jugador afuera).
+		camera.focus = k
+		camera.focus_weight = 0.8
+		camera.focus_full = true
+		get_tree().create_timer(float(k.cfg["presentacion"]) * 0.8, true, false, true).timeout.connect(func() -> void:
+			if is_instance_valid(camera) and camera.focus == k:
+				camera.focus_full = false
+				camera.focus_weight = 0.4)
 		camera.shake(2.5, 0.4)
 		_sfx("anvil", 0.45)
 		_music("rey"))
@@ -1417,7 +1426,8 @@ func _king_finale(k: SkeletonKing) -> void:
 	var b := SpeechBubble.new()
 	room.add_child(b)
 	b.global_position = at + Vector2(0, -96)
-	b.say(tr("KING_LAST"), float(cfg.get("rey_frase", 2.6)))
+	# El globo va con reloj de juego (en cámara lenta): se escala para que dure lo mismo en tiempo real.
+	b.say(tr("KING_LAST"), (float(cfg.get("rey_frase", 2.6)) - 0.5) * float(cfg["camara_lenta"]))
 	await get_tree().create_timer(float(cfg.get("rey_frase", 2.6)), true, false, true).timeout
 	if room != my_room:
 		fx.set_base_time_scale(1.0)
@@ -1436,9 +1446,12 @@ func _king_finale(k: SkeletonKing) -> void:
 	if room != my_room:
 		fx.set_base_time_scale(1.0)
 		return
-	# El sello se rompe y la luz del fondo se apaga.
+	# El sello se rompe y la luz del fondo se apaga (la cámara lo mira).
 	var seal_time: float = float(cfg.get("sello", 2.6))
 	if hall:
+		camera.focus = hall.seal_node()
+		camera.focus_weight = 0.85
+		camera.focus_full = true
 		hall.break_seal(seal_time)
 		_sfx("anvil", 0.4)
 		get_tree().create_timer(seal_time * 0.25, true, false, true).timeout.connect(func() -> void:
@@ -1455,6 +1468,8 @@ func _king_finale(k: SkeletonKing) -> void:
 	if room != my_room:
 		return
 	VictoryBanner.show_on(hud, tr("ZONE1_DONE"))
+	camera.focus = null
+	camera.focus_full = false
 	_sfx("levelup", 0.8)
 	if is_instance_valid(_king_portal):
 		_king_portal.open()

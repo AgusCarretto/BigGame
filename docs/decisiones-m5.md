@@ -283,3 +283,41 @@ Diseño de base: `docs/diseno/mazmorra-zona1.md` §12 (piso 5) y §1. Capturas y
 - **El Rey Esqueleto, el trono y las tumbas:** M5.4b.
 - **La pared y las columnas propias de la Cámara:** siguen siendo las de las galerías, teñidas (`assets-faltantes.md`).
 - `.claude/settings.json` y la regla del oro de la aldea siguen pendientes de tu decisión (`docs/estado.md`).
+
+## M5.4b: el Rey Esqueleto y el cierre de la zona 1 (v0.17.0)
+
+### La pelea
+
+- **Tres fases, cada una con una idea nueva** (`SkeletonKing`, letra `k`, valores en `data/enemies.json` → `rey`):
+  1. **Escudo.** Como el Capitán: bloquea de frente, la guardia se abre después del tajo y lo aturde la embestida contra una columna. La espada no lo raja: solo una bomba lo aturde de verdad (lo que enseñó el Caballero).
+  2. **Tumbas y huesos.** Se abren cuatro tumbas y salen esqueletos (dos vivos como máximo, de las tumbas más lejos del jugador, sin oro); tira abanicos de cinco huesos con aviso en líneas rojas (esquivar proyectiles, como con los arqueros).
+  3. **Sin escudo.** Se le parte solo en la transición; combo de tres cortes con aviso cada uno (con ventana para pegarle al final) y salto sobre el jugador que hace caer piedras del techo (sombra con aviso; la que cae sobre el jugador, última).
+- **Transiciones:** a los 2/3 y al 1/3 de la vida. El daño se corta en el umbral (nunca se saltea una fase) y el Rey es invulnerable durante 2,6 s: pausa, sacudida, cambio de luz de la sala (dorada, verde, roja), algo que se rompe (las tumbas, el escudo) y en la 3 la música cambia a `rey_furia`.
+- **No se traba:** las transiciones son por tiempo; el salto valida dónde cae (dentro de la sala, fuera de columnas); los especiales devuelven el choque al terminar; los esqueletos se mueren con el Rey; la puerta grande se cierra al entrar y se abre al limpiar.
+- **Reglas de M4:** revivir sí, pergamino no (sala de jefe), cerrar la app vuelve a armar la sala con el Rey entero (`Incursion.set_fight`).
+- **Dificultad:** 1500 de vida; pensado para ganar en 2 a 4 intentos con el equipo del piso 5. Sin probar con un tester todavía.
+
+### El remate
+
+- Cámara lenta, última frase del Rey, se desarma en huesos y la corona cae; la cámara va al sello del mosaico, que se parte como evento propio (brillo, columna de luz, grietas, esquirlas, la luz titila y se apaga). Cartel "¡Cae el Rey Esqueleto!" y después "Zona 1 completada".
+- Se abre el portal de vuelta en el mosaico; queda abierto para siempre (sello roto en `DungeonState`, `KingHall.set_broken`).
+- **Botín (PROPUESTA):** la Espada del Rey (arma, mejor que la Hoja Gemela) en el cofre de la sala y la Corona del Rey (material, se vende a 150). La historia nombra la corona; la espada es lo mínimo para que el jefe final de la zona dé equipo como los élites.
+- `Clock.seals()` cuenta un sello por jefe de zona vencido (antes, pisos / 5): la noche se alarga al romperlo, como dice la leyenda.
+
+### La historia
+
+- `Progress.story["rey"]`: 0 sin vencer, 1 vencido, 2 después de la fiesta, 3 después de Elías. No se agregaron etapas: la etapa sigue siendo `libre`.
+- **La fiesta (PROPUESTA en la forma):** al volver a la aldea, una escena narrada con fundido a negro: esa noche, en la posada El Farol, Bruno canta, Leo hace de Rey con una olla, una aldeana celebra la noche tranquila (la ironía es del canon: los sellos alargan la noche, pero nadie lo sabe todavía) y Simón brinda por Alma. Después, afuera, Simón confiesa que tuvo miedo. Simón no miente: solo dice lo que sintió.
+- **Elías (PROPUESTA):** habla del Libro ("los que velan abajo van a caer ante tu mano; uno ya cayó"), sin decir qué son los sellos, y le pide la flor de luna para la tumba de Marta (la misión `flor`, que ya existía).
+- **Amparo:** es la Encapuchada y no habla con Alma en la zona 1; no aparece en la aldea (canon).
+- **"Ahora:" final:** Volver a la aldea → Hablar con Elías → la flor de luna → "Explorar la Hondonada" (cuando todo lo de la zona 1 está hecho). Todo apunta a cosas que existen.
+
+### Arte y sonido
+
+- Propio: `tools/arte/rey.js` (trono, tumbas, corona, escudo e iconos); la capa se dibuja por código. Música: `king()` en `tools/arte/musica.js` (`musica_rey`, `musica_rey_furia`).
+- Pulido: dos rondas en `docs/capturas-pulido/rey/` (FPS en su `resumen.md`).
+
+### Lo que no se tocó
+
+- `.claude/settings.json` y la regla del oro de la aldea (pendientes de tu decisión).
+- Hoja propia del Rey (hoy, el esqueleto LPC al doble con corona, capa y escudo propios).

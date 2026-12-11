@@ -124,12 +124,60 @@
 						18,
 						8
 					]
+				},
+				{
+					"recorte": "luz_pie",
+					"pieza": "candelabro",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"brillo": {
+						"color": "#ffd890",
+						"energia": 0.6,
+						"escala": 0.9
+					},
+					"choca": [
+						10,
+						6
+					],
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "rocas",
+					"pieza": "piedrita_a",
+					"donde": "libre",
+					"cantidad": [
+						5,
+						7
+					],
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "rocas",
+					"pieza": "guijarro_a",
+					"donde": "libre",
+					"cantidad": [
+						4,
+						6
+					],
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "suciedad",
+					"pieza": "cadenas",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						2
+					]
 				}
 			],
 			"desgaste": {
 				"manchas": [
-					4,
-					6
+					6,
+					8
 				],
 				"rotas": [
 					0,
@@ -247,12 +295,60 @@
 						18,
 						8
 					]
+				},
+				{
+					"recorte": "luz_pie",
+					"pieza": "candelabro",
+					"donde": "junto_pared",
+					"cantidad": [
+						2,
+						3
+					],
+					"brillo": {
+						"color": "#ffd890",
+						"energia": 0.6,
+						"escala": 0.9
+					},
+					"choca": [
+						10,
+						6
+					],
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "rocas",
+					"pieza": "piedrita_a",
+					"donde": "libre",
+					"cantidad": [
+						5,
+						7
+					],
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "rocas",
+					"pieza": "guijarro_a",
+					"donde": "libre",
+					"cantidad": [
+						4,
+						6
+					],
+					"lejos_de_botones": true
+				},
+				{
+					"recorte": "suciedad",
+					"pieza": "cadenas",
+					"donde": "pared_norte",
+					"cantidad": [
+						1,
+						2
+					]
 				}
 			],
 			"desgaste": {
 				"manchas": [
-					4,
-					6
+					6,
+					8
 				],
 				"rotas": [
 					0,

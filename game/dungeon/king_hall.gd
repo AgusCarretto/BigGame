@@ -60,8 +60,8 @@ func _ready() -> void:
 	# Detrás del trono, contra la pared: la luz del sello (brillo aditivo y una luz chica que tiñe el piso).
 	_glow = Sprite2D.new()
 	_glow.texture = FirePiece._glow()
-	_glow.position = throne_pos + Vector2(0, -40)
-	_glow.scale = Vector2(2.6, 2.0)
+	_glow.position = throne_pos + Vector2(0, -80)
+	_glow.scale = Vector2(3.6, 3.0)
 	_glow.modulate = Color(GLOW, 0.5)
 	_glow.z_index = -18
 	var add := CanvasItemMaterial.new()
@@ -73,7 +73,7 @@ func _ready() -> void:
 	_light.color = GLOW
 	_light.energy = 0.55
 	_light.texture_scale = 3.2
-	_light.position = throne_pos + Vector2(0, -24)
+	_light.position = throne_pos + Vector2(0, -50)
 	add_child(_light)
 	# El trono: sólido, ordenado por profundidad con lo demás (y_sort del piso).
 	var body := StaticBody2D.new()
@@ -83,17 +83,25 @@ func _ready() -> void:
 	body.collision_mask = 0
 	var shape := CollisionShape2D.new()
 	var box := RectangleShape2D.new()
-	box.size = Vector2(44, 18)
+	box.size = Vector2(88, 28)
 	shape.shape = box
-	shape.position = Vector2(0, -9)
+	shape.position = Vector2(0, -14)
 	body.add_child(shape)
 	var s := Sprite2D.new()
 	s.texture = TEX
 	s.region_enabled = true
 	s.region_rect = THRONE
+	# Al doble, como el Rey (escala entera, la misma densidad de píxel que él).
 	s.centered = false
-	s.position = Vector2(-24, -62)
+	s.scale = Vector2(2, 2)
+	s.position = Vector2(-48, -124)
 	body.add_child(s)
+	var sh := GroundShadow.new()
+	sh.size = Vector2(100, 18)
+	sh.alpha = 0.35
+	sh.moves = false
+	sh.show_behind_parent = true
+	body.add_child(sh)
 	add_child(body)
 	# Las tumbas van planas en el piso (debajo de todo lo que está de pie).
 	for p: Vector2 in tombs:
@@ -116,7 +124,7 @@ func _ready() -> void:
 
 ## Dónde se para el Rey al empezar (delante del trono).
 func king_spot() -> Vector2:
-	return throne_pos + Vector2(0, 52)
+	return throne_pos + Vector2(0, 64)
 
 
 ## Dónde aparecen los esqueletos (el centro de cada tumba, un poco abajo para que no queden sobre la pared).
@@ -131,10 +139,43 @@ func tomb_points() -> Array:
 func open_tombs() -> void:
 	tombs_open = true
 	for s: Sprite2D in _tomb_sprites:
+		if s.region_rect == TOMB_OPEN:
+			continue
 		s.region_rect = TOMB_OPEN
 		var t := s.create_tween()
 		s.position.x += 2.0
 		t.tween_property(s, "position:x", s.position.x - 2.0, 0.18).set_trans(Tween.TRANS_ELASTIC)
+		_mist(s.position)
+
+
+## Niebla verdosa que sube despacio del pozo de una tumba abierta, con un brillo apenas (se ve de lejos: de ahí salen).
+func _mist(at: Vector2) -> void:
+	var g := Sprite2D.new()
+	g.texture = FirePiece._glow()
+	g.position = at + Vector2(0, -2)
+	g.scale = Vector2(0.9, 1.1)
+	g.modulate = Color(0.55, 1.0, 0.6, 0.35)
+	g.z_index = -16
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	g.material = add
+	add_child(g)
+	var p := CPUParticles2D.new()
+	p.position = at + Vector2(0, -6)
+	p.amount = 6
+	p.lifetime = 2.2
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(9, 12)
+	p.direction = Vector2.UP
+	p.spread = 20.0
+	p.gravity = Vector2(0, -6)
+	p.initial_velocity_min = 4.0
+	p.initial_velocity_max = 10.0
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = 2.0
+	p.color = Color(0.6, 0.9, 0.62, 0.45)
+	p.z_index = -15
+	add_child(p)
 
 
 ## La rotura del sello (con reloj real: el remate va en cámara lenta). Dura `seconds`.
@@ -181,6 +222,11 @@ func set_mood(n: int) -> void:
 	var t := create_tween()
 	t.tween_property(_light, "color", c, 0.6)
 	t.parallel().tween_property(_glow, "self_modulate", Color(c.r, c.g, c.b), 0.6)
+
+
+## Para que la cámara mire el sello durante el remate.
+func seal_node() -> Node2D:
+	return _seal
 
 
 func light_on() -> bool:

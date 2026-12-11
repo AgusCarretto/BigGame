@@ -95,4 +95,6 @@ func _initialize() -> void:
 	_check_eq(Story.stage(), stage0, "sin tocar la historia (no es el Capitán)")
 	_check_eq(str(Progress.item_def("coraza_juramento").get("ranura", "")), "armadura", "su botín es una armadura")
 	_check(int(Progress.item_def("coraza_juramento")["defensa"]) > int(Progress.item_def("coraza_cristal")["defensa"]), "mejor que la Coraza de Cristal")
+	# Que terminen de sonar los golpes: cerrar con un sonido a medias deja recursos en uso.
+	await _real(1.0)
 	_finish()

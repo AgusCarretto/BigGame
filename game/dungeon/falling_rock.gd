@@ -22,6 +22,22 @@ var _done: bool = false
 func _ready() -> void:
 	z_index = 4
 	add_to_group(&"piedras_rey")
+	# Pulido M5.4b: mientras avisa, cae tierrita del techo justo encima (se lee "algo va a caer de arriba").
+	var p := CPUParticles2D.new()
+	p.position = Vector2(0, -HEIGHT)
+	p.amount = 6
+	p.lifetime = 0.75
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(radius * 0.6, 2)
+	p.direction = Vector2.DOWN
+	p.spread = 6.0
+	p.gravity = Vector2(0, 300)
+	p.initial_velocity_min = 20.0
+	p.initial_velocity_max = 40.0
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = 2.0
+	p.color = Color(0.62, 0.53, 0.44, 0.9)
+	add_child(p)
 
 
 func _process(delta: float) -> void:
@@ -45,8 +61,10 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var k: float = clampf(_t / time, 0.0, 1.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-	draw_circle(Vector2.ZERO, radius * (0.4 + 0.6 * k), Color(0, 0, 0, 0.2 + 0.3 * k))
-	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 24, Color(WARN, 0.4 + 0.5 * k), 1.0)
+	# La sombra de la piedra: oscura, crece y se afirma; el borde rojo es el aviso (sin relleno de color: no es fuego).
+	draw_circle(Vector2.ZERO, radius, Color(0, 0, 0, 0.12))
+	draw_circle(Vector2.ZERO, radius * (0.35 + 0.65 * k), Color(0.05, 0.02, 0.02, 0.25 + 0.35 * k))
+	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 24, Color(WARN, 0.5 + 0.45 * k), 1.0)
 	draw_set_transform(Vector2.ZERO)
 	var fall: float = clampf((_t - (time - DROP)) / DROP, 0.0, 1.0)
 	if fall <= 0.0:
