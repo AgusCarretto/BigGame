@@ -17,6 +17,11 @@ var focus_weight: float = 0.0
 ## Mirar solo el foco, sin el límite (la presentación del Rey, la rotura del sello).
 var focus_full: bool = false
 const FOCUS_MAX: Vector2 = Vector2(200, 100)
+## R3.0: una línea del mundo (el tope del trono) que tiene que quedar debajo de la barra del jefe (HUD_BAND px de
+## pantalla), mientras el jugador no quede a más de PLAYER_ABOVE px debajo del centro. INF: nada.
+var keep_below_hud: float = INF
+const HUD_BAND: float = 48.0
+const PLAYER_ABOVE: float = 120.0
 
 var _pos: Vector2
 var _kick: Vector2 = Vector2.ZERO
@@ -130,6 +135,10 @@ func _target_point() -> Vector2:
 	if focus != null and is_instance_valid(focus) and focus_weight > 0.0:
 		var d: Vector2 = (focus.global_position + Vector2(0, -40) - p) * focus_weight
 		p += d if focus_full else d.clamp(-FOCUS_MAX, FOCUS_MAX)
+	if keep_below_hud < INF and not focus_full:
+		var half_y: float = get_viewport_rect().size.y / 2.0 / zoom.y
+		var want: float = keep_below_hud + half_y - HUD_BAND
+		p.y = minf(p.y, maxf(want, target.global_position.y - PLAYER_ABOVE))
 	return p
 
 

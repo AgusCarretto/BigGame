@@ -93,6 +93,11 @@ func _think(delta: float) -> void:
 	_shadow.scale_factor = clampf(1.1 - (-_visual.position.y) / 40.0, 0.5, 1.0)
 
 
+func _on_return_home() -> void:
+	super()
+	_visual.play("colgado", Vector2.DOWN)
+
+
 func _flash(seconds: float) -> void:
 	_visual.flash(seconds)
 

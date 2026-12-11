@@ -19,6 +19,13 @@ const CRACK: Color = Color(0.06, 0.03, 0.02, 0.9)
 const LIGHT: Color = Color(1.0, 0.95, 0.75)
 
 var throne_pos: Vector2
+
+
+## R3.0: el tope del respaldo del trono (con la luz del sello), para que la cámara lo deje debajo del HUD.
+func throne_top() -> float:
+	return throne_pos.y - 100.0
+
+
 var seal_pos: Vector2
 ## Dónde se abre el portal al vencer al Rey ("portal" en el JSON; si no, el sello).
 var portal_pos: Vector2

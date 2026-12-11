@@ -21,6 +21,17 @@ var knock: Vector2 = Vector2.ZERO
 var fade_delay: float = 0.1
 ## Bajo tierra (el gusano de roca, M5.2): no se le puede pegar ni apuntar.
 var burrowed: bool = false
+## R3.0: la sala del enemigo (DungeonFloor la pone al anotarlo; sin área, no hay límite). Nunca sale de ese
+## rectángulo, y al salir el jugador de la sala vuelve a home_pos con la vida que tenía (return_home).
+var home_rect: Rect2 = Rect2()
+var home_pos: Vector2 = Vector2.ZERO
+## Si se traba contra algo queriendo moverse, pide un camino nuevo (los jefes que embisten contra columnas, no).
+var can_detour: bool = true
+## (desde, hasta) -> PackedVector2Array: el camino por la sala (DungeonFloor.path_between). Sin él, un paso al costado.
+var path_finder: Callable
+var _stuck_t: float = 0.0
+var _detour: PackedVector2Array = PackedVector2Array()
+var _detour_t: float = 0.0
 var _health := Health.new()
 var _dead: bool = false
 var _feel: Dictionary
@@ -61,9 +72,97 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 	else:
 		_think(delta)
+		_follow_detour(delta)
+	var wanted: Vector2 = velocity
 	velocity += knock
 	knock = knock.move_toward(Vector2.ZERO, KNOCK_FRICTION * delta)
+	var before: Vector2 = global_position
 	move_and_slide()
+	_confine()
+	if not _dead:
+		_watch_stuck(delta, before, wanted)
+
+
+## R3.0: el rectángulo de la sala por donde puede andar (sin paredes; DungeonFloor.inner_rect).
+func _confine() -> void:
+	if not home_rect.has_area() or home_rect.has_point(global_position):
+		return
+	var p: Vector2 = global_position.clamp(home_rect.position, home_rect.end)
+	if not is_equal_approx(p.x, global_position.x):
+		velocity.x = 0.0
+		knock.x = 0.0
+	if not is_equal_approx(p.y, global_position.y):
+		velocity.y = 0.0
+		knock.y = 0.0
+	global_position = p
+
+
+## R3.0: quiere moverse y casi no avanza durante un rato: busca otro camino hacia donde iba.
+func _watch_stuck(delta: float, before: Vector2, wanted: Vector2) -> void:
+	if not can_detour or burrowed or wanted.length() < 12.0:
+		_stuck_t = maxf(0.0, _stuck_t - delta)
+		return
+	var moved: float = global_position.distance_to(before)
+	if moved < wanted.length() * delta * 0.25:
+		_stuck_t += delta
+	else:
+		_stuck_t = maxf(0.0, _stuck_t - delta * 0.5)
+	var cfg_room: Dictionary = room_cfg()
+	if _stuck_t < float(cfg_room.get("trabado", 0.6)) or not _detour.is_empty():
+		return
+	_stuck_t = 0.0
+	var p: Player = target()
+	var goal: Vector2 = p.global_position if p else global_position + wanted.normalized() * 64.0
+	var path := PackedVector2Array()
+	if path_finder.is_valid():
+		path = path_finder.call(global_position, goal)
+	if path.is_empty():
+		# Sin mapa de la sala: un paso al costado (para el lado que no mira a la pared).
+		var side: Vector2 = wanted.normalized().orthogonal() * (1.0 if randf() < 0.5 else -1.0)
+		path = PackedVector2Array([global_position + side * 24.0])
+	_detour = path
+	_detour_t = float(cfg_room.get("desvio", 1.6))
+
+
+## Mientras sigue un desvío, la velocidad que eligió el enemigo apunta al próximo punto del camino.
+func _follow_detour(delta: float) -> void:
+	if _detour.is_empty():
+		return
+	_detour_t -= delta
+	while not _detour.is_empty() and global_position.distance_to(_detour[0]) < 6.0:
+		_detour.remove_at(0)
+	if _detour.is_empty() or _detour_t <= 0.0:
+		_detour = PackedVector2Array()
+		return
+	var speed: float = velocity.length()
+	if speed > 5.0:
+		velocity = (_detour[0] - global_position).normalized() * speed
+
+
+static func room_cfg() -> Dictionary:
+	return CombatData.player().get("sala", {})
+
+
+## R3.0: el jugador salió de la sala: vuelve a su lugar, deja de perseguir y conserva la vida.
+func return_home() -> void:
+	if _dead or not home_rect.has_area():
+		return
+	global_position = home_pos
+	velocity = Vector2.ZERO
+	knock = Vector2.ZERO
+	_detour = PackedVector2Array()
+	_stuck_t = 0.0
+	reset_physics_interpolation()
+	_on_return_home()
+
+
+## Cada tipo vuelve a su estado de reposo. Por defecto, el primer estado de su enum y sin el tinte del aviso.
+func _on_return_home() -> void:
+	if "state" in self:
+		set("state", 0)
+	var v: Node = get_node_or_null("Visual")
+	if v and v.has_method("set_tint"):
+		v.call("set_tint", 0.0)
 
 
 ## Lo implementa cada enemigo: decide velocity y animación.

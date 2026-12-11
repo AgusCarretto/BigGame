@@ -141,5 +141,12 @@
 			],
 			"fade": 0.15
 		}
+	},
+	"sala": {
+		"_nota": "R3.0: cada enemigo y su sala. trabado: segundos sin avanzar queriendo moverse antes de buscar otro camino; desvio: cuánto sigue ese camino; margen: aire entre el pie y lo sólido al aparecer; busqueda: radio donde busca un lugar libre",
+		"trabado": 0.6,
+		"desvio": 1.6,
+		"margen": 4,
+		"busqueda": 160
 	}
 }

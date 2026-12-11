@@ -63,6 +63,10 @@ var levers: Array[DungeonBits.Lever] = []
 var _enemies: Dictionary = {} # Enemy -> sala donde apareció
 var _alive: Dictionary = {} # sala -> enemigos vivos
 var _gate_pending: String = ""
+## R3.0: enemigos recién anotados; su lugar se revisa en el próximo cuadro de física (ya con todo lo sólido puesto).
+var _to_check: Array[Enemy] = []
+## R3.0: grilla de caminos por sala, armada a pedido: sala -> [AStarGrid2D, momento].
+var _grids: Dictionary = {}
 var _player: Node2D
 var _t: float = 0.0
 var _spawns: Dictionary = {}
@@ -160,6 +164,18 @@ func solid_decor() -> Array[StaticBody2D]:
 
 func room_rect(room_id: String) -> Rect2:
 	return FloorPlan.px_rect(plan.room(room_id))
+
+
+## R3.0: lo que puede mostrar la cámara en la sala. En la del trono sube THRONE_ROOM_TOP px sobre la pared: arriba de
+## todo queda la franja del HUD y la barra del jefe, y el trono se ve entero debajo.
+func camera_rect(room_id: String) -> Rect2:
+	var r: Rect2 = room_rect(room_id)
+	if (plan.room(room_id).get("cfg", {}) as Dictionary).has("trono"):
+		r = r.grow_individual(0, THRONE_ROOM_TOP, 0, 0)
+	return r
+
+
+const THRONE_ROOM_TOP: float = 72.0
 
 
 # --- Armado ---
@@ -655,6 +671,13 @@ func register_enemy(e: Enemy) -> void:
 	var rid: String = r.get("id", "")
 	_enemies[e] = rid
 	_alive[rid] = int(_alive.get(rid, 0)) + 1
+	if not r.is_empty():
+		e.home_rect = inner_rect(rid)
+		e.global_position = e.global_position.clamp(e.home_rect.position, e.home_rect.end)
+		e.path_finder = path_between.bind(rid)
+	e.reset_physics_interpolation()
+	e.home_pos = e.global_position
+	_to_check.append(e)
 	e.defeated.connect(_on_enemy_down.bind(e))
 	_set_active(e, rid == current)
 	if rid == current:
@@ -666,6 +689,8 @@ func alive_in(room_id: String) -> int:
 
 
 func _physics_process(delta: float) -> void:
+	if not _to_check.is_empty():
+		_check_spawns()
 	if _player == null or not is_instance_valid(_player):
 		return
 	var r: Dictionary = plan.room_at(_player.global_position)
@@ -691,13 +716,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _enter(room_id: String, slide: bool) -> void:
+	# R3.0: los de la sala que queda atrás vuelven a su lugar (estilo Zelda) con la vida que tenían.
+	if current != "" and current != room_id:
+		for e: Enemy in enemies_in(current):
+			e.return_home()
 	current = room_id
 	DungeonState.visit(floor_id, room_id)
 	if camera:
+		camera.keep_below_hud = king_hall.throne_top() if king_hall and (plan.room(room_id).get("cfg", {}) as Dictionary).has("trono") else INF
 		if slide:
-			camera.slide_to(room_rect(room_id), SLIDE)
+			camera.slide_to(camera_rect(room_id), SLIDE)
 		else:
-			camera.area = room_rect(room_id)
+			camera.area = camera_rect(room_id)
 			camera.snap()
 	_refresh_active()
 	_arm_gate(room_id)
@@ -782,8 +812,116 @@ func _refresh_active() -> void:
 		if not is_instance_valid(e):
 			_enemies.erase(e)
 			continue
-		var r: Dictionary = plan.room_at((e as Node2D).global_position)
-		_set_active(e, r.get("id", "") == current)
+		# R3.0: cuenta la sala donde apareció, no dónde está (nunca sale de ella).
+		_set_active(e, _enemies[e] == current)
+
+
+# --- R3.0: cada enemigo en su sala ---
+
+## Donde puede andar un enemigo de la sala: el rectángulo sin las paredes (3 filas arriba, 1 tile a los costados y abajo).
+func inner_rect(room_id: String) -> Rect2:
+	var r: Rect2 = room_rect(room_id)
+	var t: float = FloorPlan.TILE
+	return Rect2(r.position + Vector2(t, t * 3.0), r.size - Vector2(t * 2.0, t * 4.0))
+
+
+## Radio del pie de un enemigo (su forma Feet) y dónde está ese pie.
+static func feet_of(e: Enemy) -> Array:
+	var feet: CollisionShape2D = e.get_node_or_null("Feet")
+	if feet and feet.shape is CircleShape2D:
+		return [(feet.shape as CircleShape2D).radius, feet.position]
+	return [7.0, Vector2.ZERO]
+
+
+## Si un círculo en ese lugar no toca nada sólido (paredes, muebles, vasijas, bloques, rocas, rejas).
+func is_free(at: Vector2, radius: float, exclude: Array[RID] = []) -> bool:
+	var q := PhysicsShapeQueryParameters2D.new()
+	var c := CircleShape2D.new()
+	c.radius = radius
+	q.shape = c
+	q.transform = Transform2D(0.0, at)
+	q.collision_mask = Room.WALL_LAYER
+	q.exclude = exclude
+	return get_world_2d().direct_space_state.intersect_shape(q, 1).is_empty()
+
+
+## El lugar libre más cercano a `at` dentro de la sala, con `radius` de aire. Si no hay ninguno, `at`.
+func free_point(room_id: String, at: Vector2, radius: float, offset: Vector2 = Vector2.ZERO, exclude: Array[RID] = []) -> Vector2:
+	var area: Rect2 = inner_rect(room_id)
+	var start: Vector2 = at.clamp(area.position, area.end)
+	if is_free(start + offset, radius, exclude):
+		return start
+	var reach: float = float(Enemy.room_cfg().get("busqueda", 160))
+	var step: float = 4.0
+	var ring: float = step
+	while ring <= reach:
+		var n: int = maxi(8, int(TAU * ring / step))
+		var best: Vector2 = Vector2.INF
+		for i: int in n:
+			var p: Vector2 = start + Vector2.from_angle(TAU * i / n) * ring
+			if not area.has_point(p) or not is_free(p + offset, radius, exclude):
+				continue
+			if best == Vector2.INF or p.distance_squared_to(at) < best.distance_squared_to(at):
+				best = p
+		if best != Vector2.INF:
+			return best
+		ring += step
+	return start
+
+
+## Revisa el lugar de cada enemigo nuevo: si está en algo sólido o pegado, lo pasa al lugar libre más cercano.
+func _check_spawns() -> void:
+	var margin: float = float(Enemy.room_cfg().get("margen", 4))
+	for e: Enemy in _to_check:
+		if not is_instance_valid(e) or e.is_dead() or not _enemies.has(e):
+			continue
+		var f: Array = feet_of(e)
+		var ex: Array[RID] = [e.get_rid()]
+		var p: Vector2 = free_point(_enemies[e], e.global_position, float(f[0]) + margin, f[1], ex)
+		if p != e.global_position:
+			e.global_position = p
+			e.reset_physics_interpolation()
+		e.home_pos = p
+	_to_check.clear()
+
+
+## Camino por la sala entre dos puntos (centros de celdas de medio tile), para el enemigo trabado. Vacío si no hay.
+func path_between(from: Vector2, to: Vector2, room_id: String) -> PackedVector2Array:
+	var grid: AStarGrid2D = _grid(room_id)
+	var area: Rect2 = inner_rect(room_id)
+	var a := Vector2i(((from - area.position) / GRID_CELL).floor())
+	var b := Vector2i(((to.clamp(area.position, area.end) - area.position) / GRID_CELL).floor())
+	if not grid.is_in_boundsv(a) or not grid.is_in_boundsv(b):
+		return PackedVector2Array()
+	var was_solid: bool = grid.is_point_solid(a)
+	grid.set_point_solid(a, false)
+	var path: PackedVector2Array = grid.get_point_path(a, b, true)
+	grid.set_point_solid(a, was_solid)
+	if path.size() > 0:
+		path.remove_at(0)
+	return path
+
+
+const GRID_CELL: float = 16.0
+
+func _grid(room_id: String) -> AStarGrid2D:
+	var now: float = Time.get_ticks_msec() / 1000.0
+	var hit: Array = _grids.get(room_id, [])
+	if not hit.is_empty() and now - float(hit[1]) < 1.0:
+		return hit[0]
+	var area: Rect2 = inner_rect(room_id)
+	var grid := AStarGrid2D.new()
+	grid.region = Rect2i(0, 0, int(ceil(area.size.x / GRID_CELL)), int(ceil(area.size.y / GRID_CELL)))
+	grid.cell_size = Vector2(GRID_CELL, GRID_CELL)
+	grid.offset = area.position + Vector2(GRID_CELL, GRID_CELL) * 0.5
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	for x: int in grid.region.size.x:
+		for y: int in grid.region.size.y:
+			var c := Vector2i(x, y)
+			grid.set_point_solid(c, not is_free(grid.get_point_position(c), 7.0))
+	_grids[room_id] = [grid, now]
+	return grid
 
 
 func _on_enemy_down(e: Enemy) -> void:

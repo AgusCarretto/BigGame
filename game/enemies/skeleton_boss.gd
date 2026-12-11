@@ -51,6 +51,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	super()
+	can_detour = false # R3.0: sus embestidas chocan contra columnas a propósito
 	_visual.build("esqueleto")
 	_visual.modulate = Color(0.92, 0.86, 1.0)
 	_visual.play("idle", Vector2.DOWN)

@@ -102,6 +102,14 @@ func _go_under(wait: float) -> void:
 	_timer = wait
 
 
+## R3.0: al salir el jugador de la sala, vuelve bajo tierra a su lugar.
+func _on_return_home() -> void:
+	_crack_lines = []
+	_cracks.queue_redraw()
+	_visual.set_tint(0.0)
+	_go_under(float(cfg["primera_espera"]))
+
+
 func _begin_warn(at: Vector2, seconds: float) -> void:
 	state = State.WARN
 	spot = at

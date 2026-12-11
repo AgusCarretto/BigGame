@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-11, al cerrar el sub-hito M5.4b. Versión **0.17.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-11, al cerrar R3.0. Versión **0.17.1** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -41,6 +41,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 
   → `docs/decisiones-m5.md`.
 - **El contenido de la zona 1 está completo:** cinco pisos, cinco jefes o élites, el Rey y el cierre de la historia de la zona.
+- **R3.0, bugs y deudas (v0.17.1):** cada enemigo es de su sala (aparece en un lugar libre, nunca sale, se destraba con un camino nuevo y vuelve a su lugar con su vida al salir el jugador); el trono del Rey se ve entero debajo del HUD. → `docs/decisiones-r3.md`.
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
 ## Decisiones vigentes más importantes
@@ -74,6 +75,10 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0. Sigue **R3.1** (progresión de ítems y dificultad: regla en `docs/diseno/progresion.md`, ya escrita), después R3.2 (pesca nueva y botón contextual) y R3.3 (muestra del salto gráfico; se para ahí).
+
+Antes de R3:
+
 **La zona 1 está completa (M5 cerrado).** Lo que sigue, a decidir:
 - una prueba de un tester de punta a punta (desde partida nueva hasta el Rey), sobre todo para medir la dificultad del Rey (pensado para 2 a 4 intentos);
 - los pendientes de abajo;
@@ -102,7 +107,7 @@ Pendientes que dejó el M5.3:
 
 Pendientes que dejó el M5.4a: la pared y las columnas propias de la Cámara (hoy, las de las galerías teñidas), una hoja propia para el Caballero y la luz de las velas de los candelabros de pie (hoy, solo brillo).
 
-Pendientes que dejó el M5.4b: hoja propia del Rey (hoy, el esqueleto LPC al doble con corona, capa y escudo propios); probar la dificultad con un tester; el HUD tapa el respaldo del trono durante la pelea; las PROPUESTAS de historia (la fiesta, Elías, el botín) en `docs/decisiones-m5.md`.
+Pendientes que dejó el M5.4b: hoja propia del Rey (hoy, el esqueleto LPC al doble con corona, capa y escudo propios); probar la dificultad con un tester; las PROPUESTAS de historia (la fiesta, Elías, el botín) en `docs/decisiones-m5.md`.
 
 ## "Ahora:" de los pisos 2 a 5 (aplicado en el M5.4a: B en los pisos 2 a 4, A en el 5)
 
