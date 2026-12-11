@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-11, al cerrar R3.2. Versión **0.17.3** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-11, al cerrar R3.3 (muestra). Versión **0.17.3** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -46,6 +46,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
 - **R3.2, pesca nueva y botón contextual (v0.17.3):** botón de acción aparte con ícono por verbo (el ataque siempre pega), mando, pesca con tensión y tirones, clima del día que cambia los peces, sensación (salpicaduras, caña que se dobla, línea que se tensa) y una ronda de pulido (`docs/capturas-pulido/pesca/`). → `docs/decisiones-r3.md`.
+- **R3.3, muestra del salto gráfico (sin cambios en el juego):** luz 2D en todo (camino A) aplicada en caliente sobre la aldea y la mazmorra, con capturas lado a lado, FPS y costo; Blender, IA y packs, explicados pero no probados. → `docs/capturas-muestra-grafica/README.md`.
 
 ## Decisiones vigentes más importantes
 
@@ -79,7 +80,7 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1 y R3.2. Sigue **R3.3** (investigación y muestra del salto gráfico en una escena aparte, capturas en `docs/capturas-muestra-grafica/`; se para ahí y decide el usuario).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2 y la muestra de R3.3. **Parado a la espera del usuario:** decide con `docs/capturas-muestra-grafica/` si se aplica el salto gráfico (y con qué caminos) y si se separa la plaza. No avanzar con eso sin su OK.
 
 Antes de R3:
 

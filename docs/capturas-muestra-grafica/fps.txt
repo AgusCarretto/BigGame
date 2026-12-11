@@ -1,0 +1,6 @@
+aldea_dia	antes	232 fps	p95 5.27 ms
+aldea_dia	solo_a	151 fps	p95 8.92 ms
+aldea_atardecer	antes	216 fps	p95 9.77 ms
+aldea_atardecer	solo_a	119 fps	p95 16.92 ms
+mazmorra	antes	337 fps	p95 3.99 ms
+mazmorra	solo_a	129 fps	p95 13.51 ms

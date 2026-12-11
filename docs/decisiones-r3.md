@@ -42,3 +42,11 @@ La regla y los nombres están en `docs/diseno/progresion.md` (escrito en este su
 - **Sensación:** salpicadura al lanzar, en la picada, en cada tirón y al sacar el pez; sonidos (pebble, hollow, swish, click); vibración en la picada, los tirones y al cortarse; la caña se dobla hacia el pez; la línea floja tiene panza y tensa va recta y se pone roja; el corcho sigue al pez con estela.
 - **Pulido (una ronda):** la espada se esconde mientras se pesca; Simón se para detrás, del lado de tierra; corcho grande; barras con marco y zonas al costado del cuerpo; carrete nuevo; el botón dice Pescar hasta la picada y Recoger en la pelea. → `docs/capturas-pulido/pesca/`.
 - Tests: `fishing_test` (pelea: mantener siempre corta, no recoger escapa, jugar bien saca; la caña mejor aguanta más; el aviso antes del tirón; el botón; el clima determinista y que cambie los pesos), `interaction_test` (verbo e ícono; mantener la acción no pega; el ataque pega con alguien a tiro).
+
+## R3.3, muestra del salto gráfico (sin versión nueva del juego)
+
+- Solo investigación y muestra: `docs/capturas-muestra-grafica/README.md` (qué se puede y qué no con A, B y C, capturas lado a lado, FPS y costo). No se cambió nada del juego; por eso no hay versión nueva ni publicación en itch.
+- La muestra se arma en caliente sobre los lugares reales (`tools/muestra/muestra_grafica.gd` y `luz2d.gd`), en lugar de una escena copiada: así la comparación es con el mismo arte y el mismo encuadre.
+- Solo se pudo mostrar A: Blender no está instalado (cómo instalarlo, en el informe), no hay packs comerciales verificados y en la sesión no hay cómo generar imágenes con IA.
+- Normales: calcularlas en un shader dejaba los tiles sin luz en Godot 4.7, así que se hacen en la CPU desde el dibujo, con `CanvasTexture`. En el juego se harían de antemano, en `importar.js`.
+- Resultado: la mazmorra gana mucho; la aldea casi nada de día y queda distinta, no mejor, al atardecer. Costo estimado de llevar A a todo el juego: 2 o 3 semanas. Recomendación: A en la mazmorra y los interiores primero. **Decide el usuario.**
