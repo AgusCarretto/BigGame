@@ -19,7 +19,7 @@ func _initialize() -> void:
 	_check(spots.has("muelle") and spots.has("orilla") and spots.has("arroyo") and spots.has("estanque"), "muelle, orilla, arroyo y estanque %s" % [spots])
 	var w: Array = cfg["espera"]["segundos"]
 	var worst: float = float(cfg["lanzar"]["carga_s"]) + float(w[1]) + float(cfg["picada"]["ventana"]) + float(cfg["recoger"]["tope_s"])
-	var best: float = 0.2 + float(w[0]) + 0.1 + (1.0 - float(cfg["recoger"]["inicio"])) / float(cfg["recoger"]["llena"])
+	var best: float = 0.2 + float(w[0]) + 0.1 + (1.0 - float(cfg["recoger"]["inicio"])) / float(cfg["recoger"]["recoge"])
 	_check(worst <= 20.0 and best >= 5.0, "de 5 a 20 s por pez (%.1f a %.1f)" % [best, worst])
 
 	Progress.secrets = {}
@@ -74,10 +74,9 @@ func _initialize() -> void:
 	_check_eq(fz.phase, Fishing.Phase.REEL, "tocando a tiempo, a recoger")
 	var t: float = 0.0
 	while fz.phase == Fishing.Phase.REEL and t < 15.0:
-		fz.indicator = fz.zone
-		fz.step(0.05, true, false)
+		fz.step(0.05, _good_hold(fz), false)
 		t += 0.05
-	_check_eq(fz.phase, Fishing.Phase.SHOW, "siguiendo la zona verde, sale el pez (%.1f s)" % t)
+	_check_eq(fz.phase, Fishing.Phase.SHOW, "recogiendo y soltando en los tirones, sale el pez (%.1f s)" % t)
 	_check(Progress.fish_records.has("mojarra"), "una mojarra al registro")
 	fz.step(2.0, false, false)
 	await _frames(2)
@@ -131,6 +130,47 @@ func _initialize() -> void:
 	_check(Progress.fish_count() == 0 and Progress.banked > before and fish_n > 0, "se venden (+%d)" % (Progress.banked - before))
 	main.dialog.close()
 
+	_section("la pelea con tensión (R3.2)")
+	fz.tutorial = false
+	_check_eq(_fight(fz, p, "tararira", "siempre"), "rota", "mantener todo el tiempo, aun en los tirones, corta la línea")
+	_check_eq(_fight(fz, p, "tararira", "nunca"), "escapa", "sin recoger, el pez se escapa")
+	_check_eq(_fight(fz, p, "tararira", "bien"), "sale", "recoger y soltar en los tirones lo saca")
+	var rods: Array = Progress.rods
+	Progress.rods = []
+	var weak: float = _tension_after(fz, p)
+	Progress.rods = ["isla"]
+	var strong: float = _tension_after(fz, p)
+	Progress.rods = rods
+	_check(strong < weak, "una caña mejor aguanta más (%.2f < %.2f)" % [strong, weak])
+	p.start_fishing(Vector2.LEFT)
+	fz.coin = false
+	fz.fish_id = "tararira"
+	fz.call("_start_reel")
+	var warned: bool = false
+	for i: int in 200:
+		fz.step(0.05, _good_hold(fz), false)
+		warned = warned or fz.pull_warning()
+		if fz.pulling:
+			break
+	_check(warned and fz.pulling, "antes de cada tirón, la línea tiembla (aviso)")
+	fz.call("_end", "")
+	p.stop_fishing()
+	_check(not main.controls._buttons[&"action"].visible or main.controls.interact_text != "", "sin pescar ni nada a tiro, el botón de acción se esconde")
+	p.start_fishing(Vector2.LEFT)
+	main.controls.sync_action()
+	_check(main.controls._buttons[&"action"].visible, "pescando, el botón de acción está (recoge)")
+	p.stop_fishing()
+
+	_section("el clima (R3.2)")
+	_check_eq(Weather.of_day(12), Weather.of_day(12), "el clima de un día es siempre el mismo")
+	var kinds: Dictionary = {}
+	for d: int in 60:
+		kinds[Weather.of_day(d)] = true
+	_check(kinds.size() == 3, "en 60 días hay despejado, nublado y lluvia %s" % [kinds.keys()])
+	_check(v.find_children("*", "Weather", true, false).size() == 1, "la región tiene su clima")
+	_check_eq(_share(fz, "lluvia", "trucha_arcoiris"), true, "con lluvia la trucha arcoíris pica más que despejado")
+	Weather.forced = ""
+
 	_section("registro de pesca")
 	main.inventory.open()
 	main.inventory.show_tab("pesca")
@@ -160,10 +200,60 @@ func _catch(fz: Fishing) -> void:
 	fz.step(0.05, true, true)
 	var t: float = 0.0
 	while fz.phase == Fishing.Phase.REEL and t < 15.0:
-		fz.indicator = fz.zone
-		fz.step(0.05, true, false)
+		fz.step(0.05, _good_hold(fz), false)
 		t += 0.05
 	fz.step(2.0, false, false)
+
+
+## Una pelea con un pez dado: "siempre" mantiene, "nunca" suelta, "bien" juega bien. Devuelve rota, escapa o sale.
+func _fight(fz: Fishing, p: Player, id: String, how: String) -> String:
+	p.start_fishing(Vector2.LEFT)
+	fz.coin = false
+	fz.fish_id = id
+	fz.call("_start_reel")
+	var t: float = 0.0
+	while fz.phase == Fishing.Phase.REEL and t < 20.0:
+		var held: bool = how == "siempre" or (how == "bien" and _good_hold(fz))
+		fz.step(0.05, held, false)
+		t += 0.05
+	var out: String = "sale" if fz.phase == Fishing.Phase.SHOW else ("rota" if fz.tension >= 1.0 else "escapa")
+	if fz.phase == Fishing.Phase.SHOW:
+		fz.step(3.0, false, false)
+	fz.call("_end", "")
+	p.stop_fishing()
+	return out
+
+
+## La tensión después de 1 s manteniendo, sin tirones.
+func _tension_after(fz: Fishing, p: Player) -> float:
+	p.start_fishing(Vector2.LEFT)
+	fz.coin = true
+	fz.call("_start_reel")
+	fz.step(1.0, true, false)
+	var out: float = fz.tension
+	fz.call("_end", "")
+	p.stop_fishing()
+	return out
+
+
+## Qué parte de las picadas del arroyo de día es de ese pez, con ese clima, comparado con despejado.
+func _share(fz: Fishing, weather: String, id: String) -> bool:
+	var count: Callable = func(w: String) -> int:
+		Weather.forced = w
+		fz.set_seed(77)
+		fz.spot = "arroyo"
+		fz.charge = 0.5
+		var n: int = 0
+		for i: int in 400:
+			fz.call("_pick_fish")
+			n += 1 if fz.fish_id == id else 0
+		return n
+	return count.call(weather) > count.call("despejado")
+
+
+## R3.2: un jugador que juega bien: recoge, y suelta cuando la línea tiembla, cuando tira o si se tensa mucho.
+func _good_hold(fz: Fishing) -> bool:
+	return fz.tension < 0.6 and not fz.pulling and not fz.pull_warning()
 
 
 func _run_until(fz: Fishing, ph: Fishing.Phase, held: bool) -> void:

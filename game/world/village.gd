@@ -1682,6 +1682,11 @@ func _build_ambient() -> void:
 	fishing = Fishing.new()
 	fishing.setup(self)
 	add_child(fishing)
+	# R3.2: el clima del día (lluvia y nublado se ven; cambian qué peces pican).
+	var weather := Weather.new()
+	weather.name = "Weather"
+	weather.water = water_life
+	add_child(weather)
 	quest_world = QuestWorld.new()
 	quest_world.setup(self)
 	add_child(quest_world)

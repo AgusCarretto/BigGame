@@ -81,8 +81,7 @@ func _initialize() -> void:
 	fz.phase = Fishing.Phase.REEL
 	var t: float = 0.0
 	while fz.phase == Fishing.Phase.REEL and t < 15.0:
-		fz.indicator = fz.zone
-		fz.step(0.05, true, false)
+		fz.step(0.05, fz.tension < 0.6 and not fz.pulling and not fz.pull_warning(), false)
 		t += 0.05
 	_check(not Progress.fish_records.has("viejo_bigotes"), "corta la línea: no se pesca")
 	_check_eq(Quests.step("bigotes")["tipo"], "hablar", "a contarle a Ramiro")

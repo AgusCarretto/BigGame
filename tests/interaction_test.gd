@@ -25,19 +25,27 @@ func _initialize() -> void:
 	await _real(0.15)
 	_check(main.interaction.focused == null, "lejos no hay nada a tiro")
 	_check(not rosa.bubble_visible(), "ni globito")
-	_check_eq(main.controls.interact_text, "", "el botón es la espada")
+	_check_eq(main.controls.interact_text, "", "no hay botón de acción (R3.2)")
 
 	_section("cerca")
 	_put(p, rosa.global_position + Vector2(0, 14))
 	await _real(0.3)
 	_check(main.interaction.focused == rosa, "el anciano queda a tiro")
 	_check(rosa.bubble_visible() and not bruno.bubble_visible(), "solo su globito")
-	_check_eq(main.controls.interact_text, tr("VERB_TALK"), "el botón dice Hablar")
+	_check_eq(main.controls.interact_text, tr("VERB_TALK"), "el botón de acción dice Hablar")
+	_check_eq(main.controls.interact_verb, int(Interactable.Verb.TALK), "con el ícono de hablar")
 	_check(not main.dialog.is_open() and not main.choice.is_open(), "pasar cerca no abre nada")
-	Input.action_press(&"attack")
+	Input.action_press(&"action")
 	await _real(0.3)
-	Input.action_release(&"attack")
-	_check_eq(p.state, Player.State.FREE, "mantener el botón no pega")
+	Input.action_release(&"action")
+	_check_eq(p.state, Player.State.FREE, "mantener la acción no pega")
+	main.dialog.close()
+	await _real(0.2)
+	# R3.2: el ataque siempre pega, aunque haya alguien a tiro: no abre nada.
+	p.try_attack()
+	_check_eq(p.state, Player.State.ATTACK, "el ataque pega aunque haya alguien a tiro")
+	_check(not main.dialog.is_open(), "y no abre el diálogo")
+	await _real(0.8)
 
 	_section("hablar")
 	await _press()
@@ -72,7 +80,7 @@ func _put(p: Player, at: Vector2) -> void:
 func _press() -> void:
 	for pressed: bool in [true, false]:
 		var e := InputEventAction.new()
-		e.action = &"attack"
+		e.action = &"action"
 		e.pressed = pressed
 		Input.parse_input_event(e)
 		await _real(0.12)

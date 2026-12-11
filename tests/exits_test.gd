@@ -54,7 +54,7 @@ func _put(p: Player, at: Vector2) -> void:
 func _press() -> void:
 	for pressed: bool in [true, false]:
 		var e := InputEventAction.new()
-		e.action = &"attack"
+		e.action = &"action"
 		e.pressed = pressed
 		Input.parse_input_event(e)
 		await _real(0.12)

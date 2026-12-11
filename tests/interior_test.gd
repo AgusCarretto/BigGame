@@ -48,7 +48,7 @@ func _use(main: Main, it: Interactable) -> void:
 	await _real(0.25)
 	for pressed: bool in [true, false]:
 		var e := InputEventAction.new()
-		e.action = &"attack"
+		e.action = &"action"
 		e.pressed = pressed
 		Input.parse_input_event(e)
 		await _real(0.08)

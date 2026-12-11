@@ -1,0 +1,16 @@
+{
+	"_comentario": "R3.2: el clima de cada día (Weather). Se sortea con el día y la semilla fija: el mismo día de la misma partida tiene siempre el mismo clima. probabilidades: de cada clima (el resto, despejado). lluvia: cuántas gotas, qué tan oscuro se pone (0 a 1), cuántas onditas por segundo hacen las gotas en el agua y qué tan visibles son las gotas (alfa).",
+	"probabilidades": {
+		"lluvia": 0.22,
+		"nublado": 0.3
+	},
+	"lluvia": {
+		"gotas": 160,
+		"oscuro": 0.18,
+		"onditas_s": 9,
+		"alfa": 0.6
+	},
+	"nublado": {
+		"oscuro": 0.08
+	}
+}

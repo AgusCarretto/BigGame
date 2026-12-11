@@ -40,7 +40,7 @@ const ENEMY_LAYER: int = 4
 const GHOSTS: int = 3
 const KNOCK_FRICTION: float = 900.0
 const CHEST: Vector2 = Vector2(0, -18)
-const BUFFERED: Array[StringName] = [&"attack", &"dodge", &"item", &"bomb"]
+const BUFFERED: Array[StringName] = [&"attack", &"action", &"dodge", &"item", &"bomb"]
 
 ## Dirección del joystick táctil (largo 0 a 1). El teclado se suma.
 var move_input: Vector2 = Vector2.ZERO
@@ -227,9 +227,12 @@ func start_fishing(dir: Vector2) -> void:
 	facing = dir
 	_move_vel = Vector2.ZERO
 	_visual.play("combat_idle", dir)
+	# Con la caña en la mano, la espada no se ve.
+	_visual.set_hidden("weapon", true)
 
 
 func stop_fishing() -> void:
+	_visual.set_hidden("weapon", false)
 	if state == State.FISH:
 		state = State.FREE
 
@@ -272,10 +275,9 @@ func _read_actions() -> void:
 		try_potion()
 	if _take_buffered(&"bomb"):
 		try_bomb()
-	# Con algo para usar a tiro (NPC, puerta, salida, cofre), el botón de ataque lo usa; mantenerlo no pega.
-	if is_instance_valid(interact_target) and state == State.FREE:
-		if _take_buffered(&"attack"):
-			interact_target.interact()
+	# R3.2: la acción (hablar, entrar, abrir, levantar, pescar) va en su botón; el de ataque siempre pega.
+	if _take_buffered(&"action") and is_instance_valid(interact_target) and state == State.FREE:
+		interact_target.interact()
 		return
 	if _take_buffered(&"attack") or (Input.is_action_pressed(&"attack") and state == State.FREE):
 		try_attack()

@@ -2,8 +2,8 @@ class_name Interactable
 extends Node2D
 ## Algo que se usa con el botón de acción: un NPC (hablar), una puerta o la entrada (entrar), una salida de la
 ## mazmorra (bajar o volver), un cofre (abrir). Nada se abre solo al pasar: cuando es lo más cercano al jugador y
-## está a su alcance, aparece un globito blanco encima (que también se puede tocar) y el botón de ataque dice qué
-## hace. Quién está a tiro lo decide Interaction; este nodo va en los pies del NPC o en la base de la puerta.
+## está a su alcance, aparece un globito blanco encima (que también se puede tocar) y el botón de acción (R3.2: aparte
+## del de ataque) muestra qué hace. Quién está a tiro lo decide Interaction; este nodo va en los pies del NPC o en la base de la puerta.
 
 signal used
 

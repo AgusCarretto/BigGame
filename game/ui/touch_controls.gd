@@ -3,11 +3,14 @@ extends CanvasLayer
 ## Controles táctiles: joystick que aparece donde toca el primer dedo en la mitad izquierda, y botones de
 ## ataque, esquive, objeto y bomba (TouchScreenButton con su acción: cada dedo va por su lado). El de bomba aparece solo
 ## en la mazmorra y con la bolsa (Player.bombs_enabled, M5.2).
+## R3.2: el botón de acción va aparte del de ataque y aparece solo cuando hay algo para usar (o mientras se pesca), con
+## un ícono de lo que hace (hablar, entrar, abrir, levantar, pescar...) y el verbo chico debajo.
 ## Con mouse también andan (project.godot emula toques).
 
 const STICK_RADIUS: float = 34.0
 const ATTACK_RADIUS: float = 36.0
 const SMALL_RADIUS: float = 26.0
+const ACTION_RADIUS: float = 30.0
 const MARGIN: float = 16.0
 const FILL: Color = Color(1, 1, 1, 0.16)
 const LINE: Color = Color(1, 1, 1, 0.55)
@@ -21,14 +24,15 @@ var _stick_index: int = -1
 var _stick_base: Vector2
 var _stick_pos: Vector2
 var _buttons: Dictionary = {} # acción -> TouchScreenButton
-## Qué dice el botón de ataque cuando hay algo para usar ("Hablar", "Entrar"...); vacío = la espada.
+## Qué dice el botón de acción ("Hablar", "Entrar"...) y qué ícono lleva; vacío = no hay nada para usar.
 var interact_text: String = ""
+var interact_verb: int = -1
 @onready var _draw_node: Node2D = $Draw
 
 
 func _ready() -> void:
 	add_to_group(&"touch_controls")
-	for spec: Array in [[&"attack", ATTACK_RADIUS], [&"dodge", SMALL_RADIUS], [&"item", SMALL_RADIUS], [&"bomb", SMALL_RADIUS]]:
+	for spec: Array in [[&"attack", ATTACK_RADIUS], [&"action", ACTION_RADIUS], [&"dodge", SMALL_RADIUS], [&"item", SMALL_RADIUS], [&"bomb", SMALL_RADIUS]]:
 		var b := TouchScreenButton.new()
 		b.action = spec[0]
 		var shape := CircleShape2D.new()
@@ -38,6 +42,7 @@ func _ready() -> void:
 		add_child(b)
 		_buttons[spec[0]] = b
 	_buttons[&"bomb"].visible = false
+	_buttons[&"action"].visible = false
 	_draw_node.draw.connect(_on_draw)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -55,9 +60,16 @@ func button_rects() -> Dictionary:
 	return out
 
 
-## Lo que dice el botón de ataque: el verbo de lo que hay para usar, o nada (la espada).
+## El botón de acción: el verbo y el ícono de lo que hay para usar, o nada (se esconde).
 func set_interact(target: Interactable) -> void:
 	interact_text = target.verb_text() if is_instance_valid(target) else ""
+	interact_verb = int(target.verb) if is_instance_valid(target) else -1
+
+
+## Se ve si hay algo para usar, o mientras se pesca (mantenerlo recoge la línea).
+func sync_action() -> void:
+	var fishing: bool = player != null and is_instance_valid(player) and player.state == Player.State.FISH
+	_buttons[&"action"].visible = interact_text != "" or fishing
 
 
 func _bubble_hit(pos: Vector2) -> bool:
@@ -81,6 +93,8 @@ func _layout() -> void:
 	_buttons[&"dodge"].position = attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 14, 10)
 	_buttons[&"item"].position = attack + Vector2(-6, -ATTACK_RADIUS - SMALL_RADIUS - 14)
 	_buttons[&"bomb"].position = attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 8, -ATTACK_RADIUS - SMALL_RADIUS + 2)
+	# A la izquierda del esquive, en la fila de abajo: el pulgar llega sin estirarse y no se confunde con la espada.
+	_buttons[&"action"].position = _buttons[&"dodge"].position + Vector2(-SMALL_RADIUS - ACTION_RADIUS - 14, -6)
 
 
 func _input(event: InputEvent) -> void:
@@ -126,6 +140,7 @@ func hint(actions: Array[StringName]) -> void:
 func _process(delta: float) -> void:
 	_hint_t += delta
 	sync_bomb()
+	sync_action()
 	_draw_node.queue_redraw()
 
 
@@ -152,14 +167,17 @@ func _on_draw() -> void:
 			n.draw_arc(c, r - 2, -PI / 2, -PI / 2 + TAU * progress, 40, READY, 2.0)
 		match action:
 			&"attack":
-				if interact_text != "":
-					var font: Font = UiText.font()
-					var w: float = font.get_string_size(interact_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
-					var at: Vector2 = c + Vector2(-w / 2.0, 6)
-					n.draw_string_outline(font, at, interact_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, UiText.OUTLINE)
-					n.draw_string(font, at, interact_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(1.0, 0.95, 0.8))
-				else:
-					_draw_sword(n, c)
+				_draw_sword(n, c)
+			&"action":
+				n.draw_arc(c, r, 0, TAU, 40, Color(1.0, 0.85, 0.45, 0.8), 1.5)
+				var fishing: bool = player != null and player.state == Player.State.FISH
+				ActionIcon.draw_icon(n, c + Vector2(0, -3), fishing and Fishing.reeling, Interactable.Verb.FISH if fishing else interact_verb)
+				var text: String = interact_text if interact_text != "" and not fishing else tr("VERB_REEL" if Fishing.reeling else "VERB_FISH")
+				var font: Font = UiText.font()
+				var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
+				var at: Vector2 = c + Vector2(-w / 2.0, -r - 6)
+				n.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, UiText.OUTLINE)
+				n.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(1.0, 0.95, 0.8))
 			&"dodge":
 				for dx: float in [-5.0, 3.0]:
 					n.draw_polyline(PackedVector2Array([c + Vector2(dx - 3, -7), c + Vector2(dx + 4, 0), c + Vector2(dx - 3, 7)]), LINE, 2.0)

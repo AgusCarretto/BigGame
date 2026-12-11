@@ -198,13 +198,13 @@ func _walk_to(pos: Vector2) -> void:
 	await _real(0.35)
 
 
-## Se acerca a algo para usar y aprieta el botón de acción (el de ataque), como un toque de verdad.
+## Se acerca a algo para usar y aprieta el botón de acción, como un toque de verdad.
 func _use(it: Interactable) -> void:
 	await _walk_to(it.global_position + Vector2(0, 10))
 	_check(main.interaction.focused == it, "%s queda a tiro" % it.name)
 	for pressed: bool in [true, false]:
 		var e := InputEventAction.new()
-		e.action = &"attack"
+		e.action = &"action"
 		e.pressed = pressed
 		Input.parse_input_event(e)
 		await _real(0.12)

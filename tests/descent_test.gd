@@ -286,7 +286,7 @@ func _use(it: Interactable) -> void:
 	_check(main.interaction.focused == it, "%s queda a tiro" % it.name)
 	for pressed: bool in [true, false]:
 		var e := InputEventAction.new()
-		e.action = &"attack"
+		e.action = &"action"
 		e.pressed = pressed
 		Input.parse_input_event(e)
 		await _real(0.12)

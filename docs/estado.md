@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-11, al cerrar R3.1. Versión **0.17.2** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-11, al cerrar R3.2. Versión **0.17.3** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -45,6 +45,8 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.1, progresión de objetos y dificultad (v0.17.2):** una espada que sube de tier con cada jefe de zona y una coraza que se forja con Bruno; los élites dan materiales de forja y fragmentos de corazón, nunca equipo; la Corona es un trofeo; el Amuleto de Marta (accesorio); la primera parte de la cadena larga (El cuaderno de Leo); las partidas viejas se adaptan solas; curva de dificultad por piso (`data/dificultad.json`). Regla: `docs/diseno/progresion.md`. → `docs/decisiones-r3.md`.
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
+- **R3.2, pesca nueva y botón contextual (v0.17.3):** botón de acción aparte con ícono por verbo (el ataque siempre pega), mando, pesca con tensión y tirones, clima del día que cambia los peces, sensación (salpicaduras, caña que se dobla, línea que se tensa) y una ronda de pulido (`docs/capturas-pulido/pesca/`). → `docs/decisiones-r3.md`.
+
 ## Decisiones vigentes más importantes
 
 Resumidas; el detalle está en el doc de cada una.
@@ -77,7 +79,7 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0 y R3.1. Sigue **R3.2** (pesca nueva y botón contextual) y R3.3 (muestra del salto gráfico; se para ahí).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1 y R3.2. Sigue **R3.3** (investigación y muestra del salto gráfico en una escena aparte, capturas en `docs/capturas-muestra-grafica/`; se para ahí y decide el usuario).
 
 Antes de R3:
 

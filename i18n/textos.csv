@@ -315,7 +315,7 @@ BAG_TAB_FISH,Fishing,Pesca
 FISH_TUT_CAST,"Hold to charge the cast, release to throw.",Mantené para cargar el lanzamiento y soltá para tirar.
 FISH_TUT_WAIT,Wait... small nibbles do not count.,Esperá… las picaditas no cuentan.
 FISH_TUT_BITE,Now! Tap!,¡Ahora! ¡Tocá!
-FISH_TUT_REEL,"Hold to raise, release to lower: stay on the green.",Mantené para subir y soltá para bajar: quedate en lo verde.
+FISH_TUT_REEL,"Hold to reel in. When the line shakes, let go: if it goes red, it snaps.","Mantené para recoger. Cuando la línea tiembla, soltá: si se pone roja, se corta."
 FISH_TUT_AGAIN,Almost! Try again.,¡Casi! Probá de nuevo.
 FISH_SIMON_1,"Come here, they're biting today. This rod was mine when I was little; now it's yours. It's bamboo, don't laugh.","Vení, que hoy pican. Esta caña era mía cuando era chico; ahora es tuya. Es de bambú, no te rías."
 FISH_SIMON_2,"That's it! Look how pretty. It's a mojarra, but it's YOUR mojarra.","¡Eso! Mirá qué lindo. Es una mojarra, pero es tu mojarra."
@@ -679,3 +679,5 @@ STEP_NOTEBOOK_BRING,"Bring Leo a bone, a wing and some jelly","Llevale a Leo un 
 Q_NOTEBOOK_END_1,"Gross! Perfect. I'm gluing them on the first page.","¡Qué asco! Perfecto. Los pego en la primera página."
 Q_NOTEBOOK_END_2,"Take this. I found it on the lake shore, shining. It's not for me, I'm still small.","Tomá. Lo encontré en la orilla del lago, brillando. No es para mí, todavía soy chico."
 Q_NOTEBOOK_END_3,"When you reach the next part of the cave, come back. The notebook has a lot of pages.","Cuando llegues a la otra parte de la cueva, volvé. El cuaderno tiene muchas hojas."
+VERB_REEL,Reel,Recoger
+FISH_LINE_BROKE,Too much pull: the line snapped!,Demasiada fuerza: ¡se cortó la línea!

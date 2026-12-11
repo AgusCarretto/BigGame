@@ -372,8 +372,11 @@ func _fishing_scene(v: Village) -> void:
 	_scene_simon.id = "simon"
 	_scene_simon.name = "SceneSimon"
 	_scene_simon.character = str((_npcs.get("simon", {}) as Dictionary).get("personaje", "simon"))
-	_scene_simon.position = player.global_position + Vector2(-26, 0)
-	_scene_simon.look = Vector2.RIGHT
+	# Detrás del jugador (del lado de tierra) y un poco abajo: no tapa la línea ni el corcho.
+	var to_water: Vector2 = player.facing.normalized() if player.facing != Vector2.ZERO else Vector2.LEFT
+	# (las barras de la pesca van del lado de tierra, a la altura del pecho: Simón queda más abajo)
+	_scene_simon.position = player.global_position + (Vector2(-to_water.x * 52.0, 14.0) if absf(to_water.x) > 0.5 else Vector2(-40.0, -to_water.y * 16.0))
+	_scene_simon.look = to_water
 	v.add_child(_scene_simon)
 	_sfx("talk")
 	dialog.open(tr("NPC_SIMON"), "simon", tr("FISH_SIMON_1"), [{"text": tr("WAKE_GO"), "action": func() -> void:
@@ -652,6 +655,7 @@ func _build() -> void:
 	if room is Village and (room as Village).fishing:
 		var v: Village = room
 		v.fishing.message.connect(func(text: String) -> void: toast.show_text(text))
+		v.fishing.sound.connect(func(id: String, pitch: float) -> void: _sfx(id, pitch))
 		v.fishing.caught.connect(func(_id: String, _cm: int, _first: bool) -> void: _save())
 		v.fishing.simon_scene.connect(_fishing_scene.bind(v))
 		v.fishing.tutorial_done.connect(_fishing_scene_end.bind(v))

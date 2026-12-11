@@ -1,10 +1,13 @@
 extends SceneTree
 ## Capturas del minijuego de pesca en cada fase y del registro (abre una ventana; no toca la partida guardada).
-## Uso: godot --path . --windowed --script res://tools/capturas_pesca.gd -- <carpeta>
+## Uso: godot --path . --windowed --resolution 1280x720 --script res://tools/capturas_pesca.gd -- <carpeta> [prefijo]
+## (prefijo: antes_ o despues_ para las rondas de pulido).
 
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var out: String = args[0] if args.size() > 0 else "docs/capturas-v05/pesca"
+	_prefix = args[1] if args.size() > 1 else ""
+	Weather.forced = "despejado"
 	Main.ask_for_hero = false
 	var main: Main = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
@@ -47,11 +50,18 @@ func _initialize() -> void:
 	fz.call("_start_reel")
 	fz.set_process(false)
 	fz.progress = 0.6
-	fz.indicator = 0.45
-	fz.zone = 0.52
+	fz.tension = 0.45
+	fz.progress = 0.52
 	fz.queue_redraw()
 	await _wait(0.3)
 	_save(out + "/4_recoger.png")
+	# 4b. Tirón: la línea tensa y roja.
+	fz.pulling = true
+	fz.tension = 0.92
+	fz.queue_redraw()
+	await _wait(0.3)
+	_save(out + "/4b_tiron.png")
+	fz.pulling = false
 	# 5. El pez sale
 	fz.set_process(true)
 	fz.fish_id = "trucha_arcoiris"
@@ -74,10 +84,23 @@ func _initialize() -> void:
 	Progress.hour = 23.0
 	await _wait(2.5)
 	_save(out + "/7_viejo_bigotes.png")
+	# Lluvia de tarde, pescando en el arroyo.
+	Progress.hour = 16.0
+	Weather.forced = "lluvia"
+	fz._held_override = true
+	fz.call("_begin")
+	await _wait(0.5)
+	fz._held_override = false
+	await _wait(1.2)
+	_save(out + "/8_lluvia.png")
 	quit()
 
 
+var _prefix: String = ""
+
+
 func _save(path: String) -> void:
+	path = path.get_base_dir() + "/" + _prefix + path.get_file()
 	var img: Image = root.get_texture().get_image()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + path.get_base_dir()))
 	img.save_png("res://" + path)

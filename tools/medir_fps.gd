@@ -1,7 +1,8 @@
 extends SceneTree
 ## Mide los FPS de la región en cuatro puntos (plaza, bosque, lago y prado), sin vsync, para comparar antes y
 ## después de un cambio grande. En la PC los números son mucho más altos que en el celu: sirven para comparar.
-## Uso: godot --path . --windowed --script res://tools/medir_fps.gd [-- segundos]
+## Uso: godot --path . --windowed --script res://tools/medir_fps.gd [-- segundos [clima]]
+## (clima: despejado, nublado o lluvia; sin él, el del día).
 ## Imprime, por punto: FPS promedio y el cuadro lento (percentil 95) en ms.
 
 const SPOTS: Array = [["plaza", Vector2(61, 50)], ["bosque", Vector2(60, 20)], ["lago", Vector2(24, 62)], ["prado", Vector2(110, 76)]]
@@ -10,6 +11,7 @@ const SPOTS: Array = [["plaza", Vector2(61, 50)], ["bosque", Vector2(60, 20)], [
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var secs: float = float(args[0]) if args.size() > 0 else 4.0
+	Weather.forced = args[1] if args.size() > 1 else ""
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	Main.ask_for_hero = false

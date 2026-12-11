@@ -1,5 +1,5 @@
 {
-	"_comentario": "Pesca (docs/diseno/mundo.md, sección 9; game/world/fishing.gd). lanzar: segundos para cargar del todo y distancia del corcho en píxeles (cerca, lejos). espera: segundos hasta la picada y cuántas picaditas falsas. picada: segundos para tocar (raros, menos). recoger: velocidad del indicador (sube al mantener, baja al soltar), cuánto se llena la captura dentro de la zona y cuánto se vacía afuera (por segundo), y el tope de segundos. zona: cómo se mueve la zona verde según el pez. canas: tamaño de la zona verde (fracción del arco) y precio. peces: lugares (muelle, orilla, arroyo, estanque), hora (dia, noche o siempre), tamaño en cm, precio de venta a Ramiro, peso (qué tan seguido sale), movimiento y si es raro. El orden es el de assets/propio/peces.png. monedas_muelle: oro de la moneda vieja (una por día, pescando justo debajo del muelle).",
+	"_comentario": "Pesca (docs/diseno/mundo.md, sección 9; game/world/fishing.gd; R3.2 en docs/decisiones-r3.md). lanzar: segundos para cargar del todo y distancia del corcho en píxeles (cerca, lejos). espera: segundos hasta la picada y cuántas picaditas falsas. picada: segundos para tocar (raros, menos). recoger (R3.2, tensión): al mantener, el pez se acerca (recoge por segundo) y la línea se tensa (sube); al soltar, la tensión baja (baja) y el pez se aleja un poco (suelta). Con la tensión al máximo se corta la línea; si el pez vuelve hasta donde cayó el corcho, se escapa. tiron_aleja: cuánto se aleja mientras tira; aviso: segundos de aviso antes de cada tirón (la línea tiembla); tope_s: tope de la pelea. tirones: cada cuánto tira cada tipo de pez, cuánto dura y con qué fuerza (multiplica la tensión que sube si mantenés); raro: fuerza extra de los raros. canas: aguante (divide la tensión que sube) y precio. peces: lugares (muelle, orilla, arroyo, estanque), hora (dia, noche o siempre), clima (multiplica su peso con ese clima: despejado, nublado o lluvia; data/clima.json), tamaño en cm, precio de venta a Ramiro, peso (qué tan seguido sale), movimiento (tipo de tirones) y si es raro. El orden es el de assets/propio/peces.png. monedas_muelle: oro de la moneda vieja (una por día, pescando justo debajo del muelle).",
 	"lanzar": {
 		"carga_s": 1.1,
 		"distancia": [
@@ -23,38 +23,26 @@
 		"ventana_tutorial": 0.9
 	},
 	"recoger": {
-		"sube": 1.5,
-		"baja": 1.1,
-		"llena": 0.42,
-		"vacia": 0.26,
-		"inicio": 0.3,
-		"tope_s": 11
-	},
-	"zona": {
-		"tranquilo": {
-			"vel": 0.35,
-			"salto": 0
-		},
-		"nervioso": {
-			"vel": 1.4,
-			"salto": 0
-		},
-		"tirones": {
-			"vel": 0.15,
-			"salto": 0.32
-		}
+		"inicio": 0.15,
+		"recoge": 0.24,
+		"suelta": 0.05,
+		"sube": 0.5,
+		"baja": 0.9,
+		"tiron_aleja": 0.1,
+		"aviso": 0.25,
+		"tope_s": 12
 	},
 	"canas": {
 		"bambu": {
-			"zona": 0.24,
+			"aguante": 1,
 			"precio": 0
 		},
 		"ramiro": {
-			"zona": 0.32,
+			"aguante": 1.3,
 			"precio": 120
 		},
 		"isla": {
-			"zona": 0.4,
+			"aguante": 1.6,
 			"precio": 0
 		}
 	},
@@ -87,7 +75,11 @@
 			],
 			"precio": 12,
 			"peso": 6,
-			"mueve": "nervioso"
+			"mueve": "nervioso",
+			"clima": {
+				"despejado": 1.5,
+				"lluvia": 0.6
+			}
 		},
 		{
 			"id": "bagrecito",
@@ -101,7 +93,10 @@
 			],
 			"precio": 10,
 			"peso": 6,
-			"mueve": "tirones"
+			"mueve": "tirones",
+			"clima": {
+				"lluvia": 2
+			}
 		},
 		{
 			"id": "dientudo",
@@ -130,7 +125,10 @@
 			],
 			"precio": 22,
 			"peso": 6,
-			"mueve": "tranquilo"
+			"mueve": "tranquilo",
+			"clima": {
+				"despejado": 1.3
+			}
 		},
 		{
 			"id": "tararira",
@@ -144,7 +142,11 @@
 			],
 			"precio": 30,
 			"peso": 4,
-			"mueve": "tirones"
+			"mueve": "tirones",
+			"clima": {
+				"nublado": 1.8,
+				"lluvia": 0.5
+			}
 		},
 		{
 			"id": "perca",
@@ -172,7 +174,10 @@
 			],
 			"precio": 34,
 			"peso": 3,
-			"mueve": "tirones"
+			"mueve": "tirones",
+			"clima": {
+				"nublado": 2
+			}
 		},
 		{
 			"id": "trucha_arcoiris",
@@ -186,7 +191,11 @@
 			],
 			"precio": 26,
 			"peso": 5,
-			"mueve": "nervioso"
+			"mueve": "nervioso",
+			"clima": {
+				"lluvia": 2.5,
+				"nublado": 1.5
+			}
 		},
 		{
 			"id": "trucha_marron",
@@ -200,7 +209,10 @@
 			],
 			"precio": 28,
 			"peso": 4,
-			"mueve": "tirones"
+			"mueve": "tirones",
+			"clima": {
+				"lluvia": 2.5
+			}
 		},
 		{
 			"id": "pez_luna",
@@ -234,5 +246,41 @@
 	],
 	"monedas_muelle": {
 		"oro": 15
+	},
+	"tirones": {
+		"tranquilo": {
+			"cada": [
+				2,
+				3.4
+			],
+			"dura": [
+				0.3,
+				0.5
+			],
+			"fuerza": 0.8
+		},
+		"nervioso": {
+			"cada": [
+				0.7,
+				1.3
+			],
+			"dura": [
+				0.2,
+				0.35
+			],
+			"fuerza": 0.9
+		},
+		"tirones": {
+			"cada": [
+				1.4,
+				2.4
+			],
+			"dura": [
+				0.5,
+				0.8
+			],
+			"fuerza": 1.5
+		},
+		"raro": 1.2
 	}
 }

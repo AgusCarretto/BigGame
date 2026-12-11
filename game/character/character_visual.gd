@@ -120,7 +120,7 @@ func play(name_: String, dir: Vector2 = Vector2.ZERO, speed_scale: float = 1.0, 
 				s.texture = load(a["png"])
 				s.hframes = int(a["frames"])
 				s.vframes = int(a["filas"])
-				s.visible = true
+				s.visible = not _hidden.any(func(h: String) -> bool: return String(s.name).begins_with(h))
 				s.set_meta("still", still)
 			else:
 				s.visible = false
@@ -196,6 +196,19 @@ func flash(seconds: float) -> void:
 func set_tint(amount: float, color: Color = Color(1.0, 0.25, 0.2)) -> void:
 	_set_param("tint", color)
 	_set_param("tint_amount", amount)
+
+
+## Capas escondidas por prefijo (R3.2: el arma mientras se pesca). play() las respeta.
+var _hidden: Array[String] = []
+
+
+func set_hidden(prefix: String, hidden: bool) -> void:
+	_hidden.erase(prefix)
+	if hidden:
+		_hidden.append(prefix)
+	for s: Sprite2D in _layers:
+		if String(s.name).begins_with(prefix):
+			s.visible = not hidden and s.texture != null and (s.get_meta("anims") as Dictionary).has(anim)
 
 
 ## Brillo de las capas cuyo nombre empieza con `prefix` (`weapon` = el arma). 0 lo apaga.

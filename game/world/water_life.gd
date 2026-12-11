@@ -21,6 +21,9 @@ var _rng := RandomNumberGenerator.new()
 var _fall_base: Vector2 = Vector2.INF
 var _fall_width: float = 0.0
 var _next_foam: float = 0.0
+## R3.2: onditas de lluvia por segundo (Weather); 0 sin lluvia.
+var rain: float = 0.0
+var _next_rain: float = 0.0
 
 
 func _ready() -> void:
@@ -114,13 +117,21 @@ func _process(delta: float) -> void:
 		if _next_foam <= 0.0:
 			_next_foam = 0.22
 			ripple(_fall_base + Vector2(_rng.randf_range(-_fall_width * 0.5, _fall_width * 0.5), _rng.randf_range(4, 14)), _rng.randf_range(5.0, 9.0))
+	# Gotas de lluvia: onditas chicas por toda el agua que se ve.
+	if rain > 0.0 and view.has_area():
+		_next_rain -= delta
+		while _next_rain <= 0.0:
+			_next_rain += 1.0 / rain
+			var d: Vector2 = _deep_in(view)
+			if d != Vector2.INF:
+				ripple(d, _rng.randf_range(2.5, 4.5))
 	_update_fish(delta, view)
 	if busy or not _ripples.is_empty():
 		queue_redraw()
 
 
 func ripple(center: Vector2, size: float) -> void:
-	if _ripples.size() < 14:
+	if _ripples.size() < 28:
 		_ripples.append([center.round(), 0.0, size])
 
 
