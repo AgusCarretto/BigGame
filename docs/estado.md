@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-10, al cerrar el sub-hito M5.3. Versión **0.15.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-11, al cerrar el sub-hito M5.4a. Versión **0.16.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -21,6 +21,15 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
   - la **Bolsa grande de bombas** en la cripta de las antorchas que se apagan;
   - los Capitanes gemelos (se turnan para embestir) y la Hoja Gemela;
   - **vasijas que se rompen en todos los pisos**;
+  - dos rondas de pulido visual.
+
+  → `docs/decisiones-m5.md`.
+- **Piso 5, La Cámara del Juramento, sin el Rey (M5.4a, v0.16.0):**
+  - trece salas: el examen final de la zona (bombas, arqueros, gusanos, palancas, cristales y llaves combinados) y lo único nuevo, un bloque que corta el rayo, enseñado solo;
+  - el Caballero del Juramento (su escudo solo lo parte una bomba) y la Coraza del Juramento;
+  - la antesala con la nota de Simón, la firma secreta y la puerta grande cerrada con la llave grande; la Sala del Rey, vacía;
+  - más oscura, con música propia, alfombra, mosaico y el emblema en las puertas;
+  - el "Ahora:" por piso (B en los pisos 2 a 4, A en el 5) y el test de la reja de la Encapuchada (arregló una trampa real);
   - dos rondas de pulido visual.
 
   → `docs/decisiones-m5.md`.
@@ -57,16 +66,17 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso: M5, pisos 2 a 5
 
-**M5.4a en curso (2026-12-10):** hechos el "Ahora:" por piso, el test de la reja de la Encapuchada, el piso 5 (salas, Caballero del Juramento, nota de Simón, firma, Sala del Rey vacía), sus tests y la **ronda 1 de pulido** (`docs/capturas-pulido/mazmorra-piso5/ronda-1/`). FPS antes: piso 5 = 325 de promedio (`tools/medir_fps_piso5.gd`), región = 256 (`tools/medir_fps.gd`). **Retomar en la ronda 2:** ya están las capturas `ronda-2/antes_*`; falta escribir `ronda-2/defectos.md`. Candidatos que vi: piso de un solo tono con la grilla muy marcada (grabados y grietas como manchas), manchas del desgaste que se ven como agujeros negros sobre el piso claro, centro vacío en las salas del Caballero y del Rey (mosaico del emblema en el piso), la piedra de la firma chica y apagada, la placa del emblema repetida en todas las salas y la reja interior que parece de madera. Después: FPS después y `resumen.md`, docs (decisiones-m5, CLAUDE.md, assets que faltan), v0.16.0, suite completa, push e itch.
+**Sigue el M5.4b: el Rey Esqueleto** en la Sala del Rey (`g5_jefe`, vacía; columnas a los costados, alfombra y mosaico al norte). Del diseño: corona, capa y escudo que se parte, fase 2 con esqueletos que salen de las tumbas, el trono, su remate y el cierre de la zona 1 con la historia (`docs/diseno/historia.md`). El "Ahora:" del piso 5 ya está; falta el del jefe vencido.
 
-Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1, M5.2 y M5.3 hechos; sigue el M5.4 (piso 5, La Cámara del Juramento, con el Rey Esqueleto).**
+Un sub-hito por piso, en orden. El M5.0 (rearmado) ya se hizo en R2. **M5.1, M5.2, M5.3 y M5.4a hechos; sigue el M5.4b (el Rey Esqueleto).**
 
 | Sub-hito | Piso | Nombre | Nuevo | Élite o jefe |
 |---|---|---|---|---|
 | ~~M5.1~~ | 2 | La Gruta de los Hongos (hecho) | más pelea: emboscadas en penumbra, placas que sostiene un enemigo, muros falsos | Baba Reina |
 | ~~M5.2~~ | 3 | Las Minas (hecho) | cofre grande con las Bombas, rocas y paredes agrietadas, volver a los pisos 1 y 2 | Gusano de Roca |
 | ~~M5.3~~ | 4 | El Osario (hecho) | más pelea: arqueros y oleadas, caminos con luz (espejos), la Encapuchada | Dos Capitanes Esqueleto |
-| M5.4 | 5 | La Cámara del Juramento | todo combinado, llave grande del jefe | El Rey Esqueleto |
+| ~~M5.4a~~ | 5 | La Cámara del Juramento (hecho, sin el Rey) | todo combinado, llave grande del jefe | Caballero del Juramento (élite) |
+| M5.4b | 5 | La Sala del Rey | el jefe de la zona y el cierre de la historia | El Rey Esqueleto |
 
 Cada sub-hito: piso en `data/rooms/zona1/pisoN.json` con sus plantillas (`tools/mapas/`), enemigos nuevos, test del piso, capturas, decisiones en su doc, versión y publicación. Diseño sala por sala: `docs/diseno/mazmorra-zona1.md`; assets que faltan: `docs/diseno/assets-faltantes.md`; historia de cada piso: `docs/diseno/historia.md`.
 
@@ -77,11 +87,11 @@ Pendientes que dejó el M5.2: pared de mina propia (hoy, la de las galerías te�
 Pendientes que dejó el M5.3:
 - agua honda (aletas) y pasillo oscuro (farol), que esperan sus objetos;
 - piso propio del osario y sonido del arco;
-- el "Ahora:" de los pisos 2 a 5 (abajo, para que elijas).
+- el "Ahora:" de los pisos 2 a 5 (hecho en el M5.4a).
 
-Los pisos 2 a 4 ya son los nuevos; el piso 5 todavía es el viejo de una sala.
+Pendientes que dejó el M5.4a: la pared y las columnas propias de la Cámara (hoy, las de las galerías teñidas), una hoja propia para el Caballero y la luz de las velas de los candelabros de pie (hoy, solo brillo).
 
-## "Ahora:" de los pisos 2 a 5 (propuestas, sin implementar)
+## "Ahora:" de los pisos 2 a 5 (aplicado en el M5.4a: B en los pisos 2 a 4, A en el 5)
 
 Hoy, en el juego abierto, el "Ahora:" sale del piso más hondo: "Llegar al piso N" y, en el piso del jefe, "Vencer al jefe (piso 5)" (`NOW_DEEPER_SHORT`, `NOW_BOSS_SHORT`). Abajo van dos opciones por piso: lo que diría mientras el piso más hondo es ese.
 

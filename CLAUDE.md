@@ -279,6 +279,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - `d` pozo de los deseos (`WishingWell`, `Main._wish`, `data/secretos.json` → `pozo_deseos`).
   - Sala: `"nichos"` (nicho encima de cada lugar de oleada pegado a la pared norte). Puzzle: `"vitral"` (el rayo entra por un vitral roto) y `"mural_x"`. La Bolsa grande de bombas está en la cripta de la bolsa.
   - Arte: `tools/arte/osario.js`, `tools/arte/vasijas.js`. Tests: `pots_test`, `archer_test`, `twins_test`, `floor4_test`. Capturas: `tools/capturas_piso4.gd`; FPS: `tools/medir_fps_piso4.gd`; pulido en `docs/capturas-pulido/mazmorra-piso4/`.
+- **M5.4a, piso 5 La Cámara del Juramento, sin el Rey (v0.16.0):** decisiones en `docs/decisiones-m5.md` (sección M5.4a).
+  - `data/rooms/zona1/piso5.json` (lugar `zona1_piso5`, música `"camara"`), plantillas `g5_*` de `tools/mapas/plantillas_piso5.js` (comprueba con `luz` que el bloque corte el rayo y que, movido, lo deje pasar) y receta `recetas/camara.json` (`"tinte"` en el piso, `"emblema_puertas"`, `"centrado"` en las manchas).
+  - "Ahora:" por piso: `data/historia.json` → `"ahora_piso"`.
+  - Letras nuevas: `j` Caballero del Juramento (`OathKnight`: el escudo solo lo parte una bomba; botín: Coraza del Juramento), `m` mochila de Simón y `f` firma (`ReadingSpot`, `Main._read_spot`).
+  - Sala: `"alfombra": [x, y0, y1]`, `"mosaico": [x, y]`, `"musica"` en `salas.json`. La puerta grande abre a la Sala del Rey, vacía hasta el M5.4b.
+  - Arte: `tools/arte/camara.js`; piso Tile C de LPC Revised. Tests: `floor5_test`, `knight_test`, `hooded_gate_test`. Capturas: `tools/capturas_piso5.gd`; FPS: `tools/medir_fps_piso5.gd`; pulido en `docs/capturas-pulido/mazmorra-piso5/`.
 
 ## Pendiente de decidir
 

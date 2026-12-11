@@ -221,7 +221,21 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Piso propio del osario | PROVISORIO | las losas de las galerías con ambiente cálido. Mejora: losas con inscripciones y tumbas en el piso |
 | Sonido del arco y de la flecha | PROVISORIO | se usan el silbido y el yunque que ya estaban |
 
-## 7. Historia (historia.md)
+### Piso 5, La Cámara del Juramento (M5.4a)
+
+| Pieza | Estado | Fuente o cómo |
+|---|---|---|
+| Piso tallado con borde de oro | EN JUEGO | Tile C de LPC Revised (ElizaWy, OGA-BY), oscurecido con `"tinte"` en la receta |
+| Estandarte, medallón, clave de las puertas, brasero de pie, alfombra, poste del gancho, mosaico del sol, rombos de oro, mochila de Simón y estela de la firma | EN JUEGO (CÓDIGO) | `tools/arte/camara.js` → `camara.png` |
+| Brasero de pared (tres cuadros) | EN JUEGO (CÓDIGO) | `brasero_pared.png` |
+| Candelabro de pie | EN JUEGO | LPC Revised (Lighting, OGA-BY), recorte `luz_pie` |
+| Caballero del Juramento | EN JUEGO (CÓDIGO) | los sprites del Capitán a escala 1,5 + `escudo_juramento.png` y aura dorada. Mejora: una hoja propia con armadura |
+| Ícono de la Coraza del Juramento | EN JUEGO (CÓDIGO) | `icono_coraza_juramento.png` |
+| Música de la Cámara | EN JUEGO (CÓDIGO) | `musica_camara.wav` (`tools/arte/musica.js`): re menor, 50 bpm, graves y campanas |
+| Pared propia de la Cámara | PROVISORIO | la piedra de las galerías teñida. Mejora: sillares tallados con friso de oro |
+| Columnas propias | PROVISORIO | las de las galerías teñidas (`"color"`). Mejora: columnas con capitel dorado |
+| Trono y tumbas de la Sala del Rey | FALTA | van con el Rey (M5.4b) |
+
 
 | Pieza | Estado | Fuente o cómo |
 |---|---|---|

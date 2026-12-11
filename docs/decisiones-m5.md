@@ -215,3 +215,71 @@ Diseño de base: `docs/diseno/mazmorra-zona1.md` §12 (piso 4) e `historia.md` �
 - **"Ahora:"** de los pisos 2 a 5: no se implementó; las propuestas están en `docs/estado.md`.
 - **La curva amplia de la vía y la pared de mina propia** (piso 3): quedan pendientes. No salían baratas: la curva amplia pide piezas de 2 × 2 y otra forma de leer `"rieles"`, y la pared propia pide redibujar las tres filas de la cara y los topes.
 - `.claude/settings.json` y la regla del oro de la aldea siguen pendientes de tu decisión (`docs/estado.md`).
+
+## M5.4a, piso 5: La Cámara del Juramento, sin el Rey (v0.16.0)
+
+Diseño de base: `docs/diseno/mazmorra-zona1.md` §12 (piso 5) y §1. Capturas y pulido en `docs/capturas-pulido/mazmorra-piso5/`. El Rey Esqueleto queda para el M5.4b: la puerta grande se abre con la llave grande y la Sala del Rey está vacía.
+
+### "Ahora:" de los pisos 2 a 5
+
+- Se aplicó la recomendación de `docs/estado.md`: la **B** en los pisos 2 a 4 ("Seguir la brújula entre los hongos", "Seguir las vías hasta el fondo", "Seguir la luz de los vitrales") y la **A** en el 5 ("Llegar al fondo de las Cuevas").
+- `data/historia.json` → `"ahora_piso"` (piso más hondo → clave). `Story.now_text` lo usa mientras el jefe de la zona no está vencido. `story_test` lo controla.
+
+### La reja de la Encapuchada
+
+- `tests/hooded_gate_test.gd` prueba que la reja de entrada nunca deje trabado al jugador: al cerrar el juego en medio de la pelea, al usar el pergamino y al morir y revivir.
+- **Encontró un error real:** una emboscada sin oleadas pendientes dejaba la reja baja para siempre. Ahora `_hooded_ambush` limpia la sala si no queda nadie vivo.
+
+### El piso
+
+- **Trece salas** (`data/rooms/zona1/piso5.json`, plantillas `g5_*` de `tools/mapas/plantillas_piso5.js`):
+  1. entrada → guardia mezclada (esqueletos y arquero) → **rayo cortado por un bloque**, lo único nuevo, enseñado solo → placas de baba → palancas con arqueros detrás de la reja (llave A);
+  2. bombas (rocas, antorchas que se apagan) → gusanos (oleadas; llave B) → **cuatro cristales con bloque y puente de luz** sobre un foso (llave grande);
+  3. el pozo con un cofre de oro alcanzable solo con el gancho (mientras no exista, se ve y no se alcanza);
+  4. el Caballero del Juramento → la antesala (fuente, altar, la nota de Simón) → la puerta grande → la Sala del Rey, vacía.
+  5. Secreto: la firma, detrás de la pared agrietada de la antesala.
+- **Examen final:** cada sala combina dos mecánicas ya enseñadas (bombas, arquero, gusano, palancas, cristales, llaves). Lo único nuevo es que un bloque corte el rayo, y se enseña solo. `LightPuzzle` ya cortaba el rayo con los bloques: no hizo falta código.
+- **No hay escalera de bajada:** la antesala es el descanso del piso (fuente y altar) y el piso termina en la Sala del Rey. La escalera de subida está en la entrada.
+- **El script de plantillas controla** que cada rayo llegue con los cristales bien puestos, que el bloque lo corte y que, movido, lo deje pasar (`luz`), y que la reja de las palancas encierre a los arqueros.
+
+### El Caballero del Juramento (élite)
+
+- `OathKnight` (letra `j`) hereda del Capitán: escudo de frente, embestida que lo aturde contra las columnas, aura dorada y escala 1,5.
+- **Su escudo no se raja con la espada:** solo una bomba lo parte (`bomba_raja`) y lo deja aturdido 3,5 s (`bomba_aturde`). Al tercer bloqueo, un aviso lo sugiere (`KNIGHT_SHIELD_HINT`). Es el examen de las bombas.
+- Refuerzos: dos arqueros a media vida y dos gusanos al 25 %.
+- Valores en `data/enemies.json` → `caballero`. Botín: la **Coraza del Juramento** (defensa 14; cofre de equipo).
+- Remate: el del Capitán con su cartel (`KNIGHT_DEFEATED`).
+- `tests/knight_test.gd`.
+
+### La nota de Simón y la firma
+
+- **La mochila de Simón** (letra `m`, `ReadingSpot`) frente a la puerta grande: la nota (`SIMON_NOTE`, con su retrato) y `Progress.story["nota_simon"]`.
+- **La firma** (letra `f`): una estela con "Carretto Inc." y una baba dibujada (`SIGNATURE_STONE`, `Progress.secrets["firma"]`).
+
+### Atmósfera: la antesala de algo importante
+
+- **Más oscuro:** el piso tallado va oscurecido con `"tinte"` y los braseros de pared tienen menos alcance, así que se ven charcos de luz. El ambiente sigue arriba del 60 % de brillo (`dungeon_test`).
+- **Más silencioso:** música propia (`"musica": "camara"` en `salas.json`; re menor, 50 bpm, graves largos y campanas) y menos polvo.
+- **Menos decoración:** ni barriles ni cajas, sin baldosas rotas, musgo ni calaveras.
+- **Más intención:**
+  - estandartes y el medallón en la pared norte;
+  - la clave con el emblema que respira sobre las puertas del eje norte (`"emblema_puertas"`);
+  - la alfombra hacia la puerta grande (`"alfombra"`) y el mosaico del sol de los Diez (`"mosaico"`);
+  - rombos de oro en algunas losas (`"centrado"` en las manchas).
+
+### Arreglos de tests
+
+- `twins_test` y `knight_test` buscaban el grupo `"enemigos"` (es `"enemies"`): el de los gemelos pasaba sin controlar nada. Corregido.
+- `floor3_test` dependía del sorteo para encontrar gusanos entre los esqueletos: ahora lee las letras de la plantilla.
+
+### Arte
+
+- `tools/arte/camara.js` dibuja todo lo propio del piso: estandarte, medallón, clave, brasero de pie, alfombra, poste, mosaico, rombos, mochila, estela, el brasero de pared, el escudo del Caballero y el ícono de la coraza.
+- El piso es el **Tile C de LPC Revised** (OGA-BY), recorte `piso_camara`.
+- La música, `camara()` en `tools/arte/musica.js`.
+
+### Lo que no se tocó
+
+- **El Rey Esqueleto, el trono y las tumbas:** M5.4b.
+- **La pared y las columnas propias de la Cámara:** siguen siendo las de las galerías, teñidas (`assets-faltantes.md`).
+- `.claude/settings.json` y la regla del oro de la aldea siguen pendientes de tu decisión (`docs/estado.md`).
