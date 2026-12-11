@@ -137,6 +137,25 @@
 		}
 	],
 	"lejos_de_spawn": 3,
+	"luz2d": {
+		"_comentario": "R3.4a: con la luz 2D (Lighting): ambiente más oscuro y antorchas más fuertes y bajas (relieve en las juntas). Pisa \"luz\", \"antorcha.luz\" y \"antorcha.laterales\".",
+		"luz": {
+			"ambiente": "#ecc898",
+			"brillo": 0.92
+		},
+		"antorcha": {
+			"energia": 2.20,
+			"escala": 2.30,
+			"altura": 56
+		},
+		"laterales": {
+			"energia": 0.32,
+			"luz": {
+				"energia": 1.10,
+				"escala": 1.80
+			}
+		}
+	},
 	"luz": {
 		"ambiente": "#ecc898",
 		"brillo": 0.9

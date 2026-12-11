@@ -291,6 +291,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Remate: `Main._king_finale` (sello que se parte, Espada y Corona del Rey, "Zona 1 completada", portal). `GameCamera.focus` encuadra al Rey y al sello.
   - Historia: `Progress.story["rey"]` 0 a 3; la fiesta (`StoryDirector._party`) y Elías (`_king_elias`, misión `flor`). `Clock.seals()` cuenta jefes de zona vencidos.
   - Arte: `tools/arte/rey.js`; música `king()` en `musica.js`. Tests: `king_test`, `king_story_test`. Capturas: `tools/capturas_rey.gd`; FPS: `tools/medir_fps_rey.gd`; pulido en `docs/capturas-pulido/rey/`.
+- **Luz 2D en la mazmorra (R3.4a, v0.18.0):** `Lighting` (`game/view/lighting.gd`, `data/luz.json`) y el bloque `"luz2d"` de cada receta de la zona 1. Los mapas de normales los hace `importar.js` con `tools/arte/normales.js` en `assets/normales/`. Solo se ven las luces de la sala actual (`Lighting.show_lights_in`; meta `luz_sala` para luces de una sala fuera de su nodo). `tests/lighting_test.gd`; FPS y capturas con `tools/medir_luz.gd`.
 
 ## Pendiente de decidir
 

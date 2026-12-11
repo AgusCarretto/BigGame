@@ -1,0 +1,5 @@
+piso 1	encrucijada	antes 226 fps (p95 5.14 ms)	luz 2D 256 fps (p95 4.66 ms)	caída -13 %
+piso 2	murcielagos	antes 187 fps (p95 6.15 ms)	luz 2D 215 fps (p95 5.41 ms)	caída -15 %
+piso 3	emboscada	antes 250 fps (p95 4.86 ms)	luz 2D 269 fps (p95 4.58 ms)	caída -7 %
+piso 4	arqueros	antes 221 fps (p95 5.42 ms)	luz 2D 272 fps (p95 4.47 ms)	caída -23 %
+piso 5	palancas	antes 227 fps (p95 5.30 ms)	luz 2D 273 fps (p95 4.46 ms)	caída -20 %

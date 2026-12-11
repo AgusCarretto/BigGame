@@ -106,7 +106,8 @@ func _ready() -> void:
 	floor_id = plan.id
 	for e: String in plan.errors:
 		push_error("%s: %s" % [plan_path, e])
-	recipe = JSON.parse_string(FileAccess.get_file_as_string(plan.data["receta"]))
+	# R3.4a: con la luz 2D, la receta trae su ambiente y sus antorchas propios ("luz2d").
+	recipe = Lighting.recipe(JSON.parse_string(FileAccess.get_file_as_string(plan.data["receta"])))
 	values = JSON.parse_string(FileAccess.get_file_as_string(PUZZLES_PATH))
 	var ambient := CanvasModulate.new()
 	ambient.color = Room.ambient_color(recipe)
@@ -135,6 +136,26 @@ func _ready() -> void:
 		var dust: String = str((r["cfg"].get("pista", {}) as Dictionary).get("polvo", ""))
 		if dust != "":
 			_dust_hint(r, dust)
+	if light_2d():
+		Lighting.dress(self)
+
+
+## R3.4a: si este piso usa la luz 2D (normales, ambiente oscuro y solo las luces de la sala que se ve).
+func light_2d() -> bool:
+	return bool(recipe.get("_luz2d", false))
+
+
+## Solo las luces de las salas que se ven: la actual y, mientras la cámara se desliza, la que queda atrás.
+func _show_room_lights(rooms_seen: Array[String]) -> void:
+	var areas: Array[Rect2] = []
+	var seen: Array[Node] = []
+	for id: String in rooms_seen:
+		if id != "":
+			areas.append(room_rect(id))
+			seen.append(rooms[id])
+	var all: Array[Node] = []
+	all.assign(rooms.values())
+	Lighting.show_lights_in(self, all, seen, areas)
 
 
 # --- Lo mismo que Room ---
@@ -727,7 +748,14 @@ func _enter(room_id: String, slide: bool) -> void:
 	if current != "" and current != room_id:
 		for e: Enemy in enemies_in(current):
 			e.return_home()
+	var before: String = current
 	current = room_id
+	if light_2d():
+		_show_room_lights([before, room_id] as Array[String])
+		if slide and before != room_id:
+			get_tree().create_timer(SLIDE + 0.05).timeout.connect(func() -> void:
+				if current == room_id:
+					_show_room_lights([room_id] as Array[String]))
 	DungeonState.visit(floor_id, room_id)
 	if camera:
 		camera.keep_below_hud = king_hall.throne_top() if king_hall and (plan.room(room_id).get("cfg", {}) as Dictionary).has("trono") else INF
@@ -804,6 +832,8 @@ func _build_king_hall(r: Dictionary) -> void:
 		return
 	king_hall = KingHall.new()
 	king_hall.setup(FloorPlan.px_rect(r), r["cfg"])
+	if rooms.has(str(r["id"])):
+		king_hall.set_meta("luz_sala", rooms[str(r["id"])]) # R3.4a: su luz es de esa sala
 	add_child(king_hall)
 	if DungeonState.is_cleared(floor_id, str(r["id"])):
 		king_hall.set_broken()

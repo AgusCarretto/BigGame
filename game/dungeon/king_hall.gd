@@ -209,6 +209,7 @@ func break_seal(seconds: float = 2.6) -> void:
 	t.parallel().tween_method(func(v: float) -> void: _glow.modulate.a = v, 1.0, 0.0, seconds * 0.2)
 	t.tween_callback(func() -> void:
 		_light.visible = false
+		_light.remove_meta("_luz_oculta") # que Lighting no la vuelva a prender
 		_glow.visible = false)
 
 
@@ -218,6 +219,7 @@ func set_broken() -> void:
 	_crack = 1.0
 	_pillar = 0.0
 	_light.visible = false
+	_light.remove_meta("_luz_oculta")
 	_glow.visible = false
 	open_tombs()
 	_seal.queue_redraw()
@@ -236,8 +238,9 @@ func seal_node() -> Node2D:
 	return _seal
 
 
+## (Con la luz 2D, Lighting la oculta mientras no se ve la sala: eso no cuenta como apagada.)
 func light_on() -> bool:
-	return _light.visible and _light.energy > 0.05
+	return (_light.visible or _light.has_meta("_luz_oculta")) and _light.energy > 0.05
 
 
 func _process(delta: float) -> void:

@@ -141,8 +141,8 @@ func _process(delta: float) -> void:
 		var k: float = 1.0 + noise.get_noise_1d(t["t"] * 9.0) * float(cfg["titileo"]) * 2.0
 		if t.has("glow"):
 			(t["glow"] as Sprite2D).modulate.a = float(t["base"]) * k * light_level
-		else:
-			(t["light"] as PointLight2D).energy = float(cfg["energia"]) * k * light_level
+		if t.has("light"):
+			(t["light"] as PointLight2D).energy = float(t.get("light_base", cfg["energia"])) * k * light_level
 	# Los hongos laten despacio, cada uno a su ritmo.
 	for g: Dictionary in _glows:
 		g["t"] += delta
@@ -575,6 +575,8 @@ func _build_torches() -> void:
 			light.shadow_filter_smooth = 2.0
 			light.shadow_color = Color(0, 0, 0, 0.75)
 			light.position = Vector2(c * _tile) + Vector2(_tile / 2.0, float(light_cfg["alto"]))
+			# R3.4a: la altura de la luz sobre el piso (solo cuenta con normales): más baja, más relieve.
+			light.height = float(light_cfg.get("altura", 0.0))
 			add_child(light)
 			var noise := FastNoiseLite.new()
 			noise.seed = _rng.randi()
@@ -632,7 +634,22 @@ func _build_side_torches(cfg: Dictionary, frames: Array, tex: Texture2D) -> void
 		var noise := FastNoiseLite.new()
 		noise.seed = _rng.randi()
 		noise.frequency = 1.5
-		_torches.append({"sprite": s, "frames": frames, "t": _rng.randf() * 10.0, "glow": glow, "base": base, "noise": noise})
+		var torch: Dictionary = {"sprite": s, "frames": frames, "t": _rng.randf() * 10.0, "glow": glow, "base": base, "noise": noise}
+		# R3.4a: con la luz 2D, las de costado también iluminan (solo se prenden las luces de la sala que se ve).
+		var side_light: Dictionary = side.get("luz", {})
+		if bool(recipe.get("_luz2d", false)) and not side_light.is_empty():
+			var light := PointLight2D.new()
+			light.name = "SideTorchLight"
+			light.texture = tex
+			light.color = Color(light_cfg["color"])
+			light.energy = float(side_light["energia"])
+			light.texture_scale = float(side_light["escala"])
+			light.height = float(light_cfg.get("altura", 0.0))
+			light.position = glow.position + Vector2(float(dir) * -6.0, 0)
+			add_child(light)
+			torch["light"] = light
+			torch["light_base"] = float(side_light["energia"])
+		_torches.append(torch)
 
 
 ## Pista de un muro falso (mazmorra-zona1.md §8): la antorcha más cercana a ese costado (`dir` -1 oeste, 1 este)

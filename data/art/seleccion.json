@@ -4937,5 +4937,11 @@
 			"autores": "sin registrar (provisoria)",
 			"descripcion": "voz en off provisoria del prólogo"
 		}
+	],
+	"normales": [
+		"assets/propio/vasijas.png",
+		"assets/propio/altar.png",
+		"assets/propio/pozo_deseos.png",
+		"assets/propio/rocas.png"
 	]
 }

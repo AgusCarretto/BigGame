@@ -1,0 +1,8 @@
+{
+	"_comentario": "R3.4a: luz 2D de la mazmorra (game/view/lighting.gd). por_defecto: la calidad de fábrica en la PC y en el celular (alta: normales, ambiente más oscuro, antorchas más fuertes y solo las luces de la sala que se ve; baja: la mazmorra como antes). margen_luces: píxeles alrededor de la sala dentro de los que una luz suelta (piezas, enemigos, cofres) sigue prendida; las de cada sala se prenden solo con su sala. Los valores de cada piso están en su receta, en \"luz2d\" (luz: ambiente y brillo; antorcha: energía, escala y altura de la luz sobre el piso; laterales: el resplandor de las antorchas de costado).",
+	"por_defecto": {
+		"pc": "alta",
+		"celular": "alta"
+	},
+	"margen_luces": 16
+}

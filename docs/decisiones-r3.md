@@ -50,3 +50,22 @@ La regla y los nombres están en `docs/diseno/progresion.md` (escrito en este su
 - Solo se pudo mostrar A: Blender no está instalado (cómo instalarlo, en el informe), no hay packs comerciales verificados y en la sesión no hay cómo generar imágenes con IA.
 - Normales: calcularlas en un shader dejaba los tiles sin luz en Godot 4.7, así que se hacen en la CPU desde el dibujo, con `CanvasTexture`. En el juego se harían de antemano, en `importar.js`.
 - Resultado: la mazmorra gana mucho; la aldea casi nada de día y queda distinta, no mejor, al atardecer. Costo estimado de llevar A a todo el juego: 2 o 3 semanas. Recomendación: A en la mazmorra y los interiores primero. **Decide el usuario.**
+
+## R3.4a, luz 2D en la mazmorra (v0.18.0)
+
+- Camino A solo en los pisos 1 a 5, con sus salas de jefe; la aldea queda igual. Todo pasa por `Lighting` (`game/view/lighting.gd`).
+- **Normales de antemano:** `importar.js` llama a `tools/arte/normales.js` y deja un `_n.png` por textura en `assets/normales/` (misma ruta, sin `assets/`).
+  - Entran los tiles, los `atlas_extra` de las recetas de la zona 1 y la lista `normales` de `seleccion.json`.
+  - Cada mapa tiene el mismo crédito que su original (campo `derivado`).
+  - En el juego se arman como `CanvasTexture`. Sprites con material propio (personajes, shaders) quedan sin normales.
+- **Valores por receta:** bloque `"luz2d"` en cada receta, que pisa `luz`, `antorcha.luz` y `antorcha.laterales`. Las antorchas laterales suman una luz chica propia (`SideTorchLight`). La altura de la luz (56) da relieve sin cortar el alcance.
+- **Ambiente:** el mismo tono que sin luz 2D, apenas más oscuro. La primera versión, con grises fríos, volvía violetas las baldosas (ronda 1 de pulido).
+- **Rendimiento:** solo se ven las luces de la sala actual. Durante el deslizamiento de cámara también se ven las de la sala que queda atrás.
+  - La luz es de la sala que la contiene, o de la que marca la meta `luz_sala` (el sello del Rey).
+  - Las sueltas se prenden si caen en la sala, con un margen de 16 px.
+  - Solo se vuelven a prender las que ocultó `Lighting` (meta `_luz_oculta`): las que el juego apaga a propósito siguen apagadas.
+- **FPS:** con luz 2D, todos los pisos van igual o más rápido, de −7 % a −23 % de "caída" (`docs/capturas-r3/r3-4a/fps.txt`). Por eso no se agregó la opción "Calidad de luz".
+  - Queda preparada: `data/luz.json` → `por_defecto` (pc y celular en "alta") y `Lighting.quality()`, que lee `Settings.light_quality` si existe.
+  - La calidad "baja" deja la mazmorra como antes (la usan las mediciones).
+- Pulido: `docs/capturas-pulido/luz-mazmorra/` (12 defectos: 9 arreglados o mejorados y 3 pendientes: columnas verdosas, centro más oscuro y puertas algo quemadas en las minas).
+- Herramientas: `tools/medir_luz.gd` (busca la sala más cargada de cada piso, mide antes y después y captura) y `tools/lado_a_lado.gd`. Test: `tests/lighting_test.gd`.

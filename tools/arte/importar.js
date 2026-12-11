@@ -282,6 +282,30 @@ for (const p of sel.provisorios || []) {
   }
 })(path.join(ROOT, OUT_LPC));
 
+// --- R3.4a: mapas de normales para la luz 2D de la mazmorra (tools/arte/normales.js) ---
+// De cada recorte (pieza por pieza), del arte propio de las recetas de la zona 1 (atlas_extra) y de lo que liste
+// seleccion.json → "normales". Llevan el mismo crédito que el original (obra derivada: "derivado").
+{
+  const NORMALES = require('./normales.js');
+  const list = new Map();
+  const add = (png, piezas) => { const f = png.replace('res://', ''); if (!list.has(f)) list.set(f, { archivo: f, rects: Object.values(piezas || {}) }); };
+  for (const t of Object.values(tiles)) add(t.png, t.piezas);
+  const recetas = path.join(ROOT, 'data/rooms/zona1/recetas');
+  for (const f of fs.readdirSync(recetas).filter(f => f.endsWith('.json'))) {
+    const r = JSON.parse(fs.readFileSync(path.join(recetas, f), 'utf8'));
+    for (const a of Object.values(r.atlas_extra || {})) add(a.png, a.piezas);
+  }
+  for (const f of sel.normales || []) add(f, {});
+  let n = 0;
+  for (const [orig, dst] of NORMALES.build(ROOT, [...list.values()])) {
+    const c = credits.find(c => c.archivo === orig);
+    if (!c) die(`normales de ${orig}: el original no tiene crédito`);
+    credits.push({ ...c, archivo: dst, derivado: orig });
+    n++;
+  }
+  console.log(`Normales: ${n} mapas en ${NORMALES.OUT}.`);
+}
+
 // --- Salidas ---
 const json = (f, o) => fs.writeFileSync(path.join(ROOT, f), JSON.stringify(o, null, '\t') + '\n');
 json('data/art/parts.json', parts);
