@@ -69,3 +69,21 @@ La regla y los nombres están en `docs/diseno/progresion.md` (escrito en este su
   - La calidad "baja" deja la mazmorra como antes (la usan las mediciones).
 - Pulido: `docs/capturas-pulido/luz-mazmorra/` (12 defectos: 9 arreglados o mejorados y 3 pendientes: columnas verdosas, centro más oscuro y puertas algo quemadas en las minas).
 - Herramientas: `tools/medir_luz.gd` (busca la sala más cargada de cada piso, mide antes y después y captura) y `tools/lado_a_lado.gd`. Test: `tests/lighting_test.gd`.
+
+## R3.4b, muestra del camino B (sin versión nueva del juego)
+
+- Blender 5.3, sin ventana, por script: `tools/blender/muestra_b.py`. Arma la casa H de la aldea y un tramo de pared del piso 1 con columna.
+  - Perspectiva: vacío escalado (1, √2, √2) y cámara ortográfica a 45°, así 1 tile mide 32 px en el piso y en la pared.
+  - Luz del estilo LPC (sol arriba a la izquierda) y 512 muestras de Cycles, para que no salgan granos.
+  - Normales desde la geometría, en el espacio de la cámara y giradas 22,5°.
+- `tools/blender/pixelar.js` pasa el render al estilo del juego: alfa de todo o nada, paleta del arte original (32 colores de la casa H; los 9 de la pared y la columna de las galerías), píxeles sueltos limpios y contorno de 1 px con el tono más oscuro del material.
+- `tools/muestra/muestra_b.gd` pone las piezas en el lugar de las originales:
+  - la casa B reemplaza a la casa H, con la misma puerta, el mismo orden por profundidad y las ventanas que se prenden;
+  - la pared B va sobre la pared norte de la entrada del piso 1.
+
+  Captura de día, al atardecer, de noche y en la mazmorra, en tres paneles: hoy, solo A, A con B. `luz2d.gd` suma el modo "noche" (luna fría y baja).
+- Camino C: no hay `entrantes/registro.csv`, así que no había assets nuevos.
+- Resultado: B se integra con el personaje (misma paleta, contorno, luz y escala), pero no mejora lo que hay sin más trabajo de detalle. Las 22 casas costarían unas 2 semanas.
+  - Recomendación: B para las piezas grandes y únicas y para variantes; el salto lo da A.
+  - **Decide el usuario** (`docs/capturas-muestra-grafica/README.md`, "Camino B probado").
+- Lo hecho en Blender es arte propio hecho por código, no imagen de IA: no es PROVISORIO. Solo vive en `docs/` y no entra al juego.

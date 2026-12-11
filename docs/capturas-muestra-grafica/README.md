@@ -76,3 +76,88 @@ En la PC sobra, pero el celular es varias veces más lento: con estos números, 
 ## Recomendación
 
 Hacer A primero en la mazmorra y los interiores, donde la luz cuenta la escena y la mejora se ve. En la aldea, dejar el arte como está de día y usar A solo de noche, con los faroles y las ventanas. B, solo para piezas grandes y únicas, si querés invertir en modelado. C, solo para la vegetación y recién cuando esté resuelta la licencia. Lo decidís vos con las capturas: no se cambió nada del juego.
+
+---
+
+# Camino B probado (R3.4b)
+
+Blender 5.3 ya está instalado. Modelé por código dos piezas:
+- la **casa H de la aldea** (la del jugador: madera, cinco tiles de ancho y un piso);
+- un **tramo de pared del piso 1 con una columna**.
+
+Las rendericé a la escala y la perspectiva del juego, con su mapa de normales, la paleta del arte original y un contorno de 1 px. Después las puse en el juego, en el lugar de la original, con la luz prendida. El juego no cambia: todo está en `camino_b/` y en las herramientas.
+
+## Capturas (izquierda, el juego de hoy; en el medio, solo A; a la derecha, A con las piezas de B)
+
+| Momento | Archivo |
+|---|---|
+| Aldea de día | `camino_b/lado_a_lado_aldea_dia.png` |
+| Aldea al atardecer | `camino_b/lado_a_lado_aldea_atardecer.png` |
+| Aldea de noche | `camino_b/lado_a_lado_aldea_noche.png` |
+| Mazmorra (piso 1, con la luz 2D del juego, R3.4a) | `camino_b/lado_a_lado_mazmorra.png` |
+
+Las piezas sueltas:
+
+| Pieza | Archivos |
+|---|---|
+| Render de Blender | `camino_b/casa_crudo.png`, `camino_b/pared_crudo.png` |
+| Ya en paleta | `camino_b/casa.png` y `camino_b/pared.png`, con sus normales en `*_n.png` |
+| La casa H del juego | `camino_b/casa_original.png` |
+
+## Cómo se repite
+
+1. `"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P tools/blender/muestra_b.py -- docs/capturas-muestra-grafica/camino_b todo` (3 s).
+2. `godot --headless --path . --script res://tools/muestra/muestra_b.gd -- originales` guarda la casa H del juego, de donde sale su paleta.
+3. Paso a paleta y contorno:
+   - casa: `node tools/blender/pixelar.js casa_crudo.png casa_normal_crudo.png casa 32 casa_original.png`;
+   - pared: `node tools/blender/pixelar.js pared_crudo.png pared_normal_crudo.png pared 0 <pared.png de las galerías> <columna.png>`.
+
+   Los dos comandos se corren desde `camino_b/`.
+4. `godot --path . --windowed --resolution 1280x720 --script res://tools/muestra/muestra_b.gd` arma las capturas.
+
+**Cómo se logra la perspectiva:** la escena cuelga de un vacío escalado (1, √2, √2) y la cámara ortográfica mira a 45°. Así un tile de piso y uno de pared miden los dos 32 px y los costados no se ven, como en LPC.
+
+**Las normales:**
+- salen de la geometría (no del dibujo), en el espacio de la cámara;
+- están giradas 22,5° para que el frente de un muro quede casi de cara;
+- usan el formato de Godot y el de las de R3.4a.
+
+**La paleta:** la casa usa los 32 colores que mejor resumen la casa H del juego (todos colores reales de ella). La pared, los 9 colores exactos de la pared y la columna de las galerías.
+
+**El contorno:** el borde de la silueta lleva el tono más oscuro de su material. Una limpieza saca los píxeles sueltos.
+
+**Camino C:** no hay carpeta `entrantes/` con `registro.csv`; solo están las voces del prólogo en `assets/audio/entrantes/`. No había nada nuevo para sumar como C.
+
+## Veredicto honesto
+
+**¿Se integra con el personaje LPC?** Sí, más de lo que esperaba. No desentona, pero tampoco mejora lo que hay.
+- **La casa:**
+  - Lo que la integra: la misma paleta, el contorno, la luz de arriba a la izquierda y la escala (puerta de 2 tiles, ventanas a la altura del pecho del personaje). Al lado del personaje y de las otras casas se lee como del mismo juego, de día, al atardecer y de noche (prende sus ventanas como las demás).
+  - Lo que la delata:
+    - es más prolija y regular;
+    - el techo es de tejuelas de madera, no de las tejas de LPC;
+    - la puerta es lisa, sin tachas;
+    - los marcos de las ventanas son más gruesos.
+  - Le falta la "mano" del dibujo LPC: los brillos sueltos, el desgaste y las imperfecciones. Se nota más si se mira de cerca que en el juego a escala.
+- **La pared con columna:**
+  - Con los 9 colores de las galerías y los ladrillos de 8 × 4 px, la pared se confunde con la original.
+  - La columna se lee bien y proyecta su sombra sobre la pared, algo que el arte plano no tiene.
+  - Lo que falla: la columna queda casi blanca junto a una antorcha (la paleta de la columna termina en blanco) y los ladrillos se ven un poco más densos que los del juego.
+- **En resumen:** B sirve para **hacer muchas variantes coherentes rápido**, con normales exactas (las sombras y la luz de A quedan mejor que con las normales sacadas del dibujo), y para **piezas grandes y únicas** (la boca de la mazmorra, el trono, un molino, un puente). Para que una casa de B se vea **mejor** que una de LPC Revised falta trabajo de detalle que hoy no tiene: tejas con forma, puertas con herrajes, desgaste por semilla y madera con vetas.
+
+## Cuánto costaría hacer las 22 casas así (estimado)
+
+| Parte | Trabajo |
+|---|---|
+| Generador de casas en Blender con los mismos parámetros que `HouseGen`: ancho 4 a 7, 1 o 2 pisos, madera, ladrillo o piedra, colores, ventanas simples, con postigos o con maceteros, chimenea, toldo y farol | 2 o 3 días |
+| Detalle para que se vea mejor que LPC: tejas con forma, puerta con herrajes, desgaste por semilla, vetas | 2 o 3 días |
+| Exportar el "modelo" que usa `Village` (puerta, ventanas, chimenea y huellas) junto con la imagen, y que `Village` lo lea en vez de `HouseGen` | 1 día |
+| Los edificios únicos de la región (tienda, herrería, posada, etc.), uno por uno | 2 o 3 días |
+| Revisar las 22 contra la paleta y el personaje, más una ronda de pulido | 2 días |
+| **Total** | **unas 2 semanas de sesiones** |
+
+- **Normales:** para aprovecharlas, la aldea tiene que tener la luz 2D (A). Sin A, B solo cambia el dibujo.
+- **Render:** cuesta segundos, no horas: un cambio en todas las casas se rehace en un minuto.
+- **Licencia:** es arte propio hecho por código, como `tools/arte/*.js`, no una imagen generada con IA, así que no es PROVISORIO.
+
+**Mi recomendación:** no rehacer las 22 casas con B por ahora. El salto que se ve en las capturas lo da A, no B. B conviene para las piezas grandes y únicas, y para la zona 2 si se necesitan muchas variantes nuevas. **Decidís vos con las capturas.**

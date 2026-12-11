@@ -48,6 +48,9 @@ static func apply(main: Node, mode: String) -> Dictionary:
 		"atardecer":
 			_sun(room, Color(1.0, 0.72, 0.42), 0.5, 0.2, -65.0)
 			_beams(room, main, Color(1.0, 0.65, 0.35, 0.14), 3, -55.0, info)
+		"noche":
+			# R3.4b: luna fría y baja; las ventanas y los faroles hacen el resto.
+			_sun(room, Color(0.62, 0.72, 1.0), 0.22, 0.3, -30.0)
 		"mazmorra":
 			_torches(room, info)
 			_beams(room, main, Color(0.75, 0.85, 1.0, 0.1), 2, -12.0, info)
@@ -191,7 +194,7 @@ static func normal_map(src: Image, strength: float) -> Image:
 ## El ambiente más oscuro: la luz pasa a hacer el trabajo.
 static func _ambient(room: Node, mode: String) -> void:
 	var mods: Array = room.get_tree().root.find_children("*", "CanvasModulate", true, false)
-	var k: Color = {"dia": Color(0.9, 0.92, 1.0), "atardecer": Color(0.86, 0.8, 0.78), "mazmorra": Color(0.5, 0.48, 0.58)}[mode]
+	var k: Color = {"dia": Color(0.9, 0.92, 1.0), "atardecer": Color(0.86, 0.8, 0.78), "mazmorra": Color(0.5, 0.48, 0.58), "noche": Color(0.85, 0.85, 0.95)}[mode]
 	for m: Node in mods:
 		var cm := m as CanvasModulate
 		cm.color = cm.color * k

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-11, al cerrar R3.4a (luz 2D en la mazmorra). Versión **0.18.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-11, al cerrar R3.4b (muestra del camino B). Versión **0.18.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -48,6 +48,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.2, pesca nueva y botón contextual (v0.17.3):** botón de acción aparte con ícono por verbo (el ataque siempre pega), mando, pesca con tensión y tirones, clima del día que cambia los peces, sensación (salpicaduras, caña que se dobla, línea que se tensa) y una ronda de pulido (`docs/capturas-pulido/pesca/`). → `docs/decisiones-r3.md`.
 - **R3.3, muestra del salto gráfico (sin cambios en el juego):** luz 2D en todo (camino A) aplicada en caliente sobre la aldea y la mazmorra, con capturas lado a lado, FPS y costo; Blender, IA y packs, explicados pero no probados. → `docs/capturas-muestra-grafica/README.md`.
 - **R3.4a, luz 2D en la mazmorra (v0.18.0):** los pisos 1 a 5 con mapas de normales hechos de antemano (`importar.js` → `assets/normales/`), antorchas con relieve y solo las luces de la sala que se ve; con luz 2D va igual o más rápido que antes, así que no hizo falta la opción de calidad. La aldea no cambia. → `docs/decisiones-r3.md`, `docs/capturas-pulido/luz-mazmorra/`.
+- **R3.4b, muestra del camino B (sin cambios en el juego):** la casa H y un tramo de pared con columna modelados en Blender por script, pasados a la paleta del juego con contorno y comparados con el juego y con A de día, al atardecer, de noche y en la mazmorra; veredicto y costo de las 22 casas. → `docs/capturas-muestra-grafica/README.md`.
 
 ## Decisiones vigentes más importantes
 
@@ -81,9 +82,9 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3 y R3.4a (luz 2D en la mazmorra).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra) y la muestra del camino B (R3.4b).
 
-**Sigue R3.4b:** muestra del camino B (Blender, scripts en `tools/blender/`): una casa de la aldea y un tramo de pared con columna renderizados a pixel art con normales, paleta y contorno; los assets de `entrantes/` como camino C (PROVISORIA); capturas lado a lado de día, al atardecer y de noche; veredicto honesto y costo de las 22 casas. Sin tocar el juego. Después, **parar**: la aldea y la plaza las decide el usuario con las capturas.
+**R3.4b hecho (muestra del camino B, sin cambios en el juego).** **Parado a la espera del usuario:** decide con `docs/capturas-muestra-grafica/` (README, secciones de R3.3 y "Camino B probado") qué hacer con la aldea y la plaza (luz 2D en la aldea, casas con B o no, separar la plaza). No avanzar con eso sin su OK.
 
 Antes de R3:
 
