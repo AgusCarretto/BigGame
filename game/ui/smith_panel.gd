@@ -5,6 +5,8 @@ extends CanvasLayer
 ## - en el medio, cómo está y cómo queda lado a lado: el ícono en grande, "+2" → "+3" y "Daño +8" → "Daño +12";
 ## - abajo, lo que cuesta: el oro y cada material con ✓ en verde si te alcanza o ✗ en rojo si no;
 ## - y un botón grande "Mejorar" (apagado si falta algo, y "Al máximo" si ya no se puede).
+## R3.1: con el material de élite del próximo tier, aparece una tercera opción, "Forjar": la coraza pasa al tier nuevo
+## (docs/diseno/progresion.md) y conserva sus mejoras.
 ## Pausa el juego mientras está abierta.
 
 signal upgraded(slot: String)
@@ -93,13 +95,22 @@ func selected() -> String:
 
 
 func can_upgrade() -> bool:
-	return Progress.can_upgrade(_slot)
+	return Progress.can_forge() if _slot == FORGE else Progress.can_upgrade(_slot)
+
+
+const FORGE: String = "forja"
 
 
 ## Mejora lo elegido si alcanza. Devuelve si se pudo.
 func upgrade() -> bool:
-	if not Progress.upgrade(_slot):
+	var ok: bool = Progress.forge() if _slot == FORGE else Progress.upgrade(_slot)
+	if not ok:
 		return false
+	if _slot == FORGE:
+		upgraded.emit("armadura")
+		_slot = "armadura"
+		_refresh()
+		return true
 	upgraded.emit(_slot)
 	_refresh()
 	return true
@@ -107,18 +118,27 @@ func upgrade() -> bool:
 
 func _refresh() -> void:
 	UiKit.clear(_slots_row)
-	for slot: String in SLOTS:
+	var slots: Array[String] = SLOTS.duplicate()
+	if Progress.forge_shown():
+		slots.append(FORGE)
+	elif _slot == FORGE:
+		_slot = "armadura"
+	for slot: String in slots:
 		var it: Dictionary = Progress.equipped_item(slot)
 		var b := Button.new()
 		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(286, 44)
+		b.custom_minimum_size = Vector2(286 if slots.size() == 2 else 186, 44)
 		for st: String in ["normal", "hover", "pressed", "focus"]:
 			b.add_theme_stylebox_override(st, UiKit.card_style(slot == _slot))
 		var row := HBoxContainer.new()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_theme_constant_override("separation", 8)
 		row.position = Vector2(8, 4)
-		if not it.is_empty():
+		if slot == FORGE:
+			var nx: Dictionary = Progress.forge_next()
+			row.add_child(UiKit.icon(load(Progress.item_def(str(nx["objeto"]))["icono"]), 2))
+			row.add_child(UiText.label(tr("SMITH_FORGE"), UiText.SIZE, UiKit.GOLD if slot == _slot else UiKit.TEXT))
+		elif not it.is_empty():
 			row.add_child(UiKit.icon(load(Progress.item_def(it["id"])["icono"]), 2))
 			row.add_child(UiText.label(InventoryPanel.item_title(it), UiText.SIZE, UiKit.GOLD if slot == _slot else UiKit.TEXT))
 		else:
@@ -128,6 +148,9 @@ func _refresh() -> void:
 		_slots_row.add_child(b)
 	UiKit.clear(_compare)
 	UiKit.clear(_cost)
+	if _slot == FORGE:
+		_refresh_forge()
+		return
 	var it: Dictionary = Progress.equipped_item(_slot)
 	var cost: Dictionary = Progress.upgrade_cost(_slot)
 	if it.is_empty():
@@ -153,6 +176,24 @@ func _refresh() -> void:
 	_button.text = tr("SMITH_DO")
 	_button.disabled = not Progress.can_upgrade(_slot)
 	_note.text = "" if Progress.can_upgrade(_slot) else tr("SMITH_NEED_MORE")
+
+
+## R3.1: la forja del próximo tier de la coraza: la de ahora → la nueva (con las mismas mejoras) y lo que pide.
+func _refresh_forge() -> void:
+	var it: Dictionary = Progress.equipped_item("armadura")
+	var nx: Dictionary = Progress.forge_next()
+	_compare.add_child(_card(it, false))
+	var arrow := UiText.label("→", UiText.BIG, UiKit.GOLD)
+	arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_compare.add_child(arrow)
+	_compare.add_child(_card({"id": str(nx["objeto"]), "nivel": int(it.get("nivel", 0))}, true))
+	_cost.add_child(UiKit.price(int(nx["oro"]), Progress.banked >= int(nx["oro"])))
+	for id: String in nx["materiales"]:
+		var def: Dictionary = Progress.prog()["materiales"][id]
+		_cost.add_child(UiKit.need(load(def["icono"]), Progress.mat_count(id), int(nx["materiales"][id])))
+	_button.text = tr("SMITH_FORGE_DO")
+	_button.disabled = not Progress.can_forge()
+	_note.text = tr("SMITH_FORGE_NOTE") if Progress.can_forge() else tr("SMITH_NEED_MORE")
 
 
 ## Tarjeta de un objeto: ícono grande, nombre con nivel y su número (en verde la que queda mejorada).

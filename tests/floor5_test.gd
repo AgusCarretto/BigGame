@@ -162,7 +162,7 @@ func _initialize() -> void:
 	_section("el Caballero del Juramento")
 	var knights: Array = df.enemies_in("elite").filter(func(e: Variant) -> bool: return e is OathKnight)
 	_check_eq(knights.size(), 1, "el Caballero espera en su sala")
-	_check_eq(str(plan.room("elite")["cfg"]["cofres"][0]["objeto"]), "coraza_juramento", "con la Coraza del Juramento")
+	_check_eq(str(plan.room("elite")["cfg"]["cofres"][0]["objeto"]), "placa_juramento", "con la Placa del Juramento (R3.1)")
 	_check(df.enemy_table(df.room_rect("elite").get_center()).is_empty(), "el élite no se sortea")
 
 	_section("la antesala: la nota de Simón")

@@ -3456,6 +3456,14 @@
 		"fuentes": "material hueso, dibujado por tools/arte/iconos.js"
 	},
 	{
+		"archivo": "assets/propio/icono_amuleto_marta.png",
+		"pieza": "propio_icono_amuleto_marta",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de el Amuleto de Marta, dibujado por tools/arte/progresion.js"
+	},
+	{
 		"archivo": "assets/propio/icono_armadura.png",
 		"pieza": "propio_icono_armadura",
 		"licencia": "propio",
@@ -3496,6 +3504,14 @@
 		"fuentes": "ícono de la corona rota del Rey, dibujado por tools/arte/rey.js"
 	},
 	{
+		"archivo": "assets/propio/icono_cristal_mina.png",
+		"pieza": "propio_icono_cristal_mina",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de el Cristal de la Mina, dibujado por tools/arte/progresion.js"
+	},
+	{
 		"archivo": "assets/propio/icono_espada_osea.png",
 		"pieza": "propio_icono_espada_osea",
 		"licencia": "propio",
@@ -3520,6 +3536,14 @@
 		"fuentes": "icono de espada, dibujado por tools/arte/iconos.js"
 	},
 	{
+		"archivo": "assets/propio/icono_fragmento_corazon.png",
+		"pieza": "propio_icono_fragmento_corazon",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de el fragmento de corazón, dibujado por tools/arte/progresion.js"
+	},
+	{
 		"archivo": "assets/propio/icono_hoja_gemela.png",
 		"pieza": "propio_icono_hoja_gemela",
 		"licencia": "propio",
@@ -3534,6 +3558,22 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js"
+	},
+	{
+		"archivo": "assets/propio/icono_placa_capitan.png",
+		"pieza": "propio_icono_placa_capitan",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de la Placa del Capitán, dibujado por tools/arte/progresion.js"
+	},
+	{
+		"archivo": "assets/propio/icono_placa_juramento.png",
+		"pieza": "propio_icono_placa_juramento",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono de la Placa del Juramento, dibujado por tools/arte/progresion.js"
 	},
 	{
 		"archivo": "assets/propio/lectura.wav",

@@ -1,5 +1,5 @@
 {
-	"_comentario": "Misiones (docs/diseno/mundo.md, sección 10; game/quests.gd). max_activas: cuántas a la vez. tablero: cuántos encargos ofrece por día (rotan con el día) y la lista de donde salen. encargos: los de Don Elías (antes en progresion.json): matar, traer, piso o jefe, con su premio en oro; se entregan en su panel. misiones: las de los NPCs. Cada una: de (quién la da; un '!' sobre su cabeza), requiere (piso_max, peces, jefe), titulo, pasos y premio. Pasos: hablar (npc, hora opcional), traer (cosas, a quién; se lleva lo que pide), ir (celda, radio en celdas, hora opcional), juntar (cosas que aparecen en el mundo), pescar (pez o 'cualquiera', cantidad), matar (enemigo, cantidad), piso, secreto (clave de Progress.secrets), esperar (días), bigotes (engancharlo de noche bajo el muelle: corta la línea). Cada paso tiene su texto (el diario lo muestra) y una celda para la marca en el mapa. escena: las líneas del final (quién y la clave del texto).",
+	"_comentario": "Misiones (docs/diseno/mundo.md, sección 10; game/quests.gd). max_activas: cuántas a la vez. tablero: cuántos encargos ofrece por día (rotan con el día) y la lista de donde salen. encargos: los de Don Elías (antes en progresion.json): matar, traer, piso o jefe, con su premio en oro; se entregan en su panel. misiones: las de los NPCs. Cada una: de (quién la da; un '!' sobre su cabeza), requiere (piso_max, peces, jefe, rey: después de la charla con Elías tras vencer al Rey), cadena (R3.1: la parte de una cadena larga, docs/diseno/progresion.md), titulo, pasos y premio (oro, cana, cosmetico, herreria_max, objeto, corazon). Pasos: hablar (npc, hora opcional), traer (cosas, a quién; se lleva lo que pide), ir (celda, radio en celdas, hora opcional), juntar (cosas que aparecen en el mundo), pescar (pez o 'cualquiera', cantidad), matar (enemigo, cantidad), piso, secreto (clave de Progress.secrets), esperar (días), bigotes (engancharlo de noche bajo el muelle: corta la línea). Cada paso tiene su texto (el diario lo muestra) y una celda para la marca en el mapa. escena: las líneas del final (quién y la clave del texto).",
 	"max_activas": 5,
 	"tablero": {
 		"por_dia": 2,
@@ -568,7 +568,64 @@
 			],
 			"premio": {
 				"oro": 50,
-				"cosmetico": "amuleto"
+				"objeto": "amuleto_marta"
+			}
+		},
+		{
+			"id": "cuaderno_1",
+			"de": "mozo",
+			"cadena": "cuaderno_leo",
+			"requiere": {
+				"rey": true
+			},
+			"titulo": "Q_NOTEBOOK_1",
+			"intro": [
+				[
+					"mozo",
+					"Q_NOTEBOOK_INTRO_1"
+				],
+				[
+					"mozo",
+					"Q_NOTEBOOK_INTRO_2"
+				],
+				[
+					"mozo",
+					"Q_NOTEBOOK_INTRO_3"
+				]
+			],
+			"pasos": [
+				{
+					"tipo": "traer",
+					"cosas": {
+						"hueso": 1,
+						"ala": 1,
+						"gelatina": 1
+					},
+					"a": "mozo",
+					"texto": "STEP_NOTEBOOK_BRING",
+					"celda": [
+						66,
+						48
+					]
+				}
+			],
+			"escena": [
+				[
+					"mozo",
+					"Q_NOTEBOOK_END_1"
+				],
+				[
+					"mozo",
+					"Q_NOTEBOOK_END_2"
+				],
+				[
+					"mozo",
+					"Q_NOTEBOOK_END_3"
+				]
+			],
+			"premio": {
+				"oro": 30,
+				"corazon": 1
 			}
 		}
 	],

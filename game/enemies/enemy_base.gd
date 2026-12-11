@@ -16,6 +16,9 @@ const FADE_TIME: float = 0.4
 @export var death_color: Color = Color(0.85, 0.85, 0.8)
 
 var cfg: Dictionary
+## R3.1: el piso de la mazmorra donde aparece (Main lo pone antes de agregarlo); escala sus números según la curva
+## de data/dificultad.json (Difficulty). 0: sin escalar (la sala de pruebas, la aldea).
+var floor_level: int = 0
 var knock: Vector2 = Vector2.ZERO
 ## Cuánto espera antes de desvanecerse al morir (la baba deja el charco un rato).
 var fade_delay: float = 0.1
@@ -40,6 +43,8 @@ var _feel: Dictionary
 func _ready() -> void:
 	add_to_group(&"enemies")
 	cfg = CombatData.enemy(enemy_id)
+	if floor_level > 0:
+		cfg = Difficulty.scaled(cfg, enemy_id, floor_level)
 	_feel = CombatData.player()["feel"]
 	_health.setup(int(cfg["max_hp"]))
 	collision_layer = ENEMY_LAYER

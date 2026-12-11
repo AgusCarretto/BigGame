@@ -47,7 +47,7 @@ func _initialize() -> void:
 	_check(a.partner == b and b.partner == a, "se juntan de a dos")
 	_check(a.has_turn != b.has_turn, "uno solo tiene el turno")
 	_check(not a.alone() and not a.raging(), "con pareja, tranquilos")
-	_check_eq(a.get_health().hp, int(CombatData.enemy("gemelo")["max_hp"]), "vida del gemelo (data/enemies.json)")
+	_check_eq(a.get_health().hp, int(Difficulty.scaled(CombatData.enemy("gemelo"), "gemelo", Progress.floor_number)["max_hp"]), "vida del gemelo (data/enemies.json y la curva del piso)")
 
 	_section("se turnan")
 	var plain0: int = main.get_tree().get_nodes_in_group("enemies").filter(func(e: Variant) -> bool: return e is Skeleton and not e is SkeletonBoss).size()

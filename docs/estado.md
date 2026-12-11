@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-11, al cerrar R3.0. Versión **0.17.1** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-11, al cerrar R3.1. Versión **0.17.2** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -42,6 +42,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
   → `docs/decisiones-m5.md`.
 - **El contenido de la zona 1 está completo:** cinco pisos, cinco jefes o élites, el Rey y el cierre de la historia de la zona.
 - **R3.0, bugs y deudas (v0.17.1):** cada enemigo es de su sala (aparece en un lugar libre, nunca sale, se destraba con un camino nuevo y vuelve a su lugar con su vida al salir el jugador); el trono del Rey se ve entero debajo del HUD. → `docs/decisiones-r3.md`.
+- **R3.1, progresión de objetos y dificultad (v0.17.2):** una espada que sube de tier con cada jefe de zona y una coraza que se forja con Bruno; los élites dan materiales de forja y fragmentos de corazón, nunca equipo; la Corona es un trofeo; el Amuleto de Marta (accesorio); la primera parte de la cadena larga (El cuaderno de Leo); las partidas viejas se adaptan solas; curva de dificultad por piso (`data/dificultad.json`). Regla: `docs/diseno/progresion.md`. → `docs/decisiones-r3.md`.
 - **Encargos de assets (E1):** pedidos de música, efectos, arte y cinemática de la leyenda en `docs/encargos/`.
 
 ## Decisiones vigentes más importantes
@@ -52,6 +53,7 @@ Resumidas; el detalle está en el doc de cada una.
 - **Lo generado con IA es PROVISORIO** (prólogo, título, carga y voces) y bloquea el export final hasta decidir. → `docs/encargos/README.md` §5.
 - **Ya no es roguelite:** acción y aventura con bajadas. Lo resuelto en la mazmorra queda resuelto (`DungeonState`); cada bajada tiene su semilla y su bolsa (`Incursion`). → `docs/decisiones-mazmorra.md`, `docs/decisiones-m4.md`.
 - **Morir:** se pierde la bolsa y el 30 % del oro encima; se puede revivir pagando. → `docs/decisiones-m4.md`.
+- **Progresión (R3.1):** una espada (sube con cada jefe de zona) y una coraza (se forja con Bruno), con tiers de nombre propio; accesorios pocos; élites: corazones y materiales; dificultad por piso en `data/dificultad.json`. → `docs/diseno/progresion.md`.
 - **Pisos:** grilla de 20×12 tiles por sala, plantillas hechas a mano, orden fijo, lo que varía es por semilla. Cada piso termina en élite (o jefe en el 5), puerta grande y descanso con escalera. → `docs/diseno/mazmorra-zona1.md` §1.
 - **Enseñar antes de exigir:** cada mecánica aparece sola en una sala antes de combinarse. → `docs/decisiones-r2.md` (R2.3).
 - **Presentación gradual:** misiones, tablero, pesca y "!" secundarios recién después de la primera vuelta (etapa `libre`). → `docs/decisiones-r2.md` (R2.1).
@@ -75,7 +77,7 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0. Sigue **R3.1** (progresión de ítems y dificultad: regla en `docs/diseno/progresion.md`, ya escrita), después R3.2 (pesca nueva y botón contextual) y R3.3 (muestra del salto gráfico; se para ahí).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0 y R3.1. Sigue **R3.2** (pesca nueva y botón contextual) y R3.3 (muestra del salto gráfico; se para ahí).
 
 Antes de R3:
 

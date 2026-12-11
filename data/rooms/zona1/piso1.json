@@ -238,8 +238,8 @@
 			],
 			"cofres": [
 				{
-					"contenido": "equipo",
-					"objeto": "coraza_capitan",
+					"contenido": "material",
+					"objeto": "placa_capitan",
 					"cantidad": 80,
 					"aparece": "limpia"
 				}

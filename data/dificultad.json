@@ -1,0 +1,41 @@
+{
+	"_comentario": "R3.1, curva de dificultad por piso (docs/diseno/progresion.md, sección 7; game/combat/difficulty.gd). equipo: con qué se espera llegar (mejoras de Bruno en la espada, defensa de la coraza, vida total y fuerza). golpes: cuántos golpes hacen falta para vencer a cada clase con ese equipo [mín, máx]. dano: cuánto saca un golpe, en % de la vida esperada [mín, máx]. simultaneos: lo más que pone una tanda de una sala. agresividad: divide los avisos (windup) y las esperas entre ataques (cooldown). vida, dano: multiplican a los enemigos comunes; vida_elite, dano_elite: a los élites y al jefe. aviso_min: el aviso más corto que se acepta después de la agresividad (s).",
+	"clases": {
+		"bat": "debil",
+		"babita": "debil",
+		"slime": "ligero",
+		"arquero": "ligero",
+		"gusano": "ligero",
+		"skeleton": "comun",
+		"capitan": "elite",
+		"reina": "elite",
+		"gusano_grande": "elite",
+		"caballero": "elite",
+		"gemelo": "elite_doble",
+		"rey": "jefe"
+	},
+	"golpes": {
+		"debil": [1, 3],
+		"ligero": [3, 6],
+		"comun": [5, 9],
+		"elite": [20, 40],
+		"elite_doble": [12, 24],
+		"jefe": [45, 75]
+	},
+	"dano": {
+		"debil": [1, 10],
+		"ligero": [2, 12],
+		"comun": [6, 14],
+		"elite": [10, 22],
+		"elite_doble": [10, 22],
+		"jefe": [12, 28]
+	},
+	"aviso_min": 0.28,
+	"pisos": {
+		"1": {"equipo": {"espada": 0, "mejora": 0, "defensa": 0, "vida": 100, "fuerza": 1.0}, "simultaneos": 3, "agresividad": 1.0, "vida": 0.7, "dano": 0.8, "vida_elite": 0.75, "dano_elite": 0.8},
+		"2": {"equipo": {"espada": 0, "mejora": 1, "defensa": 4, "vida": 100, "fuerza": 1.0}, "simultaneos": 4, "agresividad": 1.05, "vida": 0.9, "dano": 0.9, "vida_elite": 0.9, "dano_elite": 0.9},
+		"3": {"equipo": {"espada": 0, "mejora": 2, "defensa": 6, "vida": 108, "fuerza": 1.0}, "simultaneos": 5, "agresividad": 1.1, "vida": 1.1, "dano": 1.0, "vida_elite": 1.0, "dano_elite": 1.0},
+		"4": {"equipo": {"espada": 0, "mejora": 2, "defensa": 6, "vida": 116, "fuerza": 1.0}, "simultaneos": 5, "agresividad": 1.15, "vida": 1.2, "dano": 1.15, "vida_elite": 1.0, "dano_elite": 1.0},
+		"5": {"equipo": {"espada": 0, "mejora": 3, "defensa": 8, "vida": 124, "fuerza": 1.0}, "simultaneos": 5, "agresividad": 1.2, "vida": 1.4, "dano": 1.3, "vida_elite": 1.0, "dano_elite": 1.0}
+	}
+}

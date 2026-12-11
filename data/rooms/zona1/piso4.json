@@ -235,8 +235,7 @@
 			],
 			"cofres": [
 				{
-					"contenido": "equipo",
-					"objeto": "hoja_gemela",
+					"contenido": "corazon",
 					"cantidad": 130,
 					"aparece": "limpia"
 				}

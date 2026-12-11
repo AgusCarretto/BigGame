@@ -403,7 +403,7 @@ func _show_detail(cell: Dictionary) -> void:
 			var it: Dictionary = Progress.items[i]
 			text.add_child(UiText.label(item_title(it), UiText.SIZE, GOLD))
 			text.add_child(UiText.label(item_stats_text(it), UiText.SIZE, UiKit.TEXT))
-			var slot_key: String = "BAG_SLOT_WEAPON" if Progress.item_def(it["id"])["ranura"] == "arma" else "BAG_SLOT_ARMOR"
+			var slot_key: String = {"arma": "BAG_SLOT_WEAPON", "armadura": "BAG_SLOT_ARMOR"}.get(str(Progress.item_def(it["id"])["ranura"]), "BAG_SLOT_ACCESSORY")
 			text.add_child(UiText.label(tr(slot_key), UiText.SIZE, MUTED))
 			if Progress.is_equipped(i):
 				actions.add_child(UiText.label(tr("BAG_WORN"), UiText.SIZE, UiKit.GOOD))
@@ -628,6 +628,8 @@ static func item_stats_text(it: Dictionary) -> String:
 	var slot: String = Progress.item_def(it["id"])["ranura"]
 	if slot == "arma":
 		return fmt("STAT_DAMAGE", int(s["dano"]))
+	if slot == "accesorio":
+		return TranslationServer.translate(str(Progress.item_def(it["id"]).get("texto", "")))
 	return fmt("STAT_DEFENSE", int(s["defensa"]))
 
 

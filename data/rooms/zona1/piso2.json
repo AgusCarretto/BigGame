@@ -183,8 +183,7 @@
 			],
 			"cofres": [
 				{
-					"contenido": "equipo",
-					"objeto": "hoja_reina",
+					"contenido": "corazon",
 					"cantidad": 90,
 					"aparece": "limpia"
 				}

@@ -19,7 +19,26 @@
 		"corona_rey": {
 			"nombre": "MAT_KING_CROWN",
 			"icono": "res://assets/propio/icono_corona_rey.png",
-			"precio": 150
+			"precio": 0,
+			"trofeo": true
+		},
+		"placa_capitan": {
+			"nombre": "MAT_CAPTAIN_PLATE",
+			"icono": "res://assets/propio/icono_placa_capitan.png",
+			"precio": 0,
+			"elite": true
+		},
+		"cristal_mina": {
+			"nombre": "MAT_MINE_CRYSTAL",
+			"icono": "res://assets/propio/icono_cristal_mina.png",
+			"precio": 0,
+			"elite": true
+		},
+		"placa_juramento": {
+			"nombre": "MAT_OATH_PLATE",
+			"icono": "res://assets/propio/icono_placa_juramento.png",
+			"precio": 0,
+			"elite": true
 		}
 	},
 	"botin": {
@@ -46,7 +65,9 @@
 			"ranura": "arma",
 			"icono": "res://assets/propio/icono_espada.png",
 			"dano": 0,
-			"dano_por_nivel": 4
+			"dano_por_nivel": 4,
+			"linea": "espada",
+			"tier": 0
 		},
 		"espada_osea": {
 			"nombre": "IT_BONE_SWORD",
@@ -54,21 +75,25 @@
 			"icono": "res://assets/propio/icono_espada_osea.png",
 			"dano": 10,
 			"dano_por_nivel": 5,
-			"tinte": "#d8c0ff"
+			"tinte": "#d8c0ff",
+			"legado": true
 		},
 		"jubon": {
 			"nombre": "IT_JERKIN",
 			"ranura": "armadura",
 			"icono": "res://assets/propio/icono_armadura.png",
 			"defensa": 0,
-			"defensa_por_nivel": 2
+			"defensa_por_nivel": 2,
+			"linea": "coraza",
+			"tier": 0
 		},
 		"coraza_capitan": {
 			"nombre": "IT_CAPTAIN_PLATE",
 			"ranura": "armadura",
 			"icono": "res://assets/propio/icono_coraza_capitan.png",
 			"defensa": 6,
-			"defensa_por_nivel": 3
+			"defensa_por_nivel": 3,
+			"legado": true
 		},
 		"hoja_reina": {
 			"nombre": "IT_QUEEN_BLADE",
@@ -76,14 +101,16 @@
 			"icono": "res://assets/propio/icono_hoja_reina.png",
 			"dano": 16,
 			"dano_por_nivel": 5,
-			"tinte": "#a6e8bf"
+			"tinte": "#a6e8bf",
+			"legado": true
 		},
 		"coraza_cristal": {
 			"nombre": "IT_CRYSTAL_PLATE",
 			"ranura": "armadura",
 			"icono": "res://assets/propio/icono_coraza_cristal.png",
 			"defensa": 10,
-			"defensa_por_nivel": 3
+			"defensa_por_nivel": 3,
+			"legado": true
 		},
 		"hoja_gemela": {
 			"nombre": "IT_TWIN_BLADE",
@@ -91,14 +118,16 @@
 			"icono": "res://assets/propio/icono_hoja_gemela.png",
 			"dano": 22,
 			"dano_por_nivel": 5,
-			"tinte": "#f0e4cc"
+			"tinte": "#f0e4cc",
+			"legado": true
 		},
 		"coraza_juramento": {
 			"nombre": "IT_OATH_PLATE",
 			"ranura": "armadura",
 			"icono": "res://assets/propio/icono_coraza_juramento.png",
 			"defensa": 14,
-			"defensa_por_nivel": 3
+			"defensa_por_nivel": 3,
+			"legado": true
 		},
 		"espada_rey": {
 			"nombre": "IT_KING_SWORD",
@@ -106,7 +135,46 @@
 			"icono": "res://assets/propio/icono_espada_rey.png",
 			"dano": 28,
 			"dano_por_nivel": 5,
-			"tinte": "#ffd36a"
+			"tinte": "#ffd36a",
+			"legado": true
+		},
+		"hoja_juramento": {
+			"nombre": "IT_OATH_BLADE",
+			"ranura": "arma",
+			"linea": "espada",
+			"tier": 1,
+			"icono": "res://assets/propio/icono_espada_rey.png",
+			"dano": 14,
+			"dano_por_nivel": 5,
+			"tinte": "#ffd36a",
+			"estela": "#ffd36a"
+		},
+		"cota_hueso": {
+			"nombre": "IT_BONE_MAIL",
+			"ranura": "armadura",
+			"linea": "coraza",
+			"tier": 1,
+			"icono": "res://assets/propio/icono_coraza_capitan.png",
+			"defensa": 4,
+			"defensa_por_nivel": 2
+		},
+		"coraza_honda": {
+			"nombre": "IT_DEEP_PLATE",
+			"ranura": "armadura",
+			"linea": "coraza",
+			"tier": 2,
+			"icono": "res://assets/propio/icono_coraza_juramento.png",
+			"defensa": 8,
+			"defensa_por_nivel": 3
+		},
+		"amuleto_marta": {
+			"nombre": "IT_MARTA_AMULET",
+			"ranura": "accesorio",
+			"icono": "res://assets/propio/icono_amuleto_marta.png",
+			"efecto": {
+				"cura_pocion": 0.3
+			},
+			"texto": "IT_MARTA_AMULET_FX"
 		}
 	},
 	"inventario_inicial": [
@@ -231,5 +299,37 @@
 		"fuerza_por_punto": 0.05,
 		"velocidad_por_punto": 0.025,
 		"maximo_por_atributo": 10
+	},
+	"forja": {
+		"_comentario": "R3.1: la coraza sube de tier en la herrería de Bruno. Una entrada por tier (el índice 0 es para pasar a tier 1). objeto: el tier nuevo; materiales: los de élite y comunes que se lleva.",
+		"coraza": [
+			{
+				"objeto": "cota_hueso",
+				"oro": 80,
+				"materiales": {
+					"placa_capitan": 1,
+					"hueso": 8
+				}
+			},
+			{
+				"objeto": "coraza_honda",
+				"oro": 200,
+				"materiales": {
+					"cristal_mina": 1,
+					"placa_juramento": 1,
+					"gelatina": 8,
+					"ala": 4
+				}
+			}
+		]
+	},
+	"espada_por_jefe": {
+		"_comentario": "R3.1: la espada sube un tier con cada jefe de zona (al abrir su cofre).",
+		"rey": "hoja_juramento"
+	},
+	"corazones": {
+		"_comentario": "R3.1: fragmentos de corazón (élites y la cadena). fragmentos de un corazón y vida que da cada corazón entero.",
+		"por_corazon": 4,
+		"vida": 20
 	}
 }

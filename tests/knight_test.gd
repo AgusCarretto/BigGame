@@ -44,7 +44,7 @@ func _initialize() -> void:
 	var k: OathKnight = main.call("_spawn", "j", p.global_position + Vector2(0, -90))
 	await _frames(3)
 	_check(k != null and k is CaptainSkeleton, "es un Capitán (escudo, tajo y embestida)")
-	_check_eq(k.get_health().hp, int(cfg["max_hp"]), "vida del Caballero (data/enemies.json)")
+	_check_eq(k.get_health().hp, int(Difficulty.scaled(cfg, "caballero", Progress.floor_number)["max_hp"]), "vida del Caballero (data/enemies.json y la curva del piso)")
 	_check(k.get_health().hp > int(CombatData.enemy("capitan")["max_hp"]), "más que el Capitán")
 	_check_eq(k.shield_max, int(cfg["escudo_aguante"]), "el escudo aguanta %d bombas" % int(cfg["escudo_aguante"]))
 	main.call("_boss_setup", k)

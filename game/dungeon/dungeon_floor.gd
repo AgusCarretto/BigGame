@@ -21,6 +21,8 @@ signal gold_found(amount: int)
 signal loot_found(loot: Dictionary)
 ## Una pieza de equipo única (el cofre del élite): Main la suma a lo que tenés, fuera de la bolsa.
 signal item_found(id: String)
+## R3.1: cofres de élite y del jefe: "material" (material de élite), "corazon" (fragmento) o "tier" (la espada sube).
+signal reward_found(kind: String, id: String)
 signal compass_chime(room_id: String)
 ## Una oleada nueva: Main pone el enemigo (con la letra del plano) y lo anota con register_enemy.
 signal spawn_requested(letter: String, pos: Vector2)
@@ -62,6 +64,7 @@ var chests: Dictionary = {} # "sala:n" -> Chest
 var levers: Array[DungeonBits.Lever] = []
 var _enemies: Dictionary = {} # Enemy -> sala donde apareció
 var _alive: Dictionary = {} # sala -> enemigos vivos
+const HEART_ICON: Texture2D = preload("res://assets/propio/icono_fragmento_corazon.png")
 var _gate_pending: String = ""
 ## R3.0: enemigos recién anotados; su lugar se revisa en el próximo cuadro de física (ya con todo lo sólido puesto).
 var _to_check: Array[Enemy] = []
@@ -615,12 +618,16 @@ func _make_chest(room_id: String, i: int, dropping: bool) -> Chest:
 	chest.name = "Chest_%s_%d" % [room_id, i]
 	chest.drop = dropping
 	chest.is_open = chest_open(room_id, i)
-	chest.shiny = c["contenido"] in ["llave_grande", "equipo", "llave", "bombas", "bolsa_grande"]
+	chest.shiny = c["contenido"] in ["llave_grande", "equipo", "material", "corazon", "tier", "llave", "bombas", "bolsa_grande"]
 	if c["contenido"] in ["llave", "llave_grande"]:
 		chest.hint_icon = DungeonBits.key_texture(c["contenido"] == "llave_grande")
 	match str(c["contenido"]):
-		"equipo":
+		"equipo", "tier":
 			chest.prize_icon = load(str(Progress.item_def(str(c["objeto"])).get("icono", "")))
+		"material":
+			chest.prize_icon = load(str(Progress.prog()["materiales"][str(c["objeto"])]["icono"]))
+		"corazon":
+			chest.prize_icon = HEART_ICON
 		"llave":
 			chest.prize_icon = DungeonBits.key_texture(false)
 		"llave_grande":
@@ -1198,6 +1205,10 @@ func _on_chest(cid: String, c: Dictionary) -> void:
 			special_found.emit(str(c["contenido"]))
 		"equipo":
 			item_found.emit(str(c["objeto"]))
+			if int(c.get("cantidad", 0)) > 0:
+				gold_found.emit(int(c["cantidad"]))
+		"material", "corazon", "tier":
+			reward_found.emit(str(c["contenido"]), str(c.get("objeto", "")))
 			if int(c.get("cantidad", 0)) > 0:
 				gold_found.emit(int(c["cantidad"]))
 

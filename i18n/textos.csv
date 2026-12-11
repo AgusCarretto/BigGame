@@ -654,3 +654,28 @@ STORY_KING_PARTY_6,I was so scared you wouldn't come back. Don't tell anyone.,Te
 STORY_KING_ELIAS_1,"They told me about the party. Bruno still has no voice left, poor thing.","Me contaron de la fiesta. Bruno todavía no tiene voz, pobre."
 STORY_KING_ELIAS_2,"The Book says those who keep watch below will fall by your hand. One has fallen.","El Libro dice que los que velan abajo van a caer ante tu mano. Uno ya cayó."
 STORY_KING_ELIAS_3,"Rest a few days: the cave is not going anywhere. But first, I have a favor to ask.","Descansá unos días: la cueva no se va a ningún lado. Pero antes, te quiero pedir un favor."
+MAT_CAPTAIN_PLATE,Captain's Plate,Placa del Capitán
+MAT_MINE_CRYSTAL,Mine Crystal,Cristal de la Mina
+MAT_OATH_PLATE,Oath Plate,Placa del Juramento
+IT_OATH_BLADE,Oath Blade,Hoja del Juramento
+IT_BONE_MAIL,Bone Mail,Cota de Hueso
+IT_DEEP_PLATE,Deep Plate,Coraza Honda
+IT_MARTA_AMULET,Marta's Amulet,Amuleto de Marta
+IT_MARTA_AMULET_FX,Potions heal 30% more,Las pociones curan 30 % más
+BAG_SLOT_ACCESSORY,Accessory,Accesorio
+GOT_ELITE_MAT,"You got: %s! Bruno can forge with it","¡Conseguiste: %s! Bruno puede forjar con eso"
+GOT_HEART_PIECE,Heart piece (%d/%d),Fragmento de corazón (%d/%d)
+GOT_HEART,A whole heart! More life,¡Un corazón entero! Más vida
+GOT_TIER,"Your sword changes: %s!","Tu espada cambia: ¡%s!"
+GOT_TROPHY,"%s: a trophy, it stays with you","%s: un trofeo, queda con vos"
+SMITH_FORGE,Forge,Forjar
+SMITH_FORGE_DO,Forge,Forjar
+SMITH_FORGE_NOTE,"Same armor, new tier: it keeps its upgrades","La misma coraza, tier nuevo: conserva sus mejoras"
+Q_NOTEBOOK_1,Leo's notebook: the Caves,El cuaderno de Leo: las Cuevas
+Q_NOTEBOOK_INTRO_1,"You beat the King! I wrote it down. Look, I have a notebook for when I go down myself.","¡Le ganaste al Rey! Lo anoté. Mirá, tengo un cuaderno para cuando baje yo."
+Q_NOTEBOOK_INTRO_2,"I need proof from each part of the cave. From the Caves: a bone, a wing and some jelly.","Necesito pruebas de cada parte de la cueva. De las Cuevas: un hueso, un ala y gelatina."
+Q_NOTEBOOK_INTRO_3,And then you tell me what it's like down there. Everything!,Y después me contás cómo es abajo. ¡Todo!
+STEP_NOTEBOOK_BRING,"Bring Leo a bone, a wing and some jelly","Llevale a Leo un hueso, un ala y gelatina"
+Q_NOTEBOOK_END_1,"Gross! Perfect. I'm gluing them on the first page.","¡Qué asco! Perfecto. Los pego en la primera página."
+Q_NOTEBOOK_END_2,"Take this. I found it on the lake shore, shining. It's not for me, I'm still small.","Tomá. Lo encontré en la orilla del lago, brillando. No es para mí, todavía soy chico."
+Q_NOTEBOOK_END_3,"When you reach the next part of the cave, come back. The notebook has a lot of pages.","Cuando llegues a la otra parte de la cueva, volvé. El cuaderno tiene muchas hojas."

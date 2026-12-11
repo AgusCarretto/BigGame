@@ -426,6 +426,10 @@ func _spawn_trail(grow_time: float) -> void:
 	t.width = float(cfg["width"])
 	t.alpha = float(cfg["alpha"])
 	t.color = Color(cfg["color"])
+	# R3.1: cada tier de la espada tiene el color de su tajo.
+	if str(stats.get("estela", "")) != "":
+		t.color = Color(str(stats["estela"]))
+		t.alpha = minf(1.0, t.alpha * 1.25)
 	if sword_on_fire():
 		t.color = Color(1.0, 0.55, 0.15)
 		t.alpha = minf(1.0, t.alpha * 1.4)
@@ -477,7 +481,8 @@ func _end_dodge() -> void:
 func try_potion() -> bool:
 	if state == State.DEAD or potions <= 0 or not _potion_cd.ready() or _health.is_full():
 		return false
-	var healed: int = _health.heal(int(_cfg["potion"]["heal"]))
+	# R3.1: el Amuleto de Marta (accesorio) hace que curen más.
+	var healed: int = _health.heal(roundi(int(_cfg["potion"]["heal"]) * (1.0 + float(stats.get("cura_pocion", 0.0)))))
 	potions -= 1
 	_potion_cd.start(float(_cfg["potion"]["cooldown"]))
 	potions_changed.emit(potions)

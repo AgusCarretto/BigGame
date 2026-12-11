@@ -1,5 +1,11 @@
 # Decisiones de R3 (mejoras grandes antes de la zona 2)
 
+**El pedido (2026-12-11), para retomar:** cada sub-hito con decisiones acá, estado.md, suite completa, commit, push e itch.
+- R3.0 bugs y deudas (hecho). R3.1 progresión y dificultad (hecho).
+- **R3.2 (v0.17.3):** separar ataque y acción (botón de ataque fijo y botón de acción contextual con ícono: hablar, abrir, levantar, pescar; mirando el agua es pescar, nunca un espadazo; táctil y mando). Pesca nueva: lanzar con carga (distancia), boya con ondas, picada con aviso (sonido, vibración, "!"), ventana de reacción, minijuego de tensión corto para celular; especies por lugar, hora y clima; tamaños, colección en el diario, récords y venta; salpicadura, caña que se dobla, línea que se tensa. Tests y una ronda de `/pulido-visual` (leer su SKILL.md).
+- **R3.3 (solo investigación y MUESTRA):** volumen casi 3D sin dejar el pixel art (Eastward, Octopath, Dead Cells, Hyper Light Drifter). A) luz 2D sobre todo (normales, sombras, glow, gradación, haces, oclusión falsa); B) Blender a sprites con normales por scripts de Python (si no está instalado, decir cómo y seguir con A y C); C) lo orgánico con IA (PROVISORIA) o packs COMERCIAL-VERIFICADA, a la paleta. Decir con honestidad qué se puede con cada camino; escena aparte que no toque el juego (1 casa, un pedazo de plaza, 1 sala con pared) y una versión con solo A; capturas antes y después en `docs/capturas-muestra-grafica/`, costo estimado y FPS. **Parar ahí.**
+- No tocar `.claude/settings.json` ni la regla del oro de la aldea.
+
 ## R3.0, bugs y deudas (v0.17.1)
 
 - **Cada enemigo es de su sala** (la sala donde aparece). `DungeonFloor.register_enemy` le da `home_rect` (la sala sin las paredes: 3 filas arriba, un tile a los costados y abajo, `inner_rect`) y `home_pos`. `Enemy._confine()` lo deja siempre adentro después de moverse, también a los voladores y con el retroceso. Solo se mueven los de la sala actual, contados por su sala y no por dónde están.
@@ -9,3 +15,20 @@
 - **El trono y el HUD:** en la Sala del Rey la cámara se inclina hacia arriba para dejar el tope del trono debajo de la barra del jefe (`GameCamera.keep_below_hud`, `KingHall.throne_top`), sin que el jugador quede a más de 120 px debajo del centro; y puede subir 72 px por encima de la pared (`DungeonFloor.camera_rect`), así que arriba queda la franja oscura del HUD. Se eligió esto antes que bajar la barra del jefe (abajo están el cartel de llegada y los avisos) o volver transparente el HUD (seguiría tapando). Capturas en `docs/capturas-r3/r3-0/`.
 - **Simón en la fiesta** confiesa: "Tenía tanto miedo de que no volvieras. No le digas a nadie." Está así en `historia.md` §11.11 (canon). La puesta de la fiesta (Bruno canta, Leo con la olla, el brindis) es mía y ya estaba marcada PROPUESTA en `decisiones-m5.md`.
 - `tests/enemy_room_test.gd`: tres sorteos por piso (1 a 5) sin enemigos en algo sólido ni fuera de su sala, 3 s junto a la puerta sin que nadie salga (con uno empujado afuera a la fuerza), la vuelta a casa con su vida y el desvío del trabado.
+
+## R3.1, progresión de objetos y dificultad (v0.17.2)
+
+La regla y los nombres están en `docs/diseno/progresion.md` (escrito en este sub-hito). Lo que se decidió al aplicarla:
+
+- **Una espada y una coraza** con `linea` y `tier` en `data/progresion.json` → `objetos`. Subir de tier cambia el `id` del mismo objeto (`Progress.set_tier`): conserva las mejoras de Bruno (+1 a +6), que quedan como mejoras chicas dentro del tier.
+- **Espada:** tier 1, la Hoja del Juramento (cofre del Rey; `espada_por_jefe`), dorada con estela dorada (`estela` en el objeto; `Player._spawn_trail`). Por ahora el ícono es el de la vieja Espada del Rey y el dibujo en la mano es el mismo con tinte.
+- **Coraza:** Cota de Hueso (Placa del Capitán) y Coraza Honda (Cristal de la Mina y Placa del Juramento), con sus íconos de antes (Capitán y Juramento). Forja en la herrería (`SmithPanel`, tercera opción "Forjar", visible solo con el material de élite en la mano; `Progress.forge_next/forge_shown/can_forge/forge`; costos en `forja`). Bruno ya era el herrero: no hizo falta otro NPC.
+- **Élites:** Capitán, Gusano y Caballero dan su material de élite (no se vende: `precio` 0, `elite`); la Reina y los gemelos, un fragmento de corazón. El oro de esos cofres sigue igual. Contenidos nuevos de cofre: `material`, `corazon`, `tier` (`DungeonFloor.reward_found`, `Main._on_reward`).
+- **Corazones:** 4 fragmentos = +20 de vida (`corazones`). En la zona 1 hay tres (Reina, gemelos, Leo); el cuarto, en la zona 2.
+- **Corona del Rey:** trofeo (`Progress.trophies`), fuera de los materiales y de la venta. Todavía no se muestra en ningún lado (menú sin rehacer).
+- **Accesorio:** una ranura nueva (`accesorio`). El Amuleto de Marta (premio de la flor de luna, antes cosmético): pociones +30 %.
+- **Cadena larga:** El cuaderno de Leo. Parte 1 (`cuaderno_1` en `data/misiones.json`, requisito nuevo `rey`: después de la charla con Elías): un hueso, un ala y gelatina; premio, 30 de oro y un fragmento. Premios nuevos de misión: `objeto` y `corazon`.
+- **Partidas viejas** (`Progress.migrate_gear`, `equipo_v` 2): los cofres de élite ya abiertos dan lo de ahora; con esos materiales la coraza se forja gratis hasta donde alcancen; espada y coraza se quedan con la mejor mejora de su ranura; las piezas viejas se van (también del cofre de guardado); la Corona pasa a trofeo y el amuleto, a accesorio. Quien tenía la Hoja Gemela pierde daño base (22 → 0 + mejoras), pero la curva nueva está hecha para el tier 0 en toda la zona 1: no queda más difícil que para un jugador nuevo, y gana los fragmentos.
+- **Dificultad** (`data/dificultad.json`, `Difficulty`): cada enemigo de un piso de la mazmorra sale con su vida y daño multiplicados (comunes y élites aparte) y sus avisos y esperas acortados por la agresividad (nunca menos de 0,28 s). Con el equipo esperado de cada piso: débiles 1 a 3 golpes, ligeros 3 a 6, comunes 5 a 9, élites 20 a 40 (gemelos 12 a 24 cada uno), el Rey 45 a 75; un golpe saca del 1 al 28 % de la vida según la clase; a lo sumo 3, 4, 5, 5 y 5 enemigos a la vez. La sala de pruebas y la aldea no escalan.
+  - Efecto en el juego: el piso 1 queda más corto (el esqueleto pasa de 12 golpes a 9) y el 5, más peligroso (un esqueleto saca 11 de vida, antes 1 con la Coraza del Juramento).
+- `tests/gear_test.gd` y `tests/difficulty_test.gd`.

@@ -73,6 +73,9 @@ static func unlocked(id: String) -> bool:
 		return false
 	if bool(r.get("jefe", false)) and int(Progress.kills.get("boss", 0)) <= 0:
 		return false
+	# R3.1: la cadena larga se abre después de la charla con Elías tras vencer al Rey.
+	if bool(r.get("rey", false)) and int(Progress.story.get("rey", 0)) < 3:
+		return false
 	return true
 
 
@@ -175,6 +178,11 @@ static func reward(id: String) -> int:
 		Progress.rods.append(pr["cana"])
 	if pr.has("cosmetico") and not Progress.cosmetics.has(pr["cosmetico"]):
 		Progress.cosmetics.append(pr["cosmetico"])
+	# R3.1: un accesorio (o un objeto) y fragmentos de corazón.
+	if pr.has("objeto"):
+		Progress.add_item(str(pr["objeto"]))
+	for i: int in int(pr.get("corazon", 0)):
+		Progress.add_heart_fragment()
 	if pr.has("herreria_max"):
 		Progress.secrets["herreria_max"] = int(pr["herreria_max"])
 	return gold

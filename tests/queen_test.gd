@@ -2,7 +2,7 @@ extends "res://tests/test_base.gd"
 ## @lento
 ## M5.1, la Baba Reina (élite del piso 2): aviso de dónde cae cada salto, el salto grande cada tantos (aviso largo,
 ## onda y sacudida), las babitas que le arrancan los golpes fuertes (hasta un máximo), el enojo a media vida, la barra
-## con su nombre, el remate (gotas, corona y cartel), el cofre con la Hoja de la Reina y que no vuelve.
+## con su nombre, el remate (gotas, corona y cartel), el cofre con un fragmento de corazón y que no vuelve.
 
 var main: Main
 var df: DungeonFloor
@@ -74,7 +74,7 @@ func _initialize() -> void:
 	await _frames(2)
 	_check_eq(get_nodes_in_group(&"babitas").size(), int(cfg["babitas_por_golpe"]), "el remate le arranca babitas")
 	var b: Slime = get_nodes_in_group(&"babitas")[0]
-	_check(b.enemy_id == "babita" and b.get_health().max_hp == int(CombatData.enemy("babita")["max_hp"]), "son babitas (poca vida)")
+	_check(b.enemy_id == "babita" and b.get_health().max_hp == int(Difficulty.scaled(CombatData.enemy("babita"), "babita", Progress.floor_number)["max_hp"]), "son babitas (poca vida)")
 	_check(b.get_node("Visual").scale.x < 1.0, "y más chicas")
 	for i: int in 4:
 		q.apply_hit(10, q.global_position + Vector2(0, 20), 170.0)
@@ -102,15 +102,13 @@ func _initialize() -> void:
 	await _real(1.5)
 	_check(Progress.run_gold > gold, "suelta oro")
 	_check(DungeonState.is_cleared(df.floor_id, "elite"), "la sala queda limpia")
+	var frags0: int = Progress.heart_frags
 	var chest: Chest = df.chests.get("elite:0")
 	_check(chest != null and chest.shiny, "y aparece el cofre con brillo")
 	if chest:
 		chest.opened.emit()
 		await _real(0.2)
-	var idx: int = Progress.items.find_custom(func(it: Dictionary) -> bool: return it["id"] == "hoja_reina")
-	_check(idx >= 0 and not Progress.is_bag_item(idx), "trae la Hoja de la Reina, fuera de la bolsa")
-	var st: Dictionary = Progress.item_stats({"id": "hoja_reina", "nivel": 0})
-	_check(int(st["dano"]) > int(Progress.item_stats({"id": "espada_osea", "nivel": 0})["dano"]), "pega más que la espada ósea")
+	_check_eq(Progress.heart_frags, frags0 + 1, "trae un fragmento de corazón (R3.1)")
 
 	_section("no vuelve")
 	main.save()

@@ -183,9 +183,8 @@ func _initialize() -> void:
 	_section("los Capitanes gemelos")
 	var twins: Array = df.enemies_in("elite").filter(func(e: Variant) -> bool: return e is TwinCaptain)
 	_check(twins.size() == 2 and (twins[0] as TwinCaptain).partner == twins[1], "dos Capitanes, en pareja")
-	_check(str(plan.room("elite")["cfg"]["cofres"][0]["objeto"]) == "hoja_gemela", "con la Hoja Gemela")
-	_check_eq(str(Progress.item_def("hoja_gemela").get("ranura", "")), "arma", "que es un arma")
-	_check(int(Progress.item_def("hoja_gemela")["dano"]) > int(Progress.item_def("hoja_reina")["dano"]), "mejor que la Hoja de la Reina")
+	# R3.1: los élites no dan equipo; los gemelos, un fragmento de corazón.
+	_check_eq(str(plan.room("elite")["cfg"]["cofres"][0]["contenido"]), "corazon", "con un fragmento de corazón")
 
 	_section("Simón y la Encapuchada")
 	main.go_to("aldea")

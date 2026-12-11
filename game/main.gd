@@ -443,6 +443,8 @@ func _quest_finish(qid: String) -> void:
 	_scene(m.get("escena", []), 0, func() -> void:
 		var gold: int = Quests.reward(qid)
 		toast.show_text(tr("Q_DONE") % [tr(m["titulo"]), gold], Color(1.0, 0.85, 0.35))
+		if is_instance_valid(player):
+			player.refresh_stats()
 		_save())
 
 
@@ -608,6 +610,7 @@ func _build() -> void:
 			Progress.add_item(id)
 			toast.show_text(tr("GOT_ITEM") % InventoryPanel.item_title({"id": id, "nivel": 0}), HUD_GOLD)
 			_save())
+		df.reward_found.connect(_on_reward)
 		df.room_entered.connect(func(id: String) -> void:
 			_save()
 			for en: Variant in df.enemies_in(id):
@@ -859,6 +862,29 @@ func _on_special(id: String) -> void:
 	_save()
 
 
+## R3.1: lo que dan los cofres de élite y del jefe (docs/diseno/progresion.md). Es permanente: nada va a la bolsa.
+func _on_reward(kind: String, id: String) -> void:
+	match kind:
+		"material":
+			Progress.mats[id] = Progress.mat_count(id) + 1
+			toast.show_text(tr("GOT_ELITE_MAT") % tr(str(Progress.prog()["materiales"][id]["nombre"])), HUD_GOLD)
+		"corazon":
+			var whole: bool = Progress.add_heart_fragment()
+			_sfx("levelup")
+			if whole:
+				toast.show_text(tr("GOT_HEART"), HUD_GOLD)
+				if is_instance_valid(player):
+					player.refresh_stats()
+			else:
+				toast.show_text(tr("GOT_HEART_PIECE") % [Progress.heart_frags % int(Progress.prog()["corazones"]["por_corazon"]), int(Progress.prog()["corazones"]["por_corazon"])], HUD_GOLD)
+		"tier":
+			Progress.set_tier(id)
+			if is_instance_valid(player):
+				player.refresh_stats()
+			toast.show_text(tr("GOT_TIER") % tr(str(Progress.item_def(id)["nombre"])), HUD_GOLD)
+	_save()
+
+
 ## Las bombas en la mano: el contador del jugador y el botón (solo en la mazmorra y con la bolsa).
 func _sync_bombs() -> void:
 	if is_instance_valid(player):
@@ -917,6 +943,9 @@ func _spawn(letter: String, pos: Vector2) -> Enemy:
 				e.add_to_group(&"babitas")
 		_:
 			e = ENEMY_SCENES[letter].instantiate()
+	# R3.1: en los pisos de la mazmorra, sus números siguen la curva de dificultad del piso.
+	if room is DungeonFloor:
+		e.floor_level = Progress.floor_number
 	room.add_child(e)
 	e.global_position = pos
 	e.reset_physics_interpolation()
@@ -1720,7 +1749,13 @@ func _drop_material(id: String, pos: Vector2) -> void:
 	c.global_position = pos
 	c.launch(Vector2.from_angle(randf() * TAU))
 	c.collected.connect(func(_v: int) -> void:
-		Progress.add_run_mat(id)
+		# R3.1: la Corona del Rey es un trofeo de historia (no va a la bolsa ni se vende).
+		if bool(Progress.prog()["materiales"][id].get("trofeo", false)):
+			Progress.add_trophy(id)
+			toast.show_text(tr("GOT_TROPHY") % tr(str(Progress.prog()["materiales"][id]["nombre"])), HUD_GOLD)
+			_save()
+		else:
+			Progress.add_run_mat(id)
 		_sfx("coin", 0.8))
 
 

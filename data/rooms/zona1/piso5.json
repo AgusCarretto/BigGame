@@ -190,8 +190,8 @@
 			],
 			"cofres": [
 				{
-					"contenido": "equipo",
-					"objeto": "coraza_juramento",
+					"contenido": "material",
+					"objeto": "placa_juramento",
 					"cantidad": 160,
 					"aparece": "limpia"
 				}
@@ -272,8 +272,8 @@
 			],
 			"cofres": [
 				{
-					"contenido": "equipo",
-					"objeto": "espada_rey",
+					"contenido": "tier",
+					"objeto": "hoja_juramento",
 					"cantidad": 200,
 					"aparece": "limpia"
 				}

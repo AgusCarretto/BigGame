@@ -220,7 +220,8 @@ func _sell_view() -> void:
 	var any: bool = false
 	for id: String in Progress.prog()["materiales"]:
 		var n: int = Progress.mat_count(id)
-		if n <= 0:
+		# R3.1: los materiales de élite (para la forja) y los trofeos no se venden.
+		if n <= 0 or int(Progress.prog()["materiales"][id]["precio"]) <= 0:
 			continue
 		any = true
 		var def: Dictionary = Progress.prog()["materiales"][id]

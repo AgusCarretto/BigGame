@@ -736,6 +736,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: material hueso, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_icono_amuleto_marta**: Carretto.Inc
+  - Fuente: ícono de el Amuleto de Marta, dibujado por tools/arte/progresion.js
+  - Archivos: 1
+
 - **propio_icono_armadura**: Carretto.Inc
   - Fuente: icono de armadura, dibujado por tools/arte/iconos.js
   - Archivos: 1
@@ -756,6 +760,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: ícono de la corona rota del Rey, dibujado por tools/arte/rey.js
   - Archivos: 1
 
+- **propio_icono_cristal_mina**: Carretto.Inc
+  - Fuente: ícono de el Cristal de la Mina, dibujado por tools/arte/progresion.js
+  - Archivos: 1
+
 - **propio_icono_espada_osea**: Carretto.Inc
   - Fuente: icono de espada osea, dibujado por tools/arte/iconos.js
   - Archivos: 1
@@ -768,12 +776,24 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: icono de espada, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_icono_fragmento_corazon**: Carretto.Inc
+  - Fuente: ícono de el fragmento de corazón, dibujado por tools/arte/progresion.js
+  - Archivos: 1
+
 - **propio_icono_hoja_gemela**: Carretto.Inc
   - Fuente: ícono de la Hoja Gemela, dibujado por tools/arte/osario.js
   - Archivos: 1
 
 - **propio_icono_hoja_reina**: Carretto.Inc
   - Fuente: ícono de la Hoja de la Reina, dibujado por tools/arte/gruta.js
+  - Archivos: 1
+
+- **propio_icono_placa_capitan**: Carretto.Inc
+  - Fuente: ícono de la Placa del Capitán, dibujado por tools/arte/progresion.js
+  - Archivos: 1
+
+- **propio_icono_placa_juramento**: Carretto.Inc
+  - Fuente: ícono de la Placa del Juramento, dibujado por tools/arte/progresion.js
   - Archivos: 1
 
 - **propio_sonido_lectura**: Carretto.Inc
