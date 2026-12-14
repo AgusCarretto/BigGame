@@ -84,7 +84,9 @@ Resumidas; el detalle está en el doc de cada una.
 
 **R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra) y la muestra del camino B (R3.4b).
 
-**R3.4b hecho (muestra del camino B, sin cambios en el juego).** **Parado a la espera del usuario:** decide con `docs/capturas-muestra-grafica/` (README, secciones de R3.3 y "Camino B probado") qué hacer con la aldea y la plaza (luz 2D en la aldea, casas con B o no, separar la plaza). No avanzar con eso sin su OK.
+**R3.5 en curso (v0.18.1): cierre de la luz, interiores y plaza separada.** Pedido (2026-12-14): 1) los tres pendientes de la luz de la mazmorra; 2) luz 2D en los interiores (solo las luces que se ven, FPS igual o mejor, capturas de 3 interiores); 3) separar la plaza (puestos, tablero, NPCs y decoración; casas también en la parte de abajo; sin cambiar el arte; sin empeorar el primer día: ruta de Simón, murciélago, estatua de los Diez, boca y los 96 s hasta la primera sala); 4) una ronda de `/pulido-visual` sobre la plaza con capturas y el recorrido de jugador nuevo. Decisiones en `docs/decisiones-r3.md`, suite completa, commit, push e itch. No tocar `.claude/settings.json` ni la regla del oro.
+- Hecho y commiteado: 1 (luz de la mazmorra) y 2 (interiores). Capturas en `docs/capturas-r3/r3-5/` (`tools/capturas_r3_5.gd`).
+- **Retomar en:** 3, la plaza (`data/rooms/aldea.txt` → `node tools/mapas/region.js`; tablero en `QuestWorld._build_board`, secretos en `region.js` → SECRETS, rutinas en `data/rutinas.json`).
 
 Antes de R3:
 
