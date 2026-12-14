@@ -12,7 +12,10 @@ const PATH: String = "res://data/luz.json"
 const NORMALS_DIR: String = "res://assets/normales/"
 
 static var _cfg: Dictionary = {}
+const FLAT_SHADER: Shader = preload("res://game/view/flat_normal.gdshader")
+
 static var _cache: Dictionary = {} # textura -> CanvasTexture (o la misma si no tiene normales)
+static var _flat: ShaderMaterial = null
 ## Para herramientas y tests: "alta" o "baja" ("" = la de Opciones).
 static var forced: String = ""
 
@@ -55,8 +58,38 @@ static func recipe(rec: Dictionary) -> Dictionary:
 		(r["antorcha"]["luz"] as Dictionary).merge(l2.get("antorcha", {}), true)
 		if r["antorcha"].has("laterales"):
 			(r["antorcha"]["laterales"] as Dictionary).merge(l2.get("laterales", {}), true)
+	# R3.5: el tinte de las columnas con la luz 2D (el gris azulado del osario, bajo el ambiente cálido, quedaba verde).
+	if r.has("columna") and l2.has("columna"):
+		(r["columna"] as Dictionary).merge(l2["columna"], true)
 	r["_luz2d"] = true
 	return r
+
+
+## R3.5: los valores de la luz 2D de los interiores (data/luz.json → "interiores"), o vacío si está apagada.
+static func interior() -> Dictionary:
+	if not on():
+		return {}
+	return cfg().get("interiores", {})
+
+
+## R3.5: deja visibles solo las luces cuyo alcance toca `view` (lo que muestra la cámara). Como show_lights_in, solo
+## vuelve a prender las que apagó ella. Devuelve cuántas quedan prendidas.
+static func show_lights_near(root: Node, view: Rect2) -> int:
+	var shown: int = 0
+	for l: Node in root.find_children("*", "PointLight2D", true, false):
+		var light := l as PointLight2D
+		var reach: float = 0.0
+		if light.texture != null:
+			reach = maxf(light.texture.get_width(), light.texture.get_height()) * light.texture_scale / 2.0
+		var inside: bool = Rect2(light.global_position - Vector2.ONE * reach, Vector2.ONE * reach * 2.0).intersects(view)
+		if inside and light.has_meta("_luz_oculta"):
+			light.remove_meta("_luz_oculta")
+			light.visible = true
+		elif not inside and light.visible:
+			light.set_meta("_luz_oculta", true)
+			light.visible = false
+		shown += 1 if light.visible else 0
+	return shown
 
 
 ## La textura con su mapa de normales, si hay uno en assets/normales/. Si no, la misma.
@@ -77,13 +110,35 @@ static func with_normals(tex: Texture2D) -> Texture2D:
 	return out
 
 
-## Pone las normales a todo lo que ya está armado debajo de `root` (sprites y tiles sin material propio).
-## Devuelve cuántas texturas cambió.
+## R3.5: el material de normal plana (para lo dibujado por código que figura en data/luz.json → normal_plana).
+static func flat_material() -> ShaderMaterial:
+	if _flat == null:
+		_flat = ShaderMaterial.new()
+		_flat.shader = FLAT_SHADER
+	return _flat
+
+
+## Si lo dibujado por este nodo recibe la luz como el piso (su clase o su nombre está en normal_plana).
+static func wants_flat(node: Node) -> bool:
+	if node.has_meta("normal_plana"):
+		return true
+	var names: Array = cfg().get("normal_plana", [])
+	if names.has(str(node.name)):
+		return true
+	var script: Script = node.get_script()
+	return script != null and names.has(str(script.get_global_name()))
+
+
+## Pone las normales a todo lo que ya está armado debajo de `root` (sprites y tiles sin material propio) y la normal
+## plana a lo dibujado que la pide. Devuelve cuántas texturas o nodos cambió.
 static func dress(root: Node) -> int:
 	var n: int = 0
 	var seen: Dictionary = {}
 	for node: Node in root.find_children("*", "", true, false):
-		if node is Sprite2D:
+		if node is CanvasItem and not node is Sprite2D and (node as CanvasItem).material == null and wants_flat(node):
+			(node as CanvasItem).material = flat_material()
+			n += 1
+		elif node is Sprite2D:
 			var s := node as Sprite2D
 			if s.material != null:
 				continue

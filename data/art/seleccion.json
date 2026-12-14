@@ -4943,5 +4943,8 @@
 		"assets/propio/altar.png",
 		"assets/propio/pozo_deseos.png",
 		"assets/propio/rocas.png"
-	]
+	],
+	"normales_fuerza": {
+		"assets/lpc/tiles/columna.png": 0.6
+	}
 }

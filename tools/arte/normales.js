@@ -17,8 +17,9 @@ function normalPath(archivo) {
 }
 
 // Mapa de normales de una imagen decodificada. rects: rectángulos [x, y, w, h] que se calculan por separado
-// (vacío: la imagen entera es una sola pieza).
-function normalMap(img, rects) {
+// (vacío: la imagen entera es una sola pieza). fuerza: el relieve de esta imagen (R3.5; por defecto STRENGTH).
+function normalMap(img, rects, fuerza) {
+  const STR = fuerza == null ? STRENGTH : fuerza;
   const { w, h, px } = img;
   const hgt = new Float32Array(w * h);
   for (let i = 0; i < w * h; i++) {
@@ -35,8 +36,8 @@ function normalMap(img, rects) {
       const ya = Math.max(ry, y - 1), yb = Math.min(y1, y + 1);
       for (let x = rx; x <= x1; x++) {
         const xa = Math.max(rx, x - 1), xb = Math.min(x1, x + 1);
-        const dx = (hgt[y * w + xa] - hgt[y * w + xb]) * STRENGTH;
-        const dy = (hgt[yb * w + x] - hgt[ya * w + x]) * STRENGTH;
+        const dx = (hgt[y * w + xa] - hgt[y * w + xb]) * STR;
+        const dy = (hgt[yb * w + x] - hgt[ya * w + x]) * STR;
         const inv = 1 / Math.sqrt(dx * dx + dy * dy + 1);
         const o = (y * w + x) * 4;
         out.px[o] = Math.round((dx * inv * 0.5 + 0.5) * 255);
@@ -54,7 +55,7 @@ function normalMap(img, rects) {
 function build(root, list) {
   const made = [];
   const keep = new Set();
-  for (const { archivo, rects } of list) {
+  for (const { archivo, rects, fuerza } of list) {
     const src = path.join(root, archivo);
     if (!fs.existsSync(src)) continue;
     const dst = normalPath(archivo);
@@ -63,7 +64,7 @@ function build(root, list) {
     // Solo si cambió el original (ahorra tiempo en cada importación).
     if (!fs.existsSync(abs) || fs.statSync(abs).mtimeMs < fs.statSync(src).mtimeMs) {
       fs.mkdirSync(path.dirname(abs), { recursive: true });
-      encode(abs, normalMap(decode(src), rects || []));
+      encode(abs, normalMap(decode(src), rects || [], fuerza));
     }
     made.push([archivo, dst]);
   }

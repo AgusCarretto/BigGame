@@ -296,6 +296,8 @@ for (const p of sel.provisorios || []) {
     for (const a of Object.values(r.atlas_extra || {})) add(a.png, a.piezas);
   }
   for (const f of sel.normales || []) add(f, {});
+  // R3.5: relieve propio por archivo (seleccion.json → "normales_fuerza"): las columnas, más planas, no se ven verdosas.
+  for (const [f, k] of Object.entries(sel.normales_fuerza || {})) if (list.has(f)) list.get(f).fuerza = k;
   let n = 0;
   for (const [orig, dst] of NORMALES.build(ROOT, [...list.values()])) {
     const c = credits.find(c => c.archivo === orig);

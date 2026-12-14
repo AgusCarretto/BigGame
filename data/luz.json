@@ -4,5 +4,20 @@
 		"pc": "alta",
 		"celular": "alta"
 	},
-	"margen_luces": 16
+	"margen_luces": 16,
+	"_comentario_plana": "R3.5: normal_plana: lo dibujado por código (clase o nombre de nodo) que recibe la luz 2D como el piso (game/view/flat_normal.gdshader). Sin normal, la antorcha reforzada lo quemaba (las puertas de las minas).",
+	"normal_plana": [
+		"Door",
+		"InnerGate",
+		"PushBlock",
+		"ExplosiveBarrel",
+		"BackWall",
+		"SideWalls"
+	],
+	"_comentario_interiores": "R3.5: interiores: con la luz 2D, los muebles y el piso llevan sus normales, las paredes la normal plana, la luz de cada mueble va a esta altura con su energía por este factor, el ambiente se multiplica por \"ambiente\" y solo se prenden las luces que tocan lo que se ve (Interior).",
+	"interiores": {
+		"altura": 90,
+		"energia": 1.25,
+		"ambiente": 0.92
+	}
 }

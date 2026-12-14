@@ -226,15 +226,15 @@
 	],
 	"lejos_de_spawn": 3,
 	"luz2d": {
-		"_comentario": "R3.4a: con la luz 2D (Lighting): ambiente más oscuro y antorchas más fuertes y bajas (relieve en las juntas). Pisa \"luz\", \"antorcha.luz\" y \"antorcha.laterales\".",
+		"_comentario": "R3.4a: con la luz 2D (Lighting): ambiente más oscuro y antorchas más fuertes y bajas (relieve en las juntas). Pisa \"luz\", \"antorcha.luz\" y \"antorcha.laterales\". R3.5: antorchas más altas (altura 112) y de más alcance, algo menos fuertes, para que el centro de la sala se lea como sin luz 2D; \"columna\": el tinte de las columnas con luz 2D.",
 		"luz": {
 			"ambiente": "#e6cfb6",
-			"brillo": 1.05
+			"brillo": 1.03
 		},
 		"antorcha": {
-			"energia": 2.1,
-			"escala": 2.60,
-			"altura": 56
+			"energia": 1.68,
+			"escala": 2.99,
+			"altura": 112
 		},
 		"laterales": {
 			"energia": 0.42,
