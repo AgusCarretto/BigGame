@@ -36,6 +36,9 @@ var _anims: Array = []
 ## Los NPCs de este interior (para el "!" de las misiones).
 var _npc_bodies: Dictionary = {}
 var _mark_t: float = 0.0
+## R3.5: la luz 2D de los interiores (Lighting.interior(); vacío si está apagada) y cada cuánto se revisan las luces.
+var _l2: Dictionary = {}
+var _lights_t: float = 0.0
 
 
 func _ready() -> void:
@@ -44,6 +47,7 @@ func _ready() -> void:
 	_atlas = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
 	_size = Vector2i(int(cfg["tamano"][0]), int(cfg["tamano"][1]))
 	_rng.seed = hash(place)
+	_l2 = Lighting.interior()
 	_build_backdrop()
 	_build_floor()
 	_build_walls()
@@ -103,6 +107,11 @@ func _ready() -> void:
 		_dust(cfg["polvo"])
 	var ambient := CanvasModulate.new()
 	ambient.color = Color(cfg.get("ambiente", "#ffffff"))
+	# R3.5: con luz 2D, el ambiente un poco más bajo para que las luces (con relieve) armen los charcos.
+	if not _l2.is_empty():
+		ambient.color = (ambient.color * float(_l2.get("ambiente", 1.0))).clamp()
+		ambient.color.a = 1.0
+		Lighting.dress(self)
 	add_child(ambient)
 
 
@@ -150,8 +159,19 @@ func _process(delta: float) -> void:
 	for a: Array in _anims:
 		var frames: Array = a[1]
 		(a[0] as Sprite2D).region_rect = frames[int(_t * float(a[2])) % frames.size()]
+	if not _l2.is_empty():
+		_lights_t -= delta
+		if _lights_t <= 0.0:
+			_lights_t = 0.15
+			_show_visible_lights()
 	for f: Array in _flicker:
 		(f[0] as PointLight2D).energy = float(f[1]) * (0.85 + 0.1 * sin(_t * 9.0) + 0.05 * sin(_t * 21.0 + 0.7))
+
+
+## R3.5: solo se prenden las luces que tocan lo que muestra la cámara.
+func _show_visible_lights() -> void:
+	var view: Rect2 = get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
+	Lighting.show_lights_near(self, view)
 
 
 func _at(v: Array) -> Vector2:
@@ -189,6 +209,8 @@ func _build_backdrop() -> void:
 	bg.z_index = -30
 	var r := Rect2(-800, -500, _size.x * _tile + 1600, _size.y * _tile + 1000)
 	bg.draw.connect(func() -> void: bg.draw_rect(r, DARK))
+	# R3.5: el fondo casi negro no recibe luces: cubre toda la pantalla y cada luz lo volvía a pintar entero (FPS).
+	bg.light_mask = 0
 	add_child(bg)
 
 
@@ -311,7 +333,10 @@ func _furniture(m: Dictionary) -> void:
 	if m.has("z"):
 		node.z_index = int(m["z"])
 	if m.has("dibujo"):
-		node.add_child(Props.drawing(str(m["dibujo"])))
+		var drawn: Node2D = Props.drawing(str(m["dibujo"]))
+		# R3.5: lo dibujado recibe la luz 2D como el piso (Lighting.dress).
+		drawn.set_meta("normal_plana", true)
+		node.add_child(drawn)
 	else:
 		var spr := _standing(m["recorte"], m["pieza"])
 		spr.flip_h = bool(m.get("espejo", false))
@@ -339,8 +364,14 @@ func _furniture(m: Dictionary) -> void:
 		light.energy = float(l["energia"])
 		light.texture_scale = float(l["escala"])
 		light.position = Vector2(0, float(l.get("dy", 0)))
+		var energy: float = float(l["energia"])
+		# R3.5: con luz 2D, la luz tiene altura (relieve con los mapas de normales) y más energía, que la altura reparte.
+		if not _l2.is_empty():
+			light.height = float(_l2.get("altura", 0.0))
+			energy *= float(_l2.get("energia", 1.0))
+			light.energy = energy
 		node.add_child(light)
-		_flicker.append([light, float(l["energia"])])
+		_flicker.append([light, energy])
 	# Apoyado sobre otro mueble: se ordena desde más abajo (la base del de abajo) y se dibuja donde estaba.
 	var lift: float = float(m.get("alzado", 0))
 	if lift != 0.0:

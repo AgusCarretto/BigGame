@@ -1,0 +1,18 @@
+R3.5, FPS de los interiores (PC, 1280x720, sin vsync, 2,5 s, de noche; tools/capturas_r3_5.gd -- fps_interiores).
+"antes": el juego de R3.4a (sin luz 2D en los interiores), medido antes de los cambios.
+"después": con luz 2D y el fondo oscuro sin luces (lo que más costaba: cubre toda la pantalla y cada luz lo pintaba).
+
+interior	antes	después	cambio
+casa	423	495	+17 %
+tienda	596	684	+15 %
+herreria	449	533	+19 %
+posada	173	223	+29 %
+casa_elias	278	383	+38 %
+carpinteria	504	614	+22 %
+casa_simon	410	479	+17 %
+casa_ines	435	506	+16 %
+cabana	604	688	+14 %
+
+En la misma corrida, la calidad baja (sin luz 2D, con el fondo sin luces) da: casa 517, tienda 722, herreria 601,
+posada 245, casa_elias 426, carpinteria 675, casa_simon 530, casa_ines 584, cabana 685. La luz 2D cuesta entre 0 y
+13 % sobre eso, pero queda por encima de lo que había.
