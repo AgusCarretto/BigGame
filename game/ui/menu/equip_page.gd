@@ -153,7 +153,9 @@ func _fill_gear() -> void:
 		b.name = "Tool_" + str(t["id"])
 		b.position = Vector2(i * 56, 202)
 		var text: String = t["texto"]
-		b.pressed.connect(func() -> void: _caption.text = text)
+		b.pressed.connect(func() -> void:
+			_caption.text = text
+			_caption.add_theme_color_override("font_color", UiKit.TEXT))
 		_right.add_child(b)
 	_caption = UiText.label(tr("TOOLS_HINT"), UiText.SIZE, UiKit.MUTED)
 	_caption.position = Vector2(2, 256)
@@ -251,7 +253,7 @@ func _slot_button(tex: Texture2D, have: bool, count: String) -> Button:
 	var ic := UiKit.icon(tex, 2)
 	ic.position = (b.size - ic.custom_minimum_size) / 2.0
 	ic.size = ic.custom_minimum_size
-	ic.modulate = Color.WHITE if have else Color(0, 0, 0, 0.55)
+	ic.modulate = Color.WHITE if have else MenuArt.MISSING
 	b.add_child(ic)
 	if count != "":
 		var l := UiText.label(count, UiText.SIZE, Color.WHITE)

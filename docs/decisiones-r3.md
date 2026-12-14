@@ -131,3 +131,25 @@ La regla y los nombres están en `docs/diseno/progresion.md` (escrito en este su
 - los días 1 y 2 de la partida, sin lluvia (`clima.json` → `dias_despejados`).
 
 Las grandes quedan para el usuario (lista en el mismo archivo); las del menú van en R3.6b. Test: `tests/eyes_r3_test.gd`.
+
+## R3.6b, menú nuevo (v0.18.3)
+
+**Un solo menú** (`InventoryPanel`, `main.inventory`; mantiene el nombre para no romper lo que ya lo usaba): la pausa vieja y la pantalla de personaje se juntaron. Lo abre el botón "Menú" (con "+N" en dorado si hay puntos), Esc o Start; en la mazmorra, "Mapa" lo abre en su pestaña. El botón "Bolsa" se fue. `GameMenu` quedó con el botón y los FPS; `MapPanel`, con el botón del mapa. Los dos delegan en el menú (`hub`).
+
+**Forma, para el celular en horizontal:** riel de seis pestañas grandes a la izquierda (46 px de alto, ícono al doble y nombre; el ancho sobra y el alto falta) y la página a la derecha con su encabezado y la ✗ adentro del marco. El orden y la sensación van en `data/menu.json`.
+- **Equipo** (`EquipPage`): el personaje en un pedestal de piedra con lo puesto, nombre, nivel, experiencia y atributos; arma, armadura y accesorio con nombre, mejora, tier ("Tier N", N = tier + 1) y lo que dan (tocar una lleva a la Bolsa con ella elegida); herramientas (la mejor caña, la bolsa de bombas, la brújula y los corazones; lo que falta, en silueta); "Repartir N" lleva a los + de los puntos ("puntos" como pestaña vieja también).
+- **Bolsa** (`BagPage`): 5 columnas, dos filas como mínimo, y el detalle siempre al costado con su acción (Equipar, Usar el pergamino).
+- **Diario** (`JournalPage`): el "Ahora:" a lo ancho, las misiones y el plano de la región con "estás acá" (`RegionMap`, `Village.cell_of`).
+- **Mapa** (`MapPage`, el dibujo que era de MapPanel): en la mazmorra, el piso con la leyenda de las puertas (cerrojo, reja de puzzle, puerta grande) y el cofre dibujado como cofre; en la superficie, la región con estás acá y las misiones numeradas.
+- **Colección** (`CollectionPage`): Peces (el registro y el más grande) y Trofeos (la Corona del Rey en su pedestal y los seis jefes de la zona, de `menu.json` → `jefes`, con su piso; cuenta como vencido si su sala quedó limpia).
+- **Opciones:** las de siempre adentro (`OptionsPanel.embedded`), Volver al título y la versión (los 5 toques del menú de desarrollo siguen ahí).
+
+**Sensación:** abre con un desliz de 8 px y un rebote chico, sin escalar (el pixel art temblaría), el fondo se oscurece y las pestañas entran de a una; cierra en 0,1 s. Cambiar de pestaña desliza la página desde el lado de la pestaña y hace saltar su ícono. El estado cambia enseguida (pausa, botones de arriba); la animación es solo de lo que se ve. Sonidos propios: `menu_open`, `menu_close`, `menu_tab`.
+
+**Mando y teclado:** LB/RB y Q/E (o RePág/AvPág) cambian de pestaña; la cruz y las flechas mueven el foco (contorno dorado); A o Enter eligen; B cierra; Start abre y cierra. Con el dedo no queda el contorno del foco.
+
+**Arte:** todo propio (`tools/arte/menu.js` → `assets/propio/menu.png`, `MenuArt`): marco de cuero ciruela con ribete dorado, costura y remaches; huecos, tarjetas, pestañas y botones de 9 cortes que se estiran por mosaico; pedestal; 14 íconos. Los botones Menú y Mapa del juego y las Opciones del título usan las mismas piezas.
+
+**Pulido:** dos rondas en `docs/capturas-pulido/menu/` (`tools/capturas_menu.gd`). Tests: `player_menu_test` (nuevo) y los que usaban la pantalla vieja.
+
+**Para que decidas:** si el menú debería recordar la última pestaña (hoy abre siempre en Equipo, donde están los puntos) y si la fila de herramientas suma el pergamino y las pociones (hoy viven en la Bolsa).

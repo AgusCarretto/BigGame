@@ -28,6 +28,7 @@ var _legend: HFlowContainer
 var _compass_legend: Array[Control] = []
 var _region: RegionMap
 var _region_legend: VBoxContainer
+var _region_quests: VBoxContainer
 
 
 func _init(page_size: Vector2) -> void:
@@ -81,6 +82,9 @@ func _init(page_size: Vector2) -> void:
 		row.add_child(icon)
 		row.add_child(UiText.label(tr(item[1]), UiText.SIZE, UiKit.TEXT))
 		_region_legend.add_child(row)
+	_region_quests = VBoxContainer.new()
+	_region_quests.add_theme_constant_override("separation", 2)
+	_region_legend.add_child(_region_quests)
 
 
 func _legend_item(kind: String, key: String, compass: bool) -> void:
@@ -124,6 +128,14 @@ func refresh(marks: Array) -> void:
 		_region.marks = marks
 		_region.you = region_you
 		_region.queue_redraw()
+		UiKit.clear(_region_quests)
+		var act: Array = Quests.active()
+		var w: float = size.x - _region_legend.position.x
+		for i: int in act.size():
+			var l := UiText.label("%d. %s" % [i + 1, tr(Quests.def(act[i])["titulo"])], UiText.SIZE, UiKit.MUTED)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size = Vector2(w, 0)
+			_region_quests.add_child(l)
 
 
 func _process(delta: float) -> void:

@@ -86,7 +86,8 @@ func _refresh_fish() -> void:
 		var cell := Panel.new()
 		cell.name = "Fish_" + id
 		cell.custom_minimum_size = Vector2(cw, 40)
-		cell.add_theme_stylebox_override("panel", MenuArt.style("hueco" if not known else "tarjeta", 3))
+		cell.add_theme_stylebox_override("panel", MenuArt.style("tarjeta", 3))
+		cell.self_modulate = Color.WHITE if known else Color(0.8, 0.76, 0.8)
 		var icon := TextureRect.new()
 		var at := AtlasTexture.new()
 		at.atlas = FISH_SHEET
@@ -177,7 +178,7 @@ func _refresh_trophies() -> void:
 		var ic := UiKit.icon(load(j["icono"]), 1)
 		ic.position = Vector2(7, 7)
 		ic.size = Vector2(16, 16)
-		ic.modulate = Color.WHITE if done else Color(0, 0, 0, 0.7)
+		ic.modulate = Color.WHITE if done else MenuArt.MISSING
 		row.add_child(ic)
 		var nm := UiText.label(tr(j["nombre"]) if done else tr("BOSS_UNKNOWN"), UiText.SIZE, UiKit.TEXT if done else UiKit.MUTED)
 		nm.position = Vector2(38, 6)

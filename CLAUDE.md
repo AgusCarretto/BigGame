@@ -64,7 +64,7 @@ game/
   room/          Room: plano (data/rooms/*.txt) + receta (data/rooms/recetas/*.json); WallTops, WallShadows
   fx/            HitFx (pausa, chispas, números), SwordTrail (estela), TargetMarker (marca del blanco)
   view/          GameCamera (suavizado, adelanto, sacudida y empujón), Vignette
-  ui/            UiText (letra), Hud, TouchControls, EndPanel, CreationPanel, MapPanel y los carteles de la aldea
+  ui/            UiText (letra), Hud, TouchControls, EndPanel, CreationPanel, el menú del jugador (InventoryPanel y menu/) y los carteles de la aldea
   dungeon/       mazmorra por salas: FloorPlan, DungeonFloor, Door, DungeonState, DungeonBits (llaves, palanca), RoomPuzzle y las piezas de los puzzles
   main.gd        arma la sala y reinicia
 data/        combat.json, enemies.json, sounds.json, rooms/, art/ (seleccion.json, parts.json, tiles.json), credits.json
@@ -297,6 +297,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Interiores con luz 2D (`luz.json` → `interiores`; `Lighting.show_lights_near` prende solo lo que toca la vista; el fondo va con `light_mask` 0).
   - Plaza despejada y plazoleta del tablero al sur del puente (`recipe.tablero`); casas mudadas al sur colocadas después de la flora para no correr el sorteo (`LATE_BUILDINGS` y vecinos `late` en `region.js`); piezas sueltas fuera de la grilla (`recipe.sueltos`, `Village._build_loose`).
   - Capturas y FPS: `tools/capturas_r3_5.gd` (modos `luz`, `interiores`, `fps_interiores`, `plaza`); pulido en `docs/capturas-pulido/plaza/`.
+- **R3.6a, ojos nuevos (v0.18.2):** `tools/recorrido.gd` llega hasta el Rey y la fiesta (pisos por atajo); opinión en `docs/revision/ojos-nuevos-r3.md`; los avisos esperan el remate de un jefe (`Main._hold_messages`, `feel.remate.mensajes`). `tests/eyes_r3_test.gd`.
+- **R3.6b, menú del jugador (v0.18.3):** decisiones en `docs/decisiones-r3.md`.
+  - Un solo menú: `InventoryPanel` (`main.inventory`) con seis pestañas (`data/menu.json`): `EquipPage`, `BagPage`, `JournalPage`, `MapPage`, `CollectionPage` y Opciones (`OptionsPanel.embedded`), en `game/ui/menu/`. `GameMenu` (botón Menú con "+N", Esc, Start) y `MapPanel` (botón Mapa) lo abren (`hub`); "personaje" y "puntos" van a Equipo y "pesca" a Colección.
+  - Piezas y estilos: `MenuArt` (`assets/propio/menu.png` de `tools/arte/menu.js`; 9 cortes por mosaico, íconos, `MISSING` para lo que falta). Sonidos `menu_open`, `menu_close`, `menu_tab`.
+  - Mando y teclado: LB/RB o Q/E cambian de pestaña, la cruz mueve el foco, B cierra, Start abre.
+  - `tests/player_menu_test.gd`; capturas con `tools/capturas_menu.gd`; pulido en `docs/capturas-pulido/menu/`.
 
 ## Pendiente de decidir
 

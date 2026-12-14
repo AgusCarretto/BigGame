@@ -22,6 +22,7 @@ func _init(page_size: Vector2) -> void:
 	scroll.position = Vector2(0, top)
 	scroll.size = Vector2(page_size.x - 268, page_size.y - top)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	MenuArt.style_scroll(scroll)
 	add_child(scroll)
 	_list = VBoxContainer.new()
 	_list.custom_minimum_size = Vector2(scroll.size.x - 8, 0)

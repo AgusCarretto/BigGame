@@ -33,6 +33,7 @@ func _init(page_size: Vector2) -> void:
 	scroll.position = Vector2(0, 24)
 	scroll.size = Vector2(COLUMNS * (SLOT.x + GAP) + 8, page_size.y - 24)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	MenuArt.style_scroll(scroll)
 	add_child(scroll)
 	_grid = GridContainer.new()
 	_grid.name = "BagGrid"

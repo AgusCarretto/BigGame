@@ -23,6 +23,8 @@ const ICONS: Array[String] = ["equipo", "bolsa", "diario", "mapa", "coleccion", 
 ## Contorno dorado de lo que tiene el foco (mando o teclado).
 const FOCUS: Color = Color(1.0, 0.9, 0.5)
 const INK: Color = Color(0.08, 0.04, 0.07)
+## Lo que todavía no tenés: silueta en ciruela apagado (se lee sobre el hueco oscuro, sin ser un agujero negro).
+const MISSING: Color = Color(0.3, 0.22, 0.32, 0.95)
 
 static var _data: Dictionary = {}
 static var _icons: Dictionary = {}
@@ -76,6 +78,39 @@ static func pedestal_texture() -> AtlasTexture:
 	at.atlas = SHEET
 	at.region = PEDESTAL
 	return at
+
+
+## Barra de desplazamiento angosta, del color del cuero, con la manija dorada.
+static func style_scroll(sc: ScrollContainer) -> void:
+	var bar: VScrollBar = sc.get_v_scroll_bar()
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.08, 0.05, 0.09)
+	track.content_margin_left = 3
+	track.content_margin_right = 3
+	var grab := StyleBoxFlat.new()
+	grab.bg_color = Color(0.77, 0.61, 0.33)
+	grab.border_color = Color(0.31, 0.21, 0.09)
+	grab.set_border_width_all(1)
+	var grab_hi: StyleBoxFlat = grab.duplicate()
+	grab_hi.bg_color = Color(0.93, 0.82, 0.53)
+	bar.add_theme_stylebox_override("scroll", track)
+	bar.add_theme_stylebox_override("scroll_focus", track)
+	bar.add_theme_stylebox_override("grabber", grab)
+	bar.add_theme_stylebox_override("grabber_highlight", grab_hi)
+	bar.add_theme_stylebox_override("grabber_pressed", grab_hi)
+	bar.custom_minimum_size.x = 6
+
+
+## Estilo de los botones de arriba del juego (Menú, Mapa): la pieza del menú, un poco transparente.
+static func style_top_button(b: Button) -> void:
+	var up: StyleBoxTexture = style("boton", 4)
+	up.modulate_color = Color(1, 1, 1, 0.88)
+	var down: StyleBoxTexture = style("boton_abajo", 4)
+	for st: String in ["normal", "hover", "focus"]:
+		b.add_theme_stylebox_override(st, up)
+	b.add_theme_stylebox_override("pressed", down)
+	b.add_theme_stylebox_override("hover_pressed", down)
+	UiText.style(b, UiText.SIZE, Color.WHITE, 4)
 
 
 ## Panel con una pieza de fondo.

@@ -60,7 +60,7 @@ func _initialize() -> void:
 	var acc: Button = inv.find_child("Slot_accesorio", true, false)
 	_check(acc.disabled and _has_text(acc, tr("EQUIP_EMPTY")), "la ranura de accesorio vacía")
 	var rod: Button = inv.find_child("Tool_cana", true, false)
-	_check(rod != null and (rod.get_child(0) as Control).modulate.r < 0.1, "sin caña, la caña en silueta")
+	_check(rod != null and (rod.get_child(0) as Control).modulate.is_equal_approx(MenuArt.MISSING), "sin caña, la caña en silueta")
 	Progress.rods = ["bambu"]
 	Progress.unlock_bombs()
 	inv.refresh()

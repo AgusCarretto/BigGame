@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-14, al cerrar R3.6a (ojos nuevos). Versión **0.18.2** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-14, al cerrar R3.6b (menú nuevo). Versión **0.18.3** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -51,6 +51,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.4b, muestra del camino B (sin cambios en el juego):** la casa H y un tramo de pared con columna modelados en Blender por script, pasados a la paleta del juego con contorno y comparados con el juego y con A de día, al atardecer, de noche y en la mazmorra; veredicto y costo de las 22 casas. → `docs/capturas-muestra-grafica/README.md`.
 - **R3.5, cierre de la luz, interiores y plaza separada (v0.18.1):** la luz de la mazmorra sin sus tres pendientes (centro que se lee, columnas sin verde, puertas sin quemar), luz 2D en los nueve interiores (más rápidos que antes), la plaza despejada con una plazoleta del tablero cruzando el puente y seis casas al sur del arroyo; una ronda de pulido y el primer día igual o más corto. → `docs/decisiones-r3.md`, `docs/capturas-pulido/plaza/`, `docs/capturas-r3/r3-5/`.
 - **R3.6a, ojos nuevos (v0.18.2):** el recorrido automático llega hasta el Rey y la fiesta sin trabarse, el cofre de la plaza se ve de noche y un subagente opinó viendo solo las 80 capturas; se arreglaron las cosas chicas (avisos encimados, HUD que no se leía, carteles de victoria, objetivos, lluvia del primer día). → `docs/revision/ojos-nuevos-r3.md`, `docs/decisiones-r3.md`.
+- **R3.6b, menú nuevo (v0.18.3):** un solo menú del jugador con seis pestañas grandes (Equipo con lo puesto, su tier y las herramientas; Bolsa; Diario con "estás acá"; Mapa de la mazmorra o de la región; Colección con peces y trofeos; Opciones), marco de cuero y oro dibujado por código, abre y cierra con desliz y sonido, y se maneja con el dedo, el mando y el teclado. Dos rondas de pulido. → `docs/decisiones-r3.md`, `docs/capturas-pulido/menu/`.
 
 ## Decisiones vigentes más importantes
 
@@ -84,12 +85,11 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza) y R3.6a (ojos nuevos).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza), R3.6a (ojos nuevos) y R3.6b (menú nuevo).
 
-**R3.6 en curso** (pedido del 2026-12-14: R3.6a ojos nuevos, R3.6b menú nuevo; cada uno con decisiones, estado, suite, commit, push e itch). No tocar `.claude/settings.json` ni la regla del oro.
-- Hecho: R3.6a (v0.18.2).
-- **Retomar en R3.6b (v0.18.3), menú nuevo:** menú del jugador para celular en horizontal, con pestañas grandes, táctil y mando: Equipo (espada y coraza con nombre, tier y aspecto; ranura de accesorio; herramientas), Bolsa, Diario (misiones y "Ahora:"), Mapa, Colección (peces y récords; trofeos con la Corona del Rey) y Opciones. Que se lea lindo (biblia de arte) y abra y cierre rápido y con sensación; tests y una ronda de `/pulido-visual`. De los ojos nuevos van ahí: "Bolsa +N" encima de "Menú", el fondo del menú de pausa, el "estás acá" del mapa y la leyenda del mapa. Hoy están `GameMenu`, `InventoryPanel` (personaje, puntos, diario, pesca) y `MapPanel` por separado.
-- **Para que decida el usuario:** las grandes de `docs/revision/ojos-nuevos-r3.md` ("Para que decidas") y, de antes, la luz 2D en la aldea y el camino B (`docs/capturas-muestra-grafica/`).
+**R3.6 cerrado** (pedido del 2026-12-14). No tocar `.claude/settings.json` ni la regla del oro.
+- **Para que decida el usuario:** las grandes de `docs/revision/ojos-nuevos-r3.md` ("Para que decidas"); del menú, si recuerda la última pestaña y si el pergamino y las pociones van también en Herramientas (`docs/decisiones-r3.md`, R3.6b); y, de antes, la luz 2D en la aldea y el camino B (`docs/capturas-muestra-grafica/`).
+- Sin pedido nuevo, lo que sigue es lo de "Antes de R3" (abajo): una prueba de un tester de punta a punta o la zona 2.
 
 Antes de R3:
 
