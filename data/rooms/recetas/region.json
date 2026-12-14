@@ -829,7 +829,32 @@
 				"nombre": "OWNER_J",
 				"frase": "KNOCK_J"
 			},
-			"decor": []
+			"decor": [
+				{
+					"recorte": "macetas",
+					"pieza": "flores",
+					"en": [
+						-26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				},
+				{
+					"recorte": "macetas",
+					"pieza": "helecho",
+					"en": [
+						26,
+						-2
+					],
+					"choca": [
+						18,
+						8
+					]
+				}
+			]
 		},
 		"P": {
 			"_comentario": "Posada El Farol: casa grande con un farol enorme sobre la puerta, faroles a los lados, mesas afuera y barriles.",
@@ -1646,6 +1671,92 @@
 	"tablero": [
 		67,
 		60
+	],
+	"sueltos": [
+		{
+			"recorte": "macetas_int",
+			"pieza": "arbolito",
+			"en": [
+				67.15,
+				52
+			],
+			"choca": [
+				16,
+				8
+			]
+		},
+		{
+			"recorte": "macetas_int",
+			"pieza": "arbolito",
+			"en": [
+				70,
+				52
+			],
+			"choca": [
+				16,
+				8
+			]
+		},
+		{
+			"recorte": "macetas",
+			"pieza": "flores",
+			"en": [
+				70.6,
+				47.4
+			],
+			"choca": [
+				18,
+				8
+			]
+		},
+		{
+			"recorte": "macetas",
+			"pieza": "flores",
+			"en": [
+				66.1,
+				60.9
+			],
+			"choca": [
+				18,
+				8
+			]
+		},
+		{
+			"recorte": "macetas",
+			"pieza": "helecho",
+			"en": [
+				64.9,
+				63.95
+			],
+			"choca": [
+				18,
+				8
+			]
+		},
+		{
+			"recorte": "canastas",
+			"pieza": "canasta",
+			"en": [
+				68.55,
+				62
+			],
+			"choca": [
+				20,
+				10
+			]
+		},
+		{
+			"recorte": "baldes",
+			"pieza": "balde",
+			"en": [
+				79.95,
+				63.95
+			],
+			"choca": [
+				14,
+				8
+			]
+		}
 	],
 	"flora": {
 		"silvestres": [

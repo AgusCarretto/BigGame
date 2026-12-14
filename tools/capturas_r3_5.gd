@@ -11,13 +11,17 @@ extends SceneTree
 
 const ROOMS: Array = [[1, "encrucijada"], [2, "murcielagos"], [3, "emboscada"], [4, "arqueros"], [4, "nave"], [1, "elite"], [5, "palancas"]]
 const INTERIORS: Array = ["casa", "tienda", "posada"]
-## Capturas de la plaza: nombre, hora, centro (celdas de la región) y zoom.
+## Capturas de la plaza (ronda de pulido de R3.5): nombre, hora, centro (celdas de la región), zoom y si el jugador
+## queda en escena (junto al centro). Con tiempo despejado.
 const PLAZA_SHOTS: Array = [
-	["plaza_manana", 9.0, [63.5, 49.5], 1.0],
-	["plaza_tarde", 17.5, [63.5, 49.5], 1.0],
-	["calle", 12.0, [62.0, 44.0], 0.75],
-	["sur", 12.0, [63.0, 63.0], 0.75],
-	["aldea", 12.0, [64.0, 52.0], 0.36],
+	["01_plaza_dia", 12.0, [63.5, 49.5], 1.0, true],
+	["02_plaza_tarde", 18.6, [63.5, 49.5], 1.0, false],
+	["03_plaza_noche", 22.0, [63.5, 49.5], 1.0, true],
+	["04_entrada_norte", 10.0, [63.0, 45.0], 1.0, false],
+	["05_plazoleta_dia", 9.0, [66.5, 61.0], 1.0, true],
+	["06_plazoleta_noche", 22.0, [66.5, 61.0], 1.0, false],
+	["07_casas_sur", 12.0, [70.0, 65.0], 0.75, false],
+	["08_aldea", 12.0, [64.0, 52.0], 0.36, false],
 ]
 const ALL_INTERIORS: Array = ["casa", "tienda", "herreria", "posada", "casa_elias", "carpinteria", "casa_simon", "casa_ines", "cabana"]
 
@@ -70,12 +74,16 @@ func _initialize() -> void:
 				_save("%s/%s_%s_%s.png" % [out, tag, id, "noche" if hour > 20.0 else "dia"])
 				_ui(main, true)
 	elif mode == "plaza":
+		Weather.forced = "despejado"
 		for shot: Array in PLAZA_SHOTS:
 			Clock.set_hour(float(shot[1]))
 			main.go_to("aldea")
 			await _wait(1.2)
 			_frame(main, Vector2(shot[2][0], shot[2][1]) * 32.0, float(shot[3]))
-			await _wait(0.5)
+			if bool(shot[4]):
+				main.player.global_position = Vector2(shot[2][0], shot[2][1]) * 32.0 + Vector2(40, 60)
+				main.player.reset_physics_interpolation()
+			await _wait(0.6)
 			_save("%s/%s_%s.png" % [out, tag, shot[0]])
 	elif mode == "fps_interiores":
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)

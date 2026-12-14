@@ -150,6 +150,7 @@ func _ready() -> void:
 				"V": _npc(base, "anciano", "SIGN_ELDER", func() -> void: elder_requested.emit())
 				"D": _entrance(base + Vector2(_tile / 2.0, 0))
 				"H", "T", "R", "C", "E", "G", "P", "U", "Z", "O", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "I", "J": _house(c, _char(c))
+	_build_loose()
 	_build_bridge()
 	_build_log_bridge()
 	_build_dock()
@@ -1448,6 +1449,15 @@ func _solid(recorte: String, pieza: String, base: Vector2, hit: Vector2, shadow_
 	_shadow(body, Vector2(shadow_w, maxf(6.0, shadow_w / 3.5)), Vector2(3, -1))
 	add_child(body)
 	return body
+
+
+## R3.5: piezas sueltas de la receta ("sueltos": recorte, pieza, "en" con la base en celdas y "choca"): macetas,
+## canastas y baldes que dan la capa chica a la plaza y la plazoleta, sin una letra propia en el plano.
+func _build_loose() -> void:
+	for d: Dictionary in recipe.get("sueltos", []):
+		var hit := Vector2(float(d["choca"][0]), float(d["choca"][1]))
+		var body := _solid(str(d["recorte"]), str(d["pieza"]), Vector2(float(d["en"][0]), float(d["en"][1])) * _tile, hit, hit.x + 4.0)
+		body.name = "Loose_" + str(d["pieza"])
 
 
 func _shadow(parent: Node2D, size: Vector2, offset: Vector2) -> void:

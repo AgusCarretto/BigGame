@@ -214,7 +214,7 @@ const NEIGHBORS = [
   { ch: '0', door: [57, 64], gen: { ancho: 5, pisos: 1, puerta: 2, pared: ['madera', 'terracota'], techo: 'gris', color_puerta: 0, ventanas: 'postigos', postigos: '#4f6e8a', chimenea: -1 }, alley: [[57, 65], [60, 65.5], [63.5, 65.5]], garden: [60, 61, 62, 64, ','] },
   // R3.5: dos columnas al este (con su huerta), para dejar lugar a la plazoleta del sur.
   { ch: 'I', door: [73, 65], gen: { ancho: 4, pisos: 2, puerta: 1, pared: ['ladrillo', 'claro'], techo: 'naranja', color_puerta: 2, ventanas: 'maceteros', chimenea: 2 }, alley: [[73, 66], [69, 66.5], [65.5, 66]], garden: [76, 60, 79, 64, 'g'] },
-  { ch: 'J', door: [78, 69], gen: { ancho: 6, pisos: 1, puerta: 3, pared: ['madera', 'durazno'], techo: 'violeta', color_puerta: 6, ventanas: 'postigos', postigos: '#5a7a5a', chimenea: 5, toldo: '#b0503a' }, alley: [[78, 70], [72, 70.5], [66, 70]], garden: [72, 66, 74, 69, ','] },
+  { ch: 'J', deco: 'macetas', door: [78, 69], gen: { ancho: 6, pisos: 1, puerta: 3, pared: ['madera', 'durazno'], techo: 'violeta', color_puerta: 6, ventanas: 'postigos', postigos: '#5a7a5a', chimenea: 5, toldo: '#b0503a' }, alley: [[78, 70], [72, 70.5], [66, 70]], garden: [72, 66, 74, 69, ','] },
 ];
 const placeNeighbor = (h) => {
   const g = h.gen, rows = 2 + 2 * g.pisos;
@@ -365,6 +365,16 @@ place('l', 3, 2, 6, 125, FOREST_END);
 for (const [ch, b] of Object.entries(LATE_BUILDINGS)) placeBuilding(ch, b);
 for (const h of NEIGHBORS) if (h.late) placeNeighbor(h);
 along([[85, 67], [84, 69], [81.5, 70.2], [78.5, 70.3]], 1.6, path_, { wobble: 0.2, phase: 31 });
+// Pulido R3.5: de la calle al camino del norte (entre la herrería y la tienda) había pasto y un árbol: la ruta del
+// primer día (plaza → boca) no se leía desde la plaza. Ahora un camino de tierra sube y dobla hasta el empedrado.
+along([[66.5, 44.5], [67, 41.5], [66, 38.6], [63.5, 36.3]], 2.0, path_, { wobble: 0.15, phase: 32 });
+// La huerta cercada de J quedaba delante de la puerta de I (que se corrió al este): se saca (J lleva macetas). Se
+// sigue sorteando en su lugar de siempre (arriba), así la flora no cambia; acá se borra.
+{ const [gx0, gy0, gx1, gy1] = NEIGHBORS.find(h => h.ch === 'J').garden;
+  for (let y = gy0; y <= gy1; y++) for (let x = gx0; x <= gx1; x++) if ([',', 'f', 'g', '_'].includes(get(x, y))) set(x, y, '_'); }
+// El pasto vacío entre el camino del sur, la casa J y el maizal: un árbol y un arbusto.
+if (get(70, 68) === '.') set(70, 68, 'A');
+if (get(67, 67) === '.') set(67, 67, 'a');
 
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (get(x, y) === '_') set(x, y, '.');
 const txt = g.map(r => r.join('')).join('\n') + '\n';
@@ -408,6 +418,17 @@ recipe.flora_manchones = MANCHONES;
 recipe.secretos = SECRETS;
 // R3.5: el tablero de pedidos va en la plazoleta del sur (QuestWorld), cruzando el puente desde la fuente.
 recipe.tablero = [67, 60];
+// Pulido R3.5: piezas sueltas (Village._build_loose; base en celdas): arbolitos en maceta junto al banco del este de la
+// plaza (la mitad este quedaba vacía), macetas junto al tablero, una canasta en el puesto y el balde del bebedero.
+recipe.sueltos = [
+  { recorte: 'macetas_int', pieza: 'arbolito', en: [67.15, 52.0], choca: [16, 8] },
+  { recorte: 'macetas_int', pieza: 'arbolito', en: [70.0, 52.0], choca: [16, 8] },
+  { recorte: 'macetas', pieza: 'flores', en: [70.6, 47.4], choca: [18, 8] },
+  { recorte: 'macetas', pieza: 'flores', en: [66.1, 60.9], choca: [18, 8] },
+  { recorte: 'macetas', pieza: 'helecho', en: [64.9, 63.95], choca: [18, 8] },
+  { recorte: 'canastas', pieza: 'canasta', en: [68.55, 62.0], choca: [20, 10] },
+  { recorte: 'baldes', pieza: 'balde', en: [79.95, 63.95], choca: [14, 8] },
+];
 recipe.flora = {
   silvestres,
   pasto_alto: ['mata_a', 'mata_b', 'mata_c', 'alto_a', 'alto_b', 'alto_c', 'medio_a', 'medio_b', 'medio_c'],

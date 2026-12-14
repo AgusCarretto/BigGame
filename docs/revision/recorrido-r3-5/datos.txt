@@ -1,14 +1,14 @@
-Recorrido v0.18.0, 2026-12-14T10:22:42
+Recorrido v0.18.0, 2026-12-14T10:42:36
 Control del personaje desde Nueva partida: se mide al cerrar el despertar.
 Despertar terminado a los 105 s de Nueva partida (reloj real, con esperas de captura).
 Ahora: Andá con Simón a la plaza: Don Elías te espera frente a la estatua.
 Caminata → Andá con Simón a la plaza: Don Elías te espera frente a la estatua.: 3.3 s (315 px)
 Ahora: ¡Un murciélago! Pegale con la espada y esquivá cuando se tire.
-Caminata → ¡Un murciélago! Pegale con la espada y esquivá cuando se tire.: 0.0 s (0 px)
+Caminata → ¡Un murciélago! Pegale con la espada y esquivá cuando se tire.: 1.4 s (81 px)
 Ahora: Hablá con Don Elías, frente a la estatua de los Diez.
-Caminata → Hablá con Don Elías, frente a la estatua de los Diez.: 3.2 s (165 px) — se trabó 1 veces
+Caminata → Hablá con Don Elías, frente a la estatua de los Diez.: 3.0 s (112 px) — se trabó 1 veces
 Ahora: Hablá con Don Elías, frente a la estatua de los Diez.
-Caminata → Hablá con Don Elías, frente a la estatua de los Diez.: 7.2 s (207 px) — se trabó 4 veces
+Caminata → Hablá con Don Elías, frente a la estatua de los Diez.: 6.4 s (143 px) — se trabó 4 veces
   Don Elías: Vení, sentate en el borde de la fuente. No, ahí no, que está mojado. Ahí.
   Don Elías: Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste sola.
   Don Elías: ¿Ves la estatua? Son los Diez. Este libro lo escribieron ellos. Lo cuido yo, como lo cuidó mi abuelo. Le falta una página. Siempre le faltó.
@@ -27,7 +27,7 @@ Caminata → Seguí a Simón hasta la boca de la mazmorra, por el camino del nor
   Simón: Y volvé, eh. Que me debés una pesca.
 Ahora: Bajá a la mazmorra.
 Caminata → Bajá a la mazmorra.: 0.0 s (0 px)
-Primera sala de la mazmorra a los 162 s de Nueva partida.
+Primera sala de la mazmorra a los 160 s de Nueva partida.
   Simón: ¡Volviste! Traje dos manzanas por si volvías. Si no volvías me las iba a comer las dos, igual.
   Simón: Contame todo. ¿Las babas hacen ruido cuando las pisás? Siempre quise saber.
   Simón: Los esqueletos se cubren cuando les pegás de frente. Probá esquivar y pegarles de costado. Eso me lo enseñó Ramiro, que se lo enseñó un aventurero que pasó hace años.
