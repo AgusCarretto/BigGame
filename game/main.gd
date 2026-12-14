@@ -640,6 +640,7 @@ func _build() -> void:
 		df.altar_touched.connect(func(a: Altar) -> void:
 			_sfx("portal", 0.75)
 			_altar = a
+			toast.clear()
 			blessing.open(Blessings.offer(df.floor_id)))
 		df.fountain_used.connect(func() -> void:
 			player.get_health().set_hp(player.get_health().max_hp)
@@ -2103,6 +2104,7 @@ func _village_things(v: Village) -> void:
 	var chest := StorageChest.new()
 	chest.position = v.plaza_spawn() + PLAZA_CHEST
 	v.add_child(chest)
+	v.add_night_light(chest, "cofre")
 	chest.used.connect(open_storage)
 	if not Progress.portal.is_empty():
 		var p := ReturnPortal.new()

@@ -1,6 +1,6 @@
 extends SceneTree
-## Recorrido de jugador nuevo, para las revisiones (R1, R2…): partida nueva desde la carga hasta vencer al Capitán
-## Esqueleto y volver a la aldea, con una captura numerada por momento y un `datos.txt` con lo medido.
+## Recorrido de jugador nuevo, para las revisiones (R1, R2…): partida nueva desde la carga hasta vencer al Rey
+## Esqueleto y la fiesta, con una captura numerada por momento y un `datos.txt` con lo medido.
 ##
 ## Uso (abre una ventana; no toca la partida guardada, ver core/save.gd):
 ##   godot --path . --windowed --script res://tools/recorrido.gd -- [carpeta]
@@ -17,6 +17,8 @@ extends SceneTree
 ##  5. Piso 1: salta de sala en sala sin resolver los puzzles (el orden del camino principal), pelea con el
 ##     Capitán hasta vencerlo, el descanso, el altar y el mapa.
 ##  6. Vuelta a pie a la boca, la plaza y el Menú.
+##  7. Pisos 2 a 5 por atajo de herramienta (`Main._new_incursion`, como el menú de desarrollo): unas salas de cada
+##     piso, el jefe de cada uno hasta su remate y el Rey; después, la fiesta en la aldea. El jugador no recibe daño.
 ## Los tiempos de caminata se miden con el reloj real y se anotan en datos.txt.
 
 const WALK_TIMEOUT: float = 40.0
@@ -33,6 +35,15 @@ const FLOOR1: Array = [
 	["eco", Vector2(0, 40), "piso1_12_eco_secreto"],
 	["llave_grande", Vector2(60, 0), "piso1_09_llave_grande"],
 ]
+## Pisos 2 a 5: [piso, salas que se ven (la del jefe al final)]. El jefe del piso 5 es el Caballero; el Rey va aparte.
+const LATER: Array = [
+	[2, ["entrada", "placa_baba", "bloques", "apagon", "elite"]],
+	[3, ["entrada", "vagonetas", "rocas", "elite"]],
+	[4, ["entrada", "nave", "luz1", "elite"]],
+	[5, ["entrada", "guardia", "rayo", "elite", "firma"]],
+]
+## Cuánto se acerca el robot: se frena cuando lo que busca muestra su globito (como un jugador), no al chocarlo.
+const ARRIVE: float = 30.0
 
 var out: String = ""
 var boot: Boot
@@ -40,6 +51,7 @@ var main: Main
 var notes: PackedStringArray = []
 var _n: int = 0
 var _start_ms: int = 0
+var _last_shot: Image
 
 
 func _initialize() -> void:
@@ -55,6 +67,9 @@ func _initialize() -> void:
 	await _village()
 	await _floor1()
 	await _back_home()
+	await _later_floors()
+	await _king()
+	await _party()
 	_write_notes()
 	quit()
 
@@ -256,10 +271,172 @@ func _back_home() -> void:
 	var v: Village = main.room as Village
 	await _walk(v.plaza_spawn(), "boca → plaza")
 	await _shot("vuelta_plaza")
+	# Lo que pide el "Ahora:" al volver (contarle a Don Elías), como un jugador.
+	for i: int in 4:
+		if main.dialog.is_open():
+			await _read_dialog("vuelta")
+		var target: Vector2 = main.story.target_position()
+		if target == Vector2.INF or not (main.room is Village):
+			break
+		_note("Ahora: %s" % Story.now_text())
+		await _walk(target, "→ %s" % Story.now_text())
+		await _use_focused()
+		await _wait(0.6)
+		if main.dialog.is_open():
+			await _read_dialog("vuelta")
+	_note("Después de volver, Ahora: %s" % Story.now_text())
 	main.game_menu.open()
 	await _wait(0.4)
 	await _shot("extra_menu_abierto")
 	main.game_menu.close()
+
+
+# --- 7: los pisos 2 a 5, el Rey y la fiesta ---
+
+## Cada piso por atajo (lo que haría el menú de desarrollo): la entrada, unas salas y su jefe hasta el remate.
+func _later_floors() -> void:
+	for f: Array in LATER:
+		var n: int = f[0]
+		main.call("_new_incursion", n)
+		await _until(func() -> bool: return main.room is DungeonFloor and (main.room as DungeonFloor).floor_id.ends_with(str(n)), 8.0)
+		await _wait(1.2)
+		_tough()
+		if n >= 3:
+			Progress.unlock_bombs()
+			main.call("_sync_bombs")
+		var df: DungeonFloor = main.room as DungeonFloor
+		_note("Piso %d (%s). Ahora: %s" % [n, df.floor_id, Story.now_text()])
+		for rid: String in f[1]:
+			if rid == "entrada":
+				await _shot("piso%d_entrada" % n)
+				continue
+			_place_in(df, rid)
+			await _wait(1.2)
+			await _skip_dialogs("piso%d_%s" % [n, rid])
+			if rid == "elite":
+				await _boss_fight(df, rid, "piso%d_jefe" % n)
+			else:
+				await _shot("piso%d_%s" % [n, rid])
+
+
+## La Sala del Rey: entrar por la puerta grande, la pelea entera (las tres fases) y el remate.
+func _king() -> void:
+	var df: DungeonFloor = main.room as DungeonFloor
+	if df == null or df.room_rect("jefe").size == Vector2.ZERO:
+		_note("Sin Sala del Rey.")
+		return
+	DungeonState.give_big_key(df.floor_id)
+	for d: Dictionary in df.plan.doors:
+		if d["tipo"] == "grande":
+			df.call("_on_door_use", df.doors[d["id"]])
+	var r: Rect2 = df.room_rect("jefe")
+	_place(df.free_point("jefe", Vector2(r.get_center().x, r.end.y - 70.0), 10.0))
+	await _wait(1.6)
+	await _skip_dialogs("rey_entrada")
+	await _shot("rey_sala")
+	await _boss_fight(df, "jefe", "rey")
+	# El remate del Rey es largo: el sello, el cartel de la zona y el portal.
+	for k: Array in [[2.4, "rey_sello"], [1.6, "rey_cartel"], [2.6, "rey_zona_completada"]]:
+		await _wait(k[0])
+		await _skip_dialogs("rey_remate")
+		await _shot(k[1])
+	await _wait(3.0)
+	await _skip_dialogs("rey_remate")
+
+
+## La fiesta: al volver a la aldea con el Rey vencido.
+func _party() -> void:
+	main.player.get_health().make_invulnerable(0.0)
+	main.go_to("aldea")
+	await _until(func() -> bool: return main.room is Village, 8.0)
+	await _until(func() -> bool: return main.dialog.is_open(), 6.0)
+	await _wait(0.6)
+	if main.dialog.is_open():
+		await _read_dialog("fiesta")
+	await _wait(1.0)
+	await _shot("fiesta_despues")
+	_note("Rey vencido y fiesta a los %.0f s (con los atajos entre pisos)." % _elapsed())
+
+
+## Pelea con el jefe de la sala hasta vencerlo, golpeando de atrás (el robot no esquiva: el jugador no recibe daño).
+## Los esbirros caen de un golpe. Capturas: la pelea, a media vida, el remate y después.
+func _boss_fight(df: DungeonFloor, rid: String, tag: String) -> void:
+	await _near_boss(df, rid)
+	await _wait(0.8)
+	await _shot(tag + "_pelea")
+	var t0: int = Time.get_ticks_msec()
+	var half_shot: bool = false
+	var guard: int = 0
+	while guard < 220:
+		guard += 1
+		if main.dialog.is_open():
+			await _skip_dialogs(tag)
+		var bosses: Array[Enemy] = []
+		for e: Variant in df.enemies_in(rid) + get_nodes_in_group(&"rey_esbirros"):
+			var en := e as Enemy
+			if en == null or not is_instance_valid(en) or en.is_dead():
+				continue
+			if _is_boss(en):
+				if not bosses.has(en):
+					bosses.append(en)
+			else:
+				en.apply_hit(99999, en.global_position + Vector2(0, -1), 0)
+		if bosses.is_empty():
+			break
+		for b: Enemy in bosses:
+			var hp: Health = b.get_health()
+			if not half_shot and hp.hp <= hp.max_hp / 2:
+				half_shot = true
+				await _near_boss(df, rid)
+				await _wait(0.5)
+				await _shot(tag + "_media_vida")
+			if b is BigWorm:
+				b.bombed(b.global_position)
+			if b is SkeletonKing and not (b as SkeletonKing).vulnerable():
+				continue
+			var aim: Variant = b.get("_aim")
+			var back: Vector2 = (aim as Vector2) if aim is Vector2 and (aim as Vector2) != Vector2.ZERO else Vector2.RIGHT
+			b.apply_hit(maxi(20, hp.max_hp / 10), b.global_position - back * 20.0, 0)
+		await _wait(0.35)
+	_note("Jefe de %s vencido en %.1f s (golpes del robot)." % [tag, (Time.get_ticks_msec() - t0) / 1000.0])
+	await _wait(0.3)
+	await _shot(tag + "_remate")
+	await _wait(1.6)
+	await _skip_dialogs(tag)
+	await _shot(tag + "_vencido")
+
+
+## El jugador cerca del jefe (abajo, en un lugar libre), como en una pelea de verdad.
+func _near_boss(df: DungeonFloor, rid: String) -> void:
+	for e: Variant in df.enemies_in(rid):
+		var en := e as Enemy
+		if en and is_instance_valid(en) and not en.is_dead() and _is_boss(en):
+			_place(df.free_point(rid, en.global_position + Vector2(0, 56), 10.0))
+			return
+
+
+func _is_boss(e: Enemy) -> bool:
+	return e is SkeletonBoss or e is QueenSlime or e is BigWorm
+
+
+## Cierra los diálogos que aparezcan (con una captura de la primera línea), sin esperar a que se abran.
+func _skip_dialogs(tag: String) -> void:
+	if main.dialog.is_open():
+		await _read_dialog(tag)
+	if main.choice.is_open():
+		main.choice.press(0)
+		await _wait(0.3)
+
+
+## El jugador en una sala del piso: abajo al centro (por donde se entra), en un lugar libre.
+func _place_in(df: DungeonFloor, rid: String) -> void:
+	var r: Rect2 = df.room_rect(rid)
+	_place(df.free_point(rid, Vector2(r.get_center().x, r.end.y - 90.0), 10.0))
+
+
+## Sin daño (la vida del HUD queda como la de un jugador: no se toca el máximo).
+func _tough() -> void:
+	main.player.get_health().make_invulnerable(600.0)
 
 
 # --- Ayudas ---
@@ -278,6 +455,8 @@ func _walk(to: Vector2, label: String) -> float:
 		var last: Vector2 = main.player.global_position
 		var tries: int = 0
 		while main.player.global_position.distance_to(p) > 6.0 and Time.get_ticks_msec() < end:
+			if _arrived(to):
+				break
 			if main.dialog.is_open():
 				main.player.move_input = Vector2.ZERO
 				await _read_dialog("en el camino")
@@ -297,6 +476,8 @@ func _walk(to: Vector2, label: String) -> float:
 					if tries >= 4:
 						_place(p)
 				last = main.player.global_position
+		if _arrived(to):
+			break
 	main.player.move_input = Vector2.ZERO
 	var secs: float = (Time.get_ticks_msec() - t0) / 1000.0
 	_note("Caminata %s: %.1f s (%d px)%s" % [label, secs, roundi(_length(pts)), (" — se trabó %d veces" % stuck) if stuck > 0 else ""])
@@ -307,12 +488,19 @@ func _walk(to: Vector2, label: String) -> float:
 func _walk_direct(to: Vector2) -> float:
 	var t0: int = Time.get_ticks_msec()
 	var end: int = t0 + 8000
-	while main.player.global_position.distance_to(to) > 6.0 and Time.get_ticks_msec() < end:
+	while main.player.global_position.distance_to(to) > 6.0 and Time.get_ticks_msec() < end and not _arrived(to):
 		main.player.move_input = (to - main.player.global_position).normalized()
 		await physics_frame
 	main.player.move_input = Vector2.ZERO
 	await _wait(0.3)
 	return (Time.get_ticks_msec() - t0) / 1000.0
+
+
+## Ya llegó: lo que está a tiro (el globito que ve el jugador) es lo que estaba buscando.
+func _arrived(to: Vector2) -> bool:
+	main.interaction.refresh()
+	var it: Node2D = main.interaction.focused
+	return is_instance_valid(it) and it.global_position.distance_to(to) < ARRIVE
 
 
 func _length(pts: PackedVector2Array) -> float:
@@ -434,10 +622,19 @@ func _write_notes() -> void:
 
 
 func _shot(name_: String) -> void:
+	# Minimizada, la ventana no dibuja y las capturas salen todas iguales: se devuelve a su lugar.
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MINIMIZED:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		_note("(la ventana estaba minimizada: se restauró antes de la captura %d)" % (_n + 1))
+		for i: int in 6:
+			await process_frame
 	await process_frame
 	await process_frame
 	_n += 1
 	var img: Image = root.get_texture().get_image()
+	if _last_shot and img.get_data() == _last_shot.get_data():
+		_note("Ojo: la captura %d salió igual a la anterior (¿la ventana dejó de dibujar?)." % _n)
+	_last_shot = img
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out))
 	var file: String = "%02d_%s.png" % [_n, name_]
 	img.save_png("res://%s/%s" % [out, file])

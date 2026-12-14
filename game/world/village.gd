@@ -1483,6 +1483,23 @@ func _lamp(base: Vector2) -> void:
 	_lamps.append([light, light.energy])
 
 
+## Una luz chica de noche sobre algo que se agrega después de armar la aldea (el cofre de la plaza), con los valores
+## de `recipe.luz[key]` (`alto`: cuánto más arriba del pie). Se prende y se apaga con los faroles.
+func add_night_light(on: Node2D, key: String) -> PointLight2D:
+	var cfg: Dictionary = recipe["luz"].get(key, recipe["luz"]["farol"])
+	var light := PointLight2D.new()
+	light.name = "NightLight"
+	light.texture = _light_texture()
+	light.color = Color(cfg["color"])
+	light.energy = float(cfg["energia"])
+	light.texture_scale = float(cfg["escala"])
+	light.position = Vector2(0, -float(cfg.get("alto", 0)))
+	on.add_child(light)
+	_lamps.append([light, light.energy])
+	light.visible = false
+	return light
+
+
 func _anvil(base: Vector2) -> void:
 	var body := StaticBody2D.new()
 	body.name = "Anvil"

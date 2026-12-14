@@ -1,0 +1,55 @@
+Recorrido v0.18.1, 2026-12-14T11:51:47
+Control del personaje desde Nueva partida: se mide al cerrar el despertar.
+Despertar terminado a los 105 s de Nueva partida (reloj real, con esperas de captura).
+Ahora: Andá con Simón a la plaza: Don Elías te espera frente a la estatua.
+Caminata → Andá con Simón a la plaza: Don Elías te espera frente a la estatua.: 4.4 s (315 px)
+Ahora: ¡Un murciélago! Pegale con la espada y esquivá cuando se tire.
+Caminata → ¡Un murciélago! Pegale con la espada y esquivá cuando se tire.: 0.9 s (13 px)
+Ahora: Hablá con Don Elías, frente a la estatua de los Diez.
+Caminata → Hablá con Don Elías, frente a la estatua de los Diez.: 0.1 s (4 px)
+  Don Elías: Vení, sentate en el borde de la fuente. No, ahí no, que está mojado. Ahí.
+  Don Elías: Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste sola.
+  Don Elías: ¿Ves la estatua? Son los Diez. Este libro lo escribieron ellos. Lo cuido yo, como lo cuidó mi abuelo. Le falta una página. Siempre le faltó.
+  Don Elías: Dice que cuando se rompa el primer sello va a nacer quien baje donde nadie baja. Y que los que velan abajo van a caer ante su mano.
+  Don Elías: El sello se rompió la noche que naciste. Los bichos que suben de la cueva no paran: ya viste. Y los grandes, los que mandan allá abajo, son cada vez más fuertes.
+  Don Elías: No te voy a pedir que bajes. Te voy a pedir que pienses si querés.
+  Don Elías: (Cerrando el libro.) Una promesa no se rompe de golpe, ¿sabés? Se rompe de a una palabra. Así se olvidó la aldea de los Diez: de a poquito.
+  Don Elías: Eso pensé. Simón, llevala hasta la boca. Vos conocés el camino.
+  Simón: Vamos, te llevo. Es por el camino del norte, el de piedra.
+Ahora: Seguí a Simón hasta la boca de la mazmorra, por el camino del norte.
+  Simón: Bueno. Acá es.
+  Simón: Yo bajé hasta la segunda sala con Leo una vez. Yo tenía once y él siete. Salí corriendo cuando vi una baba. Leo no, Leo le tiró una piedra.
+  Simón: Tomá. (Te da la brújula.) Era de mi mamá. Papá dice que nunca se perdía con ella.
+  Simón: Yo nunca la usé. Me da miedo perderme aunque la tenga. Llevala vos: si la aguja señala algo, andá para ahí. Siempre señala lo importante.
+  Simón: Y volvé, eh. Que me debés una pesca.
+Caminata → Seguí a Simón hasta la boca de la mazmorra, por el camino del norte.: 19.9 s (1716 px)
+Primera sala de la mazmorra a los 154 s de Nueva partida.
+  Simón: ¡Volviste! Traje dos manzanas por si volvías. Si no volvías me las iba a comer las dos, igual.
+  Simón: Contame todo. ¿Las babas hacen ruido cuando las pisás? Siempre quise saber.
+  Simón: Los esqueletos se cubren cuando les pegás de frente. Probá esquivar y pegarles de costado. Eso me lo enseñó Ramiro, que se lo enseñó un aventurero que pasó hace años.
+Caminata boca → plaza: 14.9 s (1587 px)
+Ahora: Contale a Don Elías lo que viste allá abajo.
+Caminata → Contale a Don Elías lo que viste allá abajo.: 0.4 s (64 px)
+  Don Elías: ¿Puertas cerradas? ¿Rejas que se abren con palancas? Ajá. Los Diez eran gente prolija.
+  Don Elías: Las puertas que más cuestan no están ahí para que no pases, ¿eh? Están para que no pase otro.
+  Don Elías: Ah, y pasá por el tablero de la plaza: la gente anda pidiendo ayuda. Ahora que bajás, te van a venir a buscar.
+Ahora: Bajá más hondo: llegá al piso 2.
+Caminata → Bajá más hondo: llegá al piso 2.: 15.4 s (1657 px)
+Después de volver, Ahora: Bajá más hondo: llegá al piso 2.
+Piso 2 (zona1_piso2). Ahora: Seguí la brújula entre los hongos.
+Jefe de piso2_jefe vencido en 4.5 s (golpes del robot).
+Piso 3 (zona1_piso3). Ahora: Seguí las vías hasta el fondo.
+Jefe de piso3_jefe vencido en 3.1 s (golpes del robot).
+Piso 4 (zona1_piso4). Ahora: Seguí la luz de los vitrales.
+(la ventana estaba minimizada: se restauró antes de la captura 57)
+Jefe de piso4_jefe vencido en 4.2 s (golpes del robot).
+Piso 5 (zona1_piso5). Ahora: Llegá al fondo de las Cuevas.
+Jefe de piso5_jefe vencido en 4.2 s (golpes del robot).
+Jefe de rey vencido en 10.4 s (golpes del robot).
+  : Esa noche, en la posada El Farol, hay fiesta. Bruno canta. Mal.
+  : Leo se pone una olla en la cabeza y camina tieso: es el Rey Esqueleto.
+  Clara: ¿Escuchan? Ni un ruido de la cueva. ¡Por fin una noche tranquila!
+  Simón: ¡Por Agus, que bajó y volvió!
+  : Más tarde, afuera, Simón habla bajito.
+  Simón: Tenía tanto miedo de que no volvieras. No le digas a nadie.
+Rey vencido y fiesta a los 307 s (con los atajos entre pisos).

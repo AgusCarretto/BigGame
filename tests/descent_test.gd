@@ -166,6 +166,9 @@ func _initialize() -> void:
 	_section("cofres de guardado: dos cofres, un mismo almacén")
 	var plaza_chest: StorageChest = main.room.get_node_or_null("StorageChest")
 	_check(plaza_chest != null, "hay un cofre en la plaza")
+	var chest_light: PointLight2D = plaza_chest.get_node_or_null("NightLight")
+	_check(chest_light != null, "R3.6a: el cofre tiene su luz de noche")
+	_check((main.room as Village).day_night.lamps.any(func(l: Array) -> bool: return l[0] == chest_light), "y se prende con los faroles")
 	Progress.banked = 90
 	await _use(plaza_chest.get_node("Use"))
 	_check(main.storage.is_open(), "abre el cofre de guardado")
