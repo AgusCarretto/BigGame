@@ -87,3 +87,26 @@ La regla y los nombres están en `docs/diseno/progresion.md` (escrito en este su
   - Recomendación: B para las piezas grandes y únicas y para variantes; el salto lo da A.
   - **Decide el usuario** (`docs/capturas-muestra-grafica/README.md`, "Camino B probado").
 - Lo hecho en Blender es arte propio hecho por código, no imagen de IA: no es PROVISORIO. Solo vive en `docs/` y no entra al juego.
+
+## R3.5, cierre de la luz, interiores y plaza separada (v0.18.1)
+
+**Luz de la mazmorra (los tres pendientes de R3.4a):**
+- Centro de las salas: la luz de las antorchas baja menos sobre el piso y llega más lejos (`altura` 112, escala ×1,15, energía ×0,8 en el `"luz2d"` de las cinco recetas) y el brillo de la receta baja un poco. El centro quedó entre el 85 y el 98 % de la calidad baja (R3.4a: ~75 %). FPS igual que en R3.4a (`docs/capturas-r3/r3-5/mazmorra/fps.txt`).
+- Columnas verdosas: el mapa de normales de la columna sale más suave (`normales_fuerza` 0,6 en `seleccion.json`, que `normales.js` lee por archivo) y el `"luz2d"` puede teñir la columna (`"columna": {"color"}`; galerías, osario y cámara).
+- Puertas quemadas en las minas: lo dibujado por código (puertas, rejas, bloques, barriles, las paredes de la sala) no tenía normales y la luz le pegaba de lleno. Ahora lleva una normal plana (`flat_normal.gdshader`; lista `normal_plana` de `data/luz.json`) y recibe la luz como el piso.
+- La columna "casi blanca" de B: la muestra de Blender solo vive en `docs/`; en el juego se ajustó la de las galerías con el tinte.
+
+**Interiores con luz 2D (camino A):** mismos mapas de normales; valores en `data/luz.json` → `interiores` (altura 90, energía ×1,25, ambiente ×0,92). Más fuerte quemaba a los personajes junto al hogar (no tienen normales).
+- Solo se prenden las luces que tocan la vista (`Lighting.show_lights_near`, cada 0,15 s).
+- El fondo negro de afuera no recibe luz (`light_mask` 0): con eso los nueve interiores van entre 14 y 38 % más rápido que antes de R3.5 (`docs/capturas-r3/r3-5/interiores/fps_interiores.txt`).
+- Capturas: casa, tienda y posada, de día y de noche (`docs/capturas-r3/r3-5/interiores/`).
+
+**Plaza separada y pueblo al sur del arroyo:**
+- Salen de la plaza las cajas, los barriles, el fardo, el bebedero y el tablero. Queda la fuente, los bancos, los faroles y el cofre.
+- Plazoleta nueva cruzando el puente, en el eje de la fuente: tablero de pedidos (`recipe.tablero`), un puesto y su farol. Ahí van el mozo a la mañana, la aldeana que barre y el que pasea (`data/rutinas.json`) y el paso del cuaderno de la misión.
+- La casa del granjero (C, sin interior) y la de Mirta (4) se mudan al sur, con callejón al camino; la I se corre al este para dejar lugar a la plazoleta. Hay 6 casas al sur del arroyo (`region_test`).
+- Las casas mudadas se colocan después de los árboles y la flora (`LATE_BUILDINGS`, vecinos `late` en `region.js`), para no correr el sorteo: fuera de la aldea cambian solo 23 celdas.
+- Camino de tierra de la calle al empedrado del norte, entre la herrería y la tienda: la ruta del primer día a la boca se lee desde la plaza.
+- Piezas sueltas fuera de la grilla (`recipe.sueltos`, `Village._build_loose`): macetas, canasta y balde, del arte que ya había.
+- Primer día (`tools/recorrido.gd`): la primera sala llega a los 160 s, contra 163 s con la plaza vieja en la misma versión. Los 96 s de R2 eran antes de la voz del prólogo (R2.6); la plaza no los empeora.
+- Pulido: una ronda, como se pidió (`docs/capturas-pulido/plaza/`; 12 defectos, 2 pendientes). FPS de la región 264 → 271.

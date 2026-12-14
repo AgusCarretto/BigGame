@@ -292,6 +292,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Historia: `Progress.story["rey"]` 0 a 3; la fiesta (`StoryDirector._party`) y Elías (`_king_elias`, misión `flor`). `Clock.seals()` cuenta jefes de zona vencidos.
   - Arte: `tools/arte/rey.js`; música `king()` en `musica.js`. Tests: `king_test`, `king_story_test`. Capturas: `tools/capturas_rey.gd`; FPS: `tools/medir_fps_rey.gd`; pulido en `docs/capturas-pulido/rey/`.
 - **Luz 2D en la mazmorra (R3.4a, v0.18.0):** `Lighting` (`game/view/lighting.gd`, `data/luz.json`) y el bloque `"luz2d"` de cada receta de la zona 1. Los mapas de normales los hace `importar.js` con `tools/arte/normales.js` en `assets/normales/`. Solo se ven las luces de la sala actual (`Lighting.show_lights_in`; meta `luz_sala` para luces de una sala fuera de su nodo). `tests/lighting_test.gd`; FPS y capturas con `tools/medir_luz.gd`.
+- **R3.5 (v0.18.1):** decisiones en `docs/decisiones-r3.md`.
+  - Lo dibujado por código recibe la luz con normal plana (`data/luz.json` → `normal_plana`, o meta `normal_plana`); `"columna": {"color"}` en `"luz2d"`; `normales_fuerza` por archivo en `seleccion.json`.
+  - Interiores con luz 2D (`luz.json` → `interiores`; `Lighting.show_lights_near` prende solo lo que toca la vista; el fondo va con `light_mask` 0).
+  - Plaza despejada y plazoleta del tablero al sur del puente (`recipe.tablero`); casas mudadas al sur colocadas después de la flora para no correr el sorteo (`LATE_BUILDINGS` y vecinos `late` en `region.js`); piezas sueltas fuera de la grilla (`recipe.sueltos`, `Village._build_loose`).
+  - Capturas y FPS: `tools/capturas_r3_5.gd` (modos `luz`, `interiores`, `fps_interiores`, `plaza`); pulido en `docs/capturas-pulido/plaza/`.
 
 ## Pendiente de decidir
 

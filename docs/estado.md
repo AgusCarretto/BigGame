@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-11, al cerrar R3.4b (muestra del camino B). Versión **0.18.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-14, al cerrar R3.5 (luz, interiores y plaza). Versión **0.18.1** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -49,6 +49,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.3, muestra del salto gráfico (sin cambios en el juego):** luz 2D en todo (camino A) aplicada en caliente sobre la aldea y la mazmorra, con capturas lado a lado, FPS y costo; Blender, IA y packs, explicados pero no probados. → `docs/capturas-muestra-grafica/README.md`.
 - **R3.4a, luz 2D en la mazmorra (v0.18.0):** los pisos 1 a 5 con mapas de normales hechos de antemano (`importar.js` → `assets/normales/`), antorchas con relieve y solo las luces de la sala que se ve; con luz 2D va igual o más rápido que antes, así que no hizo falta la opción de calidad. La aldea no cambia. → `docs/decisiones-r3.md`, `docs/capturas-pulido/luz-mazmorra/`.
 - **R3.4b, muestra del camino B (sin cambios en el juego):** la casa H y un tramo de pared con columna modelados en Blender por script, pasados a la paleta del juego con contorno y comparados con el juego y con A de día, al atardecer, de noche y en la mazmorra; veredicto y costo de las 22 casas. → `docs/capturas-muestra-grafica/README.md`.
+- **R3.5, cierre de la luz, interiores y plaza separada (v0.18.1):** la luz de la mazmorra sin sus tres pendientes (centro que se lee, columnas sin verde, puertas sin quemar), luz 2D en los nueve interiores (más rápidos que antes), la plaza despejada con una plazoleta del tablero cruzando el puente y seis casas al sur del arroyo; una ronda de pulido y el primer día igual o más corto. → `docs/decisiones-r3.md`, `docs/capturas-pulido/plaza/`, `docs/capturas-r3/r3-5/`.
 
 ## Decisiones vigentes más importantes
 
@@ -82,11 +83,9 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra) y la muestra del camino B (R3.4b).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b) y R3.5 (luz, interiores y plaza).
 
-**R3.5 en curso (v0.18.1): cierre de la luz, interiores y plaza separada.** Pedido (2026-12-14): 1) los tres pendientes de la luz de la mazmorra; 2) luz 2D en los interiores (solo las luces que se ven, FPS igual o mejor, capturas de 3 interiores); 3) separar la plaza (puestos, tablero, NPCs y decoración; casas también en la parte de abajo; sin cambiar el arte; sin empeorar el primer día: ruta de Simón, murciélago, estatua de los Diez, boca y los 96 s hasta la primera sala); 4) una ronda de `/pulido-visual` sobre la plaza con capturas y el recorrido de jugador nuevo. Decisiones en `docs/decisiones-r3.md`, suite completa, commit, push e itch. No tocar `.claude/settings.json` ni la regla del oro.
-- Hecho y commiteado: 1 (luz de la mazmorra) y 2 (interiores). Capturas en `docs/capturas-r3/r3-5/` (`tools/capturas_r3_5.gd`).
-- **Retomar en:** 3, la plaza (`data/rooms/aldea.txt` → `node tools/mapas/region.js`; tablero en `QuestWorld._build_board`, secretos en `region.js` → SECRETS, rutinas en `data/rutinas.json`).
+**R3.5 hecho.** Queda a decidir por el usuario (`docs/capturas-muestra-grafica/`): luz 2D en la aldea y si las casas van con el camino B. Pendientes chicos de la plaza: el cofre junto a la fuente se lee poco de noche y el robot del recorrido se traba frente a la estatua (viene de R2). No avanzar con la aldea sin su OK.
 
 Antes de R3:
 
