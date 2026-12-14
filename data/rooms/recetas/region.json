@@ -1643,6 +1643,10 @@
 			"frase": "PROMISE_HOOK"
 		}
 	],
+	"tablero": [
+		67,
+		60
+	],
 	"flora": {
 		"silvestres": [
 			"roja_a",

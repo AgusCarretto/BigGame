@@ -181,13 +181,18 @@ const BUILDINGS = {
   Z: { door: [25, 41], clear: [19, 35, 29, 43] },   // cabaña de Ramiro, en la orilla (separada de la carpintería)
   O: { door: [121, 50], clear: [114, 42, 127, 50] }, // casa de Don Elías, con la torre a la izquierda
 };
-for (const [ch, b] of Object.entries(BUILDINGS)) {
+// R3.5: la casa del granjero (y del mozo) se muda de la calle principal al sur, junto a sus campos: la calle respira y
+// abajo del arroyo hay más pueblo. Se arma después de los árboles y la flora (placeBuilding), así el sorteo de todo lo
+// demás sale igual que antes.
+const LATE_BUILDINGS = { C: { door: [85, 66], clear: [82, 60, 89, 66] } };
+const placeBuilding = (ch, b) => {
   const [x0, y0, x1, y1] = b.clear;
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (!['~', 'n', 'Q'].includes(get(x, y))) set(x, y, '_');
   set(b.door[0], b.door[1], ch);
   // Camino de la puerta hasta el camino más cercano de abajo.
   for (let y = b.door[1] + 1; y <= b.door[1] + 4 && get(b.door[0], y) !== '-'; y++) path_(b.door[0], y);
-}
+};
+for (const [ch, b] of Object.entries(BUILDINGS)) placeBuilding(ch, b);
 // --- Casas de los vecinos (armadas por partes con HouseGen: ninguna es un clon) ---
 // Doce casas en barrios a distintas alturas: el alto (entre las de la calle y contra el bosque, en dos filas), el
 // este (al este de la plaza) y el sur (pasando el arroyo, alrededor de la casa de Simón). Cada una con su callejón
@@ -199,17 +204,19 @@ const NEIGHBORS = [
   { ch: '1', door: [43, 41], gen: { ancho: 4, pisos: 1, puerta: 2, pared: ['madera', 'crema'], techo: 'rojizo', color_puerta: 0, ventanas: 'maceteros', chimenea: 0 }, alley: [[43, 42], [43.5, 43.5], [44, 44.5]], deco: 'macetas' },
   { ch: '2', door: [53, 37], gen: { ancho: 5, pisos: 2, puerta: 2, pared: ['ladrillo', 'rojo'], techo: 'pizarra', color_puerta: 3, ventanas: 'postigos', postigos: '#3f6b4a', chimenea: 4, farol: true }, alley: [[53, 38], [51.5, 40], [51, 43], [51.5, 44.5]], garden: [56, 32, 59, 36, 'g'] },
   { ch: '3', door: [70, 36], gen: { ancho: 4, pisos: 1, puerta: 1, pared: ['madera', 'salvia'], techo: 'marron', color_puerta: 5, ventanas: 'simple', chimenea: -1 }, alley: [[70, 37], [74, 37.5], [75.5, 40], [76, 44.5]], garden: [73, 32, 76, 35, ','] },
-  { ch: '4', door: [76, 40], gen: { ancho: 4, pisos: 1, puerta: 1, pared: ['piedra', 'claro'], techo: 'gris', color_puerta: 2, ventanas: 'maceteros', chimenea: 3 }, alley: [[76, 41], [77.5, 42.5], [78, 44.5]], deco: 'macetas' },
+  // R3.5: la de Mirta (4) estaba apretada entre la tienda y la casa del granjero: ahora está en el sur, frente al maizal.
+  { ch: '4', late: true, door: [56, 69], gen: { ancho: 4, pisos: 1, puerta: 1, pared: ['piedra', 'claro'], techo: 'gris', color_puerta: 2, ventanas: 'maceteros', chimenea: 3 }, alley: [[56, 70], [59, 70.6], [62.5, 70.2]], deco: 'macetas' },
   { ch: '5', door: [88, 41], gen: { ancho: 5, pisos: 2, puerta: 2, pared: ['madera', 'celeste'], techo: 'naranja', color_puerta: 6, ventanas: 'postigos', postigos: '#8a4f3f', chimenea: 1, farol: true }, alley: [[88, 42], [87.5, 43.5], [88, 44.5]], deco: 'macetas' },
   { ch: '6', door: [46, 36], gen: { ancho: 5, pisos: 1, puerta: 2, pared: ['madera', 'amarillo'], techo: 'violeta', color_puerta: 1, ventanas: 'maceteros', chimenea: 4 }, alley: [[46, 37], [48.5, 37.8], [51, 40]], garden: [40, 32, 43, 36, ','] },
   { ch: '7', door: [95, 36], gen: { ancho: 5, pisos: 1, puerta: 2, pared: ['ladrillo', 'marron'], techo: 'rojizo', color_puerta: 7, ventanas: 'postigos', postigos: '#6b5a3a', chimenea: 0 }, alley: [[95, 37], [99, 38.5], [100.5, 42], [100, 45.5]], garden: [98, 32, 101, 36, 'g'] },
   { ch: '8', door: [88, 51], gen: { ancho: 5, pisos: 1, puerta: 1, pared: ['madera', 'lavanda'], techo: 'pizarra', color_puerta: 4, ventanas: 'simple', toldo: '#7a9a4a', chimenea: 3 }, alley: [[88, 52], [85.5, 52.5], [84.5, 49], [85, 46.5]], deco: 'macetas' },
   { ch: '9', door: [96, 53], gen: { ancho: 4, pisos: 2, puerta: 2, pared: ['piedra', 'gris'], techo: 'marron', color_puerta: 3, ventanas: 'maceteros', chimenea: 1, farol: true }, alley: [[96, 54], [92, 54.3], [87, 53.5], [85.5, 52.5]], deco: 'macetas' },
   { ch: '0', door: [57, 64], gen: { ancho: 5, pisos: 1, puerta: 2, pared: ['madera', 'terracota'], techo: 'gris', color_puerta: 0, ventanas: 'postigos', postigos: '#4f6e8a', chimenea: -1 }, alley: [[57, 65], [60, 65.5], [63.5, 65.5]], garden: [60, 61, 62, 64, ','] },
-  { ch: 'I', door: [71, 65], gen: { ancho: 4, pisos: 2, puerta: 1, pared: ['ladrillo', 'claro'], techo: 'naranja', color_puerta: 2, ventanas: 'maceteros', chimenea: 2 }, alley: [[71, 66], [68, 66.5], [65.5, 66]], garden: [74, 60, 77, 64, 'g'] },
+  // R3.5: dos columnas al este (con su huerta), para dejar lugar a la plazoleta del sur.
+  { ch: 'I', door: [73, 65], gen: { ancho: 4, pisos: 2, puerta: 1, pared: ['ladrillo', 'claro'], techo: 'naranja', color_puerta: 2, ventanas: 'maceteros', chimenea: 2 }, alley: [[73, 66], [69, 66.5], [65.5, 66]], garden: [76, 60, 79, 64, 'g'] },
   { ch: 'J', door: [78, 69], gen: { ancho: 6, pisos: 1, puerta: 3, pared: ['madera', 'durazno'], techo: 'violeta', color_puerta: 6, ventanas: 'postigos', postigos: '#5a7a5a', chimenea: 5, toldo: '#b0503a' }, alley: [[78, 70], [72, 70.5], [66, 70]], garden: [72, 66, 74, 69, ','] },
 ];
-for (const h of NEIGHBORS) {
+const placeNeighbor = (h) => {
   const g = h.gen, rows = 2 + 2 * g.pisos;
   // La puerta va centrada en la fachada (HouseGen).
   const x0 = Math.floor(h.door[0] + 0.5 - g.ancho / 2), x1 = Math.ceil(h.door[0] + 0.5 + g.ancho / 2) - 1;
@@ -225,7 +232,9 @@ for (const h of NEIGHBORS) {
       set(x, y, edge ? (y === gy1 && x === gx0 + 1 ? '_' : 'f') : (inside === 'g' ? 'g' : (rand2() < 0.8 ? ',' : '_')));
     }
   }
-}
+};
+// Las "late" (R3.5) se arman después de la flora, como LATE_BUILDINGS.
+for (const h of NEIGHBORS) if (!h.late) placeNeighbor(h);
 // Caminito de la casa de Elías: sale del camino del este, pasa por debajo de la torre y sube a la puerta.
 along([[111, EAST_ROW + 1], [114, 51], [118.5, 53], [121.5, 51.5], [121.5, 50.5]], 1.7, path_, { wobble: 0.15, phase: 10 });
 // Muelle: dos filas de tablones que entran al lago desde el final del camino del oeste ("m" sobre el agua).
@@ -352,6 +361,11 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
 place('u', 4, 2, 6, 125, FOREST_END);
 place('l', 3, 2, 6, 125, FOREST_END);
 
+// R3.5: lo que se mudó al sur, después del sorteo (ver LATE_BUILDINGS), con el callejón de C hasta el de la casa J.
+for (const [ch, b] of Object.entries(LATE_BUILDINGS)) placeBuilding(ch, b);
+for (const h of NEIGHBORS) if (h.late) placeNeighbor(h);
+along([[85, 67], [84, 69], [81.5, 70.2], [78.5, 70.3]], 1.6, path_, { wobble: 0.2, phase: 31 });
+
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (get(x, y) === '_') set(x, y, '.');
 const txt = g.map(r => r.join('')).join('\n') + '\n';
 fs.writeFileSync(path.join(ROOT, 'data/rooms/region.txt'), txt);
@@ -392,6 +406,8 @@ const silvestres = [];
 for (const c of ['roja', 'amarilla', 'azul', 'rosa', 'blanca']) for (const k of ['a', 'b', 'c', 'd']) silvestres.push(`${c}_${k}`);
 recipe.flora_manchones = MANCHONES;
 recipe.secretos = SECRETS;
+// R3.5: el tablero de pedidos va en la plazoleta del sur (QuestWorld), cruzando el puente desde la fuente.
+recipe.tablero = [67, 60];
 recipe.flora = {
   silvestres,
   pasto_alto: ['mata_a', 'mata_b', 'mata_c', 'alto_a', 'alto_b', 'alto_c', 'medio_a', 'medio_b', 'medio_c'],

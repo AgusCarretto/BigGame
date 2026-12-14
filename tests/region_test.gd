@@ -60,6 +60,21 @@ func _initialize() -> void:
 			houses += 1
 	_check(houses >= 22, "un pueblo de verdad: %d casas" % houses)
 
+	_section("R3.5: la plaza respira y abajo del arroyo hay pueblo")
+	var clutter: int = 0
+	for y: int in range(46, 54):
+		for x: int in range(55, 73):
+			clutter += 1 if "oxwh".contains(rows[y][x]) else 0
+	_check_eq(clutter, 0, "en la plaza no quedan cajas, barriles ni bebedero")
+	var board: Array = recipe.get("tablero", [])
+	_check(board.size() == 2 and rows[int(board[1])][int(board[0])] == "=" and int(board[1]) > 58, "el tablero está en la plazoleta del sur, cruzando el puente (%s)" % [board])
+	var south: Array[String] = []
+	for ch: String in "HTRCEGPUZO1234567890IJ":
+		var at_h := _find(rows, ch)
+		if at_h.y > 58 and at_h.x > 40 and at_h.x < 100:
+			south.append(ch)
+	_check(south.size() >= 6 and south.has("C"), "casas al sur del arroyo: %s (la del granjero, junto a sus campos)" % "".join(south))
+
 	_section("se llega a cada zona caminando")
 	var reach: Dictionary = _flood(rows, spawn, WALK)
 	var targets: Dictionary = {

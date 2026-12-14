@@ -35,7 +35,10 @@ func setup(v: Village) -> void:
 
 func _ready() -> void:
 	name = "QuestWorld"
-	_build_board(Vector2i(66, 47))
+	# R3.5: el tablero va donde diga la receta de la región ("tablero", lo pone tools/mapas/region.js): la plazoleta
+	# del sur, para que la plaza respire.
+	var at: Array = (village.recipe.get("tablero", [66, 47]) as Array) if village != null else [66, 47]
+	_build_board(Vector2i(int(at[0]), int(at[1])))
 	for c: Array in Quests.data().get("marcas_tiza", []):
 		var m := ChalkMark.new()
 		m.position = Vector2((float(c[0]) + 0.5) * 32.0, (float(c[1]) + 0.5) * 32.0 - 20.0)
