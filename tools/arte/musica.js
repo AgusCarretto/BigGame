@@ -390,3 +390,23 @@ function king(file, bpm, fury) {
 }
 king('assets/propio/musica_rey.wav', 92, false);
 king('assets/propio/musica_rey_furia.wav', 118, true);
+// --- R3.6b: el menú del jugador. Abrir: un roce de cuero y dos notas que suben (Sol, Do). Cerrar: lo mismo al revés,
+// más corto. Pestaña: un golpecito de papel.
+(function menu() {
+  let T = track(0.32);
+  T.noise(0, 0.09, { vol: 0.35, a: 0.01, lo: 900, hi: 2500, hi2: 5200, seed: 61 });
+  T.note(0.02, 0.05, freq('G5'), { wave: 'sine', mix: ['tri', 0.25], vol: 0.12, a: 0.003, d: 0.06, s: 0.3, r: 0.08 });
+  T.note(0.08, 0.07, freq('C6'), { wave: 'sine', mix: ['tri', 0.25], vol: 0.12, a: 0.003, d: 0.08, s: 0.3, r: 0.12 });
+  T.soften(7000);
+  save('assets/propio/menu_abrir.wav', T.buf, 0.45);
+  T = track(0.24);
+  T.noise(0, 0.07, { vol: 0.3, a: 0.004, lo: 700, hi: 3800, hi2: 1800, seed: 62 });
+  T.note(0.01, 0.04, freq('C6'), { wave: 'sine', mix: ['tri', 0.25], vol: 0.1, a: 0.003, d: 0.05, s: 0.3, r: 0.08 });
+  T.note(0.06, 0.05, freq('G5'), { wave: 'sine', mix: ['tri', 0.25], vol: 0.1, a: 0.003, d: 0.06, s: 0.3, r: 0.1 });
+  T.soften(7000);
+  save('assets/propio/menu_cerrar.wav', T.buf, 0.4);
+  T = track(0.1);
+  T.noise(0, 0.045, { vol: 0.5, a: 0.002, lo: 1800, hi: 6500, seed: 63 });
+  T.note(0, 0.012, 1250, { wave: 'sine', vol: 0.12, a: 0.001, d: 0.02, s: 0.1, r: 0.02 });
+  save('assets/propio/menu_pestana.wav', T.buf, 0.4);
+})();

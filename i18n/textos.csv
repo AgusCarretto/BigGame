@@ -681,3 +681,37 @@ Q_NOTEBOOK_END_2,"Take this. I found it on the lake shore, shining. It's not for
 Q_NOTEBOOK_END_3,"When you reach the next part of the cave, come back. The notebook has a lot of pages.","Cuando llegues a la otra parte de la cueva, volvé. El cuaderno tiene muchas hojas."
 VERB_REEL,Reel,Recoger
 FISH_LINE_BROKE,Too much pull: the line snapped!,Demasiada fuerza: ¡se cortó la línea!
+MENU_TAB_GEAR,Gear,Equipo
+MENU_TAB_BAG,Bag,Bolsa
+MENU_TAB_JOURNAL,Journal,Diario
+MENU_TAB_MAP,Map,Mapa
+MENU_TAB_COLLECTION,Collection,Colección
+MENU_TAB_OPTIONS,Options,Opciones
+MENU_TITLE_SAVES,Your game is saved before leaving.,La partida se guarda antes de salir.
+MAP_REGION,The region,La región
+MAP_YOU_ARE_HERE,You are here,Estás acá
+MAP_QUEST,Quest,Misión
+MAP_DOOR_LOCKED,Lock,Cerrojo
+MAP_DOOR_PUZZLE,Puzzle gate,Reja de puzzle
+MAP_DOOR_BIG,Big door,Puerta grande
+TOOLS,Tools,Herramientas
+TOOLS_HINT,Tap a tool to see what it is.,Tocá una herramienta para ver qué es.
+TOOL_UNKNOWN,You don't have it yet.,Todavía no la tenés.
+TOOL_HEARTS,"Hearts: %d (piece %d of %d)","Corazones: %d (pedazo %d de %d)"
+TOOL_ROD_BAMBU,Bamboo rod,Caña de bambú
+TOOL_ROD_RAMIRO,Ramiro's rod,Caña de Ramiro
+TOOL_ROD_ISLA,Island rod,Caña de la isla
+EQUIP_SPEND,Spend %d,Repartir %d
+EQUIP_TIER,Tier %d,Tier %d
+EQUIP_EMPTY,Nothing yet,Nada todavía
+EQUIP_POINTS_DONE,Done,Listo
+BAG_PICK_HINT,Tap something to see what it is.,Tocá algo para ver qué es.
+SCROLL_DESC_SHORT,Opens a portal to the square. A hit interrupts the reading.,Abre un portal a la plaza. Un golpe corta la lectura.
+COLLECTION_FISH,Fish,Peces
+COLLECTION_TROPHIES,Trophies,Trofeos
+FISH_RECORD_LINE,"Caught: %d · biggest: %s, %d cm","Pescados: %d · el más grande: %s, %d cm"
+TROPHY_STAYS,"A trophy, it stays with you.","Un trofeo, queda con vos."
+TROPHY_LOCKED,Someone deep down has it.,Lo tiene alguien muy abajo.
+BOSS_UNKNOWN,???,???
+TROPHY_STATS,"Bosses: %d of %d · deepest floor: %d · hearts: %d (+%d/%d)","Jefes: %d de %d · piso más hondo: %d · corazones: %d (+%d/%d)"
+BAG_LEGEND_RISK,Orange: lost if you fall,Naranja: se pierde si caés

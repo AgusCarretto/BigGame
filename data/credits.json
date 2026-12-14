@@ -4673,6 +4673,38 @@
 		"fuentes": "sonido de leer el pergamino, sintetizado por tools/arte/musica.js"
 	},
 	{
+		"archivo": "assets/propio/menu_abrir.wav",
+		"pieza": "propio_sonido_menu_abrir",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "sonido de abrir el menú, sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/menu_cerrar.wav",
+		"pieza": "propio_sonido_menu_cerrar",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "sonido de cerrar el menú, sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/menu_pestana.wav",
+		"pieza": "propio_sonido_menu_pestana",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "sonido de cambiar de pestaña en el menú, sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/menu.png",
+		"pieza": "propio_menu",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "piezas del menú del jugador (marco, pestañas, huecos, botones, pedestal e íconos), dibujadas por tools/arte/menu.js"
+	},
+	{
 		"archivo": "assets/propio/minas.png",
 		"pieza": "propio_minas",
 		"licencia": "propio",

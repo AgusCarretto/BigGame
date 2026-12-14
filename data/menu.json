@@ -1,0 +1,15 @@
+{
+	"_comentario": "R3.6b: el menú del jugador. pestanas: el orden del riel. abrir/cerrar/cambiar: la sensación (segundos con reloj real, escala y desliz en píxeles de la pantalla base). jefes: la vitrina de la Colección (sala del piso que, limpia, cuenta como vencido; ícono de lo que dejó). records: las cifras de abajo de la vitrina.",
+	"pestanas": ["equipo", "bolsa", "diario", "mapa", "coleccion", "opciones"],
+	"abrir": {"segundos": 0.16, "desde_escala": 0.94, "desde_y": 8},
+	"cerrar": {"segundos": 0.1, "hasta_escala": 0.97},
+	"cambiar": {"segundos": 0.12, "desliz": 10},
+	"jefes": [
+		{"nombre": "CAPTAIN_NAME", "piso": "zona1_piso1", "sala": "elite", "icono": "res://assets/propio/icono_coraza_capitan.png"},
+		{"nombre": "QUEEN_NAME", "piso": "zona1_piso2", "sala": "elite", "icono": "res://assets/propio/icono_hoja_reina.png"},
+		{"nombre": "WORM_NAME", "piso": "zona1_piso3", "sala": "elite", "icono": "res://assets/propio/icono_coraza_cristal.png"},
+		{"nombre": "TWINS_NAME", "piso": "zona1_piso4", "sala": "elite", "icono": "res://assets/propio/icono_hoja_gemela.png"},
+		{"nombre": "KNIGHT_NAME", "piso": "zona1_piso5", "sala": "elite", "icono": "res://assets/propio/icono_coraza_juramento.png"},
+		{"nombre": "KING_NAME", "piso": "zona1_piso5", "sala": "jefe", "icono": "res://assets/propio/icono_espada_rey.png"}
+	]
+}

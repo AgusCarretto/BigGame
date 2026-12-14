@@ -697,6 +697,11 @@ func place_door(place: String) -> Vector2:
 	return _spawn
 
 
+## La celda del plano de la región en un punto del mundo (el "estás acá" del mapa del menú).
+func cell_of(at: Vector2) -> Vector2i:
+	return Vector2i((to_local(at) / float(_tile)).floor())
+
+
 ## Dónde aparece el jugador al volver de la mazmorra: la plaza, frente a la fuente.
 func plaza_spawn() -> Vector2:
 	return _plaza if _plaza != Vector2.ZERO else _spawn

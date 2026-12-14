@@ -58,7 +58,7 @@ func _initialize() -> void:
 	_check(p.get_children().any(func(n: Node) -> bool: return n is LevelUpFx), "con el destello dorado")
 	_check(p.get_health().is_full(), "y la vida llena")
 	_check_eq(main.hud.shown_level(), 2, "el HUD dice nivel 2")
-	_check(main.inventory.get_node("BagButton").text.contains("+"), "el botón Bolsa avisa que hay puntos")
+	_check(main.game_menu.get_node("MenuButton").text.contains("+"), "el botón Menú avisa que hay puntos")
 	var hp_max: int = p.get_health().max_hp
 	main.inventory.open()
 	main.inventory.spend("vida")

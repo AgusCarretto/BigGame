@@ -78,7 +78,7 @@ func _initialize() -> void:
 	Progress.mats = {"gelatina": 4}
 	Progress.points = 2
 	inv.open()
-	_check_eq(inv.current_tab(), "personaje", "abre en Personaje")
+	_check_eq(inv.current_tab(), "equipo", "abre en Equipo")
 	var kinds: Array = inv.cells().map(func(c: Dictionary) -> String: return c["tipo"])
 	_check(kinds.count("objeto") == Progress.items.size() and kinds.has("material") and kinds.has("pocion"), "la grilla tiene objetos, materiales y pociones (%s)" % [kinds])
 	var at: int = inv.cells().find({"tipo": "objeto", "indice": bone_sword})

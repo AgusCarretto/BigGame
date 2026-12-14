@@ -134,6 +134,7 @@ func _ready() -> void:
 	menu.room_requested.connect(go_to)
 	game_menu = GameMenu.new()
 	game_menu.name = "GameMenu"
+	game_menu.hub = inventory
 	add_child(game_menu)
 	game_menu.dev_requested.connect(menu.open)
 	game_menu.title_requested.connect(back_to_title)
@@ -189,6 +190,7 @@ func _ready() -> void:
 	add_child(dialog)
 	map = MapPanel.new()
 	map.name = "MapPanel"
+	map.hub = inventory
 	add_child(map)
 	menu.open_doors_requested.connect(func() -> void:
 		if room is DungeonFloor:

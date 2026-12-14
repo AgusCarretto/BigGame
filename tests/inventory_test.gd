@@ -38,7 +38,7 @@ func _initialize() -> void:
 	p.take_hit(1, p.global_position + Vector2.LEFT)
 	main.inventory.open()
 	_check(main.inventory.is_open() and paused, "el inventario abre y pausa")
-	_check_eq(main.inventory.get_node("BagButton").visible, false, "el botón se esconde mientras está abierto")
+	_check_eq(main.game_menu.get_node("MenuButton").visible, false, "el botón Menú se esconde mientras está abierto")
 	main.inventory.pick(2)
 	_check_eq(int(p.stats["dano"]), int(Progress.item_def("espada_osea")["dano"]), "tocar la espada ósea la equipa y el jugador pega más")
 	main.inventory.close()

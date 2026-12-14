@@ -1,7 +1,8 @@
 class_name OptionsPanel
 extends PanelContainer
 ## Opciones: volumen de la música y de los sonidos (y la voz), "Reducir efectos", vibración, contador de FPS e idioma. Cambia el autoload
-## Settings, que se guarda solo y avisa a Audio. Se abre desde el título y desde el Menú del juego.
+## Settings, que se guarda solo y avisa a Audio. Se abre desde el título y, dentro del menú del jugador (R3.6b), como
+## la pestaña Opciones (`embedded`: sin marco propio ni Volver).
 
 signal closed
 
@@ -10,17 +11,22 @@ const LANGUAGES: Array[String] = ["es", "en"]
 const LANGUAGE_NAMES: Dictionary = {"es": "Español", "en": "English"}
 
 var _values: Dictionary = {}
+## Dentro de otra pantalla (la pestaña Opciones del menú): sin marco, sin centrar y sin "Volver".
+var embedded: bool = false
 
 
 func _ready() -> void:
 	name = "Options"
-	add_theme_stylebox_override("panel", UiKit.panel_style())
-	set_anchors_preset(Control.PRESET_CENTER)
-	offset_left = -150
-	offset_right = 150
-	offset_top = -130
+	if embedded:
+		add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	else:
+		add_theme_stylebox_override("panel", MenuArt.style("marco", 16))
+		set_anchors_preset(Control.PRESET_CENTER)
+		offset_left = -160
+		offset_right = 160
+		offset_top = -140
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
+	v.add_theme_constant_override("separation", 8 if not embedded else 6)
 	add_child(v)
 	_stepper(v, &"music_volume", tr("OPTIONS_MUSIC"))
 	_stepper(v, &"sfx_volume", tr("OPTIONS_SFX"))
@@ -28,8 +34,9 @@ func _ready() -> void:
 	_toggle(v, &"vibration", tr("OPTIONS_VIBRATION"))
 	_toggle(v, &"show_fps", tr("OPTIONS_FPS"))
 	_toggle(v, &"language", tr("OPTIONS_LANGUAGE"))
-	var back := UiKit.button(tr("OPTIONS_BACK"), Vector2(120, 32))
+	var back := _button(tr("OPTIONS_BACK"), Vector2(120, 32))
 	back.name = "Back"
+	back.visible = not embedded
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back.pressed.connect(close)
 	v.add_child(back)
@@ -76,6 +83,14 @@ func value_text(key: StringName) -> String:
 	return str((_values[key] as Control).get("text"))
 
 
+## Botón con las piezas del menú. En el título no toma el foco (con el dedo quedaría marcado).
+func _button(text: String, min_size: Vector2, gold: bool = false) -> Button:
+	var b: Button = MenuArt.button(text, min_size, gold)
+	if not embedded:
+		b.focus_mode = Control.FOCUS_NONE
+	return b
+
+
 func _row(parent: Container, text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -88,7 +103,7 @@ func _row(parent: Container, text: String) -> HBoxContainer:
 
 func _stepper(parent: Container, key: StringName, text: String) -> void:
 	var row := _row(parent, text)
-	var minus := UiKit.button("-", Vector2(32, 30))
+	var minus := _button("-", Vector2(36, 30))
 	minus.name = String(key) + "_down"
 	minus.pressed.connect(step.bind(key, -1))
 	row.add_child(minus)
@@ -97,7 +112,7 @@ func _stepper(parent: Container, key: StringName, text: String) -> void:
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(val)
 	_values[key] = val
-	var plus := UiKit.button("+", Vector2(32, 30))
+	var plus := _button("+", Vector2(36, 30))
 	plus.name = String(key) + "_up"
 	plus.pressed.connect(step.bind(key, 1))
 	row.add_child(plus)
@@ -105,7 +120,7 @@ func _stepper(parent: Container, key: StringName, text: String) -> void:
 
 func _toggle(parent: Container, key: StringName, text: String) -> void:
 	var row := _row(parent, text)
-	var b := UiKit.button("", Vector2(118, 30), UiKit.GOLD)
+	var b := _button("", Vector2(128, 30), true)
 	b.name = String(key)
 	b.pressed.connect(toggle.bind(key))
 	row.add_child(b)

@@ -828,6 +828,22 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: sonido de leer el pergamino, sintetizado por tools/arte/musica.js
   - Archivos: 1
 
+- **propio_sonido_menu_abrir**: Carretto.Inc
+  - Fuente: sonido de abrir el menú, sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_menu_cerrar**: Carretto.Inc
+  - Fuente: sonido de cerrar el menú, sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_menu_pestana**: Carretto.Inc
+  - Fuente: sonido de cambiar de pestaña en el menú, sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_menu**: Carretto.Inc
+  - Fuente: piezas del menú del jugador (marco, pestañas, huecos, botones, pedestal e íconos), dibujadas por tools/arte/menu.js
+  - Archivos: 1
+
 - **propio_moneda**: Carretto.Inc
   - Fuente: moneda de oro (4 cuadros), dibujada por tools/arte/propio.js
   - Archivos: 1

@@ -4641,6 +4641,26 @@
 			"archivo": "assets/propio/musica_rey_furia.wav",
 			"pieza": "propio_musica_rey_furia",
 			"descripcion": "música de la fase 3 del Rey Esqueleto, compuesta por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/menu.png",
+			"pieza": "propio_menu",
+			"descripcion": "piezas del menú del jugador (marco, pestañas, huecos, botones, pedestal e íconos), dibujadas por tools/arte/menu.js"
+		},
+		{
+			"archivo": "assets/propio/menu_abrir.wav",
+			"pieza": "propio_sonido_menu_abrir",
+			"descripcion": "sonido de abrir el menú, sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/menu_cerrar.wav",
+			"pieza": "propio_sonido_menu_cerrar",
+			"descripcion": "sonido de cerrar el menú, sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/menu_pestana.wav",
+			"pieza": "propio_sonido_menu_pestana",
+			"descripcion": "sonido de cambiar de pestaña en el menú, sintetizado por tools/arte/musica.js"
 		}
 	],
 	"externos": [

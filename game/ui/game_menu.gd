@@ -1,10 +1,11 @@
 class_name GameMenu
 extends CanvasLayer
-## Menú del jugador (botón arriba a la derecha): Continuar, Opciones y Volver al título (guarda antes). Pausa el
-## juego mientras está abierto. También tiene el contador de FPS, que se prende desde Opciones.
+## El botón "Menú" (arriba a la derecha, con "+N" en dorado si hay puntos para repartir) y el contador de FPS. Desde
+## R3.6b el menú es uno solo, el del jugador (`hub`, InventoryPanel): este botón lo abre en Equipo, Esc o Start lo
+## abren y lo cierran, y "Opciones" es una de sus pestañas.
 ##
-## El menú de desarrollo (DebugMenu) ya no tiene botón propio: con DevMode habilitado se abre con F10 o tocando
-## 5 veces la versión, al pie de este menú. En el juego exportado no existe.
+## El menú de desarrollo (DebugMenu) no tiene botón propio: con DevMode habilitado se abre con F10 o tocando 5 veces la
+## versión, al pie de la pestaña Opciones. En el juego exportado no existe.
 
 signal title_requested
 signal dev_requested
@@ -14,10 +15,12 @@ const DEV_TAPS: int = 5
 const DEV_TAP_GAP: float = 0.6
 
 var fps: FpsCounter
-var options: OptionsPanel
+## El menú del jugador (lo pone Main antes de agregarlo).
+var hub: InventoryPanel
+var options: OptionsPanel:
+	get:
+		return hub.options if hub else null
 var _open_button: Button
-var _panel: PanelContainer
-var _version: Button
 var _taps: int = 0
 var _last_tap: float = -10.0
 
@@ -25,11 +28,13 @@ var _last_tap: float = -10.0
 func _ready() -> void:
 	layer = 8
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group(&"menu_badge")
 	_open_button = Button.new()
 	_open_button.name = "MenuButton"
 	_open_button.add_to_group(&"top_buttons")
 	_open_button.text = tr("MENU")
 	_open_button.custom_minimum_size = Vector2(56, 26)
+	_open_button.focus_mode = Control.FOCUS_NONE
 	_open_button.add_theme_font_size_override("font_size", UiText.SIZE)
 	_open_button.anchor_left = 1.0
 	_open_button.anchor_right = 1.0
@@ -37,38 +42,12 @@ func _ready() -> void:
 	_open_button.offset_right = -8
 	_open_button.offset_top = 8
 	_open_button.offset_bottom = 34
+	_open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_open_button.pressed.connect(open)
 	add_child(_open_button)
-
-	_panel = PanelContainer.new()
-	_panel.name = "Panel"
-	_panel.set_anchors_preset(Control.PRESET_CENTER)
-	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	_panel.add_theme_stylebox_override("panel", UiKit.panel_style())
-	add_child(_panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	_panel.add_child(box)
-	_add(box, "Continue", tr("GAME_MENU_CONTINUE"), close, UiKit.GOLD)
-	_add(box, "Options", tr("GAME_MENU_OPTIONS"), open_options)
-	_add(box, "Title", tr("GAME_MENU_TITLE"), func() -> void:
-		close()
-		title_requested.emit())
-	_version = Button.new()
-	_version.name = "Version"
-	_version.flat = true
-	_version.focus_mode = Control.FOCUS_NONE
-	_version.text = tr("GAME_MENU_VERSION") % str(ProjectSettings.get_setting("application/config/version", ""))
-	_version.add_theme_font_size_override("font_size", UiText.SIZE)
-	_version.add_theme_color_override("font_color", Color(0.62, 0.58, 0.52))
-	_version.pressed.connect(tap_version)
-	box.add_child(_version)
-	_panel.visible = false
-
-	options = OptionsPanel.new()
-	add_child(options)
-	options.closed.connect(func() -> void: _panel.visible = true)
+	if hub:
+		hub.title_requested.connect(func() -> void: title_requested.emit())
+		hub.version_tapped.connect(tap_version)
 
 	fps = FpsCounter.new()
 	fps.name = "Fps"
@@ -79,38 +58,41 @@ func _ready() -> void:
 	_sync_fps()
 
 
-func _add(box: VBoxContainer, id: String, text: String, action: Callable, color: Color = UiKit.TEXT) -> Button:
-	var b: Button = UiKit.button(text, Vector2(200, 34), color)
-	b.name = id
-	b.pressed.connect(action)
-	box.add_child(b)
-	return b
+## "Menú +2" en dorado mientras haya puntos para repartir (lo llama el menú del jugador).
+func set_badge(points: int) -> void:
+	if _open_button == null:
+		return
+	_open_button.text = tr("MENU") + (" +%d" % points if points > 0 else "")
+	_open_button.add_theme_color_override("font_color", UiKit.GOLD if points > 0 else Color.WHITE)
+	# Se agranda hacia la izquierda para que entre el "+N".
+	var w: float = UiText.font().get_string_size(_open_button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x + 16.0
+	_open_button.offset_left = -8.0 - maxf(56.0, w)
 
 
+## Un botón del menú por nombre ("Close", "Title", "Version", "Tab_opciones"...).
 func button(id: String) -> Button:
-	return _panel.find_child(id, true, false) as Button
+	return hub.find_child(id, true, false) as Button if hub else null
 
 
 func is_open() -> bool:
-	return _panel.visible or options.visible
+	return hub != null and hub.is_open()
 
 
 func open() -> void:
 	_taps = 0
-	_panel.visible = true
-	options.visible = false
-	get_tree().paused = true
+	if hub:
+		hub.open()
 
 
 func close() -> void:
-	_panel.visible = false
-	options.visible = false
-	get_tree().paused = false
+	if hub:
+		hub.close()
 
 
 func open_options() -> void:
-	_panel.visible = false
-	options.open()
+	_taps = 0
+	if hub:
+		hub.open_tab("opciones")
 
 
 ## El gesto oculto: 5 toques seguidos sobre la versión abren el menú de desarrollo (solo con DevMode).
@@ -126,13 +108,18 @@ func tap_version() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var jb := event as InputEventJoypadButton
+	if jb and jb.pressed and jb.button_index == JOY_BUTTON_START and not is_open() and not get_tree().paused:
+		open()
+		get_viewport().set_input_as_handled()
+		return
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo:
 		return
 	if k.keycode == KEY_ESCAPE:
 		if is_open():
 			close()
-		else:
+		elif not get_tree().paused:
 			open()
 		get_viewport().set_input_as_handled()
 	elif k.keycode == KEY_F10 and DevMode.enabled():

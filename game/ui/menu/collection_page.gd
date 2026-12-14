@@ -1,0 +1,198 @@
+class_name CollectionPage
+extends Control
+## Pestaña Colección del menú del jugador (R3.6b), con dos hojas:
+## - Peces: el registro (los 12 en grilla; los que faltan, en silueta) con el récord de tamaño de cada uno y, abajo,
+##   cuántos pescaste y el más grande.
+## - Trofeos: la Corona del Rey en su pedestal (o su silueta), los jefes de la zona (vencidos o por vencer, de
+##   `data/menu.json` → jefes) y las cifras: piso más hondo y corazones.
+
+const FISH_SHEET: Texture2D = preload("res://assets/propio/peces.png")
+
+var sub: String = "peces"
+var _subs: Dictionary = {}
+var _fish: VBoxContainer
+var _trophies: Control
+
+
+func _init(page_size: Vector2) -> void:
+	size = page_size
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 6)
+	add_child(head)
+	var group := ButtonGroup.new()
+	for id: String in ["peces", "trofeos"]:
+		var b := MenuArt.button(tr({"peces": "COLLECTION_FISH", "trofeos": "COLLECTION_TROPHIES"}[id]), Vector2(120, 30))
+		b.name = "Sub_" + id
+		b.toggle_mode = true
+		b.button_group = group
+		var on: StyleBoxTexture = MenuArt.style("pestana_sel", 6)
+		b.add_theme_stylebox_override("pressed", on)
+		b.add_theme_stylebox_override("hover_pressed", on)
+		b.add_theme_color_override("font_pressed_color", UiKit.GOLD)
+		b.add_theme_color_override("font_hover_pressed_color", UiKit.GOLD)
+		b.pressed.connect(show_sub.bind(id))
+		head.add_child(b)
+		_subs[id] = b
+	_fish = VBoxContainer.new()
+	_fish.name = "FishLog"
+	_fish.position = Vector2(0, 38)
+	_fish.size = Vector2(page_size.x, page_size.y - 38)
+	_fish.add_theme_constant_override("separation", 6)
+	add_child(_fish)
+	_trophies = Control.new()
+	_trophies.name = "Trophies"
+	_trophies.position = Vector2(0, 38)
+	_trophies.size = Vector2(page_size.x, page_size.y - 38)
+	add_child(_trophies)
+
+
+func show_sub(id: String) -> void:
+	sub = id
+	refresh()
+
+
+func refresh() -> void:
+	for id: String in _subs:
+		(_subs[id] as Button).set_pressed_no_signal(id == sub)
+	_fish.visible = sub == "peces"
+	_trophies.visible = sub == "trofeos"
+	if sub == "peces":
+		_refresh_fish()
+	else:
+		_refresh_trophies()
+
+
+func _refresh_fish() -> void:
+	UiKit.clear(_fish)
+	var list: Array = Progress.fish_cfg()["peces"]
+	var got: int = list.filter(func(f: Dictionary) -> bool: return Progress.fish_records.has(f["id"])).size()
+	_fish.add_child(UiText.label(tr("FISH_LOG_TITLE") % [got, list.size()], UiText.SIZE, UiKit.GOLD))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
+	_fish.add_child(grid)
+	var cw: float = floorf((size.x - 8) / 3.0)
+	var biggest: String = ""
+	var total: int = 0
+	for i: int in list.size():
+		var f: Dictionary = list[i]
+		var id: String = str(f["id"])
+		var known: bool = Progress.fish_records.has(id)
+		total += int(Progress.fish.get(id, 0))
+		if known and (biggest == "" or int(Progress.fish_records[id]) > int(Progress.fish_records[biggest])):
+			biggest = id
+		# El ícono es el primer hijo de la celda (los tests miran la silueta).
+		var cell := Panel.new()
+		cell.name = "Fish_" + id
+		cell.custom_minimum_size = Vector2(cw, 40)
+		cell.add_theme_stylebox_override("panel", MenuArt.style("hueco" if not known else "tarjeta", 3))
+		var icon := TextureRect.new()
+		var at := AtlasTexture.new()
+		at.atlas = FISH_SHEET
+		at.region = Rect2(i * 32, 0, 32, 16)
+		icon.texture = at
+		icon.custom_minimum_size = Vector2(64, 32)
+		icon.stretch_mode = TextureRect.STRETCH_SCALE
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.modulate = Color.WHITE if known else Color(0, 0, 0, 0.8)
+		icon.position = Vector2(4, 4)
+		icon.size = icon.custom_minimum_size
+		cell.add_child(icon)
+		var info := VBoxContainer.new()
+		info.position = Vector2(72, 2)
+		info.add_theme_constant_override("separation", -2)
+		var nm := UiText.label(Progress.fish_name(id) if known else tr("FISH_UNKNOWN"), UiText.SIZE, UiKit.TEXT if known else UiKit.MUTED)
+		nm.clip_text = true
+		nm.custom_minimum_size = Vector2(cw - 76, 0)
+		info.add_child(nm)
+		if known:
+			info.add_child(UiText.label(tr("FISH_CM") % int(Progress.fish_records[id]), UiText.SIZE, UiKit.GOLD))
+		cell.add_child(info)
+		grid.add_child(cell)
+	if biggest != "":
+		_fish.add_child(UiText.label(tr("FISH_RECORD_LINE") % [total, Progress.fish_name(biggest), int(Progress.fish_records[biggest])], UiText.SIZE, UiKit.MUTED))
+
+
+func _refresh_trophies() -> void:
+	UiKit.clear(_trophies)
+	# La vitrina: la Corona del Rey (el trofeo de la zona 1) en su pedestal.
+	var mats: Dictionary = Progress.prog()["materiales"]
+	var showcase := Panel.new()
+	showcase.name = "Showcase"
+	showcase.add_theme_stylebox_override("panel", MenuArt.style("hueco"))
+	showcase.size = Vector2(148, _trophies.size.y)
+	_trophies.add_child(showcase)
+	var trophy_ids: Array = []
+	for id: String in mats:
+		if bool(mats[id].get("trofeo", false)):
+			trophy_ids.append(id)
+	var y: float = 6.0
+	for id: String in trophy_ids:
+		var have: bool = Progress.trophies.has(id)
+		var ped := TextureRect.new()
+		ped.texture = MenuArt.pedestal_texture()
+		ped.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ped.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ped.size = Vector2(128, 40)
+		ped.position = Vector2(10, y + 56)
+		showcase.add_child(ped)
+		var ic := UiKit.icon(load(mats[id]["icono"]), 3)
+		ic.name = "Trophy_" + id
+		ic.position = Vector2(50, y + 32)
+		ic.size = ic.custom_minimum_size
+		ic.modulate = Color.WHITE if have else Color(0, 0, 0, 0.75)
+		showcase.add_child(ic)
+		var nm := UiText.label(tr(mats[id]["nombre"]) if have else tr("FISH_UNKNOWN"), UiText.SIZE, UiKit.GOLD if have else UiKit.MUTED)
+		nm.position = Vector2(0, y + 100)
+		nm.size = Vector2(148, 18)
+		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		showcase.add_child(nm)
+		var sub_l := UiText.label(tr("TROPHY_STAYS") if have else tr("TROPHY_LOCKED"), UiText.SIZE, UiKit.MUTED)
+		sub_l.position = Vector2(8, y + 122)
+		sub_l.custom_minimum_size = Vector2(132, 0)
+		sub_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sub_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		showcase.add_child(sub_l)
+		y += 170.0
+	# Los jefes de la zona.
+	var list := VBoxContainer.new()
+	list.name = "Bosses"
+	list.position = Vector2(158, 0)
+	list.add_theme_constant_override("separation", 3)
+	_trophies.add_child(list)
+	var w: float = _trophies.size.x - 158
+	var beaten: int = 0
+	for j: Dictionary in MenuArt.data()["jefes"]:
+		var done: bool = DungeonState.is_cleared(str(j["piso"]), str(j["sala"]))
+		if str(j["nombre"]) == "KING_NAME":
+			done = done or int(Progress.story.get("rey", 0)) > 0
+		beaten += 1 if done else 0
+		var row := Control.new()
+		row.custom_minimum_size = Vector2(w, 30)
+		var hole := Panel.new()
+		hole.add_theme_stylebox_override("panel", MenuArt.style("hueco_sel" if done else "hueco"))
+		hole.size = Vector2(30, 30)
+		row.add_child(hole)
+		var ic := UiKit.icon(load(j["icono"]), 1)
+		ic.position = Vector2(7, 7)
+		ic.size = Vector2(16, 16)
+		ic.modulate = Color.WHITE if done else Color(0, 0, 0, 0.7)
+		row.add_child(ic)
+		var nm := UiText.label(tr(j["nombre"]) if done else tr("BOSS_UNKNOWN"), UiText.SIZE, UiKit.TEXT if done else UiKit.MUTED)
+		nm.position = Vector2(38, 6)
+		nm.size = Vector2(w - 110, 18)
+		nm.clip_text = true
+		row.add_child(nm)
+		var floor_l := UiText.label(tr("FLOOR_N") % int(str(j["piso"]).right(1)), UiText.SIZE, UiKit.GOOD if done else UiKit.MUTED)
+		floor_l.position = Vector2(w - 72, 6)
+		floor_l.size = Vector2(70, 18)
+		floor_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		row.add_child(floor_l)
+		list.add_child(row)
+	var per: int = int(Progress.prog()["corazones"]["por_corazon"])
+	var stats := UiText.label(tr("TROPHY_STATS") % [beaten, (MenuArt.data()["jefes"] as Array).size(), Progress.deepest, Progress.hearts(), Progress.heart_frags % per, per], UiText.SIZE, UiKit.MUTED)
+	stats.position = Vector2(158, _trophies.size.y - 40)
+	stats.custom_minimum_size = Vector2(w, 0)
+	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_trophies.add_child(stats)

@@ -322,6 +322,36 @@
 				1
 			],
 			"volume_db": -3
+		},
+		"menu_open": {
+			"files": [
+				"res://assets/propio/menu_abrir.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -8
+		},
+		"menu_close": {
+			"files": [
+				"res://assets/propio/menu_cerrar.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -9
+		},
+		"menu_tab": {
+			"files": [
+				"res://assets/propio/menu_pestana.wav"
+			],
+			"pitch": [
+				0.95,
+				1.08
+			],
+			"volume_db": -10
 		}
 	},
 	"music": {

@@ -1,5 +1,6 @@
 extends "res://tests/test_base.gd"
-## Menú del jugador (R2.0): Continuar, Opciones (música, efectos, vibración, FPS) y Volver al título con guardado.
+## Menú del jugador (R2.0; desde R3.6b es uno solo, con pestañas): el botón Menú lo abre en Equipo, Cerrar lo cierra,
+## la pestaña Opciones (música, efectos, vibración, FPS) y Volver al título con guardado.
 ## El menú de desarrollo no tiene botón y solo se abre con DevMode (nunca en el juego exportado).
 
 
@@ -14,16 +15,17 @@ func _initialize() -> void:
 	_check(gm.get_node_or_null("MenuButton") != null, "botón Menú arriba a la derecha")
 	_check(main.menu.find_child("MenuButton", true, false) == null, "el menú de desarrollo ya no tiene botón")
 	(gm.get_node("MenuButton") as Button).pressed.emit()
-	_check(gm.is_open() and paused, "Menú abre el panel y pausa")
-	for id: String in ["Continue", "Options", "Title"]:
-		_check(gm.button(id) != null and gm.button(id).visible, "tiene el botón %s" % id)
-	gm.button("Continue").pressed.emit()
-	_check(not gm.is_open() and not paused, "Continuar cierra y despausa")
+	_check(gm.is_open() and paused, "Menú abre el menú del jugador y pausa")
+	_check_eq(main.inventory.current_tab(), "equipo", "abre en Equipo")
+	for id: String in ["Close", "Tab_opciones", "Title", "Version"]:
+		_check(gm.button(id) != null, "tiene el botón %s" % id)
+	gm.button("Close").pressed.emit()
+	_check(not gm.is_open() and not paused, "Cerrar cierra y despausa")
 
 	_section("Opciones")
 	gm.open()
-	gm.button("Options").pressed.emit()
-	_check(gm.options.visible, "Opciones abre el panel de opciones")
+	gm.button("Tab_opciones").pressed.emit()
+	_check(gm.options.is_visible_in_tree(), "la pestaña Opciones muestra las opciones")
 	for key: String in ["music_volume", "sfx_volume", "vibration", "show_fps"]:
 		_check(gm.options.find_child(key + ("_up" if key.ends_with("volume") else ""), true, false) != null, "opción %s" % key)
 	var sfx_before: float = settings.sfx_volume
@@ -40,8 +42,11 @@ func _initialize() -> void:
 	_check(gm.fps.visible, "Mostrar FPS los prende")
 	gm.options.toggle(&"show_fps")
 	_check(not gm.fps.visible, "y los apaga")
-	gm.options.close()
-	_check(gm.is_open() and not gm.options.visible, "Volver de Opciones vuelve al menú")
+	gm.button("Tab_equipo").pressed.emit()
+	_check(gm.is_open() and not gm.options.is_visible_in_tree(), "otra pestaña esconde las opciones y el menú sigue abierto")
+	gm.close()
+	gm.open_options()
+	_check(gm.is_open() and main.inventory.current_tab() == "opciones", "open_options abre directo en Opciones")
 	gm.close()
 
 	_section("Menú de desarrollo")
