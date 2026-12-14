@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-14, al cerrar R3.5 (luz, interiores y plaza). Versión **0.18.1** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-14, al cerrar R3.6a (ojos nuevos). Versión **0.18.2** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -50,6 +50,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.4a, luz 2D en la mazmorra (v0.18.0):** los pisos 1 a 5 con mapas de normales hechos de antemano (`importar.js` → `assets/normales/`), antorchas con relieve y solo las luces de la sala que se ve; con luz 2D va igual o más rápido que antes, así que no hizo falta la opción de calidad. La aldea no cambia. → `docs/decisiones-r3.md`, `docs/capturas-pulido/luz-mazmorra/`.
 - **R3.4b, muestra del camino B (sin cambios en el juego):** la casa H y un tramo de pared con columna modelados en Blender por script, pasados a la paleta del juego con contorno y comparados con el juego y con A de día, al atardecer, de noche y en la mazmorra; veredicto y costo de las 22 casas. → `docs/capturas-muestra-grafica/README.md`.
 - **R3.5, cierre de la luz, interiores y plaza separada (v0.18.1):** la luz de la mazmorra sin sus tres pendientes (centro que se lee, columnas sin verde, puertas sin quemar), luz 2D en los nueve interiores (más rápidos que antes), la plaza despejada con una plazoleta del tablero cruzando el puente y seis casas al sur del arroyo; una ronda de pulido y el primer día igual o más corto. → `docs/decisiones-r3.md`, `docs/capturas-pulido/plaza/`, `docs/capturas-r3/r3-5/`.
+- **R3.6a, ojos nuevos (v0.18.2):** el recorrido automático llega hasta el Rey y la fiesta sin trabarse, el cofre de la plaza se ve de noche y un subagente opinó viendo solo las 80 capturas; se arreglaron las cosas chicas (avisos encimados, HUD que no se leía, carteles de victoria, objetivos, lluvia del primer día). → `docs/revision/ojos-nuevos-r3.md`, `docs/decisiones-r3.md`.
 
 ## Decisiones vigentes más importantes
 
@@ -83,9 +84,12 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b) y R3.5 (luz, interiores y plaza).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza) y R3.6a (ojos nuevos).
 
-**R3.5 hecho.** Queda a decidir por el usuario (`docs/capturas-muestra-grafica/`): luz 2D en la aldea y si las casas van con el camino B. Pendientes chicos de la plaza: el cofre junto a la fuente se lee poco de noche y el robot del recorrido se traba frente a la estatua (viene de R2). No avanzar con la aldea sin su OK.
+**R3.6 en curso** (pedido del 2026-12-14: R3.6a ojos nuevos, R3.6b menú nuevo; cada uno con decisiones, estado, suite, commit, push e itch). No tocar `.claude/settings.json` ni la regla del oro.
+- Hecho: R3.6a (v0.18.2).
+- **Retomar en R3.6b (v0.18.3), menú nuevo:** menú del jugador para celular en horizontal, con pestañas grandes, táctil y mando: Equipo (espada y coraza con nombre, tier y aspecto; ranura de accesorio; herramientas), Bolsa, Diario (misiones y "Ahora:"), Mapa, Colección (peces y récords; trofeos con la Corona del Rey) y Opciones. Que se lea lindo (biblia de arte) y abra y cierre rápido y con sensación; tests y una ronda de `/pulido-visual`. De los ojos nuevos van ahí: "Bolsa +N" encima de "Menú", el fondo del menú de pausa, el "estás acá" del mapa y la leyenda del mapa. Hoy están `GameMenu`, `InventoryPanel` (personaje, puntos, diario, pesca) y `MapPanel` por separado.
+- **Para que decida el usuario:** las grandes de `docs/revision/ojos-nuevos-r3.md` ("Para que decidas") y, de antes, la luz 2D en la aldea y el camino B (`docs/capturas-muestra-grafica/`).
 
 Antes de R3:
 

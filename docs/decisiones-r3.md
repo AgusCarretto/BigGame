@@ -110,3 +110,24 @@ La regla y los nombres están en `docs/diseno/progresion.md` (escrito en este su
 - Piezas sueltas fuera de la grilla (`recipe.sueltos`, `Village._build_loose`): macetas, canasta y balde, del arte que ya había.
 - Primer día (`tools/recorrido.gd`): la primera sala llega a los 160 s, contra 163 s con la plaza vieja en la misma versión. Los 96 s de R2 eran antes de la voz del prólogo (R2.6); la plaza no los empeora.
 - Pulido: una ronda, como se pidió (`docs/capturas-pulido/plaza/`; 12 defectos, 2 pendientes). FPS de la región 264 → 271.
+
+## R3.6a, ojos nuevos (v0.18.2)
+
+**Recorrido (`tools/recorrido.gd`):**
+- Se trababa frente a la estatua porque caminaba hasta el centro de Don Elías y lo empujaba. Ahora se frena cuando lo que busca muestra su globito o ya le queda a tiro, como un jugador, y usa eso aunque Simón esté más cerca (`_arrived`, `_use_at`). La caminata a Elías pasó de 6,4 s con 4 trabas a 0 s sin ninguna, y la primera sala llega a los 156 s (`datos_despues.txt`).
+- Al volver le cuenta a Elías (lo que pide el "Ahora:"). Después recorre los pisos 2 a 5 por atajo (`Main._new_incursion`, como el menú de desarrollo): unas salas por piso, el jefe de cada uno, el Rey con su remate y la fiesta. Sin daño, pero sin tocar el máximo de vida (el HUD se ve como el de un jugador). Son 80 capturas, en unos 5 minutos.
+- Si la ventana se minimiza deja de dibujar y las capturas salen congeladas: se restaura antes de cada captura, y una captura igual a la anterior se anota en `datos.txt`.
+
+**Cofre de la plaza:** una luz cálida chica que se prende con los faroles (`Village.add_night_light`, `recipe.luz.cofre`). Lado a lado en `docs/capturas-r3/r3-6a/`.
+
+**Ojos nuevos:** un subagente miró solo las 80 capturas, sin docs ni código. Su opinión y las tareas que salieron están en `docs/revision/ojos-nuevos-r3.md`. Se arreglaron las chicas:
+- el "Ahora:" es un aviso suave y no se dibuja sobre un panel;
+- durante el remate de un jefe esperan los avisos (nivel, sala limpia: se mira un cuadro después, porque la sala avisa antes de que empiece el remate) y al jugador no le pegan (`feel.remate.mensajes` 3,2 s y `mensajes_rey` 9,5 s);
+- los globos se van al abrir un diálogo, y la caja del diálogo es opaca;
+- el bloque del HUD baja al 60 % y no al 30 % sobre algo importante;
+- los textos del objetivo de los pisos 2 y 5;
+- el cartel de victoria va arriba del centro y en dos renglones si no entra;
+- la explicación del "+N" se va sin oro de bajada, y el "+0" no se muestra;
+- los días 1 y 2 de la partida, sin lluvia (`clima.json` → `dias_despejados`).
+
+Las grandes quedan para el usuario (lista en el mismo archivo); las del menú van en R3.6b. Test: `tests/eyes_r3_test.gd`.

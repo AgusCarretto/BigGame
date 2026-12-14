@@ -108,7 +108,9 @@
 			"lenta_dura": 0.9,
 			"musica_vuelve": 1.8,
 			"rey_frase": 2.6,
-			"sello": 2.6
+			"sello": 2.6,
+			"mensajes": 3.2,
+			"mensajes_rey": 9.5
 		},
 		"hurt_vibration_ms": 60,
 		"hurt_hitstop": 0.07,

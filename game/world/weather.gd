@@ -28,6 +28,8 @@ static func cfg() -> Dictionary:
 static func of_day(day: int) -> String:
 	if forced != "":
 		return forced
+	if (cfg().get("dias_despejados", []) as Array).has(float(day)):
+		return "despejado"
 	var r := RandomNumberGenerator.new()
 	r.seed = hash([day, SALT])
 	var roll: float = r.randf()

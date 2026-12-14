@@ -108,6 +108,8 @@ var _altar: Altar
 @onready var menu: DebugMenu = $DebugMenu
 ## Menú del jugador: Continuar, Opciones y Volver al título.
 var game_menu: GameMenu
+## Hasta cuándo (ms) esperan los avisos (el remate de un jefe): `_hold_messages`.
+var _quiet_until: int = 0
 ## El primer día y los regresos (Story): escenas, Simón acompañando, "Ahora:" y la brújula.
 var story: StoryDirector
 @onready var shop: ShopPanel = $ShopPanel
@@ -600,7 +602,14 @@ func _build() -> void:
 		var df := DungeonFloor.new()
 		df.plan_path = _room_cfg["piso_json"]
 		room = df
-		df.message.connect(func(text: String) -> void: toast.show_text(text))
+		df.message.connect(func(text: String) -> void:
+			# "¡Sala limpia!" sobra mientras el cartel del jefe vencido ya lo dice. La sala avisa antes de que el remate
+			# marque el silencio (se conectó primero): se mira un cuadro después.
+			if text == tr("ROOM_CLEAR"):
+				await get_tree().process_frame
+				if quiet():
+					return
+			toast.show_text(text))
 		df.sound.connect(_sfx)
 		df.keys_changed.connect(func() -> void:
 			_refresh_hud()
@@ -1321,6 +1330,7 @@ func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D, who: Node
 ## R2.4, remate del Capitán: pausa, destello, cámara lenta, se desarma en huesos, el oro salta (`_drop_gold`), una
 ## victoria corta en vez de la música y el cartel grande. Los valores, en `combat.json` → `feel.remate`.
 func _captain_finale(cap: CaptainSkeleton, banner: String = "") -> void:
+	_hold_messages("mensajes")
 	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
 	var at: Vector2 = cap.global_position
 	fx.hitstop(float(cfg["pausa"]))
@@ -1435,6 +1445,7 @@ func _build_king_portal() -> void:
 ## lenta; de rodillas dice su última frase; se desarma (la corona rueda); el sello del piso se rompe y la luz del fondo
 ## se apaga; el cartel del Rey y el de la zona completada; se abre el portal. Valores en combat.json → feel.remate.
 func _king_finale(k: SkeletonKing) -> void:
+	_hold_messages("mensajes_rey")
 	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
 	var at: Vector2 = k.global_position
 	var df: DungeonFloor = room as DungeonFloor if room is DungeonFloor else null
@@ -1557,6 +1568,7 @@ func _twin_finale(t: TwinCaptain) -> void:
 		_sfx("bones", 0.8)
 		toast.show_text(tr("TWIN_RAGE"), HUD_GOLD)
 		return
+	_hold_messages("mensajes")
 	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
 	var at2: Vector2 = t.global_position
 	fx.hitstop(float(cfg["pausa"]))
@@ -1586,6 +1598,7 @@ func _twin_finale(t: TwinCaptain) -> void:
 ## M5.1, remate de la Baba Reina (como el del Capitán): pausa, destello, sacudida, revienta en gotas que caen y quedan
 ## como charcos, la corona sale volando y rueda, y el cartel grande. Valores en combat.json → feel.remate.
 func _queen_finale(q: QueenSlime) -> void:
+	_hold_messages("mensajes")
 	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
 	var at: Vector2 = q.global_position
 	fx.hitstop(float(cfg["pausa"]))
@@ -1619,6 +1632,7 @@ func _queen_finale(q: QueenSlime) -> void:
 
 ## M5.2: el Gusano de Roca grande se desarma en piedras y cristales; los gusanos chicos que quedan se hunden con él.
 func _worm_finale(w: BigWorm) -> void:
+	_hold_messages("mensajes")
 	var cfg: Dictionary = CombatData.player()["feel"]["remate"]
 	var at: Vector2 = w.global_position
 	fx.hitstop(float(cfg["pausa"]))
@@ -2125,7 +2139,26 @@ func gain_xp(n: int) -> void:
 
 
 ## Subir de nivel: destello, luz dorada, chispas, sonido, cartel y vida llena.
+## R3.6a: mientras pasa el remate de un jefe (`combat.json` → `feel.remate`, `key`: segundos) los avisos esperan
+## y al jugador no le pega nadie (los refuerzos que quedan pegaban en plena celebración: ojos nuevos R3).
+func _hold_messages(key: String) -> void:
+	var secs: float = float(CombatData.player()["feel"]["remate"].get(key, 3.0))
+	_quiet_until = maxi(_quiet_until, Time.get_ticks_msec() + int(secs * 1000.0))
+	if is_instance_valid(player):
+		player.get_health().make_invulnerable(secs)
+
+
+func quiet() -> bool:
+	return Time.get_ticks_msec() < _quiet_until
+
+
 func _celebrate_level() -> void:
+	# R3.6a: durante el remate de un jefe (su última frase, los carteles) el festejo espera a que termine. El remate
+	# se conecta antes que _on_enemy_defeated, así que ya marcó el silencio cuando llega la experiencia.
+	while quiet():
+		await get_tree().create_timer(0.2, true, false, true).timeout
+		if not is_instance_valid(player):
+			return
 	_sfx("levelup")
 	var fx_node := LevelUpFx.new()
 	player.add_child(fx_node)

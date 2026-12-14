@@ -1,5 +1,6 @@
 {
-	"_comentario": "R3.2: el clima de cada día (Weather). Se sortea con el día y la semilla fija: el mismo día de la misma partida tiene siempre el mismo clima. probabilidades: de cada clima (el resto, despejado). lluvia: cuántas gotas, qué tan oscuro se pone (0 a 1), cuántas onditas por segundo hacen las gotas en el agua y qué tan visibles son las gotas (alfa).",
+	"_comentario": "R3.2: el clima de cada día (Weather). Se sortea con el día y la semilla fija: el mismo día de la misma partida tiene siempre el mismo clima. probabilidades: de cada clima (el resto, despejado). lluvia: cuántas gotas, qué tan oscuro se pone (0 a 1), cuántas onditas por segundo hacen las gotas en el agua y qué tan visibles son las gotas (alfa). R3.6a: dias_despejados, los primeros días de la partida siempre despejados (la primera impresión de la aldea no es con lluvia).",
+	"dias_despejados": [1, 2],
 	"probabilidades": {
 		"lluvia": 0.22,
 		"nublado": 0.3

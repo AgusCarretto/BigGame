@@ -38,7 +38,7 @@ func _initialize() -> void:
 	main.room.add_child(thing)
 	thing.global_position = main.get_viewport().get_canvas_transform().affine_inverse() * (hud.screen_rect().get_center() + Vector2(0, 30))
 	await _real(0.6)
-	_check(hud.see_through() < 0.5, "el bloque se vuelve transparente (%.2f)" % hud.see_through())
+	_check(hud.see_through() < 0.7, "el bloque se vuelve transparente (%.2f)" % hud.see_through())
 	_check(hud.vital_alpha() >= Hud.VITAL_MIN - 0.001, "la vida y \"Ahora:\" no bajan del 80 %% (%.2f)" % hud.vital_alpha())
 	thing.queue_free()
 

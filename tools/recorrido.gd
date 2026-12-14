@@ -192,7 +192,7 @@ func _follow_story() -> void:
 		var from_room: String = main.room_id
 		await _walk(target, "→ %s" % goal)
 		await _shot("objetivo_%s" % Story.stage())
-		await _use_focused()
+		await _use_at(target)
 		await _wait(0.5)
 		if main.room_id != from_room and not (main.room is DungeonFloor):
 			await _wait(1.0)
@@ -280,7 +280,7 @@ func _back_home() -> void:
 			break
 		_note("Ahora: %s" % Story.now_text())
 		await _walk(target, "→ %s" % Story.now_text())
-		await _use_focused()
+		await _use_at(target)
 		await _wait(0.6)
 		if main.dialog.is_open():
 			await _read_dialog("vuelta")
@@ -496,11 +496,36 @@ func _walk_direct(to: Vector2) -> float:
 	return (Time.get_ticks_msec() - t0) / 1000.0
 
 
-## Ya llegó: lo que está a tiro (el globito que ve el jugador) es lo que estaba buscando.
+## Ya llegó: lo que está a tiro (el globito que ve el jugador) es lo que estaba buscando, o lo que busca ya le queda
+## a tiro aunque otro (Simón, que camina al lado) esté más cerca. Así no empuja a nadie.
 func _arrived(to: Vector2) -> bool:
 	main.interaction.refresh()
 	var it: Node2D = main.interaction.focused
-	return is_instance_valid(it) and it.global_position.distance_to(to) < ARRIVE
+	if is_instance_valid(it) and it.global_position.distance_to(to) < ARRIVE:
+		return true
+	var want: Interactable = _interactable_at(to)
+	return want != null and main.player.global_position.distance_to(want.global_position) <= want.reach
+
+
+## Lo que se usa en ese punto (el Interactable más cercano a `at`, a menos de ARRIVE).
+func _interactable_at(at: Vector2) -> Interactable:
+	var best: Interactable = null
+	for n: Node in get_nodes_in_group(&"interactables"):
+		var it := n as Interactable
+		if it and it.enabled and it.is_visible_in_tree() and it.global_position.distance_to(at) < ARRIVE:
+			if best == null or it.global_position.distance_to(at) < best.global_position.distance_to(at):
+				best = it
+	return best
+
+
+## Usa lo que está en `at` (tocar su globito); si no hay nada ahí, lo que esté a tiro.
+func _use_at(at: Vector2) -> void:
+	var it: Interactable = _interactable_at(at)
+	if it and main.player.global_position.distance_to(it.global_position) <= it.reach:
+		it.interact()
+		await _wait(0.5)
+	else:
+		await _use_focused()
 
 
 func _length(pts: PackedVector2Array) -> float:

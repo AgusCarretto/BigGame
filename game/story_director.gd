@@ -250,7 +250,7 @@ func _now_toast() -> void:
 	if not is_instance_valid(main) or main.dialog.is_open():
 		return
 	if Story.stage() != "libre" or Story.now_text() != "":
-		main.toast.show_text(tr("NOW_LABEL") % Story.now_text(), Color(1.0, 0.88, 0.5))
+		main.toast.show_text(tr("NOW_LABEL") % Story.now_text(), Color(1.0, 0.88, 0.5), true)
 
 
 func _refresh_hud() -> void:

@@ -12,6 +12,8 @@ var avoid: Callable
 var _label: Label
 var _fade: ColorRect
 var _tween: Tween
+## R3.6a: un aviso suave (el "Ahora:") no se dibuja encima de un panel abierto (con el juego en pausa).
+var _soft: bool = false
 
 
 func _ready() -> void:
@@ -46,7 +48,9 @@ func screen_rect() -> Rect2:
 	return Rect2(Vector2(320 - WIDTH / 2.0, _label.offset_top), Vector2(WIDTH, _label.get_minimum_size().y))
 
 
-func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75)) -> void:
+func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75), soft: bool = false) -> void:
+	_soft = soft
+	_label.visible = not (soft and get_tree().paused)
 	_label.text = text
 	_label.offset_top = TOP
 	if avoid.is_valid():
@@ -60,6 +64,11 @@ func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75)) -> void:
 	_tween.tween_property(_label, "modulate:a", 1.0, 0.15)
 	_tween.tween_interval(1.6)
 	_tween.tween_property(_label, "modulate:a", 0.0, 0.4)
+
+
+func _process(_delta: float) -> void:
+	if _soft:
+		_label.visible = not get_tree().paused
 
 
 ## Lo saca ya (al abrir el mapa, para que no quede encima).

@@ -44,7 +44,10 @@ func _ready() -> void:
 	panel.position = BOX.position
 	panel.size = BOX.size
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_theme_stylebox_override("panel", ShopPanel.panel_style())
+	# R3.6a: opaca, para que no se vean el HUD ni los botones a través.
+	var box_style: StyleBoxFlat = ShopPanel.panel_style()
+	box_style.bg_color.a = 1.0
+	panel.add_theme_stylebox_override("panel", box_style)
 	_root.add_child(panel)
 
 	# Retrato: marco oscuro con borde dorado y el NPC recortado de los hombros para arriba.
@@ -116,6 +119,7 @@ func open(speaker: String, character: String, text: String, options: Array) -> v
 		b.pressed.connect(press.bind(i))
 		_options_box.add_child(b)
 	_root.visible = true
+	get_tree().call_group(&"speech_bubbles", &"hide_now")
 	get_tree().paused = true
 	# El texto aparece de a poco.
 	_text.visible_ratio = 0.0

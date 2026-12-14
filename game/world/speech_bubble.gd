@@ -12,6 +12,7 @@ var _tween: Tween
 
 
 func _ready() -> void:
+	add_to_group(&"speech_bubbles")
 	z_index = 55
 	z_as_relative = false
 	_panel = PanelContainer.new()
@@ -32,6 +33,14 @@ func _ready() -> void:
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.custom_minimum_size = Vector2(0, 0)
 	_panel.add_child(_label)
+	modulate.a = 0.0
+	visible = false
+
+
+## R3.6a: se va ya (al abrir un diálogo: que no hable dos veces a la vez).
+func hide_now() -> void:
+	if _tween:
+		_tween.kill()
 	modulate.a = 0.0
 	visible = false
 

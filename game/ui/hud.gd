@@ -66,7 +66,8 @@ var _needle: float = 0.0
 var _needle_t: float = 0.0
 ## R2.2: si algo importante del mundo (el jugador, un enemigo, algo que se usa, la estatua) queda debajo del HUD o
 ## de los botones de arriba, se vuelven casi transparentes para que se lea lo de abajo.
-const SEE_THROUGH: float = 0.3
+## R3.6a: 0,3 dejaba el nivel, el oro, las llaves y la hora ilegibles (ojos nuevos R3): ahora 0,6.
+const SEE_THROUGH: float = 0.6
 ## R2.5: la vida y "Ahora:" van en su propio lienzo (_vital) y nunca bajan de esta opacidad.
 const VITAL_MIN: float = 0.8
 ## Cartel de llegada: abajo al centro, lejos del HUD, del aviso y de los carteles del mundo de arriba.
@@ -138,6 +139,9 @@ func _tick_run_hint() -> void:
 	var real: float = clampf(float(now - _run_hint_ms) / 1000.0, 0.0, 0.25)
 	_run_hint_ms = now
 	_run_hint = maxf(0.0, _run_hint - real)
+	# R3.6a: sin oro de bajada (ya se guardó al salir) la explicación no corresponde.
+	if _run <= 0:
+		_run_hint = 0.0
 	if _run > 0 and roundi(_run_shown) > 0 and not bool(Progress.story.get(RUN_HINT_KEY, false)):
 		Progress.story[RUN_HINT_KEY] = true
 		_run_hint = RUN_HINT_TIME
@@ -488,7 +492,7 @@ func _on_draw() -> void:
 	var gold_text := str(_banked)
 	_text(Vector2(p.x + 14, gy), gold_text, GOLD)
 	var gx: float = p.x + 14 + _w(gold_text)
-	if _run > 0:
+	if _run > 0 and roundi(_run_shown) > 0:
 		# R2.5: bolsita verde + "+N" (lo que llevás encima en esta bajada).
 		_run_tag_x = p.x + 20 + _w(gold_text)
 		_draw_pouch(Vector2(_run_tag_x, gy - 9))
