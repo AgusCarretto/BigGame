@@ -315,6 +315,10 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Sin el dash: `TouchControls.sync_dash` esconde el botón y `Player.try_dodge` no hace nada. Números en `combat.json` → `dodge` (`invuln`, `cooldown`; `Player.dash_cooldown` con la Agilidad). Los tests que esquivan llaman antes a `Progress.learn_skill("dash")`.
   - Pisos 1 a 3 sin dash: `tests/avoid_test.gd` (aviso contra tiempo de salir caminando). Dificultad con daño real: `tools/simular_dificultad.gd`. Guardado v4.
   - `tests/dash_test.gd`; capturas `-- c`.
+- **Arreglo 0.19.3, menú con el dedo:** decisiones al final de `docs/decisiones-r3.7.md`.
+  - Nunca soltar el foco al tocar: el botón lo toma al apretar y, si lo pierde antes de soltar, no se aprieta. Godot ya esconde el contorno del foco que llega por toque o clic; para el mando, `InventoryPanel._focus_shown` (`has_focus(true)`).
+  - Con un `DialogBox` abierto (grupo `dialog_box`) el menú no se abre.
+  - Los botones de la interfaz se prueban con toques de verdad (`Input.parse_input_event` de `InputEventScreenTouch`), no con `pressed.emit()`: `tests/menu_touch_test.gd` (también en ventana: `--windowed --resolution 1560x720`).
 
 ## Pendiente de decidir
 

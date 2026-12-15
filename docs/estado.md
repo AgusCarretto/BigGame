@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-15, al cerrar R3.7c (dash aprendido) y con eso R3.7. Versión **0.19.2** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-15, al cerrar el arreglo urgente del menú con el dedo (después de R3.7). Versión **0.19.3** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -56,6 +56,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.7a, corazones (v0.19.0):** la vida es en corazones partidos en cuartos (1 corazón = 20, un cuarto = 5; todo daño y cura al jugador va en cuartos); se arranca con 5 y el tope es 20 (dos filas de 10); animaciones al perder, curar, completar y ganar un corazón, y latido con 1 o menos. Pedazos únicos (4 = un corazón y cura completa): en la zona 1, la Baba Reina, los Capitanes gemelos, un nicho del piso 3 tras una pared que late y el estanque de las runas; el Rey da un corazón entero. La coraza resta cuartos, la poción cura 3 corazones (4 con el amuleto). Partidas viejas: se descartan con aviso (`Progress.PARTIDA_V`). → `docs/decisiones-r3.7.md`, `docs/capturas-r3/r3-7/a/`.
 - **R3.7b, atributos (v0.19.1):** Fuerza (daño, sube poco), Agilidad (velocidad al caminar y de ataque; la recarga del dash cuando se aprenda) y Suerte (crítico dorado y mejor botín), sin Vida, con topes en `data/atributos.json`; el "+" muestra qué cambia antes de confirmar; la primera vez que hay puntos, un cartel lleva a Equipo en un momento tranquilo. La magia queda para la zona 2 o 3 (`docs/diseno/progresion.md` §11). → `docs/decisiones-r3.7.md`, `docs/capturas-r3/r3-7/b/`.
 - **R3.7c, dash aprendido (v0.19.2):** el esquive no está al empezar (ni botón ni textos); se aprende como dash al vencer al Gusano de Roca (`data/habilidades.json`), con la mochila y la nota del aventurero y una práctica de tres marcas. Invulnerable 0,15 s, recarga de 1 s en el botón, sin encadenar. En los pisos 1 a 3 todo ataque se evita caminando (`tests/avoid_test.gd`; los mordiscos de los gusanos avisan más); `data/dificultad.json` rebalanceada (puntos de Fuerza, agresividad 1,2 y 1,25 en los pisos 4 y 5) y simulada con daño real (`tools/simular_dificultad.gd`). Guardado v4. → `docs/decisiones-r3.7.md`, `docs/capturas-r3/r3-7/c/`.
+- **Arreglo urgente (v0.19.3), el menú con el dedo:** en el celular el menú del jugador quedaba trabado (solo respondía el personaje de Equipo). Causa: el menú soltaba el foco con cada toque y el botón perdía la pulsación antes de levantar el dedo (desde R3.6b, v0.18.3). Además, el aviso de puntos podía abrir el menú debajo del cartel y dejar el juego en pausa. Test solo con toques (`tests/menu_touch_test.gd`), probado en ventanas de celular y en la web con emulación táctil. → `docs/decisiones-r3.7.md` (al final), `docs/capturas-r3/r3-7/arreglo-0.19.3/`.
 
 ## Decisiones vigentes más importantes
 
@@ -93,7 +94,7 @@ Resumidas; el detalle está en el doc de cada una.
 
 **R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza), R3.6a (ojos nuevos), R3.6b (menú nuevo), R3.6c (el menú en el juego), R3.7a (corazones), R3.7b (atributos) y R3.7c (dash aprendido).
 
-**R3.7 cerrado** (pedido del 2026-12-15: corazones, stats nuevas y dash aprendido; detalle y tabla de dificultad en `docs/decisiones-r3.7.md`). Falta probarlo a mano en el celular: el HUD de corazones, la vista previa de los puntos, la escena y la práctica del dash, y los pisos 1 a 3 caminando. No tocar `.claude/settings.json` ni la regla del oro.
+**R3.7 cerrado** (pedido del 2026-12-15: corazones, stats nuevas y dash aprendido; detalle y tabla de dificultad en `docs/decisiones-r3.7.md`). Falta probarlo a mano en el celular (el menú con el dedo ya se arregló en la 0.19.3; confirmarlo en un celular real): el HUD de corazones, la vista previa de los puntos, la escena y la práctica del dash, y los pisos 1 a 3 caminando. No tocar `.claude/settings.json` ni la regla del oro.
 - **Para que decida el usuario:** las grandes de `docs/revision/ojos-nuevos-r3.md` ("Para que decidas"); y, de antes, la luz 2D en la aldea y el camino B (`docs/capturas-muestra-grafica/`).
 - Sin pedido nuevo, lo que sigue es lo de "Antes de R3" (abajo): una prueba de un tester de punta a punta o la zona 2.
 

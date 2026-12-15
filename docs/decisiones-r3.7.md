@@ -275,3 +275,57 @@ pedazos escondidos (6 corazones), todo aguanta un 20 % más.
 `docs/capturas-r3/r3-7/c/` (`tools/capturas_r3_7.gd -- c`): los botones antes (plaza y mazmorra, sin dash), la
 mochila, las tres líneas de la escena, "¡Aprendiste el dash!", las marcas de la práctica, un dash por las marcas, la
 recarga en el botón y los botones después.
+
+## Arreglo urgente (v0.19.3): el menú trabado con el dedo
+
+Visto en un celular con la 0.19.2 de itch: al abrir el menú del jugador solo respondía el personaje de Equipo (prueba
+la espada); ni las pestañas, ni Cerrar, ni ningún otro botón. El jugador quedaba trabado.
+
+### Causa
+
+`InventoryPanel._input`, con cada toque o clic, pedía soltar el foco al final del cuadro
+(`gui_release_focus.call_deferred()`) para que no quedara el contorno. Pero un botón toma el foco al apretar y, si lo
+pierde antes de que se levante el dedo, Godot cancela la pulsación (`BaseButton` en `FOCUS_EXIT`): al soltar ya no se
+aprieta. Por eso fallaba todo lo que actúa al soltar (todos los botones) y solo andaba lo que actúa al apretar (el
+escenario del personaje, `EquipPage` → `Stage.gui_input`).
+
+- No es de R3.7: está desde R3.6b (v0.18.3, `fd6338a`). Con el mismo toque simulado, la 0.18.4 falla igual (worktree
+  en `71c08fd`). Los tests del menú no lo vieron porque apretaban con `pressed.emit()`; también fallaba con mouse.
+- Los otros sospechosos se descartaron con el test: nada tapa los botones (el dedo cae en cada uno), los controles
+  táctiles están en pausa debajo del menú y la emulación del clic desde el toque llega bien.
+
+**Segunda vía, encontrada al probar con puntos:** el aviso de puntos (R3.7b) se revisa cada 0,5 s. Si salía justo
+mientras el dedo estaba en Menú, el menú se abría debajo del cartel (capa 12 sobre 8); al elegir en el cartel, este
+despausaba el juego con el menú abierto, y al cerrar el menú la pausa volvía a quedar puesta: el jugador no se podía
+mover más.
+
+### Arreglo
+
+- `InventoryPanel`: no se suelta el foco al tocar. Godot 4.7 ya esconde el contorno cuando el foco llega por un toque o
+  un clic (`has_focus(true)` da falso); el del mando y el teclado se sigue viendo. Para decidir si el mando pone el foco
+  en la pestaña se mira si hay un foco **a la vista** (`_focus_shown`), no si hay foco.
+- `BagPage.tap`: el foco sigue a la casilla solo si estaba a la vista (con el dedo no aparece el contorno).
+- Con un cuadro de diálogo abierto, el menú no se abre (`InventoryPanel.open_tab`; `DialogBox` en el grupo
+  `dialog_box`). El cartel es modal y va arriba; el "Ir" del aviso de puntos cierra el cartel antes, así que sigue
+  llevando a los puntos.
+
+### Cómo se comprobó
+
+- `tests/menu_touch_test.gd`, solo con toques (`InputEventScreenTouch` por `Input.parse_input_event`, que genera el clic
+  emulado como en el celular, en la posición de pantalla de cada botón): abrir con Menú, el personaje, las seis
+  pestañas, cerrar desde cada una, el "+" con Cancelar y Confirmar, tomar una poción, el aviso de puntos con el dedo en
+  Menú, y volver a caminar con el joystick; recién empezada, con puntos y con el dash (también tocar el botón del dash).
+  Antes del arreglo fallaba igual que en el celular.
+- El mismo test en ventana de celular horizontal: 1560×720 y 1600×720 (escala 2) y 1170×540 (escala 1). 2340×1080 no
+  entra en el monitor de la PC (Windows achica la ventana).
+- La exportación web en Chrome con emulación táctil (800×360, `devicePixelRatio` 2, toques por CDP): título, Saltar,
+  creación, el diálogo de Simón, Menú, pestañas, Cerrar y el joystick. Capturas en
+  `docs/capturas-r3/r3-7/arreglo-0.19.3/` (el número de versión de la captura dice 0.19.2: se exportó antes de subirlo).
+
+### Decisiones chicas
+
+1. Se sacó el soltar del foco en lugar de pasarlo al momento de levantar el dedo: Godot ya esconde el contorno solo.
+2. "Dónde cayó el dedo" es un diagnóstico del test, no un check: en una ventana, el cursor del sistema también mueve el
+   hover.
+3. El test va en la tanda rápida (unos 25 s): es lo único que prueba el menú con toques de verdad.
+4. Versión 0.19.3.
