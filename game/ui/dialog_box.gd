@@ -27,6 +27,7 @@ var _reveal: Tween
 
 func _ready() -> void:
 	layer = 12
+	add_to_group(&"dialog_box")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)

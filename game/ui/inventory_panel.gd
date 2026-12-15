@@ -240,6 +240,10 @@ func open() -> void:
 
 ## Abre el menú en una pestaña (si ya estaba abierto, solo cambia de pestaña).
 func open_tab(tab: String) -> void:
+	if not _open and _dialog_open():
+		# El cartel abierto va encima y manda. Si el aviso de puntos salía justo mientras el dedo estaba en Menú, el menú
+		# quedaba abierto debajo del cartel, y al cerrarlo el cartel despausaba el juego con el menú abierto.
+		return
 	if not _open:
 		_open = true
 		_root.visible = true
@@ -257,6 +261,14 @@ func open_tab(tab: String) -> void:
 	show_tab(tab, false)
 	if _pad:
 		_focus_tab()
+
+
+## Hay un cuadro de diálogo abierto (DialogBox, capa 12).
+func _dialog_open() -> bool:
+	for d: Node in get_tree().get_nodes_in_group(&"dialog_box"):
+		if bool(d.call("is_open")):
+			return true
+	return false
 
 
 func close() -> void:
@@ -518,13 +530,20 @@ func _focus_tab() -> void:
 	(_tabs[_tab] as Button).grab_focus()
 
 
+## Hay un foco a la vista: el del mando o el teclado. El que deja un toque o un clic, Godot lo esconde solo.
+func _focus_shown() -> bool:
+	var f: Control = get_viewport().gui_get_focus_owner()
+	return f != null and f.has_focus(true)
+
+
 func _input(event: InputEvent) -> void:
 	if not _open:
 		return
 	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.is_pressed():
-		# Con el dedo no queda el contorno del foco.
+		# Con el dedo no queda el contorno del foco: Godot lo esconde solo cuando el foco llega por un toque o un clic.
+		# Soltarlo acá trababa el menú en el celular: el botón toma el foco al apretar y, si lo pierde antes de que se
+		# levante el dedo, no se aprieta (solo andaba lo que actúa al apretar, como el personaje de Equipo).
 		_pad = false
-		get_viewport().gui_release_focus.call_deferred()
 		return
 	var jb := event as InputEventJoypadButton
 	if jb and jb.pressed:
@@ -537,14 +556,14 @@ func _input(event: InputEvent) -> void:
 			JOY_BUTTON_B, JOY_BUTTON_START:
 				close()
 			_:
-				if get_viewport().gui_get_focus_owner() == null:
+				if not _focus_shown():
 					_focus_tab()
 				return
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5:
 		_pad = true
-		if get_viewport().gui_get_focus_owner() == null:
+		if not _focus_shown():
 			_focus_tab()
 			get_viewport().set_input_as_handled()
 		return
@@ -561,7 +580,7 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 			KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_W, KEY_A, KEY_S, KEY_D:
 				_pad = true
-				if get_viewport().gui_get_focus_owner() == null:
+				if not _focus_shown():
 					_focus_tab()
 					get_viewport().set_input_as_handled()
 

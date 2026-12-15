@@ -139,7 +139,9 @@ func tap(i: int) -> void:
 	_fill_grid()
 	_show_detail()
 	var b: Control = _grid.get_child(i) as Control
-	if b and b.has_focus() == false and get_viewport().gui_get_focus_owner() != null:
+	# Con el mando, el foco sigue a la casilla; el que deja un toque está escondido y no se muestra.
+	var f: Control = get_viewport().gui_get_focus_owner()
+	if b and not b.has_focus() and f != null and f.has_focus(true):
 		b.grab_focus()
 
 
