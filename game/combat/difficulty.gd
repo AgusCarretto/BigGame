@@ -74,7 +74,8 @@ static func expected_hit(n: int, boss: bool = false) -> float:
 		var times: int = (st["active"] as Array).size()
 		total += (float(st["damage"]) + bonus) * times
 		hits += times
-	return total / hits * float(eq["fuerza"])
+	# R3.7b: "fuerza" son los puntos de Fuerza esperados (data/atributos.json).
+	return total / hits * (1.0 + Attributes.value("dano", int(eq.get("fuerza", 0))))
 
 
 static func hits_to_kill(id: String, n: int) -> int:

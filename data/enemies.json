@@ -189,7 +189,7 @@
 		"sale_dano": 10,
 		"arriba": 2.2,
 		"morder_alcance": 30,
-		"windup": 0.35,
+		"windup": 0.42,
 		"aturdido": 2,
 		"aturdido_dano": 1.5,
 		"gold": [
@@ -215,7 +215,7 @@
 		"sale_dano": 25,
 		"arriba": 3,
 		"morder_alcance": 46,
-		"windup": 0.45,
+		"windup": 0.6,
 		"aturdido": 2.8,
 		"aturdido_dano": 1.5,
 		"piedras": 3,

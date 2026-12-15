@@ -1,5 +1,5 @@
 {
-	"_comentario": "Curva de dificultad por piso (docs/diseno/progresion.md, sección 7; game/combat/difficulty.gd). R3.7a: la vida del jugador va en corazones (1 = 20, un cuarto = 5). equipo: con qué se espera llegar (mejoras de Bruno en la espada, defensa de la coraza en cuartos de corazón, corazones y fuerza); equipo_jefe: lo mismo para el jefe del piso, si cambia (la Coraza Honda se forja con la placa del Caballero). golpes: cuántos golpes hacen falta para vencer a cada clase con ese equipo [mín, máx]. dano: cuántos cuartos de corazón saca el golpe más fuerte de cada clase con la defensa esperada [mín, máx]. simultaneos: lo más que pone una tanda de una sala. agresividad: divide los avisos (windup) y las esperas entre ataques (cooldown). vida, dano: multiplican a los enemigos comunes; vida_elite, dano_elite: a los élites y al jefe (el daño queda redondeado a cuartos). aviso_min: el aviso más corto que se acepta después de la agresividad (s).",
+	"_comentario": "Curva de dificultad por piso (docs/diseno/progresion.md, sección 7; game/combat/difficulty.gd). R3.7: la vida del jugador va en corazones (1 = 20, un cuarto = 5) y el dash se aprende al terminar el piso 3. equipo: con qué se espera llegar (tier y mejoras de Bruno en la espada, defensa de la coraza en cuartos de corazón, corazones sin contar los pedazos escondidos y puntos de Fuerza); equipo_jefe: lo mismo para el jefe del piso, si cambia (la Coraza Honda se forja con la placa del Caballero). enemigos: los que hay en el piso (la simulación de tools/simular_dificultad.gd). golpes: cuántos golpes hacen falta para vencer a cada clase con ese equipo [mín, máx]. dano: cuántos cuartos de corazón saca el golpe más fuerte de cada clase con la defensa esperada [mín, máx]. simultaneos: lo más que pone una tanda de una sala. agresividad: divide los avisos (windup) y las esperas entre ataques (cooldown); en los pisos 1 a 3 todo tiene que poder evitarse caminando (tests/avoid_test.gd), desde el 4 se cuenta con el dash. vida, dano: multiplican a los enemigos comunes; vida_elite, dano_elite: a los élites y al jefe (el daño queda redondeado a cuartos). aviso_min: el aviso más corto que se acepta después de la agresividad (s).",
 	"clases": {
 		"bat": "debil",
 		"babita": "debil",
@@ -15,27 +15,175 @@
 		"rey": "jefe"
 	},
 	"golpes": {
-		"debil": [1, 3],
-		"ligero": [3, 6],
-		"comun": [5, 9],
-		"elite": [20, 40],
-		"elite_doble": [12, 24],
-		"jefe": [45, 75]
+		"debil": [
+			1,
+			3
+		],
+		"ligero": [
+			3,
+			6
+		],
+		"comun": [
+			5,
+			9
+		],
+		"elite": [
+			20,
+			40
+		],
+		"elite_doble": [
+			12,
+			24
+		],
+		"jefe": [
+			45,
+			75
+		]
 	},
 	"dano": {
-		"debil": [1, 2],
-		"ligero": [1, 3],
-		"comun": [2, 3],
-		"elite": [3, 4],
-		"elite_doble": [3, 4],
-		"jefe": [4, 6]
+		"debil": [
+			1,
+			2
+		],
+		"ligero": [
+			1,
+			3
+		],
+		"comun": [
+			2,
+			3
+		],
+		"elite": [
+			3,
+			4
+		],
+		"elite_doble": [
+			3,
+			4
+		],
+		"jefe": [
+			4,
+			6
+		]
 	},
 	"aviso_min": 0.28,
 	"pisos": {
-		"1": {"equipo": {"espada": 0, "mejora": 0, "defensa": 0, "corazones": 5, "fuerza": 1.0}, "simultaneos": 3, "agresividad": 1.0, "vida": 0.7, "dano": 1.0, "vida_elite": 0.75, "dano_elite": 1.0},
-		"2": {"equipo": {"espada": 0, "mejora": 1, "defensa": 1, "corazones": 5, "fuerza": 1.0}, "simultaneos": 4, "agresividad": 1.05, "vida": 0.9, "dano": 1.25, "vida_elite": 0.9, "dano_elite": 1.0},
-		"3": {"equipo": {"espada": 0, "mejora": 2, "defensa": 1, "corazones": 5, "fuerza": 1.0}, "simultaneos": 5, "agresividad": 1.1, "vida": 1.1, "dano": 1.5, "vida_elite": 1.0, "dano_elite": 1.0},
-		"4": {"equipo": {"espada": 0, "mejora": 2, "defensa": 1, "corazones": 5, "fuerza": 1.0}, "simultaneos": 5, "agresividad": 1.15, "vida": 1.2, "dano": 1.75, "vida_elite": 1.0, "dano_elite": 1.0},
-		"5": {"equipo": {"espada": 0, "mejora": 3, "defensa": 1, "corazones": 6, "fuerza": 1.0}, "equipo_jefe": {"espada": 0, "mejora": 3, "defensa": 2, "corazones": 6, "fuerza": 1.0}, "simultaneos": 5, "agresividad": 1.2, "vida": 1.4, "dano": 2.0, "vida_elite": 1.0, "dano_elite": 1.0}
+		"1": {
+			"equipo": {
+				"espada": 0,
+				"mejora": 0,
+				"defensa": 0,
+				"corazones": 5,
+				"fuerza": 0
+			},
+			"enemigos": [
+				"skeleton",
+				"bat",
+				"slime",
+				"capitan"
+			],
+			"simultaneos": 3,
+			"agresividad": 1,
+			"vida": 0.7,
+			"dano": 1,
+			"vida_elite": 0.75,
+			"dano_elite": 1
+		},
+		"2": {
+			"equipo": {
+				"espada": 0,
+				"mejora": 1,
+				"defensa": 1,
+				"corazones": 5,
+				"fuerza": 1
+			},
+			"enemigos": [
+				"skeleton",
+				"bat",
+				"slime",
+				"babita",
+				"reina"
+			],
+			"simultaneos": 4,
+			"agresividad": 1.05,
+			"vida": 0.9,
+			"dano": 1.25,
+			"vida_elite": 0.9,
+			"dano_elite": 1
+		},
+		"3": {
+			"equipo": {
+				"espada": 0,
+				"mejora": 2,
+				"defensa": 1,
+				"corazones": 5,
+				"fuerza": 2
+			},
+			"enemigos": [
+				"skeleton",
+				"bat",
+				"slime",
+				"gusano",
+				"gusano_grande"
+			],
+			"simultaneos": 5,
+			"agresividad": 1.1,
+			"vida": 1.1,
+			"dano": 1.5,
+			"vida_elite": 1,
+			"dano_elite": 1
+		},
+		"4": {
+			"equipo": {
+				"espada": 0,
+				"mejora": 2,
+				"defensa": 1,
+				"corazones": 5,
+				"fuerza": 3
+			},
+			"enemigos": [
+				"skeleton",
+				"bat",
+				"arquero",
+				"gemelo"
+			],
+			"simultaneos": 5,
+			"agresividad": 1.2,
+			"vida": 1.2,
+			"dano": 1.75,
+			"vida_elite": 1,
+			"dano_elite": 1
+		},
+		"5": {
+			"equipo": {
+				"espada": 0,
+				"mejora": 3,
+				"defensa": 1,
+				"corazones": 5,
+				"fuerza": 4
+			},
+			"equipo_jefe": {
+				"espada": 0,
+				"mejora": 3,
+				"defensa": 2,
+				"corazones": 5,
+				"fuerza": 4
+			},
+			"enemigos": [
+				"skeleton",
+				"bat",
+				"slime",
+				"arquero",
+				"gusano",
+				"caballero",
+				"rey"
+			],
+			"simultaneos": 5,
+			"agresividad": 1.25,
+			"vida": 1.4,
+			"dano": 2,
+			"vida_elite": 1,
+			"dano_elite": 1
+		}
 	}
 }
