@@ -6,6 +6,8 @@ extends "res://tests/test_base.gd"
 ## donde estaba; si no, cuerpo contra cuerpo).
 
 const REACTION: float = 0.1
+## Margen mínimo, aparte de la reacción: nada se evita "por un pelo".
+const MARGIN: float = 0.05
 ## [enemigo, ataque, claves del aviso (se suman), alcance (clave o número), extra al alcance, desde, pisos]
 const ATTACKS: Array = [
 	["skeleton", "tajo", ["windup"], "attack_range", 0.0, 14.0, [1, 2, 3]],
@@ -43,8 +45,8 @@ func _initialize() -> void:
 			var reach: float = (float(cfg[a[3]]) if a[3] is String else float(a[3])) + float(a[4])
 			var need: float = escape_time(maxf(0.0, reach - float(a[5])) + 1.0, accel, vmax) + REACTION
 			worst = minf(worst, warn - need)
-			_check(warn >= need, "piso %d, %s %s: aviso %.2f s, salir caminando %.2f s" % [n, a[0], a[1], warn, need])
-	_check(worst >= 0.0, "el más justo deja %.2f s de margen" % worst)
+			_check(warn >= need + MARGIN, "piso %d, %s %s: aviso %.2f s, salir caminando %.2f s" % [n, a[0], a[1], warn, need])
+	_check(worst >= MARGIN, "el más justo deja %.2f s de margen" % worst)
 	_section("el dash no se pide antes")
 	var hab: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/habilidades.json"))
 	var teacher: String = str(hab["dash"]["aprende_al_vencer"])

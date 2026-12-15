@@ -189,7 +189,7 @@
 		"sale_dano": 10,
 		"arriba": 2.2,
 		"morder_alcance": 30,
-		"windup": 0.42,
+		"windup": 0.48,
 		"aturdido": 2,
 		"aturdido_dano": 1.5,
 		"gold": [
