@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-15, al cerrar R3.7b (atributos). Versión **0.19.1** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-15, al cerrar R3.7c (dash aprendido) y con eso R3.7. Versión **0.19.2** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -54,7 +54,8 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.6b, menú nuevo (v0.18.3):** un solo menú del jugador con seis pestañas grandes (Equipo con lo puesto, su tier y las herramientas; Bolsa; Diario con "estás acá"; Mapa de la mazmorra o de la región; Colección con peces y trofeos; Opciones), marco de cuero y oro dibujado por código, abre y cierra con desliz y sonido, y se maneja con el dedo, el mando y el teclado. Dos rondas de pulido. → `docs/decisiones-r3.md`, `docs/capturas-pulido/menu/`.
 - **R3.6c, el menú en el juego (v0.18.4):** abre siempre en Equipo; Herramientas solo con caña, bombas y brújula; Tomar poción desde la Bolsa; cerrar respeta la pausa y suelta los botones; tocar al personaje prueba la espada; tocar un pez muestra su nombre y récord; palanca derecha para las listas. → `docs/decisiones-r3.md` (R3.6c), `docs/capturas-pulido/menu/ronda-3/`.
 - **R3.7a, corazones (v0.19.0):** la vida es en corazones partidos en cuartos (1 corazón = 20, un cuarto = 5; todo daño y cura al jugador va en cuartos); se arranca con 5 y el tope es 20 (dos filas de 10); animaciones al perder, curar, completar y ganar un corazón, y latido con 1 o menos. Pedazos únicos (4 = un corazón y cura completa): en la zona 1, la Baba Reina, los Capitanes gemelos, un nicho del piso 3 tras una pared que late y el estanque de las runas; el Rey da un corazón entero. La coraza resta cuartos, la poción cura 3 corazones (4 con el amuleto). Partidas viejas: se descartan con aviso (`Progress.PARTIDA_V`). → `docs/decisiones-r3.7.md`, `docs/capturas-r3/r3-7/a/`.
-- **R3.7b, atributos (v0.19.1):** Fuerza (daño, sube poco), Agilidad (velocidad al caminar y de ataque; la recarga del dash cuando se aprenda) y Suerte (crítico dorado y mejor botín), sin Vida, con topes en `data/atributos.json`; el "+" muestra qué cambia antes de confirmar; la primera vez que hay puntos, un cartel lleva a Equipo en un momento tranquilo. La magia queda para la zona 2 o 3 (`docs/diseno/progresion.md` §10). → `docs/decisiones-r3.7.md`, `docs/capturas-r3/r3-7/b/`.
+- **R3.7b, atributos (v0.19.1):** Fuerza (daño, sube poco), Agilidad (velocidad al caminar y de ataque; la recarga del dash cuando se aprenda) y Suerte (crítico dorado y mejor botín), sin Vida, con topes en `data/atributos.json`; el "+" muestra qué cambia antes de confirmar; la primera vez que hay puntos, un cartel lleva a Equipo en un momento tranquilo. La magia queda para la zona 2 o 3 (`docs/diseno/progresion.md` §11). → `docs/decisiones-r3.7.md`, `docs/capturas-r3/r3-7/b/`.
+- **R3.7c, dash aprendido (v0.19.2):** el esquive no está al empezar (ni botón ni textos); se aprende como dash al vencer al Gusano de Roca (`data/habilidades.json`), con la mochila y la nota del aventurero y una práctica de tres marcas. Invulnerable 0,15 s, recarga de 1 s en el botón, sin encadenar. En los pisos 1 a 3 todo ataque se evita caminando (`tests/avoid_test.gd`; los mordiscos de los gusanos avisan más); `data/dificultad.json` rebalanceada (puntos de Fuerza, agresividad 1,2 y 1,25 en los pisos 4 y 5) y simulada con daño real (`tools/simular_dificultad.gd`). Guardado v4. → `docs/decisiones-r3.7.md`, `docs/capturas-r3/r3-7/c/`.
 
 ## Decisiones vigentes más importantes
 
@@ -65,6 +66,7 @@ Resumidas; el detalle está en el doc de cada una.
 - **Ya no es roguelite:** acción y aventura con bajadas. Lo resuelto en la mazmorra queda resuelto (`DungeonState`); cada bajada tiene su semilla y su bolsa (`Incursion`). → `docs/decisiones-mazmorra.md`, `docs/decisiones-m4.md`.
 - **Morir:** se pierde la bolsa y el 30 % del oro encima; se puede revivir pagando. → `docs/decisiones-m4.md`. Los pedazos de corazón nunca se pierden.
 - **Partidas guardadas:** no se migran; si cambia el formato, sube `Progress.PARTIDA_V` y la vieja se descarta con aviso en el título (las opciones quedan). → `docs/decisiones-r3.7.md`.
+- **Habilidades (R3.7c):** se aprenden en la historia, no con puntos (`data/habilidades.json`); el dash, al vencer al Gusano de Roca. Antes de cada habilidad, todo se tiene que poder evitar sin ella (`tests/avoid_test.gd`). → `docs/decisiones-r3.7.md`.
 - **Progresión (R3.1, R3.7):** una espada (sube con cada jefe de zona) y una coraza (se forja con Bruno), con tiers de nombre propio; accesorios pocos; élites: pedazos de corazón o materiales; vida en corazones (dos por zona: cuatro pedazos y el corazón del jefe); dificultad por piso en `data/dificultad.json`. → `docs/diseno/progresion.md`.
 - **Pisos:** grilla de 20×12 tiles por sala, plantillas hechas a mano, orden fijo, lo que varía es por semilla. Cada piso termina en élite (o jefe en el 5), puerta grande y descanso con escalera. → `docs/diseno/mazmorra-zona1.md` §1.
 - **Enseñar antes de exigir:** cada mecánica aparece sola en una sala antes de combinarse. → `docs/decisiones-r2.md` (R2.3).
@@ -89,9 +91,9 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza), R3.6a (ojos nuevos), R3.6b (menú nuevo), R3.6c (el menú en el juego), R3.7a (corazones) y R3.7b (atributos).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza), R3.6a (ojos nuevos), R3.6b (menú nuevo), R3.6c (el menú en el juego), R3.7a (corazones), R3.7b (atributos) y R3.7c (dash aprendido).
 
-**R3.7 en curso** (pedido del 2026-12-15: corazones, stats nuevas y dash aprendido; detalle en `docs/decisiones-r3.7.md`). Hecho: R3.7a y R3.7b. Sigue R3.7c (el dash se aprende al vencer al Gusano de Roca; rebalance). No tocar `.claude/settings.json` ni la regla del oro.
+**R3.7 cerrado** (pedido del 2026-12-15: corazones, stats nuevas y dash aprendido; detalle y tabla de dificultad en `docs/decisiones-r3.7.md`). Falta probarlo a mano en el celular: el HUD de corazones, la vista previa de los puntos, la escena y la práctica del dash, y los pisos 1 a 3 caminando. No tocar `.claude/settings.json` ni la regla del oro.
 - **Para que decida el usuario:** las grandes de `docs/revision/ojos-nuevos-r3.md` ("Para que decidas"); y, de antes, la luz 2D en la aldea y el camino B (`docs/capturas-muestra-grafica/`).
 - Sin pedido nuevo, lo que sigue es lo de "Antes de R3" (abajo): una prueba de un tester de punta a punta o la zona 2.
 

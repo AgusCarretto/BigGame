@@ -112,7 +112,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Marca sutil debajo del elegido (`feel.marker`).
   - Mantener el botón re-ataca solo.
 - **Cámara (`GameCamera`):** sigue con suavizado, se adelanta hacia donde camina y queda dentro de la sala. La sacudida y el empujón usan reloj real.
-- **Esquive:** impulso con los cuadros de `jump`, estela de siluetas e invulnerabilidad. Atraviesa enemigos, nunca paredes.
+- **Esquive (dash, R3.7c):** impulso con los cuadros de `jump`, estela de siluetas e invulnerabilidad. Atraviesa enemigos, nunca paredes. No está al empezar: se aprende (`Player.can_dash`, `Progress.has_skill("dash")`).
 - **Poción:** botón de objeto. No se gasta con la vida llena.
 - **Esqueleto:** 120 de vida. Se acerca, avisa en rojo durante `windup` y pega si el jugador sigue en rango y delante de él. Un golpe no corta el aviso, pero el retroceso del remate lo puede sacar de rango.
 - **Sensación de golpe** (valores en `combat.json` → `feel`):
@@ -310,6 +310,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Partidas viejas: `Progress.PARTIDA_V`; si no coincide, se descarta con aviso en el título (`TitleScreen.old_save`), sin migrar.
   - `tests/hearts_test.gd`; capturas con `tools/capturas_r3_7.gd -- a`.
 - **R3.7b, atributos (v0.19.1):** Fuerza, Agilidad y Suerte (`Progress.STATS`), valores y topes en `data/atributos.json` (`Attributes`: `value`, `bonus`, `extra` de las bendiciones, `show`). `Progress.player_stats` da `fuerza`, `velocidad`, `ataque`, `recarga_dash`, `critico` y `botin`. Crítico: `Player.roll_crit`/`last_crit`, `HitFx.crit_impact`. Habilidades aprendidas: `Progress.skills` (`has_skill`, `learn_skill`). Vista previa del punto en `EquipPage` (`pending`). Aviso de puntos: `Main.check_points_hint` (apagado en headless: `Main.points_hint`). `tests/attributes_test.gd`; capturas `-- b`.
+- **R3.7c, dash aprendido (v0.19.2):** decisiones en `docs/decisiones-r3.7.md`.
+  - `Skills` (`game/combat/skills.gd`, `data/habilidades.json`: `aprende_al_vencer`, `escena`, `practica`). Al vencer a ese enemigo, `Main._teach_skill` (mochila `DashLesson.Pack`, escena) y `Main._learn_skill` (cartel, botón marcado y práctica `DashLesson`). `Main.teaching` frena los avisos.
+  - Sin el dash: `TouchControls.sync_dash` esconde el botón y `Player.try_dodge` no hace nada. Números en `combat.json` → `dodge` (`invuln`, `cooldown`; `Player.dash_cooldown` con la Agilidad). Los tests que esquivan llaman antes a `Progress.learn_skill("dash")`.
+  - Pisos 1 a 3 sin dash: `tests/avoid_test.gd` (aviso contra tiempo de salir caminando). Dificultad con daño real: `tools/simular_dificultad.gd`. Guardado v4.
+  - `tests/dash_test.gd`; capturas `-- c`.
 
 ## Pendiente de decidir
 

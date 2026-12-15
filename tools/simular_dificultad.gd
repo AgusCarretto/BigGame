@@ -41,11 +41,13 @@ func _floor(n: int, boss: bool) -> void:
 		ids = ids.filter(func(id: String) -> bool: return Difficulty.enemy_class(id) != "jefe")
 	await _gear(eq, true)
 	var hearts: int = int(player.stats["corazones"])
-	_line("### %s" % ("El Rey (piso 5, equipo del jefe)" if boss else "Piso %d" % n))
+	_line("#### %s" % ("El Rey (piso 5, equipo del jefe)" if boss else "Piso %d" % n))
 	_line("")
-	_line("Equipo: espada tier %d +%d, coraza %s (−%s por golpe), %d corazones, %d puntos de Fuerza; daño del tajo %s." % [
-		int(eq["espada"]), int(eq["mejora"]), _armor_name(int(eq["defensa"])), Hearts.text(int(eq["defensa"]) * Hearts.QUARTER) if int(eq["defensa"]) > 0 else "0",
-		hearts, int(eq.get("fuerza", 0)), _combo_text()])
+	var def_q: int = int(eq["defensa"])
+	var str_p: int = int(eq.get("fuerza", 0))
+	_line("Equipo: espada tier %d +%d, coraza %s (%s), %d corazones, %s de Fuerza; daño del tajo %s." % [
+		int(eq["espada"]), int(eq["mejora"]), _armor_name(def_q), ("−%s por golpe" % Hearts.text(def_q * Hearts.QUARTER)) if def_q > 0 else "no resta",
+		hearts, "1 punto" if str_p == 1 else "%d puntos" % str_p, _combo_text()])
 	_line("")
 	_line("| Enemigo | Golpe más fuerte | Cae con (coraza) | Cae con (sin coraza) | Para vencerlo |")
 	_line("|---|---|---|---|---|")

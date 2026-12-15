@@ -87,13 +87,18 @@ Los otros dos pedazos de la zona 1 están escondidos: uno en la mazmorra y uno e
 
 `data/dificultad.json` tiene, por piso:
 
-- **equipo esperado:** el tier y las mejoras con que se llega (espada, defensa de la coraza en cuartos, corazones y fuerza; el jefe puede tener el suyo);
+- **equipo esperado:** el tier y las mejoras con que se llega (espada, defensa de la coraza en cuartos, corazones y puntos de Fuerza; el jefe puede tener el suyo);
+- **enemigos:** los que salen en el piso (la simulación los recorre);
 - **golpes para matar**, por clase de enemigo (débil, común, resistente, élite, jefe), con ese equipo;
 - **daño recibido** en cuartos de corazón (el golpe más fuerte de cada clase, con la defensa esperada);
 - **enemigos a la vez** (lo más que pone una tanda de una sala);
 - **agresividad:** cuánto se acortan los avisos y las esperas entre ataques.
 
 Cada piso aplica tres multiplicadores a sus enemigos (vida, daño y agresividad). Los élites y el jefe tienen sus números propios en `data/enemies.json`, puestos para caer en su rango. `tests/difficulty_test.gd` comprueba que todos los enemigos de cada piso caigan en la curva.
+
+- **Antes del dash (pisos 1 a 3), todo se evita caminando:** cada aviso alcanza para salir del alcance desde parado, con 0,1 s de reacción y 0,05 s de margen (`tests/avoid_test.gd`). Ningún puzzle ni sala pide el dash.
+- **Agresividad (R3.7c):** 1 / 1,05 / 1,1 / 1,2 / 1,25. Los pisos 4 y 5 aprietan más porque ya hay dash.
+- **Con daño real:** `tools/simular_dificultad.gd` pone el equipo esperado de verdad y cuenta golpes recibidos (con y sin coraza) y tajos para vencer; la tabla está en `docs/decisiones-r3.7.md`. Comunes: el jugador cae con 7 a 10 golpes; élites y jefes, con 4 a 5 de su golpe más fuerte.
 
 ## 8. Los corazones (R3.7a)
 
@@ -133,10 +138,16 @@ Cada nivel de cuenta da puntos para tres atributos; ninguno da vida (la vida son
 - **Repartir:** en la pestaña Equipo. Cada "+" muestra antes qué cambia (de cuánto a cuánto) y recién se aplica al confirmar.
 - **El primer aviso:** la primera vez que hay puntos sin repartir, en un momento tranquilo (sin pelea, sin diálogo ni menú abierto), un cartel lleva a Equipo.
 
-## 10. Magia (para la zona 2 o 3; no está en el juego)
+## 10. Habilidades: el dash (R3.7c)
+
+- Las habilidades se aprenden en la historia, no con puntos. Están en `data/habilidades.json`: quién la enseña (`aprende_al_vencer`, un id de enemigo), la escena y la práctica.
+- **Dash:** se aprende al vencer al Gusano de Roca (piso 3), con la mochila del aventurero y su nota, y una práctica de tres marcas. Antes, su botón no se ve y ningún texto lo nombra.
+- **Números** (`data/combat.json` → `dodge`): 64 px en 0,18 s, invulnerable 0,15 s, recarga de 1 s (se ve en el botón), sin encadenar. La Agilidad acorta la recarga hasta un 30 %. Apretarlo sin parar no evita todo: entre dash y dash queda al descubierto.
+
+## 11. Magia (para la zona 2 o 3; no está en el juego)
 
 La magia no es un cuarto atributo: es **un sistema propio** que llega con la zona 2 o la 3.
 
-- Una barra aparte (maná o "luz") que se llena pegando o con el tiempo, y 2 o 3 hechizos que se aprenden como el dash (de un jefe o de un personaje, con su escena y su práctica).
+- Una barra aparte (maná o "luz") que se llena pegando o con el tiempo, y 2 o 3 hechizos que se aprenden como el dash (§10: de un jefe o de un personaje, con su escena y su práctica).
 - Sus números irían en su propio `data/magia.json`; si hiciera falta mejorarla, con objetos (un báculo, un anillo) y no con puntos de nivel, para que los tres atributos sigan siendo pocos y claros.
 - A decidir con la historia (`docs/diseno/historia.md`): quién enseña la magia y por qué recién ahí.

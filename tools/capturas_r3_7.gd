@@ -157,6 +157,50 @@ func _part_b() -> void:
 		await _shot("critico")
 
 
+func _part_c() -> void:
+	# Antes: sin el dash no hay botón (ataque, poción y, en la mazmorra, bomba).
+	await _shot("botones_antes")
+	# La escena: en la entrada del piso 3, como si el Gusano de Roca acabara de caer ahí.
+	main.go_to("zona1_piso3")
+	await _wait(1.6)
+	for e: Node in root.get_tree().get_nodes_in_group(&"enemies"):
+		e.queue_free()
+	main.dialog.close()
+	await _wait(0.4)
+	await _shot("botones_antes_mazmorra")
+	main.call("_teach_skill", "dash", main.player.global_position + Vector2(34, -6))
+	await _until(func() -> bool: return root.find_child("AdventurerPack", true, false) != null, 3.0)
+	await _wait(0.5)
+	await _shot("mochila")
+	for i: int in 3:
+		await _until(func() -> bool: return main.dialog.is_open(), 3.0)
+		await _wait(0.3)
+		main.dialog.skip_reveal()
+		await _wait(0.2)
+		await _shot("escena_dash_%d" % (i + 1))
+		main.dialog.press(0)
+		await _wait(0.1)
+	await _wait(0.5)
+	await _shot("dash_aprendido")
+	await _wait(2.6)
+	await _shot("practica_marcas")
+	# Un dash de verdad por la primera marca: la estela y la recarga en el botón.
+	var lesson: DashLesson = main.lesson
+	if lesson and is_instance_valid(lesson) and lesson.marks.size() > 1:
+		var dir: Vector2 = (lesson.marks[1] - lesson.marks[0]).normalized()
+		_place(lesson.to_global(lesson.marks[0]) - dir * 20.0)
+		await _wait(0.4)
+		main.player.move_input = dir
+		main.player.try_dodge()
+		main.player.move_input = Vector2.ZERO
+		await _wait(0.08)
+		await _shot("dash_estela")
+		await _wait(0.25)
+		await _shot("botones_despues_recarga")
+	await _wait(1.2)
+	await _shot("botones_despues")
+
+
 ## El título con una partida de una versión anterior: el aviso y solo Nueva partida.
 func _title_old_save() -> void:
 	var t := TitleScreen.new()

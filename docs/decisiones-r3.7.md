@@ -110,7 +110,7 @@ pedazo en Herramientas y la pared con la pista.
   "Después". Sale una sola vez por partida (`Progress.story["aviso_puntos"]`).
 - **Habilidades:** la partida guarda las aprendidas (`Progress.skills`, clave `habilidades`); por ahora, ninguna.
 - **Guardado v3:** los puntos de Velocidad no pasan a Agilidad: una partida de R3.7a se descarta con el mismo aviso.
-- **Magia:** no se agrega; queda anotada en `docs/diseno/progresion.md` §10 como sistema propio para la zona 2 o 3.
+- **Magia:** no se agrega; queda anotada en `docs/diseno/progresion.md` §11 como sistema propio para la zona 2 o 3.
 
 ### Decisiones chicas
 
@@ -128,3 +128,150 @@ pedazo en Herramientas y la pared con la pista.
 
 `docs/capturas-r3/r3-7/b/` (`tools/capturas_r3_7.gd -- b`): los atributos en Equipo, la vista previa de Agilidad y
 de Suerte, el punto confirmado, el cartel de puntos y un crítico.
+
+## R3.7c, dash aprendido (v0.19.2)
+
+### Qué cambió
+
+- **El esquive ya no está al empezar.** Se aprende como **dash** al vencer al Gusano de Roca (piso 3). Quién lo
+  enseña está en `data/habilidades.json` (`aprende_al_vencer`, un id de enemigo): cambiarlo ahí cambia el momento.
+  Antes de aprenderlo, su botón táctil no se ve, la tecla no hace nada y ningún texto lo nombra (el murciélago de la
+  plaza y Simón ahora dicen "correte caminando" y "probá rodearlos").
+- **La escena** (`docs/diseno/historia.md` §11.7b): entre las piedras del gusano aparece la mochila del aventurero
+  que le enseñó a Ramiro, con unas botas gastadas y una nota ("El gusano se quedó con mis botas, no con mis piernas.
+  Un paso largo justo cuando viene el golpe, y lo atravesás."). No dice quién era ni adelanta el giro.
+- **La práctica:** tres marcas doradas en línea, en la sala del gusano (ya vacía); un dash que pasa por encima las
+  prende. Se elige una dirección libre de paredes. Al prender las tres, "¡Así se hace!". Si el jugador se fue de la
+  sala o murió antes de la escena, lo aprende igual con un aviso, sin práctica.
+- **Números** (`data/combat.json` → `dodge`): invulnerable 0,15 s (antes 0,3), recarga de 1 s (antes 0,8) que se
+  ve en el botón, sin encadenar. El dash dura 0,18 s: la invulnerabilidad no lo cubre entero y entre dash y dash
+  queda al descubierto, así que apretarlo sin parar no evita todo (`tests/dash_test.gd`: tres segundos seguidos
+  contra golpes cada 0,2 s reciben al menos 3). La Agilidad acorta la recarga hasta un 30 % (R3.7b).
+- **Pisos 1 a 3 sin dash:** `tests/avoid_test.gd` toma cada ataque de cada enemigo y jefe de esos pisos, con los
+  números del piso, y comprueba que el aviso alcance para salir caminando desde parado (aceleración y velocidad del
+  jugador, sin Agilidad), con 0,1 s de reacción y 0,05 s de margen. Los mordiscos de los gusanos eran lo único que
+  no llegaba: el del gusano chico pasa de 0,35 a 0,48 s y el del Gusano de Roca de 0,45 a 0,6 s. Ningún puzzle ni
+  sala pide el esquive: ninguna pieza de la mazmorra lo mira y los tests de los pisos 1 a 3 los recorren sin dash.
+
+| Ataque (piso) | Aviso | Salir caminando |
+|---|---|---|
+| Esqueleto, tajo (1 / 3) | 0,45 / 0,41 s | 0,31 s |
+| Murciélago, picada (1 / 3) | 0,60 / 0,57 s | 0,36 s |
+| Baba, salto | 0,63 s | 0,35 s |
+| Babita, salto (2) | 0,58 s | 0,30 s |
+| Capitán: tajo / golpe / embestida (1) | 0,60 / 1,00 / 0,80 s | 0,42 / 0,57 / 0,31 s |
+| Baba Reina: salto / salto grande (2) | 1,05 / 1,75 s | 0,44 / 0,69 s |
+| Gusano: sale / mordisco (3) | 0,75 / 0,44 s | 0,35 / 0,37 s |
+| Gusano de Roca: sale enojado / mordisco / piedra (3) | 0,70 / 0,55 / 0,75 s | 0,53 / 0,49 / 0,36 s |
+
+- **Rebalance** (`data/dificultad.json`): el equipo esperado cuenta los **puntos de Fuerza** (0 a 4) en vez de un
+  multiplicador, y los corazones sin los pedazos escondidos (5 en todos los pisos: los de la Reina y los gemelos
+  suman 2 pedazos, no un corazón). La agresividad de los pisos 4 y 5 sube a 1,2 y 1,25 (antes 1,15 y 1,2): ya hay
+  dash. Vida y daño por piso no cambian; los rangos de golpes y de daño de cada clase siguen pasando
+  (`tests/difficulty_test.gd`).
+- **Guardado v4:** una partida de R3.7b se descarta con el aviso de siempre (podía haber vencido al Gusano sin
+  aprender el dash).
+
+### Simulación con daño real
+
+El robot del recorrido no recibe daño, así que no sirve para juzgar la dificultad. `tools/simular_dificultad.gd`
+pone de verdad el equipo esperado de cada piso (espada y mejora, coraza, corazones y puntos de Fuerza) y usa el
+jugador real: recibe cada golpe de cada enemigo con los números del piso (`Player.take_hit`, la coraza resta sus
+cuartos) hasta caer, y le pega con su daño real (`Player.strike_damage_for`, el combo en orden) hasta vencerlo.
+
+"Golpe más fuerte": lo que saca con la coraza puesta. "Cae con": golpes de un mismo ataque que tumban al jugador con
+la vida llena (de su golpe más fuerte a su golpe más flojo). "Para vencerlo": tajos del combo en orden (el segundo
+pega dos veces), sin críticos. Se vuelve a generar con
+`godot --headless --path . --script res://tools/simular_dificultad.gd -- <archivo.md>`.
+
+#### Piso 1
+
+Equipo: espada tier 0 +0, coraza Jubón de cuero (no resta), 5 corazones, 0 puntos de Fuerza; daño del tajo 10 / 6 / 18.
+
+| Enemigo | Golpe más fuerte | Cae con (coraza) | Cae con (sin coraza) | Para vencerlo |
+|---|---|---|---|---|
+| Esqueleto | 1/2 | 10 | 10 | 9 |
+| Murciélago | 1/4 | 20 | 20 | 3 |
+| Baba | 1/2 | 10 | 10 | 4 |
+| Capitán Esqueleto | 1 | 5 a 20 | 5 a 20 | 32 |
+
+#### Piso 2
+
+Equipo: espada tier 0 +1, coraza Cota de Hueso (−1/4 por golpe), 5 corazones, 1 punto de Fuerza; daño del tajo 14 / 10 / 23.
+
+| Enemigo | Golpe más fuerte | Cae con (coraza) | Cae con (sin coraza) | Para vencerlo |
+|---|---|---|---|---|
+| Esqueleto | 1/2 | 10 | 7 | 8 |
+| Murciélago | 1/4 | 20 | 20 | 2 |
+| Baba | 1/2 | 10 | 7 | 4 |
+| Babita | 1/4 | 20 | 20 | 2 |
+| Baba Reina | 1 | 5 a 10 | 4 a 7 | 30 |
+
+#### Piso 3
+
+Equipo: espada tier 0 +2, coraza Cota de Hueso (−1/4 por golpe), 5 corazones, 2 puntos de Fuerza; daño del tajo 19 / 15 / 28.
+
+| Enemigo | Golpe más fuerte | Cae con (coraza) | Cae con (sin coraza) | Para vencerlo |
+|---|---|---|---|---|
+| Esqueleto | 1/2 | 10 | 7 | 8 |
+| Murciélago | 1/4 | 20 | 10 | 2 |
+| Baba | 1/2 | 10 | 7 | 4 |
+| Gusano | 1/2 | 10 | 7 | 4 |
+| Gusano de Roca | 1 | 5 a 20 | 4 a 10 | 28 |
+
+#### Piso 4
+
+Equipo: espada tier 0 +2, coraza Cota de Hueso (−1/4 por golpe), 5 corazones, 3 puntos de Fuerza; daño del tajo 20 / 15 / 28.
+
+| Enemigo | Golpe más fuerte | Cae con (coraza) | Cae con (sin coraza) | Para vencerlo |
+|---|---|---|---|---|
+| Esqueleto | 3/4 | 7 | 5 | 8 |
+| Murciélago | 1/4 | 20 | 10 | 2 |
+| Esqueleto arquero | 3/4 | 7 | 5 | 4 |
+| Capitán gemelo (cada uno) | 3/4 | 7 a 20 | 5 a 20 | 16 |
+
+#### Piso 5
+
+Equipo: espada tier 0 +3, coraza Cota de Hueso (−1/4 por golpe), 5 corazones, 4 puntos de Fuerza; daño del tajo 25 / 20 / 34.
+
+| Enemigo | Golpe más fuerte | Cae con (coraza) | Cae con (sin coraza) | Para vencerlo |
+|---|---|---|---|---|
+| Esqueleto | 3/4 | 7 | 5 | 8 |
+| Murciélago | 1/4 | 20 | 10 | 2 |
+| Baba | 3/4 | 7 | 5 | 3 |
+| Esqueleto arquero | 3/4 | 7 | 5 | 4 |
+| Gusano | 3/4 | 7 | 5 | 4 |
+| Caballero del Juramento | 1 | 5 a 20 | 4 a 20 | 27 |
+
+#### El Rey (piso 5, equipo del jefe)
+
+Equipo: espada tier 0 +3, coraza Coraza Honda (−1/2 por golpe), 5 corazones, 4 puntos de Fuerza; daño del tajo 25 / 20 / 34.
+
+| Enemigo | Golpe más fuerte | Cae con (coraza) | Cae con (sin coraza) | Para vencerlo |
+|---|---|---|---|---|
+| Rey Esqueleto | 1 1/4 | 4 a 20 | 3 a 20 | 61 |
+
+Lectura: un enemigo común tumba al jugador con 7 a 10 golpes y cae con 2 a 9 tajos; los élites y el Rey, con 4 a 5
+de su golpe más fuerte (y 20 de los más flojos), y caen con 16 a 32 tajos (61 el Rey, en tres fases). La coraza
+esperada pesa más cuanto más fuerte pega el piso: en el piso 3 el murciélago pasa de 10 a 20 golpes. Con los dos
+pedazos escondidos (6 corazones), todo aguanta un 20 % más.
+
+### Decisiones chicas
+
+1. El dash es el esquive de antes (mismo impulso, cuadros de `jump`, estela de siluetas y atraviesa enemigos); solo
+   cambian el nombre, cuándo está y sus números.
+2. "Lo enseña un enemigo" (`aprende_al_vencer`) y no un piso: así se mueve a otro jefe cambiando un id.
+3. La escena espera a que termine el remate del gusano y a que no haya diálogo, menú ni pausa; muestra la mochila un
+   segundo antes del diálogo (el cuadro tapa la mitad de abajo y en la mazmorra la cámara no se corre de la sala).
+4. Las marcas de la práctica aparecen con el cartel "¡Aprendiste el dash!" y el aviso "Probalo" sale cuando el
+   cartel se va (se encimaban).
+5. Mientras se enseña, el cartel de puntos de R3.7b espera (`Main._calm`).
+6. Las habilidades guardadas se filtran con las de `data/habilidades.json`: una que desaparezca del archivo no rompe
+   la partida.
+7. `avoid_test` pide 0,05 s de margen además de la reacción: el mordisco del gusano chico quedaba con 0,01 s.
+
+### Capturas
+
+`docs/capturas-r3/r3-7/c/` (`tools/capturas_r3_7.gd -- c`): los botones antes (plaza y mazmorra, sin dash), la
+mochila, las tres líneas de la escena, "¡Aprendiste el dash!", las marcas de la práctica, un dash por las marcas, la
+recarga en el botón y los botones después.
