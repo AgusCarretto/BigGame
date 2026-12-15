@@ -106,6 +106,57 @@ func _part_a() -> void:
 	await _shot("pared_latido")
 
 
+## b: los atributos en Equipo, la vista previa de un punto, el punto confirmado, el cartel de puntos y el crítico.
+func _part_b() -> void:
+	Progress.spent = {"fuerza": 3, "agilidad": 2, "suerte": 1}
+	Progress.points = 3
+	main.player.refresh_stats()
+	main.inventory.open_tab("puntos")
+	await _wait(0.6)
+	await _shot("equipo_atributos")
+	(main.inventory.find_child("Plus_agilidad", true, false) as Button).pressed.emit()
+	await _wait(0.3)
+	await _shot("vista_previa_agilidad")
+	(main.inventory.find_child("PointsCancel", true, false) as Button).pressed.emit()
+	await _wait(0.1)
+	(main.inventory.find_child("Plus_suerte", true, false) as Button).pressed.emit()
+	await _wait(0.3)
+	await _shot("vista_previa_suerte")
+	(main.inventory.find_child("PointsConfirm", true, false) as Button).pressed.emit()
+	await _wait(0.3)
+	await _shot("punto_confirmado")
+	main.inventory.close()
+	await _wait(0.5)
+	# El cartel de puntos: la primera vez que hay puntos, en un momento tranquilo (acá, en la plaza).
+	Progress.story.erase("aviso_puntos")
+	await _until(func() -> bool: return main.dialog.is_open(), 3.0)
+	await _wait(0.4)
+	main.dialog.skip_reveal()
+	await _wait(0.2)
+	await _shot("cartel_puntos")
+	main.dialog.press(1)
+	await _wait(0.3)
+	# El crítico: un tajo al muñeco de la sala de pruebas con 100 % de crítico (número dorado con "!").
+	main.go_to("pruebas")
+	await _wait(1.2)
+	var dummy: Node2D = null
+	for e: Node in root.get_tree().get_nodes_in_group(&"enemies"):
+		if e is Dummy:
+			dummy = e
+		else:
+			e.queue_free()
+	await _wait(0.2)
+	if dummy:
+		_place(dummy.global_position + Vector2(-26, 4))
+		await _wait(0.5)
+		main.player.stats["critico"] = 1.0
+		main.player.last_crit = false
+		main.player.try_attack()
+		await _until(func() -> bool: return main.player.last_crit, 1.5)
+		await _wait(0.1)
+		await _shot("critico")
+
+
 ## El título con una partida de una versión anterior: el aviso y solo Nueva partida.
 func _title_old_save() -> void:
 	var t := TitleScreen.new()
@@ -141,7 +192,8 @@ func _sample_save() -> void:
 	Progress.items = [{"id": "espada_corta", "nivel": 2}, {"id": "cota_hueso", "nivel": 1}, {"id": "amuleto_marta", "nivel": 0}]
 	Progress.equipped = {"arma": 0, "armadura": 1, "accesorio": 2}
 	Progress.heart_pieces = ["z1_reina", "z1_minas"]
-	Progress.story = {"etapa": "libre"}
+	# El aviso de puntos ya visto (si no, sale solo en medio de las capturas); la parte b lo muestra a propósito.
+	Progress.story = {"etapa": "libre", "aviso_puntos": 1}
 
 
 func _place(at: Vector2) -> void:

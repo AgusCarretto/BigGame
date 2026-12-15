@@ -115,3 +115,28 @@ Cada piso aplica tres multiplicadores a sus enemigos (vida, daño y agresividad)
 - **Cada zona nueva** trae 4 pedazos (2 de élites, 1 escondido en la mazmorra con su herramienta, 1 en la superficie) y un corazón entero de su jefe (dos corazones por zona): el tope de 20 se alcanza hacia el final de la zona 8. Desde ahí, los pedazos de más se pueden cambiar por otra cosa (a decidir con la zona 8).
 
 
+## 9. Los atributos (R3.7b)
+
+Cada nivel de cuenta da puntos para tres atributos; ninguno da vida (la vida son los corazones, §8). Los números viven en `data/atributos.json`: cada efecto vale lo de base, más lo de cada punto, más lo de las bendiciones, y nunca pasa su tope.
+
+| Atributo | Qué cambia | Por punto | Tope |
+|---|---|---|---|
+| **Fuerza** | daño de cada tajo | +3 % | +50 % (con la bendición) |
+| **Agilidad** | velocidad al caminar | +1,5 % | +25 % (con la bendición) |
+| | velocidad de ataque | +2 % | +20 % |
+| | recarga del dash (desde que se aprende) | −3 % | −30 % |
+| **Suerte** | golpe crítico (×1,5, número dorado, chispas doradas y una pausa más larga) | +2 % (base 3 %) | 25 % |
+| | botín: probabilidad de material y oro de los enemigos | +4 % | +40 % |
+
+- **Fuerza sube poco a propósito:** la mejora grande del daño es la espada (§2). Diez puntos de Fuerza son menos que un tier de espada.
+- **Máximo:** 10 puntos por atributo.
+- **Repartir:** en la pestaña Equipo. Cada "+" muestra antes qué cambia (de cuánto a cuánto) y recién se aplica al confirmar.
+- **El primer aviso:** la primera vez que hay puntos sin repartir, en un momento tranquilo (sin pelea, sin diálogo ni menú abierto), un cartel lleva a Equipo.
+
+## 10. Magia (para la zona 2 o 3; no está en el juego)
+
+La magia no es un cuarto atributo: es **un sistema propio** que llega con la zona 2 o la 3.
+
+- Una barra aparte (maná o "luz") que se llena pegando o con el tiempo, y 2 o 3 hechizos que se aprenden como el dash (de un jefe o de un personaje, con su escena y su práctica).
+- Sus números irían en su propio `data/magia.json`; si hiciera falta mejorarla, con objetos (un báculo, un anillo) y no con puntos de nivel, para que los tres atributos sigan siendo pocos y claros.
+- A decidir con la historia (`docs/diseno/historia.md`): quién enseña la magia y por qué recién ahí.

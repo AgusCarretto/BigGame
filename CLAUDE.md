@@ -309,6 +309,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - `Progress.heart_pieces`, `heart_whole`, `max_hearts()`; `Main.give_heart(id)`. La coraza resta cuartos (`defensa`); la poción cura corazones (`combat.json` → `potion.corazones`).
   - Partidas viejas: `Progress.PARTIDA_V`; si no coincide, se descarta con aviso en el título (`TitleScreen.old_save`), sin migrar.
   - `tests/hearts_test.gd`; capturas con `tools/capturas_r3_7.gd -- a`.
+- **R3.7b, atributos (v0.19.1):** Fuerza, Agilidad y Suerte (`Progress.STATS`), valores y topes en `data/atributos.json` (`Attributes`: `value`, `bonus`, `extra` de las bendiciones, `show`). `Progress.player_stats` da `fuerza`, `velocidad`, `ataque`, `recarga_dash`, `critico` y `botin`. Crítico: `Player.roll_crit`/`last_crit`, `HitFx.crit_impact`. Habilidades aprendidas: `Progress.skills` (`has_skill`, `learn_skill`). Vista previa del punto en `EquipPage` (`pending`). Aviso de puntos: `Main.check_points_hint` (apagado en headless: `Main.points_hint`). `tests/attributes_test.gd`; capturas `-- b`.
 
 ## Pendiente de decidir
 

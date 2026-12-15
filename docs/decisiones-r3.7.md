@@ -81,3 +81,50 @@ No se tocó `.claude/settings.json` ni la regla del oro de la aldea.
 `docs/capturas-r3/r3-7/a/` (`tools/capturas_r3_7.gd -- a`): título con partida vieja, HUD con 5, 12 y 20
 corazones, un corazón que se completa, uno que se pierde, uno nuevo, el latido con un corazón, la pestaña Equipo, el
 pedazo en Herramientas y la pared con la pista.
+
+## R3.7b, atributos (v0.19.1)
+
+### Qué cambió
+
+- **Tres atributos, sin Vida:** Fuerza, Agilidad y Suerte (`data/atributos.json`, `Attributes`). Cada efecto vale
+  lo de base, más lo de cada punto, más lo que sume una bendición del mismo efecto, y nunca pasa su tope. Máximo 10
+  puntos por atributo; cada nivel sigue dando 2 puntos.
+
+| Atributo | Efecto | Por punto | Tope |
+|---|---|---|---|
+| Fuerza | daño de cada tajo | +3 % | +50 % (con la bendición de daño) |
+| Agilidad | velocidad al caminar | +1,5 % | +25 % (con la bendición de la brisa) |
+| | velocidad de ataque (la animación del tajo y el corte del combo) | +2 % | +20 % |
+| | recarga del dash (recién cuando se aprende, R3.7c) | −3 % | −30 % |
+| Suerte | golpe crítico ×1,5 | +2 % (base 3 %) | 25 % |
+| | botín: probabilidad de material y oro de los enemigos | +4 % | +40 % |
+
+- **Fuerza sube poco:** diez puntos son +30 %; el primer tier de espada (Hoja del Juramento) duplica el daño del tajo.
+- **El crítico se ve:** número dorado con "!" en la letra grande, pausa un poco más larga, sacudida y empujón de
+  cámara más fuertes, el doble de chispas y doradas, y el golpe suena más grave. Con "Reducir efectos" no hay
+  chispas ni sacudida, pero sí el número.
+- **Repartir:** en Equipo, cada atributo es una tarjeta con lo que mejora y sus puntos. El "+" no gasta: muestra
+  cada efecto de antes y de después ("+3% → +4,5%", o "(tope)" si ya no sube) con Cancelar y Confirmar.
+- **El primer aviso:** la primera vez que hay puntos sin repartir, en un momento tranquilo (sin pelea ni remate,
+  sin diálogo, menú, pantalla ni escena de historia abierta), un cartel ofrece "Ver ahora" (Equipo, en los puntos) o
+  "Después". Sale una sola vez por partida (`Progress.story["aviso_puntos"]`).
+- **Habilidades:** la partida guarda las aprendidas (`Progress.skills`, clave `habilidades`); por ahora, ninguna.
+- **Guardado v3:** los puntos de Velocidad no pasan a Agilidad: una partida de R3.7a se descarta con el mismo aviso.
+- **Magia:** no se agrega; queda anotada en `docs/diseno/progresion.md` §10 como sistema propio para la zona 2 o 3.
+
+### Decisiones chicas
+
+1. La velocidad de ataque acelera la animación del tajo entero (ventanas de golpe, estela y corte del combo), no
+   solo la espera entre tajos: es lo que se siente.
+2. El crítico se tira una vez por ventana de golpe: si el tajo alcanza a varios, es crítico para todos.
+3. Las bendiciones de daño y de velocidad ahora suman al atributo (antes multiplicaban) y cuentan para el tope.
+4. El aviso de puntos está apagado en los tests headless (`Main.points_hint`), como la creación de personaje: si no,
+   aparecía solo en medio de cualquier test con puntos.
+5. La vista previa muestra un punto por vez (no se acumulan varios antes de confirmar): así cada punto dice qué cambia.
+6. El "+" de las tarjetas va en la letra grande: en 16 px era un puntito.
+7. El texto de subir de nivel dice "en Equipo" (decía "en la Bolsa", de antes del menú nuevo).
+
+### Capturas
+
+`docs/capturas-r3/r3-7/b/` (`tools/capturas_r3_7.gd -- b`): los atributos en Equipo, la vista previa de Agilidad y
+de Suerte, el punto confirmado, el cartel de puntos y un crítico.
