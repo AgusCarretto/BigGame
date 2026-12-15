@@ -91,7 +91,9 @@ func _initialize() -> void:
 	inv.show_tab("puntos")
 	var plus: Button = inv.find_child("Plus_fuerza", true, false)
 	plus.pressed.emit()
-	_check_eq(int(Progress.spent["fuerza"]), 1, "+ reparte un punto")
+	_check_eq(int(Progress.spent["fuerza"]), 0, "R3.7b: + muestra qué cambia, sin gastar")
+	(inv.find_child("PointsConfirm", true, false) as Button).pressed.emit()
+	_check_eq(int(Progress.spent["fuerza"]), 1, "Confirmar reparte un punto")
 	_check_eq(Progress.points, 1, "y queda uno")
 	inv.close()
 

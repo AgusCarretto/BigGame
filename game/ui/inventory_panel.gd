@@ -264,6 +264,7 @@ func close() -> void:
 		return
 	_open = false
 	equip.points_view = false
+	equip.pending = ""
 	for b: Control in _hidden_tops:
 		if is_instance_valid(b):
 			b.visible = true
@@ -286,6 +287,7 @@ func show_tab(tab: String, animate: bool = false) -> void:
 	match tab:
 		"puntos":
 			equip.points_view = true
+			equip.pending = ""
 		"personaje", "equipo":
 			equip.points_view = false
 		"pesca":

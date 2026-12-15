@@ -5,18 +5,20 @@ extends Control
 ##   el botón dorado para repartir los puntos (si hay).
 ## - Derecha: arma, coraza y accesorio (nombre con su mejora, tier y lo que dan; tocar una lleva a la Bolsa con ese
 ##   objeto elegido) y las herramientas (caña, bolsa de bombas, brújula y corazones).
-## - Puntos: la vista para repartirlos (vida, fuerza, velocidad), en lugar de la derecha.
+## - Puntos: la vista para repartirlos (Fuerza, Agilidad y Suerte; R3.7b), en lugar de la derecha. El "+" abre la vista
+##   previa de ese atributo (qué cambia, de cuánto a cuánto) y el punto se pone recién con Confirmar.
 
 signal item_tapped(index: int)
 signal spend_requested(stat: String)
 
-const STAT_KEYS: Dictionary = {"fuerza": "STAT_FUERZA", "velocidad": "STAT_VELOCIDAD"}
 const LEFT_W: float = 148.0
 const ROD_KEYS: Dictionary = {"bambu": "TOOL_ROD_BAMBU", "ramiro": "TOOL_ROD_RAMIRO", "isla": "TOOL_ROD_ISLA"}
 const BOMB_SHEET: Texture2D = preload("res://assets/propio/bomba.png")
 const SLOTS: Array = [["arma", "BAG_SLOT_WEAPON", "arma"], ["armadura", "BAG_SLOT_ARMOR", "armadura"], ["accesorio", "BAG_SLOT_ACCESSORY", "accesorio"]]
 
 var points_view: bool = false
+## R3.7b: el atributo que se está por subir (vista previa); vacío = las tarjetas.
+var pending: String = ""
 var _preview: CharacterVisual
 var _name: Label
 var _left_info: Control
@@ -108,6 +110,8 @@ func refresh() -> void:
 	_fill_left(st)
 	if points_view and Progress.points <= 0 and _all_maxed():
 		points_view = false
+	if not points_view or (pending != "" and not Progress.can_spend(pending)):
+		pending = ""
 	_right.visible = not points_view
 	_points.visible = points_view
 	if points_view:
@@ -117,7 +121,7 @@ func refresh() -> void:
 
 
 func _all_maxed() -> bool:
-	for s: String in STAT_KEYS:
+	for s: String in Progress.STATS:
 		if Progress.can_spend(s):
 			return false
 	return true
@@ -295,13 +299,17 @@ func _slot_button(tex: Texture2D, have: bool, count: String) -> Button:
 
 # --- Puntos ---
 
+## R3.7b: tres tarjetas (Fuerza, Agilidad y Suerte) con qué mejoran y cuántos puntos tienen. El "+" no gasta: abre
+## la vista previa de ese atributo (cada efecto, de cuánto a cuánto) y el punto se pone recién con Confirmar.
 func _fill_points() -> void:
 	UiKit.clear(_points)
+	if pending != "":
+		_fill_preview(pending)
+		return
 	var w: float = _points.size.x
 	var head := UiText.label(tr("BAG_POINTS") % Progress.points, UiText.SIZE, UiKit.GOLD if Progress.points > 0 else UiKit.MUTED)
 	head.position = Vector2(2, 0)
 	_points.add_child(head)
-	var x: Dictionary = Progress.prog()["experiencia"]
 	var stats: Array = Progress.STATS
 	for i: int in stats.size():
 		var stat: String = stats[i]
@@ -311,31 +319,28 @@ func _fill_points() -> void:
 		card.position = Vector2(0, 24 + i * 66)
 		card.size = Vector2(w, 60)
 		_points.add_child(card)
-		var per: String = {"fuerza": "%d%%" % roundi(float(x["fuerza_por_punto"]) * 100.0), "velocidad": ("%.1f%%" % (float(x["velocidad_por_punto"]) * 100.0)).replace(".0%", "%")}[stat]
-		if TranslationServer.get_locale().begins_with("es"):
-			per = per.replace(".", ",")
-		var bonus: String
-		match stat:
-			"fuerza":
-				bonus = "+%d%%" % roundi(n * float(x["fuerza_por_punto"]) * 100.0)
-			_:
-				bonus = "+%d%%" % roundi(n * float(x["velocidad_por_punto"]) * 100.0)
-		var t1 := UiText.label(tr(STAT_KEYS[stat]) % [n, bonus], UiText.SIZE, UiKit.TEXT)
+		var t1 := UiText.label(tr(Attributes.stat_name(stat)), UiText.SIZE, UiKit.TEXT)
 		t1.position = Vector2(10, 8)
 		card.add_child(t1)
-		var t2 := UiText.label(tr({"fuerza": "BAG_PER_POINT_FUERZA", "velocidad": "BAG_PER_POINT_VELOCIDAD"}[stat]) % per, UiText.SIZE, UiKit.MUTED)
+		var t2 := UiText.label(tr(_desc_key(stat)), UiText.SIZE, UiKit.MUTED)
+		t2.name = "Desc_" + stat
 		t2.position = Vector2(10, 30)
 		card.add_child(t2)
-		var cap := UiText.label("%d/%d" % [n, int(x["maximo_por_atributo"])], UiText.SIZE, UiKit.MUTED)
-		cap.position = Vector2(w - 116, 20)
+		var cap := UiText.label("%d/%d" % [n, Attributes.max_points()], UiText.SIZE, UiKit.MUTED)
+		cap.position = Vector2(w - 116, 8)
 		cap.size = Vector2(56, 18)
 		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		card.add_child(cap)
 		var plus := MenuArt.button("+", Vector2(48, 44), true)
 		plus.name = "Plus_" + stat
+		# El "+" en el tamaño grande de la letra: en 16 px quedaba un puntito.
+		UiText.style(plus, UiText.BIG, UiKit.GOLD, 4)
+		plus.add_theme_color_override("font_disabled_color", Color(0.5, 0.46, 0.5))
 		plus.position = Vector2(w - 56, 8)
 		plus.disabled = not Progress.can_spend(stat)
-		plus.pressed.connect(func() -> void: spend_requested.emit(stat))
+		plus.pressed.connect(func() -> void:
+			pending = stat
+			refresh())
 		card.add_child(plus)
 	var done := MenuArt.button(tr("EQUIP_POINTS_DONE"), Vector2(140, 34))
 	done.name = "PointsDone"
@@ -344,6 +349,66 @@ func _fill_points() -> void:
 		points_view = false
 		refresh())
 	_points.add_child(done)
+
+
+## Qué mejora el atributo, en una línea (la Agilidad nombra el dash recién cuando se aprende).
+func _desc_key(stat: String) -> String:
+	var key: String = "ATTR_DESC_" + stat.to_upper()
+	if stat == "agilidad" and Progress.has_skill("dash"):
+		key += "_DASH"
+	return key
+
+
+## La vista previa de un punto: cada efecto de antes y de después (con lo que ya sumen las bendiciones) y "(tope)"
+## si ya no sube. Cancelar vuelve a las tarjetas sin gastar.
+func _fill_preview(stat: String) -> void:
+	var w: float = _points.size.x
+	var n: int = int(Progress.spent[stat])
+	var head := UiText.label(tr("ATTR_PREVIEW_TITLE") % [tr(Attributes.stat_name(stat)), n, n + 1], UiText.SIZE, UiKit.GOLD)
+	head.name = "PreviewTitle"
+	head.position = Vector2(2, 0)
+	_points.add_child(head)
+	var fx: Array = Attributes.effects(stat)
+	var card := Panel.new()
+	card.add_theme_stylebox_override("panel", MenuArt.style("tarjeta"))
+	card.position = Vector2(0, 24)
+	card.size = Vector2(w, 20 + fx.size() * 40)
+	_points.add_child(card)
+	for j: int in fx.size():
+		var e: Dictionary = fx[j]
+		var key: String = str(e["clave"])
+		var extra: float = Attributes.extra(key)
+		var before: float = Attributes.value(key, n, extra)
+		var after: float = Attributes.value(key, n + 1, extra)
+		var k := UiText.label(tr(str(e["texto"])), UiText.SIZE, UiKit.MUTED)
+		k.position = Vector2(10, 8 + j * 40)
+		card.add_child(k)
+		var text: String = Attributes.show(e, before) + " → " + Attributes.show(e, after)
+		if is_equal_approx(before, after):
+			text = Attributes.show(e, after) + " " + tr("ATTR_AT_CAP")
+		var v := UiText.label(text, UiText.SIZE, UiKit.GOLD if after > before else UiKit.TEXT)
+		v.name = "Preview_" + key
+		v.position = Vector2(10, 26 + j * 40)
+		v.size = Vector2(w - 20, 18)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		card.add_child(v)
+	var y: float = 24 + 3 * 66 + 4
+	var cancel := MenuArt.button(tr("ATTR_CANCEL"), Vector2(110, 34))
+	cancel.name = "PointsCancel"
+	cancel.position = Vector2(w - 140 - 8 - 110, y)
+	cancel.pressed.connect(func() -> void:
+		pending = ""
+		refresh())
+	_points.add_child(cancel)
+	var ok := MenuArt.button(tr("ATTR_CONFIRM"), Vector2(140, 34), true)
+	ok.name = "PointsConfirm"
+	ok.position = Vector2(w - 140, y)
+	ok.disabled = not Progress.can_spend(stat)
+	ok.pressed.connect(func() -> void:
+		pending = ""
+		spend_requested.emit(stat)
+		refresh())
+	_points.add_child(ok)
 
 
 ## Barra de experiencia: hueco oscuro, relleno celeste (el mismo del HUD) con brillo arriba.
