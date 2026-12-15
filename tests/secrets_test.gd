@@ -84,7 +84,7 @@ func _initialize() -> void:
 	var hp_before: int = p.get_health().max_hp
 	main.go_to("piso1")
 	await _frames(4)
-	_check_eq(main.player.get_health().max_hp, hp_before + int(cfg["bendicion"]["vida_extra"]), "en la bajada da vida extra")
+	_check_eq(main.player.get_health().max_hp, hp_before + Hearts.hp_of(int(cfg["bendicion"]["corazones"])), "en la bajada da un corazón más")
 	main.go_to("aldea")
 	await _frames(4)
 	_check(not Progress.secrets.has("bendicion"), "y se termina al volver")

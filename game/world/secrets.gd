@@ -49,6 +49,9 @@ var _meow_t: float = 5.0
 var _dummy: Node2D
 var _simon_slash: bool = false
 var _sparkle: CPUParticles2D
+## R3.7a: el pedazo de corazón del estanque (una sola vez: data/progresion.json → corazones.pedazos).
+const POND_PIECE: String = "z1_estanque"
+var pond_piece: HeartPickup
 
 
 func setup(v: Village, list: Array) -> void:
@@ -231,6 +234,8 @@ func _pond(c: Vector2i) -> void:
 	_sparkle.color = Color(0.7, 1.0, 0.95, 0.8)
 	_sparkle.emitting = bool(Progress.secrets.get("runas", false))
 	village.add_child(_sparkle)
+	if bool(Progress.secrets.get("runas", false)):
+		_pond_heart.call_deferred()
 
 
 ## El cerco se abre: los arbustos se van con un brillo y queda el estanque escondido.
@@ -243,6 +248,31 @@ func _open_pond() -> void:
 	village.hedges.clear()
 	if _sparkle:
 		_sparkle.emitting = true
+	_pond_heart()
+
+
+## Con el cerco abierto, el pedazo de corazón brilla en la orilla (donde estaba el arbusto de más al sur) hasta que se
+## levanta.
+func _pond_heart() -> void:
+	if Progress.heart_pieces.has(POND_PIECE) or village.hedge_spots.is_empty() or is_instance_valid(pond_piece):
+		return
+	var at: Vector2 = village.hedge_spots[0]
+	for spot: Vector2 in village.hedge_spots:
+		if spot.y > at.y:
+			at = spot
+	at -= Vector2(0, 8)
+	pond_piece = HeartPickup.new()
+	pond_piece.name = "PondHeart"
+	pond_piece.position = at
+	village.add_child(pond_piece)
+	var it: Interactable = _interact(at, Interactable.Verb.TAKE, func() -> void: pass, 30.0, -34.0)
+	it.name = "TakePondHeart"
+	it.tier = Interactable.Tier.NORMAL
+	it.used.connect(func() -> void:
+		if is_instance_valid(pond_piece):
+			pond_piece.queue_free()
+		it.queue_free()
+		village.heart_found.emit(POND_PIECE))
 
 
 # --- Círculo de hongos (secreto 7) ---
@@ -284,7 +314,7 @@ func _mushroom_tick(delta: float) -> void:
 			_in_circle_done = true
 			if str(Progress.secrets.get("bendicion", "")) == "":
 				Progress.secrets["bendicion"] = "lista"
-				_say("SECRET_BLESSING", [int(cfg["bendicion"]["vida_extra"])])
+				_say("SECRET_BLESSING")
 			else:
 				_say("SECRET_BLESSING_HAVE")
 	_last_player = p

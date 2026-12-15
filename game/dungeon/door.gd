@@ -55,6 +55,13 @@ var hits: int = 0
 var _last_from: Vector2
 var _last_hit: int = -100000
 var _wobble: float = 0.0
+## R3.7a: pista de un pedazo de corazón detrás de una pared agrietada ("pista": {"latido": lado} en la sala): las
+## grietas se encienden de rojo al ritmo de un latido y un halo rojo suave late detrás. Se apaga al romperla.
+var beat: bool = false
+var _beat_t: float = 0.0
+var _beat_glow: Sprite2D
+const BEAT_COLOR: Color = Color(1.0, 0.32, 0.36)
+const BEAT_PERIOD: float = 1.1
 
 
 func setup(d: Dictionary, open_now: bool) -> void:
@@ -70,6 +77,7 @@ func setup(d: Dictionary, open_now: bool) -> void:
 
 func _ready() -> void:
 	z_index = -14
+	set_process(beat)
 	_body = StaticBody2D.new()
 	_body.collision_layer = Room.WALL_LAYER
 	_body.collision_mask = 0
@@ -425,8 +433,43 @@ func _draw_wall_body(a: float) -> void:
 			_cracks(Vector2(48, 34), a, 0.7)
 
 
+## Prende el latido (solo en una pared agrietada).
+func set_beat(on: bool) -> void:
+	beat = on and tipo == "agrietada"
+	set_process(beat)
+	if beat and _beat_glow == null:
+		_beat_glow = Sprite2D.new()
+		_beat_glow.name = "BeatGlow"
+		_beat_glow.texture = FirePiece._glow()
+		_beat_glow.position = Vector2(32, 84) if eje == "N" else Vector2(32, 32)
+		_beat_glow.scale = Vector2.ONE * 0.75
+		var add := CanvasItemMaterial.new()
+		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		_beat_glow.material = add
+		add_child(_beat_glow)
+
+
+## Cuánto late ahora (0..1): un golpe fuerte y otro más suave, como un corazón ("lub-dub").
+func beat_level() -> float:
+	if not beat or is_open:
+		return 0.0
+	var k: float = fmod(_beat_t, BEAT_PERIOD)
+	return maxf(exp(-pow((k - 0.08) / 0.07, 2.0)), 0.7 * exp(-pow((k - 0.32) / 0.07, 2.0)))
+
+
+func _process(delta: float) -> void:
+	if not beat:
+		return
+	_beat_t += delta
+	if _beat_glow:
+		_beat_glow.visible = not is_open
+		_beat_glow.modulate = Color(BEAT_COLOR, 0.2 + 0.8 * beat_level())
+	queue_redraw()
+
+
 func _cracks(c: Vector2, a: float, s: float = 1.0) -> void:
 	var dark := Color(0.06, 0.04, 0.03, a)
+	var lit := Color(BEAT_COLOR.lightened(0.2), a * (0.35 + 0.65 * beat_level())) if beat else Color(0, 0, 0, 0)
 	var light := Color(0.75, 0.66, 0.55, a * 0.8)
 	var paths: Array = [
 		[Vector2(0, 0), Vector2(-3, -5), Vector2(-2, -10), Vector2(-6, -15), Vector2(-5, -20)],
@@ -440,7 +483,11 @@ func _cracks(c: Vector2, a: float, s: float = 1.0) -> void:
 			var p1: Vector2 = (c + (path[i + 1] as Vector2) * s).floor()
 			draw_line(p0 + Vector2(1, 1), p1 + Vector2(1, 1), light, 1.0)
 			draw_line(p0, p1, dark, 1.0)
+			if beat:
+				draw_line(p0, p1, lit, 1.0)
 	draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), dark)
+	if beat:
+		draw_rect(Rect2(c - Vector2(1, 1), Vector2(2, 2)), lit)
 
 
 func _rubble() -> void:

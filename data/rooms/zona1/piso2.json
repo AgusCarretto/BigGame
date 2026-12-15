@@ -185,7 +185,8 @@
 				{
 					"contenido": "corazon",
 					"cantidad": 90,
-					"aparece": "limpia"
+					"aparece": "limpia",
+					"objeto": "z1_reina"
 				}
 			],
 			"identidad": "El trono de la Reina: charcos de baba, columnas comidas y hongos enormes."

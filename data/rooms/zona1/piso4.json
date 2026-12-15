@@ -237,7 +237,8 @@
 				{
 					"contenido": "corazon",
 					"cantidad": 130,
-					"aparece": "limpia"
+					"aparece": "limpia",
+					"objeto": "z1_gemelos"
 				}
 			],
 			"identidad": "La cripta de los Capitanes: cinco columnas, huesos apilados y dos escudos."

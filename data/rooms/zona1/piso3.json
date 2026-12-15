@@ -285,7 +285,10 @@
 					"aparece": "resuelta"
 				}
 			],
-			"identidad": "El polvorín: dos antorchas en islas de piedra, rodeadas de pozos."
+			"identidad": "El polvorín: dos antorchas en islas de piedra, rodeadas de pozos.",
+			"pista": {
+				"latido": "este"
+			}
 		},
 		{
 			"id": "elite",
@@ -336,8 +339,8 @@
 			],
 			"cofres": [
 				{
-					"contenido": "oro",
-					"cantidad": 60
+					"contenido": "corazon",
+					"objeto": "z1_minas"
 				}
 			],
 			"identidad": "Una veta escondida detrás de la pared rajada."

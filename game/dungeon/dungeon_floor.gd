@@ -136,6 +136,10 @@ func _ready() -> void:
 		var dust: String = str((r["cfg"].get("pista", {}) as Dictionary).get("polvo", ""))
 		if dust != "":
 			_dust_hint(r, dust)
+		# R3.7a: detrás de esa pared agrietada hay un pedazo de corazón: las grietas laten en rojo.
+		var beat: String = str((r["cfg"].get("pista", {}) as Dictionary).get("latido", ""))
+		if beat != "":
+			_beat_hint(r, beat)
 	if light_2d():
 		Lighting.dress(self)
 
@@ -1334,6 +1338,14 @@ func map_info() -> Dictionary:
 	for r: Dictionary in plan.rooms:
 		size = size.max((r["celda"] as Vector2i) + (r["tam"] as Vector2i))
 	return {"salas": out_rooms, "puertas": out_doors, "cofres": out_chests, "brujula": marks, "tam": size, "llaves": DungeonState.keys(floor_id), "llave_grande": DungeonState.has_big_key(floor_id), "jugador": _player.global_position / (Vector2(FloorPlan.CELL) * FloorPlan.TILE) if _player and is_instance_valid(_player) else Vector2(-1, -1)}
+
+
+## R3.7a: la pared agrietada de ese lado de la sala ("oeste", "este", "norte" o "sur") late en rojo (Door.set_beat).
+func _beat_hint(r: Dictionary, side: String) -> void:
+	var want: String = {"oeste": "W", "este": "E", "norte": "N", "sur": "S"}.get(side, "")
+	for d: Dictionary in plan.doors_of(r["id"]):
+		if d["tipo"] == "agrietada" and FloorPlan.side_from(d, r["id"]) == want and doors.has(d["id"]):
+			(doors[d["id"]] as Door).set_beat(true)
 
 
 # --- Gruta (M5.1) ---

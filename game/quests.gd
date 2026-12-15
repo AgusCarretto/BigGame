@@ -178,11 +178,9 @@ static func reward(id: String) -> int:
 		Progress.rods.append(pr["cana"])
 	if pr.has("cosmetico") and not Progress.cosmetics.has(pr["cosmetico"]):
 		Progress.cosmetics.append(pr["cosmetico"])
-	# R3.1: un accesorio (o un objeto) y fragmentos de corazón.
+	# R3.1: un accesorio (o un objeto). R3.7a: las misiones ya no dan pedazos de corazón (data/progresion.json).
 	if pr.has("objeto"):
 		Progress.add_item(str(pr["objeto"]))
-	for i: int in int(pr.get("corazon", 0)):
-		Progress.add_heart_fragment()
 	if pr.has("herreria_max"):
 		Progress.secrets["herreria_max"] = int(pr["herreria_max"])
 	return gold

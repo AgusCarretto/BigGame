@@ -102,13 +102,14 @@ func _initialize() -> void:
 	await _real(1.5)
 	_check(Progress.run_gold > gold, "suelta oro")
 	_check(DungeonState.is_cleared(df.floor_id, "elite"), "la sala queda limpia")
-	var frags0: int = Progress.heart_frags
+	var frags0: int = Progress.heart_pieces.size()
 	var chest: Chest = df.chests.get("elite:0")
 	_check(chest != null and chest.shiny, "y aparece el cofre con brillo")
 	if chest:
 		chest.opened.emit()
 		await _real(0.2)
-	_check_eq(Progress.heart_frags, frags0 + 1, "trae un fragmento de corazón (R3.1)")
+	_check_eq(Progress.heart_pieces.size(), frags0 + 1, "trae un pedazo de corazón")
+	_check(Progress.heart_pieces.has("z1_reina"), "el suyo (R3.7a)")
 
 	_section("no vuelve")
 	main.save()
