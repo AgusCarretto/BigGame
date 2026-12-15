@@ -73,6 +73,10 @@ var _room_cfg: Dictionary
 var _alive_enemies: int = 0
 ## R3.7b: cada cuánto se mira si toca el aviso de puntos (check_points_hint).
 var _hint_t: float = 0.0
+## R3.7c: la habilidad que se está enseñando (la escena y la práctica); mientras, no salen otros avisos.
+var teaching: String = ""
+## La práctica del dash en curso (o null).
+var lesson: DashLesson
 var _ended: bool = false
 var creation: CreationPanel
 var smith: SmithPanel
@@ -1333,13 +1337,89 @@ func check_points_hint() -> void:
 		{"text": tr("POINTS_HINT_LATER"), "action": _save}])
 
 
+## R3.7c: el enemigo que enseña una habilidad cayó (data/habilidades.json → aprende_al_vencer). Cuando termina su
+## remate y no hay otro cartel, la escena breve: la mochila vieja del aventurero entre las piedras, su nota y la
+## habilidad aprendida; después, una práctica corta en la misma sala, ya vacía. Si el jugador se fue de la sala o
+## cayó, la aprende igual, sin escena.
+func _teach_skill(id: String, at: Vector2) -> void:
+	if teaching != "":
+		return
+	teaching = id
+	var my_room: Node = room
+	var cfg: Dictionary = Skills.def(id)
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	while is_instance_valid(self) and (quiet() or dialog.is_open() or inventory.is_open() or get_tree().paused):
+		await get_tree().create_timer(0.25, true, false, true).timeout
+	if not is_instance_valid(self):
+		return
+	await get_tree().create_timer(0.6, true, false, true).timeout
+	var here: bool = room == my_room and is_instance_valid(player) and not player.get_health().is_dead()
+	if not here:
+		_learn_skill(id, false)
+		return
+	var pack := DashLesson.Pack.new()
+	pack.name = "AdventurerPack"
+	room.add_child(pack)
+	pack.global_position = at.round()
+	_sfx("crumble", 1.4)
+	# La mochila se ve un momento antes del diálogo (el cuadro tapa la mitad de abajo y en la mazmorra la cámara no se
+	# corre de la sala).
+	await get_tree().create_timer(1.1, true, false, true).timeout
+	if not is_instance_valid(self):
+		return
+	var lines: Array = cfg.get("escena", [])
+	_scene_line(lines, 0, func() -> void: _learn_skill(id, true))
+
+
+## Una línea de la escena y, con "Seguir", la próxima; al final, `done`.
+func _scene_line(lines: Array, i: int, done: Callable) -> void:
+	if i >= lines.size():
+		done.call()
+		return
+	_sfx("talk")
+	dialog.open("", "", tr(str(lines[i])), [{"text": tr("SECRET_OK"), "action": func() -> void: _scene_line(lines, i + 1, done)}])
+
+
+## Aprende la habilidad: el botón aparece (marcado), el cartel y, si se puede, la práctica.
+func _learn_skill(id: String, practice: bool) -> void:
+	teaching = ""
+	if not Progress.learn_skill(id):
+		return
+	if is_instance_valid(player):
+		player.refresh_stats()
+	_save()
+	VictoryBanner.show_on(hud, tr("DASH_LEARNED"))
+	_sfx("levelup", 1.1)
+	controls.hint([&"dodge"])
+	if not practice or not is_instance_valid(player):
+		toast.show_text(tr("DASH_LEARNED_SHORT"), HUD_GOLD)
+		return
+	var p: Dictionary = Skills.def(id).get("practica", {})
+	var area: Rect2 = (room as DungeonFloor).room_rect((room as DungeonFloor).current) if room is DungeonFloor else Rect2(player.global_position - Vector2(160, 90), Vector2(320, 180))
+	var dir: Vector2 = Vector2.RIGHT if player.global_position.x < area.get_center().x else Vector2.LEFT
+	lesson = DashLesson.new()
+	lesson.name = "DashLesson"
+	room.add_child(lesson)
+	lesson.global_position = Vector2.ZERO
+	lesson.setup(player, player.global_position, dir, int(p.get("marcas", 3)), float(p.get("separacion", 44)), area)
+	# El aviso de la práctica, cuando se va el cartel (si no, se enciman).
+	get_tree().create_timer(VictoryBanner.IN + VictoryBanner.HOLD, true, false, true).timeout.connect(func() -> void:
+		if is_instance_valid(lesson) and lesson.lit_count() == 0:
+			toast.show_text(tr("DASH_PRACTICE"), HUD_GOLD))
+	lesson.finished.connect(func() -> void:
+		Progress.story["dash_practica"] = 1
+		toast.show_text(tr("DASH_PRACTICE_DONE"), HUD_GOLD)
+		_sfx("victory", 1.3)
+		_save())
+
+
 ## Un momento sin nada en curso: para avisos que pueden esperar.
 func _calm() -> bool:
 	if get_tree().paused or _traveling or _ended or quiet() or not is_instance_valid(player):
 		return false
 	if player.get_health().is_dead() or player.state != Player.State.FREE or _current_fight() != "":
 		return false
-	if dialog.is_open() or inventory.is_open() or (story != null and story.busy()):
+	if teaching != "" or dialog.is_open() or inventory.is_open() or (story != null and story.busy()):
 		return false
 	for p: Variant in [creation, smith, elder, map, death, storage, blessing, shop, choice]:
 		if p != null and is_instance_valid(p) and bool((p as Object).call("is_open")):
@@ -1389,6 +1469,10 @@ func _on_enemy_defeated(letter: String, pos: Vector2, in_room: Node2D, who: Node
 	if ENEMY_IDS.has(letter) and Progress.floor_number > 0:
 		Progress.add_kill(ENEMY_IDS[letter])
 		gain_xp(Progress.xp_for(ENEMY_IDS[letter], Progress.floor_number))
+		var eid: String = str(who.get("enemy_id")) if is_instance_valid(who) and who.get("enemy_id") != null else str(ENEMY_IDS[letter])
+		var skill: String = Skills.taught_by(eid)
+		if skill != "" and not Progress.has_skill(skill):
+			_teach_skill(skill, at)
 		_drop_material(Progress.material_drop(ENEMY_IDS[letter]), at)
 	_alive_enemies -= 1
 	if _alive_enemies <= 0 and not _ended and Progress.floor_number > 0:

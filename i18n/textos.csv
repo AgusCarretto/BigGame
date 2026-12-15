@@ -501,7 +501,7 @@ NOW_WAKE,Wake up: Simón is calling you.,Despertate: Simón te está llamando.
 NOW_WAKE_SHORT,Simón is calling,Simón te llama
 NOW_PLAZA,Go to the square with Simón: Old Elías is waiting in front of the statue.,Andá con Simón a la plaza: Don Elías te espera frente a la estatua.
 NOW_PLAZA_SHORT,Go to the square,Ir a la plaza con Simón
-NOW_BAT,A bat! Hit it with your sword and dodge when it dives.,¡Un murciélago! Pegale con la espada y esquivá cuando se tire.
+NOW_BAT,A bat! Hit it with your sword and step out of the way when it dives.,¡Un murciélago! Pegale con la espada y correte cuando se tire.
 NOW_BAT_SHORT,Hit the bat!,¡Pegale al murciélago!
 NOW_LEGEND,"Talk to Old Elías, in front of the statue of the Ten.","Hablá con Don Elías, frente a la estatua de los Diez."
 NOW_LEGEND_SHORT,Talk to Old Elías,Hablar con Don Elías
@@ -536,7 +536,7 @@ STORY_SIMON_DOOR,"Finally! Come on, the square is down that way.","¡Por fin! Va
 STORY_BAT_SIMON_1,A bat!,¡Un murciélago!
 STORY_BAT_SIMON_2,"Hit it, hit it!","¡Pegale, pegale!"
 STORY_BAT_SIMON_3,That's it! You got it!,¡Eso! ¡Le diste!
-STORY_BAT_HINT,"Attack with the sword button. When it dives, dodge with the button next to it.","Atacá con el botón de la espada. Cuando se tire, esquivá con el de al lado."
+STORY_BAT_HINT,"Attack with the sword button. When it dives, walk out of its way.","Atacá con el botón de la espada. Cuando se tire, correte caminando."
 STORY_ELIAS_ARRIVE,More and more of them come up…,Cada vez suben más…
 STORY_Z1_01,"Come, sit on the edge of the fountain. No, not there, it's wet. There.","Vení, sentate en el borde de la fuente. No, ahí no, que está mojado. Ahí."
 STORY_Z1_02,"Seventeen years. I saw you being born, did you know? Well, I saw you crying. The being born you did on your own.","Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste solo."
@@ -562,7 +562,7 @@ STORY_Z1_14,"And come back, eh. You owe me a fishing trip.","Y volvé, eh. Que m
 STORY_COMPASS_GOT,You got: Alma's Compass. Its needle points at your goal.,Obtuviste: Brújula de Alma. La aguja señala tu objetivo.
 STORY_Z1_15,"You're back! I brought two apples in case you came back. If you didn't, I was going to eat them both anyway.","¡Volviste! Traje dos manzanas por si volvías. Si no volvías me las iba a comer las dos, igual."
 STORY_Z1_16,Tell me everything. Do slimes make a noise when you step on them? I always wanted to know.,Contame todo. ¿Las babas hacen ruido cuando las pisás? Siempre quise saber.
-STORY_Z1_17,Skeletons cover up when you hit them head-on. Try dodging and hitting them from the side. Ramiro taught me that; an adventurer who passed by years ago taught him.,"Los esqueletos se cubren cuando les pegás de frente. Probá esquivar y pegarles de costado. Eso me lo enseñó Ramiro, que se lo enseñó un aventurero que pasó hace años."
+STORY_Z1_17,Skeletons cover up when you hit them head-on. Try going around them and hitting them from the side. Ramiro taught me that; an adventurer who passed by years ago taught him.,"Los esqueletos se cubren cuando les pegás de frente. Probá rodearlos y pegarles de costado. Eso me lo enseñó Ramiro, que se lo enseñó un aventurero que pasó hace años."
 STORY_Z1_18,Locked doors? Gates that open with levers? Aha. The Ten were tidy people.,¿Puertas cerradas? ¿Rejas que se abren con palancas? Ajá. Los Diez eran gente prolija.
 STORY_Z1_19,"The doors that cost the most aren't there so you can't get through, eh? They're there so someone else can't.","Las puertas que más cuestan no están ahí para que no pases, ¿eh? Están para que no pase otro."
 STORY_Z1_20,"Oh, and stop by the board in the square: people are asking for help. Now that you go down there, they'll come looking for you.","Ah, y pasá por el tablero de la plaza: la gente anda pidiendo ayuda. Ahora que bajás, te van a venir a buscar."
@@ -747,3 +747,11 @@ ATTR_CANCEL,Cancel,Cancelar
 POINTS_HINT,"You leveled up: you have points to spend on Strength, Agility or Luck.","Subiste de nivel: tenés puntos para repartir en Fuerza, Agilidad o Suerte."
 POINTS_HINT_GO,See them now,Ver ahora
 POINTS_HINT_LATER,Later,Después
+SKILL_DASH,Dash,Dash
+DASH_SCENE_1,"Among the stones the worm left behind there is an old backpack, crushed flat. Inside: a pair of worn boots and a note.","Entre las piedras que dejó el gusano asoma una mochila vieja, aplastada. Adentro hay unas botas gastadas y una nota."
+DASH_SCENE_2,"""The worm got my boots, not my legs. One long step right when the blow comes, and you go straight through.""","""El gusano se quedó con mis botas, no con mis piernas. Un paso largo justo cuando viene el golpe, y lo atravesás."""
+DASH_SCENE_3,"You learned the dash: a quick step that goes through enemies. It has its own button, and it takes a second to come back after you use it.","Aprendiste el dash: un paso rápido que atraviesa a los enemigos. Tiene su botón, y después de usarlo tarda un segundo en volver."
+DASH_LEARNED,You learned the dash!,¡Aprendiste el dash!
+DASH_LEARNED_SHORT,You learned the dash: it has its own button.,Aprendiste el dash: tiene su botón.
+DASH_PRACTICE,Try it: dash through the three marks.,Probalo: cruzá las tres marcas con un dash.
+DASH_PRACTICE_DONE,That's it!,¡Así se hace!

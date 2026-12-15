@@ -66,7 +66,7 @@ func _initialize() -> void:
 	_check_eq(Story.stage(), "murcielago", "cerca de la estatua baja el murciélago")
 	var bat: Enemy = main.story.bat
 	_check(bat != null and is_instance_valid(bat), "hay un murciélago en la plaza")
-	_check(main.controls.hints.has(&"attack") and main.controls.hints.has(&"dodge"), "los botones de atacar y esquivar laten")
+	_check(main.controls.hints.has(&"attack") and not main.controls.hints.has(&"dodge"), "late el botón de atacar (R3.7c: el dash todavía no existe)")
 	main.player.get_health().setup(100)
 	main.player.take_hit(200, main.player.global_position + Vector2(10, 0))
 	_check(main.player.get_health().hp >= 30, "la primera pelea no te mata (vida %d)" % main.player.get_health().hp)

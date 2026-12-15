@@ -42,6 +42,7 @@ func _ready() -> void:
 		add_child(b)
 		_buttons[spec[0]] = b
 	_buttons[&"bomb"].visible = false
+	_buttons[&"dodge"].visible = false
 	_buttons[&"action"].visible = false
 	_draw_node.draw.connect(_on_draw)
 	get_viewport().size_changed.connect(_layout)
@@ -80,6 +81,11 @@ func _bubble_hit(pos: Vector2) -> bool:
 ## El botón de bomba: solo si el jugador puede poner bombas (en la mazmorra y con la bolsa).
 func sync_bomb() -> void:
 	_buttons[&"bomb"].visible = player != null and is_instance_valid(player) and player.bombs_enabled
+
+
+## R3.7c: el botón del dash no se ve hasta que se aprende.
+func sync_dash() -> void:
+	_buttons[&"dodge"].visible = player != null and is_instance_valid(player) and player.can_dash()
 
 
 func attack_button_center() -> Vector2:
@@ -146,6 +152,7 @@ func hint(actions: Array[StringName]) -> void:
 func _process(delta: float) -> void:
 	_hint_t += delta
 	sync_bomb()
+	sync_dash()
 	sync_action()
 	_draw_node.queue_redraw()
 

@@ -81,10 +81,11 @@
 		"lock_reach": 1.3
 	},
 	"dodge": {
+		"_comentario": "R3.7c: el dash (se aprende en el juego: data/habilidades.json). invuln: segundos invulnerable desde que arranca (menos que lo que dura: encadenar no evita todo); cooldown: recarga desde que arranca, que se ve en el botón; sin encadenar (no se puede pedir otro hasta que termine la recarga). La Agilidad acorta la recarga (data/atributos.json).",
 		"distance": 64,
 		"duration": 0.18,
-		"invuln": 0.3,
-		"cooldown": 0.8
+		"invuln": 0.15,
+		"cooldown": 1.0
 	},
 	"bomb": {
 		"cooldown": 0.5,

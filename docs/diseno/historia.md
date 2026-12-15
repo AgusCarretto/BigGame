@@ -336,7 +336,7 @@ Cinco cuadros ilustrados (assets/prologo/, provisorios) con voz en off y subtít
 
 > **Simón:** ¡Volviste! Traje dos manzanas por si volvías. Si no volvías me las iba a comer las dos, igual.
 > **Simón:** Contame todo. ¿Las babas hacen ruido cuando las pisás? Siempre quise saber.
-> **Simón:** Los esqueletos se cubren cuando les pegás de frente. Probá esquivar y pegarles de costado. Eso me lo enseñó Ramiro, que se lo enseñó un aventurero que pasó hace años.
+> **Simón:** Los esqueletos se cubren cuando les pegás de frente. Probá rodearlos y pegarles de costado. Eso me lo enseñó Ramiro, que se lo enseñó un aventurero que pasó hace años.
 
 ### 11.6 Las puertas (casa de Don Elías, después del piso 1)
 
@@ -352,6 +352,14 @@ Cinco cuadros ilustrados (assets/prologo/, provisorios) con voz en off y subtít
 > **Simón:** Ella decía que lo que el lago se lleva, el lago lo devuelve. Papá todavía viene a mirar el agua a veces.
 > *(Silencio corto. El corcho se mueve.)*
 > **Simón:** ¡Tirá, tirá! ¡Ay, se fue! Bueno, mañana.
+
+### 11.7b El dash (piso 3, al vencer al Gusano de Roca; R3.7c)
+
+Cierra la semilla de 11.5: el aventurero que le enseñó a Ramiro pasó por las minas. No dice quién era ni adelanta nada del giro.
+
+> *(Entre las piedras que dejó el gusano asoma una mochila vieja, aplastada. Adentro hay unas botas gastadas y una nota.)*
+> **La nota:** "El gusano se quedó con mis botas, no con mis piernas. Un paso largo justo cuando viene el golpe, y lo atravesás."
+> *(Aprendés el dash. Tres marcas en el piso para probarlo.)*
 
 ### 11.8 La Encapuchada (piso 4, antes de la sala de la llave grande)
 

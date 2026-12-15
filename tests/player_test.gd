@@ -24,6 +24,8 @@ func _initialize() -> void:
 	cfg = CombatData.player()
 	room = load("res://game/room/room.tscn").instantiate()
 	root.add_child(room)
+	# R3.7c: el dash se aprende en el juego; acá se prueba ya aprendido.
+	Progress.learn_skill("dash")
 	player = load("res://game/player/player.tscn").instantiate()
 	room.add_child(player)
 	await _frames(2)

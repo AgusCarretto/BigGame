@@ -1,0 +1,12 @@
+{
+	"_comentario": "R3.7c: habilidades que se aprenden en el juego (docs/decisiones-r3.7.md). aprende_al_vencer: el id de data/enemies.json del enemigo que la enseña al caer (cambiarlo cambia cuándo se aprende; la escena sale al terminar su remate). practica: marcas que hay que cruzar con la habilidad, separadas por separacion px, delante del jugador. Lo que se siente del dash (distancia, duración, invulnerabilidad y recarga) está en data/combat.json → dodge. Los textos son claves de i18n/textos.csv.",
+	"dash": {
+		"nombre": "SKILL_DASH",
+		"aprende_al_vencer": "gusano_grande",
+		"escena": ["DASH_SCENE_1", "DASH_SCENE_2", "DASH_SCENE_3"],
+		"practica": {
+			"marcas": 3,
+			"separacion": 44
+		}
+	}
+}

@@ -45,8 +45,9 @@ static var skills: Array = []
 const SLOTS: Array[String] = ["arma", "armadura", "accesorio"]
 ## Versión de la partida guardada. Las de antes (sin "v" o con una menor) no se adaptan: se descartan al cargar, con
 ## un aviso en el título (`discarded_old`). Las opciones van en otra sección (Settings) y no se tocan.
-## 2: R3.7a, corazones. 3: R3.7b, Fuerza, Agilidad y Suerte (sin Velocidad) y habilidades.
-const PARTIDA_V: int = 3
+## 2: R3.7a, corazones. 3: R3.7b, Fuerza, Agilidad y Suerte (sin Velocidad) y habilidades. 4: R3.7c, el dash se
+## aprende (una partida de antes pudo haber vencido al Gusano de Roca sin aprenderlo).
+const PARTIDA_V: int = 4
 static var discarded_old: bool = false
 ## El personaje elegido al empezar: {"cuerpo", "nombre", "piel", "pelo", "ropa"}. Vacío = todavía no se creó.
 static var hero: Dictionary = {}
@@ -350,7 +351,7 @@ static func from_dict(d: Dictionary) -> void:
 	var sks: Variant = d.get("habilidades", [])
 	if sks is Array:
 		for sk: Variant in sks:
-			if sk is String and not skills.has(sk):
+			if sk is String and not skills.has(sk) and Skills.ids().has(sk):
 				skills.append(sk)
 
 
@@ -551,7 +552,7 @@ static func item_stats(item: Dictionary) -> Dictionary:
 ## Lo que cambia en el jugador por el equipo y el nivel de cuenta. Todo en cero (y multiplicadores en 1) si no hay nada.
 ## R3.7a: "corazones" (los que tenés, más los de las bendiciones, con el tope) y "defensa" en cuartos.
 static func player_stats() -> Dictionary:
-	var st := {"corazones": max_hearts(), "dano": 0, "defensa": 0, "fuerza": 1.0, "velocidad": 1.0, "ataque": 1.0, "recarga_dash": 0.0, "critico": 0.0, "botin": 0.0, "nivel_arma": 0, "tinte_arma": "", "estela": "", "pocion_corazones": 0}
+	var st := {"corazones": max_hearts(), "dano": 0, "defensa": 0, "fuerza": 1.0, "velocidad": 1.0, "ataque": 1.0, "recarga_dash": 0.0, "critico": 0.0, "botin": 0.0, "dash": false, "nivel_arma": 0, "tinte_arma": "", "estela": "", "pocion_corazones": 0}
 	for slot: String in ["arma", "armadura"]:
 		var it: Dictionary = equipped_item(slot)
 		if it.is_empty():
@@ -581,6 +582,8 @@ static func player_stats() -> Dictionary:
 	st["recarga_dash"] = Attributes.bonus("recarga_dash")
 	st["critico"] = Attributes.bonus("critico")
 	st["botin"] = Attributes.bonus("botin")
+	# R3.7c: el dash, recién cuando se aprende.
+	st["dash"] = has_skill("dash")
 	return st
 
 

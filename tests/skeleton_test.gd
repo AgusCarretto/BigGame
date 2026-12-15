@@ -10,6 +10,8 @@ func _initialize() -> void:
 	cfg = CombatData.enemy("skeleton")
 	room = load("res://game/room/room.tscn").instantiate()
 	root.add_child(room)
+	# R3.7c: el dash se aprende en el juego; acá se prueba ya aprendido.
+	Progress.learn_skill("dash")
 	player = load("res://game/player/player.tscn").instantiate()
 	room.add_child(player)
 	player.global_position = room.player_spawn()

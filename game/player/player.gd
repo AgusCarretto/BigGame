@@ -340,7 +340,11 @@ func attack_anim_speed() -> float:
 ## El daño del tajo en curso (o del primero, si no hay): el del paso, más el del arma, por la Fuerza; ×1,5 si es
 ## crítico.
 func strike_damage(crit: bool) -> int:
-	var step: Dictionary = _step if not _step.is_empty() else _steps()[0]
+	return strike_damage_for(_step if not _step.is_empty() else _steps()[0], crit)
+
+
+## El daño de un paso del combo con las stats de ahora (lo usa también tools/simular_dificultad.gd).
+func strike_damage_for(step: Dictionary, crit: bool) -> int:
 	var damage: int = roundi((int(step["damage"]) + int(stats["dano"])) * float(stats["fuerza"]))
 	return roundi(damage * float(Attributes.crit()["multiplicador"])) if crit else damage
 
@@ -486,8 +490,14 @@ func _update_marker() -> void:
 
 # --- Esquive y poción ---
 
+## R3.7c: el dash existe recién cuando se aprende (Progress.skills, data/habilidades.json).
+func can_dash() -> bool:
+	return bool(stats.get("dash", false))
+
+
+## Sin encadenar: la recarga arranca con el dash y hasta que termina no sale otro. La Agilidad la acorta.
 func try_dodge() -> void:
-	if state == State.DEAD or state == State.DODGE or not _dodge_cd.ready():
+	if not can_dash() or state == State.DEAD or state == State.DODGE or not _dodge_cd.ready():
 		return
 	var input: Vector2 = _input_vector()
 	_dodge_dir = input.normalized() if input.length() > 0.1 else _facing_vector()
@@ -497,7 +507,7 @@ func try_dodge() -> void:
 	_dodge_left = float(d["duration"])
 	_ghost_every = float(d["duration"]) / GHOSTS
 	_ghost_left = 0.0
-	_dodge_cd.start(float(d["cooldown"]))
+	_dodge_cd.start(dash_cooldown())
 	_health.make_invulnerable(float(d["invuln"]))
 	collision_mask = WALL_LAYER # se pasa a través de los enemigos, nunca de las paredes
 	_visual.play_for("jump", _dodge_dir, float(d["duration"]))
@@ -509,6 +519,11 @@ func _end_dodge() -> void:
 	# Sale del esquive con algo de impulso, así no frena en seco.
 	_move_vel = _dodge_dir * float(_cfg["player"]["speed"]) * 0.6
 	_visual.play("combat_idle")
+
+
+## La recarga del dash: la de data/combat.json, menos lo que acorte la Agilidad.
+func dash_cooldown() -> float:
+	return float(_cfg["dodge"]["cooldown"]) * (1.0 - float(stats.get("recarga_dash", 0.0)))
 
 
 ## Corazones que cura una poción (R3.7a: tres, uno más con el Amuleto de Marta).

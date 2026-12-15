@@ -336,7 +336,8 @@ func _start_bat() -> void:
 		get_tree().create_timer(1.8).timeout.connect(func() -> void:
 			if is_instance_valid(simon) and Story.stage() == "murcielago":
 				simon.bubble().say(tr("STORY_BAT_SIMON_2"), 3.0))
-	main.controls.hint([&"attack", &"dodge"])
+	# R3.7c: el dash todavía no existe (se aprende en el piso 3): solo la espada.
+	main.controls.hint([&"attack"])
 	main.toast.show_text(tr("STORY_BAT_HINT"), Color(1.0, 0.88, 0.5))
 	# La primera pelea no te puede matar (ni dejarte con muy poca vida).
 	main.player.hp_floor = int(c["vida_minima"])
