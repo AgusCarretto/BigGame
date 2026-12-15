@@ -69,6 +69,23 @@ func _initialize() -> void:
 	rod.pressed.emit()
 	_check(_has_text(inv, tr("TOOL_ROD_BAMBU")), "tocarla dice cuál es")
 	_check(_has_text(inv.find_child("Tool_bombas", true, false), str(Progress.bombs)), "las bombas con su cantidad")
+	var tools: Array = []
+	for n: Node in inv.find_child("Gear", true, false).find_children("Tool_*", "", true, false):
+		tools.append(String(n.name))
+	tools.sort()
+	_check_eq(tools, ["Tool_bombas", "Tool_brujula", "Tool_cana"], "Herramientas solo tiene lo exclusivo: caña, bombas y brújula")
+	(inv.find_child("Tool_bombas", true, false) as Button).pressed.emit()
+	_check(_has_text(inv, tr("TOOL_BOMBS_LINE") % [Progress.bombs, Progress.bomb_bag]), "tocar las bombas dice para qué sirven")
+	var stage: Control = inv.find_child("Stage", true, false)
+	var hero: CharacterVisual = stage.find_children("*", "CharacterVisual", true, false)[0]
+	var touch := InputEventMouseButton.new()
+	touch.button_index = MOUSE_BUTTON_LEFT
+	touch.pressed = true
+	stage.gui_input.emit(touch)
+	_check_eq(hero.anim, "slash", "tocar al personaje prueba la espada")
+	var facing_before: int = hero.facing
+	await _until(func() -> bool: return hero.anim == "idle", 2.0)
+	_check(hero.anim == "idle" and hero.facing != facing_before, "y después gira")
 	(inv.find_child("SpendPoints", true, false) as Button).pressed.emit()
 	(inv.find_child("Plus_fuerza", true, false) as Button).pressed.emit()
 	_check_eq(int(Progress.spent["fuerza"]), 1, "Repartir lleva a los + y reparte")
@@ -86,6 +103,25 @@ func _initialize() -> void:
 	eq.pressed.emit()
 	_check(Progress.is_equipped(2), "y equipa")
 	_check(_has_text(inv, "✓ " + tr("BAG_WORN")), "lo puesto dice Puesto")
+	Progress.potions = 2
+	main.player.potions = 2
+	Progress.scrolls = 1
+	inv.refresh()
+	var pot: int = inv.cells().find({"tipo": "pocion"})
+	_check(pot >= 0 and inv.cells().has({"tipo": "pergamino"}), "pociones y pergamino van en la Bolsa")
+	inv.tap(pot)
+	var drink: Button = inv.find_child("DrinkPotion", true, false)
+	_check(drink != null and drink.disabled and _has_text(inv, tr("POTION_FULL")), "con la vida llena, Tomar no se puede y dice por qué")
+	var hp: Health = main.player.get_health()
+	hp.set_hp(hp.hp - 30)
+	var before: int = hp.hp
+	inv.tap(pot)
+	drink = inv.find_child("DrinkPotion", true, false)
+	_check(not drink.disabled, "herido, Tomar se puede")
+	drink.pressed.emit()
+	_check(not inv.is_open() and not paused, "tomarla cierra el menú")
+	_check(hp.hp > before and Progress.potions == 1, "y cura gastando una poción (%d → %d)" % [before, hp.hp])
+	inv.open_tab("bolsa")
 
 	_section("Diario y Mapa en la superficie")
 	inv.show_tab("diario")
@@ -100,6 +136,11 @@ func _initialize() -> void:
 	_section("Colección")
 	inv.show_tab("pesca")
 	_check(inv.current_tab() == "coleccion" and inv.find_child("FishLog", true, false).is_visible_in_tree(), "pesca lleva a Colección, en los peces")
+	Progress.fish_records["trucha_arcoiris"] = 48
+	Progress.fish["trucha_arcoiris"] = 3
+	inv.show_sub("peces")
+	(inv.find_child("Fish_trucha_arcoiris", true, false) as Button).pressed.emit()
+	_check((inv.find_child("FishLine", true, false) as Label).text.contains(Progress.fish_name("trucha_arcoiris")), "tocar un pez muestra su nombre entero abajo")
 	inv.show_sub("trofeos")
 	var crown: Control = inv.find_child("Trophy_corona_rey", true, false)
 	_check(crown != null and crown.modulate.r < 0.1, "la Corona del Rey en silueta antes de tenerla")
@@ -127,6 +168,17 @@ func _initialize() -> void:
 	_check(inv.is_open(), "Start abre")
 	_press_pad(JOY_BUTTON_START)
 	_check(not inv.is_open(), "y cierra")
+
+	_section("Cerrar deja el juego como estaba")
+	paused = true
+	inv.open()
+	inv.close()
+	_check(paused, "si había otra pantalla en pausa, sigue en pausa")
+	paused = false
+	inv.open()
+	Input.action_press(&"dodge")
+	_press_pad(JOY_BUTTON_B)
+	_check(not Input.is_action_pressed(&"dodge"), "el B que cierra el menú no esquiva")
 	await _real(0.3)
 
 	_section("Mapa de la mazmorra")

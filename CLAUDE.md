@@ -82,7 +82,7 @@ tools/       run_tests.ps1, export_web.ps1, serve_web.mjs, find_godot.ps1, scree
 - Primera vez en una PC: `godot --headless --path . --import` antes de los tests (sin `.godot/` fallan todos por no encontrar las clases).
 - Captura: `godot --path . --windowed --script res://tools/screenshot.gd -- docs/capturas-v01/etapa1.png`. Las herramientas con `--script` nunca tocan la partida guardada (arrancan sin guardado; `--ranura=<nombre>` usa `user://save_<nombre>.json`; `tests/tool_save_test.gd`).
 - Recorrido de jugador nuevo (revisiones): `godot --path . --windowed --script res://tools/recorrido.gd -- [carpeta]`. Capturas de R2: `tools/capturas_r2.gd -- <sub-hito> [antes|despues]`.
-- Menú de desarrollo: solo con el binario del editor o `-- --dev` (`DevMode`): F10 o 5 toques a la versión al pie del Menú. El Menú del jugador (`GameMenu`) tiene Continuar, Opciones y Volver al título.
+- Menú de desarrollo: solo con el binario del editor o `-- --dev` (`DevMode`): F10 o 5 toques a la versión al pie del Menú. El menú del jugador es uno solo con pestañas (`InventoryPanel`; ver R3.6b); Volver al título está en Opciones.
 - Web: `powershell -File tools/export_web.ps1` y después `node tools/serve_web.mjs` (imprime la URL para el celular en la misma red).
 - itch.io: `powershell -File tools/publish_itch.ps1` exporta y hace `butler push` del zip al canal `html5` (juego en `tools/itch_target.txt`; `-DryRun` para probar). butler 15.32.0 está en `%LOCALAPPDATA%\butler` (de https://broth.itch.zone/butler/windows-amd64/15.32.0/archive/default, firmado por itch corp.); la sesión se abre una vez a mano con `butler login`.
 
@@ -303,6 +303,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Piezas y estilos: `MenuArt` (`assets/propio/menu.png` de `tools/arte/menu.js`; 9 cortes por mosaico, íconos, `MISSING` para lo que falta). Sonidos `menu_open`, `menu_close`, `menu_tab`.
   - Mando y teclado: LB/RB o Q/E cambian de pestaña, la cruz mueve el foco, B cierra, Start abre.
   - `tests/player_menu_test.gd`; capturas con `tools/capturas_menu.gd`; pulido en `docs/capturas-pulido/menu/`.
+- **R3.6c (v0.18.4):** abre siempre en Equipo; Herramientas solo con lo exclusivo (caña, bombas, brújula); pociones y pergamino en la Bolsa (Tomar: `InventoryPanel.potion_block`, `Main.drink_potion`); al cerrar, la pausa vuelve a como estaba y se sueltan las acciones (`TouchControls.release_stick`).
 
 ## Pendiente de decidir
 

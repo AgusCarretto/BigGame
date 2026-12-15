@@ -117,6 +117,12 @@ func _input(event: InputEvent) -> void:
 			_update_stick()
 
 
+## Suelta el joystick (al cerrar el menú: el dedo que se levantó con el juego en pausa no llegó a soltarlo).
+func release_stick() -> void:
+	_stick_index = -1
+	_update_stick()
+
+
 func _update_stick() -> void:
 	var v: Vector2 = Vector2.ZERO
 	if _stick_index != -1:

@@ -23,6 +23,10 @@ var _left_info: Control
 var _right: Control
 var _points: Control
 var _caption: Label
+## Hacia dónde mira el personaje del pedestal: cada prueba de espada lo gira un cuarto.
+const TURNS: Array[Vector2] = [Vector2.DOWN, Vector2.LEFT, Vector2.UP, Vector2.RIGHT]
+var _turn: int = 0
+var _trying: bool = false
 
 
 func _init(page_size: Vector2) -> void:
@@ -32,6 +36,10 @@ func _init(page_size: Vector2) -> void:
 	stage.size = Vector2(LEFT_W, 132)
 	stage.add_theme_stylebox_override("panel", MenuArt.style("hueco"))
 	stage.clip_contents = true
+	# Tocar al personaje prueba la espada y lo gira (como en la creación).
+	stage.gui_input.connect(func(e: InputEvent) -> void:
+		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.is_pressed():
+			try_sword())
 	add_child(stage)
 	var glow := Glow.new()
 	glow.size = stage.size
@@ -42,11 +50,18 @@ func _init(page_size: Vector2) -> void:
 	ped.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ped.size = Vector2(128, 40)
 	ped.position = Vector2(10, 88)
+	ped.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(ped)
 	_preview = CharacterVisual.new()
 	_preview.scale = Vector2(2, 2)
 	_preview.position = Vector2(74, 106)
 	stage.add_child(_preview)
+	_preview.anim_finished.connect(func(_a: String) -> void:
+		if not _trying:
+			return
+		_trying = false
+		_turn = (_turn + 1) % TURNS.size()
+		_preview.play("idle", TURNS[_turn]))
 	_name = UiText.label("", UiText.SIZE, UiKit.GOLD)
 	_name.position = Vector2(0, 133)
 	_name.size = Vector2(LEFT_W, 18)
@@ -68,9 +83,22 @@ func _init(page_size: Vector2) -> void:
 	add_child(_points)
 
 
+## Un tajo hacia donde mira; al terminar, gira un cuarto.
+func try_sword() -> void:
+	if _trying:
+		return
+	_trying = true
+	_preview.play_for("slash", TURNS[_turn], 0.45)
+	var audio: Node = get_node_or_null("/root/Audio")
+	if audio:
+		audio.call("play_sfx", "swish", 1.0)
+
+
 func refresh() -> void:
 	_preview.build(Progress.hero_body())
 	_preview.apply_look(Progress.hero_look())
+	_turn = 0
+	_trying = false
 	_preview.play("idle", Vector2.DOWN)
 	var st: Dictionary = Progress.player_stats()
 	var lv: int = int(st.get("nivel_arma", 0))
@@ -215,7 +243,8 @@ func _gear_card(slot: String, key: String, empty_icon: String, w: float) -> Butt
 	return b
 
 
-## Las herramientas: lo que se consigue una vez y queda (caña, bolsa de bombas, brújula) y los corazones.
+## Las herramientas: solo lo que se consigue una vez y queda (caña, bolsa de bombas, brújula). Lo que se gasta
+## (pociones, pergaminos) va en la Bolsa y los corazones, en Trofeos.
 func _tools() -> Array:
 	var out: Array = []
 	var rod: String = ""
@@ -226,17 +255,14 @@ func _tools() -> Array:
 		if a > best:
 			best = a
 			rod = r
-	out.append({"id": "cana", "icono": MenuArt.icon_texture("cana"), "tiene": rod != "", "texto": tr(ROD_KEYS.get(rod, "TOOL_UNKNOWN")) if rod != "" else tr("TOOL_UNKNOWN")})
+	out.append({"id": "cana", "icono": MenuArt.icon_texture("cana"), "tiene": rod != "", "texto": tr("TOOL_ROD_LINE") % tr(ROD_KEYS.get(rod, "TOOL_UNKNOWN")) if rod != "" else tr("TOOL_UNKNOWN")})
 	var bombs: bool = Progress.has_bombs()
 	var bomb := AtlasTexture.new()
 	bomb.atlas = BOMB_SHEET
 	bomb.region = Rect2(0, 0, 16, 16)
-	out.append({"id": "bombas", "icono": bomb, "tiene": bombs, "cuenta": "%d" % Progress.bombs if bombs else "", "texto": "%s: %d/%d" % [tr("BOMBS_TITLE"), Progress.bombs, Progress.bomb_bag] if bombs else tr("TOOL_UNKNOWN")})
+	out.append({"id": "bombas", "icono": bomb, "tiene": bombs, "cuenta": "%d" % Progress.bombs if bombs else "", "texto": tr("TOOL_BOMBS_LINE") % [Progress.bombs, Progress.bomb_bag] if bombs else tr("TOOL_UNKNOWN")})
 	var compass: bool = DungeonState.has_compass()
-	out.append({"id": "brujula", "icono": MenuArt.icon_texture("brujula"), "tiene": compass, "texto": tr("MAP_COMPASS") if compass else tr("TOOL_UNKNOWN")})
-	var per: int = int(Progress.prog()["corazones"]["por_corazon"])
-	var frags: int = Progress.heart_frags % per
-	out.append({"id": "corazones", "icono": MenuArt.icon_texture("corazon"), "tiene": Progress.heart_frags > 0, "cuenta": "%d" % Progress.hearts() if Progress.hearts() > 0 else "", "texto": tr("TOOL_HEARTS") % [Progress.hearts(), frags, per]})
+	out.append({"id": "brujula", "icono": MenuArt.icon_texture("brujula"), "tiene": compass, "texto": tr("TOOL_COMPASS_LINE") if compass else tr("TOOL_UNKNOWN")})
 	return out
 
 

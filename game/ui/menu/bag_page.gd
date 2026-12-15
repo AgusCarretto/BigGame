@@ -6,6 +6,10 @@ extends Control
 
 signal equip_requested(index: int)
 signal scroll_requested
+signal potion_requested
+
+## Por qué no se puede tomar una poción ahora ("" si se puede).
+var potion_block: Callable = func() -> String: return ""
 
 const POTION: Texture2D = preload("res://assets/propio/pocion.png")
 const SCROLL: Texture2D = preload("res://assets/propio/pergamino.png")
@@ -30,6 +34,7 @@ func _init(page_size: Vector2) -> void:
 	_gold.add_theme_constant_override("separation", 6)
 	add_child(_gold)
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
 	scroll.position = Vector2(0, 24)
 	scroll.size = Vector2(COLUMNS * (SLOT.x + GAP) + 8, page_size.y - 24)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -254,6 +259,14 @@ func _show_detail() -> void:
 		"pocion":
 			_detail_box.add_child(_text("%s × %d" % [tr("ITEM_POTION"), Progress.potions], UiKit.GOLD))
 			_detail_box.add_child(_text(tr("POTION_HEALS") % int(CombatData.player()["potion"]["heal"])))
+			var why: String = potion_block.call()
+			var drink := MenuArt.button(tr("POTION_DRINK"), Vector2(_actions.size.x, 36), true)
+			drink.name = "DrinkPotion"
+			drink.disabled = why != ""
+			drink.pressed.connect(func() -> void: potion_requested.emit())
+			_actions.add_child(drink)
+			if why != "":
+				_detail_box.add_child(_text(why, UiKit.MUTED))
 		"pergamino":
 			_detail_box.add_child(_text("%s × %d" % [tr("ITEM_SCROLL"), Progress.scrolls], UiKit.GOLD))
 			_detail_box.add_child(_text(tr("SCROLL_DESC_SHORT")))

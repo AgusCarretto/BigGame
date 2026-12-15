@@ -152,4 +152,15 @@ Las grandes quedan para el usuario (lista en el mismo archivo); las del menú va
 
 **Pulido:** dos rondas en `docs/capturas-pulido/menu/` (`tools/capturas_menu.gd`). Tests: `player_menu_test` (nuevo) y los que usaban la pantalla vieja.
 
-**Para que decidas:** si el menú debería recordar la última pestaña (hoy abre siempre en Equipo, donde están los puntos) y si la fila de herramientas suma el pergamino y las pociones (hoy viven en la Bolsa).
+**Decidido por el usuario (2026-12-15):** el menú abre siempre en Equipo; el pergamino y las pociones van en la Bolsa; Herramientas queda exclusivo.
+
+### R3.6c, el menú en el juego de verdad (v0.18.4)
+
+- **Herramientas, solo lo exclusivo:** caña, bolsa de bombas y brújula. Los corazones salen de ahí (siguen en Colección → Trofeos). Tocar una dice qué es y para qué sirve ("Bombas 6/10: rompen rocas y grietas").
+- **Poción desde la Bolsa:** botón Tomar. Con la vida llena o en recarga queda apagado y dice por qué. Tomarla cierra el menú y la toma en el juego, para que se vean la cura y el número (`InventoryPanel.potion_block`, `Main.drink_potion`).
+- **Cerrar deja el juego como estaba:** si había otra pantalla en pausa, sigue en pausa; se sueltan las acciones del juego (el B que cierra no esquiva) y el joystick táctil (`TouchControls.release_stick`).
+- **Tocar al personaje** del pedestal prueba la espada (con su silbido) y lo gira un cuarto.
+- **Peces:** cada celda es un botón; tocarla (o pasar con el mando) muestra abajo el nombre entero, el récord y cuántos se pescaron. Así los nombres largos ya no se pierden.
+- **Mando:** la palanca derecha desplaza la lista de la pestaña y las listas siguen al foco.
+- El botón Mapa de la mazmorra sigue abriendo en Mapa: es un atajo con su nombre.
+- Capturas: `docs/capturas-pulido/menu/ronda-3/`.

@@ -19,6 +19,7 @@ func _init(page_size: Vector2) -> void:
 	add_child(_now_box)
 	var top: float = 50.0
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
 	scroll.position = Vector2(0, top)
 	scroll.size = Vector2(page_size.x - 268, page_size.y - top)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

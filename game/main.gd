@@ -214,6 +214,8 @@ func _ready() -> void:
 		_refresh_hud()
 		_save())
 	inventory.scroll_requested.connect(use_scroll)
+	inventory.potion_block = potion_block_reason
+	inventory.potion_requested.connect(drink_potion)
 	blessing = BlessingPanel.new()
 	blessing.name = "BlessingPanel"
 	add_child(blessing)
@@ -2006,6 +2008,24 @@ func open_storage() -> void:
 # --- Pergamino de regreso ---
 
 ## Por qué no se puede usar el pergamino acá ("" si se puede).
+## Por qué no se puede tomar una poción desde la Bolsa ("" si se puede).
+func potion_block_reason() -> String:
+	if not is_instance_valid(player) or player.state == Player.State.DEAD or player.potions <= 0:
+		return tr("POTION_WAIT")
+	if player.get_health().is_full():
+		return tr("POTION_FULL")
+	if not player.potion_cooldown().ready():
+		return tr("POTION_WAIT")
+	return ""
+
+
+## La poción tomada desde la Bolsa: cierra el menú y la toma, así se ven la cura y el número.
+func drink_potion() -> void:
+	inventory.close()
+	if is_instance_valid(player):
+		player.try_potion()
+
+
 func scroll_block_reason() -> String:
 	if Progress.scrolls <= 0:
 		return tr("SCROLL_NONE")

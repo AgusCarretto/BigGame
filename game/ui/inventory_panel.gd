@@ -19,6 +19,7 @@ signal equipment_changed
 signal points_spent
 ## Tocar "Usar" en el pergamino de regreso.
 signal scroll_requested
+signal potion_requested
 signal title_requested
 signal version_tapped
 
@@ -55,6 +56,12 @@ var _tween: Tween
 var _page_tween: Tween
 var _hidden_tops: Array[Control] = []
 var _pad: bool = false
+## Si el juego ya estaba en pausa al abrir (otra pantalla encima): al cerrar se deja como estaba.
+var _was_paused: bool = false
+## Por qué no se puede tomar una poción ahora ("" si se puede). Lo pone Main.
+var potion_block: Callable = func() -> String: return ""
+## Acciones del juego que se sueltan al cerrar: el botón que cerró el menú no tiene que esquivar ni atacar.
+const GAME_ACTIONS: Array[StringName] = [&"attack", &"dodge", &"item", &"bomb", &"action"]
 
 
 func _ready() -> void:
@@ -170,6 +177,8 @@ func _build_pages() -> void:
 	bag.name = "Bag"
 	bag.equip_requested.connect(pick)
 	bag.scroll_requested.connect(func() -> void: scroll_requested.emit())
+	bag.potion_requested.connect(func() -> void: potion_requested.emit())
+	bag.potion_block = func() -> String: return potion_block.call()
 	journal = JournalPage.new(PAGE.size)
 	map_page = MapPage.new(PAGE.size)
 	map_page.name = "Map"
@@ -240,6 +249,7 @@ func open_tab(tab: String) -> void:
 				b.visible = false
 				_hidden_tops.append(b)
 		get_tree().call_group(&"toast", "clear")
+		_was_paused = get_tree().paused
 		get_tree().paused = true
 		_layout()
 		_animate_open()
@@ -258,8 +268,12 @@ func close() -> void:
 		if is_instance_valid(b):
 			b.visible = true
 	_hidden_tops.clear()
-	get_tree().paused = false
+	get_tree().paused = _was_paused
 	get_viewport().gui_release_focus()
+	for a: StringName in GAME_ACTIONS:
+		if InputMap.has_action(a):
+			Input.action_release(a)
+	get_tree().call_group(&"touch_controls", "release_stick")
 	_animate_close()
 	_sfx("menu_close")
 
@@ -468,6 +482,28 @@ func _sfx(id: String) -> void:
 
 
 # --- Mando y teclado ---
+
+## Palanca derecha: desplaza la lista de la pestaña (Bolsa, Diario).
+func _process(delta: float) -> void:
+	if not _open or not _pages.has(_tab):
+		return
+	var v: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
+	if absf(v) < 0.25:
+		return
+	var sc: ScrollContainer = _scroll_of(_pages[_tab])
+	if sc:
+		sc.scroll_vertical += roundi(v * 360.0 * delta)
+
+
+func _scroll_of(n: Node) -> ScrollContainer:
+	for c: Node in n.get_children():
+		if c is ScrollContainer and (c as ScrollContainer).visible:
+			return c
+		var deeper: ScrollContainer = _scroll_of(c)
+		if deeper:
+			return deeper
+	return null
+
 
 func cycle(dir: int) -> void:
 	var ids: Array = MenuArt.data()["pestanas"]

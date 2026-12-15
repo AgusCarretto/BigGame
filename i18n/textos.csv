@@ -697,7 +697,12 @@ MAP_DOOR_BIG,Big door,Puerta grande
 TOOLS,Tools,Herramientas
 TOOLS_HINT,Tap a tool to see what it is.,Tocá una herramienta para ver qué es.
 TOOL_UNKNOWN,You don't have it yet.,Todavía no la tenés.
-TOOL_HEARTS,"Hearts: %d (piece %d of %d)","Corazones: %d (pedazo %d de %d)"
+TOOL_ROD_LINE,%s: for fishing,%s: para pescar
+TOOL_BOMBS_LINE,Bombs %d/%d: break rocks and cracks,Bombas %d/%d: rompen rocas y grietas
+TOOL_COMPASS_LINE,Compass: shows chests and elites,Brújula: muestra cofres y élites
+POTION_DRINK,Drink,Tomar
+POTION_FULL,Your health is full.,Tenés la vida llena.
+POTION_WAIT,Wait a moment.,Esperá un momento.
 TOOL_ROD_BAMBU,Bamboo rod,Caña de bambú
 TOOL_ROD_RAMIRO,Ramiro's rod,Caña de Ramiro
 TOOL_ROD_ISLA,Island rod,Caña de la isla
@@ -709,6 +714,8 @@ BAG_PICK_HINT,Tap something to see what it is.,Tocá algo para ver qué es.
 SCROLL_DESC_SHORT,Opens a portal to the square. A hit interrupts the reading.,Abre un portal a la plaza. Un golpe corta la lectura.
 COLLECTION_FISH,Fish,Peces
 COLLECTION_TROPHIES,Trophies,Trofeos
+FISH_DETAIL,%s · record %d cm · caught: %d,%s · récord %d cm · pescados: %d
+FISH_NOT_YET,You haven't caught this one yet.,Todavía no pescaste este.
 FISH_RECORD_LINE,"Caught: %d · biggest: %s, %d cm","Pescados: %d · el más grande: %s, %d cm"
 TROPHY_STAYS,"A trophy, it stays with you.","Un trofeo, queda con vos."
 TROPHY_LOCKED,Someone deep down has it.,Lo tiene alguien muy abajo.

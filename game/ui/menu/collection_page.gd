@@ -11,6 +11,8 @@ const FISH_SHEET: Texture2D = preload("res://assets/propio/peces.png")
 var sub: String = "peces"
 var _subs: Dictionary = {}
 var _fish: VBoxContainer
+## Línea de abajo del registro: el total o, al tocar un pez, su nombre entero y su récord.
+var _fish_line: Label
 var _trophies: Control
 
 
@@ -83,10 +85,16 @@ func _refresh_fish() -> void:
 		if known and (biggest == "" or int(Progress.fish_records[id]) > int(Progress.fish_records[biggest])):
 			biggest = id
 		# El ícono es el primer hijo de la celda (los tests miran la silueta).
-		var cell := Panel.new()
+		# Botón: con el dedo o el mando muestra el nombre entero abajo (los largos se cortan en la celda).
+		var cell := Button.new()
 		cell.name = "Fish_" + id
 		cell.custom_minimum_size = Vector2(cw, 40)
-		cell.add_theme_stylebox_override("panel", MenuArt.style("tarjeta", 3))
+		cell.focus_mode = Control.FOCUS_ALL
+		for st: String in ["normal", "hover", "pressed", "disabled"]:
+			cell.add_theme_stylebox_override(st, MenuArt.style("tarjeta", 3))
+		cell.add_theme_stylebox_override("focus", MenuArt.focus_style())
+		cell.pressed.connect(show_fish.bind(id))
+		cell.focus_entered.connect(show_fish.bind(id))
 		cell.self_modulate = Color.WHITE if known else Color(0.8, 0.76, 0.8)
 		var icon := TextureRect.new()
 		var at := AtlasTexture.new()
@@ -98,10 +106,12 @@ func _refresh_fish() -> void:
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.modulate = Color.WHITE if known else Color(0, 0, 0, 0.8)
 		icon.position = Vector2(4, 4)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		icon.size = icon.custom_minimum_size
 		cell.add_child(icon)
 		var info := VBoxContainer.new()
 		info.position = Vector2(72, 2)
+		info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		info.add_theme_constant_override("separation", -2)
 		var nm := UiText.label(Progress.fish_name(id) if known else tr("FISH_UNKNOWN"), UiText.SIZE, UiKit.TEXT if known else UiKit.MUTED)
 		nm.clip_text = true
@@ -111,8 +121,21 @@ func _refresh_fish() -> void:
 			info.add_child(UiText.label(tr("FISH_CM") % int(Progress.fish_records[id]), UiText.SIZE, UiKit.GOLD))
 		cell.add_child(info)
 		grid.add_child(cell)
-	if biggest != "":
-		_fish.add_child(UiText.label(tr("FISH_RECORD_LINE") % [total, Progress.fish_name(biggest), int(Progress.fish_records[biggest])], UiText.SIZE, UiKit.MUTED))
+	_fish_line = UiText.label(tr("FISH_RECORD_LINE") % [total, Progress.fish_name(biggest), int(Progress.fish_records[biggest])] if biggest != "" else "", UiText.SIZE, UiKit.MUTED)
+	_fish_line.name = "FishLine"
+	_fish.add_child(_fish_line)
+
+
+## El pez tocado: nombre entero, récord y cuántos se pescaron (o "???" si todavía no salió).
+func show_fish(id: String) -> void:
+	if not is_instance_valid(_fish_line):
+		return
+	if Progress.fish_records.has(id):
+		_fish_line.text = tr("FISH_DETAIL") % [Progress.fish_name(id), int(Progress.fish_records[id]), int(Progress.fish.get(id, 0))]
+		_fish_line.add_theme_color_override("font_color", UiKit.TEXT)
+	else:
+		_fish_line.text = tr("FISH_NOT_YET")
+		_fish_line.add_theme_color_override("font_color", UiKit.MUTED)
 
 
 func _refresh_trophies() -> void:
