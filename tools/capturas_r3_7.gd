@@ -1,0 +1,174 @@
+extends SceneTree
+## Capturas de R3.7 (corazones, atributos y dash), en docs/capturas-r3/r3-7/<parte>/. Uso (abre ventana; no toca la
+## partida guardada):
+##   godot --path . --windowed --script res://tools/capturas_r3_7.gd -- <a|b|c>
+## a: el HUD con 5, 12 y 20 corazones, un corazón que se completa, uno nuevo, el latido, la pestaña Equipo, la pared
+##    del piso 3 con la pista y el aviso de partida vieja en el título.
+## b: la pestaña Equipo con los atributos nuevos, la vista previa de un punto, el crítico y el cartel de puntos.
+## c: los botones antes y después del dash y la escena en que se aprende.
+
+var main: Main
+var out: String = ""
+var part: String = "a"
+var _n: int = 0
+
+
+func _initialize() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	part = args[0] if args.size() > 0 else "a"
+	out = "docs/capturas-r3/r3-7/" + part
+	if part == "a":
+		await _title_old_save()
+	Main.ask_for_hero = false
+	main = load("res://game/main.tscn").instantiate()
+	root.add_child(main)
+	await _wait(0.6)
+	_sample_save()
+	main.player.refresh_look()
+	main.player.refresh_stats()
+	main.call("_refresh_hud")
+	Progress.hour = 10.0
+	var v: Village = main.room as Village
+	_place(v.plaza_spawn() + Vector2(0, 40))
+	await _wait(1.0)
+	match part:
+		"a":
+			await _part_a()
+		"b":
+			if has_method("_part_b"):
+				await call("_part_b")
+		"c":
+			if has_method("_part_c"):
+				await call("_part_c")
+	quit()
+
+
+func _part_a() -> void:
+	var hp: Health = main.player.get_health()
+	await _shot("hud_5_corazones")
+	_hearts(12)
+	hp.set_hp(hp.max_hp - 65)
+	await _wait(0.8)
+	await _shot("hud_12_corazones")
+	_hearts(20)
+	hp.set_hp(hp.max_hp - 35)
+	await _wait(0.8)
+	await _shot("hud_20_corazones")
+	# Un corazón que se completa: de 3/4 a lleno (las chispas y el brillo).
+	_hearts(5)
+	hp.set_hp(55)
+	await _wait(0.8)
+	hp.set_hp(60)
+	await _wait(0.12)
+	await _shot("corazon_completo")
+	# Perder un cuarto: destello blanco y temblor.
+	await _wait(0.8)
+	main.player.take_hit(5, main.player.global_position + Vector2(12, 0))
+	await _wait(0.05)
+	await _shot("corazon_pierde")
+	# Un corazón nuevo (cuatro pedazos).
+	await _wait(1.0)
+	Progress.heart_pieces = ["z1_reina", "z1_gemelos", "z1_minas"]
+	main.give_heart("z1_estanque")
+	await _wait(0.6)
+	await _shot("corazon_nuevo")
+	# Con un corazón o menos, el último late.
+	await _wait(1.5)
+	hp.set_hp(15)
+	await _until(func() -> bool: return main.hud.beating(), 1.0)
+	await _wait(0.04)
+	await _shot("latido")
+	hp.set_hp(hp.max_hp)
+	main.inventory.call("open_tab", "equipo")
+	await _wait(0.5)
+	await _shot("pestana_equipo")
+	var t: Button = main.inventory.find_child("Tool_pedazos", true, false)
+	if t:
+		t.pressed.emit()
+		await _wait(0.2)
+		await _shot("equipo_pedazos")
+	main.inventory.close()
+	# La pared agrietada del polvorín (piso 3), con el latido rojo.
+	main.call("_new_incursion", 3)
+	await _until(func() -> bool: return main.room is DungeonFloor, 8.0)
+	await _wait(1.0)
+	var df: DungeonFloor = main.room as DungeonFloor
+	for e: Node in root.get_tree().get_nodes_in_group(&"enemies"):
+		(e as Node).queue_free()
+	var r: Rect2 = df.room_rect("explosivos")
+	_place(Vector2(r.end.x - 90, r.get_center().y + 20))
+	await _wait(1.2)
+	await _until(func() -> bool:
+		for d: Node in df.doors.values():
+			if (d as Door).beat and (d as Door).beat_level() > 0.85:
+				return true
+		return false, 2.0)
+	await _shot("pared_latido")
+
+
+## El título con una partida de una versión anterior: el aviso y solo Nueva partida.
+func _title_old_save() -> void:
+	var t := TitleScreen.new()
+	t.setup(10.0, false)
+	t.old_save = true
+	root.add_child(t)
+	await _wait(1.4)
+	await _shot("titulo_partida_vieja")
+	t.queue_free()
+	await _wait(0.1)
+
+
+## Corazones para la muestra: pedazos de relleno (solo para la captura) hasta tener n.
+func _hearts(n: int) -> void:
+	Progress.heart_pieces = []
+	Progress.heart_whole = []
+	for i: int in (n - Hearts.start()) * Hearts.pieces_per_heart():
+		Progress.heart_pieces.append("muestra_%d" % i)
+	main.player.refresh_stats()
+	main.player.get_health().set_hp(main.player.get_health().max_hp)
+
+
+## Una partida de muestra: personaje, nivel, equipo de la mitad de la zona 1 y un pedazo.
+func _sample_save() -> void:
+	Progress.hero = {"cuerpo": "chica", "nombre": "Agus"}
+	Progress.level = 6
+	Progress.xp = 40
+	Progress.points = 2
+	Progress.banked = 640
+	Progress.potions = 3
+	Progress.unlock_bombs()
+	Progress.bombs = 6
+	Progress.items = [{"id": "espada_corta", "nivel": 2}, {"id": "cota_hueso", "nivel": 1}, {"id": "amuleto_marta", "nivel": 0}]
+	Progress.equipped = {"arma": 0, "armadura": 1, "accesorio": 2}
+	Progress.heart_pieces = ["z1_reina", "z1_minas"]
+	Progress.story = {"etapa": "libre"}
+
+
+func _place(at: Vector2) -> void:
+	main.player.global_position = at
+	main.player.reset_physics_interpolation()
+	main.camera.snap()
+
+
+func _shot(name_: String) -> void:
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MINIMIZED:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	await process_frame
+	await process_frame
+	var img: Image = root.get_texture().get_image()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://" + out))
+	_n += 1
+	img.save_png("res://%s/%02d_%s.png" % [out, _n, name_])
+	print("captura: ", name_)
+
+
+func _wait(seconds: float) -> void:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < end:
+		await process_frame
+
+
+func _until(cond: Callable, seconds: float) -> void:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < end and not cond.call():
+		await process_frame

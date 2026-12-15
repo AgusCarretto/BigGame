@@ -304,6 +304,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Mando y teclado: LB/RB o Q/E cambian de pestaña, la cruz mueve el foco, B cierra, Start abre.
   - `tests/player_menu_test.gd`; capturas con `tools/capturas_menu.gd`; pulido en `docs/capturas-pulido/menu/`.
 - **R3.6c (v0.18.4):** abre siempre en Equipo; Herramientas solo con lo exclusivo (caña, bombas, brújula); pociones y pergamino en la Bolsa (Tomar: `InventoryPanel.potion_block`, `Main.drink_potion`); al cerrar, la pausa vuelve a como estaba y se sueltan las acciones (`TouchControls.release_stick`).
+- **R3.7a, corazones (v0.19.0):** decisiones en `docs/decisiones-r3.7.md`.
+  - `Hearts` (`game/combat/hearts.gd`: cuartos de 5, `damage`, `round_amount`, `text`), `HeartArt` (dibujo de los corazones), `HeartPickup`. Valores en `data/progresion.json` → `corazones` (pedazos y enteros con id).
+  - `Progress.heart_pieces`, `heart_whole`, `max_hearts()`; `Main.give_heart(id)`. La coraza resta cuartos (`defensa`); la poción cura corazones (`combat.json` → `potion.corazones`).
+  - Partidas viejas: `Progress.PARTIDA_V`; si no coincide, se descarta con aviso en el título (`TitleScreen.old_save`), sin migrar.
+  - `tests/hearts_test.gd`; capturas con `tools/capturas_r3_7.gd -- a`.
 
 ## Pendiente de decidir
 

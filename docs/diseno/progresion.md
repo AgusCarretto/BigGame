@@ -1,6 +1,6 @@
 # Progresión de objetos y dificultad
 
-Decidido el 2026-12-11 (R3.1). Manda sobre lo que digan el GDD y los docs de cada hito. Los números viven en `data/progresion.json` (objetos, forja, corazones, accesorios) y `data/dificultad.json` (la curva por piso).
+Decidido el 2026-12-11 (R3.1); corazones, atributos y dash en R3.7 (2026-12-15, `docs/decisiones-r3.7.md`). Manda sobre lo que digan el GDD y los docs de cada hito. Los números viven en `data/progresion.json` (objetos, forja, corazones, accesorios), `data/dificultad.json` (la curva por piso) y, desde R3.7, `data/atributos.json` y `data/habilidades.json`.
 
 ## 1. La regla
 
@@ -10,7 +10,7 @@ Decidido el 2026-12-11 (R3.1). Manda sobre lo que digan el GDD y los docs de cad
    - **La coraza sube en la herrería de Bruno** con materiales de la mazmorra (los de los élites y los comunes de cada zona), más oro.
    - Bruno sigue afilando y ajustando (+1 a +5, y +6 con la misión del fuelle): son mejoras chicas dentro del tier, y se conservan al subir de tier.
 3. **Accesorios:** pocos, con identidad (cambian algo que se nota, no un +2 %). Una ranura. Salen de secretos, misiones y la cadena larga; nunca de la tienda.
-4. **Los élites dan fragmentos de corazón (4 = +1 corazón), materiales o mejoras chicas. Nunca equipo.**
+4. **Los élites dan pedazos de corazón o materiales. Nunca equipo.** Los que no dan pedazo dan materiales.
 5. **La Corona del Rey es un trofeo de historia:** no se vende, no se equipa, no da nada. Se guarda como trofeo (`Progress.trophies`); se va a mostrar en la pantalla de personaje cuando se rehaga el menú.
 6. **Una cadena secundaria larga, por partes,** que se desbloquea al terminar la zona 1 y recorre las zonas. Su premio es opcional y deseable; nunca algo que un puzzle exija.
 
@@ -36,21 +36,23 @@ Los nombres salen de los jefes tal como los conoce el jugador (nombre de monstru
 
 ## 3. La coraza (se forja con Bruno)
 
-| Tier | Nombre | Zona | Materiales (además de oro y comunes) | Defensa base |
+| Tier | Nombre | Zona | Materiales (además de oro y comunes) | Defensa (cuartos de corazón que resta) |
 |---|---|---|---|---|
-| 0 | Jubón | al empezar | — | 0 |
-| 1 | Cota de Hueso | 1 (mitad) | Placa del Capitán (élite del piso 1) | 4 |
-| 2 | Coraza Honda | 1 (final) | Cristal de la Mina (élite del piso 3) y Placa del Juramento (élite del piso 5) | 8 |
-| 3 | Coraza de Corteza | 2 | de los élites de la zona 2 | 12 |
-| 4 | Coraza de Sillar | 3 | de los élites de la zona 3 | 16 |
-| 5 | Coraza de Escamas | 4 | … | 20 |
-| 6 | Coraza de Arena | 5 | … | 24 |
-| 7 | Coraza Velada | 6 | … | 28 |
-| 8 | Coraza de Cuarzo | 7 | … | 32 |
-| 9 | Coraza de la Guardia | 8 | … | 36 |
-| 10 | **Manto del Farol** | 9 | … | 40 |
+| 0 | Jubón | al empezar | — | 0 cuartos |
+| 1 | Cota de Hueso | 1 (mitad) | Placa del Capitán (élite del piso 1) | 1 |
+| 2 | Coraza Honda | 1 (final) | Cristal de la Mina (élite del piso 3) y Placa del Juramento (élite del piso 5) | 2 |
+| 3 | Coraza de Corteza | 2 | de los élites de la zona 2 | 3 |
+| 4 | Coraza de Sillar | 3 | de los élites de la zona 3 | 4 |
+| 5 | Coraza de Escamas | 4 | … | 5 |
+| 6 | Coraza de Arena | 5 | … | 6 |
+| 7 | Coraza Velada | 6 | … | 7 |
+| 8 | Coraza de Cuarzo | 7 | … | 8 |
+| 9 | Coraza de la Guardia | 8 | … | 9 |
+| 10 | **Manto del Farol** | 9 | … | 10 |
 
 **El último tier cambia cómo se juega:** un esquive justo (en el último instante antes del golpe) deja un destello que aturde a quien atacaba y abre un contraataque.
+
+R3.7a: la coraza **resta cuartos de corazón enteros** a cada golpe (no un porcentaje) y siempre deja pasar al menos un cuarto. Las mejoras de Bruno suman un cuarto cada tres (`herreria.cuarto_cada`): +3 y +6.
 
 La zona 1 tiene dos forjas para enseñar el camino temprano (la primera vuelta al piso 1 ya da la Placa del Capitán). Desde la zona 2, una por zona.
 
@@ -59,24 +61,24 @@ La zona 1 tiene dos forjas para enseñar el camino temprano (la primera vuelta a
 | Piso | Élite | Antes (hasta v0.17.0) | Ahora |
 |---|---|---|---|
 | 1 | Capitán Esqueleto | Coraza del Capitán | **Placa del Capitán** (material de la Cota de Hueso) |
-| 2 | Baba Reina | Hoja de la Reina | **Fragmento de corazón** |
+| 2 | Baba Reina | Hoja de la Reina | **Pedazo de corazón** (`z1_reina`) |
 | 3 | Gusano de Roca | Coraza de Cristal | **Cristal de la Mina** (material de la Coraza Honda) |
-| 4 | Capitanes gemelos | Hoja Gemela | **Fragmento de corazón** |
+| 4 | Capitanes gemelos | Hoja Gemela | **Pedazo de corazón** (`z1_gemelos`) |
 | 5 | Caballero del Juramento | Coraza del Juramento | **Placa del Juramento** (material de la Coraza Honda) |
-| 5 | Rey Esqueleto (jefe) | Espada del Rey y Corona | **La espada pasa a tier 1** (Hoja del Juramento) y **la Corona del Rey** (trofeo) |
+| 5 | Rey Esqueleto (jefe) | Espada del Rey y Corona | **La espada pasa a tier 1** (Hoja del Juramento), **un corazón entero** (`z1_rey`) y **la Corona del Rey** (trofeo) |
 
-El tercer fragmento de la zona 1 es el premio de la primera parte de la cadena; el cuarto llega en la zona 2. Un corazón es +20 de vida.
+Los otros dos pedazos de la zona 1 están escondidos: uno en la mazmorra y uno en la aldea (ver §8).
 
 ## 5. Accesorios
 
 - Una ranura. Cada uno cambia algo que se nota.
-- Zona 1: el **Amuleto de Marta** (premio de la flor de luna de Don Elías; antes era un adorno): las pociones curan un 30 % más.
+- Zona 1: el **Amuleto de Marta** (premio de la flor de luna de Don Elías; antes era un adorno): las pociones curan un corazón más (cuatro en vez de tres).
 - Los próximos salen de secretos de la zona 2 en adelante y del final de la cadena.
 
 ## 6. La cadena larga: El cuaderno de Leo
 
 - Leo (14 años) admira al protagonista y quiere ser explorador. Después del Rey, le pide que le traiga una cosa de cada zona para su cuaderno ("cuando sea grande voy a bajar yo"). Diez partes, una por zona.
-- **Parte 1 (zona 1):** un hueso, un ala y una gelatina de las Cuevas, y contarle cómo es abajo. Premio: un fragmento de corazón (Leo lo encontró "en la orilla del lago, brillando").
+- **Parte 1 (zona 1):** un hueso, un ala y una gelatina de las Cuevas, y contarle cómo es abajo. Premio: oro (R3.7a: ya no da pedazo de corazón; los corazones solo salen de las fuentes de §8).
 - Cada parte siguiente se abre al vencer al jefe de esa zona y pide algo de esa zona (un secreto, un material raro, una foto con el pez de ese lago…).
 - **Premio final:** el **Farolito de Leo**, accesorio único: alumbra alrededor en las salas oscuras y marca en el mapa los secretos de las salas ya visitadas. Ayuda, nunca hace falta.
 - Por qué Leo: es el chico que mira al elegido como a un héroe; el final de la historia le da peso a esa mirada sin tocar el giro.
@@ -85,10 +87,31 @@ El tercer fragmento de la zona 1 es el premio de la primera parte de la cadena; 
 
 `data/dificultad.json` tiene, por piso:
 
-- **equipo esperado:** el tier y las mejoras con que se llega (espada, coraza, nivel de cuenta, vida);
+- **equipo esperado:** el tier y las mejoras con que se llega (espada, defensa de la coraza en cuartos, corazones y fuerza; el jefe puede tener el suyo);
 - **golpes para matar**, por clase de enemigo (débil, común, resistente, élite, jefe), con ese equipo;
-- **daño recibido** como % de la vida esperada, por clase;
+- **daño recibido** en cuartos de corazón (el golpe más fuerte de cada clase, con la defensa esperada);
 - **enemigos a la vez** (lo más que pone una tanda de una sala);
 - **agresividad:** cuánto se acortan los avisos y las esperas entre ataques.
 
 Cada piso aplica tres multiplicadores a sus enemigos (vida, daño y agresividad). Los élites y el jefe tienen sus números propios en `data/enemies.json`, puestos para caer en su rango. `tests/difficulty_test.gd` comprueba que todos los enemigos de cada piso caigan en la curva.
+
+## 8. Los corazones (R3.7a)
+
+- La vida del jugador son **corazones partidos en cuartos**, como en los Zelda. Por dentro, 1 corazón = 20 y un cuarto = 5: **todo daño y curación al jugador es de cuartos enteros, nunca menos de uno**.
+- Se empieza con **5 corazones**. El tope es **20** (dos filas de diez en el HUD).
+- **4 pedazos = 1 corazón nuevo** y la vida se llena. Cada pedazo tiene su id (`data/progresion.json` → `corazones.pedazos`), se consigue una sola vez y no se pierde al morir; un enemigo que reaparece no lo vuelve a dar.
+- **Zona 1: 4 pedazos y un corazón entero**, nada más (5 + 1 + 1 = 7 al terminarla):
+
+| Id | De dónde | Cómo |
+|---|---|---|
+| `z1_reina` | Baba Reina (élite del piso 2) | su cofre |
+| `z1_minas` | Piso 3, detrás de la pared agrietada del polvorín | con una bomba; la pista: las grietas laten en rojo |
+| `z1_gemelos` | Capitanes gemelos (élite del piso 4) | su cofre |
+| `z1_estanque` | Aldea, el estanque escondido | se abre con las piedras rúnicas; el pedazo brilla en la orilla |
+| `z1_rey` (entero) | Rey Esqueleto | al vencerlo |
+
+- No hay otras fuentes de vida máxima: ni puntos de nivel, ni misiones. Lo único temporal (dura la bajada): la bendición de los hongos y la bendición Vigor del altar, un corazón cada una.
+- **Poción:** 3 corazones (4 con el Amuleto de Marta). **Revivir:** 3 corazones. **Fuente y cama:** todo.
+- **Cada zona nueva** trae 4 pedazos (2 de élites, 1 escondido en la mazmorra con su herramienta, 1 en la superficie) y un corazón entero de su jefe (dos corazones por zona): el tope de 20 se alcanza hacia el final de la zona 8. Desde ahí, los pedazos de más se pueden cambiar por otra cosa (a decidir con la zona 8).
+
+
