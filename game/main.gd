@@ -28,6 +28,8 @@ const DEATH_PANEL_DELAY: float = 1.1 # segundos reales
 const HUD_GOLD: Color = Color(1.0, 0.85, 0.35)
 ## Lo que trae el cofre del jefe la primera vez.
 const BOSS_PRIZE: String = "espada_osea"
+## R3.7a: el corazón entero que deja el Rey Esqueleto (data/progresion.json → corazones.enteros).
+const KING_HEART: String = "z1_rey"
 ## "¡Bloquea!" sobre el escudo del Capitán.
 const BLOCK_COLOR: Color = Color(0.72, 0.86, 1.0)
 const SCROLL_TEX: Texture2D = preload("res://assets/propio/pergamino.png")
@@ -99,6 +101,8 @@ var blessing: BlessingPanel
 var return_portal: ReturnPortal
 var _channeling: bool = false
 var _altar: Altar
+## Golpes que entraron desde la última curación de la bendición de sangre.
+var _leech_hits: int = 0
 
 @onready var hud: Hud = $Hud
 @onready var controls: TouchControls = $TouchControls
@@ -124,7 +128,9 @@ func _ready() -> void:
 	hud.coin_landed.connect(_on_coin_landed)
 	var save: Node = get_node_or_null("/root/Save")
 	if save:
-		save.call("register_section", Progress.SAVE_SECTION, Progress.to_dict, Progress.from_dict)
+		# R3.7a: una partida de antes no se adapta (se empieza de cero), pero queda una copia intacta del archivo.
+		save.call("register_section", Progress.SAVE_SECTION, Progress.to_dict, Progress.from_dict, func(d: Dictionary) -> String:
+			return "antes_v%d" % Progress.PARTIDA_V if not Progress.is_current(d) and Progress.has_saved_hero(d) else "")
 	if fresh_start:
 		fresh_start = false
 		Progress.new_game()
@@ -591,6 +597,7 @@ func _build() -> void:
 		v.talk_requested.connect(talk)
 		# Vecinos sin interior: golpear la puerta y que conteste el dueño desde adentro.
 		v.secret_message.connect(_secret_text)
+		v.heart_found.connect(func(id: String) -> void: give_heart(id))
 		v.knock_requested.connect(func(owner: String, line: String) -> void:
 			_sfx("door")
 			dialog.open(tr(owner), "", tr(line), [{"text": tr("BYE"), "action": Callable()}]))
@@ -807,10 +814,14 @@ func _connect_player() -> void:
 			camera.kick(-aim * 2.0)
 			return
 		fx.impact(target, damage, HitFx.ENEMY_DAMAGE, float(step["hitstop"]))
-		# Bendición de sangre: cada golpe que entra cura un poco.
-		var leech: int = int(Blessings.total("robo"))
-		if leech > 0 and not player.get_health().is_full():
-			player.get_health().set_hp(player.get_health().hp + leech)
+		# Bendición de sangre: cada tantos golpes que entran, un cuarto de corazón (R3.7a: la vida va por cuartos).
+		var every: int = int(Blessings.total("robo_cada"))
+		if every > 0:
+			_leech_hits += 1
+			if _leech_hits >= every:
+				_leech_hits = 0
+				if not player.get_health().is_full():
+					fx.heal_number(player, player.heal(Hearts.QUARTER))
 		fx.sparks(target.global_position + Vector2(0, -16) - aim * 8.0, aim)
 		camera.kick(aim * float(step["camera_kick"]))
 		_sfx("hit", float(step["pitch"])))
@@ -887,19 +898,32 @@ func _on_reward(kind: String, id: String) -> void:
 			Progress.mats[id] = Progress.mat_count(id) + 1
 			toast.show_text(tr("GOT_ELITE_MAT") % tr(str(Progress.prog()["materiales"][id]["nombre"])), HUD_GOLD)
 		"corazon":
-			var whole: bool = Progress.add_heart_fragment()
-			_sfx("levelup")
-			if whole:
-				toast.show_text(tr("GOT_HEART"), HUD_GOLD)
-				if is_instance_valid(player):
-					player.refresh_stats()
-			else:
-				toast.show_text(tr("GOT_HEART_PIECE") % [Progress.heart_frags % int(Progress.prog()["corazones"]["por_corazon"]), int(Progress.prog()["corazones"]["por_corazon"])], HUD_GOLD)
+			give_heart(id)
 		"tier":
 			Progress.set_tier(id)
 			if is_instance_valid(player):
 				player.refresh_stats()
 			toast.show_text(tr("GOT_TIER") % tr(str(Progress.item_def(id)["nombre"])), HUD_GOLD)
+	_save()
+
+
+## R3.7a: un pedazo de corazón (o uno entero, si whole) con su id de data/progresion.json → corazones. Es permanente
+## (no va a la bolsa ni se pierde al morir) y cada id se da una sola vez. Con cuatro pedazos (o uno entero) hay un
+## corazón nuevo y la vida se llena.
+func give_heart(id: String, whole: bool = false) -> void:
+	var before: int = Progress.max_hearts()
+	var got: bool = Progress.add_whole_heart(id) if whole else Progress.add_heart_piece(id) > 0
+	if not got:
+		return
+	if Progress.max_hearts() > before:
+		if is_instance_valid(player):
+			player.refresh_stats()
+			player.get_health().set_hp(player.get_health().max_hp)
+		_sfx("levelup")
+		toast.show_text(tr("GOT_HEART") % Progress.max_hearts(), HUD_GOLD)
+	else:
+		_sfx("levelup", 1.2)
+		toast.show_text(tr("GOT_HEART_PIECE") % [Progress.pieces_toward_next(), Hearts.pieces_per_heart()], HUD_GOLD)
 	_save()
 
 
@@ -1456,6 +1480,9 @@ func _king_finale(k: SkeletonKing) -> void:
 	var hall: KingHall = df.king_hall if df else null
 	var my_room: Node = room
 	Progress.story["rey"] = maxi(1, int(Progress.story.get("rey", 0)))
+	# R3.7a: el corazón entero del Rey se gana ya (aunque se salga antes del final del remate); se ve después.
+	var king_heart: bool = Progress.add_whole_heart(KING_HEART)
+	_save()
 	for e: Node in get_tree().get_nodes_in_group(&"rey_esbirros"):
 		if is_instance_valid(e) and not (e as Enemy).is_dead():
 			(e as Enemy).apply_hit(9999, (e as Node2D).global_position + Vector2(0, -1), 0.0)
@@ -1520,6 +1547,10 @@ func _king_finale(k: SkeletonKing) -> void:
 	camera.focus = null
 	camera.focus_full = false
 	_sfx("levelup", 0.8)
+	if king_heart and is_instance_valid(player):
+		player.refresh_stats()
+		player.get_health().set_hp(player.get_health().max_hp)
+		toast.show_text(tr("GOT_HEART") % Progress.max_hearts(), HUD_GOLD)
 	if is_instance_valid(_king_portal):
 		_king_portal.open()
 		_sfx("portal")
@@ -1841,7 +1872,7 @@ func death_info() -> Dictionary:
 		"encima": carried,
 		"perdida": floori(carried * float(Progress.econ()["perdida_oro"])),
 		"bolsa": Incursion.bag_size(),
-		"vida": float(Progress.econ()["revivir"]["vida"]),
+		"corazones": int(Progress.econ()["revivir"]["corazones"]),
 	}
 
 
@@ -1854,7 +1885,7 @@ func _revive() -> void:
 	get_tree().paused = false
 	fx.set_base_time_scale(1.0)
 	_ended = false
-	player.revive(maxi(1, roundi(player.get_health().max_hp * float(c["vida"]))), float(c["invulnerable"]))
+	player.revive(mini(Hearts.hp_of(int(c["corazones"])), player.get_health().max_hp), float(c["invulnerable"]))
 	player.add_child(LevelUpFx.new())
 	camera.shake(2.0, 0.25)
 	_sfx("levelup", 0.8)

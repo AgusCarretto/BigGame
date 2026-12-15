@@ -99,7 +99,7 @@ func _ready() -> void:
 	_build_look()
 	_visual.anim_finished.connect(_on_anim_finished)
 	stats = Progress.player_stats()
-	_health.setup(int(_cfg["player"]["max_hp"]) + int(stats["vida"]))
+	_health.setup(max_hp_now())
 	_health.changed.connect(func(hp: int, max_hp: int) -> void: hp_changed.emit(hp, max_hp))
 	potions = int(_cfg["potion"]["count"])
 	_weapon_look()
@@ -111,6 +111,16 @@ func _ready() -> void:
 
 func get_health() -> Health:
 	return _health
+
+
+## R3.7a: la vida máxima según los corazones que tenés (con las bendiciones).
+func max_hp_now() -> int:
+	return Hearts.hp_of(int(stats.get("corazones", Hearts.start())))
+
+
+## Cura (redondeado a cuartos, nunca menos de uno). Devuelve lo que curó de verdad.
+func heal(amount: int) -> int:
+	return _health.heal(Hearts.round_amount(amount))
 
 
 func get_visual() -> CharacterVisual:
@@ -479,12 +489,17 @@ func _end_dodge() -> void:
 	_visual.play("combat_idle")
 
 
+## Corazones que cura una poción (R3.7a: tres, uno más con el Amuleto de Marta).
+func potion_hearts() -> int:
+	return int(_cfg["potion"]["corazones"]) + int(stats.get("pocion_corazones", 0))
+
+
 ## Devuelve false si no hizo nada: muerto, sin pociones, en recarga o con la vida llena.
 func try_potion() -> bool:
 	if state == State.DEAD or potions <= 0 or not _potion_cd.ready() or _health.is_full():
 		return false
 	# R3.1: el Amuleto de Marta (accesorio) hace que curen más.
-	var healed: int = _health.heal(roundi(int(_cfg["potion"]["heal"]) * (1.0 + float(stats.get("cura_pocion", 0.0)))))
+	var healed: int = heal(Hearts.hp_of(potion_hearts()))
 	potions -= 1
 	_potion_cd.start(float(_cfg["potion"]["cooldown"]))
 	potions_changed.emit(potions)
@@ -531,8 +546,8 @@ func _build_look() -> void:
 func refresh_stats() -> void:
 	var missing: int = _health.max_hp - _health.hp
 	stats = Progress.player_stats()
-	_health.setup(int(_cfg["player"]["max_hp"]) + int(stats["vida"]))
-	_health.set_hp(maxi(1, _health.max_hp - missing))
+	_health.setup(max_hp_now())
+	_health.set_hp(maxi(Hearts.QUARTER, _health.max_hp - missing))
 	_weapon_look()
 	stats_changed.emit()
 
@@ -564,9 +579,10 @@ func _weapon_look() -> void:
 	_weapon_light.visible = amount > 0.0
 
 
-## Golpe de un enemigo. Devuelve true si dolió.
+## Golpe de un enemigo. Devuelve true si dolió. R3.7a: el golpe se cuenta en cuartos de corazón y la coraza resta
+## cuartos enteros, pero siempre llega al menos uno (Hearts.damage).
 func take_hit(damage: int, from: Vector2) -> bool:
-	damage = maxi(1, damage - int(stats.get("defensa", 0)))
+	damage = Hearts.damage(damage, int(stats.get("defensa", 0)))
 	# Piso de vida (la primera pelea, guionada, no puede matar): el golpe llega hasta ahí y no más.
 	if hp_floor > 0:
 		damage = mini(damage, _health.hp - hp_floor)

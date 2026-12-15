@@ -73,7 +73,7 @@ func _initialize() -> void:
 	for n: Node in inv.find_child("Gear", true, false).find_children("Tool_*", "", true, false):
 		tools.append(String(n.name))
 	tools.sort()
-	_check_eq(tools, ["Tool_bombas", "Tool_brujula", "Tool_cana"], "Herramientas solo tiene lo exclusivo: caña, bombas y brújula")
+	_check_eq(tools, ["Tool_bombas", "Tool_brujula", "Tool_cana", "Tool_pedazos"], "Herramientas solo tiene lo exclusivo: caña, bombas, brújula y los pedazos de corazón (R3.7a)")
 	(inv.find_child("Tool_bombas", true, false) as Button).pressed.emit()
 	_check(_has_text(inv, tr("TOOL_BOMBS_LINE") % [Progress.bombs, Progress.bomb_bag]), "tocar las bombas dice para qué sirven")
 	var stage: Control = inv.find_child("Stage", true, false)

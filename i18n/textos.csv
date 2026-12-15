@@ -17,7 +17,7 @@ VILLAGE,Village,Aldea
 TRAINING,Training room,Sala de pruebas
 FLOOR_N,Floor %d,Piso %d
 BACK_TO_VILLAGE,Back to the village,Volver a la aldea
-RESTED,Rested: full health,Descansaste: vida completa
+RESTED,Rested: hearts full,Descansaste: corazones llenos
 BANKED,+%d gold saved,+%d de oro guardado
 WAY_OPEN,The way is open,Se abrió el camino
 SHOP_TITLE,Potion shop,Tienda de pociones
@@ -75,7 +75,6 @@ LEVEL_SHORT,Lv %d,Nv %d
 LEVEL_UP,Level %d! You have %d points to spend in the Bag,¡Nivel %d! Tenés %d puntos para repartir en la Bolsa
 BAG_LEVEL,Level %d  ·  %d/%d XP,Nivel %d  ·  %d/%d XP
 BAG_POINTS,Points to spend: %d,Puntos para repartir: %d
-STAT_VIDA,Health %d (%s),Vida %d (%s)
 STAT_FUERZA,Strength %d (%s),Fuerza %d (%s)
 STAT_VELOCIDAD,Speed %d (%s),Velocidad %d (%s)
 BOSS_NAME,The Skeleton King,El Rey Esqueleto
@@ -146,7 +145,7 @@ MS_BRING,Bring me %d %s,Traeme %d %s
 SHOP_TAB_BUY,Buy,Comprar
 SHOP_TAB_SELL,Sell,Vender
 ITEM_POTION,Potion,Poción
-POTION_HEALS,Heals %d health,Cura %d de vida
+POTION_HEALS,Heals %d hearts,Cura %d corazones
 SHOP_ASK_BUY,Buy a potion for %d gold?,¿Comprar una poción por %d de oro?
 SHOP_EACH,each,c/u
 SHOP_SELL_ONE,Sell 1,Vender 1
@@ -165,7 +164,7 @@ CLAIMED,+%d gold,+%d de oro
 BAG_TAB_HERO,Character,Personaje
 BAG_TAB_POINTS,Points,Puntos
 BAG_LEVEL_N,Level %d,Nivel %d
-BAG_STAT_HP,Health,Vida
+BAG_STAT_HP,Hearts,Corazones
 BAG_STAT_DMG,Damage,Daño
 BAG_STAT_DEF,Defense,Defensa
 BAG_STAT_SPEED,Speed,Velocidad
@@ -174,7 +173,6 @@ BAG_SLOT_ARMOR,Armor,Armadura
 BAG_WORN,Equipped,Puesto
 BAG_EQUIP,Equip,Equipar
 BAG_MAT_DESC,Sell it to Rosa or use it at the smithy.,Vendéselo a Rosa o usalo en la herrería.
-BAG_PER_POINT_VIDA,+%s health per point,+%s de vida por punto
 BAG_PER_POINT_FUERZA,+%s damage per point,+%s de daño por punto
 BAG_PER_POINT_VELOCIDAD,+%s speed per point,+%s de velocidad por punto
 LOADING,Loading…,Cargando…
@@ -287,7 +285,7 @@ SECRET_TREE_EMPTY,Only the marbles and the slingshot are left. Better to leave t
 RUNE_WRONG,The stones go dark. That was not the order.,Las piedras se apagan. Ese no era el orden.
 RUNE_SOLVED,"The five stones shine at once. Somewhere in the forest, the bushes rustle and part.","Las cinco piedras brillan a la vez. En algún lugar del bosque, los arbustos crujen y se abren."
 RUNE_DONE,"The stone hums softly, still warm.","La piedra vibra despacito, todavía tibia."
-SECRET_BLESSING,The mushrooms glow brighter and a warm calm wraps around you. On your next descent you will have %d more life.,Los hongos brillan más fuerte y te envuelve una calma tibia. En la próxima bajada vas a tener %d de vida más.
+SECRET_BLESSING,The mushrooms glow brighter and a warm calm wraps around you. On your next descent you will have one more heart.,Los hongos brillan más fuerte y te envuelve una calma tibia. En la próxima bajada vas a tener un corazón más.
 SECRET_BLESSING_HAVE,The calm is still with you. It will last until your next descent.,La calma todavía te acompaña. Dura hasta la próxima bajada.
 TILE_HOLLOW,Thok... it sounds hollow.,Toc… suena hueco.
 TILE_MEOW,meow?,¿miau?
@@ -442,7 +440,7 @@ MENU_DOORS_OPENED,Doors opened: %d,Puertas abiertas: %d
 VERB_UP,Go up,Subir
 DEATH_SUB,You can still get up.,Todavía podés levantarte.
 DEATH_REVIVE_TITLE,Get up here,Levantarte acá
-DEATH_REVIVE_TEXT,You stand up in this room with %d%% of your health.,Te levantás en esta sala con el %d%% de la vida.
+DEATH_REVIVE_TEXT,You stand up in this room with %d hearts.,Te levantás en esta sala con %d corazones.
 DEATH_YOU_HAVE,(you have %d),(llevás %d)
 DEATH_REVIVE,Revive,Revivir
 DEATH_MISSING,You need %d more,Te faltan %d
@@ -493,15 +491,15 @@ BLESSED,Blessing: %s,Bendición: %s
 BLESS_EDGE,Edge,Filo
 BLESS_EDGE_DESC,Your sword hits 20% harder.,Tu espada pega 20% más fuerte.
 BLESS_VIGOR,Vigor,Vigor
-BLESS_VIGOR_DESC,25 more maximum health.,25 de vida máxima más.
+BLESS_VIGOR_DESC,One more heart.,Un corazón más.
 BLESS_STONE,Stone,Piedra
-BLESS_STONE_DESC,Every hit you take is 3 lighter.,Cada golpe que recibís pega 3 menos.
+BLESS_STONE_DESC,Every hit takes a quarter heart less.,Cada golpe te saca un cuarto de corazón menos.
 BLESS_BREEZE,Breeze,Brisa
 BLESS_BREEZE_DESC,You move 12% faster.,Te movés 12% más rápido.
 BLESS_FORTUNE,Fortune,Fortuna
 BLESS_FORTUNE_DESC,Enemies drop 35% more gold.,Los enemigos sueltan 35% más oro.
 BLESS_LEECH,Blood,Sangre
-BLESS_LEECH_DESC,Every hit that lands heals you 2.,Cada golpe que entra te cura 2.
+BLESS_LEECH_DESC,Every 3 hits that land heal a quarter heart.,Cada 3 golpes que entran te curan un cuarto de corazón.
 NOW_LABEL,Now: %s,Ahora: %s
 NOW_WAKE,Wake up: Simón is calling you.,Despertate: Simón te está llamando.
 NOW_WAKE_SHORT,Simón is calling,Simón te llama
@@ -661,11 +659,11 @@ IT_OATH_BLADE,Oath Blade,Hoja del Juramento
 IT_BONE_MAIL,Bone Mail,Cota de Hueso
 IT_DEEP_PLATE,Deep Plate,Coraza Honda
 IT_MARTA_AMULET,Marta's Amulet,Amuleto de Marta
-IT_MARTA_AMULET_FX,Potions heal 30% more,Las pociones curan 30 % más
+IT_MARTA_AMULET_FX,Potions: +1 heart,Pociones: +1 corazón
 BAG_SLOT_ACCESSORY,Accessory,Accesorio
 GOT_ELITE_MAT,"You got: %s! Bruno can forge with it","¡Conseguiste: %s! Bruno puede forjar con eso"
-GOT_HEART_PIECE,Heart piece (%d/%d),Fragmento de corazón (%d/%d)
-GOT_HEART,A whole heart! More life,¡Un corazón entero! Más vida
+GOT_HEART_PIECE,Heart piece (%d/%d),Pedazo de corazón (%d/%d)
+GOT_HEART,A new heart! You have %d,¡Un corazón nuevo! Tenés %d
 GOT_TIER,"Your sword changes: %s!","Tu espada cambia: ¡%s!"
 GOT_TROPHY,"%s: a trophy, it stays with you","%s: un trofeo, queda con vos"
 SMITH_FORGE,Forge,Forjar
@@ -701,7 +699,7 @@ TOOL_ROD_LINE,%s: for fishing,%s: para pescar
 TOOL_BOMBS_LINE,Bombs %d/%d: break rocks and cracks,Bombas %d/%d: rompen rocas y grietas
 TOOL_COMPASS_LINE,Compass: shows chests and elites,Brújula: muestra cofres y élites
 POTION_DRINK,Drink,Tomar
-POTION_FULL,Your health is full.,Tenés la vida llena.
+POTION_FULL,Your hearts are full.,Tenés los corazones llenos.
 POTION_WAIT,Wait a moment.,Esperá un momento.
 TOOL_ROD_BAMBU,Bamboo rod,Caña de bambú
 TOOL_ROD_RAMIRO,Ramiro's rod,Caña de Ramiro
@@ -720,5 +718,16 @@ FISH_RECORD_LINE,"Caught: %d · biggest: %s, %d cm","Pescados: %d · el más gra
 TROPHY_STAYS,"A trophy, it stays with you.","Un trofeo, queda con vos."
 TROPHY_LOCKED,Someone deep down has it.,Lo tiene alguien muy abajo.
 BOSS_UNKNOWN,???,???
-TROPHY_STATS,"Bosses: %d of %d · deepest floor: %d · hearts: %d (+%d/%d)","Jefes: %d de %d · piso más hondo: %d · corazones: %d (+%d/%d)"
+TROPHY_STATS,Bosses: %d of %d · deepest floor: %d · hearts: %d,Jefes: %d de %d · piso más hondo: %d · corazones: %d
 BAG_LEGEND_RISK,Orange: lost if you fall,Naranja: se pierde si caés
+STAT_DEFENSE_Q,Defense -%s,Defensa -%s
+STAT_DEFENSE_NONE,No defense,Sin defensa
+HEART_PIECES,Heart pieces: %d/%d,Pedazos de corazón: %d/%d
+HEART_FROM_QUEEN,Slime Queen,Baba Reina
+HEART_FROM_TWINS,Twin Captains,Capitanes gemelos
+HEART_FROM_MINES,Behind a cracked wall,Detrás de una pared rajada
+HEART_FROM_POND,The hidden pond,El estanque escondido
+HEART_FROM_KING,Skeleton King,Rey Esqueleto
+SAVE_OLD_TITLE,Saved game from an older version,Partida de una versión anterior
+SAVE_OLD_TEXT,"It can't be continued. Start a new game: your language, volume and controls stay as they were.","No se puede seguir. Empezá una partida nueva: tu idioma, volumen y controles quedan como estaban."
+TOOL_PIECES_LINE,Heart pieces: %d/%d. Four make a new heart.,"Pedazos de corazón: %d/%d. Con cuatro, un corazón nuevo."

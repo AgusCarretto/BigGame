@@ -57,7 +57,7 @@ func _initialize() -> void:
 	_check_eq(Progress.mat_count("ala"), 2, "materiales")
 	_check_eq(int(Progress.kills.get("skeleton", 0)), 1, "enemigos vencidos")
 	_check(Progress.claimed.has("piso_4"), "hazañas cobradas")
-	Progress.from_dict({"materiales": {"ala": -3}, "hitos": "roto"})
+	Progress.from_dict({"v": Progress.PARTIDA_V, "materiales": {"ala": -3}, "hitos": "roto"})
 	_check(Progress.mat_count("ala") == 0 and Progress.claimed.is_empty(), "valores rotos se corrigen")
 
 	_section("herrería")

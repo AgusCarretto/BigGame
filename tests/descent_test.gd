@@ -84,7 +84,7 @@ func _initialize() -> void:
 	await _real(0.3)
 	_check_eq(Progress.total_gold(), 40, "descuenta el costo exacto")
 	_check(main.player.state != Player.State.DEAD and not main.player.get_health().is_dead(), "revive")
-	_check_eq(main.player.get_health().hp, roundi(main.player.get_health().max_hp * float(Progress.econ()["revivir"]["vida"])), "con la mitad de la vida")
+	_check_eq(main.player.get_health().hp, Hearts.hp_of(int(Progress.econ()["revivir"]["corazones"])), "con los corazones de data/economia.json")
 	_check(main.player.get_health().is_invulnerable(), "y un instante de invulnerabilidad")
 	_check_eq(main.room_id, "zona1_piso1", "en el mismo piso")
 	_check(not main.get_tree().paused, "y el juego sigue")

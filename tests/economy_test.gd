@@ -44,7 +44,7 @@ func _initialize() -> void:
 	Progress.new_game()
 	Progress.from_dict(d)
 	_check(Progress.banked == 77 and Progress.potions == 2 and Progress.deepest == 3, "oro, pociones y piso máximo vuelven")
-	Progress.from_dict({"oro": -5, "pociones": 999})
+	Progress.from_dict({"v": Progress.PARTIDA_V, "oro": -5, "pociones": 999})
 	_check(Progress.banked == 0 and Progress.potions == int(e["pociones_max"]), "valores rotos se corrigen")
 
 	_section("oro por piso y monedas")

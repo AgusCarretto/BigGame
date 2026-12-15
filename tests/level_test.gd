@@ -21,19 +21,21 @@ func _initialize() -> void:
 
 	_section("puntos")
 	Progress.new_game()
-	_check(not Progress.spend("vida"), "sin puntos no se reparte")
+	_check(not Progress.spend("fuerza"), "sin puntos no se reparte")
+	_check(not Progress.STATS.has("vida"), "R3.7a: no hay punto de vida (la vida son los corazones)")
 	Progress.points = 3
 	var base: Dictionary = Progress.player_stats()
-	_check(Progress.spend("vida") and Progress.spend("fuerza") and Progress.spend("velocidad"), "un punto en cada uno")
+	_check(Progress.spend("fuerza") and Progress.spend("velocidad"), "un punto en cada uno")
+	_check(not Progress.spend("vida"), "en vida no se puede")
 	var st: Dictionary = Progress.player_stats()
-	_check(st["vida"] > base["vida"], "más vida")
+	_check_eq(int(st["corazones"]), int(base["corazones"]), "los puntos no dan corazones")
 	_check(st["fuerza"] > base["fuerza"], "más fuerza")
 	_check(st["velocidad"] > base["velocidad"], "más velocidad")
 	Progress.points = 99
 	var cap: int = int(Progress.prog()["experiencia"]["maximo_por_atributo"])
-	while Progress.spend("vida"):
+	while Progress.spend("fuerza"):
 		pass
-	_check_eq(int(Progress.spent["vida"]), cap, "cada atributo tiene tope (%d)" % cap)
+	_check_eq(int(Progress.spent["fuerza"]), cap, "cada atributo tiene tope (%d)" % cap)
 
 	_section("guardado")
 	Progress.level = 5
@@ -41,7 +43,7 @@ func _initialize() -> void:
 	var d: Dictionary = Progress.to_dict()
 	Progress.new_game()
 	Progress.from_dict(d)
-	_check(Progress.level == 5 and Progress.xp == 3 and int(Progress.spent["vida"]) == cap, "nivel, experiencia y puntos")
+	_check(Progress.level == 5 and Progress.xp == 3 and int(Progress.spent["fuerza"]) == cap, "nivel, experiencia y puntos")
 
 	_section("en el juego")
 	Progress.new_game()
@@ -59,10 +61,10 @@ func _initialize() -> void:
 	_check(p.get_health().is_full(), "y la vida llena")
 	_check_eq(main.hud.shown_level(), 2, "el HUD dice nivel 2")
 	_check(main.game_menu.get_node("MenuButton").text.contains("+"), "el botón Menú avisa que hay puntos")
-	var hp_max: int = p.get_health().max_hp
+	var strength: float = float(p.stats["fuerza"])
 	main.inventory.open()
-	main.inventory.spend("vida")
-	_check(p.get_health().max_hp > hp_max, "un punto en vida sube la vida máxima")
+	main.inventory.spend("fuerza")
+	_check(float(p.stats["fuerza"]) > strength, "un punto en fuerza le llega al jugador")
 	main.inventory.close()
 	main.queue_free()
 	await process_frame

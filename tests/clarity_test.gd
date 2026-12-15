@@ -68,9 +68,9 @@ func _initialize() -> void:
 	await _real(0.05)
 	var found: bool = false
 	for l: Node in main.find_children("*", "Label", true, false):
-		if (l as Label).text == "-7":
+		if (l as Label).text == "-1/4":
 			found = true
-	_check(found, "lo que recibe el jugador sale con \"-\"")
+	_check(found, "lo que recibe el jugador sale con \"-\" y en corazones (R3.7a: -1/4)")
 
 	main.queue_free()
 	await _real(0.2)

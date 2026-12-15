@@ -1,22 +1,29 @@
 class_name Hud
 extends CanvasLayer
 ## Arriba a la izquierda, un bloque chico sobre un fondo oscuro suave (se lee encima de cualquier cosa y no tapa
-## la pelea): la vida (relleno rojo, franja clara que baja de a poco tras el daño y el número), el nivel con su
-## barra fina de experiencia y el oro (guardado y, en verde, el de esta bajada). Nada más queda fijo: el nombre
+## la pelea): los corazones (R3.7a: partidos en cuartos, hasta dos filas de diez; destellan al perder un cuarto,
+## saltan al curar, brillan al completarse, uno nuevo aparece con chispas y con un corazón o menos el último late), el
+## nivel con su barra fina de experiencia y el oro (guardado y, en verde, el de esta bajada). Nada más queda fijo: el nombre
 ## del personaje y el lugar aparecen un rato al llegar (arriba al centro) y se van. Los materiales no están en el
 ## HUD: se ven en la Bolsa. Todo el texto es de UiText (16 px).
 
 const PAD: Vector2 = Vector2(6, 5)
 const ORIGIN: Vector2 = Vector2(6, 6)
 const BAR_SIZE: Vector2 = Vector2(96, 9)
-const FILL: Color = Color(0.86, 0.22, 0.27)
-const TRAIL: Color = Color(1.0, 0.85, 0.75)
 const BACK: Color = Color(0.12, 0.08, 0.14, 0.9)
-const FRAME: Color = Color(0.95, 0.88, 0.75)
+## R3.7a: corazones de 12×10 con un píxel de aire, diez por fila.
+const HEART_STEP: Vector2i = Vector2i(13, 11)
+const HEARTS_PER_ROW: int = 10
+## Duración (s) de cada animación de los corazones.
+const LOST_TIME: float = 0.45
+const GAIN_TIME: float = 0.3
+const FULL_TIME: float = 0.7
+const NEW_TIME: float = 1.2
+## Latido con un corazón o menos: lub-dub cada BEAT s.
+const BEAT: float = 0.9
 const PANEL: Color = Color(0.05, 0.03, 0.07, 0.55)
 const GOLD: Color = Color(1.0, 0.85, 0.35)
 const RUN_GOLD: Color = Color(0.55, 1.0, 0.55)
-const TRAIL_SPEED: float = 0.6 # fracción de la barra por segundo
 const XP_FILL: Color = Color(0.45, 0.8, 1.0)
 const COIN: Texture2D = preload("res://assets/propio/moneda.png")
 ## Cuánto se ve el cartel del lugar al llegar (segundos) y cuánto tarda en irse.
@@ -25,10 +32,15 @@ const PLACE_FADE: float = 0.6
 const LINE: float = 17.0
 
 var _hp: int = 1
+## R3.7a: corazones que tenés (vida máxima / 20) y cuartos de ahora; por corazón, sus animaciones en curso.
+var _hearts: int = 0
+var _q: int = 0
+var _heart_fx: Array[Dictionary] = []
+var _beat_t: float = 0.0
+var _bound: bool = false
 var _clock: String = ""
 var _clock_night: bool = false
 var _max: int = 1
-var _trail: float = 1.0
 var _banked: int = 0
 var _run: int = 0
 var _place: String = ""
@@ -108,12 +120,57 @@ func _ready() -> void:
 
 func bind(player: Player) -> void:
 	player.hp_changed.connect(_on_hp)
+	_bound = false
 	_on_hp(player.get_health().hp, player.get_health().max_hp)
-	_trail = float(_hp) / _max
+	_bound = true
 
 
 func shown_hp() -> int:
 	return _hp
+
+
+## Corazones que muestra el HUD (R3.7a).
+func shown_hearts() -> int:
+	return _hearts
+
+
+## Cuartos llenos que muestra el HUD.
+func shown_quarters() -> int:
+	return _q
+
+
+## Cuartos del corazón i (0..4).
+func heart_quarters(i: int) -> int:
+	return clampi(_q - i * Hearts.PER_HEART, 0, Hearts.PER_HEART)
+
+
+## Las animaciones que tiene en curso el corazón i: "perdio", "curo", "lleno", "nuevo" (segundos que les quedan).
+func heart_fx(i: int) -> Dictionary:
+	return _heart_fx[i] if i >= 0 and i < _heart_fx.size() else {}
+
+
+## Si late el último corazón (con un corazón o menos).
+func beating() -> bool:
+	return _q > 0 and _q <= Hearts.PER_HEART
+
+
+## Dónde se dibuja el corazón i (pantalla).
+func heart_rect(i: int) -> Rect2:
+	var p: Vector2 = ORIGIN + PAD
+	return Rect2(p + Vector2((i % HEARTS_PER_ROW) * HEART_STEP.x, (i / HEARTS_PER_ROW) * HEART_STEP.y + 2), Vector2(HeartArt.W, HeartArt.H))
+
+
+## Filas de corazones (1 o 2) y lo que el bloque crece hacia abajo con dos.
+func _heart_rows() -> int:
+	return maxi(1, ceili(float(_hearts) / HEARTS_PER_ROW))
+
+
+func _extra_y() -> float:
+	return maxf(0.0, _heart_rows() * HEART_STEP.y - 1 + 4 - LINE)
+
+
+func _hearts_width() -> float:
+	return mini(maxi(_hearts, 1), HEARTS_PER_ROW) * HEART_STEP.x - 1
 
 
 func set_gold(banked: int, run: int) -> void:
@@ -349,10 +406,10 @@ func place_banner_visible() -> bool:
 
 ## Lo que ocupa el bloque fijo en pantalla (para que nada se le encime).
 func screen_rect() -> Rect2:
-	var w: float = BAR_SIZE.x + 8 + _w("%d/%d" % [_max, _max])
+	var w: float = _hearts_width()
 	w = maxf(w, BAR_SIZE.x + 8 + _w(tr("LEVEL_SHORT") % _level) + _blessings_width())
 	w = maxf(w, 14 + _w(str(_banked)) + (POUCH_W + 6 + _w("+%d" % _run) if _run > 0 else 0.0) + (12 + _w(_clock) if _clock != "" else 0.0) + _keys_width())
-	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2))
+	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2 + _extra_y()))
 
 
 ## Si un rectángulo de pantalla queda debajo de la interfaz fija (el bloque del HUD, el cartel de llegada mientras
@@ -393,11 +450,38 @@ func banner_rect() -> Rect2:
 func _on_hp(hp: int, max_hp: int) -> void:
 	_hp = hp
 	_max = maxi(1, max_hp)
+	var hearts: int = maxi(1, _max / Hearts.HEART)
+	var q: int = clampi(hp / Hearts.QUARTER, 0, hearts * Hearts.PER_HEART)
+	while _heart_fx.size() < hearts:
+		_heart_fx.append({})
+	if _bound:
+		for i: int in range(_hearts, hearts):
+			_heart_fx[i]["nuevo"] = NEW_TIME
+		for i: int in hearts:
+			var before: int = clampi(_q - i * Hearts.PER_HEART, 0, Hearts.PER_HEART) if i < _hearts else 0
+			var now: int = clampi(q - i * Hearts.PER_HEART, 0, Hearts.PER_HEART)
+			if now < before:
+				var mask: int = 0
+				for k: int in range(now, before):
+					mask |= 1 << k
+				_heart_fx[i]["perdio"] = LOST_TIME
+				_heart_fx[i]["cuartos"] = mask
+			elif now > before and i < _hearts:
+				_heart_fx[i]["curo"] = GAIN_TIME
+				if now == Hearts.PER_HEART:
+					_heart_fx[i]["lleno"] = FULL_TIME
+	_hearts = hearts
+	_q = q
 
 
 func _process(delta: float) -> void:
-	var target: float = float(_hp) / _max
-	_trail = target if _trail < target else move_toward(_trail, target, TRAIL_SPEED * delta)
+	for fx: Dictionary in _heart_fx:
+		for k: String in ["perdio", "curo", "lleno", "nuevo"]:
+			if fx.has(k):
+				fx[k] = float(fx[k]) - delta
+				if float(fx[k]) <= 0.0:
+					fx.erase(k)
+	_beat_t = fmod(_beat_t + delta, BEAT) if beating() else 0.0
 	_gold_pop = move_toward(_gold_pop, 0.0, delta * 4.0)
 	_tick_coins(delta)
 	_tick_run_hint()
@@ -476,7 +560,8 @@ func _on_draw() -> void:
 	_draw.draw_rect(screen_rect(), PANEL)
 	var p: Vector2 = ORIGIN + PAD
 	# Nivel: barra fina de experiencia y "Nv 4" (destella al subir).
-	var y2: float = p.y + LINE
+	var ex: float = _extra_y()
+	var y2: float = p.y + LINE + ex
 	var xr := Rect2(Vector2(p.x, y2 + 6), Vector2(BAR_SIZE.x, 3))
 	_draw.draw_rect(xr.grow(1), BACK)
 	_draw.draw_rect(Rect2(xr.position, Vector2(xr.size.x * _xp_shown, xr.size.y)), XP_FILL.lerp(Color.WHITE, _level_pop))
@@ -486,7 +571,7 @@ func _on_draw() -> void:
 		Blessings.draw_icon(_draw, Vector2(bx, y2 + 7), id, 9.0)
 		bx += 11.0
 	# Oro: moneda, guardado y (si hay) lo de esta bajada en verde. Salta un poco al sumar.
-	var gy: float = p.y + LINE * 2 + 12 - _gold_pop * 2.0
+	var gy: float = p.y + LINE * 2 + 12 + ex - _gold_pop * 2.0
 	_draw.draw_texture_rect_region(COIN, Rect2(Vector2(p.x, gy - 10), Vector2(10, 10)), Rect2(0, 0, 10, 10))
 	_coin_at = Vector2(p.x + 5, gy - 5)
 	var gold_text := str(_banked)
@@ -512,18 +597,56 @@ func _on_draw() -> void:
 		_text(Vector2(maxf(gx + 12, p.x + BAR_SIZE.x + 8), gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
 
 
-## La vida (barra y número) y "Ahora:", en su lienzo: nunca bajan de VITAL_MIN (R2.5).
+## Los corazones y "Ahora:", en su lienzo: nunca bajan de VITAL_MIN (R2.5).
 func _on_draw_vital() -> void:
-	var v: Control = _vital
-	var p: Vector2 = ORIGIN + PAD
-	var r := Rect2(p + Vector2(0, 3), BAR_SIZE)
-	v.draw_rect(r.grow(1), FRAME)
-	v.draw_rect(r, BACK)
-	v.draw_rect(Rect2(r.position, Vector2(r.size.x * _trail, r.size.y)), TRAIL)
-	v.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, r.size.y)), FILL)
-	v.draw_rect(Rect2(r.position, Vector2(r.size.x * float(_hp) / _max, 2)), Color(1, 1, 1, 0.25))
-	_text(p + Vector2(BAR_SIZE.x + 8, 12), "%d/%d" % [_hp, _max], Color.WHITE, v)
+	for i: int in _hearts:
+		_draw_heart(i)
 	_draw_goal()
+
+
+## Un corazón con sus animaciones. Todo en píxeles enteros: el arte nunca se escala.
+func _draw_heart(i: int) -> void:
+	var v: Control = _vital
+	var fx: Dictionary = _heart_fx[i]
+	var at: Vector2 = heart_rect(i).position
+	var q: int = heart_quarters(i)
+	# Perder: tiembla un píxel de lado a lado. Curar: salta un píxel.
+	if fx.has("perdio") and float(fx["perdio"]) > LOST_TIME * 0.5:
+		at.x += 1.0 if int(float(fx["perdio"]) * 40.0) % 2 == 0 else -1.0
+	if fx.has("curo") and float(fx["curo"]) > GAIN_TIME * 0.4:
+		at.y -= 1.0
+	# Corazón nuevo: primero solo el aro, titilando; después aparece.
+	if fx.has("nuevo"):
+		var k: float = 1.0 - float(fx["nuevo"]) / NEW_TIME
+		v.draw_texture(HeartArt.glow(), at - Vector2.ONE, Color(1, 1, 1, 0.5 + 0.5 * sin(k * 30.0)))
+		if k < 0.35:
+			return
+		_sparkles(at, (k - 0.35) / 0.65)
+	var glow: float = 0.0
+	if fx.has("lleno"):
+		glow = float(fx["lleno"]) / FULL_TIME
+		_sparkles(at, 1.0 - glow)
+	if beating() and i == (_q - 1) / Hearts.PER_HEART:
+		if _beat_t < 0.1 or (_beat_t > 0.18 and _beat_t < 0.28):
+			glow = maxf(glow, 0.9)
+			at.y -= 1.0
+	if glow > 0.0:
+		v.draw_texture(HeartArt.glow(), at - Vector2.ONE, Color(1, 1, 1, glow))
+	v.draw_texture(HeartArt.heart(q), at)
+	if fx.has("perdio"):
+		var a: float = clampf(float(fx["perdio"]) / LOST_TIME, 0.0, 1.0)
+		for k: int in Hearts.PER_HEART:
+			if int(fx.get("cuartos", 0)) & (1 << k):
+				v.draw_texture(HeartArt.flash(k), at, Color(1, 1, 1, a))
+
+
+## Cuatro chispitas que salen en diagonal del corazón (k: 0 al salir, 1 al apagarse).
+func _sparkles(at: Vector2, k: float) -> void:
+	var c: Vector2 = at + Vector2(HeartArt.W / 2.0, HeartArt.H / 2.0 - 1.0)
+	var d: float = 5.0 + roundf(k * 5.0)
+	var col := Color(1.0, 0.95, 0.75, clampf(1.0 - k, 0.0, 1.0))
+	for dir: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		_vital.draw_rect(Rect2((c + dir * d).floor(), Vector2.ONE), col)
 
 
 ## Cartel de llegada: nombre y lugar, abajo al centro, y se va solo.

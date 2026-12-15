@@ -9,8 +9,8 @@
 		"base": 150,
 		"por_piso": 50,
 		"factor_repetido": 2,
-		"vida": 0.5,
-		"invulnerable": 2
+		"invulnerable": 2,
+		"corazones": 3
 	},
 	"pergamino": {
 		"precio": 60,

@@ -258,7 +258,7 @@ func _show_detail() -> void:
 			_detail_box.add_child(_text(tr("BAG_MAT_DESC")))
 		"pocion":
 			_detail_box.add_child(_text("%s × %d" % [tr("ITEM_POTION"), Progress.potions], UiKit.GOLD))
-			_detail_box.add_child(_text(tr("POTION_HEALS") % int(CombatData.player()["potion"]["heal"])))
+			_detail_box.add_child(_text(tr("POTION_HEALS") % (int(CombatData.player()["potion"]["corazones"]) + int(Progress.player_stats()["pocion_corazones"]))))
 			var why: String = potion_block.call()
 			var drink := MenuArt.button(tr("POTION_DRINK"), Vector2(_actions.size.x, 36), true)
 			drink.name = "DrinkPotion"

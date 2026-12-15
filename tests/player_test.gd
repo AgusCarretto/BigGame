@@ -58,7 +58,7 @@ func _initialize() -> void:
 	_check_eq(full_player.potions, int(cfg["potion"]["count"]), "no gasta poción")
 	full_player.get_health().apply_damage(50, Vector2.ZERO)
 	_check(full_player.try_potion(), "herido: se toma")
-	_check_eq(full_player.get_health().hp, full_player.get_health().max_hp - 50 + int(cfg["potion"]["heal"]), "cura lo de data")
+	_check_eq(full_player.get_health().hp, mini(full_player.get_health().max_hp, full_player.get_health().max_hp - 50 + Hearts.hp_of(int(cfg["potion"]["corazones"]))), "cura los corazones de data")
 	_check(not full_player.try_potion(), "en recarga: no")
 	full_player.potions = 0
 	await _seconds(cfg["potion"]["cooldown"] + 0.05)

@@ -30,15 +30,21 @@ static var items: Array = []
 static var level: int = 1
 static var xp: int = 0
 static var points: int = 0
-static var spent: Dictionary = {"vida": 0, "fuerza": 0, "velocidad": 0}
+static var spent: Dictionary = {}
+const STATS: Array[String] = ["fuerza", "velocidad"]
 static var equipped: Dictionary = {}
-## R3.1 (docs/diseno/progresion.md): fragmentos de corazón juntados (4 = +1 corazón), trofeos de historia (la Corona
-## del Rey: sin estadísticas) y la versión del equipo de la partida (las de antes de R3.1 se adaptan al cargar).
-static var heart_frags: int = 0
+## R3.7a (docs/decisiones-r3.7.md): los pedazos de corazón que tenés (cada uno con su id de data/progresion.json →
+## corazones.pedazos: se consigue una sola vez y no se pierde al morir) y los corazones enteros (corazones.enteros,
+## el del Rey). Trofeos de historia (la Corona del Rey: sin estadísticas).
+static var heart_pieces: Array = []
+static var heart_whole: Array = []
 static var trophies: Array = []
-static var gear_v: int = GEAR_V
-const GEAR_V: int = 2
 const SLOTS: Array[String] = ["arma", "armadura", "accesorio"]
+## Versión de la partida guardada. Las de antes (sin "v" o con una menor) no se adaptan: se descartan al cargar, con
+## un aviso en el título (`discarded_old`). Las opciones van en otra sección (Settings) y no se tocan.
+## 2: R3.7a, corazones.
+const PARTIDA_V: int = 2
+static var discarded_old: bool = false
 ## El personaje elegido al empezar: {"cuerpo", "nombre", "piel", "pelo", "ropa"}. Vacío = todavía no se creó.
 static var hero: Dictionary = {}
 ## Hora del día en la región (0..24). Una partida nueva empieza a la mañana. La usa la pantalla de título.
@@ -121,12 +127,12 @@ static func new_game() -> void:
 	level = 1
 	xp = 0
 	points = 0
-	spent = {"vida": 0, "fuerza": 0, "velocidad": 0}
+	spent = empty_spent()
 	items = []
 	equipped = {"arma": -1, "armadura": -1, "accesorio": -1}
-	heart_frags = 0
+	heart_pieces = []
+	heart_whole = []
 	trophies = []
-	gear_v = GEAR_V
 	for id: String in prog()["inventario_inicial"]:
 		equip(add_item(id))
 	mats = {}
@@ -266,23 +272,46 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "bombas": bombs, "bolsa_bombas": bomb_bag, "zonas": zones.duplicate(), "historia": story.duplicate(true), "corazones": heart_frags, "trofeos": trophies.duplicate(), "equipo_v": gear_v}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "bombas": bombs, "bolsa_bombas": bomb_bag, "zonas": zones.duplicate(), "historia": story.duplicate(true), "pedazos": heart_pieces.duplicate(), "corazones_enteros": heart_whole.duplicate(), "trofeos": trophies.duplicate(), "v": PARTIDA_V}
+
+
+static func empty_spent() -> Dictionary:
+	var out: Dictionary = {}
+	for k: String in STATS:
+		out[k] = 0
+	return out
+
+
+## Si una partida guardada es de la versión de ahora (las de antes se descartan).
+static func is_current(d: Dictionary) -> bool:
+	return int(d.get("v", 1)) >= PARTIDA_V
+
+
+## Si una partida guardada tiene personaje (la pantalla de título solo ofrece Continuar con una de la versión de ahora).
+static func has_saved_hero(d: Dictionary) -> bool:
+	return d.get("personaje", {}) is Dictionary and not (d.get("personaje", {}) as Dictionary).is_empty()
 
 
 static func from_dict(d: Dictionary) -> void:
+	# R3.7a: una partida de antes no se adapta: se empieza de cero (las opciones están en otra sección y quedan).
+	if not is_current(d):
+		discarded_old = has_saved_hero(d) or discarded_old
+		new_game()
+		return
 	banked = maxi(0, int(d.get("oro", banked)))
 	potions = clampi(int(d.get("pociones", potions)), 0, int(econ()["pociones_max"]))
 	deepest = maxi(0, int(d.get("piso_max", deepest)))
 	portal_floor = maxi(0, int(d.get("portal", portal_floor)))
 	mats = _counts(d.get("materiales", mats))
 	kills = _counts(d.get("muertes", kills))
-	var had_items: bool = _load_items(d)
+	_load_items(d)
 	level = maxi(1, int(d.get("nivel", level)))
 	xp = clampi(int(d.get("xp", xp)), 0, xp_to_next() - 1)
 	points = maxi(0, int(d.get("puntos", points)))
 	var sp: Dictionary = _counts(d.get("repartidos", spent))
-	for k: String in ["vida", "fuerza", "velocidad"]:
-		spent[k] = mini(int(sp.get(k, 0)), int(prog()["experiencia"]["maximo_por_atributo"]))
+	spent = empty_spent()
+	for k: String in STATS:
+		spent[k] = mini(int(sp.get(k, 0)), stat_cap(k))
 	hero = clean_hero(d.get("personaje", hero))
 	hour = fposmod(float(d.get("hora", hour)), 24.0)
 	day = maxi(1, int(d.get("dia", day)))
@@ -310,12 +339,19 @@ static func from_dict(d: Dictionary) -> void:
 			if not zones.has(int(z)):
 				zones.append(int(z))
 	story = Story.clean(d.get("historia"), deepest, not hero.is_empty())
-	heart_frags = maxi(0, int(d.get("corazones", 0)))
+	heart_pieces = _known_ids(d.get("pedazos", []), "pedazos")
+	heart_whole = _known_ids(d.get("corazones_enteros", []), "enteros")
 	trophies = (d.get("trofeos", []) as Array).duplicate() if d.get("trofeos", []) is Array else []
-	# Solo se adapta si la partida trajo sus objetos (si no, quedan los de ahora).
-	gear_v = int(d.get("equipo_v", 1)) if had_items else GEAR_V
-	if gear_v < GEAR_V:
-		migrate_gear()
+
+
+## Los ids de una lista guardada que existen en corazones.<kind>, sin repetir.
+static func _known_ids(v: Variant, kind: String) -> Array:
+	var out: Array = []
+	if v is Array:
+		for id: Variant in v:
+			if (prog()["corazones"][kind] as Dictionary).has(str(id)) and not out.has(str(id)):
+				out.append(str(id))
+	return out
 
 
 static func _counts(v: Variant) -> Dictionary:
@@ -489,19 +525,22 @@ static func is_equipped(index: int) -> bool:
 	return equipped.values().has(index)
 
 
-## Lo que da un objeto a su nivel: {"dano": n, "defensa": n}.
+## Lo que da un objeto a su nivel: {"dano": n, "defensa": n}. R3.7a: la defensa de la coraza es en cuartos de
+## corazón: la de su tier más uno cada `herreria.cuarto_cada` mejoras de Bruno.
 static func item_stats(item: Dictionary) -> Dictionary:
 	var d: Dictionary = item_def(item["id"])
 	var lv: int = int(item["nivel"])
+	var each: int = maxi(1, int(prog()["herreria"].get("cuarto_cada", 3)))
 	return {
 		"dano": int(d.get("dano", 0)) + int(d.get("dano_por_nivel", 0)) * lv,
-		"defensa": int(d.get("defensa", 0)) + int(d.get("defensa_por_nivel", 0)) * lv,
+		"defensa": int(d.get("defensa", 0)) + (lv / each if str(d.get("ranura", "")) == "armadura" else 0),
 	}
 
 
 ## Lo que cambia en el jugador por el equipo y el nivel de cuenta. Todo en cero (y multiplicadores en 1) si no hay nada.
+## R3.7a: "corazones" (los que tenés, más los de las bendiciones, con el tope) y "defensa" en cuartos.
 static func player_stats() -> Dictionary:
-	var st := {"vida": 0, "dano": 0, "defensa": 0, "fuerza": 1.0, "velocidad": 1.0, "nivel_arma": 0, "tinte_arma": "", "estela": "", "cura_pocion": 0.0}
+	var st := {"corazones": max_hearts(), "dano": 0, "defensa": 0, "fuerza": 1.0, "velocidad": 1.0, "nivel_arma": 0, "tinte_arma": "", "estela": "", "pocion_corazones": 0}
 	for slot: String in ["arma", "armadura"]:
 		var it: Dictionary = equipped_item(slot)
 		if it.is_empty():
@@ -513,21 +552,19 @@ static func player_stats() -> Dictionary:
 			st["nivel_arma"] = int(it["nivel"])
 			st["tinte_arma"] = str(item_def(it["id"]).get("tinte", ""))
 			st["estela"] = str(item_def(it["id"]).get("estela", ""))
-	# R3.1: corazones enteros y el accesorio puesto.
-	st["vida"] += hearts() * int(prog()["corazones"]["vida"])
+	# El accesorio puesto (el Amuleto de Marta: un corazón más por poción).
 	var acc: Dictionary = equipped_item("accesorio")
 	if not acc.is_empty():
 		var fx: Dictionary = item_def(acc["id"]).get("efecto", {})
-		st["cura_pocion"] += float(fx.get("cura_pocion", 0.0))
+		st["pocion_corazones"] += int(fx.get("pocion_corazones", 0))
 	var x: Dictionary = prog()["experiencia"]
-	st["vida"] += int(spent["vida"]) * int(x["vida_por_punto"])
-	st["fuerza"] += int(spent["fuerza"]) * float(x["fuerza_por_punto"])
-	st["velocidad"] += int(spent["velocidad"]) * float(x["velocidad_por_punto"])
-	# Bendición del círculo de hongos: vida extra durante la bajada.
+	st["fuerza"] += int(spent.get("fuerza", 0)) * float(x["fuerza_por_punto"])
+	st["velocidad"] += int(spent.get("velocidad", 0)) * float(x["velocidad_por_punto"])
+	# Bendición del círculo de hongos: un corazón más durante la bajada.
 	if str(secrets.get("bendicion", "")) == "activa":
-		st["vida"] += int(secrets_cfg()["bendicion"]["vida_extra"])
-	# Bendiciones del altar (las de la incursión en curso).
-	st["vida"] += int(Blessings.total("vida"))
+		st["corazones"] += int(secrets_cfg()["bendicion"]["corazones"])
+	# Bendiciones del altar (las de la incursión en curso): corazones y cuartos de defensa.
+	st["corazones"] = mini(int(st["corazones"]) + int(Blessings.total("corazones")), Hearts.cap())
 	st["defensa"] += int(Blessings.total("defensa"))
 	st["velocidad"] *= 1.0 + Blessings.total("velocidad")
 	st["fuerza"] *= 1.0 + Blessings.total("dano")
@@ -641,15 +678,44 @@ static func _load_items(d: Dictionary) -> bool:
 
 # --- R3.1: tiers, forja, corazones y trofeos ---
 
-## Corazones enteros (cada uno suma vida).
-static func hearts() -> int:
-	return heart_frags / int(prog()["corazones"]["por_corazon"])
+## R3.7a: los corazones que tenés (sin bendiciones): los de empezar, uno por cada cuatro pedazos y los enteros, con
+## el tope de data/progresion.json.
+static func max_hearts() -> int:
+	return mini(Hearts.start() + heart_pieces.size() / Hearts.pieces_per_heart() + heart_whole.size(), Hearts.cap())
 
 
-## Suma un fragmento. Devuelve true si completó un corazón.
-static func add_heart_fragment() -> bool:
-	heart_frags += 1
-	return heart_frags % int(prog()["corazones"]["por_corazon"]) == 0
+## Pedazos que van hacia el próximo corazón (0..3).
+static func pieces_toward_next() -> int:
+	return heart_pieces.size() % Hearts.pieces_per_heart()
+
+
+## Suma el pedazo `id`. 0: ya lo tenías (o no existe), nada cambia; 1: un pedazo más; 2: completó un corazón.
+static func add_heart_piece(id: String) -> int:
+	if heart_pieces.has(id) or not (prog()["corazones"]["pedazos"] as Dictionary).has(id):
+		return 0
+	heart_pieces.append(id)
+	return 2 if pieces_toward_next() == 0 else 1
+
+
+## Suma el corazón entero `id` (el del Rey). false si ya lo tenías o no existe.
+static func add_whole_heart(id: String) -> bool:
+	if heart_whole.has(id) or not (prog()["corazones"]["enteros"] as Dictionary).has(id):
+		return false
+	heart_whole.append(id)
+	return true
+
+
+## Pedazos de una zona: [los que tenés, los que hay].
+static func zone_pieces(zone: int) -> Vector2i:
+	var have: int = 0
+	var total: int = 0
+	var all: Dictionary = prog()["corazones"]["pedazos"]
+	for id: String in all:
+		if int(all[id].get("zona", 0)) == zone:
+			total += 1
+			if heart_pieces.has(id):
+				have += 1
+	return Vector2i(have, total)
 
 
 static func add_trophy(id: String) -> void:
@@ -721,87 +787,6 @@ static func forge() -> bool:
 	set_tier(str(f["objeto"]))
 	return true
 
-
-## R3.1: adapta una partida de antes (equipo de los élites) a la regla nueva sin perder nada:
-## - los cofres de élite y del jefe ya abiertos dan lo que dan ahora (fragmentos, materiales, el tier de la espada);
-## - con los materiales de élite que eso da, la coraza se forja gratis hasta donde alcancen (ya la tenías ganada);
-## - la espada y la coraza se quedan con la mejor mejora de Bruno que tenía cualquier pieza de su ranura;
-## - las piezas viejas desaparecen (también del cofre de guardado), la Corona pasa a trofeo y el amuleto de la flor
-##   de luna, a accesorio.
-static func migrate_gear() -> void:
-	var best: Dictionary = {"arma": 0, "armadura": 0}
-	var had_king_sword: bool = false
-	var all_items: Array = items.duplicate()
-	var st_items: Array = storage.get("objetos", []) if storage.get("objetos", []) is Array else []
-	all_items.append_array(st_items)
-	for it: Dictionary in all_items:
-		var def: Dictionary = item_def(str(it["id"]))
-		var slot: String = str(def.get("ranura", ""))
-		if best.has(slot):
-			best[slot] = maxi(int(best[slot]), int(it.get("nivel", 0)))
-		had_king_sword = had_king_sword or str(it["id"]) == "espada_rey"
-	var keep := func(it: Dictionary) -> bool: return not bool(item_def(str(it["id"])).get("legado", false)) and str(item_def(str(it["id"])).get("linea", "")) == ""
-	items = items.filter(keep)
-	if storage.has("objetos"):
-		storage["objetos"] = st_items.filter(keep)
-	equipped = {"arma": -1, "armadura": -1, "accesorio": -1}
-	equip(add_item("espada_corta"))
-	equip(add_item("jubon"))
-	# Los cofres de élite de la zona 1 que ya abriste.
-	var elite_mats: Dictionary = {}
-	for n: int in range(1, 6):
-		var path: String = "res://data/rooms/zona1/piso%d.json" % n
-		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-		if not data is Dictionary:
-			continue
-		for r: Dictionary in data.get("salas", []):
-			var list: Array = r.get("cofres", [])
-			for i: int in list.size():
-				var c: Dictionary = list[i]
-				if not DungeonState.chest_opened(str(data.get("id", "")), "%s:%d" % [r["id"], i]):
-					continue
-				match str(c.get("contenido", "")):
-					"corazon":
-						heart_frags += 1
-					"material":
-						elite_mats[str(c["objeto"])] = int(elite_mats.get(str(c["objeto"]), 0)) + 1
-					"tier":
-						had_king_sword = true
-	if had_king_sword:
-		set_tier(str(prog()["espada_por_jefe"]["rey"]))
-	for id: String in elite_mats:
-		mats[id] = mat_count(id) + int(elite_mats[id])
-	# Forja gratis hasta donde alcancen los materiales de élite.
-	var forged: bool = true
-	while forged:
-		forged = false
-		var f: Dictionary = forge_next()
-		if f.is_empty():
-			break
-		var ok: bool = true
-		for id: String in f["materiales"]:
-			if bool(prog()["materiales"][id].get("elite", false)) and mat_count(id) < int(f["materiales"][id]):
-				ok = false
-		if ok:
-			for id: String in f["materiales"]:
-				if bool(prog()["materiales"][id].get("elite", false)):
-					mats[id] = mat_count(id) - int(f["materiales"][id])
-			set_tier(str(f["objeto"]))
-			forged = true
-	items[line_index("espada")]["nivel"] = int(best["arma"])
-	items[line_index("coraza")]["nivel"] = int(best["armadura"])
-	# La Corona del Rey: trofeo, fuera de los materiales.
-	for d: Dictionary in [mats, run_mats]:
-		if int(d.get("corona_rey", 0)) > 0:
-			add_trophy("corona_rey")
-		d.erase("corona_rey")
-	if storage.get("materiales", {}) is Dictionary and int(storage["materiales"].get("corona_rey", 0)) > 0:
-		add_trophy("corona_rey")
-		storage["materiales"].erase("corona_rey")
-	if cosmetics.has("amuleto"):
-		cosmetics.erase("amuleto")
-		add_item("amuleto_marta")
-	gear_v = GEAR_V
 
 # --- Herrería ---
 
@@ -878,11 +863,15 @@ static func add_xp(n: int) -> int:
 	return ups
 
 
+static func stat_cap(stat: String) -> int:
+	return int(prog()["experiencia"]["maximo_por_atributo"])
+
+
 static func can_spend(stat: String) -> bool:
-	return points > 0 and int(spent.get(stat, 0)) < int(prog()["experiencia"]["maximo_por_atributo"])
+	return points > 0 and STATS.has(stat) and int(spent.get(stat, 0)) < stat_cap(stat)
 
 
-## Pone un punto en "vida", "fuerza" o "velocidad".
+## Pone un punto en un atributo (STATS).
 static func spend(stat: String) -> bool:
 	if not can_spend(stat):
 		return false

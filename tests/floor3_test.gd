@@ -168,8 +168,7 @@ func _initialize() -> void:
 	var el: Array = df.enemies_in("elite")
 	_check(el.any(func(e: Variant) -> bool: return e is BigWorm), "el Gusano de Roca grande en su sala")
 	_check(str(plan.room("elite")["cfg"]["cofres"][0]["objeto"]) == "cristal_mina", "con el Cristal de la Mina (R3.1)")
-	_check_eq(str(Progress.item_def("coraza_cristal").get("ranura", "")), "armadura", "que es una armadura")
-	_check(int(Progress.item_def("coraza_cristal")["defensa"]) > int(Progress.item_def("coraza_capitan")["defensa"]), "mejor que la del Capitán")
+	_check(bool(Progress.prog()["materiales"]["cristal_mina"].get("elite", false)), "que es un material de élite (la Coraza Honda)")
 
 	_section("al volver, las rocas siguen rotas y la corona no vuelve")
 	main.call("_new_incursion", 3)

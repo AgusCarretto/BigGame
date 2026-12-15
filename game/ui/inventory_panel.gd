@@ -578,7 +578,8 @@ static func item_stats_text(it: Dictionary) -> String:
 		return fmt("STAT_DAMAGE", int(s["dano"]))
 	if slot == "accesorio":
 		return TranslationServer.translate(str(Progress.item_def(it["id"]).get("texto", "")))
-	return fmt("STAT_DEFENSE", int(s["defensa"]))
+	# R3.7a: la coraza resta cuartos de corazón.
+	return TranslationServer.translate("STAT_DEFENSE_Q") % Hearts.text(int(s["defensa"]) * Hearts.QUARTER) if int(s["defensa"]) > 0 else TranslationServer.translate("STAT_DEFENSE_NONE")
 
 
 ## Traduce y pone el número (si falta la traducción, igual se lee).

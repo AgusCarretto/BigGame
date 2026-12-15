@@ -175,7 +175,7 @@ func _fill_cards() -> void:
 	# Revivir
 	var a := _card(tr("DEATH_REVIVE_TITLE"), UiKit.GOLD)
 	var abox: VBoxContainer = a.get_child(0)
-	abox.add_child(_wrap(tr("DEATH_REVIVE_TEXT") % roundi(float(_info.get("vida", 0.5)) * 100.0), UiKit.TEXT))
+	abox.add_child(_wrap(tr("DEATH_REVIVE_TEXT") % int(_info.get("corazones", 3)), UiKit.TEXT))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	row.add_child(UiKit.price(cost, can))

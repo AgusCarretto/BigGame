@@ -151,7 +151,7 @@ func _buy_view() -> void:
 	var cap: int = int(Progress.econ()["pociones_max"])
 	var price: int = Progress.potion_price()
 	var why: String = tr("SHOP_FULL") if Progress.potions >= cap else (tr("SHOP_NO_GOLD") % (price - Progress.banked) if Progress.banked < price else "")
-	_buy_card(POTION, tr("ITEM_POTION"), tr("POTION_HEALS") % int(CombatData.player()["potion"]["heal"]), tr("SHOP_OWNED") % [Progress.potions, cap], price, Progress.can_buy_potion(), "BuyButton", tr("SHOP_ASK_BUY") % price, _on_buy, why)
+	_buy_card(POTION, tr("ITEM_POTION"), tr("POTION_HEALS") % (int(CombatData.player()["potion"]["corazones"]) + int(Progress.player_stats()["pocion_corazones"])), tr("SHOP_OWNED") % [Progress.potions, cap], price, Progress.can_buy_potion(), "BuyButton", tr("SHOP_ASK_BUY") % price, _on_buy, why)
 	# El pergamino de regreso solo en la tienda (en la posada Rosa vende pociones nada más).
 	if not can_sell():
 		return

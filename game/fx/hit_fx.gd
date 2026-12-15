@@ -32,14 +32,18 @@ func _exit_tree() -> void:
 
 ## Número, pausa de impacto (la del paso del combo, o la de recibir daño) y sacudida.
 func impact(target: Node2D, amount: int, color: Color = ENEMY_DAMAGE, stop: float = -1.0) -> void:
-	number(target, ("-%d" % amount) if color == PLAYER_DAMAGE else str(amount), color)
+	# R3.7a: lo que recibe el jugador, en corazones ("-1/2" con un corazoncito), como en el HUD.
+	if color == PLAYER_DAMAGE:
+		number(target, "-" + Hearts.text(amount), color, true)
+	else:
+		number(target, str(amount), color)
 	hitstop(stop if stop >= 0.0 else float(_feel["hurt_hitstop"]))
 	if camera:
 		camera.shake(float(_feel["shake"]), float(_feel["shake_time"]))
 
 
 func heal_number(target: Node2D, amount: int) -> void:
-	number(target, str(amount), HEAL)
+	number(target, "+" + Hearts.text(amount), HEAL, true)
 
 
 ## Números a la vista como mucho, y ventana (segundos reales) en la que los golpes al mismo blanco se suman en un
@@ -55,7 +59,7 @@ func live_numbers() -> int:
 	return _numbers.size()
 
 
-func number(target: Node2D, text: String, color: Color) -> void:
+func number(target: Node2D, text: String, color: Color, heart: bool = false) -> void:
 	var now: int = Time.get_ticks_msec()
 	live_numbers()
 	if text.is_valid_int():
@@ -82,7 +86,18 @@ func number(target: Node2D, text: String, color: Color) -> void:
 	label.label_settings = ls
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size = Vector2(40, 18)
-	label.position = target.global_position + Vector2(-20 + randf_range(-6, 6), -58)
+	label.position = target.global_position + Vector2(-20 + randi_range(-6, 6), -58)
+	if heart:
+		# El corazoncito al lado del número (lleno; arte de HeartArt, sin escalar).
+		var w: float = UiText.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
+		label.size = Vector2(w + HeartArt.W + 3, 18)
+		label.position.x = roundf(target.global_position.x - label.size.x / 2.0) + randi_range(-6, 6)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var icon := TextureRect.new()
+		icon.texture = HeartArt.heart(4)
+		icon.position = Vector2(w + 3, 4)
+		icon.modulate = Color(1, 1, 1) if color != HEAL else Color(0.75, 1.0, 0.8)
+		label.add_child(icon)
 	add_child(label)
 	var t := label.create_tween()
 	t.tween_property(label, "position:y", label.position.y - 16, 0.55).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)

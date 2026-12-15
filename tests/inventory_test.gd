@@ -20,8 +20,9 @@ func _initialize() -> void:
 	var d: Dictionary = Progress.item_def("espada_osea")
 	_check_eq(Progress.player_stats()["dano"], int(d["dano"]), "suma el daño del arma")
 	Progress.items[1]["nivel"] = 2
-	_check_eq(Progress.player_stats()["defensa"], 2 * int(Progress.item_def("jubon")["defensa_por_nivel"]), "la armadura +2 defiende más")
-	_check(InventoryPanel.item_title(Progress.items[1]).ends_with("+2"), "el nombre dice el nivel")
+	Progress.items[1]["nivel"] = int(Progress.prog()["herreria"]["cuarto_cada"])
+	_check_eq(Progress.player_stats()["defensa"], 1, "la armadura mejorada resta un cuarto de corazón (R3.7a)")
+	_check(InventoryPanel.item_title(Progress.items[1]).ends_with("+%d" % int(Progress.prog()["herreria"]["cuarto_cada"])), "el nombre dice el nivel")
 
 	_section("en el juego")
 	var main: Main = load("res://game/main.tscn").instantiate()
@@ -29,12 +30,12 @@ func _initialize() -> void:
 	await _frames(10)
 	Progress.new_game()
 	Progress.add_item("espada_osea")
-	Progress.items[1]["nivel"] = 2
+	Progress.items[1]["nivel"] = int(Progress.prog()["herreria"]["cuarto_cada"])
 	main.player.refresh_stats()
 	var p: Player = main.player
 	var hp: int = p.get_health().hp
 	p.take_hit(15, p.global_position + Vector2.LEFT)
-	_check_eq(p.get_health().hp, hp - (15 - int(Progress.player_stats()["defensa"])), "la armadura baja el golpe")
+	_check_eq(p.get_health().hp, hp - Hearts.QUARTER * 2, "la armadura baja el golpe un cuarto (de 3 a 2)")
 	p.take_hit(1, p.global_position + Vector2.LEFT)
 	main.inventory.open()
 	_check(main.inventory.is_open() and paused, "el inventario abre y pausa")
@@ -50,8 +51,8 @@ func _initialize() -> void:
 	Progress.from_dict(saved)
 	_check_eq(Progress.items.size(), 3, "los objetos vuelven")
 	_check_eq(Progress.equipped_item("arma").get("id", ""), "espada_osea", "y lo que tenías puesto")
-	_check_eq(int(Progress.items[1]["nivel"]), 2, "con su nivel")
-	Progress.from_dict({"objetos": [{"id": "no_existe"}], "puesto": {"arma": 9}})
+	_check_eq(int(Progress.items[1]["nivel"]), int(Progress.prog()["herreria"]["cuarto_cada"]), "con su nivel")
+	Progress.from_dict({"v": Progress.PARTIDA_V, "objetos": [{"id": "no_existe"}], "puesto": {"arma": 9}})
 	_check_eq(Progress.items.size(), 3, "objetos rotos no pisan la partida")
 	main.queue_free()
 	await process_frame

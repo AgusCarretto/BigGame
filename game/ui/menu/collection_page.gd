@@ -214,8 +214,7 @@ func _refresh_trophies() -> void:
 		floor_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(floor_l)
 		list.add_child(row)
-	var per: int = int(Progress.prog()["corazones"]["por_corazon"])
-	var stats := UiText.label(tr("TROPHY_STATS") % [beaten, (MenuArt.data()["jefes"] as Array).size(), Progress.deepest, Progress.hearts(), Progress.heart_frags % per, per], UiText.SIZE, UiKit.MUTED)
+	var stats := UiText.label(tr("TROPHY_STATS") % [beaten, (MenuArt.data()["jefes"] as Array).size(), Progress.deepest, Progress.max_hearts()], UiText.SIZE, UiKit.MUTED)
 	stats.position = Vector2(158, _trophies.size.y - 40)
 	stats.custom_minimum_size = Vector2(w, 0)
 	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -137,7 +137,7 @@ func _initialize() -> void:
 	_check_eq(Storage.withdraw("pociones", 2), 1, "no saca más pociones de las que puede llevar")
 	_check(Storage.withdraw_item(0) and Storage.items().is_empty(), "saca el objeto")
 	_check(Progress.items.any(func(it: Dictionary) -> bool: return it["id"] == "espada_osea"), "y vuelve a lo que lleva")
-	Progress.from_dict({"guardado": {"oro": -3, "objetos": [{"id": "nada"}], "materiales": {"hueso": -1}}})
+	Progress.from_dict({"v": Progress.PARTIDA_V, "guardado": {"oro": -3, "objetos": [{"id": "nada"}], "materiales": {"hueso": -1}}})
 	_check(Storage.gold() == 0 and Storage.items().is_empty() and Storage.mat("hueso") == 0, "un cofre roto se corrige")
 
 	_section("zonas: solo las alcanzadas")

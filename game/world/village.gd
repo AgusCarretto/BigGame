@@ -84,6 +84,8 @@ var fishing: Fishing
 var quest_world: QuestWorld
 ## Un secreto pide mostrar un texto (ya traducido) o dar oro.
 signal secret_message(text: String)
+## R3.7a: el pedazo de corazón del estanque escondido (Secrets).
+signal heart_found(id: String)
 var _vida: Dictionary = {}
 var _lamps: Array = []
 var _window_glows: Array[Node2D] = []
@@ -1397,9 +1399,12 @@ func _bale(base: Vector2, c: Vector2i) -> void:
 ## Cerco de arbustos tupidos alrededor del estanque escondido: choca con toda la celda (no hay huecos para pasar) y
 ## no se arma si las piedras rúnicas ya se resolvieron.
 var hedges: Array[Node2D] = []
+## Dónde va cada arbusto del cerco (también si ya se abrió): ahí queda el pedazo de corazón del estanque.
+var hedge_spots: Array[Vector2] = []
 
 
 func _hedge(base: Vector2, c: Vector2i) -> void:
+	hedge_spots.append(base)
 	if bool(Progress.secrets.get("runas", false)):
 		return
 	var r := _cell_rng(c)

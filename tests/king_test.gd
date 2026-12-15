@@ -271,8 +271,9 @@ func _initialize() -> void:
 	_check(main.hud.get_children().any(func(n: Node) -> bool: return n is VictoryBanner and (n as VictoryBanner).text == tr("ZONE1_DONE")), "\"Zona 1 completada\"")
 	portal = main.get("_king_portal")
 	_check(portal != null and portal.is_open, "se abre el portal")
-	_check_eq(str(Progress.item_def("espada_rey").get("ranura", "")), "arma", "su botín: la Espada del Rey")
-	_check(int(Progress.item_def("espada_rey")["dano"]) > int(Progress.item_def("hoja_gemela")["dano"]), "mejor que la Hoja Gemela")
+	_check_eq(str(Progress.item_def("hoja_juramento").get("ranura", "")), "arma", "su botín: la Hoja del Juramento (R3.1)")
+	_check(int(Progress.item_def("hoja_juramento")["dano"]) > int(Progress.item_def("espada_corta")["dano"]), "mejor que la espada corta")
+	_check(Progress.heart_whole.has(Main.KING_HEART), "y su corazón entero (R3.7a)")
 
 	_section("el sello queda roto para siempre")
 	main.go_to("aldea")

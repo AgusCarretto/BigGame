@@ -83,60 +83,8 @@
 			"ranura": "armadura",
 			"icono": "res://assets/propio/icono_armadura.png",
 			"defensa": 0,
-			"defensa_por_nivel": 2,
 			"linea": "coraza",
 			"tier": 0
-		},
-		"coraza_capitan": {
-			"nombre": "IT_CAPTAIN_PLATE",
-			"ranura": "armadura",
-			"icono": "res://assets/propio/icono_coraza_capitan.png",
-			"defensa": 6,
-			"defensa_por_nivel": 3,
-			"legado": true
-		},
-		"hoja_reina": {
-			"nombre": "IT_QUEEN_BLADE",
-			"ranura": "arma",
-			"icono": "res://assets/propio/icono_hoja_reina.png",
-			"dano": 16,
-			"dano_por_nivel": 5,
-			"tinte": "#a6e8bf",
-			"legado": true
-		},
-		"coraza_cristal": {
-			"nombre": "IT_CRYSTAL_PLATE",
-			"ranura": "armadura",
-			"icono": "res://assets/propio/icono_coraza_cristal.png",
-			"defensa": 10,
-			"defensa_por_nivel": 3,
-			"legado": true
-		},
-		"hoja_gemela": {
-			"nombre": "IT_TWIN_BLADE",
-			"ranura": "arma",
-			"icono": "res://assets/propio/icono_hoja_gemela.png",
-			"dano": 22,
-			"dano_por_nivel": 5,
-			"tinte": "#f0e4cc",
-			"legado": true
-		},
-		"coraza_juramento": {
-			"nombre": "IT_OATH_PLATE",
-			"ranura": "armadura",
-			"icono": "res://assets/propio/icono_coraza_juramento.png",
-			"defensa": 14,
-			"defensa_por_nivel": 3,
-			"legado": true
-		},
-		"espada_rey": {
-			"nombre": "IT_KING_SWORD",
-			"ranura": "arma",
-			"icono": "res://assets/propio/icono_espada_rey.png",
-			"dano": 28,
-			"dano_por_nivel": 5,
-			"tinte": "#ffd36a",
-			"legado": true
 		},
 		"hoja_juramento": {
 			"nombre": "IT_OATH_BLADE",
@@ -155,8 +103,7 @@
 			"linea": "coraza",
 			"tier": 1,
 			"icono": "res://assets/propio/icono_coraza_capitan.png",
-			"defensa": 4,
-			"defensa_por_nivel": 2
+			"defensa": 1
 		},
 		"coraza_honda": {
 			"nombre": "IT_DEEP_PLATE",
@@ -164,15 +111,14 @@
 			"linea": "coraza",
 			"tier": 2,
 			"icono": "res://assets/propio/icono_coraza_juramento.png",
-			"defensa": 8,
-			"defensa_por_nivel": 3
+			"defensa": 2
 		},
 		"amuleto_marta": {
 			"nombre": "IT_MARTA_AMULET",
 			"ranura": "accesorio",
 			"icono": "res://assets/propio/icono_amuleto_marta.png",
 			"efecto": {
-				"cura_pocion": 0.3
+				"pocion_corazones": 1
 			},
 			"texto": "IT_MARTA_AMULET_FX"
 		}
@@ -182,7 +128,7 @@
 		"jubon"
 	],
 	"herreria": {
-		"_comentario": "Costo de cada mejora por ranura: el primero es para pasar a +1, el segundo a +2... El largo de la lista es el nivel máximo. sexto: la mejora +6, que se habilita con la misión del fuelle de Bruno.",
+		"_comentario": "Costo de cada mejora por ranura: el primero es para pasar a +1, el segundo a +2... El largo de la lista es el nivel máximo. sexto: la mejora +6, que se habilita con la misión del fuelle de Bruno. R3.7a: la coraza resta cuartos de corazón: los de su tier (defensa) más uno cada cuarto_cada mejoras.",
 		"arma": [
 			{
 				"oro": 30,
@@ -274,10 +220,11 @@
 					"gelatina": 6
 				}
 			}
-		}
+		},
+		"cuarto_cada": 3
 	},
 	"experiencia": {
-		"_comentario": "XP por enemigo vencido en la mazmorra (más en pisos hondos). Para pasar del nivel N al N+1 hacen falta base*factor^(N-1). Cada nivel da puntos para vida, fuerza y velocidad.",
+		"_comentario": "XP por enemigo vencido en la mazmorra (más en pisos hondos). Para pasar del nivel N al N+1 hacen falta base*factor^(N-1). Cada nivel da puntos para fuerza y velocidad.",
 		"por_enemigo": {
 			"skeleton": 12,
 			"bat": 5,
@@ -295,7 +242,6 @@
 		"base": 40,
 		"factor": 1.35,
 		"puntos_por_nivel": 2,
-		"vida_por_punto": 8,
 		"fuerza_por_punto": 0.05,
 		"velocidad_por_punto": 0.025,
 		"maximo_por_atributo": 10
@@ -328,8 +274,33 @@
 		"rey": "hoja_juramento"
 	},
 	"corazones": {
-		"_comentario": "R3.1: fragmentos de corazón (élites y la cadena). fragmentos de un corazón y vida que da cada corazón entero.",
+		"_comentario": "R3.7a (docs/decisiones-r3.7.md): la vida del jugador en corazones (1 = 20 de vida interna, un cuarto = 5). inicial: con cuántos se empieza; maximo: el tope (dos filas de diez en el HUD); por_corazon: pedazos que hacen uno. pedazos y enteros: cada uno con su id, se consigue una sola vez y no se pierde al morir; zona y donde (clave de texto: de dónde sale, para el diario).",
+		"inicial": 5,
+		"maximo": 20,
 		"por_corazon": 4,
-		"vida": 20
+		"pedazos": {
+			"z1_reina": {
+				"zona": 1,
+				"donde": "HEART_FROM_QUEEN"
+			},
+			"z1_gemelos": {
+				"zona": 1,
+				"donde": "HEART_FROM_TWINS"
+			},
+			"z1_minas": {
+				"zona": 1,
+				"donde": "HEART_FROM_MINES"
+			},
+			"z1_estanque": {
+				"zona": 1,
+				"donde": "HEART_FROM_POND"
+			}
+		},
+		"enteros": {
+			"z1_rey": {
+				"zona": 1,
+				"donde": "HEART_FROM_KING"
+			}
+		}
 	}
 }

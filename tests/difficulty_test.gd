@@ -1,5 +1,5 @@
 extends "res://tests/test_base.gd"
-## R3.1: la curva de dificultad (data/dificultad.json, docs/diseno/progresion.md §7). Con el equipo esperado de cada piso,
+## R3.1 y R3.7a: la curva de dificultad (data/dificultad.json, docs/diseno/progresion.md §7). Con el equipo esperado de cada piso,
 ## todos sus enemigos caen en su rango de golpes para vencerlos y de daño que sacan; ninguna sala pone más enemigos a la
 ## vez que los del piso; la agresividad no baja de un piso al siguiente y ningún aviso queda más corto que aviso_min.
 ## También: el enemigo de un piso sale con esos números y los de CombatData no se tocan.
@@ -53,9 +53,13 @@ func _initialize() -> void:
 			var hits: int = Difficulty.hits_to_kill(id, n)
 			var hr: Array = d["golpes"][cls]
 			_check(hits >= int(hr[0]) and hits <= int(hr[1]), "%s (%s): %d golpes, entre %d y %d" % [id, cls, hits, int(hr[0]), int(hr[1])])
-			var pct: float = Difficulty.damage_pct(id, n)
+			var q: int = Difficulty.damage_quarters(id, n)
 			var dr: Array = d["dano"][cls]
-			_check(pct >= float(dr[0]) and pct <= float(dr[1]), "%s: saca %.1f %% de la vida, entre %d y %d" % [id, pct, int(dr[0]), int(dr[1])])
+			_check(q >= int(dr[0]) and q <= int(dr[1]), "%s: su golpe más fuerte saca %d cuartos, entre %d y %d" % [id, q, int(dr[0]), int(dr[1])])
+			for k: String in Difficulty.scaled(CombatData.enemy(id), id, n):
+				var v: Variant = Difficulty.scaled(CombatData.enemy(id), id, n)[k]
+				if (k == "damage" or (k.ends_with("_dano") and not k in Difficulty.NOT_DAMAGE)) and (v is int or v is float):
+					_check(int(v) % Hearts.QUARTER == 0, "%s.%s es de cuartos enteros (%d)" % [id, k, int(v)])
 			var sc: Dictionary = Difficulty.scaled(CombatData.enemy(id), id, n)
 			if sc.has("windup"):
 				_check(float(sc["windup"]) >= float(d["aviso_min"]) - 0.001, "%s: el aviso dura %.2f s" % [id, float(sc["windup"])])

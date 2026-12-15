@@ -10,7 +10,7 @@ extends Control
 signal item_tapped(index: int)
 signal spend_requested(stat: String)
 
-const STAT_KEYS: Dictionary = {"vida": "STAT_VIDA", "fuerza": "STAT_FUERZA", "velocidad": "STAT_VELOCIDAD"}
+const STAT_KEYS: Dictionary = {"fuerza": "STAT_FUERZA", "velocidad": "STAT_VELOCIDAD"}
 const LEFT_W: float = 148.0
 const ROD_KEYS: Dictionary = {"bambu": "TOOL_ROD_BAMBU", "ramiro": "TOOL_ROD_RAMIRO", "isla": "TOOL_ROD_ISLA"}
 const BOMB_SHEET: Texture2D = preload("res://assets/propio/bomba.png")
@@ -139,8 +139,9 @@ func _fill_left(st: Dictionary) -> void:
 	bar.size = Vector2(LEFT_W, 6)
 	bar.ratio = float(Progress.xp) / maxf(1.0, float(Progress.xp_to_next()))
 	_left_info.add_child(bar)
-	var max_hp: int = int(CombatData.player()["player"]["max_hp"]) + int(st["vida"])
-	var rows: Array = [["BAG_STAT_HP", str(max_hp)], ["BAG_STAT_DMG", "+%d" % int(st["dano"])], ["BAG_STAT_DEF", "+%d" % int(st["defensa"])], ["BAG_STAT_SPEED", "%d%%" % roundi(float(st["velocidad"]) * 100.0)]]
+	# R3.7a: los corazones que tenés y la defensa en cuartos de corazón (lo que resta a cada golpe).
+	var def_q: int = int(st["defensa"])
+	var rows: Array = [["BAG_STAT_HP", str(int(st["corazones"]))], ["BAG_STAT_DMG", "+%d" % int(st["dano"])], ["BAG_STAT_DEF", ("-" + Hearts.text(def_q * Hearts.QUARTER)) if def_q > 0 else "0"], ["BAG_STAT_SPEED", "%d%%" % roundi(float(st["velocidad"]) * 100.0)]]
 	for i: int in rows.size():
 		var k := UiText.label(tr(rows[i][0]), UiText.SIZE, UiKit.MUTED)
 		k.position = Vector2(2, 28 + i * 16)
@@ -263,6 +264,10 @@ func _tools() -> Array:
 	out.append({"id": "bombas", "icono": bomb, "tiene": bombs, "cuenta": "%d" % Progress.bombs if bombs else "", "texto": tr("TOOL_BOMBS_LINE") % [Progress.bombs, Progress.bomb_bag] if bombs else tr("TOOL_UNKNOWN")})
 	var compass: bool = DungeonState.has_compass()
 	out.append({"id": "brujula", "icono": MenuArt.icon_texture("brujula"), "tiene": compass, "texto": tr("TOOL_COMPASS_LINE") if compass else tr("TOOL_UNKNOWN")})
+	# R3.7a: los pedazos de corazón hacia el próximo (2/4); con cuatro, un corazón nuevo.
+	var per: int = Hearts.pieces_per_heart()
+	var n: int = Progress.pieces_toward_next()
+	out.append({"id": "pedazos", "icono": HeartArt.piece(n), "tiene": true, "cuenta": "%d/%d" % [n, per], "texto": tr("TOOL_PIECES_LINE") % [n, per]})
 	return out
 
 
@@ -297,7 +302,7 @@ func _fill_points() -> void:
 	head.position = Vector2(2, 0)
 	_points.add_child(head)
 	var x: Dictionary = Progress.prog()["experiencia"]
-	var stats: Array = ["vida", "fuerza", "velocidad"]
+	var stats: Array = Progress.STATS
 	for i: int in stats.size():
 		var stat: String = stats[i]
 		var n: int = int(Progress.spent[stat])
@@ -306,13 +311,11 @@ func _fill_points() -> void:
 		card.position = Vector2(0, 24 + i * 66)
 		card.size = Vector2(w, 60)
 		_points.add_child(card)
-		var per: String = {"vida": "%d" % int(x["vida_por_punto"]), "fuerza": "%d%%" % roundi(float(x["fuerza_por_punto"]) * 100.0), "velocidad": ("%.1f%%" % (float(x["velocidad_por_punto"]) * 100.0)).replace(".0%", "%")}[stat]
+		var per: String = {"fuerza": "%d%%" % roundi(float(x["fuerza_por_punto"]) * 100.0), "velocidad": ("%.1f%%" % (float(x["velocidad_por_punto"]) * 100.0)).replace(".0%", "%")}[stat]
 		if TranslationServer.get_locale().begins_with("es"):
 			per = per.replace(".", ",")
 		var bonus: String
 		match stat:
-			"vida":
-				bonus = "+%d" % (n * int(x["vida_por_punto"]))
 			"fuerza":
 				bonus = "+%d%%" % roundi(n * float(x["fuerza_por_punto"]) * 100.0)
 			_:
@@ -320,7 +323,7 @@ func _fill_points() -> void:
 		var t1 := UiText.label(tr(STAT_KEYS[stat]) % [n, bonus], UiText.SIZE, UiKit.TEXT)
 		t1.position = Vector2(10, 8)
 		card.add_child(t1)
-		var t2 := UiText.label(tr({"vida": "BAG_PER_POINT_VIDA", "fuerza": "BAG_PER_POINT_FUERZA", "velocidad": "BAG_PER_POINT_VELOCIDAD"}[stat]) % per, UiText.SIZE, UiKit.MUTED)
+		var t2 := UiText.label(tr({"fuerza": "BAG_PER_POINT_FUERZA", "velocidad": "BAG_PER_POINT_VELOCIDAD"}[stat]) % per, UiText.SIZE, UiKit.MUTED)
 		t2.position = Vector2(10, 30)
 		card.add_child(t2)
 		var cap := UiText.label("%d/%d" % [n, int(x["maximo_por_atributo"])], UiText.SIZE, UiKit.MUTED)

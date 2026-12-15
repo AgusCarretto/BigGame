@@ -1,6 +1,5 @@
 {
 	"player": {
-		"max_hp": 100,
 		"speed": 110,
 		"accel": 950,
 		"decel": 1200,
@@ -94,7 +93,7 @@
 	},
 	"potion": {
 		"count": 3,
-		"heal": 40,
+		"corazones": 3,
 		"cooldown": 1.5
 	},
 	"feel": {

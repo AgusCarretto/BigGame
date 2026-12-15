@@ -17,7 +17,7 @@ func _initialize() -> void:
 	missing["dodge"].erase("cooldown")
 	_check(CombatData.validate(missing, CombatData.COMBAT_SCHEMA).is_empty() == false, "falta dodge.cooldown → error")
 	var negative: Dictionary = CombatData.player().duplicate(true)
-	negative["potion"]["heal"] = -5
+	negative["potion"]["corazones"] = -5
 	_check(not CombatData.validate(negative, CombatData.COMBAT_SCHEMA).is_empty(), "poción negativa → error")
 	var bad_list: Dictionary = CombatData.player().duplicate(true)
 	bad_list["attack"]["steps"][0]["active"] = [[4, 2]]

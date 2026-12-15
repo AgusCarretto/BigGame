@@ -89,9 +89,9 @@ func _initialize() -> void:
 	eq.pressed.emit()
 	_check(Progress.is_equipped(bone_sword), "y equipa")
 	inv.show_tab("puntos")
-	var plus: Button = inv.find_child("Plus_vida", true, false)
+	var plus: Button = inv.find_child("Plus_fuerza", true, false)
 	plus.pressed.emit()
-	_check_eq(int(Progress.spent["vida"]), 1, "+ reparte un punto")
+	_check_eq(int(Progress.spent["fuerza"]), 1, "+ reparte un punto")
 	_check_eq(Progress.points, 1, "y queda uno")
 	inv.close()
 
