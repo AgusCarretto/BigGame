@@ -18,6 +18,9 @@ var _menu: VBoxContainer
 var _options: OptionsPanel
 var _confirm: Control
 var _buttons: Dictionary = {}
+## R3.7a: había una partida de una versión anterior (se descarta): un cartel lo explica arriba de los botones.
+var old_save: bool = false
+var _old_note: Control
 
 
 ## `hour`: la hora de la partida guardada (o la de una partida nueva).
@@ -65,6 +68,9 @@ func _ready() -> void:
 	_root.add_child(_options)
 	_confirm = _make_confirm()
 	_root.add_child(_confirm)
+	if old_save:
+		_old_note = _make_old_note()
+		_root.add_child(_old_note)
 	# Fundido de entrada desde negro.
 	var black := ColorRect.new()
 	black.color = Color(0.02, 0.01, 0.03)
@@ -72,6 +78,37 @@ func _ready() -> void:
 	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(black)
 	create_tween().tween_property(black, "modulate:a", 0.0, FADE_IN).set_trans(Tween.TRANS_SINE)
+
+
+## El aviso de la partida vieja (null si no hay).
+func old_note() -> Control:
+	return _old_note
+
+
+## "Partida de una versión anterior": no se puede seguir; las opciones quedan. Arriba de los botones, sin tapar el título.
+func _make_old_note() -> Control:
+	var box := PanelContainer.new()
+	box.name = "OldSave"
+	box.add_theme_stylebox_override("panel", UiKit.panel_style())
+	# Debajo del título: abajo chocaba con los botones. Crece hacia abajo según el texto.
+	box.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	box.offset_left = -240
+	box.offset_right = 240
+	box.offset_top = 76
+	box.offset_bottom = 76
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	box.add_child(v)
+	var head := UiText.label(tr("SAVE_OLD_TITLE"), UiText.SIZE, UiKit.GOLD)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(head)
+	var l := UiText.label(tr("SAVE_OLD_TEXT"))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(460, 0)
+	v.add_child(l)
+	return box
 
 
 func button(id: StringName) -> Button:

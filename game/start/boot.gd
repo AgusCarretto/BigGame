@@ -51,9 +51,12 @@ func show_title() -> void:
 		loading.queue_free()
 		loading = null
 	var saved: Dictionary = saved_game()
-	var has_hero: bool = saved.get("personaje", {}) is Dictionary and not (saved.get("personaje", {}) as Dictionary).is_empty()
+	# R3.7a: una partida de una versión anterior no se puede seguir: el título lo avisa y solo ofrece empezar.
+	var old: bool = Progress.has_saved_hero(saved) and not Progress.is_current(saved)
+	var has_hero: bool = Progress.has_saved_hero(saved) and not old
 	title = TitleScreen.new()
 	title.setup(float(saved.get("hora", Progress.START_HOUR)) if has_hero else Progress.START_HOUR, has_hero)
+	title.old_save = old
 	title.new_game.connect(start_new)
 	title.continue_game.connect(continue_game)
 	add_child(title)
