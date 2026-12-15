@@ -224,7 +224,7 @@
 		"cuarto_cada": 3
 	},
 	"experiencia": {
-		"_comentario": "XP por enemigo vencido en la mazmorra (más en pisos hondos). Para pasar del nivel N al N+1 hacen falta base*factor^(N-1). Cada nivel da puntos para fuerza y velocidad.",
+		"_comentario": "XP por enemigo vencido en la mazmorra (más en pisos hondos). Para pasar del nivel N al N+1 hacen falta base*factor^(N-1). Cada nivel da puntos para Fuerza, Agilidad y Suerte (R3.7b: sus valores, en data/atributos.json).",
 		"por_enemigo": {
 			"skeleton": 12,
 			"bat": 5,
@@ -241,10 +241,7 @@
 		"extra_por_piso": 0.2,
 		"base": 40,
 		"factor": 1.35,
-		"puntos_por_nivel": 2,
-		"fuerza_por_punto": 0.05,
-		"velocidad_por_punto": 0.025,
-		"maximo_por_atributo": 10
+		"puntos_por_nivel": 2
 	},
 	"forja": {
 		"_comentario": "R3.1: la coraza sube de tier en la herrería de Bruno. Una entrada por tier (el índice 0 es para pasar a tier 1). objeto: el tier nuevo; materiales: los de élite y comunes que se lleva.",

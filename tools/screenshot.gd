@@ -113,7 +113,7 @@ func _initialize() -> void:
 				Progress.mats["hueso"] = 9
 			Progress.level = 3
 			Progress.points = 2
-			Progress.spent = {"fuerza": 2, "velocidad": 1}
+			Progress.spent = {"fuerza": 2, "agilidad": 1, "suerte": 0}
 			main.player.refresh_stats()
 			match parts[3]:
 				"bolsa": main.inventory.open()

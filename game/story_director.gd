@@ -198,6 +198,11 @@ func target_position() -> Vector2:
 
 # --- Cada cuadro ---
 
+## R3.7b: si hay una escena de la historia en curso (Main no la interrumpe con avisos).
+func busy() -> bool:
+	return _busy
+
+
 func _process(delta: float) -> void:
 	if main == null or get_tree().paused:
 		return

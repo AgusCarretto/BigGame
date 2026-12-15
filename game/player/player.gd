@@ -84,6 +84,8 @@ var _last_swing_ms: int = -10000
 const WEAPON_GLOW: Color = Color(1.0, 0.78, 0.3)
 ## Lo que suman el equipo y el nivel (Progress.player_stats()).
 var stats: Dictionary = {}
+## R3.7b: si el último tajo fue crítico (la Suerte; data/atributos.json → critico). Lo lee quien escucha hit_landed.
+var last_crit: bool = false
 var _weapon_light: PointLight2D
 
 @onready var _visual: CharacterVisual = $Visual
@@ -327,7 +329,26 @@ func _start_attack(index: int) -> void:
 	_lunge_speed = lunge / maxf(0.001, _lunge_left)
 	_move_vel = Vector2.ZERO
 	state = State.ATTACK
-	_visual.play(str(_step["anim"]), _aim, float(_atk["anim_speed"]), false)
+	_visual.play(str(_step["anim"]), _aim, attack_anim_speed(), false)
+
+
+## R3.7b: la Agilidad acelera la animación del tajo (y con ella las ventanas de golpe y el corte del combo).
+func attack_anim_speed() -> float:
+	return float(_atk["anim_speed"]) * float(stats.get("ataque", 1.0))
+
+
+## El daño del tajo en curso (o del primero, si no hay): el del paso, más el del arma, por la Fuerza; ×1,5 si es
+## crítico.
+func strike_damage(crit: bool) -> int:
+	var step: Dictionary = _step if not _step.is_empty() else _steps()[0]
+	var damage: int = roundi((int(step["damage"]) + int(stats["dano"])) * float(stats["fuerza"]))
+	return roundi(damage * float(Attributes.crit()["multiplicador"])) if crit else damage
+
+
+## Tira el crítico de este tajo (una vez por ventana de golpe: si pega a varios, es crítico para todos).
+func roll_crit() -> bool:
+	last_crit = randf() < float(stats.get("critico", 0.0))
+	return last_crit
 
 
 func _valid_lock() -> bool:
@@ -353,7 +374,7 @@ func _check_active_frames() -> void:
 			var frames: float = float(windows[i][1]) - float(windows[i][0]) + 1.0
 			_last_swing_ms = Time.get_ticks_msec()
 			swing.emit(_step, _aim)
-			_spawn_trail(frames / (CharacterVisual.FPS.get(str(_step["anim"]), 14.0) * float(_atk["anim_speed"])))
+			_spawn_trail(frames / (CharacterVisual.FPS.get(str(_step["anim"]), 14.0) * attack_anim_speed()))
 			_strike()
 	if _queued_attack and not _windows_done.has(false) and _visual.frame >= int(_step["cancel"]):
 		_start_attack((_chain_index + 1) % _steps().size())
@@ -385,7 +406,8 @@ func _footsteps(p: Dictionary) -> void:
 
 func _strike() -> void:
 	var landed: bool = false
-	var damage: int = roundi((int(_step["damage"]) + int(stats["dano"])) * float(stats["fuerza"]))
+	roll_crit()
+	var damage: int = strike_damage(last_crit)
 	var half_arc: float = deg_to_rad(float(_atk["arc_deg"])) / 2.0
 	var reach: float = float(_atk["range"])
 	for e: Node2D in _enemies():

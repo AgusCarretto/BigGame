@@ -72,11 +72,9 @@ SMITH_MISSING,You still need %s,Te faltan %s
 UPGRADED,Upgraded: %s!,¡Mejorado: %s!
 GOLD_N,%d gold,%d de oro
 LEVEL_SHORT,Lv %d,Nv %d
-LEVEL_UP,Level %d! You have %d points to spend in the Bag,¡Nivel %d! Tenés %d puntos para repartir en la Bolsa
+LEVEL_UP,Level %d! You have %d points to spend in Gear,¡Nivel %d! Tenés %d puntos para repartir en Equipo
 BAG_LEVEL,Level %d  ·  %d/%d XP,Nivel %d  ·  %d/%d XP
 BAG_POINTS,Points to spend: %d,Puntos para repartir: %d
-STAT_FUERZA,Strength %d (%s),Fuerza %d (%s)
-STAT_VELOCIDAD,Speed %d (%s),Velocidad %d (%s)
 BOSS_NAME,The Skeleton King,El Rey Esqueleto
 CAPTAIN_NAME,The Skeleton Captain,El Capitán Esqueleto
 GOT_ITEM,You got: %s! Wear it from the Bag,¡Conseguiste: %s! Ponétela desde la Bolsa
@@ -173,8 +171,6 @@ BAG_SLOT_ARMOR,Armor,Armadura
 BAG_WORN,Equipped,Puesto
 BAG_EQUIP,Equip,Equipar
 BAG_MAT_DESC,Sell it to Rosa or use it at the smithy.,Vendéselo a Rosa o usalo en la herrería.
-BAG_PER_POINT_FUERZA,+%s damage per point,+%s de daño por punto
-BAG_PER_POINT_VELOCIDAD,+%s speed per point,+%s de velocidad por punto
 LOADING,Loading…,Cargando…
 TITLE_NEW,New game,Nueva partida
 TITLE_CONTINUE,Continue,Continuar
@@ -731,3 +727,23 @@ HEART_FROM_KING,Skeleton King,Rey Esqueleto
 SAVE_OLD_TITLE,Saved game from an older version,Partida de una versión anterior
 SAVE_OLD_TEXT,"It can't be continued. Start a new game: your language, volume and controls stay as they were.","No se puede seguir. Empezá una partida nueva: tu idioma, volumen y controles quedan como estaban."
 TOOL_PIECES_LINE,Heart pieces: %d/%d. Four make a new heart.,"Pedazos de corazón: %d/%d. Con cuatro, un corazón nuevo."
+ATTR_FUERZA,Strength,Fuerza
+ATTR_AGILIDAD,Agility,Agilidad
+ATTR_SUERTE,Luck,Suerte
+ATTR_DESC_FUERZA,Your slashes hit harder,Tus tajos pegan más fuerte
+ATTR_DESC_AGILIDAD,Walk and attack faster,Caminás y atacás más rápido
+ATTR_DESC_AGILIDAD_DASH,"Faster, and dash more often","Más rápido, y dash más seguido"
+ATTR_DESC_SUERTE,"More criticals, better loot",Más críticos y mejor botín
+ATTR_FX_DANO,Damage,Daño
+ATTR_FX_MOVIMIENTO,Walking speed,Velocidad al caminar
+ATTR_FX_ATAQUE,Attack speed,Velocidad de ataque
+ATTR_FX_RECARGA_DASH,Dash cooldown,Recarga del dash
+ATTR_FX_CRITICO,Critical hit chance,Golpe crítico
+ATTR_FX_BOTIN,Loot (gold and materials),Botín (oro y materiales)
+ATTR_PREVIEW_TITLE,%s: %d → %d,%s: %d → %d
+ATTR_AT_CAP,(max),(tope)
+ATTR_CONFIRM,Confirm,Confirmar
+ATTR_CANCEL,Cancel,Cancelar
+POINTS_HINT,"You leveled up: you have points to spend on Strength, Agility or Luck.","Subiste de nivel: tenés puntos para repartir en Fuerza, Agilidad o Suerte."
+POINTS_HINT_GO,See them now,Ver ahora
+POINTS_HINT_LATER,Later,Después

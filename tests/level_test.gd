@@ -25,14 +25,15 @@ func _initialize() -> void:
 	_check(not Progress.STATS.has("vida"), "R3.7a: no hay punto de vida (la vida son los corazones)")
 	Progress.points = 3
 	var base: Dictionary = Progress.player_stats()
-	_check(Progress.spend("fuerza") and Progress.spend("velocidad"), "un punto en cada uno")
+	_check(Progress.spend("fuerza") and Progress.spend("agilidad"), "un punto en cada uno")
 	_check(not Progress.spend("vida"), "en vida no se puede")
 	var st: Dictionary = Progress.player_stats()
 	_check_eq(int(st["corazones"]), int(base["corazones"]), "los puntos no dan corazones")
 	_check(st["fuerza"] > base["fuerza"], "más fuerza")
-	_check(st["velocidad"] > base["velocidad"], "más velocidad")
+	_check(st["velocidad"] > base["velocidad"], "la Agilidad da más velocidad")
+	_check(not Progress.spend("velocidad"), "R3.7b: Velocidad ya no es un atributo")
 	Progress.points = 99
-	var cap: int = int(Progress.prog()["experiencia"]["maximo_por_atributo"])
+	var cap: int = Attributes.max_points()
 	while Progress.spend("fuerza"):
 		pass
 	_check_eq(int(Progress.spent["fuerza"]), cap, "cada atributo tiene tope (%d)" % cap)

@@ -1,0 +1,40 @@
+{
+	"_comentario": "R3.7b: los tres atributos del nivel de cuenta (docs/decisiones-r3.7.md). Cada punto suma 'por_punto' a cada efecto del atributo; 'tope' es lo máximo que llega a dar el efecto contando las bendiciones. 'requiere': el efecto existe recién con esa habilidad (Abilities). Los textos son claves de i18n/textos.csv. Fuerza sube poco a propósito: la mejora grande del daño es la espada.",
+	"orden": ["fuerza", "agilidad", "suerte"],
+	"maximo_por_atributo": 10,
+	"atributos": {
+		"fuerza": {
+			"nombre": "ATTR_FUERZA",
+			"efectos": [
+				{"clave": "dano", "texto": "ATTR_FX_DANO", "por_punto": 0.03, "tope": 0.5}
+			]
+		},
+		"agilidad": {
+			"nombre": "ATTR_AGILIDAD",
+			"efectos": [
+				{"clave": "movimiento", "texto": "ATTR_FX_MOVIMIENTO", "por_punto": 0.015, "tope": 0.25},
+				{"clave": "ataque", "texto": "ATTR_FX_ATAQUE", "por_punto": 0.02, "tope": 0.2},
+				{"clave": "recarga_dash", "texto": "ATTR_FX_RECARGA_DASH", "por_punto": 0.03, "tope": 0.3, "requiere": "dash", "signo": "-"}
+			]
+		},
+		"suerte": {
+			"nombre": "ATTR_SUERTE",
+			"efectos": [
+				{"clave": "critico", "texto": "ATTR_FX_CRITICO", "base": 0.03, "por_punto": 0.02, "tope": 0.25},
+				{"clave": "botin", "texto": "ATTR_FX_BOTIN", "por_punto": 0.04, "tope": 0.4}
+			]
+		}
+	},
+	"critico": {
+		"_comentario": "El golpe crítico: multiplica el daño del tajo, número dorado más grande, chispas doradas y una pausa un poco más larga.",
+		"multiplicador": 1.5,
+		"pausa_extra": 0.04,
+		"chispas": 2.0,
+		"color": "#ffd24a"
+	},
+	"botin": {
+		"_comentario": "Cómo usa la Suerte el botín: multiplica la probabilidad de material de cada enemigo y el oro que sueltan.",
+		"material": true,
+		"oro": true
+	}
+}

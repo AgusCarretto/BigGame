@@ -39,6 +39,9 @@ const PLAZA_PORTAL: Vector2 = Vector2(60, -42)
 ## Si no hay personaje guardado, abrir la creación al empezar. Apagado en los tests headless (como el guardado
 ## de Save); los tests de la creación lo prenden.
 static var ask_for_hero: bool = DisplayServer.get_name() != "headless"
+## R3.7b: el aviso de puntos sin repartir (check_points_hint). Apagado en los tests headless, como ask_for_hero:
+## aparecería solo en medio de cualquier test con puntos; attributes_test lo prende.
+static var points_hint: bool = DisplayServer.get_name() != "headless"
 ## Partida nueva desde el título: al arrancar, se descarta la partida guardada (Boot lo prende).
 static var fresh_start: bool = false
 ## Después de crear el personaje, el despertar en tu casa con Simón (historia.md §11.2). Boot lo prende en una
@@ -68,6 +71,8 @@ var _knight_blocks: int = 0
 var _rooms: Array = []
 var _room_cfg: Dictionary
 var _alive_enemies: int = 0
+## R3.7b: cada cuánto se mira si toca el aviso de puntos (check_points_hint).
+var _hint_t: float = 0.0
 var _ended: bool = false
 var creation: CreationPanel
 var smith: SmithPanel
@@ -813,7 +818,12 @@ func _connect_player() -> void:
 		if target is CaptainSkeleton and (target as CaptainSkeleton).last_blocked:
 			camera.kick(-aim * 2.0)
 			return
-		fx.impact(target, damage, HitFx.ENEMY_DAMAGE, float(step["hitstop"]))
+		# R3.7b: el crítico de la Suerte se ve (número dorado con "!", más pausa y chispas doradas).
+		var spark_at: Vector2 = target.global_position + Vector2(0, -16) - aim * 8.0
+		if player.last_crit:
+			fx.crit_impact(target, damage, float(step["hitstop"]), spark_at, aim)
+		else:
+			fx.impact(target, damage, HitFx.ENEMY_DAMAGE, float(step["hitstop"]))
 		# Bendición de sangre: cada tantos golpes que entran, un cuarto de corazón (R3.7a: la vida va por cuartos).
 		var every: int = int(Blessings.total("robo_cada"))
 		if every > 0:
@@ -822,9 +832,9 @@ func _connect_player() -> void:
 				_leech_hits = 0
 				if not player.get_health().is_full():
 					fx.heal_number(player, player.heal(Hearts.QUARTER))
-		fx.sparks(target.global_position + Vector2(0, -16) - aim * 8.0, aim)
-		camera.kick(aim * float(step["camera_kick"]))
-		_sfx("hit", float(step["pitch"])))
+		fx.sparks(spark_at, aim)
+		camera.kick(aim * float(step["camera_kick"]) * (1.5 if player.last_crit else 1.0))
+		_sfx("hit", float(step["pitch"]) * (0.85 if player.last_crit else 1.0)))
 	player.hurt.connect(func(amount: int) -> void:
 		fx.impact(player, amount, HitFx.PLAYER_DAMAGE)
 		_sfx("hurt"))
@@ -1304,6 +1314,37 @@ func _process(delta: float) -> void:
 	if outside and not get_tree().paused and not _traveling:
 		Clock.advance(delta)
 	hud.set_clock(Clock.text(Progress.hour) if outside else "", Clock.night(Progress.hour, Clock.seals()) > 0.5)
+	_hint_t += delta
+	if _hint_t >= 0.5:
+		_hint_t = 0.0
+		check_points_hint()
+
+
+## R3.7b: la primera vez que hay puntos sin repartir, en un momento tranquilo (sin pelea, sin remate, sin diálogo,
+## menú ni pantalla abierta, y sin una escena de la historia), un cartel ofrece ir a repartirlos. Una sola vez.
+func check_points_hint() -> void:
+	if not points_hint or Progress.points <= 0 or int(Progress.story.get("aviso_puntos", 0)) == 1:
+		return
+	if not _calm():
+		return
+	Progress.story["aviso_puntos"] = 1
+	dialog.open("", "", tr("POINTS_HINT"), [
+		{"text": tr("POINTS_HINT_GO"), "action": func() -> void: inventory.open_tab("puntos")},
+		{"text": tr("POINTS_HINT_LATER"), "action": _save}])
+
+
+## Un momento sin nada en curso: para avisos que pueden esperar.
+func _calm() -> bool:
+	if get_tree().paused or _traveling or _ended or quiet() or not is_instance_valid(player):
+		return false
+	if player.get_health().is_dead() or player.state != Player.State.FREE or _current_fight() != "":
+		return false
+	if dialog.is_open() or inventory.is_open() or (story != null and story.busy()):
+		return false
+	for p: Variant in [creation, smith, elder, map, death, storage, blessing, shop, choice]:
+		if p != null and is_instance_valid(p) and bool((p as Object).call("is_open")):
+			return false
+	return true
 
 
 ## Don Elías: sus encargos (pantalla propia).
@@ -1722,7 +1763,7 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 	if not ENEMY_IDS.has(letter):
 		return
 	var total: int = Progress.gold_for(CombatData.enemy(ENEMY_IDS[letter]), maxi(1, Progress.floor_number))
-	total = roundi(total * (1.0 + Blessings.total("oro")))
+	total = roundi(total * (1.0 + Blessings.total("oro")) * (1.0 + Attributes.bonus("botin")))
 	var boss: bool = letter in ["W", "J", "I", "w", "t", "j", "k"]
 	var econ: Dictionary = Progress.econ()
 	for v: int in Coin.split(total, int(econ["monedas_max_jefe"] if boss else econ["monedas_max_por_enemigo"])):

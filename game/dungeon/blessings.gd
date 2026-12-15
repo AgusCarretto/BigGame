@@ -68,7 +68,7 @@ static func offer(floor_id: String) -> Array:
 	return pool.slice(0, int(data()["ofrece"]))
 
 
-## Suma de un efecto ("dano", "vida", "defensa", "velocidad", "oro", "robo") de las que tenés.
+## Suma de un efecto ("dano", "corazones", "defensa", "velocidad", "oro", "robo_cada") de las que tenés.
 static func total(effect: String) -> float:
 	var n: float = 0.0
 	for id: String in active():

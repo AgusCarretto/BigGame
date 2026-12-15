@@ -31,7 +31,8 @@ static var level: int = 1
 static var xp: int = 0
 static var points: int = 0
 static var spent: Dictionary = {}
-const STATS: Array[String] = ["fuerza", "velocidad"]
+## R3.7b: Fuerza, Agilidad y Suerte, en el orden de data/atributos.json (Attributes). Ninguno da vida.
+const STATS: Array[String] = ["fuerza", "agilidad", "suerte"]
 static var equipped: Dictionary = {}
 ## R3.7a (docs/decisiones-r3.7.md): los pedazos de corazón que tenés (cada uno con su id de data/progresion.json →
 ## corazones.pedazos: se consigue una sola vez y no se pierde al morir) y los corazones enteros (corazones.enteros,
@@ -39,11 +40,13 @@ static var equipped: Dictionary = {}
 static var heart_pieces: Array = []
 static var heart_whole: Array = []
 static var trophies: Array = []
+## R3.7b: las habilidades aprendidas (ids de data/habilidades.json, como "dash"). No se pierden al morir.
+static var skills: Array = []
 const SLOTS: Array[String] = ["arma", "armadura", "accesorio"]
 ## Versión de la partida guardada. Las de antes (sin "v" o con una menor) no se adaptan: se descartan al cargar, con
 ## un aviso en el título (`discarded_old`). Las opciones van en otra sección (Settings) y no se tocan.
-## 2: R3.7a, corazones.
-const PARTIDA_V: int = 2
+## 2: R3.7a, corazones. 3: R3.7b, Fuerza, Agilidad y Suerte (sin Velocidad) y habilidades.
+const PARTIDA_V: int = 3
 static var discarded_old: bool = false
 ## El personaje elegido al empezar: {"cuerpo", "nombre", "piel", "pelo", "ropa"}. Vacío = todavía no se creó.
 static var hero: Dictionary = {}
@@ -133,6 +136,7 @@ static func new_game() -> void:
 	heart_pieces = []
 	heart_whole = []
 	trophies = []
+	skills = []
 	for id: String in prog()["inventario_inicial"]:
 		equip(add_item(id))
 	mats = {}
@@ -272,7 +276,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "bombas": bombs, "bolsa_bombas": bomb_bag, "zonas": zones.duplicate(), "historia": story.duplicate(true), "pedazos": heart_pieces.duplicate(), "corazones_enteros": heart_whole.duplicate(), "trofeos": trophies.duplicate(), "v": PARTIDA_V}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "bombas": bombs, "bolsa_bombas": bomb_bag, "zonas": zones.duplicate(), "historia": story.duplicate(true), "pedazos": heart_pieces.duplicate(), "corazones_enteros": heart_whole.duplicate(), "trofeos": trophies.duplicate(), "habilidades": skills.duplicate(), "v": PARTIDA_V}
 
 
 static func empty_spent() -> Dictionary:
@@ -342,6 +346,12 @@ static func from_dict(d: Dictionary) -> void:
 	heart_pieces = _known_ids(d.get("pedazos", []), "pedazos")
 	heart_whole = _known_ids(d.get("corazones_enteros", []), "enteros")
 	trophies = (d.get("trofeos", []) as Array).duplicate() if d.get("trofeos", []) is Array else []
+	skills = []
+	var sks: Variant = d.get("habilidades", [])
+	if sks is Array:
+		for sk: Variant in sks:
+			if sk is String and not skills.has(sk):
+				skills.append(sk)
 
 
 ## Los ids de una lista guardada que existen en corazones.<kind>, sin repetir.
@@ -367,7 +377,8 @@ static func _counts(v: Variant) -> Dictionary:
 ## Material que suelta un enemigo ("" si no suelta nada esta vez).
 static func material_drop(enemy_id: String) -> String:
 	var b: Dictionary = prog()["botin"].get(enemy_id, {})
-	if b.is_empty() or randf() >= float(b["prob"]):
+	# R3.7b: la Suerte multiplica la probabilidad (con su tope, data/atributos.json).
+	if b.is_empty() or randf() >= float(b["prob"]) * (1.0 + Attributes.bonus("botin")):
 		return ""
 	return b["material"]
 
@@ -540,7 +551,7 @@ static func item_stats(item: Dictionary) -> Dictionary:
 ## Lo que cambia en el jugador por el equipo y el nivel de cuenta. Todo en cero (y multiplicadores en 1) si no hay nada.
 ## R3.7a: "corazones" (los que tenés, más los de las bendiciones, con el tope) y "defensa" en cuartos.
 static func player_stats() -> Dictionary:
-	var st := {"corazones": max_hearts(), "dano": 0, "defensa": 0, "fuerza": 1.0, "velocidad": 1.0, "nivel_arma": 0, "tinte_arma": "", "estela": "", "pocion_corazones": 0}
+	var st := {"corazones": max_hearts(), "dano": 0, "defensa": 0, "fuerza": 1.0, "velocidad": 1.0, "ataque": 1.0, "recarga_dash": 0.0, "critico": 0.0, "botin": 0.0, "nivel_arma": 0, "tinte_arma": "", "estela": "", "pocion_corazones": 0}
 	for slot: String in ["arma", "armadura"]:
 		var it: Dictionary = equipped_item(slot)
 		if it.is_empty():
@@ -557,17 +568,19 @@ static func player_stats() -> Dictionary:
 	if not acc.is_empty():
 		var fx: Dictionary = item_def(acc["id"]).get("efecto", {})
 		st["pocion_corazones"] += int(fx.get("pocion_corazones", 0))
-	var x: Dictionary = prog()["experiencia"]
-	st["fuerza"] += int(spent.get("fuerza", 0)) * float(x["fuerza_por_punto"])
-	st["velocidad"] += int(spent.get("velocidad", 0)) * float(x["velocidad_por_punto"])
 	# Bendición del círculo de hongos: un corazón más durante la bajada.
 	if str(secrets.get("bendicion", "")) == "activa":
 		st["corazones"] += int(secrets_cfg()["bendicion"]["corazones"])
 	# Bendiciones del altar (las de la incursión en curso): corazones y cuartos de defensa.
 	st["corazones"] = mini(int(st["corazones"]) + int(Blessings.total("corazones")), Hearts.cap())
 	st["defensa"] += int(Blessings.total("defensa"))
-	st["velocidad"] *= 1.0 + Blessings.total("velocidad")
-	st["fuerza"] *= 1.0 + Blessings.total("dano")
+	# R3.7b: los atributos (data/atributos.json), con lo que sumen las bendiciones de daño y velocidad y su tope.
+	st["fuerza"] = 1.0 + Attributes.bonus("dano")
+	st["velocidad"] = 1.0 + Attributes.bonus("movimiento")
+	st["ataque"] = 1.0 + Attributes.bonus("ataque")
+	st["recarga_dash"] = Attributes.bonus("recarga_dash")
+	st["critico"] = Attributes.bonus("critico")
+	st["botin"] = Attributes.bonus("botin")
 	return st
 
 
@@ -863,12 +876,25 @@ static func add_xp(n: int) -> int:
 	return ups
 
 
-static func stat_cap(stat: String) -> int:
-	return int(prog()["experiencia"]["maximo_por_atributo"])
+static func stat_cap(_stat: String) -> int:
+	return Attributes.max_points()
 
 
 static func can_spend(stat: String) -> bool:
 	return points > 0 and STATS.has(stat) and int(spent.get(stat, 0)) < stat_cap(stat)
+
+
+## R3.7b: ¿sabe esta habilidad? (el dash se aprende en el juego; data/habilidades.json).
+static func has_skill(id: String) -> bool:
+	return skills.has(id)
+
+
+## Aprende una habilidad; devuelve false si ya la sabía.
+static func learn_skill(id: String) -> bool:
+	if skills.has(id):
+		return false
+	skills.append(id)
+	return true
 
 
 ## Pone un punto en un atributo (STATS).

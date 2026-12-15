@@ -42,6 +42,22 @@ func impact(target: Node2D, amount: int, color: Color = ENEMY_DAMAGE, stop: floa
 		camera.shake(float(_feel["shake"]), float(_feel["shake_time"]))
 
 
+## R3.7b: el color del golpe crítico (data/atributos.json → critico).
+static func crit_color() -> Color:
+	return Color(str(Attributes.crit()["color"]))
+
+
+## R3.7b: un golpe crítico de la Suerte: número dorado con "!", pausa un poco más larga, sacudida más fuerte y chispas
+## doradas de más (las chispas no salen con "Reducir efectos"; el número y la pausa, sí).
+func crit_impact(target: Node2D, amount: int, stop: float, at: Vector2, dir: Vector2) -> void:
+	var c: Dictionary = Attributes.crit()
+	number(target, str(amount) + "!", crit_color(), false, true)
+	hitstop(stop + float(c["pausa_extra"]))
+	if camera:
+		camera.shake(float(_feel["shake"]) * 1.5, float(_feel["shake_time"]))
+	sparks(at, dir, crit_color(), float(c["chispas"]))
+
+
 func heal_number(target: Node2D, amount: int) -> void:
 	number(target, "+" + Hearts.text(amount), HEAL, true)
 
@@ -59,7 +75,8 @@ func live_numbers() -> int:
 	return _numbers.size()
 
 
-func number(target: Node2D, text: String, color: Color, heart: bool = false) -> void:
+## `big`: en el tamaño grande de la letra (el crítico).
+func number(target: Node2D, text: String, color: Color, heart: bool = false, big: bool = false) -> void:
 	var now: int = Time.get_ticks_msec()
 	live_numbers()
 	if text.is_valid_int():
@@ -79,14 +96,14 @@ func number(target: Node2D, text: String, color: Color, heart: bool = false) -> 
 	label.text = text
 	var ls := LabelSettings.new()
 	ls.font = UiText.font()
-	ls.font_size = UiText.SIZE
+	ls.font_size = UiText.BIG if big else UiText.SIZE
 	ls.font_color = color
 	ls.outline_size = 4
 	ls.outline_color = Color(0.1, 0.05, 0.1)
 	label.label_settings = ls
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.size = Vector2(40, 18)
-	label.position = target.global_position + Vector2(-20 + randi_range(-6, 6), -58)
+	label.size = Vector2(80, 36) if big else Vector2(40, 18)
+	label.position = target.global_position + (Vector2(-40 + randi_range(-4, 4), -74) if big else Vector2(-20 + randi_range(-6, 6), -58))
 	if heart:
 		# El corazoncito al lado del número (lleno; arte de HeartArt, sin escalar).
 		var w: float = UiText.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
@@ -106,13 +123,13 @@ func number(target: Node2D, text: String, color: Color, heart: bool = false) -> 
 
 
 ## Chispas en el punto de impacto, saliendo en la dirección del golpe.
-func sparks(at: Vector2, dir: Vector2) -> void:
+func sparks(at: Vector2, dir: Vector2, tint: Color = Color(0, 0, 0, 0), amount_mult: float = 1.0) -> void:
 	if _reduce_effects():
 		return
 	var p := CPUParticles2D.new()
 	p.one_shot = true
 	p.explosiveness = 1.0
-	p.amount = int(_feel["sparks"])
+	p.amount = maxi(1, roundi(int(_feel["sparks"]) * amount_mult))
 	p.lifetime = 0.22
 	p.direction = dir if dir != Vector2.ZERO else Vector2.UP
 	p.spread = 55.0
@@ -123,7 +140,7 @@ func sparks(at: Vector2, dir: Vector2) -> void:
 	p.gravity = Vector2(0, 120)
 	p.scale_amount_min = 1.0
 	p.scale_amount_max = 2.0
-	var c := Color(_feel["spark_color"])
+	var c := Color(_feel["spark_color"]) if tint.a <= 0.0 else tint
 	var ramp := Gradient.new()
 	ramp.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
 	ramp.colors = PackedColorArray([Color(1, 1, 1, 1), c, Color(c, 0.0)])
