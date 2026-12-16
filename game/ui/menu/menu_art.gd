@@ -63,6 +63,19 @@ static func focus_style() -> StyleBoxFlat:
 	return sb
 
 
+## R3.8a: lo que todavía no se descubrió: un "?" centrado en el hueco (sin silueta, nombre ni descripción). Grande
+## si entra (huecos de 40 px o más), si no, en la letra chica. Se llama "Unknown" (los tests lo buscan).
+static func unknown_mark(hole: Vector2) -> Label:
+	var big: bool = minf(hole.x, hole.y) >= 40.0
+	var l := UiText.label("?", UiText.BIG if big else UiText.SIZE, Color(0.62, 0.56, 0.62))
+	l.name = "Unknown"
+	l.size = hole
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
 static func icon_texture(id: String) -> AtlasTexture:
 	if not _icons.has(id):
 		var at := AtlasTexture.new()

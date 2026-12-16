@@ -388,7 +388,7 @@ STEP_BELLOWS_WAIT,Fermín needs a day to fix it.,Fermín necesita un día para a
 STEP_BELLOWS_PICKUP,Pick up the bellows from Fermín.,Buscá el fuelle en lo de Fermín.
 STEP_BELLOWS_BRUNO,Take the bellows to Bruno.,Llevale el fuelle a Bruno.
 Q_BELLOWS_END_1,Listen to that! It breathes like it is new. Even better: Fermín is a craftsman.,"¡Escuchá eso! Respira como nuevo. Mejor, incluso: Fermín es un artista."
-Q_BELLOWS_END_2,"With this fire I can go one more level, +6. And take this hammer: it was my first one. It is small, but it never failed me.","Con este fuego puedo subir un nivel más, +6. Y tomá este martillo: fue mi primero. Es chiquito, pero nunca me falló."
+Q_BELLOWS_END_2,"With this fire I can sharpen your sword one more level, +6. And take this hammer: it was my first one. It is small, but it never failed me.","Con este fuego puedo afilarte la espada un nivel más, +6. Y tomá este martillo: fue mi primero. Es chiquito, pero nunca me falló."
 Q_CHALK,Simón's chalk marks,Las marcas de tiza
 Q_CHALK_INTRO_1,"When I was little, Ramiro told me about a hidden pond in the forest. I marked the trees with chalk so I would not get lost.","De chico, Ramiro me contó de un estanque escondido en el bosque. Marqué los árboles con tiza para no perderme."
 Q_CHALK_INTRO_2,"I never found it. The marks must still be there, half erased. Shall we follow them?","Nunca lo encontré. Las marcas deben seguir ahí, medio borradas. ¿Las seguimos?"
@@ -664,7 +664,7 @@ GOT_TIER,"Your sword changes: %s!","Tu espada cambia: ¡%s!"
 GOT_TROPHY,"%s: a trophy, it stays with you","%s: un trofeo, queda con vos"
 SMITH_FORGE,Forge,Forjar
 SMITH_FORGE_DO,Forge,Forjar
-SMITH_FORGE_NOTE,"Same armor, new tier: it keeps its upgrades","La misma coraza, tier nuevo: conserva sus mejoras"
+SMITH_FORGE_NOTE,"A new armor, one tier up.","Una coraza nueva, un tier más."
 Q_NOTEBOOK_1,Leo's notebook: the Caves,El cuaderno de Leo: las Cuevas
 Q_NOTEBOOK_INTRO_1,"You beat the King! I wrote it down. Look, I have a notebook for when I go down myself.","¡Le ganaste al Rey! Lo anoté. Mirá, tengo un cuaderno para cuando baje yo."
 Q_NOTEBOOK_INTRO_2,"I need proof from each part of the cave. From the Caves: a bone, a wing and some jelly.","Necesito pruebas de cada parte de la cueva. De las Cuevas: un hueso, un ala y gelatina."
@@ -689,7 +689,7 @@ MAP_DOOR_LOCKED,Lock,Cerrojo
 MAP_DOOR_PUZZLE,Puzzle gate,Reja de puzzle
 MAP_DOOR_BIG,Big door,Puerta grande
 TOOLS,Tools,Herramientas
-TOOLS_HINT,Tap a tool to see what it is.,Tocá una herramienta para ver qué es.
+TOOLS_HINT,Tap a stat or a tool to see more.,Tocá un dato o una herramienta para ver más.
 TOOL_UNKNOWN,You don't have it yet.,Todavía no la tenés.
 TOOL_ROD_LINE,%s: for fishing,%s: para pescar
 TOOL_BOMBS_LINE,Bombs %d/%d: break rocks and cracks,Bombas %d/%d: rompen rocas y grietas
@@ -755,3 +755,18 @@ DASH_LEARNED,You learned the dash!,¡Aprendiste el dash!
 DASH_LEARNED_SHORT,You learned the dash: it has its own button.,Aprendiste el dash: tiene su botón.
 DASH_PRACTICE,Try it: dash through the three marks.,Probalo: cruzá las tres marcas con un dash.
 DASH_PRACTICE_DONE,That's it!,¡Así se hace!
+NOT_DISCOVERED,You haven't discovered it yet.,Todavía no lo descubriste.
+STAT_LUCK,Luck,Suerte
+STAT_BARE_HANDS,No sword,Sin espada
+STAT_DAMAGE_HIT,Damage %d,Daño %d
+STAT_DMG_DETAIL,"Per slash: %s %d, plus %s from Strength (%s).","Por tajo: %s %d, más %s de la Fuerza (%s)."
+STAT_DEF_DETAIL,"Taken off each hit, in hearts: %s %s, blessings %s.","Resta a cada golpe, en corazones: %s %s, bendiciones %s."
+STAT_SPEED_DETAIL,Walking: %s from Agility. Attack speed: %s.,Al caminar: %s de la Agilidad. Ataque: %s.
+STAT_LUCK_DETAIL,"Critical hit: %s (base %s, Luck %s). Loot: %s.","Crítico: %s (base %s, Suerte %s). Botín: %s."
+EQUIP_NONE_ON,Nothing on,Nada puesto
+EQUIP_NONE_ON_HINT,You have one in the Bag: tap it there to wear it.,Tenés uno en la Bolsa: tocalo ahí para ponértelo.
+JOURNAL_NOTES,Notes,Notas
+JOURNAL_NOTES_EMPTY,What you read down in the caves will be written here.,"Lo que leas abajo, en las cuevas, va a quedar anotado acá."
+GOLD_NAME,Gold,Oro
+SMITH_GAIN_SWORD,Each slash hits %d harder: %d → %d.,Cada tajo pega %d más: %d → %d.
+SMITH_GAIN_ARMOR,Takes %s of a heart off each hit (yours now: %s).,Resta %s de corazón a cada golpe (la tuya: %s).

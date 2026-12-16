@@ -121,14 +121,15 @@ func _damage_keys(cfg: Dictionary) -> Array[String]:
 ## Tajos para vencerlo: el combo en orden (cada ventana activa es un golpe), con el daño real del jugador.
 func _hits_to_kill(hp: int) -> int:
 	var steps: Array = CombatData.player()["attack"]["steps"]
-	var left: int = hp
+	var left: float = hp
 	var n: int = 0
-	while left > 0 and n < 999:
+	# R3.8a: con la fracción de la Fuerza, como Player.deal_damage (en promedio, exacto).
+	while left > 0.0001 and n < 999:
 		for st: Dictionary in steps:
 			for w: Variant in st["active"]:
-				if left <= 0:
+				if left <= 0.0001:
 					break
-				left -= player.strike_damage_for(st, false)
+				left -= player.strike_damage_raw(st, false)
 				n += 1
 	return n
 

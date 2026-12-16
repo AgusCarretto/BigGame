@@ -75,6 +75,15 @@ static func percent(v: float, with_sign: bool = true) -> String:
 	return ("+" if with_sign and v > 0.0 else "") + s + "%"
 
 
+## R3.8a: "10" o "10,3": un decimal solo si hace falta, y coma en castellano.
+static func num(v: float) -> String:
+	var tenths: int = roundi(v * 10.0)
+	var s: String = str(tenths / 10) if tenths % 10 == 0 else "%d.%d" % [tenths / 10, absi(tenths % 10)]
+	if TranslationServer.get_locale().begins_with("es"):
+		s = s.replace(".", ",")
+	return s
+
+
 ## Lo que ya suma una bendición al mismo efecto (cuenta para el tope).
 static func extra(key: String) -> float:
 	match key:

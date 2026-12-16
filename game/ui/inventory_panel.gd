@@ -345,9 +345,8 @@ func refresh() -> void:
 			journal.refresh()
 		"mapa":
 			journal.you = you
-			journal.refresh()
 			map_page.region_you = you
-			map_page.refresh(journal.marks())
+			map_page.refresh(JournalPage.quest_marks())
 		"coleccion":
 			collection.refresh()
 		"opciones":
@@ -588,7 +587,8 @@ func _input(event: InputEvent) -> void:
 ## "Espada corta +2"
 static func item_title(it: Dictionary) -> String:
 	var name: String = TranslationServer.translate(Progress.item_def(it["id"])["nombre"])
-	return name + (" +%d" % int(it["nivel"]) if int(it["nivel"]) > 0 else "")
+	# R3.8a: solo lo que se afila lleva "+N" (la coraza de una partida vieja con nivel ya no lo muestra).
+	return name + (" +%d" % int(it["nivel"]) if int(it["nivel"]) > 0 and Progress.has_levels(it) else "")
 
 
 ## "Daño +8" / "Defensa +4"
@@ -596,7 +596,8 @@ static func item_stats_text(it: Dictionary) -> String:
 	var s: Dictionary = Progress.item_stats(it)
 	var slot: String = Progress.item_def(it["id"])["ranura"]
 	if slot == "arma":
-		return fmt("STAT_DAMAGE", int(s["dano"]))
+		# R3.8a: el daño de verdad de un tajo con esa espada (antes "Daño +0": solo lo que sumaba la mejora).
+		return fmt("STAT_DAMAGE_HIT", Progress.weapon_hit(it))
 	if slot == "accesorio":
 		return TranslationServer.translate(str(Progress.item_def(it["id"]).get("texto", "")))
 	# R3.7a: la coraza resta cuartos de corazón.

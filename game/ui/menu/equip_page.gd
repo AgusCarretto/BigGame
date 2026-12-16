@@ -143,18 +143,40 @@ func _fill_left(st: Dictionary) -> void:
 	bar.size = Vector2(LEFT_W, 6)
 	bar.ratio = float(Progress.xp) / maxf(1.0, float(Progress.xp_to_next()))
 	_left_info.add_child(bar)
-	# R3.7a: los corazones que tenés y la defensa en cuartos de corazón (lo que resta a cada golpe).
-	var def_q: int = int(st["defensa"])
-	var rows: Array = [["BAG_STAT_HP", str(int(st["corazones"]))], ["BAG_STAT_DMG", "+%d" % int(st["dano"])], ["BAG_STAT_DEF", ("-" + Hearts.text(def_q * Hearts.QUARTER)) if def_q > 0 else "0"], ["BAG_STAT_SPEED", "%d%%" % roundi(float(st["velocidad"]) * 100.0)]]
+	# R3.8a: cada dato es el total de verdad (lo que pasa en la pelea); tocarlo muestra de dónde sale abajo a la
+	# derecha. Los pedazos de corazón van al lado de los corazones (el corazón a medio llenar).
+	var rows: Array[Dictionary] = stat_rows(st)
 	for i: int in rows.size():
-		var k := UiText.label(tr(rows[i][0]), UiText.SIZE, UiKit.MUTED)
-		k.position = Vector2(2, 28 + i * 16)
-		_left_info.add_child(k)
-		var v := UiText.label(rows[i][1], UiText.SIZE, UiKit.TEXT)
-		v.position = Vector2(0, 28 + i * 16)
+		var row: Dictionary = rows[i]
+		var b := Button.new()
+		b.name = "Stat_" + str(row["id"])
+		b.flat = true
+		b.focus_mode = Control.FOCUS_ALL
+		for sname: String in ["normal", "hover", "pressed", "disabled"]:
+			b.add_theme_stylebox_override(sname, StyleBoxEmpty.new())
+		b.add_theme_stylebox_override("focus", MenuArt.focus_style())
+		b.position = Vector2(0, 27 + i * 16)
+		b.size = Vector2(LEFT_W, 16)
+		_left_info.add_child(b)
+		var k := UiText.label(tr(str(row["label"])), UiText.SIZE, UiKit.MUTED)
+		k.position = Vector2(2, -1)
+		b.add_child(k)
+		var v := UiText.label(str(row["value"]), UiText.SIZE, UiKit.TEXT)
+		v.position = Vector2(0, -1)
 		v.size = Vector2(LEFT_W - 2, 18)
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		_left_info.add_child(v)
+		b.add_child(v)
+		if row.has("piece"):
+			var w: float = UiText.font().get_string_size(str(row["value"]), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
+			var pc := TextureRect.new()
+			pc.name = "Pieces"
+			pc.texture = HeartArt.piece(int(row["piece"]))
+			pc.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			pc.position = Vector2(LEFT_W - 2 - w - 6 - HeartArt.W, 3)
+			pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(pc)
+		var detail: String = str(row["detail"])
+		b.pressed.connect(func() -> void: show_caption(detail))
 	if Progress.points > 0 and not points_view:
 		var go := MenuArt.button(tr("EQUIP_SPEND") % Progress.points, Vector2(LEFT_W, 30), true)
 		go.name = "SpendPoints"
@@ -164,6 +186,48 @@ func _fill_left(st: Dictionary) -> void:
 			points_view = true
 			refresh())
 		_left_info.add_child(go)
+
+
+## R3.8a: los datos de la izquierda: el total de verdad y de dónde sale (arma, coraza, atributos y bendiciones).
+## Cada uno: id, label (clave), value (texto), detail (texto) y, los corazones, piece (pedazos hacia el próximo).
+static func stat_rows(st: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var per: int = Hearts.pieces_per_heart()
+	var n: int = Progress.pieces_toward_next()
+	out.append({"id": "corazones", "label": "BAG_STAT_HP", "value": str(int(st["corazones"])), "piece": n, "detail": TranslationServer.translate("TOOL_PIECES_LINE") % [n, per]})
+	# Daño: el primer tajo del combo, con la espada y la Fuerza (y lo que sumen las bendiciones).
+	var weapon: Dictionary = Progress.equipped_item("arma")
+	var base: int = Progress.weapon_hit(weapon) if not weapon.is_empty() else int(CombatData.player()["attack"]["steps"][0]["damage"])
+	var mult: float = float(st["fuerza"])
+	var total: float = base * mult
+	var wname: String = InventoryPanel.item_title(weapon) if not weapon.is_empty() else TranslationServer.translate("STAT_BARE_HANDS")
+	out.append({"id": "dano", "label": "BAG_STAT_DMG", "value": Attributes.num(total), "detail": TranslationServer.translate("STAT_DMG_DETAIL") % [wname, base, Attributes.num(total - base), Attributes.percent(mult - 1.0)]})
+	# Defensa: cuartos de corazón que resta cada golpe (la coraza más las bendiciones).
+	var armor: Dictionary = Progress.equipped_item("armadura")
+	var from_armor: int = int(Progress.item_stats(armor)["defensa"]) if not armor.is_empty() else 0
+	var def_q: int = int(st["defensa"])
+	var q_text: Callable = func(q: int) -> String: return Hearts.text(q * Hearts.QUARTER)
+	out.append({"id": "defensa", "label": "BAG_STAT_DEF", "value": ("-" + q_text.call(def_q)) if def_q > 0 else "0", "detail": TranslationServer.translate("STAT_DEF_DETAIL") % [InventoryPanel.item_title(armor) if not armor.is_empty() else "-", q_text.call(from_armor), q_text.call(def_q - from_armor)]})
+	# Velocidad: al caminar (y la de ataque, en el detalle).
+	var walk: float = float(st["velocidad"])
+	out.append({"id": "velocidad", "label": "BAG_STAT_SPEED", "value": Attributes.percent(walk, false), "detail": TranslationServer.translate("STAT_SPEED_DETAIL") % [Attributes.percent(walk - 1.0), Attributes.percent(float(st["ataque"]) - 1.0)]})
+	# Suerte: la chance de crítico (y el botín, en el detalle).
+	var crit: float = float(st["critico"])
+	var crit_base: float = float(Attributes.effect("critico").get("base", 0.0))
+	out.append({"id": "suerte", "label": "STAT_LUCK", "value": Attributes.percent(crit, false), "detail": TranslationServer.translate("STAT_LUCK_DETAIL") % [Attributes.percent(crit, false), Attributes.percent(crit_base, false), Attributes.percent(crit - crit_base), Attributes.percent(float(st["botin"]))]})
+	return out
+
+
+## Muestra un texto abajo a la derecha (el detalle de un dato o de una herramienta).
+func show_caption(text: String, muted: bool = false) -> void:
+	if not is_instance_valid(_caption) or not _right.visible:
+		return
+	_caption.text = text
+	_caption.add_theme_color_override("font_color", UiKit.MUTED if muted else UiKit.TEXT)
+
+
+func caption_text() -> String:
+	return _caption.text if is_instance_valid(_caption) else ""
 
 
 # --- Derecha: lo puesto y las herramientas ---
@@ -176,24 +240,27 @@ func _fill_gear() -> void:
 		var card := _gear_card(slot, SLOTS[i][1], SLOTS[i][2], w)
 		card.position = Vector2(0, i * 60)
 		_right.add_child(card)
-	var head := UiText.label(tr("TOOLS"), UiText.SIZE, UiKit.MUTED)
-	head.position = Vector2(2, 182)
-	_right.add_child(head)
 	var tools: Array = _tools()
+	# R3.8a: el título va al lado de las herramientas, así el detalle de abajo tiene dos renglones.
+	var head := UiText.label(tr("TOOLS"), UiText.SIZE, UiKit.MUTED)
+	head.position = Vector2(tools.size() * 56 + 4, 196)
+	_right.add_child(head)
 	for i: int in tools.size():
 		var t: Dictionary = tools[i]
 		var b := _slot_button(t["icono"], t["tiene"], t.get("cuenta", ""))
 		b.name = "Tool_" + str(t["id"])
-		b.position = Vector2(i * 56, 202)
+		b.position = Vector2(i * 56, 182)
 		var text: String = t["texto"]
-		b.pressed.connect(func() -> void:
-			_caption.text = text
-			_caption.add_theme_color_override("font_color", UiKit.TEXT))
+		var have: bool = t["tiene"]
+		b.pressed.connect(func() -> void: show_caption(text, not have))
 		_right.add_child(b)
+	# R3.8a: dos renglones: el detalle de un dato de la izquierda puede ser largo.
 	_caption = UiText.label(tr("TOOLS_HINT"), UiText.SIZE, UiKit.MUTED)
-	_caption.position = Vector2(2, 256)
-	_caption.size = Vector2(w - 2, 18)
+	_caption.name = "Caption"
+	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_caption.clip_text = true
+	_caption.position = Vector2(2, 234)
+	_caption.size = Vector2(w - 2, _right.size.y - 234)
 	_right.add_child(_caption)
 
 
@@ -215,20 +282,30 @@ func _gear_card(slot: String, key: String, empty_icon: String, w: float) -> Butt
 	hole.size = Vector2(48, 48)
 	hole.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(hole)
-	var tex: Texture2D = load(Progress.item_def(it["id"])["icono"]) if not it.is_empty() else MenuArt.icon_texture(empty_icon)
-	var ic := UiKit.icon(tex, 2)
-	ic.position = Vector2(8, 8)
-	ic.size = Vector2(32, 32)
-	hole.add_child(ic)
 	var slot_l := UiText.label(tr(key), UiText.SIZE, UiKit.MUTED)
 	slot_l.position = Vector2(60, 2)
 	b.add_child(slot_l)
 	if it.is_empty():
-		var none := UiText.label(tr("EQUIP_EMPTY"), UiText.SIZE, Color(0.55, 0.5, 0.56))
-		none.position = Vector2(60, 20)
-		b.add_child(none)
-		b.disabled = true
+		# R3.8a: lo que no conseguiste todavía es un "?" (sin silueta, nombre ni descripción); si tenés uno en la
+		# Bolsa sin poner, su ícono apagado y "Nada puesto".
+		var owned: bool = Progress.items.any(func(x: Dictionary) -> bool: return str(Progress.item_def(x["id"]).get("ranura", "")) == slot)
+		if owned:
+			var ic0 := UiKit.icon(MenuArt.icon_texture(empty_icon), 2)
+			ic0.position = Vector2(8, 8)
+			ic0.size = Vector2(32, 32)
+			hole.add_child(ic0)
+			var none := UiText.label(tr("EQUIP_NONE_ON"), UiText.SIZE, Color(0.55, 0.5, 0.56))
+			none.position = Vector2(60, 20)
+			b.add_child(none)
+			b.pressed.connect(func() -> void: show_caption(tr("EQUIP_NONE_ON_HINT")))
+		else:
+			hole.add_child(MenuArt.unknown_mark(hole.size))
+			b.pressed.connect(func() -> void: show_caption(tr("NOT_DISCOVERED"), true))
 		return b
+	var ic := UiKit.icon(load(Progress.item_def(it["id"])["icono"]), 2)
+	ic.position = Vector2(8, 8)
+	ic.size = Vector2(32, 32)
+	hole.add_child(ic)
 	var name_l := UiText.label(InventoryPanel.item_title(it), UiText.SIZE, UiKit.GOLD)
 	name_l.position = Vector2(60, 19)
 	name_l.size = Vector2(w - 64, 18)
@@ -260,18 +337,15 @@ func _tools() -> Array:
 		if a > best:
 			best = a
 			rod = r
-	out.append({"id": "cana", "icono": MenuArt.icon_texture("cana"), "tiene": rod != "", "texto": tr("TOOL_ROD_LINE") % tr(ROD_KEYS.get(rod, "TOOL_UNKNOWN")) if rod != "" else tr("TOOL_UNKNOWN")})
+	out.append({"id": "cana", "icono": MenuArt.icon_texture("cana"), "tiene": rod != "", "texto": tr("TOOL_ROD_LINE") % tr(ROD_KEYS.get(rod, "TOOL_UNKNOWN")) if rod != "" else tr("NOT_DISCOVERED")})
 	var bombs: bool = Progress.has_bombs()
 	var bomb := AtlasTexture.new()
 	bomb.atlas = BOMB_SHEET
 	bomb.region = Rect2(0, 0, 16, 16)
-	out.append({"id": "bombas", "icono": bomb, "tiene": bombs, "cuenta": "%d" % Progress.bombs if bombs else "", "texto": tr("TOOL_BOMBS_LINE") % [Progress.bombs, Progress.bomb_bag] if bombs else tr("TOOL_UNKNOWN")})
+	out.append({"id": "bombas", "icono": bomb, "tiene": bombs, "cuenta": "%d" % Progress.bombs if bombs else "", "texto": tr("TOOL_BOMBS_LINE") % [Progress.bombs, Progress.bomb_bag] if bombs else tr("NOT_DISCOVERED")})
 	var compass: bool = DungeonState.has_compass()
-	out.append({"id": "brujula", "icono": MenuArt.icon_texture("brujula"), "tiene": compass, "texto": tr("TOOL_COMPASS_LINE") if compass else tr("TOOL_UNKNOWN")})
-	# R3.7a: los pedazos de corazón hacia el próximo (2/4); con cuatro, un corazón nuevo.
-	var per: int = Hearts.pieces_per_heart()
-	var n: int = Progress.pieces_toward_next()
-	out.append({"id": "pedazos", "icono": HeartArt.piece(n), "tiene": true, "cuenta": "%d/%d" % [n, per], "texto": tr("TOOL_PIECES_LINE") % [n, per]})
+	out.append({"id": "brujula", "icono": MenuArt.icon_texture("brujula"), "tiene": compass, "texto": tr("TOOL_COMPASS_LINE") if compass else tr("NOT_DISCOVERED")})
+	# R3.8a: los pedazos de corazón ya no van acá: están al lado de los corazones (izquierda).
 	return out
 
 
@@ -285,10 +359,13 @@ func _slot_button(tex: Texture2D, have: bool, count: String) -> Button:
 		b.add_theme_stylebox_override(st, MenuArt.style("hueco"))
 	b.add_theme_stylebox_override("pressed", MenuArt.style("hueco_sel"))
 	b.add_theme_stylebox_override("focus", MenuArt.focus_style())
+	# R3.8a: lo que todavía no tenés es un "?", sin silueta.
+	if not have:
+		b.add_child(MenuArt.unknown_mark(b.size))
+		return b
 	var ic := UiKit.icon(tex, 2)
 	ic.position = (b.size - ic.custom_minimum_size) / 2.0
 	ic.size = ic.custom_minimum_size
-	ic.modulate = Color.WHITE if have else MenuArt.MISSING
 	b.add_child(ic)
 	if count != "":
 		var l := UiText.label(count, UiText.SIZE, Color.WHITE)

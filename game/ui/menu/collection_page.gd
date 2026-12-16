@@ -13,6 +13,8 @@ var _subs: Dictionary = {}
 var _fish: VBoxContainer
 ## Línea de abajo del registro: el total o, al tocar un pez, su nombre entero y su récord.
 var _fish_line: Label
+## R3.8a: la línea de abajo de Trofeos (también dice "Todavía no lo descubriste" al tocar un "?").
+var _trophy_line: Label
 var _trophies: Control
 
 
@@ -96,6 +98,12 @@ func _refresh_fish() -> void:
 		cell.pressed.connect(show_fish.bind(id))
 		cell.focus_entered.connect(show_fish.bind(id))
 		cell.self_modulate = Color.WHITE if known else Color(0.8, 0.76, 0.8)
+		# R3.8a: el que no pescaste es un "?" (sin silueta ni nombre).
+		if not known:
+			var mark: Label = MenuArt.unknown_mark(Vector2(cw, 40))
+			cell.add_child(mark)
+			grid.add_child(cell)
+			continue
 		var icon := TextureRect.new()
 		var at := AtlasTexture.new()
 		at.atlas = FISH_SHEET
@@ -104,7 +112,6 @@ func _refresh_fish() -> void:
 		icon.custom_minimum_size = Vector2(64, 32)
 		icon.stretch_mode = TextureRect.STRETCH_SCALE
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icon.modulate = Color.WHITE if known else Color(0, 0, 0, 0.8)
 		icon.position = Vector2(4, 4)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		icon.size = icon.custom_minimum_size
@@ -113,12 +120,11 @@ func _refresh_fish() -> void:
 		info.position = Vector2(72, 2)
 		info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		info.add_theme_constant_override("separation", -2)
-		var nm := UiText.label(Progress.fish_name(id) if known else tr("FISH_UNKNOWN"), UiText.SIZE, UiKit.TEXT if known else UiKit.MUTED)
+		var nm := UiText.label(Progress.fish_name(id), UiText.SIZE, UiKit.TEXT)
 		nm.clip_text = true
 		nm.custom_minimum_size = Vector2(cw - 76, 0)
 		info.add_child(nm)
-		if known:
-			info.add_child(UiText.label(tr("FISH_CM") % int(Progress.fish_records[id]), UiText.SIZE, UiKit.GOLD))
+		info.add_child(UiText.label(tr("FISH_CM") % int(Progress.fish_records[id]), UiText.SIZE, UiKit.GOLD))
 		cell.add_child(info)
 		grid.add_child(cell)
 	_fish_line = UiText.label(tr("FISH_RECORD_LINE") % [total, Progress.fish_name(biggest), int(Progress.fish_records[biggest])] if biggest != "" else "", UiText.SIZE, UiKit.MUTED)
@@ -134,7 +140,7 @@ func show_fish(id: String) -> void:
 		_fish_line.text = tr("FISH_DETAIL") % [Progress.fish_name(id), int(Progress.fish_records[id]), int(Progress.fish.get(id, 0))]
 		_fish_line.add_theme_color_override("font_color", UiKit.TEXT)
 	else:
-		_fish_line.text = tr("FISH_NOT_YET")
+		_fish_line.text = tr("NOT_DISCOVERED")
 		_fish_line.add_theme_color_override("font_color", UiKit.MUTED)
 
 
@@ -161,18 +167,33 @@ func _refresh_trophies() -> void:
 		ped.size = Vector2(128, 40)
 		ped.position = Vector2(10, y + 56)
 		showcase.add_child(ped)
-		var ic := UiKit.icon(load(mats[id]["icono"]), 3)
+		# R3.8a: el trofeo que no tenés es un "?" sobre el pedestal, sin silueta ni nombre; tocarlo lo dice.
+		var ic: Control
+		if have:
+			ic = UiKit.icon(load(mats[id]["icono"]), 3)
+			ic.position = Vector2(50, y + 32)
+			ic.size = ic.custom_minimum_size
+		else:
+			ic = Button.new()
+			ic.flat = true
+			ic.focus_mode = Control.FOCUS_ALL
+			for sname: String in ["normal", "hover", "pressed", "disabled"]:
+				ic.add_theme_stylebox_override(sname, StyleBoxEmpty.new())
+			ic.add_theme_stylebox_override("focus", MenuArt.focus_style())
+			ic.position = Vector2(42, y + 24)
+			ic.size = Vector2(64, 64)
+			ic.add_child(MenuArt.unknown_mark(ic.size))
 		ic.name = "Trophy_" + id
-		ic.position = Vector2(50, y + 32)
-		ic.size = ic.custom_minimum_size
-		ic.modulate = Color.WHITE if have else Color(0, 0, 0, 0.75)
 		showcase.add_child(ic)
-		var nm := UiText.label(tr(mats[id]["nombre"]) if have else tr("FISH_UNKNOWN"), UiText.SIZE, UiKit.GOLD if have else UiKit.MUTED)
+		var nm := UiText.label(tr(mats[id]["nombre"]) if have else "", UiText.SIZE, UiKit.GOLD)
 		nm.position = Vector2(0, y + 100)
 		nm.size = Vector2(148, 18)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		showcase.add_child(nm)
-		var sub_l := UiText.label(tr("TROPHY_STAYS") if have else tr("TROPHY_LOCKED"), UiText.SIZE, UiKit.MUTED)
+		var sub_l := UiText.label(tr("TROPHY_STAYS") if have else "", UiText.SIZE, UiKit.MUTED)
+		sub_l.name = "TrophySub_" + id
+		if not have:
+			(ic as Button).pressed.connect(func() -> void: sub_l.text = tr("NOT_DISCOVERED"))
 		sub_l.position = Vector2(8, y + 122)
 		sub_l.custom_minimum_size = Vector2(132, 0)
 		sub_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -198,12 +219,27 @@ func _refresh_trophies() -> void:
 		hole.add_theme_stylebox_override("panel", MenuArt.style("hueco_sel" if done else "hueco"))
 		hole.size = Vector2(30, 30)
 		row.add_child(hole)
-		var ic := UiKit.icon(load(j["icono"]), 1)
-		ic.position = Vector2(7, 7)
-		ic.size = Vector2(16, 16)
-		ic.modulate = Color.WHITE if done else MenuArt.MISSING
-		row.add_child(ic)
-		var nm := UiText.label(tr(j["nombre"]) if done else tr("BOSS_UNKNOWN"), UiText.SIZE, UiKit.TEXT if done else UiKit.MUTED)
+		# R3.8a: el jefe que no venciste: "?" sin silueta ni nombre (queda el piso, que es dónde está).
+		if done:
+			var ic := UiKit.icon(load(j["icono"]), 1)
+			ic.position = Vector2(7, 7)
+			ic.size = Vector2(16, 16)
+			row.add_child(ic)
+		else:
+			hole.add_child(MenuArt.unknown_mark(hole.size))
+			var tap := Button.new()
+			tap.name = "Boss_" + str(j["sala"])
+			tap.flat = true
+			tap.focus_mode = Control.FOCUS_ALL
+			for sname: String in ["normal", "hover", "pressed", "disabled"]:
+				tap.add_theme_stylebox_override(sname, StyleBoxEmpty.new())
+			tap.add_theme_stylebox_override("focus", MenuArt.focus_style())
+			tap.size = Vector2(w, 30)
+			tap.pressed.connect(func() -> void:
+				if is_instance_valid(_trophy_line):
+					_trophy_line.text = tr("NOT_DISCOVERED"))
+			row.add_child(tap)
+		var nm := UiText.label(tr(j["nombre"]) if done else "", UiText.SIZE, UiKit.TEXT)
 		nm.position = Vector2(38, 6)
 		nm.size = Vector2(w - 110, 18)
 		nm.clip_text = true
@@ -215,6 +251,8 @@ func _refresh_trophies() -> void:
 		row.add_child(floor_l)
 		list.add_child(row)
 	var stats := UiText.label(tr("TROPHY_STATS") % [beaten, (MenuArt.data()["jefes"] as Array).size(), Progress.deepest, Progress.max_hearts()], UiText.SIZE, UiKit.MUTED)
+	stats.name = "TrophyLine"
+	_trophy_line = stats
 	stats.position = Vector2(158, _trophies.size.y - 40)
 	stats.custom_minimum_size = Vector2(w, 0)
 	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

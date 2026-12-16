@@ -86,6 +86,8 @@ const WEAPON_GLOW: Color = Color(1.0, 0.78, 0.3)
 var stats: Dictionary = {}
 ## R3.7b: si el último tajo fue crítico (la Suerte; data/atributos.json → critico). Lo lee quien escucha hit_landed.
 var last_crit: bool = false
+## R3.8a: la fracción de daño que se acarrea al próximo tajo (deal_damage).
+var _damage_carry: float = 0.0
 var _weapon_light: PointLight2D
 
 @onready var _visual: CharacterVisual = $Visual
@@ -343,10 +345,24 @@ func strike_damage(crit: bool) -> int:
 	return strike_damage_for(_step if not _step.is_empty() else _steps()[0], crit)
 
 
-## El daño de un paso del combo con las stats de ahora (lo usa también tools/simular_dificultad.gd).
+## El daño de un paso del combo con las stats de ahora, redondeado (para mostrar).
 func strike_damage_for(step: Dictionary, crit: bool) -> int:
-	var damage: int = roundi((int(step["damage"]) + int(stats["dano"])) * float(stats["fuerza"]))
-	return roundi(damage * float(Attributes.crit()["multiplicador"])) if crit else damage
+	return roundi(strike_damage_raw(step, crit))
+
+
+## R3.8a: el daño exacto de un paso, con la fracción de la Fuerza (lo usa también tools/simular_dificultad.gd).
+func strike_damage_raw(step: Dictionary, crit: bool) -> float:
+	var damage: float = (int(step["damage"]) + int(stats["dano"])) * float(stats["fuerza"])
+	return damage * float(Attributes.crit()["multiplicador"]) if crit else damage
+
+
+## R3.8a: el daño que pega de verdad este tajo. La fracción de la Fuerza se acarrea al siguiente (con un punto, el
+## primer tajo hace 10,3: antes se redondeaba a 10 y el punto no se notaba nunca); en promedio pega exacto.
+func deal_damage(crit: bool) -> int:
+	var total: float = strike_damage_raw(_step if not _step.is_empty() else _steps()[0], crit) + _damage_carry
+	var dealt: int = floori(total + 0.0001)
+	_damage_carry = total - dealt
+	return dealt
 
 
 ## Tira el crítico de este tajo (una vez por ventana de golpe: si pega a varios, es crítico para todos).
@@ -411,7 +427,7 @@ func _footsteps(p: Dictionary) -> void:
 func _strike() -> void:
 	var landed: bool = false
 	roll_crit()
-	var damage: int = strike_damage(last_crit)
+	var damage: int = deal_damage(last_crit)
 	var half_arc: float = deg_to_rad(float(_atk["arc_deg"])) / 2.0
 	var reach: float = float(_atk["range"])
 	for e: Node2D in _enemies():

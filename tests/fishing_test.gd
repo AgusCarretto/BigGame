@@ -178,7 +178,7 @@ func _initialize() -> void:
 	var log: Node = main.inventory.find_child("FishLog", true, false)
 	_check(log != null and log.find_children("Fish_*", "", true, false).size() == 12, "los 12 peces")
 	var unknown: Node = log.find_child("Fish_lucio", true, false) if log else null
-	_check(unknown != null and (unknown.get_child(0) as TextureRect).modulate.r < 0.1, "los que faltan, en silueta")
+	_check(unknown != null and unknown.find_child("Unknown", true, false) != null and unknown.find_children("*", "TextureRect", true, false).is_empty(), "los que faltan, un \"?\" sin silueta (R3.8a)")
 	main.inventory.close()
 	main.queue_free()
 	await _frames(2)
