@@ -109,6 +109,9 @@ func open(speaker: String, character: String, text: String, options: Array) -> v
 	if character != "":
 		_portrait.build(character)
 		_portrait.play("idle", Vector2.DOWN)
+	# Se mide con el texto entero: el renglón se cuenta con lo que se ve, y si el cuadro anterior se cerró antes de
+	# terminar de aparecer, se medía con eso (y un texto de 3 renglones no crecía).
+	_text.visible_ratio = 1.0
 	_fit(character != "")
 	for c: Node in _options_box.get_children():
 		_options_box.remove_child(c)
