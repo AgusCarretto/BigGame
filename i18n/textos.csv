@@ -748,8 +748,8 @@ POINTS_HINT,"You leveled up: you have points to spend on Strength, Agility or Lu
 POINTS_HINT_GO,See them now,Ver ahora
 POINTS_HINT_LATER,Later,Después
 SKILL_DASH,Dash,Dash
-DASH_SCENE_1,"Among the stones the worm left behind there is an old backpack, crushed flat. Inside: a pair of worn boots and a note.","Entre las piedras que dejó el gusano asoma una mochila vieja, aplastada. Adentro hay unas botas gastadas y una nota."
-DASH_SCENE_2,"""The worm got my boots, not my legs. One long step right when the blow comes, and you go straight through.""","""El gusano se quedó con mis botas, no con mis piernas. Un paso largo justo cuando viene el golpe, y lo atravesás."""
+DASH_SCENE_1,"At the foot of the wall, among the stones the worm left behind, an old backpack pokes out, crushed flat, with a pair of worn boots inside. Next to it, nailed to the wall, is a note in a hurried hand.","Al pie de la pared, entre las piedras que dejó el gusano, asoma una mochila vieja, aplastada, con unas botas gastadas adentro. Al lado, clavada en la pared, hay una nota con letra apurada."
+DASH_SCENE_2,"""That backpack is mine. The worm got my boots, not my legs. One long step right when the blow comes, and you go straight through.""","""Esa mochila es mía. El gusano se quedó con mis botas, no con mis piernas. Un paso largo justo cuando viene el golpe, y lo atravesás."""
 DASH_SCENE_3,"You learned the dash: a quick step that goes through enemies. It has its own button, and it takes a second to come back after you use it.","Aprendiste el dash: un paso rápido que atraviesa a los enemigos. Tiene su botón, y después de usarlo tarda un segundo en volver."
 DASH_LEARNED,You learned the dash!,¡Aprendiste el dash!
 DASH_LEARNED_SHORT,You learned the dash: it has its own button.,Aprendiste el dash: tiene su botón.
@@ -784,7 +784,7 @@ LORE_P2_RATIONS,"Scratched next to an old fire pit: ""There are ten of us and th
 LORE_P2_RATIONS_T,The rations,Las raciones
 LORE_P2_HOLLOW,"In a hurried hand: ""The west wall sounds hollow. I hit it twice and dirt rained on my head. I'm not going on: I'm hungry and scared, in that order.""","Con letra apurada: ""La pared del oeste suena hueca. Le pegué dos veces y me llovió tierra en la cabeza. No sigo: tengo hambre y miedo, en ese orden."""
 LORE_P2_HOLLOW_T,The hollow wall,La pared hueca
-LORE_P2_PLATES,"Carved above the pool: ten plates in a ring around a fire, each with its own mark. Between two of them there is a gap, just wide enough for one more.","Tallado sobre el charco: diez platos en ronda alrededor de un fuego, cada uno con su marca. Entre dos de ellos queda un hueco, justo para uno más."
+LORE_P2_PLATES,"Carved on the wall, among the mushrooms: ten plates in a ring around a fire, each with its own mark. Between two of them there is a gap, just wide enough for one more.","Tallado en la pared, entre los hongos: diez platos en ronda alrededor de un fuego, cada uno con su marca. Entre dos de ellos queda un hueco, justo para uno más."
 LORE_P2_PLATES_T,The plates,Los platos
 LORE_P3_SHIFTS,"A shift board carved into a beam: eleven marks a day, every day. Ten have an initial beside them. The last one never has anything, but it's never missing.","Una tabla de turnos tallada en un puntal: once rayas por día, todos los días. Diez llevan una inicial al lado. La última nunca tiene nada, pero nunca falta."
 LORE_P3_SHIFTS_T,The shifts,Los turnos
@@ -802,5 +802,6 @@ LORE_P5_LAST,"In a hurried hand: ""This is as far as I go. The hands at the entr
 LORE_P5_LAST_T,The last note,La última nota
 JOURNAL_NOTES_COUNT,%d of %d,%d de %d
 ELIAS_ELEVEN_INTRO,"You tell Don Elías what you read down in the caves: the list, the rations, the hooks, the hands.","Le contás a Don Elías lo que leíste abajo: la lista, las raciones, los ganchos, las manos."
-ELIAS_ELEVEN,"Eleven? Well, look at that. All my life I've said ""the Ten"" the way you say ""good morning"", without counting. You count what you were taught to count.","¿Once? Mirá vos. Toda la vida dije ""los Diez"" como quien dice ""buen día"", sin contar. Uno cuenta lo que le enseñaron a contar."
+ELIAS_ELEVEN,"Eleven? No. The book says ten, and I've read it a thousand times. Old stone plays tricks.","¿Once? No. El libro dice diez, y lo leí mil veces. La piedra vieja engaña."
+ELIAS_ELEVEN_HAND,"He rests his hand on the cover of the book. He doesn't open it.","Apoya la mano en la tapa del libro. No lo abre."
 LORE_NOTED,Written down in your Journal (Notes).,Quedó anotado en el Diario (Notas).

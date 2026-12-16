@@ -315,8 +315,10 @@ func talk(id: String) -> void:
 		Progress.story["once"] = 1
 		var elias: Dictionary = _npcs.get("anciano", {})
 		_sfx("talk")
+		# Ajuste de R3.8: no lo acepta ("la piedra vieja engaña"), apoya la mano en el libro y no lo abre.
 		dialog.open("", "", tr("ELIAS_ELEVEN_INTRO"), [{"text": tr("WAKE_NEXT"), "action": func() -> void:
-			dialog.open(tr(elias.get("nombre", "anciano")), str(elias.get("personaje", "")), tr("ELIAS_ELEVEN"), [{"text": tr("SECRET_OK"), "action": _save}])}])
+			dialog.open(tr(elias.get("nombre", "anciano")), str(elias.get("personaje", "")), tr("ELIAS_ELEVEN"), [{"text": tr("WAKE_NEXT"), "action": func() -> void:
+				dialog.open("", "", tr("ELIAS_ELEVEN_HAND"), [{"text": tr("SECRET_OK"), "action": _save}])}])}])
 		return
 	# Lo que la historia tiene con él (la leyenda, la brújula, el regreso, las puertas).
 	if story and story.talk(id):
@@ -1381,6 +1383,24 @@ func _teach_skill(id: String, at: Vector2) -> void:
 	pack.name = "AdventurerPack"
 	room.add_child(pack)
 	pack.global_position = at.round()
+	# Ajuste de R3.8: en su sala ("mochila" en el JSON del piso), la mochila queda al pie de la pared norte y la nota
+	# del aventurero, clavada en la pared al lado; la cámara las mira durante la escena.
+	var spot: Dictionary = (room as DungeonFloor).pack_spot((room as DungeonFloor).current) if room is DungeonFloor else {}
+	if not spot.is_empty():
+		pack.global_position = spot["mochila"]
+		var note := LoreSpot.new()
+		note.readable = false
+		note.entry = {"tipo": "nota"}
+		room.add_child(note)
+		note.name = "AdventurerNote"
+		note.global_position = spot["nota"]
+		if (room as DungeonFloor).light_2d():
+			# Dibujadas por código: reciben la luz 2D como el piso (sin normal, la antorcha las quema).
+			pack.material = Lighting.flat_material()
+			note.material = Lighting.flat_material()
+		camera.focus = pack
+		camera.focus_weight = 1.0
+		camera.focus_full = true
 	_sfx("crumble", 1.4)
 	# La mochila se ve un momento antes del diálogo (el cuadro tapa la mitad de abajo y en la mazmorra la cámara no se
 	# corre de la sala).
@@ -1388,7 +1408,12 @@ func _teach_skill(id: String, at: Vector2) -> void:
 	if not is_instance_valid(self):
 		return
 	var lines: Array = cfg.get("escena", [])
-	_scene_line(lines, 0, func() -> void: _learn_skill(id, true))
+	_scene_line(lines, 0, func() -> void:
+		if is_instance_valid(camera) and camera.focus == pack:
+			camera.focus = null
+			camera.focus_weight = 0.0
+			camera.focus_full = false
+		_learn_skill(id, true))
 
 
 ## Una línea de la escena y, con "Seguir", la próxima; al final, `done`.

@@ -130,12 +130,23 @@ func _lines() -> void:
 			_check(label.get_line_count() <= 3, "%s (%s): %d renglones" % [e["id"], loc, label.get_line_count()])
 			_check(main.dialog.text_bottom() <= main.dialog.options_top(), "%s (%s): el texto no queda debajo de Seguir" % [e["id"], loc])
 			main.dialog.close()
-		for k: String in ["ELIAS_ELEVEN_INTRO", "ELIAS_ELEVEN"]:
+		for k: String in ["ELIAS_ELEVEN_INTRO", "ELIAS_ELEVEN", "ELIAS_ELEVEN_HAND"]:
 			main.dialog.open("", "", tr(k), [{"text": tr("SECRET_OK")}])
 			main.dialog.skip_reveal()
 			await _frames(2)
 			_check((main.dialog.get("_text") as Label).get_line_count() <= 3, "%s (%s): hasta 3 renglones" % [k, loc])
 			main.dialog.close()
+	# Tocar Seguir antes de que el texto termine de aparecer no deja al próximo cuadro midiendo lo que se veía: uno de
+	# 3 renglones igual crece (antes el tercero quedaba a la altura del botón).
+	main.dialog.open("", "", tr("ELIAS_ELEVEN_HAND"), [{"text": tr("SECRET_OK")}])
+	await _frames(1)
+	main.dialog.press(0)
+	await _frames(2)
+	main.dialog.open(tr(Lore.kind_key(Lore.find("p2_platos"))), "", tr("LORE_P2_PLATES"), [{"text": tr("SECRET_OK")}])
+	main.dialog.skip_reveal()
+	await _frames(2)
+	_check((main.dialog.get("_text") as Label).get_line_count() == 3 and main.dialog.text_bottom() <= main.dialog.options_top(), "tras cerrar uno a medio aparecer, el de 3 renglones crece igual")
+	main.dialog.close()
 	TranslationServer.set_locale(was)
 	await _frames(2)
 
@@ -243,8 +254,13 @@ func _elias() -> void:
 	await _real(0.2)
 	_check_eq(main.dialog.text(), tr("ELIAS_ELEVEN"), "y Elías contesta")
 	_check_eq(main.dialog.speaker(), tr("NPC_ELDER"), "lo dice Elías")
+	await _tap(_dialog_button(), "…")
+	await _real(0.2)
+	_check_eq(main.dialog.text(), tr("ELIAS_ELEVEN_HAND"), "apoya la mano en el libro y no lo abre")
+	_check_eq(main.dialog.speaker(), "", "lo dice la narración")
 	await _tap(_dialog_button(), "Seguir")
 	await _real(0.2)
+	_check(not main.dialog.is_open(), "y termina")
 	_check_eq(int(Progress.story.get("once", 0)), 1, "queda dicho")
 	main.talk("anciano")
 	await _frames(2)

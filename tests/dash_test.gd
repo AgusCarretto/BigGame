@@ -137,6 +137,50 @@ func _initialize() -> void:
 	_check(p.dash_cooldown() < base, "con Agilidad, menos recarga (%.2f s)" % p.dash_cooldown())
 	_check(p.dash_cooldown() >= base * (1.0 - float(Attributes.effect("recarga_dash")["tope"])) - 0.001, "con tope")
 	_check(Attributes.effects("agilidad").size() == 3, "y la Agilidad ya nombra la recarga del dash")
+
+	_section("en la sala del Gusano: la mochila al pie de la pared y la nota clavada al lado")
+	var was: String = TranslationServer.get_locale()
+	for loc: String in ["es", "en"]:
+		TranslationServer.set_locale(loc)
+		for k: String in ["DASH_SCENE_1", "DASH_SCENE_2", "DASH_SCENE_3"]:
+			main.dialog.open("", "", tr(k), [{"text": tr("SECRET_OK")}])
+			main.dialog.skip_reveal()
+			await _frames(2)
+			_check((main.dialog.get("_text") as Label).get_line_count() <= 3, "%s (%s): hasta 3 renglones" % [k, loc])
+			_check(main.dialog.text_bottom() <= main.dialog.options_top(), "%s (%s): el texto no queda debajo de Seguir" % [k, loc])
+			main.dialog.close()
+	TranslationServer.set_locale(was)
+	main.go_to("zona1_piso3")
+	await _real(0.8)
+	main.dialog.close()
+	var df: DungeonFloor = main.room as DungeonFloor
+	for e: Variant in df.enemies_in("elite"):
+		(e as Node).set_physics_process(false)
+		(e as Node2D).visible = false
+	main.player.global_position = df.room_rect("elite").get_center() + Vector2(0, 200)
+	main.player.reset_physics_interpolation()
+	await _real(0.3)
+	_check_eq(df.current, "elite", "en la sala del Gusano")
+	var spot: Dictionary = df.pack_spot("elite")
+	var room_node: Room = df.rooms["elite"]
+	var o: Vector2 = FloorPlan.px_rect(df.plan.room("elite")).position
+	var pack_cell := Vector2i(((spot["mochila"] as Vector2) - o) / 32.0)
+	var note_cell := Vector2i(((spot["nota"] as Vector2) - o) / 32.0)
+	_check(room_node._is_floor(pack_cell) and room_node._face_row(pack_cell + Vector2i.UP) == 2, "la mochila, en el piso pegado a la pared norte")
+	_check(room_node._face_row(note_cell) == 2 and note_cell == pack_cell + Vector2i(1, -1), "la nota, en la pared, al lado")
+	_check(not room_node._occupied.has(pack_cell) and not room_node._occupied.has(note_cell) and not room_node._occupied.has(note_cell + Vector2i.UP), "sin decoración encima")
+	main.call("_teach_skill", "dash", main.player.global_position)
+	await _until(func() -> bool: return main.dialog.is_open(), 3.0)
+	var pack: Node2D = df.find_child("AdventurerPack", false, false) as Node2D
+	var note: LoreSpot = df.find_child("AdventurerNote", false, false) as LoreSpot
+	_check(pack != null and pack.global_position == spot["mochila"], "la mochila, en su lugar")
+	_check(note != null and note.global_position == spot["nota"] and note.use_point() == null, "la nota clavada, que no se lee aparte")
+	_check(main.camera.focus == pack and main.camera.focus_full, "la cámara las mira")
+	_check_eq(main.dialog.text(), tr("DASH_SCENE_1"), "y la escena")
+	for i: int in 3:
+		main.dialog.press(0)
+	await _frames(2)
+	_check(main.camera.focus == null, "al terminar, la cámara vuelve al jugador")
 	main.queue_free()
 	await _frames(2)
 	_finish()

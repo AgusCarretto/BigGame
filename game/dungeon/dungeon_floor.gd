@@ -501,7 +501,26 @@ func _lore_columns(room_id: String) -> Array[int]:
 	var out: Array[int] = []
 	for e: Dictionary in _lore_of(room_id):
 		out.append(int(e["x"]))
+	# Ajuste de R3.8: la columna de la mochila del aventurero y la de su nota, libres de decoración.
+	var x: int = int((plan.room(room_id).get("cfg", {}) as Dictionary).get("mochila", -1))
+	if x >= 0:
+		out.append_array([x, x + 1])
 	return out
+
+
+## Ajuste de R3.8: dónde queda la mochila del aventurero al vencer al Gusano ("mochila": columna en la sala del JSON
+## del piso): {"mochila": su pie, en el piso pegado a la pared norte; "nota": la baldosa de pared de al lado (origen de
+## LoreSpot)}. Vacío si la sala no tiene.
+func pack_spot(room_id: String) -> Dictionary:
+	if room_id == "" or plan.room(room_id).is_empty():
+		return {}
+	var r: Dictionary = plan.room(room_id)
+	var x: int = int((r.get("cfg", {}) as Dictionary).get("mochila", -1))
+	if x < 0:
+		return {}
+	var o: Vector2 = FloorPlan.px_rect(r).position
+	var t: float = FloorPlan.TILE
+	return {"mochila": o + Vector2(x * t + 12.0, 3.0 * t + 12.0), "nota": o + Vector2((x + 1) * t, 2.0 * t)}
 
 
 ## R3.8c: cada lectura va en la fila de abajo de la pared norte de su sala, en su columna; se lee desde el piso, con el

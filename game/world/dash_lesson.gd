@@ -121,6 +121,11 @@ class Pack extends Node2D:
 		var strap := Color(0.3, 0.19, 0.11)
 		# Sombra.
 		draw_rect(Rect2(-9, 3, 22, 3), Color(0, 0, 0, 0.3))
+		# Cascotes alrededor ("entre las piedras que dejó el gusano"): piedritas con su lado oscuro.
+		for r: Rect2 in [Rect2(-15, -1, 5, 4), Rect2(-12, 3, 3, 2), Rect2(14, 2, 4, 3), Rect2(-2, 4, 3, 2), Rect2(18, -2, 3, 3)]:
+			draw_rect(r, Color(0.36, 0.32, 0.28))
+			draw_rect(Rect2(r.position, Vector2(r.size.x, 1)), Color(0.52, 0.47, 0.41))
+			draw_rect(Rect2(r.position + Vector2(0, r.size.y - 1), Vector2(r.size.x, 1)), Color(0.2, 0.17, 0.15))
 		# Mochila: cuerpo, tapa caída y correa.
 		draw_rect(Rect2(-8, -8, 13, 11), dark)
 		draw_rect(Rect2(-7, -7, 11, 9), leather)

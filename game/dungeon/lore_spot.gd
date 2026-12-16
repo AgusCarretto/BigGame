@@ -22,12 +22,17 @@ const CHALK := Color(0.92, 0.9, 0.82, 0.6)
 var entry: Dictionary = {}
 ## Si la sala está en pelea (no se puede leer): lo pregunta en cada paso de física.
 var busy: Callable
+## Falso: solo el dibujo, sin botón de Leer (la nota del aventurero junto a su mochila, que se lee en la escena del dash).
+var readable: bool = true
 var _use: Interactable
 
 
 func _ready() -> void:
-	name = "Lore_" + str(entry.get("id", ""))
 	z_index = -15
+	if not readable:
+		queue_redraw()
+		return
+	name = "Lore_" + str(entry.get("id", ""))
 	_use = Interactable.new()
 	_use.name = "Use"
 	_use.verb = Interactable.Verb.READ
