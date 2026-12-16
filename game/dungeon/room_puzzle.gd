@@ -42,6 +42,9 @@ var player: Node2D
 var enemies: Callable
 var plates: Array[PressurePlate] = []
 var blocks: Array[PushBlock] = []
+## R3.8b: las celdas (del piso) pegadas al hueco de cada puerta de la sala: un bloque no entra ahí, así nunca tapa una
+## salida (tests/push_stuck_test.gd). Las pone DungeonFloor._build_puzzle.
+var door_front: Dictionary = {}
 var gates: Array[InnerGate] = []
 var torches: Array[FirePiece] = []
 var braziers: Array[FirePiece] = []
@@ -566,7 +569,7 @@ func _piece_at(t: Vector2i) -> bool:
 
 
 func _can_move(block: PushBlock, to: Vector2i) -> bool:
-	if _static_solid(to) or _piece_at(to):
+	if _static_solid(to) or _piece_at(to) or door_front.has(to):
 		return false
 	if pits and pits.has(to):
 		return false

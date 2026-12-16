@@ -24,7 +24,8 @@
 				"halfslash",
 				"jump",
 				"hurt",
-				"spellcast"
+				"spellcast",
+				"thrust"
 			]
 		},
 		"chica": {
@@ -50,7 +51,8 @@
 				"halfslash",
 				"jump",
 				"hurt",
-				"spellcast"
+				"spellcast",
+				"thrust"
 			]
 		},
 		"esqueleto": {

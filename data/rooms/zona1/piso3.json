@@ -285,10 +285,7 @@
 					"aparece": "resuelta"
 				}
 			],
-			"identidad": "El polvorín: dos antorchas en islas de piedra, rodeadas de pozos.",
-			"pista": {
-				"latido": "este"
-			}
+			"identidad": "El polvorín: dos antorchas en islas de piedra, rodeadas de pozos."
 		},
 		{
 			"id": "elite",
@@ -385,7 +382,8 @@
 				4
 			],
 			"lado": "E",
-			"tipo": "agrietada"
+			"tipo": "agrietada",
+			"pared": "visible"
 		},
 		{
 			"celda": [

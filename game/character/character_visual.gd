@@ -19,7 +19,12 @@ const FPS: Dictionary = {
 	"halfslash": 14.0, "jump": 14.0, "hurt": 9.0, "spellcast": 9.0, "shoot": 13.0,
 	# "sit" no es una animación: sus cuadros son poses distintas (en el piso, de rodillas, en una silla). Se queda fija.
 	"sit": 0.0,
+	"thrust": 12.0, "push": 5.0,
 }
+
+## R3.8b: animaciones armadas con cuadros de otra hoja. "push" (empujar una piedra): la estocada del generador, con el
+## cuerpo inclinado y los brazos adelante (cuadros 3 a 5), sin la espada (el jugador la esconde).
+const BORROWED: Dictionary = {"push": {"hoja": "thrust", "cuadros": [3, 4, 5, 4]}}
 
 ## Animaciones de estar quieto: una capa que no las tiene (el delantal de la tendera) muestra el primer cuadro de
 ## caminar, que es la pose de pie, en vez de desaparecer.
@@ -96,8 +101,9 @@ func layers() -> Array[Sprite2D]:
 
 
 func has_anim(name_: String) -> bool:
+	var sheet: String = _sheet_of(name_)
 	for s: Sprite2D in _layers:
-		if (s.get_meta("anims") as Dictionary).has(name_):
+		if (s.get_meta("anims") as Dictionary).has(sheet):
 			return true
 	return false
 
@@ -112,11 +118,12 @@ func play(name_: String, dir: Vector2 = Vector2.ZERO, speed_scale: float = 1.0, 
 		_time = 0.0
 		_loop = loop
 		_finished = false
+		var sheet: String = _sheet_of(name_)
 		for s: Sprite2D in _layers:
 			var anims: Dictionary = s.get_meta("anims")
-			var still: bool = not anims.has(name_) and name_ in STILL and anims.has("walk")
-			if anims.has(name_) or still:
-				var a: Dictionary = anims["walk" if still else name_]
+			var still: bool = not anims.has(sheet) and name_ in STILL and anims.has("walk")
+			if anims.has(sheet) or still:
+				var a: Dictionary = anims["walk" if still else sheet]
 				s.texture = load(a["png"])
 				s.hframes = int(a["frames"])
 				s.vframes = int(a["filas"])
@@ -125,6 +132,11 @@ func play(name_: String, dir: Vector2 = Vector2.ZERO, speed_scale: float = 1.0, 
 			else:
 				s.visible = false
 	_apply_frame()
+
+
+## La hoja de una animación (la suya o, si es prestada, la de BORROWED).
+static func _sheet_of(name_: String) -> String:
+	return str(BORROWED[name_]["hoja"]) if BORROWED.has(name_) else name_
 
 
 ## Reproduce una vez, a la velocidad justa para que dure `seconds`.
@@ -161,6 +173,11 @@ func advance(delta: float) -> void:
 		_apply_frame()
 		return
 	var f: int = int(_time * fps)
+	if BORROWED.has(anim):
+		var seq: Array = BORROWED[anim]["cuadros"]
+		frame = int(seq[f % seq.size()])
+		_apply_frame()
+		return
 	if _loop:
 		# El cuadro 0 de walk es "de pie": se muestra al arrancar y el ciclo sigue del 1 al último.
 		var from: int = mini(LOOP_FROM.get(anim, 0), n - 1)
@@ -208,7 +225,7 @@ func set_hidden(prefix: String, hidden: bool) -> void:
 		_hidden.append(prefix)
 	for s: Sprite2D in _layers:
 		if String(s.name).begins_with(prefix):
-			s.visible = not hidden and s.texture != null and (s.get_meta("anims") as Dictionary).has(anim)
+			s.visible = not hidden and s.texture != null and (s.get_meta("anims") as Dictionary).has(_sheet_of(anim))
 
 
 ## Brillo de las capas cuyo nombre empieza con `prefix` (`weapon` = el arma). 0 lo apaga.

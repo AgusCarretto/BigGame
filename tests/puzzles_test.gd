@@ -1,4 +1,4 @@
-extends "res://tests/test_base.gd"
+extends "res://tests/touch_base.gd"
 ## @lento
 ## Mazmorra, hito M2 (docs/diseno/mazmorra-zona1.md, §6): las salas de prueba de cada puzzle del piso de prueba.
 ## Oleadas con humo, palancas a golpe de espada (fija, de tiempo y que alternan), placas (jugador, bloque, barril y
@@ -108,18 +108,22 @@ func _plates_and_blocks() -> void:
 	var heavy: PushBlock = _block(b, Vector2i(9, 6))
 	var origin: Vector2i = (b.room["rect"] as Rect2i).position
 	_check(light != null and heavy != null, "un bloque liviano y uno pesado")
-	# Empujar hacia abajo: parado arriba del bloque, caminando contra él.
+	# R3.8b: empujar hacia abajo: parado arriba del bloque, manteniendo "Empujar" con el dedo.
 	await _push(light, Vector2i.DOWN)
-	_check_eq(light.tile, origin + Vector2i(12, 6), "caminar contra el bloque 0,4 s lo corre un tile")
+	_check_eq(light.tile, origin + Vector2i(12, 6), "mantener Empujar lo corre un tile")
+	_check(main.player.state == Player.State.FREE and not light.busy, "al soltar, termina el tile y para")
+	var heavy_said: Array[bool] = [false]
+	heavy.heavy_pushed.connect(func(_b: PushBlock) -> void: heavy_said[0] = true)
 	await _push(heavy, Vector2i.RIGHT)
 	_check_eq(heavy.tile, origin + Vector2i(9, 6), "el pesado no se mueve")
+	_check(heavy_said[0] and main.player.state == Player.State.FREE, "tiembla, avisa y suelta al jugador")
 	await _push(light, Vector2i.DOWN)
 	_check(not b.is_solved(), "todavía no está en la placa")
 	await _goto("galeria", Vector2(400, 0))
 	await _goto("bloques", Vector2(-200, 60))
 	_check_eq(light.tile, origin + Vector2i(12, 5), "salir y volver a entrar reinicia la sala")
-	for i: int in 3:
-		await _push(light, Vector2i.DOWN)
+	await _push(light, Vector2i.DOWN, 3)
+	_check_eq(light.tile, origin + Vector2i(12, 8), "manteniendo, empuja tres tiles seguidos")
 	_check(b.plates[0].down, "con el bloque encima, la placa se hunde")
 	_check(b.is_solved() and df.doors["4,3,W"].is_open, "resuelta: se abre la reja verde")
 	await _goto("galeria", Vector2(400, 0))
@@ -281,18 +285,30 @@ func _block(p: RoomPuzzle, local: Vector2i) -> PushBlock:
 	return null
 
 
-## Para al jugador del lado contrario y camina contra el bloque hasta que se corre (o 0,8 s).
-func _push(b: PushBlock, dir: Vector2i) -> void:
+## R3.8b: para al jugador del lado contrario, mantiene "Empujar" con el dedo (un toque de verdad sobre el botón de
+## acción) hasta que el bloque avanza `tiles` y suelta; espera a que termine el tile.
+func _push(b: PushBlock, dir: Vector2i, tiles: int = 1) -> void:
 	var from: Vector2i = b.tile
-	var center: Vector2 = Vector2(b.tile * 32) + Vector2(16, 16)
-	main.player.global_position = center - Vector2(dir) * 24.0 + (Vector2(0, 4) if dir.x != 0 else Vector2(0, 2 if dir.y < 0 else -4))
+	main.player.global_position = b.stand_point(dir) - Vector2(dir) * 3.0
 	main.player.reset_physics_interpolation()
-	main.player.move_input = Vector2(dir)
-	var end: int = Time.get_ticks_msec() + 800
-	while Time.get_ticks_msec() < end and b.tile == from:
+	await _frames(4)
+	var rects: Dictionary = main.controls.button_rects()
+	if not rects.has(&"action") or main.controls.interact_text != tr("VERB_PUSH"):
+		_check(false, "junto a la piedra, el botón dice Empujar")
+		return
+	var at: Vector2 = root.get_final_transform() * (rects[&"action"] as Rect2).get_center()
+	_touch(at, true)
+	var end: int = Time.get_ticks_msec() + 600
+	while Time.get_ticks_msec() < end and not b.busy:
 		await physics_frame
-	main.player.move_input = Vector2.ZERO
-	await _real(0.25)
+	end = Time.get_ticks_msec() + 900 * tiles
+	while Time.get_ticks_msec() < end and b.busy and absi((b.tile - from).x) + absi((b.tile - from).y) < tiles:
+		await physics_frame
+	_touch(at, false)
+	end = Time.get_ticks_msec() + 1500
+	while Time.get_ticks_msec() < end and b.busy:
+		await physics_frame
+	await _real(0.1)
 
 
 func _frames(n: int) -> void:

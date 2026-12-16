@@ -2,7 +2,7 @@ class_name ActionIcon
 ## R3.2: el ícono del botón de acción, dibujado con rayitas (pixel art de 1 a 2 px, sin textura): un globo de diálogo
 ## para hablar, una puerta para entrar y salir, flechas para bajar y subir, un cofre para abrir, una mano para levantar
 ## y tocar, un anzuelo para pescar (y un carrete mientras se pesca), un libro para leer, una palanca y una Z para
-## descansar.
+## descansar; R3.8b: una piedra con una flecha para empujar.
 
 const INK: Color = Color(1.0, 0.95, 0.82, 0.95)
 const DARK: Color = Color(0.1, 0.07, 0.06, 0.9)
@@ -33,6 +33,8 @@ static func draw_icon(n: CanvasItem, c: Vector2, reeling: bool, verb: int) -> vo
 			_lever(n, c)
 		Interactable.Verb.REST:
 			_rest(n, c)
+		Interactable.Verb.PUSH:
+			_push(n, c)
 		_:
 			_hand(n, c)
 
@@ -105,3 +107,11 @@ static func _lever(n: CanvasItem, c: Vector2) -> void:
 
 static func _rest(n: CanvasItem, c: Vector2) -> void:
 	_poly(n, [c + Vector2(-6, -7), c + Vector2(6, -7), c + Vector2(-6, 8), c + Vector2(6, 8)])
+
+
+## Empujar: una piedra con una flecha que la empuja desde la izquierda.
+static func _push(n: CanvasItem, c: Vector2) -> void:
+	_poly(n, [c + Vector2(-1, -7), c + Vector2(10, -7), c + Vector2(10, 8), c + Vector2(-1, 8), c + Vector2(-1, -7)])
+	n.draw_rect(Rect2(c + Vector2(2, -4), Vector2(5, 2)), INK)
+	_poly(n, [c + Vector2(-12, 1), c + Vector2(-4, 1)])
+	_poly(n, [c + Vector2(-7, -3), c + Vector2(-3, 1), c + Vector2(-7, 5)])

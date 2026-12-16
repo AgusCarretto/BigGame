@@ -88,7 +88,7 @@ func _part_a() -> void:
 		await _wait(0.2)
 		await _shot("equipo_pedazos")
 	main.inventory.close()
-	# La pared agrietada del polvorín (piso 3), con el latido rojo.
+	# La pared agrietada del polvorín (piso 3). R3.8b: ya no late (solo un detalle fuera de lugar).
 	main.call("_new_incursion", 3)
 	await _until(func() -> bool: return main.room is DungeonFloor, 8.0)
 	await _wait(1.0)
@@ -98,11 +98,6 @@ func _part_a() -> void:
 	var r: Rect2 = df.room_rect("explosivos")
 	_place(Vector2(r.end.x - 90, r.get_center().y + 20))
 	await _wait(1.2)
-	await _until(func() -> bool:
-		for d: Node in df.doors.values():
-			if (d as Door).beat and (d as Door).beat_level() > 0.85:
-				return true
-		return false, 2.0)
 	await _shot("pared_latido")
 
 

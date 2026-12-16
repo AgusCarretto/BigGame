@@ -49,7 +49,7 @@ const SLIDE: float = 0.3
 const PUZZLES_PATH: String = "res://data/puzzles.json"
 ## Cuánto tiene que alejarse el jugador del hueco de la puerta antes de que baje la reja (px).
 const GATE_CLEAR: float = 14.0
-const TILES_PATH: String = "res://data/art/tiles.json"
+const WALL_DOORS: Array[String] = ["muro_falso", "agrietada"]
 const OSARIO_TEX: Texture2D = preload("res://assets/propio/osario.png")
 
 var plan_path: String = "res://data/rooms/zona1/prueba.json"
@@ -112,11 +112,10 @@ func _ready() -> void:
 	var ambient := CanvasModulate.new()
 	ambient.color = Room.ambient_color(recipe)
 	add_child(ambient)
-	var faces: Array = _wall_faces()
 	for r: Dictionary in plan.rooms:
 		_build_room(r)
 	for d: Dictionary in plan.doors:
-		_build_door(d, faces)
+		_build_door(d)
 	for r: Dictionary in plan.rooms:
 		_build_things(r)
 		_build_puzzle(r)
@@ -136,10 +135,7 @@ func _ready() -> void:
 		var dust: String = str((r["cfg"].get("pista", {}) as Dictionary).get("polvo", ""))
 		if dust != "":
 			_dust_hint(r, dust)
-		# R3.7a: detrás de esa pared agrietada hay un pedazo de corazón: las grietas laten en rojo.
-		var beat: String = str((r["cfg"].get("pista", {}) as Dictionary).get("latido", ""))
-		if beat != "":
-			_beat_hint(r, beat)
+		_wall_decoys(r)
 	if light_2d():
 		Lighting.dress(self)
 
@@ -218,6 +214,7 @@ func _build_room(r: Dictionary) -> void:
 	room.reserved_extra = _door_cells(r) + RoomPuzzle.reserved_cells(r) + _eco_cells(r)
 	room.position = FloorPlan.px_rect(r).position
 	room.rails = r["cfg"].get("rieles", [])
+	room.sealed = _sealed_cells(r)
 	add_child(room)
 	rooms[r["id"]] = room
 	# Pista de un muro falso: la llama de la antorcha más cercana se inclina hacia él.
@@ -240,6 +237,22 @@ func _build_room(r: Dictionary) -> void:
 		_start_spawn = room.player_spawn() + room.position
 
 
+## R3.8b: las celdas del piso de la sala (en tiles del piso) pegadas al hueco de cada puerta, incluidas las paredes
+## secretas: ahí no entra un bloque empujado (RoomPuzzle.door_front).
+static func door_front_cells(fp: FloorPlan, r: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	var rect: Rect2i = r["rect"]
+	for d: Dictionary in fp.doors_of(r["id"]):
+		var g: Rect2i = d["gap"]
+		var inward: Vector2i = -(FloorPlan.SIDES[FloorPlan.side_from(d, r["id"])] as Vector2i)
+		for y: int in range(g.position.y, g.end.y):
+			for x: int in range(g.position.x, g.end.x):
+				var c: Vector2i = Vector2i(x, y) + inward
+				if rect.has_point(c) and not g.has_point(c):
+					out[c] = true
+	return out
+
+
 ## Celdas (locales) del hueco de cada puerta y las dos de adelante, para que la decoración no las tape.
 func _door_cells(r: Dictionary) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
@@ -256,28 +269,14 @@ func _door_cells(r: Dictionary) -> Array[Vector2i]:
 	return out
 
 
-## Las tres caras de la pared de la receta (para que el muro falso y la pared agrietada se vean como la pared).
-func _wall_faces() -> Array:
-	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
-	var cfg: Dictionary = recipe["pared"]
-	var entry: Dictionary = atlas[cfg["recorte"]]
-	var tex: Texture2D = load(entry["png"])
-	var out: Array = []
-	for row: Array in cfg["cara"]:
-		var p: Array = entry["piezas"][row[0]]
-		out.append([tex, Rect2(p[0], p[1], p[2], p[3])])
-	return out
-
-
-func _build_door(d: Dictionary, faces: Array) -> void:
+func _build_door(d: Dictionary) -> void:
 	var door := Door.new()
 	# La reja de combate arranca levantada: baja al entrar.
 	door.setup(d, d["tipo"] == "reja_combate" or DungeonState.is_open(floor_id, d["id"]))
-	door.wall_faces = faces
-	door.wall_top = Color(recipe["pared"]["tope"])
-	door.wall_edge = Color(recipe["pared"]["borde"])
 	door.use_requested.connect(_on_door_use)
 	door.struck.connect(_on_door_struck)
+	if d["tipo"] in WALL_DOORS:
+		door.opened.connect(_on_wall_opened.bind(d))
 	add_child(door)
 	doors[d["id"]] = door
 	_door_emblem(door, d)
@@ -610,6 +609,7 @@ func _build_puzzle(r: Dictionary) -> void:
 	p.values = values
 	p.host = self
 	p.enemies = enemies_in.bind(str(r["id"]))
+	p.door_front = door_front_cells(plan, r)
 	add_child(p)
 	p.build()
 	puzzles[r["id"]] = p
@@ -1189,8 +1189,10 @@ func explode(pos: Vector2, kind: String = "barril") -> void:
 func _on_door_struck(door: Door) -> void:
 	var face: Rect2 = door.struck_face()
 	if door.tipo == "agrietada":
-		sound.emit("hit", 0.6)
-		DungeonFx.dust(self, face, 6)
+		# R3.8b: suena hueca y cae polvo, como el muro falso, pero la espada no la rompe (hace falta una explosión).
+		sound.emit("hollow", 0.9)
+		DungeonFx.dust(self, face, 12)
+		door.wobble()
 		return
 	door.hits += 1
 	var need: int = int(values.get("muro_falso", {}).get("golpes", 3))
@@ -1283,17 +1285,14 @@ func debug_open_room() -> int:
 	return n
 
 
-## Si la sala tiene un secreto sin descubrir: etiqueta "secreto", una pared agrietada o un muro falso cerrados, o un
-## cofre escondido sin abrir.
+## Si la sala tiene un secreto sin descubrir: etiqueta "secreto" o un cofre escondido sin abrir. R3.8b: las paredes
+## secretas no cuentan (la brújula no las delata: solo se ven por su detalle fuera de lugar).
 func has_secret(room_id: String) -> bool:
 	var r: Dictionary = plan.room(room_id)
 	if r.is_empty():
 		return false
 	if (r["etiquetas"] as Array).has("secreto"):
 		return true
-	for d: Dictionary in plan.doors_of(room_id):
-		if d["tipo"] in ["agrietada", "muro_falso"] and not (doors[d["id"]] as Door).is_open:
-			return true
 	var list: Array = r["cfg"].get("cofres", [])
 	for i: int in list.size():
 		if bool(list[i].get("oculto", false)) and not DungeonState.chest_opened(floor_id, "%s:%d" % [room_id, i]):
@@ -1319,6 +1318,7 @@ func map_info() -> Dictionary:
 		out_doors.append({"id": d["id"], "eje": d["eje"], "celda": d["celda"], "tipo": d["tipo"], "abierta": door.is_open, "vista": seen})
 	var out_chests: Array = []
 	var marks: Array = []
+	var hidden: Dictionary = hidden_rooms()
 	for r: Dictionary in plan.rooms:
 		var list: Array = r["cfg"].get("cofres", [])
 		var spots: Array[Vector2i] = FloorPlan.letters(r, "C")
@@ -1328,10 +1328,10 @@ func map_info() -> Dictionary:
 			var opened: bool = chest_open(str(r["id"]), i)
 			if opened:
 				out_chests.append({"celda": at, "contenido": list[i]["contenido"]})
-			elif DungeonState.has_compass():
+			elif DungeonState.has_compass() and not hidden.has(r["id"]):
 				var kind: String = str(list[i]["contenido"])
 				marks.append({"celda": at, "sala": r["id"], "tipo": kind if kind in ["llave", "llave_grande"] else "cofre"})
-		if DungeonState.has_compass() and (r["etiquetas"] as Array).has("elite"):
+		if DungeonState.has_compass() and (r["etiquetas"] as Array).has("elite") and not hidden.has(r["id"]):
 			var beaten: bool = DungeonState.is_cleared(floor_id, str(r["id"]))
 			marks.append({"celda": Vector2(r["celda"]) + Vector2(r["tam"]) / 2.0, "sala": r["id"], "tipo": "elite_vencido" if beaten else "elite"})
 	var size := Vector2i.ZERO
@@ -1340,12 +1340,79 @@ func map_info() -> Dictionary:
 	return {"salas": out_rooms, "puertas": out_doors, "cofres": out_chests, "brujula": marks, "tam": size, "llaves": DungeonState.keys(floor_id), "llave_grande": DungeonState.has_big_key(floor_id), "jugador": _player.global_position / (Vector2(FloorPlan.CELL) * FloorPlan.TILE) if _player and is_instance_valid(_player) else Vector2(-1, -1)}
 
 
-## R3.7a: la pared agrietada de ese lado de la sala ("oeste", "este", "norte" o "sur") late en rojo (Door.set_beat).
-func _beat_hint(r: Dictionary, side: String) -> void:
-	var want: String = {"oeste": "W", "este": "E", "norte": "N", "sur": "S"}.get(side, "")
+## R3.8b: las salas que todavía no se pueden ver sin descubrir un secreto: las que no se alcanzan desde la entrada sin
+## pasar por un muro falso o una pared agrietada secretos y cerrados (las demás puertas cuentan como pasables, aunque
+## tengan llave). Las visitadas nunca están escondidas. La brújula no marca nada en ellas.
+func hidden_rooms() -> Dictionary:
+	var seen: Dictionary = {}
+	var todo: Array = [str(plan.data.get("inicio", ""))]
+	for r: Dictionary in plan.rooms:
+		if DungeonState.visited(floor_id, r["id"]):
+			todo.append(str(r["id"]))
+	while not todo.is_empty():
+		var rid: String = todo.pop_back()
+		if seen.has(rid) or plan.room(rid).is_empty():
+			continue
+		seen[rid] = true
+		for d: Dictionary in plan.doors_of(rid):
+			var secret: bool = d["tipo"] in WALL_DOORS and str((d["cfg"] as Dictionary).get("pared", "secreta")) == "secreta"
+			if secret and not (doors[d["id"]] as Door).is_open:
+				continue
+			todo.append(FloorPlan.other(d, rid))
+	var out: Dictionary = {}
+	for r: Dictionary in plan.rooms:
+		if not seen.has(r["id"]):
+			out[r["id"]] = true
+	return out
+
+
+## R3.8b: las celdas (de la sala) que tapa un muro falso o una pared agrietada cerrados. La sala las dibuja con su pared
+## (mismo ladrillo, tinte, luz, tope y sombra) hasta que se abren (_on_wall_opened).
+func _sealed_cells(r: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
 	for d: Dictionary in plan.doors_of(r["id"]):
-		if d["tipo"] == "agrietada" and FloorPlan.side_from(d, r["id"]) == want and doors.has(d["id"]):
-			(doors[d["id"]] as Door).set_beat(true)
+		if d["tipo"] in WALL_DOORS and not DungeonState.is_open(floor_id, d["id"]):
+			for c: Vector2i in _gap_cells_in(d, r):
+				out[c] = true
+	return out
+
+
+## Las celdas del hueco de esa puerta que caen en esa sala (locales a la sala).
+func _gap_cells_in(d: Dictionary, r: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var rect: Rect2i = r["rect"]
+	var g: Rect2i = d["gap"]
+	for y: int in range(g.position.y, g.end.y):
+		for x: int in range(g.position.x, g.end.x):
+			if rect.has_point(Vector2i(x, y)):
+				out.append(Vector2i(x, y) - rect.position)
+	return out
+
+
+func _on_wall_opened(_door: Door, d: Dictionary) -> void:
+	for rid: String in [d["a"], d["b"]]:
+		if rooms.has(rid):
+			(rooms[rid] as Room).unseal(_gap_cells_in(d, plan.room(rid)))
+
+
+## R3.8b: unos pocos detalles fuera de lugar también en paredes macizas (`"pared": {"senuelos"}` en puzzles.json: cuántos
+## por sala, en promedio), para que "detalle = secreto" no sea una regla fija. Sorteados con la semilla del piso, lejos de
+## las puertas y de la pared norte con lecturas.
+func _wall_decoys(r: Dictionary) -> void:
+	var per_room: float = float((values.get("pared", {}) as Dictionary).get("senuelos", 0.0))
+	var room: Room = rooms[r["id"]]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s:%s:senuelo" % [floor_id, r["id"]])
+	var count: int = int(per_room) + (1 if rng.randf() < per_room - floorf(per_room) else 0)
+	var spots: Array = room.decoy_spots()
+	for i: int in count:
+		if spots.is_empty():
+			return
+		var s: Array = spots.pop_at(rng.randi_range(0, spots.size() - 1))
+		var wd := WallDetail.new().setup(WallDetail.kind_for(rng.randi()), s[0], s[1], rng.randi())
+		wd.name = "Senuelo%d" % i
+		wd.z_index = -15
+		room.add_child(wd)
 
 
 # --- Gruta (M5.1) ---

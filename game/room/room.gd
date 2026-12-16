@@ -24,6 +24,11 @@ var reserved_extra: Array[Vector2i] = []
 ## en el piso (recorte "minas", riel_h y riel_v) y la decoración no va encima.
 var rails: Array = []
 var own_ambient: bool = true
+## R3.8b: celdas (de la sala) del hueco de un muro falso o una pared agrietada cerrados. Se dibujan con la pared de la
+## sala (mismo ladrillo, tinte, normales, tope y sombra) hasta que se abren (`unseal`). No chocan: choca la puerta.
+var sealed: Dictionary = {}
+## R3.8c: columnas de la pared norte con una lectura (ahí no va decoración colgada).
+var lore_columns: Array[int] = []
 
 var recipe: Dictionary
 var _tile: int = 32
@@ -332,7 +337,7 @@ func _build_walls() -> void:
 	var cfg: Dictionary = recipe["pared"]
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(_tile, _tile)
-	var src_id: int = _add_source(ts, cfg["recorte"])
+	_wall_src = _add_source(ts, cfg["recorte"])
 	var faces := TileMapLayer.new()
 	faces.name = "WallFaces"
 	faces.tile_set = ts
@@ -340,29 +345,71 @@ func _build_walls() -> void:
 	# Pulido M5.2: la receta puede teñir la piedra (en las minas, la de las galerías queda más oscura y terrosa).
 	faces.modulate = Color(str(cfg.get("tinte", "#ffffff")))
 	add_child(faces)
-	var tops: Array[Vector2i] = []
-	for y: int in _size.y:
-		for x: int in _size.x:
-			var c := Vector2i(x, y)
-			var row: int = _face_row(c)
-			if row >= 0:
-				var variants: Array = cfg["cara"][row]
-				faces.set_cell(c, src_id, _atlas_coords(cfg["recorte"], variants[x % variants.size()]))
-			elif _is_wall(c):
-				tops.append(c)
 	var top_node := WallTops.new()
 	top_node.name = "WallTops"
 	top_node.z_index = -16
-	top_node.setup(tops, _tile, Color(cfg["tope"]), Color(cfg["borde"]), int(cfg["borde_ancho"]), _is_wall)
 	add_child(top_node)
 	var shadows := WallShadows.new()
 	shadows.name = "WallShadows"
 	shadows.z_index = -18
-	shadows.setup(_shadow_quads(cfg["sombra"]))
 	add_child(shadows)
+	_paint_walls()
 	_build_wall_collision()
 	if _light_shadows():
 		_build_wall_occluders()
+
+
+var _wall_src: int = 0
+## R3.8b: el esqueleto colgado de decoración (ver _hang_broken).
+const HANGING_CUT: float = 40.0
+const HANGING_LIFT: float = 8.0
+const HANGING_TONE: Color = Color(0.4, 0.37, 0.36)
+
+
+## Caras, topes y sombras de la pared (también las celdas selladas). Se vuelve a pintar al abrir un muro falso.
+func _paint_walls() -> void:
+	var cfg: Dictionary = recipe["pared"]
+	var faces: TileMapLayer = get_node("WallFaces")
+	faces.clear()
+	var tops: Array[Vector2i] = []
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			var row: int = _drawn_face_row(c)
+			if row >= 0:
+				var variants: Array = cfg["cara"][row]
+				faces.set_cell(c, _wall_src, _atlas_coords(cfg["recorte"], variants[x % variants.size()]))
+			elif _wall_drawn(c):
+				tops.append(c)
+	(get_node("WallTops") as WallTops).setup(tops, _tile, Color(cfg["tope"]), Color(cfg["borde"]), int(cfg["borde_ancho"]), _wall_drawn)
+	(get_node("WallShadows") as WallShadows).setup(_shadow_quads(cfg["sombra"]))
+
+
+## R3.8b: deja de dibujar como pared esas celdas (el muro falso o la pared agrietada se abrió).
+func unseal(cells: Array) -> void:
+	var changed: bool = false
+	for c: Vector2i in cells:
+		changed = sealed.erase(c) or changed
+	if changed and is_inside_tree():
+		_paint_walls()
+
+
+## Lo que se dibuja como pared: la pared y las celdas selladas.
+func _wall_drawn(c: Vector2i) -> bool:
+	return _is_wall(c) or sealed.has(c)
+
+
+## Como _face_row, pero contando las celdas selladas como pared.
+func _drawn_face_row(c: Vector2i) -> int:
+	if not _wall_drawn(c):
+		return -1
+	for k in 3:
+		var all_wall := true
+		for j in k:
+			all_wall = all_wall and _wall_drawn(c + Vector2i(0, j + 1))
+		if all_wall and not _wall_drawn(c + Vector2i(0, k + 1)):
+			return 2 - k
+	return -1
 
 
 ## Si las antorchas proyectan sombras de luz (receta → antorcha → luz → sombras). Apagadas por defecto: en 2D se
@@ -382,14 +429,14 @@ func _shadow_quads(cfg: Dictionary) -> Array:
 	for y: int in _size.y:
 		for x: int in _size.x:
 			var c := Vector2i(x, y)
-			if not _is_floor(c):
+			if not _is_floor(c) or sealed.has(c):
 				continue
 			var o := Vector2(c * _tile)
-			if _face_row(c + Vector2i.UP) == 2:
+			if _drawn_face_row(c + Vector2i.UP) == 2:
 				quads.append([PackedVector2Array([o, o + Vector2(_tile, 0), o + Vector2(_tile, h), o + Vector2(0, h)]), PackedColorArray([dark, dark, clear, clear])])
-			if _is_wall(c + Vector2i.LEFT):
+			if _wall_drawn(c + Vector2i.LEFT):
 				quads.append([PackedVector2Array([o, o + Vector2(w, 0), o + Vector2(w, _tile), o + Vector2(0, _tile)]), PackedColorArray([side_dark, clear, clear, side_dark])])
-			if _is_wall(c + Vector2i.RIGHT):
+			if _wall_drawn(c + Vector2i.RIGHT):
 				var r := o + Vector2(_tile, 0)
 				quads.append([PackedVector2Array([r - Vector2(w, 0), r, r + Vector2(0, _tile), r + Vector2(-w, _tile)]), PackedColorArray([clear, side_dark, side_dark, clear])])
 	return quads
@@ -845,6 +892,8 @@ func _build_decor() -> void:
 					s.centered = false
 					s.position = Vector2(c * _tile)
 					s.flip_h = rule["donde"] == "esquina" and c.x < _size.x / 2
+					if str(rule["pieza"]) == "colgado":
+						_hang_broken(s)
 					wall_layer.add_child(s)
 				_:
 					if rule.has("choca"):
@@ -857,6 +906,43 @@ func _build_decor() -> void:
 						floor_layer.add_child(s)
 						if rule.has("brillo"):
 							_add_glow(s.position + Vector2(0, -6), rule["brillo"])
+
+
+## R3.8b: el esqueleto colgado de decoración no tiene que parecer un enemigo: roto (sin piernas), más oscuro y más
+## arriba, pegado a la pared (los pies ya no llegan al piso).
+func _hang_broken(s: Sprite2D) -> void:
+	s.region_rect = Rect2(s.region_rect.position, Vector2(s.region_rect.size.x, HANGING_CUT))
+	s.position.y -= HANGING_LIFT
+	s.modulate = HANGING_TONE
+
+
+## R3.8c: si esa columna de la pared norte (o una pegada) tiene una lectura.
+func _near_lore(x: int) -> bool:
+	for lx: int in lore_columns:
+		if absi(lx - x) <= 1:
+			return true
+	return false
+
+
+## R3.8b: lugares de pared maciza para un detalle de señuelo (DungeonFloor._wall_decoys): [área en píxeles de la sala,
+## si es cara]. Caras de la pared norte (fila del medio y de abajo) libres de decoración, antorchas y lecturas, y topes de
+## las paredes de los costados con piso adelante; nunca cerca de una puerta.
+func decoy_spots() -> Array:
+	var out: Array = []
+	for y: int in _size.y:
+		for x: int in _size.x:
+			var c := Vector2i(x, y)
+			if _face_row(c) == 1 and _face_row(c + Vector2i.LEFT) >= 0 and _face_row(c + Vector2i.RIGHT) >= 0 \
+					and not _occupied.has(c) and not _near_lore(x) and not (c + Vector2i(0, 2)) in _reserved \
+					and _char(c) != "T" and _char(c + Vector2i.LEFT) != "T" and _char(c + Vector2i.RIGHT) != "T":
+				out.append([Rect2(Vector2(c * _tile), Vector2(_tile, _tile * 2)), true])
+			for dx: int in [-1, 1]:
+				var inward := Vector2i(-dx, 0)
+				if (x == 0 and dx < 0 or x == _size.x - 1 and dx > 0) and _is_wall(c) and _is_floor(c + inward) \
+						and _is_wall(c + Vector2i.UP) and _is_wall(c + Vector2i.DOWN) and _face_row(c) < 0 \
+						and not (c + inward) in _reserved and not (c + inward + Vector2i.UP) in _reserved and not (c + inward + Vector2i.DOWN) in _reserved:
+					out.append([Rect2(Vector2(c * _tile), Vector2(_tile, _tile)), false])
+	return out
 
 
 ## M5.1: resplandor aditivo de algo que brilla en el piso (hongos): {color, energia, escala}. Sin PointLight2D (cada luz
@@ -903,7 +989,7 @@ func _candidates(rule: Dictionary) -> Array[Vector2i]:
 				continue
 			match str(rule["donde"]):
 				"pared_norte":
-					if _face_row(c) == 1 and not torch_cols.has(x) and _face_row(c + Vector2i.LEFT) >= 0 and _face_row(c + Vector2i.RIGHT) >= 0:
+					if _face_row(c) == 1 and not torch_cols.has(x) and not _near_lore(x) and _face_row(c + Vector2i.LEFT) >= 0 and _face_row(c + Vector2i.RIGHT) >= 0:
 						out.append(c)
 				"esquina":
 					if _face_row(c) == 2 and (_is_wall(c + Vector2i(-1, 1)) or _is_wall(c + Vector2i(1, 1))):

@@ -485,6 +485,14 @@ func _build_bridge() -> void:
 		s.position = Vector2(r.get_center().x - piece.size.x / 2.0, minf(y, r.end.y + 10.0 - piece.size.y))
 		deck.add_child(s)
 		y += piece.size.y - 24.0
+	# R3.8b: un remate de piedra en cada punta apoya el tablero en la orilla (antes, arriba se veía agua entre las
+	# tablas y el camino).
+	# Arriba, las tablas del dibujo empiezan unos 11 px más abajo que el recorte (lo de antes son los postes).
+	for e: Array in [[r.position.y + 1.0, Vector2.UP], [r.end.y + 10.0, Vector2.DOWN]]:
+		var end := BridgeEnd.new().setup(piece.size.x - 8.0, e[1])
+		end.name = "BridgeEnd"
+		end.position = Vector2(r.get_center().x, e[0]).round()
+		deck.add_child(end)
 	# Las celdas del puente son más anchas que el tablero: a los costados queda agua, que frena como la del arroyo
 	# (con la misma orilla arriba y abajo). Los postes del tablero tampoco se pisan.
 	var rail: float = 6.0
@@ -612,6 +620,12 @@ func _build_log_bridge() -> void:
 		s.position = Vector2(minf(x, r.end.x + 10.0 - piece.size.y / 2.0), r.get_center().y).round()
 		deck.add_child(s)
 		x += piece.size.y - 24.0
+	# R3.8b: el mismo remate de piedra en las dos orillas.
+	for e: Array in [[r.position.x - 10.0, Vector2.LEFT], [r.end.x + 10.0, Vector2.RIGHT]]:
+		var end := BridgeEnd.new().setup(piece.size.x - 8.0, e[1])
+		end.name = "BridgeEnd"
+		end.position = Vector2(e[0], r.get_center().y).round()
+		deck.add_child(end)
 
 
 ## Arma la grilla de caminos (con las colisiones ya registradas) y pone a cada uno donde le toca a esta hora.

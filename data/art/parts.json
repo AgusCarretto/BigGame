@@ -58,6 +58,12 @@
 						"frame": 64,
 						"frames": 7,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": null
@@ -189,6 +195,12 @@
 						"frame": 64,
 						"frames": 7,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -315,6 +327,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/legs/pants/male/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/legs/pants/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -443,6 +461,12 @@
 						"frame": 64,
 						"frames": 7,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/feet/boots/basic/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -569,6 +593,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/male/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -697,6 +727,12 @@
 						"frame": 64,
 						"frames": 7,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/human/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -817,6 +853,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/head/faces/male/neutral/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/head/faces/male/neutral/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -944,6 +986,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/hair/parted3/adult/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/hair/parted3/adult/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -1146,6 +1194,12 @@
 						"frame": 64,
 						"frames": 7,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": null
@@ -1245,6 +1299,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/hair/ponytail2/adult/bg/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/hair/ponytail2/adult/bg/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -1404,6 +1464,12 @@
 						"frame": 64,
 						"frames": 7,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/female/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -1530,6 +1596,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/legs/pants/thin/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/legs/pants/thin/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -1658,6 +1730,12 @@
 						"frame": 64,
 						"frames": 7,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/feet/boots/basic/thin/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -1784,6 +1862,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/female/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/female/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -1912,6 +1996,12 @@
 						"frame": 64,
 						"frames": 7,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/human/female/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -2032,6 +2122,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/head/faces/female/neutral/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/head/faces/female/neutral/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -2159,6 +2255,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/hair/ponytail2/adult/fg/spellcast.png",
 						"frame": 64,
 						"frames": 7,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/hair/ponytail2/adult/fg/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},

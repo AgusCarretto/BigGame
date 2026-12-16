@@ -23,6 +23,8 @@ signal hit_landed(target: Node2D, damage: int, step: Dictionary, aim: Vector2)
 signal footstep(ground: String)
 ## R2.4: un corte que no tocó nada (ni enemigo ni golpeable).
 signal whiff(step: Dictionary)
+## R3.8b: un corte que dio contra una pared maciza (chispa y sonido sólido; el muro falso suena hueco y suelta polvo).
+signal wall_struck(at: Vector2, normal: Vector2)
 signal swing(step: Dictionary, aim: Vector2)
 ## Cada toque de ataque (lo cuenta el muñeco de práctica).
 signal attack_pressed
@@ -31,8 +33,10 @@ signal died
 signal channel_broken
 ## La espada se prende o se apaga.
 signal sword_lit(on: bool)
+## R3.8b: terminó de empujar una piedra (soltó el botón, la piedra no se movió o un golpe lo cortó).
+signal push_ended
 
-enum State { FREE, ATTACK, DODGE, DEAD, FISH, CHANNEL }
+enum State { FREE, ATTACK, DODGE, DEAD, FISH, CHANNEL, PUSH }
 
 const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
@@ -189,7 +193,7 @@ func _physics_process(delta: float) -> void:
 	_chain_left = maxf(0.0, _chain_left - delta)
 	if (_chain_left <= 0.0 and state == State.FREE) or not is_instance_valid(_locked):
 		_locked = null
-	if state != State.DEAD and state != State.FISH and state != State.CHANNEL:
+	if state != State.DEAD and state != State.FISH and state != State.CHANNEL and state != State.PUSH:
 		_read_actions()
 	var input: Vector2 = _input_vector()
 	var p: Dictionary = _cfg["player"]
@@ -223,7 +227,7 @@ func _physics_process(delta: float) -> void:
 				_spawn_ghost()
 			if _dodge_left <= 0.0:
 				_end_dodge()
-		State.FISH, State.CHANNEL:
+		State.FISH, State.CHANNEL, State.PUSH:
 			_move_vel = Vector2.ZERO
 			velocity = Vector2.ZERO
 		State.DEAD:
@@ -249,6 +253,33 @@ func stop_fishing() -> void:
 	_visual.set_hidden("weapon", false)
 	if state == State.FISH:
 		state = State.FREE
+
+
+## R3.8b: empujar una piedra (PushBlock): quieto, sin la espada, inclinado hacia `dir`. Lo mueve la piedra.
+func start_push(dir: Vector2) -> void:
+	if state != State.FREE:
+		return
+	state = State.PUSH
+	facing = dir
+	_move_vel = Vector2.ZERO
+	_knock = Vector2.ZERO
+	_visual.set_hidden("weapon", true)
+	_visual.play("push" if _visual.has_anim("push") else "combat_idle", dir, 0.0)
+
+
+## Con la piedra andando, la animación camina; trabada, queda en la pose de hacer fuerza.
+func push_moving(on: bool) -> void:
+	if state == State.PUSH:
+		_visual.play("push" if _visual.has_anim("push") else "combat_idle", Vector2.ZERO, 1.0 if on else 0.0)
+
+
+func stop_push() -> void:
+	if state != State.PUSH:
+		return
+	state = State.FREE
+	_visual.set_hidden("weapon", false)
+	_visual.play("combat_idle")
+	push_ended.emit()
 
 
 func cast_swing() -> void:
@@ -455,8 +486,24 @@ func _strike() -> void:
 			continue
 		n.call("sword_hit", self, _aim, sword_on_fire())
 		landed = true
-	if not landed:
+	if not landed and not _strike_wall(reach):
 		whiff.emit(_step)
+
+
+## R3.8b: si el corte llega a una pared (o a algo sólido de la sala), dónde. Un muro falso o una pared agrietada que la
+## espada alcanza así recibe el golpe como golpeable (nunca suena macizo).
+func _strike_wall(reach: float) -> bool:
+	var from: Vector2 = global_position + Vector2(0, -6)
+	var query := PhysicsRayQueryParameters2D.create(from, from + _aim * reach, Room.WALL_LAYER, [get_rid()])
+	var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return false
+	var owner_node: Node = (hit["collider"] as Node).get_parent()
+	if owner_node != null and owner_node.is_in_group(&"golpeables"):
+		owner_node.call("sword_hit", self, _aim, sword_on_fire())
+		return true
+	wall_struck.emit(hit["position"], hit["normal"])
+	return true
 
 
 func _on_anim_finished(anim: String) -> void:
@@ -647,6 +694,7 @@ func take_hit(damage: int, from: Vector2) -> bool:
 	_knock = (global_position - from).normalized() * float(_cfg["player"]["hurt_knockback"])
 	# R2.2: el jugador no se pone blanco al recibir (quedaba una silueta que no se reconocía): se tiñe de rojo un
 	# instante. El destello blanco queda para lo que el jugador golpea.
+	stop_push()
 	_hurt_tint()
 	Haptics.vibrate(int(_cfg["feel"].get("hurt_vibration_ms", 60)))
 	hurt.emit(damage)
@@ -669,6 +717,7 @@ func _hurt_tint() -> void:
 func shove(push: Vector2, damage: int, from: Vector2) -> void:
 	if state == State.DEAD:
 		return
+	stop_push()
 	if damage > 0:
 		take_hit(damage, from)
 	_knock = push

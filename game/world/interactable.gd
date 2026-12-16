@@ -12,12 +12,12 @@ signal used
 enum Tier { NORMAL, STORY, SERVICE, AMBIENT }
 const TIER_TINT: Dictionary = {Tier.NORMAL: Color(1, 1, 1), Tier.STORY: Color(1.0, 0.84, 0.38), Tier.SERVICE: Color(1, 1, 1), Tier.AMBIENT: Color(0.78, 0.78, 0.82, 0.8)}
 
-enum Verb { TALK, ENTER, DOWN, BACK, OPEN, REST, EXIT, KNOCK, LOOK, TOUCH, FEED, FISH, TAKE, READ, PULL, UP }
+enum Verb { TALK, ENTER, DOWN, BACK, OPEN, REST, EXIT, KNOCK, LOOK, TOUCH, FEED, FISH, TAKE, READ, PULL, UP, PUSH }
 
 const BUBBLES: Texture2D = preload("res://assets/propio/globos.png")
-const VERB_KEYS: Dictionary = {Verb.TALK: "VERB_TALK", Verb.ENTER: "VERB_ENTER", Verb.DOWN: "VERB_DOWN", Verb.BACK: "VERB_BACK", Verb.OPEN: "VERB_OPEN", Verb.REST: "VERB_REST", Verb.EXIT: "VERB_EXIT", Verb.KNOCK: "VERB_KNOCK", Verb.LOOK: "VERB_LOOK", Verb.TOUCH: "VERB_TOUCH", Verb.FEED: "VERB_FEED", Verb.FISH: "VERB_FISH", Verb.TAKE: "VERB_TAKE", Verb.READ: "VERB_READ", Verb.PULL: "VERB_PULL", Verb.UP: "VERB_UP"}
+const VERB_KEYS: Dictionary = {Verb.TALK: "VERB_TALK", Verb.ENTER: "VERB_ENTER", Verb.DOWN: "VERB_DOWN", Verb.BACK: "VERB_BACK", Verb.OPEN: "VERB_OPEN", Verb.REST: "VERB_REST", Verb.EXIT: "VERB_EXIT", Verb.KNOCK: "VERB_KNOCK", Verb.LOOK: "VERB_LOOK", Verb.TOUCH: "VERB_TOUCH", Verb.FEED: "VERB_FEED", Verb.FISH: "VERB_FISH", Verb.TAKE: "VERB_TAKE", Verb.READ: "VERB_READ", Verb.PULL: "VERB_PULL", Verb.UP: "VERB_UP", Verb.PUSH: "VERB_PUSH"}
 ## Cuadro del globito: puntos (hablar), flecha arriba (entrar, volver, abrir), flecha abajo (bajar).
-const BUBBLE_FRAME: Dictionary = {Verb.TALK: 0, Verb.ENTER: 1, Verb.DOWN: 2, Verb.BACK: 1, Verb.OPEN: 1, Verb.REST: 0, Verb.EXIT: 2, Verb.KNOCK: 1, Verb.LOOK: 0, Verb.TOUCH: 1, Verb.FEED: 0, Verb.FISH: 1, Verb.TAKE: 1, Verb.READ: 0, Verb.PULL: 1, Verb.UP: 2}
+const BUBBLE_FRAME: Dictionary = {Verb.TALK: 0, Verb.ENTER: 1, Verb.DOWN: 2, Verb.BACK: 1, Verb.OPEN: 1, Verb.REST: 0, Verb.EXIT: 2, Verb.KNOCK: 1, Verb.LOOK: 0, Verb.TOUCH: 1, Verb.FEED: 0, Verb.FISH: 1, Verb.TAKE: 1, Verb.READ: 0, Verb.PULL: 1, Verb.UP: 2, Verb.PUSH: 1}
 const TAP_SIZE: Vector2 = Vector2(30, 28)
 
 var verb: Verb = Verb.TALK
@@ -93,6 +93,12 @@ func set_focused(on: bool) -> void:
 	else:
 		_tween.tween_property(_bubble, "scale", Vector2.ZERO, 0.1)
 		_tween.tween_callback(func() -> void: _bubble.visible = false)
+
+
+## R3.8b: esconde el globito un rato sin perder el foco (mientras se empuja una piedra, el globito taparía al jugador).
+func hide_bubble(on: bool) -> void:
+	_bubble.self_modulate.a = 0.0 if on else 1.0
+	_tap.visible = _focused and not on
 
 
 func interact() -> void:

@@ -324,6 +324,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Daño con resto (`Player.deal_damage`, `strike_damage_raw`); Equipo con totales y desglose (`EquipPage.stat_rows`, `Attributes.num`); lo no descubierto con `MenuArt.unknown_mark`.
   - Herrería: la coraza no tiene niveles (`Progress.has_levels`, `upgrade_gain`); `tests/smith_costs_test.gd` comprueba que los costos se junten.
   - Base de tests con toques: `tests/touch_base.gd`. Capturas: `tools/capturas_r3_8.gd -- a`.
+- **R3.8b, mundo (v0.19.5):** decisiones en `docs/decisiones-r3.8.md`.
+  - Puentes con remate de piedra (`BridgeEnd`).
+  - Muros falsos y paredes agrietadas: los dibuja la sala (`Room.sealed`, `unseal`); aspecto por `"pared"` en la puerta del JSON (`clara`, `visible`, `secreta`); detalle fuera de lugar `WallDetail` y señuelos (`puzzles.json` → `pared.senuelos`). La brújula no las delata (`DungeonFloor.hidden_rooms`). Golpe a pared maciza: `Player.wall_struck`.
+  - Empujar: `Interactable.Verb.PUSH`, `Player.State.PUSH` (`start_push`, `stop_push`), `PushBlock._on_use` y `_step` (valores en `puzzles.json` → `bloque`); animación prestada `CharacterVisual.BORROWED` (`push` usa `thrust`). Un bloque no entra frente a una puerta (`RoomPuzzle.door_front`). `tests/push_stuck_test.gd` recorre todos los estados de cada sala con bloques.
+  - Colgados rotos (`Room._hang_broken`). Test: `r38b_world_test`. Capturas: `tools/capturas_r3_8.gd -- b [puentes|paredes|golpes|empujar|colgados]`.
 
 ## Pendiente de decidir
 

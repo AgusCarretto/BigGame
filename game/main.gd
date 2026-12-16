@@ -811,12 +811,23 @@ func _ground_kind(pos: Vector2) -> String:
 	return "piedra"
 
 
+## R3.8b: la espada contra una pared maciza de la mazmorra: chispa chica y un "clinc" seco (el muro falso, en cambio,
+## suena hueco y suelta polvo: DungeonFloor._on_door_struck). Afuera es un corte al aire.
+func _on_wall_struck(at: Vector2, normal: Vector2) -> void:
+	if not room is DungeonFloor:
+		_sfx("swish")
+		return
+	_sfx("anvil", 1.8)
+	fx.sparks(at + normal * 2.0, normal, Color(1.0, 0.92, 0.7), 0.8)
+
+
 func _connect_player() -> void:
 	interaction.player = player
 	interaction.refresh()
 	player.ground_at = _ground_kind
 	player.footstep.connect(func(ground: String) -> void: _sfx("step_" + ground))
 	player.whiff.connect(func(step: Dictionary) -> void: _sfx("swish", float(step["pitch"])))
+	player.wall_struck.connect(_on_wall_struck)
 	player.hit_landed.connect(func(target: Node2D, damage: int, step: Dictionary, aim: Vector2) -> void:
 		# El escudo del Capitán frenó el golpe: chispas frías y "¡Bloquea!" en vez del número (lo pone _on_block).
 		if target is CaptainSkeleton and (target as CaptainSkeleton).last_blocked:

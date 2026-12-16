@@ -358,7 +358,8 @@
 				2
 			],
 			"lado": "E",
-			"tipo": "agrietada"
+			"tipo": "agrietada",
+			"pared": "clara"
 		},
 		{
 			"celda": [

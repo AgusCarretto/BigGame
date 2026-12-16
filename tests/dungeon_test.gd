@@ -146,7 +146,7 @@ func _initialize() -> void:
 	df.compass_chime.connect(func(id: String) -> void: chimes.append(id))
 	await _goto_room(main, df, "cruce")
 	await _goto_room(main, df, "entrada")
-	_check(chimes.has("entrada") and not chimes.has("cruce"), "la brújula tintinea en la sala con secreto")
+	_check(not chimes.has("entrada") and not chimes.has("cruce"), "R3.8b: la brújula no delata las paredes secretas")
 	for id: String in ["1,2,W", "2,2,W"]:
 		_check(not df.doors[id].is_open, "%s cerrada" % df.doors[id].tipo)
 	_check_eq(df.debug_open_room(), 2, "el disparador abre la pared agrietada y el pozo")

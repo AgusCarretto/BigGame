@@ -140,6 +140,171 @@ func _part_a() -> void:
 	await _shot("cofre_encrucijada_reja")
 
 
+## Parte b. Con un segundo argumento, solo esa sección: puentes, paredes, golpes, empujar o colgados.
+func _part_b() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var only: String = args[1] if args.size() > 1 else ""
+	if only in ["", "puentes"]:
+		await _b_bridges()
+	if only in ["", "paredes"]:
+		await _b_walls()
+	if only in ["", "golpes"]:
+		await _b_hits()
+	if only in ["", "empujar"]:
+		await _b_push()
+	if only in ["", "colgados"]:
+		await _b_hanging()
+
+
+## Las dos puntas del puente de la plaza y las del puente de troncos.
+func _b_bridges() -> void:
+	var v: Village = main.room as Village
+	for deck_name: String in ["Bridge", "LogBridge"]:
+		var deck: Node2D = v.find_child(deck_name, true, false)
+		if deck == null:
+			continue
+		var k: int = 0
+		for e: Node in deck.get_children():
+			if e is BridgeEnd:
+				var at: Vector2 = (e as BridgeEnd).global_position
+				var side: Vector2 = Vector2(40, 0) if (e as BridgeEnd).along.y != 0.0 else Vector2(0, 30)
+				_place(at + side)
+				await _wait(0.6)
+				await _shot("%s_punta_%d" % ["puente" if deck_name == "Bridge" else "troncos", k])
+				k += 1
+
+
+## Cada muro falso y pared agrietada de la zona 1, desde la sala por la que se llega (la que no está escondida), y una
+## sala con señuelos. Lista en la salida el aspecto de cada una.
+func _b_walls() -> void:
+	for n: int in range(1, 6):
+		var df: DungeonFloor = await _floor(n)
+		var hidden: Dictionary = df.hidden_rooms()
+		var decoys: int = 0
+		for r: Room in df.rooms.values():
+			decoys += r.get_children().filter(func(c: Node) -> bool: return c is WallDetail).size()
+		print("piso %d: %d señuelos" % [n, decoys])
+		for d: Dictionary in df.plan.doors:
+			if not d["tipo"] in ["muro_falso", "agrietada"]:
+				continue
+			var door: Door = df.doors[d["id"]]
+			# Las secretas, desde la sala por la que se llega; las obligatorias, de los dos lados.
+			var sides: Array = [d["a"], d["b"]] if door.look != "secreta" else [d["a"] if not hidden.has(d["a"]) else d["b"]]
+			for rid: String in sides:
+				print("  %s %s %s desde %s" % [d["id"], d["tipo"], door.look, rid])
+				await _look_at_wall(df, d, rid)
+				await _shot("p%d_%s_%s_%s" % [n, d["tipo"], door.look, rid])
+				_crop("p%d_%s_%s_%s_cerca" % [n, d["tipo"], door.look, rid], FloorPlan.gap_px(d).grow(40))
+
+
+## Golpes: un muro falso (polvo, suena hueco) y la pared maciza de al lado (chispa).
+func _b_hits() -> void:
+	var df: DungeonFloor = await _floor(1)
+	for d: Dictionary in df.plan.doors:
+		if d["tipo"] != "muro_falso":
+			continue
+		var rid: String = d["a"] if not df.hidden_rooms().has(d["a"]) else d["b"]
+		await _look_at_wall(df, d, rid)
+		var door: Door = df.doors[d["id"]]
+		door.set("_last_from", main.player.global_position)
+		df.call("_on_door_struck", door)
+		await _wait(0.18)
+		await _shot("golpe_muro_falso")
+		await _wait(1.0)
+		var g: Rect2 = FloorPlan.gap_px(d)
+		var side: String = FloorPlan.side_from(d, rid)
+		var dir: Vector2 = Vector2(FloorPlan.SIDES[side])
+		var at: Vector2 = g.get_center() + Vector2(0, 96) if side in ["N", "S"] else g.get_center() + Vector2(0, 80)
+		main.call("_on_wall_struck", at - dir * (16.0 if side in ["W", "E"] else 0.0), -dir)
+		await _wait(0.06)
+		await _shot("golpe_pared_maciza")
+		return
+
+
+## Empujar en la sala de bloques del piso de prueba: el botón "Empujar", a mitad de un empuje en las cuatro
+## direcciones (con un recorte de cerca) y la pesada que no se mueve.
+func _b_push() -> void:
+	main.go_to("mazmorra_prueba")
+	await _wait(1.0)
+	var df: DungeonFloor = main.room as DungeonFloor
+	var p: RoomPuzzle = df.puzzles["bloques"]
+	df.call("_enter", "bloques", false)
+	_clear_enemies()
+	var light: PushBlock = null
+	var heavy: PushBlock = null
+	for b: PushBlock in p.blocks:
+		if b.kind == "liviano" and light == null:
+			light = b
+		elif b.kind == "pesado" and heavy == null:
+			heavy = b
+	_place(light.stand_point(Vector2i.DOWN) + Vector2(0, -4))
+	await _wait(0.8)
+	await _shot("empujar_boton")
+	var names: Dictionary = {Vector2i.DOWN: "abajo", Vector2i.RIGHT: "derecha", Vector2i.UP: "arriba", Vector2i.LEFT: "izquierda"}
+	for d: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT]:
+		_place(light.stand_point(d) - Vector2(d) * 3.0)
+		await _wait(0.3)
+		Input.action_press(&"action")
+		light.call("_on_use")
+		await _wait(0.42)
+		await _shot("empujar_" + names[d])
+		_crop("empujar_%s_cerca" % names[d], Rect2(light.global_position - Vector2(64, 72), Vector2(128, 104)))
+		Input.action_release(&"action")
+		var end: int = Time.get_ticks_msec() + 2000
+		while light.busy and Time.get_ticks_msec() < end:
+			await process_frame
+	if heavy:
+		_place(heavy.stand_point(Vector2i.RIGHT))
+		await _wait(0.3)
+		heavy.call("_on_use")
+		await _wait(0.25)
+		await _shot("empujar_pesada")
+		_crop("empujar_pesada_cerca", Rect2(heavy.global_position - Vector2(64, 72), Vector2(128, 104)))
+
+
+## Los esqueletos colgados del piso 1 (rotos, oscuros y pegados a la pared).
+func _b_hanging() -> void:
+	var df: DungeonFloor = await _floor(1)
+	var k: int = 0
+	for rid: String in df.rooms:
+		var room: Room = df.rooms[rid]
+		for s: Node in room.find_children("*", "Sprite2D", true, false):
+			if (s as Sprite2D).region_enabled and (s as Sprite2D).region_rect.size == Vector2(32, Room.HANGING_CUT):
+				df.call("_enter", rid, false)
+				_place((s as Sprite2D).global_position + Vector2(16, 110))
+				_clear_enemies()
+				await _wait(0.8)
+				await _shot("colgado_%s" % rid)
+				k += 1
+				break
+		if k >= 2:
+			return
+
+
+## Va al piso n de la zona 1, sin enemigos.
+func _floor(n: int) -> DungeonFloor:
+	main.go_to("zona1_piso%d" % n)
+	await _wait(1.0)
+	_clear_enemies()
+	return main.room as DungeonFloor
+
+
+func _clear_enemies() -> void:
+	for e: Node in root.get_tree().get_nodes_in_group(&"enemies"):
+		e.queue_free()
+
+
+## Entra a esa sala y para al jugador frente a esa pared, unos pasos adentro.
+func _look_at_wall(df: DungeonFloor, d: Dictionary, rid: String) -> void:
+	df.call("_enter", rid, false)
+	var g: Rect2 = FloorPlan.gap_px(d)
+	var inward: Vector2 = -Vector2(FloorPlan.SIDES[FloorPlan.side_from(d, rid)])
+	var at: Vector2 = g.get_center() + inward * (g.size.abs().dot(inward.abs()) / 2.0 + 44.0)
+	_place(at)
+	_clear_enemies()
+	await _wait(0.8)
+
+
 ## Corazones para la muestra: pedazos de relleno (solo para la captura) hasta tener n.
 func _hearts(n: int) -> void:
 	Progress.heart_pieces = []
@@ -184,6 +349,20 @@ func _shot(name_: String) -> void:
 	_n += 1
 	img.save_png("res://%s/%02d_%s.png" % [out, _n, name_])
 	print("captura: ", name_)
+
+
+## Un recorte de la última captura alrededor de ese rectángulo del mundo, al doble.
+func _crop(name_: String, world: Rect2) -> void:
+	var img: Image = root.get_texture().get_image()
+	var k: float = float(img.get_height()) / 360.0
+	var xf: Transform2D = main.get_viewport().get_canvas_transform()
+	var r := Rect2i(Rect2((xf * world.position) * k, world.size * k)).intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+	if r.size.x < 8 or r.size.y < 8:
+		return
+	var part: Image = img.get_region(r)
+	part.resize(r.size.x * 2, r.size.y * 2, Image.INTERPOLATE_NEAREST)
+	_n += 1
+	part.save_png("res://%s/%02d_%s.png" % [out, _n, name_])
 
 
 func _wait(seconds: float) -> void:

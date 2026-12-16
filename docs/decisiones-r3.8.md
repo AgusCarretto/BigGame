@@ -120,3 +120,104 @@ Lo que junta una pasada, en promedio:
   - `gear`
   - `progression`
   - `speech_bubble`
+
+## R3.8b, mundo (v0.19.5)
+
+### 1. Puentes de la aldea
+
+- **Causa:** el tablero del puente de la plaza se dibuja con un recorte de LPC cuyas tablas empiezan unos 11 px más abajo que el recorte (arriba están los postes). En la punta de arriba quedaba una franja de agua entre el camino y las tablas.
+- **Arreglo:** un remate de piedra en cada punta (`BridgeEnd`, dibujado por código): dos hileras de piedras talladas con junta, luz de arriba a la izquierda y sombra sobre el tablero. Entra 12 px en la orilla y 5 px sobre las tablas, así que siempre apoya en tierra firme.
+- **Los otros puentes:** el de troncos tenía el mismo problema en sus dos puntas (más leve). Lleva el mismo remate, de costado. No hay más puentes en la región.
+- Capturas: `b/01` a `b/04`.
+
+### 2. Paredes falsas y de bomba
+
+- **Causa del "bloque marrón chato":** la puerta dibujaba la pared por su cuenta. Usaba un rectángulo del color del tope, sin ladrillo, sin el tinte de la receta y sin la luz 2D. En las paredes de los costados (que son topes) se notaba enseguida.
+- **Arreglo:** ahora la pared la dibuja la sala.
+  - Las celdas del hueco de un muro falso o de una pared agrietada cerrados quedan "selladas" (`Room.sealed`). La sala las pinta con su pared: mismo ladrillo, tinte, normales, tope, borde y sombra.
+  - Al abrirse, `DungeonFloor._on_wall_opened` las devuelve (`Room.unseal`) y la sala se vuelve a pintar.
+  - El choque sigue siendo el de la puerta.
+- **Tres aspectos** (`"pared"` en la puerta del JSON del piso; por defecto, `"secreta"`):
+
+| Aspecto | Dónde | Cómo se ve |
+|---|---|---|
+| `clara` | La primera obligatoria: piso 1, barriles → nicho de la llave. Enseña. | Grietas grandes de los dos lados y cascote al pie. |
+| `visible` | Las otras obligatorias: piso 2, polvo → bloques (llave grande); piso 3, el atajo del cruce. | Una grieta discreta pero legible, sin cascote. |
+| `secreta` | Las otras diez, incluida la del pedazo de corazón del piso 3. | Solo un detalle fuera de lugar (`WallDetail`), el mismo de los dos lados. |
+
+- **Detalles de las secretas** (`WallDetail`): ladrillo corrido (asoma, con sombra), grieta fina (con borde claro, para que se lea sobre piedra oscura), musgo cortado en línea recta o una piedra de otro tono (más gris y fría).
+  - Se elige por la semilla de la puerta, o con `"detalle"` en el JSON.
+  - Se ajustaron con capturas (`b/*_cerca`): la primera versión era invisible sobre el ladrillo de los topes.
+- **Sin latido:** se sacó el latido rojo de la pared del pedazo de corazón (R3.7a; `Door.set_beat` y la pista `"latido"` del piso 3).
+- **Pistas que quedan:** la llama que se inclina hacia un muro falso y el hilo de polvo de la gruta. Son detalles del lugar, no íconos ni brillos.
+- **Señuelos:** unos pocos detalles iguales en paredes macizas (`DungeonFloor._wall_decoys`, `"pared": {"senuelos": 0.6}` en `data/puzzles.json`, por sala en promedio). Van sorteados con la semilla del piso, lejos de puertas, antorchas y decoración. Quedan entre 5 y 12 por piso. Así, un detalle no es siempre un secreto.
+- **Nada delata un secreto sin descubrir:**
+  - **Botón de acción:** las paredes nunca fueron "usables" (se golpean); no cambia.
+  - **Mapa:** ya no las mostraba hasta abrirlas.
+  - **Brújula:** ya no tintinea por ellas (`has_secret` no las cuenta). Además, no marca cofres ni élite en salas a las que solo se llega por una pared secreta cerrada (`DungeonFloor.hidden_rooms`). Antes, la marca de un cofre dibujaba el contorno de la sala escondida.
+- **Golpes:**
+  - **Muro falso o pared agrietada:** suenan huecos (`hollow`), sueltan polvo y tiemblan. La agrietada no se rompe con la espada: hace falta una explosión.
+  - **Pared maciza:** chispa chica y un "clinc" seco (`Player.wall_struck`, `Main._on_wall_struck`; el yunque agudo). Antes era el silbido de un corte al aire.
+  - **Sin sonido** se distinguen igual: polvo que cae contra chispas.
+  - El rayo del golpe atraviesa también el cuerpo de la puerta: un muro falso al que la espada llega así recibe el golpe como golpeable, nunca suena macizo.
+  - Fuera de la mazmorra, un golpe contra una pared sigue siendo un corte al aire.
+
+### 3. Empujar piedras
+
+- **Botón:** junto a una piedra (o un barril), el botón de acción dice "Empujar", con su ícono (una piedra con una flecha). La pesada también lo dice: al probar, se ve que no se mueve.
+- **Cómo se empuja:**
+  - Al apretar, el jugador se alinea con la cara de su lado en 0,12 s. Si la cara de su lado está tapada, prueba la del otro eje.
+  - Mientras mantiene el botón, empuja de a un tile. La piedra y el jugador se mueven juntos en 0,5 s, suave (seno, en el paso de física, con interpolación).
+  - Al soltar, termina el tile y para.
+  - Valores en `data/puzzles.json` → `bloque`: `paso` 0,5 s, `alinear` 0,12 s, `forcejeo` 0,4 s y `alcance` 30 px.
+- **Animación propia, en las cuatro direcciones:** la estocada (`thrust`) del generador LPC, con el cuerpo inclinado y los brazos adelante (cuadros 3 a 5), sin la espada.
+  - Se agregó `thrust` a las animaciones de chico y chica (`seleccion.json`). Usa las mismas piezas, con el mismo crédito.
+  - Toma la apariencia y la ropa del jugador, porque son las mismas capas con su paleta.
+  - Es una animación "prestada" (`CharacterVisual.BORROWED`). Con la piedra andando, el ciclo corre; trabada, queda en la pose de hacer fuerza.
+- **Polvo y sonido:**
+  - Al arrastrar, un poco de polvo bajo sale de la base hacia atrás.
+  - Suena el arrastre (`push`, con un poco de variación de tono).
+- **Si no se puede mover:**
+  - La piedra tiembla, suena un golpe seco (`hit` grave) y larga un poco de polvo.
+  - El jugador queda un momento en la pose de hacer fuerza.
+  - La pesada además avisa "Es demasiado pesada".
+- **Empujar hacia abajo:**
+  - El jugador se apoya detrás de la piedra, con las piernas tapadas por ella, como en los clásicos.
+  - Mientras empuja, no choca con esa piedra (`add_collision_exception_with`). Al soltar, primero sale de encima en 0,08 s y después vuelve a chocar, para que no lo despegue de golpe.
+  - El choque de la piedra bajó de 26 a 22 px de alto, igual que el dibujo.
+- **Interrupciones:**
+  - Mientras empuja, la piedra sigue en foco y el botón no se esconde bajo el dedo (`Interaction.refresh`).
+  - El globito se esconde un rato (`Interactable.hide_bubble`).
+  - Un golpe corta el empuje: el jugador queda donde está y la piedra termina su tile.
+- **Al salir de la sala**, si el puzzle no está resuelto, la piedra vuelve a su lugar. Ya pasaba al volver a entrar (`RoomPuzzle.on_enter`), y el jugador no ve la diferencia.
+- **Ninguna salida tapada:** un bloque ya no entra a la celda pegada a una puerta (`RoomPuzzle.door_front`, incluidas las paredes secretas). Sin esto, el modelo encontró que en el piso de prueba se podían apilar barriles contra la única puerta.
+- **Se sacó el empuje viejo** (caminar contra el bloque 0,4 s). `_slide` queda para los tests y las capturas que corren un bloque solo.
+
+### 4. Esqueletos colgados
+
+- El de decoración (`colgado`) llegaba con los pies hasta el piso, a la altura de un enemigo.
+- Ahora está roto, sin piernas (el recorte llega a 40 px y deja costillas y cadera). Es más oscuro (0,4) y va 8 px más arriba, pegado a la pared (`Room._hang_broken`).
+- No se puso en las columnas de las lecturas de R3.8c (`Room.lore_columns`).
+
+### Tests de R3.8b
+
+- `r38b_world_test` usa toques de verdad. Revisa:
+  - los remates de los puentes, apoyados en tierra;
+  - las trece paredes de los cinco pisos: selladas, aspecto y detalles, sin latido;
+  - que la brújula no tintinee ni marque detrás de una pared secreta;
+  - los señuelos;
+  - la bomba, que abre y despinta;
+  - los golpes contra el muro falso y la pared maciza, con el botón de ataque;
+  - los colgados.
+- `puzzles_test` empuja con el dedo sobre el botón "Empujar":
+  - un tile;
+  - tres seguidos manteniendo;
+  - la pesada, que no se mueve y suelta al jugador;
+  - el reinicio de la sala.
+- `push_stuck_test` revisa las 12 salas con bloques de la zona 1 y del piso de prueba. Recorre en un modelo de grilla todos los estados alcanzables: hasta 9.453 en una sala, unos 10 s en total. Comprueba que el jugador siempre llega a una puerta.
+  - Los barriles explosivos quedan afuera del modelo: siempre se pueden volar, y sin ellos hay más lugar, así que se revisa de más.
+- `dungeon_test`: la brújula ya no tintinea en la sala del muro falso.
+
+### Preguntas que quedan
+
+- ¿Más tipos de detalle (una piedra con una marca de herramienta, una junta sin mortero)? Con cuatro alcanza para trece paredes, pero los señuelos repiten.

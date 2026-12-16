@@ -55,6 +55,9 @@ static func own_bodies(it: Interactable) -> Array[RID]:
 
 ## Recalcula el foco ya (también lo hace solo en cada paso de física).
 func refresh() -> void:
+	# R3.8b: mientras empuja una piedra, la piedra sigue en foco (el botón "Empujar" no se esconde bajo el dedo).
+	if is_instance_valid(player) and player.state == Player.State.PUSH:
+		return
 	var best: Interactable = null
 	if is_instance_valid(player) and player.state == Player.State.FREE:
 		var best_d: float = INF

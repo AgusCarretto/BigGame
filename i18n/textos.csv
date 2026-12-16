@@ -770,3 +770,4 @@ JOURNAL_NOTES_EMPTY,What you read down in the caves will be written here.,"Lo qu
 GOLD_NAME,Gold,Oro
 SMITH_GAIN_SWORD,Each slash hits %d harder: %d → %d.,Cada tajo pega %d más: %d → %d.
 SMITH_GAIN_ARMOR,Takes %s of a heart off each hit (yours now: %s).,Resta %s de corazón a cada golpe (la tuya: %s).
+VERB_PUSH,Push,Empujar

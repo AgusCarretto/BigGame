@@ -38,10 +38,10 @@ var info: Dictionary = {}
 var tipo: String = "abierta"
 var eje: String = "N"
 var is_open: bool = false
-## Para las paredes (muro falso y agrietada): las caras de pared de la receta y el color de los topes.
-var wall_faces: Array = [] # [[Texture2D, Rect2] fila de arriba, del medio, de abajo]
-var wall_top: Color = Color(0.11, 0.08, 0.06)
-var wall_edge: Color = Color(0.42, 0.32, 0.26)
+## R3.8b: cómo se ve un muro falso o una pared agrietada cerrados ("pared" en la puerta del JSON del piso): "clara" (la
+## primera obligatoria, que enseña), "visible" (las otras obligatorias) o "secreta" (solo un detalle fuera de lugar). La
+## pared en sí la dibuja cada sala con su ladrillo, su tinte y su luz (Room.sealed).
+var look: String = "secreta"
 var _p: float = 0.0 # 0 cerrada, 1 abierta
 var _size: Vector2
 var _body: StaticBody2D
@@ -55,13 +55,6 @@ var hits: int = 0
 var _last_from: Vector2
 var _last_hit: int = -100000
 var _wobble: float = 0.0
-## R3.7a: pista de un pedazo de corazón detrás de una pared agrietada ("pista": {"latido": lado} en la sala): las
-## grietas se encienden de rojo al ritmo de un latido y un halo rojo suave late detrás. Se apaga al romperla.
-var beat: bool = false
-var _beat_t: float = 0.0
-var _beat_glow: Sprite2D
-const BEAT_COLOR: Color = Color(1.0, 0.32, 0.36)
-const BEAT_PERIOD: float = 1.1
 
 
 func setup(d: Dictionary, open_now: bool) -> void:
@@ -73,11 +66,12 @@ func setup(d: Dictionary, open_now: bool) -> void:
 	_size = FloorPlan.gap_px(d).size
 	is_open = open_now or tipo == "abierta"
 	_p = 1.0 if is_open else 0.0
+	if tipo in ["muro_falso", "agrietada"]:
+		look = str((d.get("cfg", {}) as Dictionary).get("pared", "secreta"))
 
 
 func _ready() -> void:
 	z_index = -14
-	set_process(beat)
 	_body = StaticBody2D.new()
 	_body.collision_layer = Room.WALL_LAYER | Interaction.SIGHT_LAYER
 	_body.collision_mask = 0
@@ -91,6 +85,8 @@ func _ready() -> void:
 	_shape.disabled = is_open
 	if tipo in ["muro_falso", "agrietada"] and not is_open:
 		add_to_group(&"golpeables")
+		if look == "secreta":
+			_add_details()
 	if tipo in ["cerrojo", "grande", "un_lado"]:
 		var sides: Array[String] = [info["a"], info["b"]]
 		if tipo == "un_lado":
@@ -187,6 +183,9 @@ func open(animate: bool = true) -> void:
 		return
 	is_open = true
 	remove_from_group(&"golpeables")
+	for c: Node in get_children():
+		if c is WallDetail:
+			(c as WallDetail).visible = false
 	for it: Interactable in _uses:
 		it.enabled = false
 	if key_sign:
@@ -389,87 +388,57 @@ func _gem(c: Vector2, color: Color) -> void:
 ## Muro falso y pared agrietada: se dibujan como la pared (caras de la receta y tope); la agrietada, con grietas.
 ## Abiertas: nada (el muro falso) o escombro a los costados (la agrietada).
 func _draw_wall() -> void:
-	if is_open and _p >= 1.0:
-		if tipo == "agrietada":
+	if is_open:
+		if tipo == "agrietada" and _p >= 1.0:
 			_rubble()
 		return
-	var a: float = 1.0 - _p
 	if _wobble > 0.0:
 		draw_set_transform(Vector2(roundf(sin(_wobble * 140.0)), 0))
-	_draw_wall_body(a)
+	match look:
+		"clara":
+			# La primera obligatoria enseña: grietas grandes y cascote al pie, de los dos lados.
+			if eje == "N":
+				_cracks(Vector2(32, 84), 1.0, 1.3)
+				_cracks(Vector2(30, 16), 1.0, 0.6)
+				_pebbles([Vector2(10, 131), Vector2(50, 133), Vector2(29, 135), Vector2(40, 130)])
+			else:
+				_cracks(Vector2(16, 30), 1.0, 1.25)
+				_cracks(Vector2(48, 34), 1.0, 1.25)
+				_pebbles([Vector2(-7, 54), Vector2(-11, 40), Vector2(71, 56), Vector2(75, 42)])
+		"visible":
+			# Las demás obligatorias: una grieta discreta pero legible, sin cascote.
+			if eje == "N":
+				_cracks(Vector2(32, 90), 1.0, 0.6)
+			else:
+				_cracks(Vector2(16, 34), 1.0, 0.5)
+				_cracks(Vector2(48, 30), 1.0, 0.5)
 	if tipo == "muro_falso" and hits > 0:
 		# Cada golpe agranda una rajadura en la cara de quien pega.
 		var s: float = 0.35 * hits
 		if eje == "N":
-			_cracks(Vector2(30, 92), a, s)
-			_cracks(Vector2(34, 16), a, s * 0.6)
+			_cracks(Vector2(30, 92), 1.0, s)
+			_cracks(Vector2(34, 16), 1.0, s * 0.6)
 		else:
-			_cracks(Vector2(16, 34), a, s * 0.6)
-			_cracks(Vector2(48, 30), a, s * 0.6)
+			_cracks(Vector2(16, 34), 1.0, s * 0.6)
+			_cracks(Vector2(48, 30), 1.0, s * 0.6)
 	draw_set_transform(Vector2.ZERO)
 
 
-func _draw_wall_body(a: float) -> void:
-	if eje == "N":
-		draw_rect(Rect2(0, 0, 64, 32), Color(wall_top, a))
-		draw_rect(Rect2(0, 0, 64, 2), Color(wall_edge, a))
-		for row: int in 3:
-			for col: int in 2:
-				var r := Rect2(col * 32, 32 + row * 32, 32, 32)
-				if wall_faces.size() == 3:
-					draw_texture_rect_region(wall_faces[row][0], r, wall_faces[row][1], Color(1, 1, 1, a))
-				else:
-					draw_rect(r, Color(STONE_DARK, a))
-		if tipo == "agrietada":
-			# Se ve de los dos lados: en la cara de la sala de abajo y en la pared de la de arriba.
-			_cracks(Vector2(32, 84), a)
-			_cracks(Vector2(30, 16), a, 0.6)
-	else:
-		draw_rect(Rect2(0, 0, 64, 64), Color(wall_top, a))
-		draw_rect(Rect2(0, 0, 2, 64), Color(wall_edge, a))
-		draw_rect(Rect2(62, 0, 2, 64), Color(wall_edge, a))
-		if tipo == "agrietada":
-			_cracks(Vector2(16, 30), a, 0.7)
-			_cracks(Vector2(48, 34), a, 0.7)
-
-
-## Prende el latido (solo en una pared agrietada).
-func set_beat(on: bool) -> void:
-	beat = on and tipo == "agrietada"
-	set_process(beat)
-	if beat and _beat_glow == null:
-		_beat_glow = Sprite2D.new()
-		_beat_glow.name = "BeatGlow"
-		_beat_glow.texture = FirePiece._glow()
-		_beat_glow.position = Vector2(32, 84) if eje == "N" else Vector2(32, 32)
-		_beat_glow.scale = Vector2.ONE * 0.75
-		var add := CanvasItemMaterial.new()
-		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-		_beat_glow.material = add
-		add_child(_beat_glow)
-
-
-## Cuánto late ahora (0..1): un golpe fuerte y otro más suave, como un corazón ("lub-dub").
-func beat_level() -> float:
-	if not beat or is_open:
-		return 0.0
-	var k: float = fmod(_beat_t, BEAT_PERIOD)
-	return maxf(exp(-pow((k - 0.08) / 0.07, 2.0)), 0.7 * exp(-pow((k - 0.32) / 0.07, 2.0)))
-
-
-func _process(delta: float) -> void:
-	if not beat:
-		return
-	_beat_t += delta
-	if _beat_glow:
-		_beat_glow.visible = not is_open
-		_beat_glow.modulate = Color(BEAT_COLOR, 0.2 + 0.8 * beat_level())
-	queue_redraw()
+## R3.8b: una pared secreta solo tiene un detalle fuera de lugar en cada lado que se ve (WallDetail), el mismo tipo en los
+## dos: "detalle" en la puerta del JSON ("ladrillo", "grieta", "musgo" o "tono") o uno por la semilla de la puerta.
+func _add_details() -> void:
+	var h: int = absi(hash(str(info["id"])))
+	var kind: WallDetail.Kind = WallDetail.kind_named(str(info.get("cfg", {}).get("detalle", "")), h)
+	var spots: Array = [[Rect2(0, 32, 64, 96), true], [Rect2(0, 0, 64, 32), false]] if eje == "N" \
+		else [[Rect2(0, 0, 32, 64), false], [Rect2(32, 0, 32, 64), false]]
+	for i: int in spots.size():
+		var wd := WallDetail.new().setup(kind, spots[i][0], spots[i][1], h + i * 7919)
+		wd.name = "Detail%d" % i
+		add_child(wd)
 
 
 func _cracks(c: Vector2, a: float, s: float = 1.0) -> void:
 	var dark := Color(0.06, 0.04, 0.03, a)
-	var lit := Color(BEAT_COLOR.lightened(0.2), a * (0.35 + 0.65 * beat_level())) if beat else Color(0, 0, 0, 0)
 	var light := Color(0.75, 0.66, 0.55, a * 0.8)
 	var paths: Array = [
 		[Vector2(0, 0), Vector2(-3, -5), Vector2(-2, -10), Vector2(-6, -15), Vector2(-5, -20)],
@@ -483,11 +452,15 @@ func _cracks(c: Vector2, a: float, s: float = 1.0) -> void:
 			var p1: Vector2 = (c + (path[i + 1] as Vector2) * s).floor()
 			draw_line(p0 + Vector2(1, 1), p1 + Vector2(1, 1), light, 1.0)
 			draw_line(p0, p1, dark, 1.0)
-			if beat:
-				draw_line(p0, p1, lit, 1.0)
 	draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), dark)
-	if beat:
-		draw_rect(Rect2(c - Vector2(1, 1), Vector2(2, 2)), lit)
+
+
+## Cascote chico al pie de la pared "clara".
+func _pebbles(spots: Array) -> void:
+	for p: Vector2 in spots:
+		draw_rect(Rect2(p - Vector2(3, 2), Vector2(6, 4)), OUT)
+		draw_rect(Rect2(p - Vector2(2, 2), Vector2(4, 3)), STONE_DARK)
+		draw_rect(Rect2(p - Vector2(2, 2), Vector2(2, 1)), STONE)
 
 
 func _rubble() -> void:
