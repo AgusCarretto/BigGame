@@ -369,3 +369,64 @@ func _wait(seconds: float) -> void:
 	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
 	while Time.get_ticks_msec() < end:
 		await process_frame
+
+
+## c: cada lectura en su pared (con un recorte al doble), el cuadro al leer, Diario > Notas (con "?" lo que falta), una
+## nota abierta y la línea nueva de Elías.
+func _part_c() -> void:
+	var df: DungeonFloor = null
+	var at_floor: int = 0
+	for e: Dictionary in Lore.all():
+		var n: int = 0
+		for f: int in Lore.floors():
+			if Lore.of_floor(f).has(e):
+				n = f
+		if n != at_floor:
+			df = await _floor(n)
+			at_floor = n
+		var spot: LoreSpot = df.find_child("Lore_" + str(e["id"]), false, false) as LoreSpot
+		spot.busy = func() -> bool: return false
+		df.call("_enter", str(e["sala"]), false)
+		# A un costado (dentro del alcance), para que el cuerpo no tape la lectura.
+		_place(spot.global_position + Vector2(42, 50))
+		_clear_enemies()
+		await _wait(2.6 if Lore.of_floor(n)[0] == e else 0.8)
+		await _shot("lectura_%s" % e["id"])
+		main.hud.visible = false
+		await process_frame
+		await process_frame
+		_crop("lectura_%s_cerca" % e["id"], Rect2(spot.global_position + Vector2(-40, -40), Vector2(112, 128)))
+		main.hud.visible = true
+		if e["id"] in ["p1_lista", "p2_hueca", "p1_leo"]:
+			main.call("_read_lore", e)
+			main.dialog.skip_reveal()
+			await _wait(0.3)
+			await _shot("leer_%s" % e["id"])
+			main.dialog.close()
+			await _wait(0.3)
+	Progress.lore = ["p1_lista", "p1_leo", "p2_raciones", "p2_hueca", "p3_turnos", "p4_nichos", "p5_manos"]
+	main.go_to("aldea")
+	await _wait(1.2)
+	main.inventory.open()
+	await _wait(0.3)
+	main.inventory.show_tab("diario")
+	await _wait(0.4)
+	await _shot("diario_notas")
+	var tap: Button = main.inventory.find_child("Note_p2_hueca", true, false).find_child("Read", false, false) as Button
+	tap.pressed.emit()
+	await _wait(0.3)
+	await _shot("diario_nota_abierta")
+	main.inventory.close()
+	await _wait(0.4)
+	Progress.lore = []
+	for e: Dictionary in Lore.all():
+		Progress.lore.append(e["id"])
+	Progress.story = {"etapa": "libre", "rey": 3}
+	main.talk("anciano")
+	main.dialog.skip_reveal()
+	await _wait(0.3)
+	await _shot("elias_once_1")
+	main.dialog.press(0)
+	main.dialog.skip_reveal()
+	await _wait(0.3)
+	await _shot("elias_once_2")

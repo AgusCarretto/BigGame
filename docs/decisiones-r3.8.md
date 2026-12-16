@@ -221,3 +221,42 @@ Lo que junta una pasada, en promedio:
 ### Preguntas que quedan
 
 - ¿Más tipos de detalle (una piedra con una marca de herramienta, una junta sin mortero)? Con cuatro alcanza para trece paredes, pero los señuelos repiten.
+
+## R3.8c, la historia en la mazmorra (v0.19.6)
+
+Hilo de la zona 1: "los Diez eran once". Cada piso suma un indicio y ninguno da la respuesta. Trece lecturas en `data/lecturas.json` (piso, sala, columna, tipo, si va en el camino o escondida, y la pared que delata, si delata alguna), con dos voces: las **inscripciones** de los fundadores (talladas en placa de piedra) y las **notas** de alguien que bajó después (papel clavado). Además está el **rayado** de Leo.
+
+### Qué hay en cada piso
+
+| Piso | Camino principal | Escondida |
+|---|---|---|
+| 1 | La lista de diez nombres con un renglón raspado (sala de las babas) y, al lado, el rayado de Leo | Once rayas de contar gente, la última cortita (sala del eco) |
+| 2 | Once raciones para diez (charcos); la nota de la pared hueca (murciélagos, **pista del muro falso oeste**) | Diez platos en ronda y uno chico aparte (hongal) |
+| 3 | La tabla de turnos: once rayas por día, la última sin inicial (cruce); la nota del polvorín (**pista de la pared agrietada este**) | Once ganchos, el último a la altura de un chico (coronada) |
+| 4 | Once nichos dibujados, "Para cuando terminemos", el último más chico y en blanco (pasillo) | Las velas: una por nombre y una más (nicho) |
+| 5 | El juramento con las manos: once, la última chica (entrada) | La última nota: "que alguien le pregunte al viejo del libro por qué dice diez" (firma) |
+
+### Decisiones
+
+- **Se leen con el botón de acción** (verbo Leer), desde el piso de abajo de la pared norte. Con enemigos vivos en la sala el globito no aparece y el toque no hace nada (no hay cartel de "ahora no": la pelea ya lo dice).
+- **Arte propio por código** (`LoreSpot`): placa de piedra con renglones tallados, papel con clavo rojo y rayado de tiza. Del tamaño de una baldosa, en la fila de abajo de la pared, para que se distinga en el celular. La sala no pone decoración, antorchas ni detalles de señuelo a una columna de una lectura (`Room.lore_columns`, también en las esquinas).
+- **El cuadro de diálogo** sin retrato usa todo el ancho, y con 3 renglones crece para arriba (`DialogBox._fit`): antes el tercer renglón quedaba debajo de "Seguir" (también pasaba con otros textos largos).
+- **Diario > Notas:** por piso, un lugar por lectura; lo leído con su ícono (se toca y se relee entero, con título y tipo), lo que falta con "?". Cuenta "N de 13". Sin nada leído, el texto de antes ("todavía no hay notas"). Se guarda en `Progress.lore` (clave `lecturas`; no se pierde al morir). El formato no se rompe: la partida sigue en la versión de antes.
+- **Elías:** con la zona 1 terminada (`story.rey` 3) y las trece leídas, la próxima vez que se le habla se le cuenta lo leído y contesta una vez ("¿Once? Mirá vos…"; `story.once`). No sabe más que eso, ni lo explica. Amparo no aparece (no puede hablar).
+- **Los nombres de los Diez** se muestran (Aurelio, Osorio, Hiedra, Tadeo, Nerea, Ciro, Benigna, Vidal, Gualterio y Brasa). No se dice cuál fue jefe ni qué hizo cada uno.
+- **Las tumbas del piso 4 son nichos dibujados**, "para cuando terminemos": ningún fundador está enterrado ahí (no se contradice dónde murieron) y no repite la piedra sin nombre de Alma.
+- **Leo solo aparece en el piso 1:** a los 7 años llegó a la segunda sala, y su cuaderno es "para cuando baje yo". Su rayado pregunta lo que pregunta un chico.
+- **El de las notas no tiene nombre** ("con letra apurada"): puede ser el aventurero de las botas o no.
+- **La pared que delata cada nota es de verdad:** la nota del piso 2 está en la sala del muro falso oeste y la del piso 3 en la del polvorín, con la pared agrietada al este. Lo controla `lore_test`.
+- Se evitó todo lo que acerque el secreto de Simón (ninguna lectura habla de quedarse, de volver ni del pozo).
+
+### Preguntas que quedan (para decidir)
+
+- ¿Quién raspó el undécimo renglón de la lista, y por qué? No se dice en ningún lado.
+- ¿Quién es el de las notas? ¿Se cruza con alguien de la aldea?
+- ¿Las lecturas de la zona 2 siguen el mismo hilo o abren otro?
+
+### Tests de R3.8c
+
+- `lore_test` (nuevo, con toques de verdad): cada lectura en una pared maciza de su sala, sobre piso libre, sin decoración ni puerta al lado; una en el camino y una escondida por piso; las pistas apuntan a una pared secreta de verdad de ese lado; ningún texto pasa de 3 renglones ni queda debajo de "Seguir" (castellano e inglés); en pelea no se lee; el botón de acción abre y marca; Diario > Notas con "?" y relectura con el dedo; Elías solo con todo leído y el Rey vencido, una vez; guardado sin repetidas ni desconocidas.
+- Capturas en `docs/capturas-r3/r3-8/c/` (`tools/capturas_r3_8.gd -- c`): cada lectura en su sala con un recorte al doble, el cuadro al leer, Notas, una nota abierta y Elías.

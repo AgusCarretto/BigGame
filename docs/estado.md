@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-16, al cerrar R3.8b (mundo). Versión **0.19.5** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-16, al cerrar R3.8c (historia en la mazmorra). Versión **0.19.6** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -59,6 +59,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **Arreglo urgente (v0.19.3), el menú con el dedo:** en el celular el menú del jugador quedaba trabado (solo respondía el personaje de Equipo). Causa: el menú soltaba el foco con cada toque y el botón perdía la pulsación antes de levantar el dedo (desde R3.6b, v0.18.3). Además, el aviso de puntos podía abrir el menú debajo del cartel y dejar el juego en pausa. Test solo con toques (`tests/menu_touch_test.gd`), probado en ventanas de celular y en la web con emulación táctil. → `docs/decisiones-r3.7.md` (al final), `docs/capturas-r3/r3-7/arreglo-0.19.3/`.
 - **R3.8a, errores e interfaz (v0.19.4):** nada se usa a través de una reja, pared o desnivel (línea de vista y los nichos del piso 1 cerrados); la Fuerza se aplica de verdad (el resto del redondeo pasa al golpe siguiente) y Equipo muestra el total real con su desglose; lo no descubierto es un "?"; el Diario sin mapa y con lugar para Notas; el HUD en un solo marco (hasta 20 corazones y la hora); el FPS debajo del menú; los globos siempre enteros y sin tapar el HUD; la herrería con la fila de costos alineada, qué cambia antes de pagar, la coraza sin niveles vacíos y costos alcanzables (test). → `docs/decisiones-r3.8.md`, `docs/capturas-r3/r3-8/a/`.
 - **R3.8b, mundo (v0.19.5):** remates de piedra en las puntas de los dos puentes (nunca agua entre el camino y las tablas); los muros falsos y las paredes agrietadas los dibuja la sala con su propia pared (la primera obligatoria con grietas claras, las otras obligatorias con una grieta discreta, las secretas con un solo detalle fuera de lugar y algunos señuelos en paredes macizas; sin latido; la brújula no las delata); la espada suena hueca y suelta polvo en un muro falso y saca chispa de la pared maciza; empujar piedras con el botón "Empujar" (de a un tile mientras se mantiene, con animación propia, polvo y sonido; un bloque nunca tapa una puerta, con un test que recorre todos los estados); esqueletos colgados rotos y oscuros. → `docs/decisiones-r3.8.md`, `docs/capturas-r3/r3-8/b/`.
+- **R3.8c, historia en la mazmorra (v0.19.6):** el hilo "los Diez eran once": trece lecturas en los cinco pisos (inscripciones de los fundadores, notas de alguien que bajó después y un rayado de Leo), al menos una en el camino y una escondida por piso, dos que delatan una pared secreta; se leen con el botón de acción y nunca en pelea; Diario > Notas por piso con "?" lo que falta; Elías tiene una línea nueva con todo leído y el Rey vencido. El cuadro de diálogo crece con 3 renglones. → `docs/decisiones-r3.8.md`, `docs/capturas-r3/r3-8/c/`.
 
 ## Decisiones vigentes más importantes
 
@@ -94,9 +95,9 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza), R3.6a (ojos nuevos), R3.6b (menú nuevo), R3.6c (el menú en el juego), R3.7a (corazones), R3.7b (atributos), R3.7c (dash aprendido), R3.8a (errores e interfaz) y R3.8b (mundo).
+**R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza), R3.6a (ojos nuevos), R3.6b (menú nuevo), R3.6c (el menú en el juego), R3.7a (corazones), R3.7b (atributos), R3.7c (dash aprendido), R3.8a (errores e interfaz), R3.8b (mundo) y R3.8c (historia en la mazmorra).
 
-**R3.8 en curso** (pedido del 2026-12-16, en `docs/decisiones-r3.8.md`): falta R3.8c (la historia de "los Diez eran once" en la mazmorra, con Notas en el Diario).
+**R3.8 cerrado** (pedido del 2026-12-16, en `docs/decisiones-r3.8.md`). Falta probarlo a mano en el celular: empujar piedras con el dedo, las paredes secretas (encontrarlas sin la brújula), leer en cada piso y Diario > Notas. Preguntas de historia abiertas al final de R3.8c.
 
 **R3.7 cerrado** (pedido del 2026-12-15: corazones, stats nuevas y dash aprendido; detalle y tabla de dificultad en `docs/decisiones-r3.7.md`). Falta probarlo a mano en el celular (el menú con el dedo ya se arregló en la 0.19.3; confirmarlo en un celular real): el HUD de corazones, la vista previa de los puntos, la escena y la práctica del dash, y los pisos 1 a 3 caminando. No tocar `.claude/settings.json` ni la regla del oro.
 - **Para que decida el usuario:** las grandes de `docs/revision/ojos-nuevos-r3.md` ("Para que decidas"); y, de antes, la luz 2D en la aldea y el camino B (`docs/capturas-muestra-grafica/`).

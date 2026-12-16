@@ -329,6 +329,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Muros falsos y paredes agrietadas: los dibuja la sala (`Room.sealed`, `unseal`); aspecto por `"pared"` en la puerta del JSON (`clara`, `visible`, `secreta`); detalle fuera de lugar `WallDetail` y señuelos (`puzzles.json` → `pared.senuelos`). La brújula no las delata (`DungeonFloor.hidden_rooms`). Golpe a pared maciza: `Player.wall_struck`.
   - Empujar: `Interactable.Verb.PUSH`, `Player.State.PUSH` (`start_push`, `stop_push`), `PushBlock._on_use` y `_step` (valores en `puzzles.json` → `bloque`); animación prestada `CharacterVisual.BORROWED` (`push` usa `thrust`). Un bloque no entra frente a una puerta (`RoomPuzzle.door_front`). `tests/push_stuck_test.gd` recorre todos los estados de cada sala con bloques.
   - Colgados rotos (`Room._hang_broken`). Test: `r38b_world_test`. Capturas: `tools/capturas_r3_8.gd -- b [puentes|paredes|golpes|empujar|colgados]`.
+- **R3.8c, historia en la mazmorra (v0.19.6):** decisiones en `docs/decisiones-r3.8.md`.
+  - Lecturas en `data/lecturas.json` (`Lore`: `of_floor`, `mark`, `all_read`; `LoreSpot`, dibujado por código: placa, nota o rayado). `DungeonFloor._build_lore` las pone en la fila de abajo de la pared norte; `Room.lore_columns` aparta la decoración. Se leen con el botón de acción (`Main._read_lore`), nunca con enemigos vivos.
+  - Lo leído: `Progress.lore` (clave `lecturas`), Diario > Notas (`JournalPage._fill_notes`, `_show_note`). Elías: `Main.talk` con `story.rey` 3 y `Lore.all_read()` (`story.once`).
+  - `DialogBox._fit`: sin retrato, todo el ancho; con 3 renglones, crece para arriba.
+  - Test: `lore_test`. Capturas: `tools/capturas_r3_8.gd -- c`.
 
 ## Pendiente de decidir
 
