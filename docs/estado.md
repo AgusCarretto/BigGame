@@ -97,7 +97,7 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**EN CURSO: hito iPhone (v0.20.0), sin commitear.** Seguir desde `docs/hito-iphone-en-curso.md` (diagnóstico, lo hecho y lo que falta).
+**EN CURSO: hito iPhone (v0.20.0), en la rama `hito-iphone`.** Seguir desde `docs/hito-iphone-en-curso.md` (diagnóstico, lo hecho y lo que falta).
 
 **R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza), R3.6a (ojos nuevos), R3.6b (menú nuevo), R3.6c (el menú en el juego), R3.7a (corazones), R3.7b (atributos), R3.7c (dash aprendido), R3.8a (errores e interfaz), R3.8b (mundo) y R3.8c (historia en la mazmorra).
 

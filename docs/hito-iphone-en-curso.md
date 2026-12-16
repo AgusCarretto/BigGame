@@ -1,6 +1,6 @@
 # Hito iPhone (v0.20.0): EN CURSO, para seguir
 
-Pedido del 2026-12-16: que BigGame cargue y se juegue en iPhone (Safari). Se cortó a la mitad por tiempo; **nada está commiteado**. Todo está en el árbol de trabajo.
+Pedido del 2026-12-16: que BigGame cargue y se juegue en iPhone (Safari). Se cortó a la mitad por tiempo. Está en la rama **`hito-iphone`** (subida a GitHub; `main` no cambió). Al cerrarlo, se pasa a `main`.
 
 ## Diagnóstico (hecho)
 
