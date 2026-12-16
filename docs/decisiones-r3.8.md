@@ -242,18 +242,18 @@ Hilo de la zona 1: "los Diez eran once". Cada piso suma un indicio y ninguno da 
 - **Arte propio por código** (`LoreSpot`): placa de piedra con renglones tallados, papel con clavo rojo y rayado de tiza. Del tamaño de una baldosa, en la fila de abajo de la pared, para que se distinga en el celular. La sala no pone decoración, antorchas ni detalles de señuelo a una columna de una lectura (`Room.lore_columns`, también en las esquinas).
 - **El cuadro de diálogo** sin retrato usa todo el ancho, y con 3 renglones crece para arriba (`DialogBox._fit`): antes el tercer renglón quedaba debajo de "Seguir" (también pasaba con otros textos largos).
 - **Diario > Notas:** por piso, un lugar por lectura; lo leído con su ícono (se toca y se relee entero, con título y tipo), lo que falta con "?". Cuenta "N de 13". Sin nada leído, el texto de antes ("todavía no hay notas"). Se guarda en `Progress.lore` (clave `lecturas`; no se pierde al morir). El formato no se rompe: la partida sigue en la versión de antes.
-- **Elías:** con la zona 1 terminada (`story.rey` 3) y las trece leídas, la próxima vez que se le habla se le cuenta lo leído y contesta una vez ("¿Once? Mirá vos…"; `story.once`). No sabe más que eso, ni lo explica. Amparo no aparece (no puede hablar).
+- **Elías:** con la zona 1 terminada (`story.rey` 3) y las trece leídas, la próxima vez que se le habla se le cuenta lo leído y contesta una vez (`story.once`). Desde el último ajuste (v0.19.8) no lo acepta: "¿Once? No. El libro dice diez…" (abajo). No sabe más que eso, ni lo explica. Amparo no aparece (no puede hablar).
 - **Los nombres de los Diez** se muestran (Aurelio, Osorio, Hiedra, Tadeo, Nerea, Ciro, Benigna, Vidal, Gualterio y Brasa). No se dice cuál fue jefe ni qué hizo cada uno.
 - **Las tumbas del piso 4 son nichos dibujados**, "para cuando terminemos": ningún fundador está enterrado ahí (no se contradice dónde murieron) y no repite la piedra sin nombre de Alma.
 - **Leo solo aparece en el piso 1:** a los 7 años llegó a la segunda sala, y su cuaderno es "para cuando baje yo". Su rayado pregunta lo que pregunta un chico.
-- **El de las notas no tiene nombre** ("con letra apurada"): puede ser el aventurero de las botas o no.
+- **El de las notas no tiene nombre** ("con letra apurada"). Desde el último ajuste (v0.19.8) es canon que es el aventurero de las botas (abajo).
 - **La pared que delata cada nota es de verdad:** la nota del piso 2 está en la sala del muro falso oeste y la del piso 3 en la del polvorín, con la pared agrietada al este. Lo controla `lore_test`.
 - Se evitó todo lo que acerque el secreto de Simón (ninguna lectura habla de quedarse, de volver ni del pozo).
 
 ### Preguntas que quedan (para decidir)
 
 - ~~¿Quién raspó el undécimo renglón de la lista, y por qué?~~ Decidido en el ajuste (abajo).
-- ¿Quién es el de las notas? ¿Se cruza con alguien de la aldea? (Revisado en el ajuste: sigue abierto.)
+- ~~¿Quién es el de las notas?~~ Decidido en el último ajuste: el aventurero que le enseñó a Ramiro.
 - ~~¿Las lecturas de la zona 2 siguen el mismo hilo o abren otro?~~ Decidido en el ajuste: siguen el hilo con otra pregunta.
 
 ### Tests de R3.8c
@@ -299,3 +299,41 @@ Antes, dos lecturas de los pisos 1 y 2 ya lo daban a entender (la raya "cortita,
   - También se va del piso y vuelve a bajar.
 - En la sala "rayo" del piso 5, correr la piedra un tile ya resuelve el puzzle (el bloque corta el rayo): ahí no se reinicia, como corresponde.
 - `puzzles_test` ya lo probaba en la sala de bloques del piso de prueba.
+
+## Último ajuste de textos de la zona 1 (v0.19.8)
+
+Pedido del 2026-12-16. No se tocó `.claude/settings.json` ni la regla del oro de la aldea.
+
+### 1. Canon del aventurero
+
+- Las notas de "letra apurada" (pisos 2 a 5) y la de la mochila del Gusano son del **aventurero que le enseñó a Ramiro**. Perdió la mochila escapando del Gusano, volvió en otra bajada, dejó la nota y siguió hasta el piso 5. Qué fue de él queda abierto.
+- **Las notas no son de Alma.**
+- Anotado en `docs/diseno/historia.md` §11.7b.
+
+### 2. La nota de la mochila, clavada en la pared
+
+- **Texto** (`DASH_SCENE_1` y `DASH_SCENE_2`): la escena dice dónde está la mochila y que la nota está clavada al lado, con letra apurada; la nota empieza con "Esa mochila es mía." y sigue igual (el tono y lo que enseña del dash).
+- **Escena:** en la sala del Gusano (`"mochila": 29` en `piso3.json`), la mochila aparece al pie de la pared norte y la nota en la pared, una columna a la derecha (`DungeonFloor.pack_spot`; la nota es un `LoreSpot` que no se lee aparte, `readable = false`). Esas columnas quedan libres de decoración (`_lore_columns`). Durante la escena la cámara las mira (`camera.focus`) y al terminar vuelve al jugador.
+- Fuera de esa sala (los tests en la plaza), la mochila sigue apareciendo donde cae el enemigo, sin nota.
+- La mochila lleva unos cascotes dibujados alrededor ("entre las piedras que dejó el gusano"); con la luz 2D, la mochila y la nota usan la normal plana (sin ella, la antorcha quemaba la mochila a naranja).
+
+### 3. Elías no lo acepta
+
+- Con todo leído y el Rey vencido: la narración de antes, después "¿Once? No. El libro dice diez, y lo leí mil veces. La piedra vieja engaña." y la narración nueva "Apoya la mano en la tapa del libro. No lo abre." (`ELIAS_ELEVEN_HAND`).
+- "Uno cuenta lo que le enseñaron a contar." queda como candidata para la escena de la página arrancada (`historia.md` §10). La escena entera, en `historia.md` §11.12.
+
+### 4. Los platos
+
+- "Tallado en la pared, entre los hongos" (EN: "Carved on the wall, among the mushrooms"): en la sala de los platos no hay charco.
+
+### 5. Arreglo: el cuadro de diálogo de 3 renglones
+
+- **Lo que pasaba:** si se tocaba "Seguir" antes de que el texto terminara de aparecer, el cuadro siguiente se medía con el texto a medio aparecer (el renglón se cuenta con lo que se ve). Uno de 3 renglones no crecía y el tercero quedaba a la altura del botón. Venía de R3.8c (`DialogBox._fit`).
+- **Arreglo:** `DialogBox.open` mide con el texto entero.
+- Lo encontró la captura de la nota en inglés. `lore_test` lo reproduce (fallaba sin el arreglo).
+
+### Tests y capturas
+
+- `dash_test`: los renglones de la escena en los dos idiomas; en la sala del Gusano, la mochila en el piso pegado a la pared norte, la nota en la pared al lado, sin decoración encima, que no se lee aparte, la cámara que las mira y que vuelve.
+- `lore_test`: la narración de Elías y el cuadro que crece después de uno cerrado a medio aparecer.
+- Capturas: `docs/capturas-r3/r3-8/e/` (`tools/capturas_r3_8.gd -- e`).

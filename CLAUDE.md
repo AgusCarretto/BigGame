@@ -335,6 +335,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - `DialogBox._fit`: sin retrato, todo el ancho; con 3 renglones, crece para arriba.
   - Test: `lore_test`. Capturas: `tools/capturas_r3_8.gd -- c`.
 - **Ajuste de R3.8 (v0.19.7):** el once es un chico recién desde el piso 3; la historia se reparte entre las zonas (`docs/decisiones-r3.8.md`, Ajuste). Las piedras al salir con el puzzle a medias: `tests/block_reset_test.gd`. Capturas: `tools/capturas_r3_8.gd -- d`.
+- **Último ajuste de textos (v0.19.8):** la mochila del aventurero y su nota clavada salen de `"mochila"` en la sala del JSON del piso (`DungeonFloor.pack_spot`; `LoreSpot.readable`). `DialogBox.open` mide los renglones con el texto entero. Capturas: `tools/capturas_r3_8.gd -- e`.
 
 ## Pendiente de decidir
 

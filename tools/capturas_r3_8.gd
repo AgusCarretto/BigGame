@@ -6,6 +6,7 @@ extends SceneTree
 ## b: mundo (puentes, paredes falsas y de bomba, empujar piedras, esqueletos colgados).
 ## c: historia en la mazmorra (inscripciones, notas y el diario).
 ## d: ajuste de R3.8 (v0.19.7): las dos lecturas que ya no dicen que el once es un chico (piso 1 y 2), abiertas.
+## e: último ajuste de textos (v0.19.8): la mochila y la nota del aventurero, los platos y Elías.
 
 var main: Main
 var out: String = ""
@@ -41,6 +42,8 @@ func _initialize() -> void:
 				await call("_part_c")
 		"d":
 			await _part_d()
+		"e":
+			await _part_e()
 	quit()
 
 
@@ -377,26 +380,80 @@ func _wait(seconds: float) -> void:
 ## d: las once rayas (piso 1) y los platos (piso 2), con el texto nuevo, en su pared y abiertas.
 func _part_d() -> void:
 	for id: String in ["p1_rayas", "p2_platos"]:
-		var e: Dictionary = {}
-		var n: int = 0
-		for f: int in Lore.floors():
-			for x: Dictionary in Lore.of_floor(f):
-				if x["id"] == id:
-					e = x
-					n = f
-		var df: DungeonFloor = await _floor(n)
-		var spot: LoreSpot = df.find_child("Lore_" + id, false, false) as LoreSpot
-		spot.busy = func() -> bool: return false
-		df.call("_enter", str(e["sala"]), false)
-		_place(spot.global_position + Vector2(42, 50))
-		_clear_enemies()
-		await _wait(2.6)
-		main.call("_read_lore", e)
+		await _lore_shot(id)
+
+
+## Abre esa lectura en su sala y saca el cuadro ("leer_<id>").
+func _lore_shot(id: String) -> void:
+	var e: Dictionary = Lore.find(id)
+	var n: int = 0
+	for f: int in Lore.floors():
+		if Lore.of_floor(f).has(e):
+			n = f
+	var df: DungeonFloor = await _floor(n)
+	var spot: LoreSpot = df.find_child("Lore_" + id, false, false) as LoreSpot
+	spot.busy = func() -> bool: return false
+	df.call("_enter", str(e["sala"]), false)
+	_place(spot.global_position + Vector2(42, 50))
+	_clear_enemies()
+	await _wait(2.6)
+	main.call("_read_lore", e)
+	main.dialog.skip_reveal()
+	await _wait(0.3)
+	await _shot("leer_%s" % id)
+	main.dialog.close()
+	await _wait(0.3)
+
+
+## e: último ajuste de textos (v0.19.8): la mochila del aventurero al pie de la pared con su nota clavada al lado (la
+## llegada, un recorte al doble y las dos líneas, en castellano e inglés), los platos y Elías con la narración nueva.
+func _part_e() -> void:
+	var df: DungeonFloor = await _floor(3)
+	df.call("_enter", "elite", false)
+	_place(df.room_rect("elite").get_center() + Vector2(-60, 120))
+	await _wait(1.0)
+	main.call("_teach_skill", "dash", main.player.global_position)
+	while root.find_child("AdventurerPack", true, false) == null:
+		await process_frame
+	await _wait(0.9)
+	await _shot("mochila_llega")
+	var spot: Dictionary = df.pack_spot("elite")
+	main.hud.visible = false
+	await process_frame
+	await process_frame
+	_crop("mochila_cerca", Rect2((spot["mochila"] as Vector2) + Vector2(-40, -88), Vector2(112, 112)))
+	main.hud.visible = true
+	while not main.dialog.is_open():
+		await process_frame
+	for i: int in 2:
 		main.dialog.skip_reveal()
 		await _wait(0.3)
-		await _shot("leer_%s" % id)
+		await _shot("mochila_%d" % (i + 1))
+		main.dialog.press(0)
+	main.dialog.close()
+	await _wait(0.3)
+	TranslationServer.set_locale("en")
+	for k: String in ["DASH_SCENE_1", "DASH_SCENE_2"]:
+		main.dialog.open("", "", tr(k), [{"text": tr("SECRET_OK")}])
+		main.dialog.skip_reveal()
+		await _wait(0.3)
+		await _shot("mochila_%s_en" % k.right(1))
 		main.dialog.close()
 		await _wait(0.3)
+	TranslationServer.set_locale("es")
+	await _lore_shot("p2_platos")
+	main.go_to("aldea")
+	await _wait(1.2)
+	Progress.lore = []
+	for e: Dictionary in Lore.all():
+		Progress.lore.append(e["id"])
+	Progress.story = {"etapa": "libre", "rey": 3}
+	main.talk("anciano")
+	for i: int in 3:
+		main.dialog.skip_reveal()
+		await _wait(0.3)
+		await _shot("elias_once_%d" % (i + 1))
+		main.dialog.press(0)
 
 
 ## c: cada lectura en su pared (con un recorte al doble), el cuadro al leer, Diario > Notas (con "?" lo que falta), una

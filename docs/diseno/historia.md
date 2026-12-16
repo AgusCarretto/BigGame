@@ -281,6 +281,7 @@ La tablilla de Ciro lo decía: "quien abra la puerta será quien la guarde". Sim
 - **En los dos finales:**
   - Al cerrarse la puerta, la Encapuchada recupera la voz un momento: "Éramos once. A mí no me contaron." Y se deshace.
   - Elías lee la página arrancada y encuentra once nombres: "Siempre contamos diez." Después abre el Libro y encuentra sus doce frases (§7).
+    - Candidata para esta escena (de R3.8): "Uno cuenta lo que le enseñaron a contar." En la zona 1 Elías no acepta que fueran once (§11.12); acá, con la página en la mano, lo entiende.
   - Por pedido del protagonista, la estatua de la plaza tiene los once nombres; a Amparo le agregan una figura chica, afuera de la ronda, como en el mural.
   - **Las salas de los diez jefes quedan con un farol prendido**, que el protagonista bajó a dejar. Elías: "Yo te mandé a bajar. Esto lo cargamos los dos." En el final con perdón lo dice abrazándolo; en el otro, mirando la estatua.
 - El modo "después del final" del GDD sale de cualquiera de los dos. Las noches largas del final sin perdón son solo ambiente: la dificultad no cambia (decidido el 2026-11-30).
@@ -358,9 +359,15 @@ Cinco cuadros ilustrados (assets/prologo/, provisorios) con voz en off y subtít
 
 Cierra la semilla de 11.5: el aventurero que le enseñó a Ramiro pasó por las minas. No dice quién era ni adelanta nada del giro.
 
-> *(Entre las piedras que dejó el gusano asoma una mochila vieja, aplastada. Adentro hay unas botas gastadas y una nota.)*
-> **La nota:** "El gusano se quedó con mis botas, no con mis piernas. Un paso largo justo cuando viene el golpe, y lo atravesás."
+> *(Al pie de la pared, entre las piedras que dejó el gusano, asoma una mochila vieja, aplastada, con unas botas gastadas adentro. Al lado, clavada en la pared, hay una nota con letra apurada.)*
+> **La nota:** "Esa mochila es mía. El gusano se quedó con mis botas, no con mis piernas. Un paso largo justo cuando viene el golpe, y lo atravesás."
 > *(Aprendés el dash. Tres marcas en el piso para probarlo.)*
+
+**Canon del aventurero (2026-12-16):**
+- Las notas de "letra apurada" de la mazmorra (`data/lecturas.json`, pisos 2 a 5) y la nota de la mochila son de la misma persona: **el aventurero que le enseñó a Ramiro** (§11.5).
+- Bajó varias veces, en los últimos diecisiete años (antes la boca estaba sellada). Perdió la mochila escapando del Gusano; volvió en otra bajada, clavó la nota al lado de la mochila y siguió hasta el piso 5 ("Hasta acá llegué").
+- Qué fue de él queda abierto.
+- **Las notas no son de Alma.** Alma bajó una sola vez, la noche sin luz, y el Devorador se la tragó esa misma noche (§3). Además su letra aparece en la nota del lago (zona 2): si fuera la misma letra, uniría su desaparición con la mazmorra (§1).
 
 ### 11.8 La Encapuchada (piso 4, antes de la sala de la llave grande)
 
@@ -392,3 +399,11 @@ Al morir:
 > **Simón:** *(levantando el vaso)* ¡Por {nombre}, que bajó y volvió!
 > **Simón:** *(más tarde, afuera, bajito)* Tenía tanto miedo de que no volvieras. No le digas a nadie.
 > **Elías** (al día siguiente, en el cementerio, durante "La flor de luna"): Marta roncaba como un oso, ¿sabés? El día que dejó de roncar aprendí lo que vale un ruido en la noche.
+
+### 11.12 Los once (casa de Don Elías, con las trece lecturas de la zona 1 y el Rey vencido; R3.8)
+
+Una sola vez. Elías no sabe más que lo que le contás, y no lo acepta: el hilo sigue en la zona 2 ("¿cómo se llamaba el once?"), y él lo entiende recién con la página arrancada (§10).
+
+> *(Le contás a Don Elías lo que leíste abajo: la lista, las raciones, los ganchos, las manos.)*
+> **Elías:** ¿Once? No. El libro dice diez, y lo leí mil veces. La piedra vieja engaña.
+> *(Apoya la mano en la tapa del libro. No lo abre.)*
