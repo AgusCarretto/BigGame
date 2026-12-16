@@ -116,7 +116,8 @@ const T = {
   // cerrojo.
   g1_encrucijada: {
     tam: [1, 1], etiquetas: ['paso'], puertas: [[0, 0, 'S'], [0, 0, 'W'], [0, 0, 'E'], [0, 0, 'N']],
-    marcas: [['C', 2, 3], ['P', 3, 3], ...row('R', 4, 1, 2), ['E', 10, 7], ['P', 6, 9], ['P', 14, 9]],
+    // R3.8a: al este del cofre, pared (antes una columna: se abría desde el costado sin la llave).
+    marcas: [['C', 2, 3], ['#', 3, 3], ...row('R', 4, 1, 2), ['E', 10, 7], ['P', 6, 9], ['P', 14, 9]],
     variantes: vars(281, ['barril', 'barriles', 'caja_a', 'cajita', 'calaveras'], { desgaste: { manchas: [3, 4], musgo: 0.08, rotas: [3, 4] } }),
   },
   // 9. La Llave Grande: dos placas (una con el bloque, la otra la apretás vos), el brasero y la antorcha tras una reja
@@ -124,7 +125,8 @@ const T = {
   // eran tres placas, dos bloques y uno pesado; ahora junta solo dos cosas ya aprendidas (placa con bloque y fuego).
   g1_llave_grande: {
     tam: [1, 1], etiquetas: ['puzzle', 'tesoro'], puertas: [[0, 0, 'W'], [0, 0, 'N'], [0, 0, 'E']],
-    marcas: [['A', 17, 3], ['P', 16, 3], ...row('R', 4, 17, 18), ['Q', 5, 8], ['K', 5, 5], ['Q', 12, 8],
+    // R3.8a: al oeste de la antorcha, pared (con la columna se llegaba a pegarle desde el costado).
+    marcas: [['A', 17, 3], ['#', 16, 3], ...row('R', 4, 17, 18), ['Q', 5, 8], ['K', 5, 5], ['Q', 12, 8],
       ['F', 13, 4], ['C', 7, 3], ['L', 2, 4]],
     variantes: vars(291, [...SIN_SOLIDOS, 'huesos', 'calaveras', 'hueso', 'calavera'], { desgaste: { manchas: [1, 2], musgo: 0.06, rotas: [0, 1] } }),
   },

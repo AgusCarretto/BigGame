@@ -79,7 +79,7 @@ func _ready() -> void:
 	z_index = -14
 	set_process(beat)
 	_body = StaticBody2D.new()
-	_body.collision_layer = Room.WALL_LAYER
+	_body.collision_layer = Room.WALL_LAYER | Interaction.SIGHT_LAYER
 	_body.collision_mask = 0
 	_shape = CollisionShape2D.new()
 	var rect := RectangleShape2D.new()

@@ -399,7 +399,8 @@ func _shadow_quads(cfg: Dictionary) -> Array:
 func _build_wall_collision() -> void:
 	var body := StaticBody2D.new()
 	body.name = "WallBody"
-	body.collision_layer = WALL_LAYER
+	# R3.8a: las paredes también cortan la vista para usar algo (Interaction).
+	body.collision_layer = WALL_LAYER | Interaction.SIGHT_LAYER
 	body.collision_mask = 0
 	add_child(body)
 	for y: int in _size.y:

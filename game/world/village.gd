@@ -542,7 +542,7 @@ func _build_cliff() -> void:
 		return
 	var body := StaticBody2D.new()
 	body.name = "CliffWall"
-	body.collision_layer = WALL_LAYER
+	body.collision_layer = WALL_LAYER | Interaction.SIGHT_LAYER
 	add_child(body)
 	_rect_shape(body, Rect2(0, 0, _size.x * _tile, (bottom + 1) * _tile - 6))
 	var cols: Array[int] = []

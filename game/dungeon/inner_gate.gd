@@ -20,7 +20,7 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	collision_layer = Room.WALL_LAYER
+	collision_layer = Room.WALL_LAYER | Interaction.SIGHT_LAYER
 	collision_mask = 0
 	_p = 1.0 if is_open else 0.0
 	_shape = CollisionShape2D.new()

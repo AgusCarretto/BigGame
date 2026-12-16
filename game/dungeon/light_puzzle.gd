@@ -317,7 +317,8 @@ class PitField extends Node2D:
 	func _ready() -> void:
 		z_index = -13
 		var body := StaticBody2D.new()
-		body.collision_layer = Room.WALL_LAYER
+		# R3.8a: un pozo es un desnivel: no se usa nada a través de él.
+		body.collision_layer = Room.WALL_LAYER | Interaction.SIGHT_LAYER
 		body.collision_mask = 0
 		add_child(body)
 		for t: Vector2i in tiles:
