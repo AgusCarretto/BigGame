@@ -66,7 +66,8 @@ func _initialize() -> void:
 	_check(altar.spent, "y el altar se apaga")
 	_check_eq(main.hud.shown_blessings(), [got], "el HUD la muestra")
 	if got == "vigor":
-		_check_eq(main.player.get_health().max_hp, hp_before + 25, "vigor suma vida máxima")
+		# R3.7a: vigor da corazones enteros (data/bendiciones.json); antes sumaba 25 de vida.
+		_check_eq(main.player.get_health().max_hp, hp_before + Hearts.QUARTER * Hearts.PER_HEART, "vigor suma un corazón")
 	main.go_to("zona1_piso1")
 	await _real(0.6)
 	df = main.room as DungeonFloor

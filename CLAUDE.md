@@ -319,6 +319,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Nunca soltar el foco al tocar: el botón lo toma al apretar y, si lo pierde antes de soltar, no se aprieta. Godot ya esconde el contorno del foco que llega por toque o clic; para el mando, `InventoryPanel._focus_shown` (`has_focus(true)`).
   - Con un `DialogBox` abierto (grupo `dialog_box`) el menú no se abre.
   - Los botones de la interfaz se prueban con toques de verdad (`Input.parse_input_event` de `InputEventScreenTouch`), no con `pressed.emit()`: `tests/menu_touch_test.gd` (también en ventana: `--windowed --resolution 1560x720`).
+- **R3.8a, errores e interfaz (v0.19.4):** decisiones en `docs/decisiones-r3.8.md`.
+  - Línea de vista: `Interaction.in_sight` y la capa `Interaction.SIGHT_LAYER` (8) en paredes, rejas, puertas, pozos y barrancos; lo nuevo que corte la vista lleva esa capa. `tests/sight_test.gd`.
+  - Daño con resto (`Player.deal_damage`, `strike_damage_raw`); Equipo con totales y desglose (`EquipPage.stat_rows`, `Attributes.num`); lo no descubierto con `MenuArt.unknown_mark`.
+  - Herrería: la coraza no tiene niveles (`Progress.has_levels`, `upgrade_gain`); `tests/smith_costs_test.gd` comprueba que los costos se junten.
+  - Base de tests con toques: `tests/touch_base.gd`. Capturas: `tools/capturas_r3_8.gd -- a`.
 
 ## Pendiente de decidir
 
