@@ -76,21 +76,124 @@ func refresh() -> void:
 	_fill_notes()
 
 
-## Las Notas (R3.8c las llena con lo leído en la mazmorra).
+## R3.8c: las Notas. Una fila por piso con lecturas ("Piso N") y un casillero por lectura: lo leído, con su dibujo
+## (placa, papel o rayado), se toca para releerlo; lo que falta, un "?".
 func _fill_notes() -> void:
 	UiKit.clear(_notes)
 	var head := UiText.label(tr("JOURNAL_NOTES"), UiText.SIZE, UiKit.MUTED)
 	head.position = Vector2(4, 0)
 	_notes.add_child(head)
+	var count := UiText.label(tr("JOURNAL_NOTES_COUNT") % [Lore.read_count(), Lore.all().size()], UiText.SIZE, UiKit.MUTED)
+	count.name = "NotesCount"
+	count.position = Vector2(NOTES_W - 80, 0)
+	count.size = Vector2(76, 18)
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_notes.add_child(count)
 	var card := Panel.new()
 	card.add_theme_stylebox_override("panel", MenuArt.style("hueco"))
 	card.position = Vector2(0, 20)
 	card.size = Vector2(NOTES_W, _notes.size.y - 20)
 	_notes.add_child(card)
-	var empty := _wrap(tr("JOURNAL_NOTES_EMPTY"), UiKit.MUTED, NOTES_W - 20)
-	empty.position = Vector2(10, 8)
-	card.add_child(empty)
+	if Lore.read_count() == 0:
+		var empty := _wrap(tr("JOURNAL_NOTES_EMPTY"), UiKit.MUTED, NOTES_W - 20)
+		empty.position = Vector2(10, 8)
+		card.add_child(empty)
+		return
+	var y: float = 8.0
+	for n: int in Lore.floors():
+		var label := UiText.label(tr("FLOOR_N") % n, UiText.SIZE, UiKit.TEXT)
+		label.position = Vector2(10, y + 6)
+		card.add_child(label)
+		var x: float = 84.0
+		for e: Dictionary in Lore.of_floor(n):
+			var slot := Panel.new()
+			slot.name = "Note_" + str(e["id"])
+			slot.position = Vector2(x, y)
+			slot.size = Vector2(SLOT, SLOT)
+			slot.add_theme_stylebox_override("panel", MenuArt.style("tarjeta"))
+			card.add_child(slot)
+			if Lore.is_read(str(e["id"])):
+				var ic := NoteIcon.new()
+				ic.kind = str(e.get("tipo", "nota"))
+				ic.size = slot.size
+				ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				slot.add_child(ic)
+				var tap := Button.new()
+				tap.name = "Read"
+				tap.flat = true
+				tap.focus_mode = Control.FOCUS_ALL
+				tap.size = slot.size
+				for sname: String in ["normal", "hover", "pressed", "disabled"]:
+					tap.add_theme_stylebox_override(sname, StyleBoxEmpty.new())
+				tap.add_theme_stylebox_override("focus", MenuArt.style("tarjeta_sel"))
+				tap.pressed.connect(_show_note.bind(e))
+				slot.add_child(tap)
+			else:
+				slot.add_child(MenuArt.unknown_mark(slot.size))
+			x += SLOT + 6.0
+		y += SLOT + 6.0
 
+
+## Relee una nota: título, quién habla y el texto, sobre las Notas, con "Cerrar".
+func _show_note(e: Dictionary) -> void:
+	var old: Node = find_child("NoteView", false, false)
+	if old:
+		old.queue_free()
+	var view := Panel.new()
+	view.name = "NoteView"
+	view.add_theme_stylebox_override("panel", MenuArt.style("tarjeta_sel", 8))
+	view.position = Vector2(0, TOP)
+	view.size = Vector2(size.x, size.y - TOP)
+	add_child(view)
+	var title := UiText.label(tr(str(e["titulo"])), UiText.SIZE, UiKit.GOLD)
+	title.name = "Title"
+	title.position = Vector2(14, 10)
+	view.add_child(title)
+	var kind := UiText.label(tr(Lore.kind_key(e)), UiText.SIZE, UiKit.MUTED)
+	kind.position = Vector2(view.size.x - 170, 10)
+	kind.size = Vector2(156, 18)
+	kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	view.add_child(kind)
+	var text := _wrap(tr(str(e["texto"])), UiKit.TEXT, view.size.x - 28)
+	text.name = "Text"
+	text.position = Vector2(14, 34)
+	view.add_child(text)
+	var close: Button = UiKit.button(tr("MENU_CLOSE"), Vector2(106, 30))
+	close.name = "Close"
+	close.position = Vector2(view.size.x - 120, view.size.y - 40)
+	close.size = Vector2(106, 30)
+	close.pressed.connect(view.queue_free)
+	view.add_child(close)
+	close.grab_focus.call_deferred()
+
+
+const SLOT: float = 30.0
+
+
+## El dibujito de una lectura leída: una placa tallada, un papel clavado o un rayado.
+class NoteIcon extends Control:
+	var kind: String = "nota"
+
+	func _draw() -> void:
+		var c: Vector2 = size / 2.0
+		match kind:
+			"inscripcion":
+				var r := Rect2(c - Vector2(9, 6), Vector2(18, 12))
+				draw_rect(r.grow(1), LoreSpot.OUT)
+				draw_rect(r, LoreSpot.STONE)
+				for row: int in 3:
+					draw_rect(Rect2(r.position + Vector2(3, 3 + row * 3), Vector2(12 - row * 3, 1)), LoreSpot.CARVE)
+			"rayado":
+				for k: int in 3:
+					draw_line(c + Vector2(-8 + k * 6, -5), c + Vector2(-8 + k * 6, 5), LoreSpot.CHALK.lightened(0.3), 1.0)
+				draw_line(c + Vector2(-8, 5), c + Vector2(10, 5), LoreSpot.CHALK.lightened(0.3), 1.0)
+			_:
+				var r := Rect2(c - Vector2(6, 8), Vector2(12, 16))
+				draw_rect(r.grow(1), LoreSpot.OUT)
+				draw_rect(r, LoreSpot.PAPER)
+				for row: int in 3:
+					draw_rect(Rect2(r.position + Vector2(2, 5 + row * 3), Vector2(8, 1)), LoreSpot.INK)
+				draw_rect(Rect2(r.position + Vector2(5, 1), Vector2(2, 2)), LoreSpot.PIN)
 
 func _wrap(t: String, color: Color, w: float) -> Label:
 	var l := UiText.label(t, UiText.SIZE, color)

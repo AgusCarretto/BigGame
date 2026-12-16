@@ -16,6 +16,7 @@ const REVEAL_SPEED: float = 60.0
 
 var _root: Control
 var _frame: Panel
+var _panel: Panel
 var _portrait_clip: Control
 var _portrait: CharacterVisual
 var _name: Label
@@ -42,6 +43,7 @@ func _ready() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(dim)
 	var panel := Panel.new()
+	_panel = panel
 	panel.position = BOX.position
 	panel.size = BOX.size
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -107,6 +109,7 @@ func open(speaker: String, character: String, text: String, options: Array) -> v
 	if character != "":
 		_portrait.build(character)
 		_portrait.play("idle", Vector2.DOWN)
+	_fit(character != "")
 	for c: Node in _options_box.get_children():
 		_options_box.remove_child(c)
 		c.queue_free()
@@ -128,6 +131,31 @@ func open(speaker: String, character: String, text: String, options: Array) -> v
 		_reveal.kill()
 	_reveal = create_tween()
 	_reveal.tween_property(_text, "visible_ratio", 1.0, maxf(0.15, text.length() / REVEAL_SPEED))
+
+
+## R3.8c: sin retrato, el texto arranca a la izquierda (todo el ancho); con 3 renglones o más, el cuadro crece para
+## arriba lo que haga falta, así el texto nunca queda debajo de los botones.
+func _fit(portrait: bool) -> void:
+	var x: float = TEXT_X if portrait else PORTRAIT.position.x
+	_name.position.x = x
+	_text.position.x = x
+	_text.size = Vector2(BOX.end.x - x - 16, 50)
+	var line: float = _text.get_line_height() + _text.get_theme_constant("line_spacing")
+	var extra: float = maxf(0.0, _text.get_line_count() - 2) * line
+	_panel.position.y = BOX.position.y - extra
+	_panel.size.y = BOX.size.y + extra
+	_name.position.y = BOX.position.y + 12 - extra
+	_text.position.y = BOX.position.y + 36 - extra
+	_text.size.y = 50 + extra
+
+
+## Dónde termina el texto y dónde empiezan los botones (para los tests).
+func text_bottom() -> float:
+	return _text.position.y + _text.get_line_count() * (_text.get_line_height() + _text.get_theme_constant("line_spacing")) - _text.get_theme_constant("line_spacing")
+
+
+func options_top() -> float:
+	return _options_box.position.y
 
 
 func skip_reveal() -> void:
