@@ -1,0 +1,132 @@
+<#
+.SYNOPSIS
+  Publica SOLO el build web de BigGame (no el código) en un repo público aparte, servido por GitHub Pages.
+
+.DESCRIPTION
+  1. Exporta (tools/export_web.ps1: revisa licencias y créditos) salvo -SkipExport.
+  2. Revisa que la licencia de cada pack comercial (docs/licencias/packs.json) permita distribuir el build en una web
+     pública ("distribucion_web": true). Hoy no hay packs: todo es CC0, OGA-BY (créditos en CREDITS.md, que va en el
+     build), arte propio y letras SIL OFL.
+  3. Arma build/pages/: la página del juego (index.html), manifest, íconos y la versión instalable. Los archivos del
+     motor van en una carpeta por versión (v0.20.0/index.wasm, ...): una versión nueva nunca mezcla archivos con la
+     vieja aunque el navegador tenga la página guardada (GitHub Pages guarda 10 min). Sin service worker: no queda
+     nada cacheado para siempre.
+  4. Clona el repo de destino en build/pages-repo, reemplaza su contenido (conserva la carpeta de la versión anterior,
+     para quien tenga la página vieja abierta) y hace commit y push.
+
+  El repo de destino sale de -Repo o de tools/pages_target.txt (una línea, la URL .git). El repo BigGame no se toca.
+
+.EXAMPLE
+  powershell -File tools/publish_pages.ps1 -DryRun        (arma build/pages/ sin subir nada)
+  powershell -File tools/publish_pages.ps1
+  powershell -File tools/publish_pages.ps1 -SkipExport -Repo https://github.com/usuario/biggame-jugar.git
+#>
+param(
+    [string]$Repo = "",
+    [switch]$SkipExport,
+    [switch]$DryRun
+)
+
+$ErrorActionPreference = "Stop"
+$project = Split-Path -Parent $PSScriptRoot
+$web = Join-Path $project "build\web"
+$site = Join-Path $project "build\pages"
+
+# --- Exportar ---
+if (-not $SkipExport) {
+    & (Join-Path $PSScriptRoot "export_web.ps1")
+}
+$settings = Get-Content -Raw -Encoding UTF8 (Join-Path $project "project.godot")
+if ($settings -notmatch 'config/version="([^"]+)"') { throw "project.godot no tiene config/version." }
+$version = $Matches[1]
+foreach ($f in @("index.html", "index.js", "index.wasm", "index.pck", "CREDITS.md")) {
+    if (-not (Test-Path (Join-Path $web $f))) { throw "Falta build/web/$f: exportá primero (sin -SkipExport)." }
+}
+
+# --- Licencias: ¿se puede distribuir el build en una web pública? ---
+$packs = Get-Content -Raw -Encoding UTF8 (Join-Path $project "docs\licencias\packs.json") | ConvertFrom-Json
+foreach ($p in $packs.PSObject.Properties) {
+    if (-not $p.Value.distribucion_web) {
+        throw "El pack '$($p.Name)' no tiene ""distribucion_web"": true en docs/licencias/packs.json: confirmá en su licencia que permite publicar el build en una web pública antes de subirlo."
+    }
+}
+Write-Host "Licencias: ningún pack impide publicar el build (CC0, OGA-BY con CREDITS.md, arte propio, SIL OFL)."
+
+# --- Armar el sitio ---
+if (Test-Path $site) { Remove-Item -Recurse -Force $site }
+$engineDir = Join-Path $site "v$version"
+New-Item -ItemType Directory -Force $engineDir | Out-Null
+Get-ChildItem -File $web | ForEach-Object {
+    if ($_.Name -like "index.*" -and $_.Name -ne "index.html" -and $_.Name -notlike "index.*icon*.png") {
+        Copy-Item $_.FullName $engineDir
+    } else {
+        Copy-Item $_.FullName $site
+    }
+}
+foreach ($f in @("icono-180.png", "icono-192.png", "icono-512.png")) {
+    Copy-Item (Join-Path $project "web\$f") $site
+}
+$manifest = [ordered]@{
+    name             = "BigGame"
+    short_name       = "BigGame"
+    start_url        = "./"
+    scope            = "./"
+    display          = "fullscreen"
+    orientation      = "landscape"
+    background_color = "#16121b"
+    theme_color      = "#16121b"
+    icons            = @(
+        @{ src = "icono-192.png"; sizes = "192x192"; type = "image/png" },
+        @{ src = "icono-512.png"; sizes = "512x512"; type = "image/png" },
+        @{ src = "icono-512.png"; sizes = "512x512"; type = "image/png"; purpose = "maskable" }
+    )
+}
+$utf8 = New-Object Text.UTF8Encoding $false
+[IO.File]::WriteAllText((Join-Path $site "manifest.webmanifest"), ($manifest | ConvertTo-Json -Depth 4), $utf8)
+$html = [IO.File]::ReadAllText((Join-Path $site "index.html"), [Text.Encoding]::UTF8)
+foreach ($must in @('<!--BG_PAGINAS-->', '"executable":"index"', '<script src="index.js"></script>')) {
+    if (-not $html.Contains($must)) { throw "index.html no tiene $must (¿salió de web/shell.html?)." }
+}
+$html = $html.Replace('<!--BG_PAGINAS-->', '<link rel="manifest" href="manifest.webmanifest">' + "`n" + '<link rel="apple-touch-icon" sizes="180x180" href="icono-180.png">')
+$html = $html.Replace('"executable":"index"', """executable"":""v$version/index""")
+$html = $html.Replace('<script src="index.js"></script>', "<script src=""v$version/index.js""></script>")
+[IO.File]::WriteAllText((Join-Path $site "index.html"), $html, $utf8)
+New-Item -ItemType File -Force (Join-Path $site ".nojekyll") | Out-Null
+$mb = (Get-ChildItem -Recurse -File $site | Measure-Object Length -Sum).Sum / 1MB
+Write-Host ("Sitio armado en {0} ({1:N1} MB, versión {2})." -f $site, $mb, $version)
+
+if ($DryRun) {
+    Write-Host "DryRun: no se sube nada. Probalo con: node tools/web/probar_iphone.js build/pages"
+    exit 0
+}
+
+# --- Subir al repo público del build ---
+$targetFile = Join-Path $PSScriptRoot "pages_target.txt"
+if (-not $Repo -and (Test-Path $targetFile)) { $Repo = (Get-Content -Raw -Encoding UTF8 $targetFile).Trim() }
+if (-not $Repo) { throw "Falta el repo del build: pasalo con -Repo https://github.com/usuario/repo.git o escribilo en tools/pages_target.txt." }
+$origin = (& git -C $project remote get-url origin 2>$null)
+if ($origin -and ($origin.Trim().TrimEnd('/') -replace '\.git$', '') -eq ($Repo.Trim().TrimEnd('/') -replace '\.git$', '')) {
+    throw "El repo de destino es el mismo del código. El build va en un repo aparte."
+}
+$clone = Join-Path $project "build\pages-repo"
+if (Test-Path (Join-Path $clone ".git")) {
+    & git -C $clone fetch -q origin
+    & git -C $clone reset -q --hard "@{u}" 2>$null
+} else {
+    if (Test-Path $clone) { Remove-Item -Recurse -Force $clone }
+    & git clone -q $Repo $clone
+    if ($LASTEXITCODE -ne 0) { throw "No pude clonar $Repo (¿existe y tenés permiso?)." }
+}
+# La versión que tenía publicada (para no romperle la página a quien la tenga abierta) se conserva una vuelta más.
+$previous = ""
+$oldIndex = Join-Path $clone "index.html"
+if ((Test-Path $oldIndex) -and ((Get-Content -Raw -Encoding UTF8 $oldIndex) -match '"executable":"(v[^/"]+)/index"')) { $previous = $Matches[1] }
+Get-ChildItem -Force $clone | Where-Object { $_.Name -ne ".git" -and $_.Name -ne $previous } | Remove-Item -Recurse -Force
+Copy-Item -Recurse -Force (Join-Path $site "*") $clone
+Copy-Item -Force (Join-Path $site ".nojekyll") $clone
+& git -C $clone add -A
+& git -C $clone commit -q -m "BigGame v$version"
+if ($LASTEXITCODE -ne 0) { Write-Host "No había cambios para subir."; exit 0 }
+& git -C $clone push -q
+if ($LASTEXITCODE -ne 0) { throw "git push falló." }
+Write-Host "Publicado v$version en $Repo. GitHub Pages tarda 1 o 2 minutos en actualizarse."

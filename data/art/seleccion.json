@@ -4663,6 +4663,11 @@
 			"archivo": "assets/propio/menu_pestana.wav",
 			"pieza": "propio_sonido_menu_pestana",
 			"descripcion": "sonido de cambiar de pestaña en el menú, sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/icono.png",
+			"pieza": "propio_icono",
+			"descripcion": "ícono del juego (espada delante de la cueva), dibujado por tools/arte/icono.js"
 		}
 	],
 	"externos": [

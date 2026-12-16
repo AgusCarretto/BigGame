@@ -57,14 +57,32 @@ if (-not (Test-Path (Join-Path $out "index.pck"))) {
 }
 Copy-Item (Join-Path $project "CREDITS.md") $out
 
+# Página propia (web/shell.html, hito iPhone): la versión del juego en el texto de error, la letra de la carga, los
+# íconos escalados sin suavizar (tools/arte/icono.js) y el wasm y el pck comprimidos al lado (.gz; la página los
+# descomprime: baja ~18 MB en vez de ~49 si el servidor no comprime).
+$settings = Get-Content -Raw -Encoding UTF8 (Join-Path $project "project.godot")
+if ($settings -notmatch 'config/version="([^"]+)"') {
+    throw "project.godot no tiene config/version."
+}
+$version = $Matches[1]
+$html = Join-Path $out "index.html"
+$text = [IO.File]::ReadAllText($html, [Text.Encoding]::UTF8)
+if (-not $text.Contains("__BIGGAME_VERSION__")) {
+    throw "index.html no salió de web/shell.html (falta __BIGGAME_VERSION__): revisá html/custom_html_shell en export_presets.cfg."
+}
+[IO.File]::WriteAllText($html, $text.Replace("__BIGGAME_VERSION__", $version), (New-Object Text.UTF8Encoding $false))
+Copy-Item (Join-Path $project "assets\fonts\PixelOperatorHB.ttf") $out
+Copy-Item (Join-Path $project "web\icono-180.png") (Join-Path $out "index.apple-touch-icon.png") -Force
+Copy-Item (Join-Path $project "web\icono-192.png") (Join-Path $out "index.icon.png") -Force
+& node (Join-Path $PSScriptRoot "web\comprimir.js") (Join-Path $out "index.wasm") (Join-Path $out "index.pck")
+if ($LASTEXITCODE -ne 0) {
+    throw "No se pudieron comprimir el wasm y el pck."
+}
+
 Get-ChildItem $out | Select-Object Name, @{n = "KB"; e = { [math]::Round($_.Length / 1KB) } } | Format-Table -AutoSize
 
 if (-not $DebugBuild) {
-    $settings = Get-Content -Raw -Encoding UTF8 (Join-Path $project "project.godot")
-    if ($settings -notmatch 'config/version="([^"]+)"') {
-        throw "project.godot no tiene config/version."
-    }
-    $zip = Join-Path $build "biggame-web-v$($Matches[1]).zip"
+    $zip = Join-Path $build "biggame-web-v$version.zip"
     $files = Get-ChildItem -File $out
     if (Test-Path $zip) {
         Remove-Item -Force $zip

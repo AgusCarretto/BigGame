@@ -7,13 +7,23 @@ extends CanvasLayer
 ##   plano. Los cortes caen en las pausas de la voz, con un fundido cruzado corto; el último plano termina con la voz.
 ## El reloj es la voz misma (posición de reproducción), así la imagen nunca se adelanta ni se atrasa. "Saltar" está
 ## a la vista desde el principio. Al terminar (o al saltar) funde a negro y avisa con `finished`.
-## La voz y las imágenes se piden en segundo plano desde el título (`prefetch`), para que el arranque no se trabe.
+## La voz y las imágenes de los primeros planos se piden en segundo plano desde el título (`prefetch`), para que el
+## arranque no se trabe. Las de cada plano siguiente se piden cuando se arma el anterior y se liberan cuando el plano
+## termina: en memoria de video hay a lo sumo tres planos (hito iPhone).
 
 signal finished
 
 const DATA_PATH: String = "res://data/prologo.json"
 const TIMES_PATH: String = "res://data/prologo_tiempos.json"
 const SKIP_FADE: float = 0.6
+## Cuántos planos pide el título por adelantado; los demás, de a uno, dos planos antes.
+const AHEAD: int = 2
+
+## Lo pedido en segundo plano y todavía no usado.
+static var _requested: Array[String] = []
+## La voz de cada idioma, una vez cargada. En la web el navegador guarda cada sonido que sonó (modo sample) y Godot
+## 4.7 no lo suelta: si se volviera a cargar, sería otra copia. Así, ver el prólogo dos veces no la duplica.
+static var _voices: Dictionary = {}
 
 var data: Dictionary
 ## Lo del idioma que suena: {"audio", "duracion", "frases", "planos"}.
@@ -55,22 +65,52 @@ static func times_for(language: String) -> Dictionary:
 ## Pide en segundo plano la voz y las imágenes del idioma actual (lo llama el título, mientras se lo mira).
 static func prefetch() -> void:
 	var t: Dictionary = times_for(voice_language())
-	_request(str(t["audio"]))
-	for plane: Dictionary in load_json(DATA_PATH)["planos"]:
-		for layer: Dictionary in plane["capas"]:
-			_request(str(layer["imagen"]))
+	if not _voices.has(str(t["audio"])):
+		_request(str(t["audio"]))
+	var planes: Array = load_json(DATA_PATH)["planos"]
+	for i: int in mini(AHEAD, planes.size()):
+		_request_plane(planes[i])
+
+
+## Suelta lo pedido por adelantado que no se usó (por ejemplo, se eligió Continuar).
+static func drop_prefetch() -> void:
+	for p: String in _requested.duplicate():
+		_fetch(p)
+	_requested.clear()
+
+
+## Lo pedido y todavía no usado (tests).
+static func requested() -> Array[String]:
+	return _requested.duplicate()
+
+
+static func _request_plane(plane: Dictionary) -> void:
+	for layer: Dictionary in plane["capas"]:
+		_request(str(layer["imagen"]))
 
 
 static func _request(p: String) -> void:
+	if _requested.has(p):
+		return
 	if ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		ResourceLoader.load_threaded_request(p)
+		_requested.append(p)
 
 
 ## Lo pedido con `prefetch` (espera si todavía no está), o se carga ahora.
 static func _fetch(p: String) -> Resource:
-	if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		return ResourceLoader.load_threaded_get(p)
+	if _requested.has(p):
+		_requested.erase(p)
+		if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			return ResourceLoader.load_threaded_get(p)
 	return load(p)
+
+
+## La voz de este idioma (una sola vez por sesión; ver `_voices`).
+static func _voice_stream(p: String) -> AudioStream:
+	if not _voices.has(p):
+		_voices[p] = _fetch(p)
+	return _voices[p]
 
 
 func _ready() -> void:
@@ -103,7 +143,7 @@ func _ready() -> void:
 	_voice = AudioStreamPlayer.new()
 	_voice.name = "Voice"
 	_voice.bus = &"SFX"
-	_voice.stream = _fetch(str(times["audio"]))
+	_voice.stream = _voice_stream(str(times["audio"]))
 	add_child(_voice)
 	var audio: Node = get_node_or_null("/root/Audio")
 	if audio:
@@ -153,6 +193,11 @@ func seek(seconds: float) -> void:
 	_t = clampf(seconds, 0.0, length())
 	_voice.play(_t)
 	_update()
+
+
+## Al irse (terminó o se saltó), lo pedido para planos que ya no se van a ver no queda en memoria.
+func _exit_tree() -> void:
+	drop_prefetch()
 
 
 func skip() -> void:
@@ -229,6 +274,10 @@ func _build(i: int) -> Control:
 		img.texture = _fetch(str(layer["imagen"]))
 		img.set_meta(&"depth", float(layer.get("profundidad", 1.0)))
 		node.add_child(img)
+	# El plano que viene después del siguiente se pide ahora: cuando haga falta, ya está.
+	var planes: Array = data["planos"]
+	for j: int in range(i + 1, mini(i + AHEAD + 1, planes.size())):
+		_request_plane(planes[j])
 	_root.add_child(node)
 	# Los planos que entran van arriba de los que salen; el negro y "Saltar", arriba de todo.
 	_root.move_child(node, 1 + _planes.size())

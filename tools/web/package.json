@@ -1,0 +1,8 @@
+{
+  "name": "biggame-herramientas-web",
+  "private": true,
+  "description": "Herramientas de prueba del build web (no entran al juego). Ver tools/web/probar_iphone.js.",
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

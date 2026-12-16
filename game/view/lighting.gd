@@ -110,6 +110,17 @@ static func with_normals(tex: Texture2D) -> Texture2D:
 	return out
 
 
+## Suelta la caché de mapas de normales (al cambiar de lugar). Lo que se sigue viendo los conserva; lo que quedó atrás
+## (la mazmorra al volver a la aldea) se libera de la memoria de video con su sala.
+static func release() -> void:
+	_cache.clear()
+
+
+## Cuántas texturas hay en la caché (tests).
+static func cached() -> int:
+	return _cache.size()
+
+
 ## R3.5: el material de normal plana (para lo dibujado por código que figura en data/luz.json → normal_plana).
 static func flat_material() -> ShaderMaterial:
 	if _flat == null:

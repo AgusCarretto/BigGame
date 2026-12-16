@@ -55,8 +55,14 @@ var last_error: String = ""
 
 ## id -> { "streams": Array[AudioStream], "pitch_min", "pitch_max", "volume_db" }
 var _sfx: Dictionary = {}
-## id -> AudioStream
+## id -> ruta del tema. Los temas se cargan la primera vez que suenan (`_music_stream`), no con el catálogo: al
+## arrancar no se carga música que quizá no suene.
 var _music: Dictionary = {}
+## ruta -> {loop, loop_offset} del catálogo (se aplica al cargarlo).
+var _music_cfg: Dictionary = {}
+## ruta -> AudioStream ya cargado. No se suelta: en la web el navegador guarda decodificado cada tema que sonó (modo
+## sample) y Godot 4.7 no lo libera; cargarlo de nuevo haría otra copia. Así cada tema ocupa una sola vez.
+var _music_loaded: Dictionary = {}
 ## Lo que el catálogo suma a toda la música, en dB (0 = sin cambios; -10 = la mitad al oído).
 var _music_gain_db: float = 0.0
 ## AudioStream -> segundo en el que quedó la última vez que dejó de sonar (para retomarlo).
@@ -164,7 +170,7 @@ func load_catalog_file(path: String) -> bool:
 
 
 ## Valida y carga un catálogo (reemplaza al anterior). Si es inválido devuelve false y no toca nada.
-## Los sonidos se cargan ya (no en el primer golpe) para que el primero no se atrase.
+## Los SFX se cargan ya (no en el primer golpe) para que el primero no se atrase; la música, al sonar por primera vez.
 func load_catalog(catalog: Dictionary) -> bool:
 	var sfx: Dictionary = {}
 	var raw_sfx: Variant = catalog.get("sfx", {})
@@ -179,28 +185,27 @@ func load_catalog(catalog: Dictionary) -> bool:
 	var raw_music: Variant = catalog.get("music", {})
 	if not (raw_music is Dictionary):
 		return _fail("'music' tiene que ser un diccionario")
-	# AudioStream -> {loop, loop_offset} que le toca (se aplica recién cuando todo el catálogo es válido).
+	# ruta -> {loop, loop_offset} que le toca (se aplica al cargar el tema).
 	var loops: Dictionary = {}
 	for id: Variant in raw_music:
 		var entry: Variant = _read_music(str(id), raw_music[id])
 		if entry == null:
 			return false
-		var stream: AudioStream = entry["stream"]
+		var path: String = entry["file"]
 		var settings_here: Dictionary = { "loop": entry["loop"], "loop_offset": entry["loop_offset"] }
-		if loops.has(stream) and loops[stream] != settings_here:
-			return _fail("el tema '%s' usa el mismo archivo que otro con otro loop (%s)" % [id, stream.resource_path])
-		loops[stream] = settings_here
-		music[str(id)] = stream
+		if loops.has(path) and loops[path] != settings_here:
+			return _fail("el tema '%s' usa el mismo archivo que otro con otro loop (%s)" % [id, path])
+		loops[path] = settings_here
+		music[str(id)] = path
 	var gain: Variant = catalog.get("music_volume_db", 0.0)
 	if not _is_number(gain) or float(gain) < VOLUME_DB_LIMITS.x or float(gain) > VOLUME_DB_LIMITS.y:
 		return _fail("'music_volume_db' va de %d a %d" % [VOLUME_DB_LIMITS.x, VOLUME_DB_LIMITS.y])
-	for stream: AudioStream in loops:
-		if "loop" in stream:
-			stream.set("loop", loops[stream]["loop"])
-		if "loop_offset" in stream:
-			stream.set("loop_offset", loops[stream]["loop_offset"])
 	_sfx = sfx
 	_music = music
+	_music_cfg = loops
+	for path: String in _music_loaded:
+		if loops.has(path):
+			_apply_loop(_music_loaded[path], loops[path])
 	_music_gain_db = float(gain)
 	_last_variant.clear()
 	last_error = ""
@@ -276,7 +281,10 @@ func _take_voice() -> AudioStreamPlayer:
 func play_music(id: String, fade: float = DEFAULT_MUSIC_FADE, from_start: bool = false) -> bool:
 	if not _music.has(id):
 		return false
-	play_music_stream(_music[id], fade, from_start)
+	var stream: AudioStream = _music_stream(id)
+	if stream == null:
+		return false
+	play_music_stream(stream, fade, from_start)
 	if waiting_for_gesture:
 		_pending_music["id"] = id
 	else:
@@ -455,25 +463,58 @@ func _read_sfx(id: String, raw: Variant) -> Variant:
 	return { "streams": streams, "pitch_min": pitch_min, "pitch_max": pitch_max, "volume_db": volume_db }
 
 
-## Un tema del catálogo: la ruta sola o {file, loop, loop_offset}. Devuelve {stream, loop, loop_offset} o null.
+## Un tema del catálogo: la ruta sola o {file, loop, loop_offset}. Devuelve {file, loop, loop_offset} o null. No lo
+## carga: `loop_offset` se revisa contra lo que dura el tema al cargarlo (`_music_stream`).
 func _read_music(id: String, raw: Variant) -> Variant:
 	var entry: Dictionary = { "file": raw } if raw is String else (raw if raw is Dictionary else {})
 	if not (raw is String or raw is Dictionary):
 		return _fail_null("el tema '%s' tiene que ser una ruta o un diccionario" % id)
 	if not entry.has("file"):
 		return _fail_null("el tema '%s' necesita 'file'" % id)
-	var stream: AudioStream = _load_stream(entry["file"], "el tema '%s'" % id)
-	if stream == null:
-		return null
+	var path: Variant = entry["file"]
+	if not (path is String) or not ResourceLoader.exists(path):
+		return _fail_null("el tema '%s' apunta a un archivo que no existe (%s)" % [id, str(path)])
 	var loop: Variant = entry.get("loop", true)
 	if not (loop is bool):
 		return _fail_null("el tema '%s': 'loop' tiene que ser true o false" % id)
 	var offset: Variant = entry.get("loop_offset", 0.0)
-	if not _is_number(offset) or float(offset) < 0.0 or float(offset) >= stream.get_length():
-		return _fail_null("el tema '%s': 'loop_offset' va de 0 a lo que dura (%.2f s)" % [id, stream.get_length()])
-	if float(offset) > 0.0 and not ("loop_offset" in stream):
-		return _fail_null("el tema '%s': 'loop_offset' solo sirve en OGG o MP3 (%s)" % [id, stream.resource_path])
-	return { "stream": stream, "loop": loop, "loop_offset": float(offset) }
+	if not _is_number(offset) or float(offset) < 0.0:
+		return _fail_null("el tema '%s': 'loop_offset' va de 0 a lo que dura" % id)
+	if float(offset) > 0.0 and not (str(path).get_extension().to_lower() in ["ogg", "mp3"]):
+		return _fail_null("el tema '%s': 'loop_offset' solo sirve en OGG o MP3 (%s)" % [id, path])
+	return { "file": path, "loop": loop, "loop_offset": float(offset) }
+
+
+## El tema `id` cargado (la primera vez lo carga y le aplica el loop del catálogo). null si no se pudo.
+func _music_stream(id: String) -> AudioStream:
+	var path: String = _music[id]
+	if _music_loaded.has(path):
+		return _music_loaded[path]
+	var stream: AudioStream = _load_stream(path, "el tema '%s'" % id)
+	if stream == null:
+		push_error("Audio: " + last_error)
+		return null
+	_apply_loop(stream, _music_cfg.get(path, {}))
+	_music_loaded[path] = stream
+	return stream
+
+
+## Si el tema ya se cargó (tests: la música se carga recién al sonar).
+func is_music_loaded(id: String) -> bool:
+	return _music.has(id) and _music_loaded.has(_music[id])
+
+
+func _apply_loop(stream: AudioStream, cfg: Dictionary) -> void:
+	if cfg.is_empty():
+		return
+	if "loop" in stream:
+		stream.set("loop", cfg["loop"])
+	if "loop_offset" in stream:
+		var offset: float = float(cfg["loop_offset"])
+		if offset >= stream.get_length():
+			push_error("Audio: 'loop_offset' de %s pasa lo que dura (%.2f s)" % [stream.resource_path, stream.get_length()])
+			offset = 0.0
+		stream.set("loop_offset", offset)
 
 
 ## Carga `path` como AudioStream; null (y last_error) si no es una ruta a un sonido que existe.

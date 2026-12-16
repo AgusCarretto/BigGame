@@ -824,6 +824,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: ícono de la Placa del Juramento, dibujado por tools/arte/progresion.js
   - Archivos: 1
 
+- **propio_icono**: Carretto.Inc
+  - Fuente: ícono del juego (espada delante de la cueva), dibujado por tools/arte/icono.js
+  - Archivos: 1
+
 - **propio_sonido_lectura**: Carretto.Inc
   - Fuente: sonido de leer el pergamino, sintetizado por tools/arte/musica.js
   - Archivos: 1

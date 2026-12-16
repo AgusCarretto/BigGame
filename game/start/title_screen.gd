@@ -7,8 +7,9 @@ extends CanvasLayer
 signal new_game
 signal continue_game
 
-const DAY: Texture2D = preload("res://assets/prologo/titulo_dia.jpg")
-const NIGHT: Texture2D = preload("res://assets/prologo/titulo_noche.jpg")
+## Se carga solo la que se ve, al armar el título, y se libera con él (no queda en memoria de video).
+const DAY_PATH: String = "res://assets/prologo/titulo_dia.jpg"
+const NIGHT_PATH: String = "res://assets/prologo/titulo_noche.jpg"
 const FADE_IN: float = 1.4
 
 var night: bool = false
@@ -31,14 +32,16 @@ func setup(hour: float, has_save: bool) -> void:
 
 func _ready() -> void:
 	layer = 10
-	# R2.6: la voz y las imágenes del prólogo se cargan en segundo plano mientras se mira el título.
-	Prologue.prefetch()
+	# R2.6: la voz y las primeras imágenes del prólogo se cargan en segundo plano mientras se mira el título. Solo
+	# si el prólogo es lo único que se puede empezar (sin partida para seguir): si no, se carga al elegir Nueva partida.
+	if not can_continue:
+		Prologue.prefetch()
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_root)
 	var bg := TextureRect.new()
 	bg.name = "Background"
-	bg.texture = NIGHT if night else DAY
+	bg.texture = load(NIGHT_PATH if night else DAY_PATH)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

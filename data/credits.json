@@ -4793,6 +4793,14 @@
 		"fuentes": "ícono de la Placa del Juramento, dibujado por tools/arte/progresion.js"
 	},
 	{
+		"archivo": "assets/propio/icono.png",
+		"pieza": "propio_icono",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "ícono del juego (espada delante de la cueva), dibujado por tools/arte/icono.js"
+	},
+	{
 		"archivo": "assets/propio/lectura.wav",
 		"pieza": "propio_sonido_lectura",
 		"licencia": "propio",

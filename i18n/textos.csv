@@ -172,6 +172,7 @@ BAG_WORN,Equipped,Puesto
 BAG_EQUIP,Equip,Equipar
 BAG_MAT_DESC,Sell it to Rosa or use it at the smithy.,Vendéselo a Rosa o usalo en la herrería.
 LOADING,Loading…,Cargando…
+LOADING_PERCENT,Loading… %d%%,Cargando… %d %%
 TITLE_NEW,New game,Nueva partida
 TITLE_CONTINUE,Continue,Continuar
 TITLE_OPTIONS,Options,Opciones

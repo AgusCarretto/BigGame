@@ -19,6 +19,7 @@ func _ready() -> void:
 	loading = LoadingScreen.new()
 	add_child(loading)
 	ResourceLoader.load_threaded_request(MAIN_SCENE)
+	WebShell.step("carga")
 
 
 func _process(delta: float) -> void:
@@ -32,6 +33,7 @@ func _process(delta: float) -> void:
 		match status:
 			ResourceLoader.THREAD_LOAD_LOADED:
 				_main_scene = ResourceLoader.load_threaded_get(MAIN_SCENE)
+				WebShell.step("escena")
 			ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 				_main_scene = load(MAIN_SCENE)
 	else:
@@ -61,6 +63,7 @@ func show_title() -> void:
 	title.continue_game.connect(continue_game)
 	add_child(title)
 	_music("aldea")
+	WebShell.step("titulo")
 
 
 func start_new() -> void:
@@ -70,15 +73,19 @@ func start_new() -> void:
 	prologue = Prologue.new()
 	prologue.finished.connect(_after_prologue)
 	add_child(prologue)
+	WebShell.step("prologo")
 
 
 func continue_game() -> void:
+	# Lo que el título pidió por adelantado para el prólogo no se va a usar: que no quede en memoria.
+	Prologue.drop_prefetch()
 	Main.fresh_start = false
 	Main.awakening = false
 	_enter_main()
 
 
 func _after_prologue() -> void:
+	prologue = null
 	Main.fresh_start = true
 	Main.awakening = true
 	Main.ask_for_hero = true

@@ -584,7 +584,10 @@ func restart() -> void:
 			n.queue_free()
 			remove_child(n)
 	exits.clear()
+	# Hito iPhone: las normales de la sala que se va no quedan retenidas por la caché.
+	Lighting.release()
 	_build()
+	WebShell.step("lugar:" + room_id)
 
 
 func panel_visible() -> bool:
