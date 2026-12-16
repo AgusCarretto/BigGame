@@ -992,7 +992,7 @@ func _candidates(rule: Dictionary) -> Array[Vector2i]:
 					if _face_row(c) == 1 and not torch_cols.has(x) and not _near_lore(x) and _face_row(c + Vector2i.LEFT) >= 0 and _face_row(c + Vector2i.RIGHT) >= 0:
 						out.append(c)
 				"esquina":
-					if _face_row(c) == 2 and (_is_wall(c + Vector2i(-1, 1)) or _is_wall(c + Vector2i(1, 1))):
+					if _face_row(c) == 2 and (_is_wall(c + Vector2i(-1, 1)) or _is_wall(c + Vector2i(1, 1))) and not _near_lore(x):
 						out.append(c)
 				"junto_pared":
 					if _is_floor(c) and _next_to_wall(c) and _far_from_reserved(c, margin):

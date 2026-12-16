@@ -310,6 +310,14 @@ func talk(id: String) -> void:
 	var npc: Dictionary = _npcs.get(id, {})
 	if npc.is_empty():
 		return
+	# R3.8c: con la zona 1 terminada y todo lo de abajo leído, Elías tiene algo que decir de "los Diez".
+	if id == "anciano" and int(Progress.story.get("rey", 0)) >= 3 and int(Progress.story.get("once", 0)) == 0 and Lore.all_read():
+		Progress.story["once"] = 1
+		var elias: Dictionary = _npcs.get("anciano", {})
+		_sfx("talk")
+		dialog.open("", "", tr("ELIAS_ELEVEN_INTRO"), [{"text": tr("WAKE_NEXT"), "action": func() -> void:
+			dialog.open(tr(elias.get("nombre", "anciano")), str(elias.get("personaje", "")), tr("ELIAS_ELEVEN"), [{"text": tr("SECRET_OK"), "action": _save}])}])
+		return
 	# Lo que la historia tiene con él (la leyenda, la brújula, el regreso, las puertas).
 	if story and story.talk(id):
 		return
@@ -665,6 +673,7 @@ func _build() -> void:
 			camera.shake(2.0, 0.4))
 		df.well_used.connect(_wish)
 		df.read_requested.connect(_read_spot)
+		df.lore_read.connect(_read_lore)
 		df.music_requested.connect(_music)
 		df.altar_touched.connect(func(a: Altar) -> void:
 			_sfx("portal", 0.75)
@@ -1875,6 +1884,16 @@ func _drop_gold(letter: String, pos: Vector2) -> void:
 ## M5.3, el pozo de los deseos: una moneda por toque (de lo que llevás). A las `aviso` el agua brilla; a las `monedas`
 ## sube la moneda vieja de oro (una vez; suma `premio` al oro guardado).
 ## M5.4a: la nota de Simón (historia.md §11.9) y la piedra de la firma.
+## R3.8c: una inscripción, una nota o un rayado de la mazmorra. Lo leído queda en Diario > Notas.
+func _read_lore(e: Dictionary) -> void:
+	_sfx("scroll_read")
+	var fresh: bool = Lore.mark(str(e["id"]))
+	dialog.open(tr(Lore.kind_key(e)), "", tr(str(e["texto"])), [{"text": tr("SECRET_OK"), "action": func() -> void:
+		if fresh:
+			toast.show_text(tr("LORE_NOTED"))
+			_save()}])
+
+
 func _read_spot(kind: String) -> void:
 	_sfx("talk")
 	if kind == "firma":

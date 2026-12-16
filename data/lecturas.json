@@ -1,0 +1,28 @@
+{
+	"_comentario": "R3.8c: lo que se lee en la mazmorra de la zona 1 (hilo \"los Diez eran once\"; decisiones en docs/decisiones-r3.8.md). Por piso, en orden: cada lectura es una inscripción de los fundadores (piedra tallada) o una nota de alguien que bajó después (papel), en la pared norte de su sala. sala: id de la sala en data/rooms/zona1/pisoN.json; x: columna de la sala (la placa va en la fila de abajo de la pared y se lee desde el piso de abajo); texto y titulo: claves de i18n/textos.csv (el título es el de Diario > Notas); camino: principal o escondida (solo para el diseño y los tests). Lo leído queda en Progress.lore.",
+	"pisos": {
+		"1": [
+			{"id": "p1_lista", "tipo": "inscripcion", "sala": "babas", "x": 11, "texto": "LORE_P1_LIST", "titulo": "LORE_P1_LIST_T", "camino": "principal"},
+			{"id": "p1_leo", "tipo": "rayado", "sala": "babas", "x": 13, "texto": "LORE_P1_LEO", "titulo": "LORE_P1_LEO_T", "camino": "principal"},
+			{"id": "p1_rayas", "tipo": "inscripcion", "sala": "eco", "x": 12, "texto": "LORE_P1_LINES", "titulo": "LORE_P1_LINES_T", "camino": "escondida"}
+		],
+		"2": [
+			{"id": "p2_raciones", "tipo": "inscripcion", "sala": "charcos", "x": 7, "texto": "LORE_P2_RATIONS", "titulo": "LORE_P2_RATIONS_T", "camino": "principal"},
+			{"id": "p2_hueca", "tipo": "nota", "sala": "murcielagos", "x": 2, "texto": "LORE_P2_HOLLOW", "titulo": "LORE_P2_HOLLOW_T", "camino": "principal", "pista": "muro_falso oeste"},
+			{"id": "p2_platos", "tipo": "inscripcion", "sala": "hongal", "x": 12, "texto": "LORE_P2_PLATES", "titulo": "LORE_P2_PLATES_T", "camino": "escondida"}
+		],
+		"3": [
+			{"id": "p3_turnos", "tipo": "inscripcion", "sala": "cruce", "x": 7, "texto": "LORE_P3_SHIFTS", "titulo": "LORE_P3_SHIFTS_T", "camino": "principal"},
+			{"id": "p3_polvorin", "tipo": "nota", "sala": "explosivos", "x": 17, "texto": "LORE_P3_POWDER", "titulo": "LORE_P3_POWDER_T", "camino": "principal", "pista": "agrietada este"},
+			{"id": "p3_ganchos", "tipo": "inscripcion", "sala": "coronada", "x": 12, "texto": "LORE_P3_HOOKS", "titulo": "LORE_P3_HOOKS_T", "camino": "escondida"}
+		],
+		"4": [
+			{"id": "p4_nichos", "tipo": "inscripcion", "sala": "pasillo", "x": 12, "texto": "LORE_P4_NICHES", "titulo": "LORE_P4_NICHES_T", "camino": "principal"},
+			{"id": "p4_velas", "tipo": "nota", "sala": "nicho", "x": 12, "texto": "LORE_P4_CANDLES", "titulo": "LORE_P4_CANDLES_T", "camino": "escondida"}
+		],
+		"5": [
+			{"id": "p5_manos", "tipo": "inscripcion", "sala": "entrada", "x": 7, "texto": "LORE_P5_HANDS", "titulo": "LORE_P5_HANDS_T", "camino": "principal"},
+			{"id": "p5_ultima", "tipo": "nota", "sala": "firma", "x": 7, "texto": "LORE_P5_LAST", "titulo": "LORE_P5_LAST_T", "camino": "escondida"}
+		]
+	}
+}

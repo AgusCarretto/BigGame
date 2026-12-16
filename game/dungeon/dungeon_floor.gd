@@ -44,6 +44,8 @@ signal hooded_seen(room_id: String)
 signal well_used(w: WishingWell)
 ## M5.4a: se leyó algo del piso 5 (la nota de Simón o la piedra de la firma).
 signal read_requested(kind: String)
+## R3.8c: se leyó una inscripción o una nota de la mazmorra (data/lecturas.json).
+signal lore_read(entry: Dictionary)
 
 const SLIDE: float = 0.3
 const PUZZLES_PATH: String = "res://data/puzzles.json"
@@ -126,6 +128,7 @@ func _ready() -> void:
 		_build_hooded(r)
 		_build_well(r)
 		_build_reading(r)
+		_build_lore(r)
 		_build_mosaic(r)
 		_build_carpet(r)
 		_build_king_hall(r)
@@ -215,6 +218,7 @@ func _build_room(r: Dictionary) -> void:
 	room.position = FloorPlan.px_rect(r).position
 	room.rails = r["cfg"].get("rieles", [])
 	room.sealed = _sealed_cells(r)
+	room.lore_columns = _lore_columns(str(r["id"]))
 	add_child(room)
 	rooms[r["id"]] = room
 	# Pista de un muro falso: la llama de la antorcha más cercana se inclina hacia él.
@@ -486,6 +490,31 @@ func _build_reading(r: Dictionary) -> void:
 			spot.position = Vector2(t * FloorPlan.TILE) + Vector2(16, 26)
 			spot.read.connect(func(kind: String) -> void: read_requested.emit(kind))
 			add_child(spot)
+
+
+## R3.8c: las lecturas de este piso en esa sala (data/lecturas.json).
+func _lore_of(room_id: String) -> Array:
+	return Lore.of_floor(int(plan.data.get("piso", 0))).filter(func(e: Dictionary) -> bool: return str(e["sala"]) == room_id)
+
+
+func _lore_columns(room_id: String) -> Array[int]:
+	var out: Array[int] = []
+	for e: Dictionary in _lore_of(room_id):
+		out.append(int(e["x"]))
+	return out
+
+
+## R3.8c: cada lectura va en la fila de abajo de la pared norte de su sala, en su columna; se lee desde el piso, con el
+## botón de acción, nunca con la sala en pelea.
+func _build_lore(r: Dictionary) -> void:
+	var rid: String = str(r["id"])
+	for e: Dictionary in _lore_of(rid):
+		var spot := LoreSpot.new()
+		spot.entry = e
+		spot.position = FloorPlan.px_rect(r).position + Vector2(int(e["x"]) * FloorPlan.TILE, 2 * FloorPlan.TILE)
+		spot.busy = func() -> bool: return alive_in(rid) > 0
+		spot.read.connect(func(entry: Dictionary) -> void: lore_read.emit(entry))
+		add_child(spot)
 
 
 ## M5.3: en las salas con "nichos", cada lugar de oleada pegado a la pared norte tiene su nicho de huesos encima (de ahí

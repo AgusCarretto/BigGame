@@ -42,6 +42,8 @@ static var heart_whole: Array = []
 static var trophies: Array = []
 ## R3.7b: las habilidades aprendidas (ids de data/habilidades.json, como "dash"). No se pierden al morir.
 static var skills: Array = []
+## R3.8c: las lecturas de la mazmorra ya leídas (ids de data/lecturas.json; Diario > Notas). No se pierden al morir.
+static var lore: Array = []
 const SLOTS: Array[String] = ["arma", "armadura", "accesorio"]
 ## Versión de la partida guardada. Las de antes (sin "v" o con una menor) no se adaptan: se descartan al cargar, con
 ## un aviso en el título (`discarded_old`). Las opciones van en otra sección (Settings) y no se tocan.
@@ -138,6 +140,7 @@ static func new_game() -> void:
 	heart_whole = []
 	trophies = []
 	skills = []
+	lore = []
 	for id: String in prog()["inventario_inicial"]:
 		equip(add_item(id))
 	mats = {}
@@ -277,7 +280,7 @@ static func gold_for(enemy_cfg: Dictionary, floor_n: int) -> int:
 
 
 static func to_dict() -> Dictionary:
-	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "bombas": bombs, "bolsa_bombas": bomb_bag, "zonas": zones.duplicate(), "historia": story.duplicate(true), "pedazos": heart_pieces.duplicate(), "corazones_enteros": heart_whole.duplicate(), "trofeos": trophies.duplicate(), "habilidades": skills.duplicate(), "v": PARTIDA_V}
+	return {"oro": banked, "pociones": potions, "piso_max": deepest, "portal": portal_floor, "materiales": mats.duplicate(), "muertes": kills.duplicate(), "hitos": claimed.duplicate(), "objetos": items.duplicate(true), "puesto": equipped.duplicate(), "nivel": level, "xp": xp, "puntos": points, "repartidos": spent.duplicate(), "personaje": hero.duplicate(), "hora": hour, "dia": day, "secretos": secrets.duplicate(true), "pesca": {"peces": fish.duplicate(), "records": fish_records.duplicate(), "canas": rods.duplicate()}, "misiones": {"estado": quests.duplicate(true), "tablero": board.duplicate(true), "cosmeticos": cosmetics.duplicate()}, "mazmorra": dungeon.duplicate(true), "incursion": incursion.duplicate(true), "portal_abierto": portal.duplicate(true), "guardado": storage.duplicate(true), "pergaminos": scrolls, "bombas": bombs, "bolsa_bombas": bomb_bag, "zonas": zones.duplicate(), "historia": story.duplicate(true), "pedazos": heart_pieces.duplicate(), "corazones_enteros": heart_whole.duplicate(), "trofeos": trophies.duplicate(), "habilidades": skills.duplicate(), "lecturas": lore.duplicate(), "v": PARTIDA_V}
 
 
 static func empty_spent() -> Dictionary:
@@ -347,6 +350,12 @@ static func from_dict(d: Dictionary) -> void:
 	heart_pieces = _known_ids(d.get("pedazos", []), "pedazos")
 	heart_whole = _known_ids(d.get("corazones_enteros", []), "enteros")
 	trophies = (d.get("trofeos", []) as Array).duplicate() if d.get("trofeos", []) is Array else []
+	lore = []
+	var lrs: Variant = d.get("lecturas", [])
+	if lrs is Array:
+		for lr: Variant in lrs:
+			if lr is String and not lore.has(lr) and not Lore.find(lr).is_empty():
+				lore.append(lr)
 	skills = []
 	var sks: Variant = d.get("habilidades", [])
 	if sks is Array:

@@ -771,3 +771,36 @@ GOLD_NAME,Gold,Oro
 SMITH_GAIN_SWORD,Each slash hits %d harder: %d → %d.,Cada tajo pega %d más: %d → %d.
 SMITH_GAIN_ARMOR,Takes %s of a heart off each hit (yours now: %s).,Resta %s de corazón a cada golpe (la tuya: %s).
 VERB_PUSH,Push,Empujar
+LORE_KIND_INSCRIPTION,Inscription,Inscripción
+LORE_KIND_NOTE,Note,Nota
+LORE_KIND_SCRATCH,Scratch,Rayado
+LORE_P1_LIST,"Ten names carved in a row: Aurelio, Osorio, Hiedra, Tadeo, Nerea, Ciro, Benigna, Vidal, Gualterio and Brasa. Below them is one more line, scraped until the stone is smooth.","Diez nombres en fila: Aurelio, Osorio, Hiedra, Tadeo, Nerea, Ciro, Benigna, Vidal, Gualterio y Brasa. Abajo hay un renglón más, raspado hasta dejar la piedra lisa."
+LORE_P1_LIST_T,Ten names,Diez nombres
+LORE_P1_LEO,"Scratched low on the wall in a kid's handwriting: ""LEO, AGE 7. WHO'S THE ONE AT THE BOTTOM?"" Next to it, a drawing of a slime with an angry face.","Rayado bajito, con letra de nene: ""LEO, 7 AÑOS. ¿Y EL DE ABAJO QUIÉN ES?"". Al lado hay una baba dibujada, con cara de enojada."
+LORE_P1_LEO_T,A kid's scratch,Un rayado de nene
+LORE_P1_LINES,"Eleven tally lines carved in the rock, the kind used to count people. Ten are long and even. The last is short and crooked, as if its maker couldn't quite reach.","Once rayas talladas en la roca, de las que se hacen para contar gente. Diez son largas y parejas. La última es cortita y torcida, como de alguien que no llegaba bien."
+LORE_P1_LINES_T,Eleven lines,Once rayas
+LORE_P2_RATIONS,"Scratched next to an old fire pit: ""There are ten of us and the bag holds eleven rations. I counted them three times. Whoever is hungriest can eat the extra one. —C.""","Rayado junto a un fogón viejo: ""Somos diez y en la bolsa hay once raciones. Las conté tres veces. Que se coma la que sobra el que tenga más hambre. —C."""
+LORE_P2_RATIONS_T,The rations,Las raciones
+LORE_P2_HOLLOW,"In a hurried hand: ""The west wall sounds hollow. I hit it twice and dirt rained on my head. I'm not going on: I'm hungry and scared, in that order.""","Con letra apurada: ""La pared del oeste suena hueca. Le pegué dos veces y me llovió tierra en la cabeza. No sigo: tengo hambre y miedo, en ese orden."""
+LORE_P2_HOLLOW_T,The hollow wall,La pared hueca
+LORE_P2_PLATES,"Carved above the pool: ten plates in a ring around a fire, each with its own mark. A little farther off is a small plate, alone, with no mark.","Tallado sobre el charco: diez platos en ronda alrededor de un fuego, cada uno con su marca. Un poco más allá hay un plato chico, solo, sin marca."
+LORE_P2_PLATES_T,The plates,Los platos
+LORE_P3_SHIFTS,"A shift board carved into a beam: eleven marks a day, every day. Ten have an initial beside them. The last one never has anything, but it's never missing.","Una tabla de turnos tallada en un puntal: once rayas por día, todos los días. Diez llevan una inicial al lado. La última nunca tiene nada, pero nunca falta."
+LORE_P3_SHIFTS_T,The shifts,Los turnos
+LORE_P3_POWDER,"In a hurried hand: ""The diggers filled what they didn't use with rubble. The powder room's east wall is cracked and sounds different. I've nothing to blow it with.""","Con letra apurada: ""Los que cavaron esto tapaban con cascote lo que no usaban. La pared del este del polvorín está rajada y suena distinto. No tengo con qué volarla."""
+LORE_P3_POWDER_T,The powder room,El polvorín
+LORE_P3_HOOKS,"Above a row of hooks, carved: ""Every pick on its hook."" There are eleven hooks. The last one is lower, at a child's height.","Sobre una fila de ganchos, tallado: ""Cada pico en su gancho"". Hay once ganchos. El último está más bajo, a la altura de un chico."
+LORE_P3_HOOKS_T,The hooks,Los ganchos
+LORE_P4_NICHES,"A slab with eleven niches drawn on it and, above them, carved: ""For when we are done."" Ten bear names. The last one is smaller and left blank.","Una losa con once nichos dibujados y, arriba, tallado: ""Para cuando terminemos"". Diez llevan nombre. El último es más chico y está en blanco."
+LORE_P4_NICHES_T,For when we are done,Para cuando terminemos
+LORE_P4_CANDLES,"In a hurried hand: ""I copied the names from the list upstairs, and down here there's one place too many. I lit a candle for each, just in case. The small one too.""","Con letra apurada: ""Copié los nombres de la lista de arriba y acá abajo sobra un lugar. Prendí una vela por cada uno, por las dudas. También por el más chico."""
+LORE_P4_CANDLES_T,The candles,Las velas
+LORE_P5_HANDS,"Carved in the stone: ""We swore it together and we keep it together."" Below, the hands of those who swore, pressed into the rock. You count eleven. The last is small.","Tallado en la piedra: ""Lo juramos juntos y lo cumplimos juntos"". Debajo están las manos de los que juraron, hundidas en la roca. Contás once. La última es chica."
+LORE_P5_HANDS_T,The hands,Las manos
+LORE_P5_LAST,"In a hurried hand: ""This is as far as I go. The hands at the entrance are eleven: I counted with mine on top. Someone ask the old man with the book why it says ten.""","Con letra apurada: ""Hasta acá llegué. Las manos de la entrada son once: las conté con la mía encima. Que alguien le pregunte al viejo del libro por qué dice diez."""
+LORE_P5_LAST_T,The last note,La última nota
+JOURNAL_NOTES_COUNT,%d of %d,%d de %d
+ELIAS_ELEVEN_INTRO,"You tell Don Elías what you read down in the caves: the list, the rations, the hooks, the hands.","Le contás a Don Elías lo que leíste abajo: la lista, las raciones, los ganchos, las manos."
+ELIAS_ELEVEN,"Eleven? Well, look at that. All my life I've said ""the Ten"" the way you say ""good morning"", without counting. You count what you were taught to count.","¿Once? Mirá vos. Toda la vida dije ""los Diez"" como quien dice ""buen día"", sin contar. Uno cuenta lo que le enseñaron a contar."
+LORE_NOTED,Written down in your Journal (Notes).,Quedó anotado en el Diario (Notas).
