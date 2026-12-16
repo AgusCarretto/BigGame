@@ -30,6 +30,9 @@ const COIN: Texture2D = preload("res://assets/propio/moneda.png")
 const PLACE_SHOW: float = 2.6
 const PLACE_FADE: float = 0.6
 const LINE: float = 17.0
+## R3.8a: el borde del bloque y el aire entre lo último de la fila del oro y la hora.
+const FRAME: Color = Color(0.95, 0.85, 0.6, 0.22)
+const CLOCK_GAP: float = 12.0
 
 var _hp: int = 1
 ## R3.7a: corazones que tenés (vida máxima / 20) y cuartos de ahora; por corazón, sus animaciones en curso.
@@ -404,12 +407,32 @@ func place_banner_visible() -> bool:
 	return _place_t > 0.0
 
 
-## Lo que ocupa el bloque fijo en pantalla (para que nada se le encime).
+## R3.8a: lo que ocupa cada fila del bloque, sin el relleno: los corazones; el nivel (barra, "Nv" y bendiciones);
+## el oro (guardado, el de la bajada y las llaves) con la hora a la derecha. El marco abarca la más ancha.
+func row_widths() -> Dictionary:
+	var gold: float = 14 + _w(str(_banked)) + (POUCH_W + 6 + _w("+%d" % _run) if _run > 0 else 0.0) + _keys_width()
+	return {
+		"corazones": _hearts_width(),
+		"nivel": BAR_SIZE.x + 8 + _w(tr("LEVEL_SHORT") % _level) + _blessings_width(),
+		"oro": gold + (CLOCK_GAP + _w(_clock) if _clock != "" else 0.0),
+	}
+
+
+## Lo que ocupa el bloque fijo en pantalla (para que nada se le encime). Todo lo de adentro entra en el marco.
 func screen_rect() -> Rect2:
-	var w: float = _hearts_width()
-	w = maxf(w, BAR_SIZE.x + 8 + _w(tr("LEVEL_SHORT") % _level) + _blessings_width())
-	w = maxf(w, 14 + _w(str(_banked)) + (POUCH_W + 6 + _w("+%d" % _run) if _run > 0 else 0.0) + (12 + _w(_clock) if _clock != "" else 0.0) + _keys_width())
+	var w: float = 0.0
+	for v: float in row_widths().values():
+		w = maxf(w, v)
 	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2 + _extra_y()))
+
+
+## R3.8a: dónde va la hora (pantalla): en la fila del oro, contra el borde derecho del marco. Vacío sin hora.
+func clock_rect() -> Rect2:
+	if _clock == "":
+		return Rect2()
+	var r: Rect2 = screen_rect()
+	var gy: float = ORIGIN.y + PAD.y + LINE * 2 + 12 + _extra_y()
+	return Rect2(Vector2(r.end.x - PAD.x - _w(_clock), gy - 12), Vector2(_w(_clock), 14))
 
 
 ## Si un rectángulo de pantalla queda debajo de la interfaz fija (el bloque del HUD, el cartel de llegada mientras
@@ -557,7 +580,10 @@ func _banner_text() -> String:
 
 
 func _on_draw() -> void:
-	_draw.draw_rect(screen_rect(), PANEL)
+	var frame: Rect2 = screen_rect()
+	_draw.draw_rect(frame, PANEL)
+	# R3.8a: un marco fino: corazones, nivel, oro y hora van todos adentro de la misma caja.
+	_draw.draw_rect(frame.grow(-0.5), FRAME, false, 1.0)
 	var p: Vector2 = ORIGIN + PAD
 	# Nivel: barra fina de experiencia y "Nv 4" (destella al subir).
 	var ex: float = _extra_y()
@@ -594,7 +620,8 @@ func _on_draw() -> void:
 			_draw.draw_texture(DungeonBits.key_texture(true), Vector2(gx + 8, gy - 13 + _gold_pop * 2.0), Color.WHITE if _big_key else Color(0.3, 0.3, 0.35, 0.6))
 			gx += 18
 	if _clock != "":
-		_text(Vector2(maxf(gx + 12, p.x + BAR_SIZE.x + 8), gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
+		# R3.8a: la hora a la derecha del marco (antes podía salirse del panel).
+		_text(Vector2(clock_rect().position.x, gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
 
 
 ## Los corazones y "Ahora:", en su lienzo: nunca bajan de VITAL_MIN (R2.5).

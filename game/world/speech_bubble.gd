@@ -5,6 +5,8 @@ extends Node2D
 
 const WIDTH: float = 150.0
 const PAD: Vector2 = Vector2(6, 4)
+## R3.8a: aire mínimo contra los bordes de la pantalla.
+const MARGIN: float = 4.0
 
 var _panel: PanelContainer
 var _label: Label
@@ -78,9 +80,76 @@ func _fit() -> void:
 	_label.size = Vector2(_label.custom_minimum_size.x, 0)
 	_panel.size = Vector2.ZERO
 	_panel.reset_size()
-	_panel.position = Vector2(-_panel.size.x / 2.0, -_panel.size.y)
+	_place()
+
+
+## R3.8a: siempre entero en pantalla y sin tapar el HUD. Arriba de la cabeza si entra; si no, se corre (de lado o
+## hacia abajo) lo justo para quedar adentro y fuera del bloque del HUD, del "Ahora:" y de los botones de arriba.
+func _place() -> void:
+	var want := Vector2(-_panel.size.x / 2.0, -_panel.size.y)
+	if not is_inside_tree():
+		_panel.position = want
+		return
+	var xf: Transform2D = get_global_transform_with_canvas()
+	var k: float = maxf(0.001, xf.get_scale().x)
+	var sz: Vector2 = _panel.size * k
+	var r := Rect2(xf * want, sz)
+	r = fit_on_screen(r, get_viewport().get_visible_rect().size, _blockers())
+	_panel.position = xf.affine_inverse() * r.position
+
+
+## Lo que no tiene que tapar: el bloque del HUD, su "Ahora:" y los botones de arriba (Mapa, Menú).
+func _blockers() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var hud: Node = get_tree().get_first_node_in_group(&"hud")
+	if hud:
+		out.append(hud.screen_rect())
+		var g: Rect2 = hud.goal_rect()
+		if g.has_area():
+			out.append(g)
+	for b: Node in get_tree().get_nodes_in_group(&"top_buttons"):
+		if (b as Control).is_visible_in_tree():
+			out.append((b as Control).get_global_rect())
+	return out
+
+
+## Corre el rectángulo (pantalla) lo mínimo para que quede entero en la pantalla y no pise ningún bloqueo: prueba
+## hacia abajo, a la derecha y a la izquierda de cada uno y se queda con el que menos se mueve.
+static func fit_on_screen(r: Rect2, screen: Vector2, blockers: Array[Rect2]) -> Rect2:
+	var inside := func(x: Rect2) -> Rect2:
+		x.position.x = clampf(x.position.x, MARGIN, maxf(MARGIN, screen.x - MARGIN - x.size.x))
+		x.position.y = clampf(x.position.y, MARGIN, maxf(MARGIN, screen.y - MARGIN - x.size.y))
+		return x
+	var free := func(x: Rect2) -> bool:
+		for b: Rect2 in blockers:
+			if x.intersects(b.grow(1.0)):
+				return false
+		return true
+	var base: Rect2 = inside.call(r)
+	if free.call(base):
+		return base
+	var best: Rect2 = base
+	var best_d: float = INF
+	var tries: Array[Rect2] = []
+	for b: Rect2 in blockers:
+		tries.append(Rect2(Vector2(base.position.x, b.end.y + 2.0), base.size))
+		tries.append(Rect2(Vector2(b.end.x + 2.0, base.position.y), base.size))
+		tries.append(Rect2(Vector2(b.position.x - 2.0 - base.size.x, base.position.y), base.size))
+	# Combinaciones: abajo de uno y al costado de otro.
+	for a: Rect2 in tries.duplicate():
+		for b: Rect2 in blockers:
+			tries.append(Rect2(Vector2(a.position.x, b.end.y + 2.0), a.size))
+	for t: Rect2 in tries:
+		var c: Rect2 = inside.call(t)
+		if free.call(c):
+			var d: float = c.position.distance_to(r.position)
+			if d < best_d:
+				best = c
+				best_d = d
+	return best
 
 
 func _process(delta: float) -> void:
 	if visible:
+		_place()
 		Hud.fade_under_ui(_panel, delta)

@@ -15,6 +15,8 @@ const DEV_TAPS: int = 5
 const DEV_TAP_GAP: float = 0.6
 
 var fps: FpsCounter
+## R3.8a: la capa del contador de FPS (debajo de todo menú o panel, que van de la 8 para arriba).
+const FPS_LAYER: int = 6
 ## El menú del jugador (lo pone Main antes de agregarlo).
 var hub: InventoryPanel
 var options: OptionsPanel:
@@ -49,9 +51,14 @@ func _ready() -> void:
 		hub.title_requested.connect(func() -> void: title_requested.emit())
 		hub.version_tapped.connect(tap_version)
 
+	# R3.8a: el contador va en su propia capa, debajo de los menús y paneles (8 y más): nunca se ve encima del menú.
+	var fps_layer := CanvasLayer.new()
+	fps_layer.name = "FpsLayer"
+	fps_layer.layer = FPS_LAYER
+	add_child(fps_layer)
 	fps = FpsCounter.new()
 	fps.name = "Fps"
-	add_child(fps)
+	fps_layer.add_child(fps)
 	var s: Node = OptionsPanel.settings()
 	if s:
 		s.connect("changed", _sync_fps)
