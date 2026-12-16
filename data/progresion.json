@@ -128,78 +128,43 @@
 		"jubon"
 	],
 	"herreria": {
-		"_comentario": "Costo de cada mejora por ranura: el primero es para pasar a +1, el segundo a +2... El largo de la lista es el nivel máximo. sexto: la mejora +6, que se habilita con la misión del fuelle de Bruno. R3.7a: la coraza resta cuartos de corazón: los de su tier (defensa) más uno cada cuarto_cada mejoras.",
+		"_comentario": "Costo de cada mejora de la espada: el primero es para pasar a +1, el segundo a +2... El largo de la lista es el nivel máximo. sexto: la mejora +6, que se habilita con la misión del fuelle de Bruno. R3.8a: la coraza no tiene mejoras (eran niveles vacíos: +1 y +2 no daban nada): sube solo de tier con la forja (forja.coraza), y su defensa es la de su tier. R3.8a: los materiales de cada mejora siguen lo que da cada piso recorrido una vez (tests/smith_costs_test.gd): los primeros pisos dan alas y gelatina; los huesos, recién el osario.",
 		"arma": [
 			{
 				"oro": 30,
 				"materiales": {
-					"hueso": 3
+					"ala": 2,
+					"gelatina": 2
 				}
 			},
 			{
 				"oro": 60,
 				"materiales": {
-					"hueso": 5,
-					"ala": 2
+					"ala": 3,
+					"gelatina": 4
 				}
 			},
 			{
 				"oro": 100,
 				"materiales": {
 					"hueso": 8,
-					"gelatina": 4
+					"ala": 2
 				}
 			},
 			{
 				"oro": 160,
 				"materiales": {
 					"hueso": 12,
-					"ala": 6
+					"ala": 4,
+					"gelatina": 4
 				}
 			},
 			{
 				"oro": 240,
 				"materiales": {
 					"hueso": 16,
-					"ala": 8,
-					"gelatina": 8
-				}
-			}
-		],
-		"armadura": [
-			{
-				"oro": 25,
-				"materiales": {
-					"gelatina": 3
-				}
-			},
-			{
-				"oro": 50,
-				"materiales": {
-					"gelatina": 5,
-					"hueso": 2
-				}
-			},
-			{
-				"oro": 90,
-				"materiales": {
-					"gelatina": 8,
-					"ala": 3
-				}
-			},
-			{
-				"oro": 140,
-				"materiales": {
-					"gelatina": 12,
-					"hueso": 6
-				}
-			},
-			{
-				"oro": 220,
-				"materiales": {
-					"gelatina": 16,
-					"ala": 8,
-					"hueso": 8
+					"ala": 6,
+					"gelatina": 6
 				}
 			}
 		],
@@ -211,17 +176,8 @@
 					"ala": 6,
 					"gelatina": 8
 				}
-			},
-			"armadura": {
-				"oro": 300,
-				"materiales": {
-					"hueso": 10,
-					"ala": 8,
-					"gelatina": 6
-				}
 			}
-		},
-		"cuarto_cada": 3
+		}
 	},
 	"experiencia": {
 		"_comentario": "XP por enemigo vencido en la mazmorra (más en pisos hondos). Para pasar del nivel N al N+1 hacen falta base*factor^(N-1). Cada nivel da puntos para Fuerza, Agilidad y Suerte (R3.7b: sus valores, en data/atributos.json).",
@@ -244,14 +200,15 @@
 		"puntos_por_nivel": 2
 	},
 	"forja": {
-		"_comentario": "R3.1: la coraza sube de tier en la herrería de Bruno. Una entrada por tier (el índice 0 es para pasar a tier 1). objeto: el tier nuevo; materiales: los de élite y comunes que se lleva.",
+		"_comentario": "R3.1: la coraza sube de tier en la herrería de Bruno. Una entrada por tier (el índice 0 es para pasar a tier 1). objeto: el tier nuevo; materiales: los de élite y comunes que se lleva. R3.8a: la forja pide sobre todo el material del élite; los comunes, pocos (lo que queda después de afilar la espada).",
 		"coraza": [
 			{
 				"objeto": "cota_hueso",
 				"oro": 80,
 				"materiales": {
 					"placa_capitan": 1,
-					"hueso": 8
+					"hueso": 1,
+					"ala": 1
 				}
 			},
 			{
@@ -260,7 +217,7 @@
 				"materiales": {
 					"cristal_mina": 1,
 					"placa_juramento": 1,
-					"gelatina": 8,
+					"gelatina": 4,
 					"ala": 4
 				}
 			}

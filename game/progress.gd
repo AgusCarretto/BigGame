@@ -538,15 +538,25 @@ static func is_equipped(index: int) -> bool:
 
 
 ## Lo que da un objeto a su nivel: {"dano": n, "defensa": n}. R3.7a: la defensa de la coraza es en cuartos de
-## corazón: la de su tier más uno cada `herreria.cuarto_cada` mejoras de Bruno.
+## corazón. R3.8a: la coraza no tiene niveles (sube solo de tier, con la forja): su defensa es la de su tier.
 static func item_stats(item: Dictionary) -> Dictionary:
 	var d: Dictionary = item_def(item["id"])
 	var lv: int = int(item["nivel"])
-	var each: int = maxi(1, int(prog()["herreria"].get("cuarto_cada", 3)))
 	return {
 		"dano": int(d.get("dano", 0)) + int(d.get("dano_por_nivel", 0)) * lv,
-		"defensa": int(d.get("defensa", 0)) + (lv / each if str(d.get("ranura", "")) == "armadura" else 0),
+		"defensa": int(d.get("defensa", 0)),
 	}
+
+
+## R3.8a: si el objeto se afila con niveles (+1, +2…): las espadas sí, la coraza y los accesorios no.
+static func has_levels(item: Dictionary) -> bool:
+	return int(item_def(item["id"]).get("dano_por_nivel", 0)) > 0
+
+
+## R3.8a: el daño de un tajo (el primero del combo) con esa espada, sin la Fuerza.
+static func weapon_hit(item: Dictionary) -> int:
+	var first: Dictionary = CombatData.player()["attack"]["steps"][0]
+	return int(first["damage"]) + int(item_stats(item)["dano"])
 
 
 ## Lo que cambia en el jugador por el equipo y el nivel de cuenta. Todo en cero (y multiplicadores en 1) si no hay nada.
@@ -809,15 +819,26 @@ static func forge() -> bool:
 ## Lo que cuesta subir un nivel lo puesto en esa ranura ({} si ya está al máximo o no hay nada).
 static func upgrade_cost(slot: String) -> Dictionary:
 	var it: Dictionary = equipped_item(slot)
-	var costs: Array = prog()["herreria"][slot]
-	if it.is_empty():
+	var costs: Array = prog()["herreria"].get(slot, [])
+	# R3.8a: nada se cobra sin dar algo: solo lo que sube con el nivel (la espada) tiene mejoras.
+	if it.is_empty() or not has_levels(it) or upgrade_gain(slot) <= 0:
 		return {}
 	# La mejora +6 se habilita con la misión del fuelle de Bruno.
-	if int(it["nivel"]) == costs.size() and int(secrets.get("herreria_max", costs.size())) > costs.size():
+	if int(it["nivel"]) == costs.size() and int(secrets.get("herreria_max", costs.size())) > costs.size() and (prog()["herreria"]["sexto"] as Dictionary).has(slot):
 		return prog()["herreria"]["sexto"][slot]
 	if int(it["nivel"]) >= costs.size():
 		return {}
 	return costs[int(it["nivel"])]
+
+
+## R3.8a: cuánto suma la próxima mejora de esa ranura (daño de un tajo). 0 si no suma nada.
+static func upgrade_gain(slot: String) -> int:
+	var it: Dictionary = equipped_item(slot)
+	if it.is_empty():
+		return 0
+	var next: Dictionary = it.duplicate()
+	next["nivel"] = int(it["nivel"]) + 1
+	return int(item_stats(next)["dano"]) - int(item_stats(it)["dano"])
 
 
 ## Qué falta para pagar esa mejora: {"oro": n, "materiales": {id: n}} (vacío si alcanza).

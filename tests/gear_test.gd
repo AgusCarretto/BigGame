@@ -33,6 +33,7 @@ func _initialize() -> void:
 	_check(Progress.forge_shown(), "con la placa, aparece")
 	_check(not Progress.can_forge(), "pero falta lo demás")
 	Progress.mats["hueso"] = 20
+	Progress.mats["ala"] = 20
 	Progress.banked = 500
 	_check(Progress.can_forge() and Progress.forge(), "con todo, se forja")
 	_check_eq(str(Progress.equipped_item("armadura")["id"]), "cota_hueso", "la Cota de Hueso")

@@ -71,7 +71,7 @@ func _initialize() -> void:
 	_check(Progress.upgrade("arma"), "con todo, mejora")
 	_check_eq(int(Progress.equipped_item("arma")["nivel"]), 1, "la espada queda +1")
 	_check_eq(Progress.banked, 9999 - int(c1["oro"]), "cobra el oro")
-	_check_eq(Progress.mat_count("hueso"), 99 - int(c1["materiales"]["hueso"]), "y los materiales")
+	_check_eq(Progress.mat_count("ala"), 99 - int(c1["materiales"]["ala"]), "y los materiales")
 	_check(int(Progress.player_stats()["dano"]) > 0, "el jugador pega más")
 	_check_eq(int(Progress.player_stats()["nivel_arma"]), 1, "y la espada se ve mejorada")
 	var max_lv: int = (Progress.prog()["herreria"]["arma"] as Array).size()

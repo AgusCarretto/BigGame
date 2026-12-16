@@ -49,12 +49,14 @@ func _initialize() -> void:
 	smith.select("arma")
 	var up: Button = smith.find_child("UpgradeButton", true, false)
 	_check(up.disabled, "sin oro ni huesos, Mejorar está apagado")
-	_check(_has_text(smith, "✗"), "lo que falta se marca con ✗")
-	_check(_has_text(smith, "→"), "muestra el antes y el después")
+	var count: Label = smith.find_child("Cost_ala", true, false).find_child("Count", true, false)
+	_check(count.text == "0/2" and count.get_theme_color("font_color") == UiKit.BAD, "lo que falta: tenés/necesitás en rojo (R3.8a)")
+	_check(_has_text(smith, "→") and smith.change_text() != "", "muestra el antes y el después y qué cambia")
 	Progress.banked = 500
 	Progress.mats = {"hueso": 20, "ala": 20, "gelatina": 20}
 	smith.select("arma")
-	_check(not up.disabled and _has_text(smith, "✓"), "con todo, se prende y marca ✓")
+	count = smith.find_child("Cost_ala", true, false).find_child("Count", true, false)
+	_check(not up.disabled and count.get_theme_color("font_color") != UiKit.BAD, "con todo, se prende y nada queda en rojo")
 	_check(smith.upgrade(), "Mejorar sube el arma")
 	_check_eq(int(Progress.equipped_item("arma")["nivel"]), 1, "a +1")
 	smith.close()

@@ -8,7 +8,8 @@ Decidido el 2026-12-11 (R3.1); corazones, atributos y dash en R3.7 (2026-12-15, 
 2. **Una sola espada y una sola coraza, que suben de tier.** Cada tier tiene nombre propio, aspecto nuevo (el dibujo y, en la espada, el color y el efecto del tajo) y más poder. **El último tier de cada una cambia cómo se juega**, no es solo más fuerte.
    - **La espada sube un tier con cada jefe de zona**, sola, al abrir el cofre del jefe. No se compra ni se forja.
    - **La coraza sube en la herrería de Bruno** con materiales de la mazmorra (los de los élites y los comunes de cada zona), más oro.
-   - Bruno sigue afilando y ajustando (+1 a +5, y +6 con la misión del fuelle): son mejoras chicas dentro del tier, y se conservan al subir de tier.
+   - Bruno afila la espada (+1 a +5, y +6 con la misión del fuelle): cada mejora suma daño y se conserva al subir de tier.
+   - **R3.8a: la coraza no tiene mejoras.** Sube solo de tier, con la forja: del Jubón se pasa directo a la Cota de Hueso. Antes tenía +1 a +5 y solo el +3 restaba algo (niveles vacíos). **Nada se cobra sin dar algo** (`Progress.upgrade_gain`).
 3. **Accesorios:** pocos, con identidad (cambian algo que se nota, no un +2 %). Una ranura. Salen de secretos, misiones y la cadena larga; nunca de la tienda.
 4. **Los élites dan pedazos de corazón o materiales. Nunca equipo.** Los que no dan pedazo dan materiales.
 5. **La Corona del Rey es un trofeo de historia:** no se vende, no se equipa, no da nada. Se guarda como trofeo (`Progress.trophies`); se va a mostrar en la pantalla de personaje cuando se rehaga el menú.
@@ -52,7 +53,26 @@ Los nombres salen de los jefes tal como los conoce el jugador (nombre de monstru
 
 **El último tier cambia cómo se juega:** un esquive justo (en el último instante antes del golpe) deja un destello que aturde a quien atacaba y abre un contraataque.
 
-R3.7a: la coraza **resta cuartos de corazón enteros** a cada golpe (no un porcentaje) y siempre deja pasar al menos un cuarto. Las mejoras de Bruno suman un cuarto cada tres (`herreria.cuarto_cada`): +3 y +6.
+R3.7a: la coraza **resta cuartos de corazón enteros** a cada golpe (no un porcentaje) y siempre deja pasar al menos un cuarto. R3.8a: la resta es solo la de su tier (ya no hay mejoras de Bruno en la coraza ni `herreria.cuarto_cada`).
+
+### La herrería (R3.8a)
+
+- **Espada:** cada mejora dice antes de pagar cuánto más pega un tajo ("Cada tajo pega 4 más: 10 → 14").
+- **Coraza:** la forja muestra la coraza nueva y cuántos cuartos de corazón resta a cada golpe, al lado de la tuya.
+- **Costos** (oro y materiales comunes; los de élite los da su élite). Siguen lo que da cada piso recorrido una vez: los pisos 1 y 2 dan alas y gelatina y casi ningún hueso; los huesos salen en el osario.
+
+| Mejora | Oro | Materiales | Se espera al llegar al |
+|---|---|---|---|
+| Espada +1 | 30 | 2 alas, 2 gelatinas | piso 2 |
+| Espada +2 | 60 | 3 alas, 4 gelatinas | piso 3 |
+| Espada +3 | 100 | 8 huesos, 2 alas | piso 5 |
+| Espada +4 | 160 | 12 huesos, 4 alas, 4 gelatinas | zona 2 |
+| Espada +5 | 240 | 16 huesos, 6 alas, 6 gelatinas | zona 2 |
+| Espada +6 (fuelle) | 320 | 12 huesos, 6 alas, 8 gelatinas | zona 2 |
+| Cota de Hueso | 80 | Placa del Capitán, 1 hueso, 1 ala | piso 2 |
+| Coraza Honda | 200 | Cristal de la Mina, Placa del Juramento, 4 gelatinas, 4 alas | el Rey |
+
+`tests/smith_costs_test.gd` comprueba que lo esperado en cada piso (`data/dificultad.json` → `equipo`) se paga con lo que dieron los pisos de antes recorridos una vez (oro promedio de los enemigos y de los cofres; materiales con la probabilidad de cada enemigo), sin contar vasijas, ventas ni encargos. Antes de R3.8a no alcanzaba: la espada +1 y la Cota pedían 11 huesos al llegar al piso 2 y el piso 1 da uno.
 
 La zona 1 tiene dos forjas para enseñar el camino temprano (la primera vuelta al piso 1 ya da la Placa del Capitán). Desde la zona 2, una por zona.
 
