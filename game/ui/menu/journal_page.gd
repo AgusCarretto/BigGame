@@ -1,14 +1,18 @@
 class_name JournalPage
 extends Control
-## Pestaña Diario del menú del jugador (R3.6b): arriba, a lo ancho, el "Ahora:" de la historia en su tarjeta dorada;
-## debajo, las misiones activas (como mucho 5) con su paso y, a la derecha, el plano de la región con "estás acá" y
-## la marca numerada de cada misión.
+## Pestaña Diario del menú del jugador (R3.6b; R3.8a sin el plano, que ya tiene su pestaña Mapa):
+## - arriba, a lo ancho, el "Ahora:" de la historia en su tarjeta dorada;
+## - a la izquierda, las misiones activas (como mucho 5) con su paso;
+## - a la derecha, las Notas: lo que se leyó en la mazmorra (R3.8c), ordenado por piso.
 
-## Celda del jugador en la región (-1 si no está en ella).
+## Celda del jugador en la región (-1 si no está en ella). La usa la pestaña Mapa.
 var you: Vector2i = Vector2i(-1, -1)
 var _list: VBoxContainer
 var _now_box: Control
-var _map: RegionMap
+var _notes: Control
+
+const TOP: float = 50.0
+const NOTES_W: float = 236.0
 
 
 func _init(page_size: Vector2) -> void:
@@ -17,33 +21,23 @@ func _init(page_size: Vector2) -> void:
 	_now_box = Control.new()
 	_now_box.size = Vector2(page_size.x, 44)
 	add_child(_now_box)
-	var top: float = 50.0
 	var scroll := ScrollContainer.new()
 	scroll.follow_focus = true
-	scroll.position = Vector2(0, top)
-	scroll.size = Vector2(page_size.x - 268, page_size.y - top)
+	scroll.position = Vector2(0, TOP)
+	scroll.size = Vector2(page_size.x - NOTES_W - 10, page_size.y - TOP)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	MenuArt.style_scroll(scroll)
 	add_child(scroll)
 	_list = VBoxContainer.new()
+	_list.name = "Quests"
 	_list.custom_minimum_size = Vector2(scroll.size.x - 8, 0)
 	_list.add_theme_constant_override("separation", 6)
 	scroll.add_child(_list)
-	_map = RegionMap.new(2)
-	_map.name = "JournalMap"
-	_map.position = Vector2(page_size.x - _map.custom_minimum_size.x, top)
-	add_child(_map)
-	var legend := HBoxContainer.new()
-	legend.position = Vector2(_map.position.x, top + _map.custom_minimum_size.y + 4)
-	legend.add_theme_constant_override("separation", 6)
-	add_child(legend)
-	var you_icon := Control.new()
-	you_icon.custom_minimum_size = Vector2(10, 18)
-	you_icon.draw.connect(func() -> void:
-		you_icon.draw_rect(Rect2(1, 5, 8, 8), Door.OUT)
-		you_icon.draw_rect(Rect2(2, 6, 6, 6), Color(0.55, 1.0, 0.55)))
-	legend.add_child(you_icon)
-	legend.add_child(UiText.label(tr("MAP_YOU_ARE_HERE"), UiText.SIZE, UiKit.TEXT))
+	_notes = Control.new()
+	_notes.name = "Notes"
+	_notes.position = Vector2(page_size.x - NOTES_W, TOP)
+	_notes.size = Vector2(NOTES_W, page_size.y - TOP)
+	add_child(_notes)
 
 
 func refresh() -> void:
@@ -61,7 +55,6 @@ func refresh() -> void:
 	card.add_child(QuestIcon.row(now, true))
 	_now_box.add_child(card)
 	var act: Array = Quests.active()
-	var marks: Array = []
 	# Las misiones secundarias aparecen con el juego abierto (presentación gradual).
 	if Story.side_open() or not act.is_empty():
 		_list.add_child(UiText.label(tr("JOURNAL_TITLE") % [act.size(), int(Quests.data()["max_activas"])], UiText.SIZE, UiKit.MUTED))
@@ -77,15 +70,26 @@ func refresh() -> void:
 			var line: HBoxContainer = QuestIcon.row(row, false)
 			line.name = "Quest_" + id
 			_list.add_child(line)
-			var m: Vector2i = Quests.marker(id)
-			if m.x >= 0:
-				marks.append([m, i + 1])
 		var pend: int = Progress.pending_milestones().size()
 		if pend > 0:
 			_list.add_child(_wrap(tr("JOURNAL_ERRANDS") % pend, UiKit.GOLD, w + 20))
-	_map.marks = marks
-	_map.you = you
-	_map.queue_redraw()
+	_fill_notes()
+
+
+## Las Notas (R3.8c las llena con lo leído en la mazmorra).
+func _fill_notes() -> void:
+	UiKit.clear(_notes)
+	var head := UiText.label(tr("JOURNAL_NOTES"), UiText.SIZE, UiKit.MUTED)
+	head.position = Vector2(4, 0)
+	_notes.add_child(head)
+	var card := Panel.new()
+	card.add_theme_stylebox_override("panel", MenuArt.style("hueco"))
+	card.position = Vector2(0, 20)
+	card.size = Vector2(NOTES_W, _notes.size.y - 20)
+	_notes.add_child(card)
+	var empty := _wrap(tr("JOURNAL_NOTES_EMPTY"), UiKit.MUTED, NOTES_W - 20)
+	empty.position = Vector2(10, 8)
+	card.add_child(empty)
 
 
 func _wrap(t: String, color: Color, w: float) -> Label:
@@ -95,6 +99,12 @@ func _wrap(t: String, color: Color, w: float) -> Label:
 	return l
 
 
-## Las marcas del mapa (para la pestaña Mapa en la superficie).
-func marks() -> Array:
-	return _map.marks
+## Las marcas de las misiones en el plano de la región ([celda, número]); las usa la pestaña Mapa en la superficie.
+static func quest_marks() -> Array:
+	var marks: Array = []
+	var act: Array = Quests.active()
+	for i: int in act.size():
+		var m: Vector2i = Quests.marker(act[i])
+		if m.x >= 0:
+			marks.append([m, i + 1])
+	return marks
