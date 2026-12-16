@@ -49,6 +49,7 @@ Hace diecisiete años, en **la noche sin luz**, se apagaron a la vez todos los f
 
 - **Los sellos son los Diez.** No se fueron a descansar: cada fundador bajó a un nivel de la cueva y se ató con un juramento a un sello. Trescientos años después siguen ahí, deformados por el tiempo y la oscuridad: son **los jefes** de cada zona. Atacan a cualquiera que se acerque, porque esa es la promesa: que no pase nadie.
 - **Los Diez eran once.** Amparo, la menor, era casi una nena, y nadie la contó: no está en la estatua de la plaza ni en la cuenta de la leyenda. Ella se ató al **primer sello**, la piedra de la boca, y lo guardaba desde afuera. Solo aparece en dos lugares: en la página arrancada (que nombra a los once) y en el mural de la cascada, como una figura chica fuera de la ronda (§6).
+  - En la mazmorra hay indicios, no su nombre (lecturas, `docs/decisiones-r3.8.md`): la zona 1 dice que eran once y, desde el piso 3, que uno era un chico. Su renglón en la lista del piso 1 lo raspó uno de los Diez, por culpa (cuál, sin definir). La zona 2 sigue con otra pregunta: cómo se llamaba. La historia se reparte entre las zonas: ninguna da todo.
 - **La noche sin luz:**
   - La mamá del protagonista, Lucía, tenía un parto muy difícil. Alma, herbolaria y su mejor amiga, bajó a la cueva a buscar una raíz que crece en la oscuridad.
   - Ahí abajo, la voz del Devorador le ofreció salvar a su amiga si rompía la piedra. Alma la rompió.

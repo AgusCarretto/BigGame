@@ -334,6 +334,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Lo leído: `Progress.lore` (clave `lecturas`), Diario > Notas (`JournalPage._fill_notes`, `_show_note`). Elías: `Main.talk` con `story.rey` 3 y `Lore.all_read()` (`story.once`).
   - `DialogBox._fit`: sin retrato, todo el ancho; con 3 renglones, crece para arriba.
   - Test: `lore_test`. Capturas: `tools/capturas_r3_8.gd -- c`.
+- **Ajuste de R3.8 (v0.19.7):** el once es un chico recién desde el piso 3; la historia se reparte entre las zonas (`docs/decisiones-r3.8.md`, Ajuste). Las piedras al salir con el puzzle a medias: `tests/block_reset_test.gd`. Capturas: `tools/capturas_r3_8.gd -- d`.
 
 ## Pendiente de decidir
 

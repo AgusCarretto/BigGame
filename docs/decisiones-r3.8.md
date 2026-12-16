@@ -230,8 +230,8 @@ Hilo de la zona 1: "los Diez eran once". Cada piso suma un indicio y ninguno da 
 
 | Piso | Camino principal | Escondida |
 |---|---|---|
-| 1 | La lista de diez nombres con un renglón raspado (sala de las babas) y, al lado, el rayado de Leo | Once rayas de contar gente, la última cortita (sala del eco) |
-| 2 | Once raciones para diez (charcos); la nota de la pared hueca (murciélagos, **pista del muro falso oeste**) | Diez platos en ronda y uno chico aparte (hongal) |
+| 1 | La lista de diez nombres con un renglón raspado (sala de las babas) y, al lado, el rayado de Leo | Once rayas de contar gente; alguien quiso borrar la última (sala del eco; cambiada en el ajuste) |
+| 2 | Once raciones para diez (charcos); la nota de la pared hueca (murciélagos, **pista del muro falso oeste**) | Diez platos en ronda con un hueco para uno más (hongal; cambiada en el ajuste) |
 | 3 | La tabla de turnos: once rayas por día, la última sin inicial (cruce); la nota del polvorín (**pista de la pared agrietada este**) | Once ganchos, el último a la altura de un chico (coronada) |
 | 4 | Once nichos dibujados, "Para cuando terminemos", el último más chico y en blanco (pasillo) | Las velas: una por nombre y una más (nicho) |
 | 5 | El juramento con las manos: once, la última chica (entrada) | La última nota: "que alguien le pregunte al viejo del libro por qué dice diez" (firma) |
@@ -252,11 +252,50 @@ Hilo de la zona 1: "los Diez eran once". Cada piso suma un indicio y ninguno da 
 
 ### Preguntas que quedan (para decidir)
 
-- ¿Quién raspó el undécimo renglón de la lista, y por qué? No se dice en ningún lado.
-- ¿Quién es el de las notas? ¿Se cruza con alguien de la aldea?
-- ¿Las lecturas de la zona 2 siguen el mismo hilo o abren otro?
+- ~~¿Quién raspó el undécimo renglón de la lista, y por qué?~~ Decidido en el ajuste (abajo).
+- ¿Quién es el de las notas? ¿Se cruza con alguien de la aldea? (Revisado en el ajuste: sigue abierto.)
+- ~~¿Las lecturas de la zona 2 siguen el mismo hilo o abren otro?~~ Decidido en el ajuste: siguen el hilo con otra pregunta.
 
 ### Tests de R3.8c
 
 - `lore_test` (nuevo, con toques de verdad): cada lectura en una pared maciza de su sala, sobre piso libre, sin decoración ni puerta al lado; una en el camino y una escondida por piso; las pistas apuntan a una pared secreta de verdad de ese lado; ningún texto pasa de 3 renglones ni queda debajo de "Seguir" (castellano e inglés); en pelea no se lee; el botón de acción abre y marca; Diario > Notas con "?" y relectura con el dedo; Elías solo con todo leído y el Rey vencido, una vez; guardado sin repetidas ni desconocidas.
 - Capturas en `docs/capturas-r3/r3-8/c/` (`tools/capturas_r3_8.gd -- c`): cada lectura en su sala con un recorte al doble, el cuadro al leer, Notas, una nota abierta y Elías.
+
+## Ajuste de R3.8 (v0.19.7)
+
+Pedido del 2026-12-16, después de cerrar R3.8c. No se tocó `.claude/settings.json` ni la regla del oro de la aldea.
+
+### 1. Que el once es un chico se descubre en el piso 3
+
+Antes, dos lecturas de los pisos 1 y 2 ya lo daban a entender (la raya "cortita, como de alguien que no llegaba bien" y el "plato chico"). Ahora el primer indicio de que era un chico son los ganchos del piso 3 ("a la altura de un chico"); los pisos 1 y 2 solo dicen que había uno más.
+
+| Lectura | Texto nuevo (ES) |
+|---|---|
+| Piso 1, "Once rayas" (`LORE_P1_LINES`) | Once rayas talladas en la roca, de las que se hacen para contar gente. Alguien quiso borrar la última, pero estaba tallada muy hondo. |
+| Piso 2, "Los platos" (`LORE_P2_PLATES`) | Tallado sobre el charco: diez platos en ronda alrededor de un fuego, cada uno con su marca. Entre dos de ellos queda un hueco, justo para uno más. |
+
+- Los demás textos quedan igual.
+- El dibujo no cambia: la placa (`LoreSpot._plaque`) es la misma para todas las inscripciones, con renglones tallados, y no mostraba la raya corta ni el plato chico.
+- Entran en el cuadro (2 y 3 renglones, también en inglés; `lore_test`). Capturas: `docs/capturas-r3/r3-8/d/` (`tools/capturas_r3_8.gd -- d`).
+
+### 2. Historia: quién raspó el renglón y cómo sigue el hilo
+
+- **El undécimo renglón de la lista lo raspó uno de los Diez, por culpa.** Cuál de ellos queda sin definir. Abierto: si las rayas del piso 1 ("alguien quiso borrar la última") las quiso borrar el mismo.
+- **La zona 2 sigue el hilo con otra pregunta: cómo se llamaba el once.**
+- **Regla (del usuario):** la historia se reparte entre las zonas; lo que se encuentra la va alimentando, pero no todo en una zona. Cada zona suma una pieza y deja una pregunta. La zona 1 deja: eran once, uno era un chico (piso 3) y alguien lo borró.
+
+### 3. Contador de FPS
+
+- Ya estaba apagado por defecto (`Settings.show_fps = false`; nunca estuvo prendido de fábrica) y se prende en Opciones ("Mostrar FPS"). Queda guardado en las opciones: si alguna vez se prendió en esa PC o ese navegador, sigue prendido hasta apagarlo.
+- `r38a_ui_test` ahora también comprueba que una configuración nueva arranca sin FPS.
+
+### 4. Las piedras vuelven a su lugar
+
+- **Pasa, sin arreglo.** `RoomPuzzle.on_enter` vuelve a armar una sala sin resolver al entrar. Antes de volver no se ve la sala que quedó atrás, así que para el jugador es lo mismo.
+- **Test nuevo, `block_reset_test`:** en las ocho salas con piedras o barriles que se empujan de los pisos 1 a 5 (el piso 4 no tiene):
+  - corre cada uno un tile, sin resolver el puzzle;
+  - sale de la sala, caminando por una puerta abierta cuando hay una (en 4 de las 8) o a la sala de al lado;
+  - vuelve y comprueba que todos están en su lugar de salida.
+  - También se va del piso y vuelve a bajar.
+- En la sala "rayo" del piso 5, correr la piedra un tile ya resuelve el puzzle (el bloque corta el rayo): ahí no se reinicia, como corresponde.
+- `puzzles_test` ya lo probaba en la sala de bloques del piso de prueba.

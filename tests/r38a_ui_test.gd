@@ -26,6 +26,9 @@ func _initialize() -> void:
 	inv = main.inventory
 
 	_section("FPS: apagados, se prenden en Opciones y quedan debajo del menú")
+	var fresh: Node = load("res://core/settings.gd").new()
+	_check(not bool(fresh.get("show_fps")), "una configuración nueva arranca sin FPS")
+	fresh.free()
 	var s: Node = OptionsPanel.settings()
 	s.set("show_fps", false)
 	_check(not main.game_menu.fps.is_visible_in_tree(), "al empezar, sin contador de FPS")

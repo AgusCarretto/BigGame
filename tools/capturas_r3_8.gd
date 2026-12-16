@@ -5,6 +5,7 @@ extends SceneTree
 ##    la aldea y la mazmorra, FPS debajo del menú, globos arriba, herrería y el cofre de la encrucijada).
 ## b: mundo (puentes, paredes falsas y de bomba, empujar piedras, esqueletos colgados).
 ## c: historia en la mazmorra (inscripciones, notas y el diario).
+## d: ajuste de R3.8 (v0.19.7): las dos lecturas que ya no dicen que el once es un chico (piso 1 y 2), abiertas.
 
 var main: Main
 var out: String = ""
@@ -38,6 +39,8 @@ func _initialize() -> void:
 		"c":
 			if has_method("_part_c"):
 				await call("_part_c")
+		"d":
+			await _part_d()
 	quit()
 
 
@@ -369,6 +372,31 @@ func _wait(seconds: float) -> void:
 	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
 	while Time.get_ticks_msec() < end:
 		await process_frame
+
+
+## d: las once rayas (piso 1) y los platos (piso 2), con el texto nuevo, en su pared y abiertas.
+func _part_d() -> void:
+	for id: String in ["p1_rayas", "p2_platos"]:
+		var e: Dictionary = {}
+		var n: int = 0
+		for f: int in Lore.floors():
+			for x: Dictionary in Lore.of_floor(f):
+				if x["id"] == id:
+					e = x
+					n = f
+		var df: DungeonFloor = await _floor(n)
+		var spot: LoreSpot = df.find_child("Lore_" + id, false, false) as LoreSpot
+		spot.busy = func() -> bool: return false
+		df.call("_enter", str(e["sala"]), false)
+		_place(spot.global_position + Vector2(42, 50))
+		_clear_enemies()
+		await _wait(2.6)
+		main.call("_read_lore", e)
+		main.dialog.skip_reveal()
+		await _wait(0.3)
+		await _shot("leer_%s" % id)
+		main.dialog.close()
+		await _wait(0.3)
 
 
 ## c: cada lectura en su pared (con un recorte al doble), el cuadro al leer, Diario > Notas (con "?" lo que falta), una
