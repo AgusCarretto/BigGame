@@ -114,34 +114,27 @@ func _initialize() -> void:
 	_check(main.fx.crit_color() == Color(str(Attributes.crit()["color"])), "el número del crítico es dorado")
 	p.refresh_stats()
 
-	# La vista de puntos: "+" muestra qué cambia; recién "Confirmar" gasta.
-	main.inventory.open_tab("puntos")
+	# R3.9a: la pantalla de personaje. El "+" muestra qué cambia; recién mantenerlo gasta (con toques de verdad,
+	# en character_screen_test).
+	main.open_character("atributos")
 	await _frames(2)
-	var eq: EquipPage = main.inventory.equip
-	var plus: Button = eq.find_child("Plus_fuerza", true, false)
-	_check(plus != null, "hay un + para Fuerza")
+	var sv: StatsView = main.character.stats
+	_check(sv.plus_button("fuerza") != null, "hay un + para Fuerza")
 	var before: int = int(Progress.spent["fuerza"])
 	var pts: int = Progress.points
-	plus.pressed.emit()
+	sv.preview("fuerza")
 	await _frames(1)
-	_check_eq(int(Progress.spent["fuerza"]), before, "tocar + no gasta")
+	_check_eq(int(Progress.spent["fuerza"]), before, "ver no gasta")
 	_check_eq(Progress.points, pts, "ni saca el punto")
-	var preview: Label = eq.find_child("Preview_dano", true, false)
-	_check(preview != null and preview.text.contains("→"), "muestra el daño de antes y después (%s)" % (preview.text if preview else "nada"))
-	var cancel: Button = eq.find_child("PointsCancel", true, false)
-	cancel.pressed.emit()
+	_check(sv.preview_text("fuerza").contains("→"), "muestra el daño de antes y después (%s)" % sv.preview_text("fuerza"))
+	main.character.spend("fuerza")
 	await _frames(1)
-	_check_eq(Progress.points, pts, "cancelar no gasta")
-	(eq.find_child("Plus_fuerza", true, false) as Button).pressed.emit()
-	await _frames(1)
-	(eq.find_child("PointsConfirm", true, false) as Button).pressed.emit()
-	await _frames(1)
-	_check_eq(int(Progress.spent["fuerza"]), before + 1, "confirmar gasta el punto")
+	_check_eq(int(Progress.spent["fuerza"]), before + 1, "mantener gasta el punto")
 	_check_eq(Progress.points, pts - 1, "y lo saca")
-	main.inventory.close()
+	main.character.close()
 	await _frames(2)
 
-	# El aviso de puntos: la primera vez, en un momento tranquilo, lleva a Equipo; después, nunca más.
+	# El aviso de puntos: la primera vez, en un momento tranquilo, lleva a Atributos; después, nunca más.
 	Progress.story.erase("aviso_puntos")
 	Progress.points = 1
 	main.check_points_hint()
@@ -152,8 +145,8 @@ func _initialize() -> void:
 	_check_eq(int(Progress.story.get("aviso_puntos", 0)), 1, "y queda anotado")
 	main.dialog.press(0)
 	await _frames(2)
-	_check(main.inventory.is_open() and main.inventory.equip.points_view, "Ver lleva a Equipo, a repartir")
-	main.inventory.close()
+	_check(main.character.is_open() and main.character.current_view() == "atributos", "Ver lleva a Personaje, a Atributos")
+	main.character.close()
 	await _frames(2)
 	main.check_points_hint()
 	_check(not main.dialog.is_open(), "no sale dos veces")

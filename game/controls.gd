@@ -48,6 +48,12 @@ func _init() -> void:
 			var jb := InputEventJoypadButton.new()
 			jb.button_index = button as JoyButton
 			InputMap.action_add_event(action, jb)
+	# R3.9a: en los menús, A del mando aprieta el botón con el foco (ui_accept de Godot 4.7 trae Enter y Espacio, no
+	# el A): así anda mantener el "+" de un atributo con el mando.
+	var accept := InputEventJoypadButton.new()
+	accept.button_index = JOY_BUTTON_A
+	if InputMap.has_action(&"ui_accept") and not InputMap.action_has_event(&"ui_accept", accept):
+		InputMap.action_add_event(&"ui_accept", accept)
 	for action: StringName in PAD_AXES:
 		var jm := InputEventJoypadMotion.new()
 		jm.axis = PAD_AXES[action][0] as JoyAxis

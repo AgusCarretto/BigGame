@@ -121,6 +121,8 @@ var _leech_hits: int = 0
 @onready var menu: DebugMenu = $DebugMenu
 ## Menú del jugador: Continuar, Opciones y Volver al título.
 var game_menu: GameMenu
+## R3.9a: la pantalla de personaje (Equipo y Atributos), aparte del Menú; la abre el retrato del HUD.
+var character: CharacterScreen
 ## Hasta cuándo (ms) esperan los avisos (el remate de un jefe): `_hold_messages`.
 var _quiet_until: int = 0
 ## El primer día y los regresos (Story): escenas, Simón acompañando, "Ahora:" y la brújula.
@@ -167,11 +169,19 @@ func _ready() -> void:
 		_refresh_hud()
 		_sfx("buy")
 		_save())
-	inventory.points_spent.connect(func() -> void:
+	character = CharacterScreen.new()
+	character.name = "CharacterScreen"
+	add_child(character)
+	character.points_spent.connect(func(_stat: String) -> void:
 		player.refresh_stats()
-		_sfx("buy")
 		_refresh_hud()
 		_save())
+	character.bag_requested.connect(func(index: int) -> void:
+		inventory.open_tab("bolsa")
+		if index >= 0:
+			inventory.tap(inventory.cells().find({"tipo": "objeto", "indice": index})))
+	inventory.character_requested.connect(open_character)
+	hud.portrait_pressed.connect(open_character)
 	inventory.equipment_changed.connect(func() -> void:
 		player.refresh_stats()
 		_save())
@@ -567,6 +577,8 @@ func restart() -> void:
 	shop.close()
 	choice.close()
 	inventory.close()
+	if character:
+		character.close()
 	dialog.close()
 	if map:
 		map.close()
@@ -1359,7 +1371,7 @@ func check_points_hint() -> void:
 		return
 	Progress.story["aviso_puntos"] = 1
 	dialog.open("", "", tr("POINTS_HINT"), [
-		{"text": tr("POINTS_HINT_GO"), "action": func() -> void: inventory.open_tab("puntos")},
+		{"text": tr("POINTS_HINT_GO"), "action": func() -> void: open_character("atributos")},
 		{"text": tr("POINTS_HINT_LATER"), "action": _save}])
 
 
@@ -1374,7 +1386,7 @@ func _teach_skill(id: String, at: Vector2) -> void:
 	var my_room: Node = room
 	var cfg: Dictionary = Skills.def(id)
 	await get_tree().create_timer(0.5, true, false, true).timeout
-	while is_instance_valid(self) and (quiet() or dialog.is_open() or inventory.is_open() or get_tree().paused):
+	while is_instance_valid(self) and (quiet() or dialog.is_open() or inventory.is_open() or character.is_open() or get_tree().paused):
 		await get_tree().create_timer(0.25, true, false, true).timeout
 	if not is_instance_valid(self):
 		return
@@ -1468,7 +1480,7 @@ func _calm() -> bool:
 		return false
 	if player.get_health().is_dead() or player.state != Player.State.FREE or _current_fight() != "":
 		return false
-	if teaching != "" or dialog.is_open() or inventory.is_open() or (story != null and story.busy()):
+	if teaching != "" or dialog.is_open() or inventory.is_open() or character.is_open() or (story != null and story.busy()):
 		return false
 	for p: Variant in [creation, smith, elder, map, death, storage, blessing, shop, choice]:
 		if p != null and is_instance_valid(p) and bool((p as Object).call("is_open")):
@@ -2408,6 +2420,8 @@ func _celebrate_level() -> void:
 
 func _refresh_hud() -> void:
 	hud.set_xp(Progress.level, float(Progress.xp) / Progress.xp_to_next())
+	hud.set_points(Progress.points)
+	hud.portrait.refresh_look()
 	hud.set_hero_name(Progress.hero_name())
 	inventory.update_badge()
 	hud.set_gold(Progress.banked, Progress.run_gold)
@@ -2418,6 +2432,22 @@ func _refresh_hud() -> void:
 	else:
 		hud.set_keys(-1, false)
 	hud.set_place(tr(str(_room_cfg["nombre"])) if _room_cfg.has("nombre") else tr("VILLAGE") if Progress.floor_number == 0 else tr("TRAINING") if Progress.floor_number < 0 else tr("FLOOR_N") % Progress.floor_number)
+
+
+## R3.9a: abre la pantalla de personaje (el retrato del HUD, C, Select, el aviso de puntos o un pedido viejo de
+## "equipo"/"puntos" al menú). Sin vista: en Atributos si hay puntos, si no en Equipo.
+func open_character(view: String = "") -> void:
+	if character == null or dialog.is_open():
+		return
+	if character.is_open():
+		if view != "":
+			character.show_view(view, true)
+		return
+	if get_tree().paused and not inventory.is_open():
+		return
+	if inventory.is_open():
+		inventory.close()
+	character.open(view)
 
 
 ## Menú → Volver al título: guarda y vuelve a la pantalla de inicio (Continuar retoma desde acá).

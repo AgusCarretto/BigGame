@@ -72,7 +72,8 @@ SMITH_MISSING,You still need %s,Te faltan %s
 UPGRADED,Upgraded: %s!,¡Mejorado: %s!
 GOLD_N,%d gold,%d de oro
 LEVEL_SHORT,Lv %d,Nv %d
-LEVEL_UP,Level %d! You have %d points to spend in Gear,¡Nivel %d! Tenés %d puntos para repartir en Equipo
+LEVEL_UP,Level %d! You have %d points: tap your portrait,¡Nivel %d! Tenés %d puntos: tocá tu retrato
+LEVEL_N,Level %d!,¡Nivel %d!
 BAG_LEVEL,Level %d  ·  %d/%d XP,Nivel %d  ·  %d/%d XP
 BAG_POINTS,Points to spend: %d,Puntos para repartir: %d
 BOSS_NAME,The Skeleton King,El Rey Esqueleto
@@ -702,7 +703,7 @@ TOOL_ROD_BAMBU,Bamboo rod,Caña de bambú
 TOOL_ROD_RAMIRO,Ramiro's rod,Caña de Ramiro
 TOOL_ROD_ISLA,Island rod,Caña de la isla
 EQUIP_SPEND,Spend %d,Repartir %d
-EQUIP_TIER,Tier %d,Tier %d
+EQUIP_TIER,Tier %d,Rango %d
 EQUIP_EMPTY,Nothing yet,Nada todavía
 EQUIP_POINTS_DONE,Done,Listo
 BAG_PICK_HINT,Tap something to see what it is.,Tocá algo para ver qué es.
@@ -716,7 +717,7 @@ TROPHY_STAYS,"A trophy, it stays with you.","Un trofeo, queda con vos."
 TROPHY_LOCKED,Someone deep down has it.,Lo tiene alguien muy abajo.
 BOSS_UNKNOWN,???,???
 TROPHY_STATS,Bosses: %d of %d · deepest floor: %d · hearts: %d,Jefes: %d de %d · piso más hondo: %d · corazones: %d
-BAG_LEGEND_RISK,Orange: lost if you fall,Naranja: se pierde si caés
+BAG_LEGEND_RISK,Lost if you fall,Se pierde si caés
 STAT_DEFENSE_Q,Defense -%s,Defensa -%s
 STAT_DEFENSE_NONE,No defense,Sin defensa
 HEART_PIECES,Heart pieces: %d/%d,Pedazos de corazón: %d/%d
@@ -745,7 +746,7 @@ ATTR_PREVIEW_TITLE,%s: %d → %d,%s: %d → %d
 ATTR_AT_CAP,(max),(tope)
 ATTR_CONFIRM,Confirm,Confirmar
 ATTR_CANCEL,Cancel,Cancelar
-POINTS_HINT,"You leveled up: you have points to spend on Strength, Agility or Luck.","Subiste de nivel: tenés puntos para repartir en Fuerza, Agilidad o Suerte."
+POINTS_HINT,"You leveled up: you have points to spend on Strength, Agility or Luck. Your portrait, top left, takes you there.","Subiste de nivel: tenés puntos para repartir en Fuerza, Agilidad o Suerte. Tu retrato, arriba a la izquierda, te lleva."
 POINTS_HINT_GO,See them now,Ver ahora
 POINTS_HINT_LATER,Later,Después
 SKILL_DASH,Dash,Dash
@@ -760,7 +761,7 @@ NOT_DISCOVERED,You haven't discovered it yet.,Todavía no lo descubriste.
 STAT_LUCK,Luck,Suerte
 STAT_BARE_HANDS,No sword,Sin espada
 STAT_DAMAGE_HIT,Damage %d,Daño %d
-STAT_DMG_DETAIL,"Per slash: %s %d, plus %s from Strength (%s).","Por tajo: %s %d, más %s de la Fuerza (%s)."
+STAT_DMG_DETAIL,"Per slash: %s deals %d, plus %s from Strength (%s).","Por tajo: %s da %d, más %s de la Fuerza (%s)."
 STAT_DEF_DETAIL,"Taken off each hit, in hearts: %s %s, blessings %s.","Resta a cada golpe, en corazones: %s %s, bendiciones %s."
 STAT_SPEED_DETAIL,Walking: %s from Agility. Attack speed: %s.,Al caminar: %s de la Agilidad. Ataque: %s.
 STAT_LUCK_DETAIL,"Critical hit: %s (base %s, Luck %s). Loot: %s.","Crítico: %s (base %s, Suerte %s). Botín: %s."
@@ -806,3 +807,15 @@ ELIAS_ELEVEN_INTRO,"You tell Don Elías what you read down in the caves: the lis
 ELIAS_ELEVEN,"Eleven? No. The book says ten, and I've read it a thousand times. Old stone plays tricks.","¿Once? No. El libro dice diez, y lo leí mil veces. La piedra vieja engaña."
 ELIAS_ELEVEN_HAND,"He rests his hand on the cover of the book. He doesn't open it.","Apoya la mano en la tapa del libro. No lo abre."
 LORE_NOTED,Written down in your Journal (Notes).,Quedó anotado en el Diario (Notas).
+CHAR_VIEW_STATS,Stats,Atributos
+CHAR_DETAIL_OK,Done,Listo
+CHAR_TO_BAG,See in the Bag,Ver en la Bolsa
+CHAR_XP,%d/%d XP,%d/%d XP
+CHAR_POINTS_ONE,1 point to spend,1 punto para repartir
+CHAR_POINTS_N,%d points to spend,%d puntos para repartir
+CHAR_NO_POINTS,No points: level up to earn more,Sin puntos: subí de nivel para tener más
+CHAR_HOLD_HINT,Tap + to see; hold it to raise.,Tocá + para ver; mantenelo para subir.
+CHAR_HEARTS_TITLE,Hearts: %d,Corazones: %d
+CHAR_PIECES,Pieces,Pedazos
+CHAR_TOOL_BOMBS,Bomb bag,Bolsa de bombas
+CHAR_TOOL_COMPASS,Alma's compass,Brújula de Alma
