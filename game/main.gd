@@ -125,6 +125,9 @@ var game_menu: GameMenu
 var character: CharacterScreen
 ## Hasta cuándo (ms) esperan los avisos (el remate de un jefe): `_hold_messages`.
 var _quiet_until: int = 0
+## R3.9b: el festejo de un corazón en curso y el de subir de nivel (uno solo aunque suban varios).
+var reward: RewardScene
+var level_fx: LevelUpFx
 ## El primer día y los regresos (Story): escenas, Simón acompañando, "Ahora:" y la brújula.
 var story: StoryDirector
 @onready var shop: ShopPanel = $ShopPanel
@@ -160,6 +163,7 @@ func _ready() -> void:
 	story.name = "StoryDirector"
 	add_child(story)
 	story.setup(self)
+	menu.reward_requested.connect(dev_reward)
 	menu.reset_dummy_requested.connect(func() -> void:
 		for d: Node in get_tree().get_nodes_in_group(&"enemies"):
 			if d is Dummy:
@@ -579,6 +583,9 @@ func restart() -> void:
 	inventory.close()
 	if character:
 		character.close()
+	if is_instance_valid(reward):
+		reward.skip()
+	hud.points_lag = 0
 	dialog.close()
 	if map:
 		map.close()
@@ -964,19 +971,77 @@ func _on_reward(kind: String, id: String) -> void:
 ## corazón nuevo y la vida se llena.
 func give_heart(id: String, whole: bool = false) -> void:
 	var before: int = Progress.max_hearts()
+	var had: int = Progress.pieces_toward_next()
 	var got: bool = Progress.add_whole_heart(id) if whole else Progress.add_heart_piece(id) > 0
 	if not got:
 		return
-	if Progress.max_hearts() > before:
-		if is_instance_valid(player):
-			player.refresh_stats()
-			player.get_health().set_hp(player.get_health().max_hp)
-		_sfx("levelup")
-		toast.show_text(tr("GOT_HEART") % Progress.max_hearts(), HUD_GOLD)
-	else:
-		_sfx("levelup", 1.2)
-		toast.show_text(tr("GOT_HEART_PIECE") % [Progress.pieces_toward_next(), Hearts.pieces_per_heart()], HUD_GOLD)
+	var new_heart: bool = Progress.max_hearts() > before
+	if new_heart:
+		_grant_heart()
+	# R3.9b: primero se guarda (cerrar en pleno festejo no pierde ni duplica nada) y después se festeja.
 	_save()
+	celebrate_heart(new_heart, not whole, had, before)
+
+
+## La vida sube y se llena; el HUD la muestra recién en el festejo (RewardScene).
+func _grant_heart() -> void:
+	if not is_instance_valid(player):
+		return
+	hud.hold_hearts()
+	player.refresh_stats()
+	player.get_health().set_hp(player.get_health().max_hp)
+
+
+## R3.9b: el festejo de un pedazo (new_heart false) o de un corazón nuevo. Espera a que no haya nada encima: el remate
+## de un jefe, carteles, diálogos, menús u otro festejo. Si cambia el lugar antes, no se festeja (ya está dado).
+func celebrate_heart(new_heart: bool, from_pieces: bool, piece: int, hearts_before: int) -> void:
+	var my_room: Node = room
+	while _reward_busy():
+		await get_tree().create_timer(0.2, true, false, true).timeout
+		if room != my_room or not is_instance_valid(player):
+			hud.release_hearts(player.get_health().hp if is_instance_valid(player) else -1, player.get_health().max_hp if is_instance_valid(player) else -1)
+			return
+	var settings: Node = get_node_or_null("/root/Settings")
+	var r := RewardScene.new()
+	r.kind = RewardScene.Kind.HEART if new_heart else RewardScene.Kind.PIECE
+	r.from_pieces = from_pieces
+	r.piece = piece if from_pieces else 0
+	r.hearts_before = hearts_before
+	r.reduce_flashes = settings != null and settings.get("reduce_effects") == true
+	r.player = player
+	r.hud = hud
+	r.camera = camera
+	r.controls = controls
+	reward = r
+	add_child(r)
+
+
+## Si algo tapa o pausa el juego (un festejo espera).
+func _reward_busy() -> bool:
+	if quiet() or teaching != "" or get_tree().paused or dialog.is_open() or is_instance_valid(reward):
+		return true
+	if not is_instance_valid(player) or player.state == Player.State.DEAD:
+		return true
+	return hud.get_children().any(func(n: Node) -> bool: return n is VictoryBanner)
+
+
+## R3.9b, menú de desarrollo: muestra un festejo. El nivel sube de verdad; el pedazo y el corazón son solo para
+## ver (no dan nada: al terminar, el HUD vuelve a los corazones que tenés).
+func dev_reward(kind: String) -> void:
+	match kind:
+		"nivel":
+			gain_xp(maxi(1, Progress.xp_to_next() - Progress.xp))
+		"pedazo":
+			celebrate_heart(false, true, Progress.pieces_toward_next(), Progress.max_hearts())
+		"corazon":
+			hud.hold_hearts()
+			celebrate_heart(true, true, Hearts.pieces_per_heart() - 1, Progress.max_hearts())
+
+
+## Saltea el festejo en curso (para los tests y las herramientas).
+func skip_reward() -> void:
+	if is_instance_valid(reward):
+		reward.skip()
 
 
 ## Las bombas en la mano: el contador del jugador y el botón (solo en la mazmorra y con la bolsa).
@@ -1733,10 +1798,10 @@ func _king_finale(k: SkeletonKing) -> void:
 	camera.focus = null
 	camera.focus_full = false
 	_sfx("levelup", 0.8)
+	# R3.9b: el corazón del Rey se festeja después del cartel (celebrate_heart espera a que se vaya).
 	if king_heart and is_instance_valid(player):
-		player.refresh_stats()
-		player.get_health().set_hp(player.get_health().max_hp)
-		toast.show_text(tr("GOT_HEART") % Progress.max_hearts(), HUD_GOLD)
+		_grant_heart()
+		celebrate_heart(true, false, 0, Progress.max_hearts() - 1)
 	if is_instance_valid(_king_portal):
 		_king_portal.open()
 		_sfx("portal")
@@ -2381,7 +2446,12 @@ func _village_things(v: Village) -> void:
 
 ## Suma experiencia y festeja si sube de nivel.
 func gain_xp(n: int) -> void:
+	var points_before: int = Progress.points
 	var ups: int = Progress.add_xp(n)
+	if ups > 0:
+		# R3.9b: el "+N" del retrato aparece cuando llega el punto volando; se guarda ya (cerrar no lo pierde).
+		hud.points_lag += maxi(0, Progress.points - points_before)
+		_save()
 	_refresh_hud()
 	if ups > 0:
 		_celebrate_level()
@@ -2408,14 +2478,22 @@ func _celebrate_level() -> void:
 		await get_tree().create_timer(0.2, true, false, true).timeout
 		if not is_instance_valid(player):
 			return
-	_sfx("levelup")
-	var fx_node := LevelUpFx.new()
-	player.add_child(fx_node)
-	player.get_visual().flash(0.35)
 	player.get_health().setup(player.get_health().max_hp)
-	toast.show_text(tr("LEVEL_UP") % [Progress.level, Progress.points], HUD_GOLD)
 	level_up.emit(Progress.level)
-	_save()
+	# R3.9b: varios niveles juntos (o uno mientras dura el festejo) son un solo festejo.
+	if is_instance_valid(level_fx) and level_fx.get_parent() == player:
+		level_fx.bump(Progress.level)
+		return
+	var settings: Node = get_node_or_null("/root/Settings")
+	var reduce: bool = settings != null and settings.get("reduce_effects") == true
+	_sfx(str(RewardScene.data()["nivel"]["sonido"]))
+	level_fx = LevelUpFx.new()
+	level_fx.level = Progress.level
+	level_fx.hud = hud
+	level_fx.reduce_flashes = reduce
+	player.add_child(level_fx)
+	if not reduce:
+		player.get_visual().flash(0.18)
 
 
 func _refresh_hud() -> void:

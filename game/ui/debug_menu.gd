@@ -11,6 +11,8 @@ signal floor_requested(n: int)
 signal reset_dummy_requested
 ## Disparador de prueba de la mazmorra: abre todas las puertas de la sala actual.
 signal open_doors_requested
+## R3.9b: ver un festejo ("nivel", "pedazo" o "corazon").
+signal reward_requested(kind: String)
 
 var _panel: PanelContainer
 var _hitbox_button: Button
@@ -51,6 +53,13 @@ func _ready() -> void:
 		close()
 		open_doors_requested.emit())
 	_add(tools_row, tr("MENU_RESET_DUMMY"), func() -> void: reset_dummy_requested.emit())
+	# R3.9b: los festejos de premio, para probarlos rápido.
+	var fx_row: HBoxContainer = _row(box)
+	for k: Array in [["nivel", "MENU_FX_LEVEL"], ["pedazo", "MENU_FX_PIECE"], ["corazon", "MENU_FX_HEART"]]:
+		var b: Button = _add(fx_row, tr(k[1]), func() -> void:
+			close()
+			reward_requested.emit(k[0]))
+		b.custom_minimum_size = Vector2(118, 34)
 	var view_row: HBoxContainer = _row(box)
 	_hitbox_button = _add(view_row, "", toggle_hitboxes)
 	_fps_button = _add(view_row, "", toggle_fps)
