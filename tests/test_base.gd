@@ -53,6 +53,10 @@ func _finish() -> void:
 	# "resources still in use at exit". Se corta todo y se le da un ciclo de mezcla para soltarlo.
 	var audio: Node = root.get_node_or_null("Audio")
 	if audio != null and audio.has_method("silence"):
+		# R3.9b: lo que sigue andando (el punto de un festejo que llega al retrato y toca una nota) ya no suena: con
+		# waiting_for_gesture, Audio no reproduce nada nuevo.
+		if "waiting_for_gesture" in audio:
+			audio.set("waiting_for_gesture", true)
 		audio.call("silence")
 		# Un OGG que sonaba tarda más de 0,1 s en soltarse. (Los tests lentos ya devolvieron Engine.time_scale a 1.)
 		await create_timer(0.3).timeout

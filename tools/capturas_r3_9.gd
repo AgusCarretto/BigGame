@@ -138,9 +138,9 @@ func _part_b() -> void:
 	Progress.points = 0
 	main.call("_refresh_hud")
 	await _wait(0.8)
-	# Subir de nivel: un cuadro cada 0,15 s.
+	# Subir de nivel: un cuadro cada 0,12 s.
 	main.gain_xp(Progress.xp_to_next() - Progress.xp)
-	await _frames("nivel", 12, 0.15)
+	await _at("nivel", "level_fx", [0.05, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35])
 	await _wait(1.0)
 	# Varios niveles juntos: un solo festejo.
 	var need: int = 0
@@ -149,26 +149,52 @@ func _part_b() -> void:
 	for i: int in 3:
 		need += roundi(float(Progress.prog()["experiencia"]["base"]) * pow(float(Progress.prog()["experiencia"]["factor"]), lv - 1 + i)) - (xp if i == 0 else 0)
 	main.gain_xp(need)
-	await _frames("varios_niveles", 6, 0.25)
+	await _at("varios_niveles", "level_fx", [0.2, 0.5, 0.8, 1.1, 1.3])
 	await _wait(1.5)
-	# Pedazo de corazón (el segundo de cuatro).
-	Progress.heart_pieces = ["z1_reina"]
+	# Pedazo de corazón (el segundo de cuatro), con 5 corazones.
+	_hearts(5)
+	Progress.heart_pieces.append("z1_reina")
 	main.player.refresh_stats()
 	main.give_heart("z1_gemelos")
-	await _frames("pedazo", 14, 0.2)
+	await _at("pedazo", "reward", [0.1, 0.3, 0.6, 0.9, 1.05, 1.2, 1.4, 1.6, 1.8, 2.1, 2.3, 2.45])
 	await _wait(1.0)
 	_skip()
-	# Corazón entero: el cuarto pedazo.
-	Progress.heart_pieces = ["z1_reina", "z1_gemelos", "z1_minas"]
+	# Corazón nuevo: el cuarto pedazo, de 5 a 6.
+	_hearts(5)
+	Progress.heart_pieces.append_array(["z1_reina", "z1_gemelos", "z1_minas"])
 	main.player.refresh_stats()
 	hp.set_hp(hp.max_hp - 45)
 	await _wait(0.5)
 	main.give_heart("z1_estanque")
-	await _frames("corazon", 24, 0.25)
-	await _wait(2.0)
+	await _at("corazon", "reward", [0.15, 0.4, 0.7, 1.0, 1.2, 1.35, 1.5, 1.75, 2.0, 2.3, 2.6, 2.8, 3.0, 3.2, 3.5, 3.8, 4.1, 4.4, 4.6])
+	await _wait(1.0)
 	_skip()
 	await _wait(0.5)
 	await _shot("corazon_despues")
+	# Corazón entero de un jefe, de 19 a 20: el llenado en dos filas.
+	_hearts(19)
+	hp.set_hp(hp.max_hp - 120)
+	await _wait(0.8)
+	main.give_heart("z1_rey", true)
+	await _at("corazon20", "reward", [0.3, 1.0, 1.6, 2.2, 2.8, 3.2, 3.5, 3.8, 4.1, 4.4, 4.7, 5.0])
+	await _wait(1.0)
+	_skip()
+	await _wait(0.5)
+	await _shot("corazon20_despues")
+
+
+## Cuadros de un festejo en tiempos exactos (segundos desde que empezó: main.<what>.elapsed()). Mientras se saca
+## la foto el reloj sigue: el nombre lleva el tiempo de verdad (en centésimas).
+func _at(what: String, node: String, times: Array) -> void:
+	await _until(func() -> bool: return is_instance_valid(main.get(node)), 3.0)
+	var fx: Node = main.get(node)
+	for at: float in times:
+		if not is_instance_valid(fx):
+			return
+		await _until(func() -> bool: return not is_instance_valid(fx) or float(fx.call("elapsed")) >= at, 6.0)
+		if not is_instance_valid(fx):
+			return
+		await _shot("%s_%03d" % [what, roundi(float(fx.call("elapsed")) * 100.0)])
 
 
 ## Cuadros seguidos de un festejo.

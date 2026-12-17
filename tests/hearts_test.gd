@@ -144,6 +144,8 @@ func _initialize() -> void:
 	main.give_heart("z1_minas")
 	_check_eq(p.get_health().max_hp, hp_before + Hearts.HEART, "con el cuarto, un corazón más")
 	_check(p.get_health().is_full(), "y la vida llena")
+	_check_eq(main.hud.shown_hearts(), 5, "R3.9b: el HUD lo muestra recién en el festejo")
+	await _settle_rewards(main)
 	_check_eq(main.hud.shown_hearts(), 6, "el HUD muestra seis")
 	_check(main.hud.heart_fx(5).has("nuevo"), "el nuevo aparece con su animación")
 	Incursion.lose()
@@ -152,6 +154,15 @@ func _initialize() -> void:
 	main.queue_free()
 	await _frames(2)
 	_finish()
+
+
+## R3.9b: saltea los festejos que esperan su turno (uno por premio) hasta que no quede ninguno.
+func _settle_rewards(main: Main) -> void:
+	for i: int in 40:
+		main.skip_reward()
+		await _real(0.25)
+		if not is_instance_valid(main.reward) and not main.hud.hearts_held():
+			return
 
 
 func _frames(n: int) -> void:
