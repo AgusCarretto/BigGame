@@ -262,7 +262,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - remate del Capitán (`Main._captain_finale`, `BoneBurst`, `VictoryBanner`, `feel.remate`).
     - `tests/feel_test.gd`.
   - **R2.5, últimos detalles (v0.12.5):** "!" de historia y secundario con forma y color propios (`QuestIcon`), vida y "Ahora:" al 80 % como mínimo (`Hud.VITAL_MIN`), el "+N" solo en la mazmorra y explicado la primera vez, y la etapa `fondo` después del Capitán. `tests/details_test.gd`; capturas con `tools/capturas_r2.gd -- 5`.
-  - **R2.6, voz del prólogo (v0.12.6):** una narración por idioma (`assets/voz/prologo_{es,en}.wav`, PROVISORIA) y planos sincronizados por pausas: `data/prologo.json` (planos con capas y movimiento) y `data/prologo_tiempos.json`, que genera `powershell -File tools/audio/prologo_voz.ps1` desde `assets/audio/entrantes/` (con `.gdignore`). `tests/prologue_test.gd`; arranque con `tools/medir_prologo.gd`.
+  - **R2.6, voz del prólogo (v0.12.6):** una narración por idioma (`assets/voz/prologo_{es,en}.wav`, PROVISORIA) y planos sincronizados por pausas: `data/prologo.json` (planos con capas y movimiento) y `data/prologo_tiempos.json`, que hoy genera `node tools/voz/generar.js` (R3.10b). `tests/prologue_test.gd`; arranque con `tools/medir_prologo.gd`.
   - **Cierre de R2:** recorrido en `docs/revision/recorrido-r2/` y ojos nuevos en `docs/revision/ojos-nuevos-r2.md` (qué mejoró y qué queda antes del M5).
 - **M5.1, piso 2 La Gruta de los Hongos (v0.13.0):** decisiones en `docs/decisiones-m5.md`.
   - `data/rooms/zona1/piso2.json` (lugar `zona1_piso2`), plantillas `g2_*` de `tools/mapas/plantillas_piso2.js` (comprueba que el puzzle de bloques pida 8 empujones) y receta `recetas/gruta.json` (`atlas_extra`: arte propio fuera del importador; `columna.piezas`: estalagmitas sorteadas; `"brillo"` en la decoración: hongos que brillan).
@@ -367,6 +367,13 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Título: `TitleScreen.title_button` (cuero y oro viejo; el principal, Continuar o Nueva partida, con el ribete claro).
   - Web: `export_web.ps1` reemplaza `__NOMBRE_ES__` y los demás en `web/shell.html` y copia `web/logo_*.png`; un manifest por idioma en `publish_pages.ps1`.
   - Test: `game_name_test`. Capturas: `tools/capturas_r3_10.gd -- a`.
+- **R3.10b, prólogo (v0.22.1):** decisiones (medición, guion con segundos, qué se sacó y dónde se cuenta) en `docs/decisiones-r3.10.md`.
+  - `Prologue`: el reloj real manda y la voz lo sigue (`VOICE_DRIFT`; `audio_blocked` en tests); carga por pasos (`_prepare_step`: un recurso pesado por cuadro, indicador `Spinner`); `next()` (toque), `skip()` (al logo), puntitos, subtítulos (`PROLOGUE_<plano>_<frase>`), "Tocá para seguir" (`Settings.has_seen`/`mark_seen`, clave `seen` de las opciones), logo final con "Cargando…" y `finished` dos cuadros después. Pasos `prologo:N` para la página (`WebShell.step`).
+  - Durante el prólogo, `snap_2d_transforms_to_pixel` va apagado en la ventana (si no, el zoom tiembla); se devuelve al salir.
+  - `data/prologo.json`: planos con capas, zoom, paneo y `particulas` (brasas, polvo, luz, niebla, niebla_oscura); `fundido`, `salto`, `logo`, `logo_saltado`.
+  - Voz: `node tools/voz/generar.js` (Piper en `%LOCALAPPDATA%\piper`; cada plano de 7 a 8,5 s o falla) → `assets/voz/prologo_{es,en}.wav` y `data/prologo_tiempos.json`.
+  - Medir en la web: `node tools/web/medir_prologo.js [build] [salida] [--red kbps] [--cpu N] [--espera s]`.
+  - Test: `prologue_test` (toques, saltar, sin sonido, audio bloqueado). Capturas: `tools/capturas_r3_10.gd -- b`.
 
 ## Pendiente de decidir
 

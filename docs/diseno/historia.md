@@ -296,15 +296,15 @@ Formato: **Quién:** texto. `{nombre}` es el nombre del jugador; `{o/a}` marca l
 
 ### 11.1 Prólogo (antes de crear el personaje)
 
-Cinco cuadros ilustrados (assets/prologo/, provisorios) con voz en off y subtítulos (data/prologo.json).
+Cinco cuadros ilustrados (assets/prologo/, provisorios), de 7 a 8 s cada uno, con voz en off y subtítulos (data/prologo.json; guion en i18n/textos.csv, claves PROLOGUE_<plano>_<frase>). 40 s como máximo con el logo del final. Lo que se sacó del guion anterior (la profecía, "el primer sello", "el mal va a volver", los viajeros de la ciudad sin luz) y dónde se cuenta: docs/decisiones-r3.10.md, R3.10b.
 
 **Easter egg de Amparo:** en el cuadro 1 hay **once** viajeros, aunque el texto dice "diez". Es a propósito (§3: los Diez eran once) y no se corrige. Quien lo note antes del final tiene la primera pista de que alguien no fue contado.
 
-> *Hace trescientos años, diez viajeros encerraron a algo que se come la luz.*
-> *Fundaron una aldea encima y prometieron que nadie lo dejaría salir.*
-> *La gente dice que el mal va a volver.*
-> *Y que cuando se rompa el primer sello, va a nacer alguien que va a salvar al mundo.*
-> *Hace diecisiete años, hubo una noche sin luz.*
+> *Hace trescientos años, los Diez bajaron a esta cueva. Abajo había algo que se come la luz.*
+> *Lo encerraron con sellos de piedra y juraron que nunca saldría. Encima fundaron la aldea.*
+> *La aldea creció. De los Diez quedó una historia para contar junto al fuego.*
+> *Hace diecisiete años, en la noche sin luz, el sello de piedra se partió.*
+> *Esa noche naciste vos. Y allá abajo, algo se está despertando.*
 
 ### 11.2 El despertar (tu casa, día 1)
 

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-17, al cerrar R3.10a. Versión **0.22.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-17, al cerrar R3.10b. Versión **0.22.1** (`project.godot`). Publicada en itch (canal `html5`).
 
 El juego se llama **Los Diez Sellos** (**The Ten Seals**); BigGame es el nombre del repo y el interno (carpeta del guardado). El nombre está solo en `i18n/textos.csv` (`GAME_NAME`, `GAME_SHORT`).
 
@@ -69,6 +69,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.9b, momentos de premio (v0.21.1):** subir de nivel (1,4 s, sin pausa) suma "¡Nivel N!" con letras que caen y el punto que vuela al retrato; varios niveles juntos son un solo festejo. Pedazo de corazón (2,5 s, en pausa): el héroe lo alza con rayos, la música baja y encaja en un corazón grande que muestra cuántos llevás. Corazón nuevo (~5 s): la sala se oscurece, la cámara se acerca, los pedazos se juntan con un destello, late y vuela al HUD, aparece el lugar y se llenan uno a uno con una nota cada uno. Fanfarrias propias con un mismo motivo. Se saltean desde 1 s, se guarda antes de festejar, esperan su turno (el del Rey, después del cartel) y respetan "Reducir efectos". Sin baja de FPS; texturas +1,5 MB y sonido +0,6 MB como mucho. Atajos en el menú de desarrollo. → `docs/decisiones-r3.9.md`, `docs/capturas-pulido/premios/`.
 
 - **R3.10a, nombre y título (v0.22.0):** el juego pasa a llamarse Los Diez Sellos / The Ten Seals, con el nombre en un solo lugar (el CSV) y leído desde ahí por el juego, la página, el manifest y los créditos; la carpeta del guardado no cambia. Logo propio en pixel art en los dos idiomas (letras de piedra gastada con oro viejo dentro de una ronda de diez sellos tallados, cada uno con su marca), botones de cuero con ribete de oro viejo, ícono de un sello que brilla y la página de carga con el logo. Pages usa el repo `the-ten-seals`. → `docs/decisiones-r3.10.md`, `docs/capturas-r3/r3-10/a/`.
+- **R3.10b, prólogo (v0.22.1):** medido en la web con red lenta: no había cuelgue, pero sí 1 s en negro al empezar y casi 3 s quietos al final. Ahora dura 40 s (cinco planos de 7 a 8 s y el logo), con un guion nuevo de una o dos frases por plano (solo "los Diez"), subtítulos grandes sobre una franja oscura, zoom y paneo fluidos (sin el temblor del pegado al píxel), partículas, puntitos, "Saltar" desde el primer cuadro, un toque pasa de plano, "Tocá para seguir" la primera vez, voz regenerada con Piper (PROVISORIA) que sigue al reloj (avanza igual sin sonido o con el audio bloqueado) y el logo con "Cargando…" mientras se arma la casa. → `docs/decisiones-r3.10.md`, `docs/capturas-r3/r3-10/b/`.
 
 ## Decisiones vigentes más importantes
 
@@ -97,15 +98,15 @@ Resumidas; el detalle está en el doc de cada una.
 1. **Prueba de un tester desde partida nueva** (sin explicarle nada), con la versión publicada en itch. Anotar dónde se traba y qué no entiende.
 2. **Pruebas en el celular:** controles táctiles, legibilidad del HUD al sol, rendimiento (FPS) en la región y en el piso 1, el campo de nombre del navegador.
 3. **Decisión sobre los assets de IA:** elegir A, B, C o D en `docs/encargos/README.md` §5. Hasta entonces el export final queda bloqueado.
-4. **Voz del prólogo en OGG Vorbis:** hoy va en WAV (Godot la comprime en QOA) porque no hay codificador Vorbis en la PC e instalar ffmpeg quedó bloqueado por permisos. Con ffmpeg en el PATH, `powershell -File tools/audio/prologo_voz.ps1` la convierte sola. → `docs/decisiones-r2.md` (R2.6).
-5. **Subtítulos del prólogo:** faltan la transcripción de las dos narraciones.
+4. **Voz del prólogo definitiva:** la de `tools/voz/generar.js` (Piper) es PROVISORIA. Va en WAV (Godot la guarda en QOA), 1,6 MB por idioma. Una voz grabada tiene que respetar los tiempos de `data/prologo_tiempos.json` o regenerarlos (R3.10b).
+5. **Pasar a la casa traba 1,2 s en la web** (2,5 s con la CPU ×4): es armar `Main` y compilar los shaders de WebGL. Se ve "Cargando…" bajo el logo, pero lo ideal sería repartir ese armado en varios cuadros (R3.10b).
 6. **`.claude/settings.json`** (sin seguimiento; solo activa el plugin de Playwright, nada secreto): decidir si se sube. No se toca hasta entonces.
 7. **El oro de la aldea** (decisión del usuario pendiente; no se toca hasta entonces). Desde R2.5 el oro levantado en la superficie va directo al guardado y no aparece como "+N". Pero al morir, `Progress.die()` saca el 30 % de **todo** el oro que llevás (guardado + bajada; solo el cofre de guardado está a salvo), como dice M4: si juntás 50 en la aldea, bajás y caés, perdés 15. El cambio de R2.5 solo movió dónde se cuenta, no cuánto se arriesga. El texto del "+N" ("Oro de esta bajada: si caés, perdés una parte.") puede dar a entender que solo se arriesga lo verde: una opción es "Verde: oro de esta bajada. Si caés, perdés el 30 % de tu oro."
 8. Los "Pendiente de decidir" de `CLAUDE.md` (iconos de objetos, lanza, bomba y piezas chicas).
 
 ## Próximo paso
 
-**R3.10 en curso** (pedido del 2026-12-17, en `docs/decisiones-r3.10.md`): R3.10a (nombre y título) hecho; sigue R3.10b (prólogo: medir trabas en la web, 40 s como máximo, guion nuevo, subtítulos, toques y voz regenerada).
+**R3.10 cerrado** (pedido del 2026-12-17, en `docs/decisiones-r3.10.md`): R3.10a (nombre y título) y R3.10b (prólogo). Falta a mano: cambiar el título, la portada y el texto de la página de itch (sin tocar su dirección), crear el repo `the-ten-seals` y publicar en Pages la primera vez (`docs/decisiones-iphone.md` §6), y ver el prólogo en el iPhone (que la voz arranque con el primer toque y el zoom se vea suave).
 
 **R3.9 cerrado** (pedido del 2026-12-17, en `docs/decisiones-r3.9.md`): R3.9a (pantalla de personaje y HUD) y R3.9b (momentos de premio). Falta probar a mano en el celular: el retrato con el pulgar, mantener el "+" y cómo suenan las fanfarrias en el parlante del teléfono. Para ver cada festejo: menú de desarrollo (F10) → Subir nivel, Pedazo o Corazón.
 
