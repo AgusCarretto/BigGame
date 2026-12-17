@@ -31,6 +31,8 @@ var _shake_len_ms: int = 1
 var _last_us: int = 0
 var _ready_pos: bool = false
 ## Deslizamiento a otra sala (mazmorra): desde dónde, cuánto lleva y cuánto dura.
+## R3.9b: primer plano de un premio (0: nada, 1: del todo), lo maneja RewardScene durante la pausa.
+var close_k: float = 0.0
 var _slide_from: Vector2
 var _slide_t: float = -1.0
 var _slide_len: float = 0.3
@@ -99,6 +101,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _ready_pos:
 		snap()
+	if close_k > 0.0:
+		return
 	var dt: float = delta if Engine.time_scale > 0.0 else 0.0
 	_pos = _pos.lerp(_target_point(), 1.0 - exp(-smoothing * dt / maxf(0.01, Engine.time_scale)))
 	if _slide_t >= 0.0:
@@ -124,6 +128,19 @@ func _process(_delta: float) -> void:
 		var k: float = float(_shake_until_ms - now) / _shake_len_ms
 		shake_v = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake_amount * k
 	offset = _kick + shake_v
+
+
+## R3.9b: se acerca hacia at (k de 0 a 1, zoom hasta z). Con k 0 vuelve a donde estaba. Sin interpolación: se usa
+## en pausa, con la cámara procesando aparte.
+func set_close_up(k: float, at: Vector2, z: float) -> void:
+	close_k = clampf(k, 0.0, 1.0)
+	zoom = Vector2.ONE * lerpf(1.0, z, close_k)
+	if close_k <= 0.0:
+		zoom = Vector2.ONE
+		_apply(_pos)
+	else:
+		global_position = _clamped(_clamped(_pos).lerp(at, close_k))
+	reset_physics_interpolation()
 
 
 func _target_point() -> Vector2:

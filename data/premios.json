@@ -1,0 +1,47 @@
+{
+	"_comentario": "R3.9b: los momentos de premio (RewardScene, LevelUpFx). Segundos en reloj real, contados desde que empieza el festejo. 'saltar_desde': desde cuándo un toque o un botón saltea el festejo. 'musica_db': cuánto se agacha la música (Audio.duck). Los sonidos son ids de data/sounds.json.",
+	"saltar_desde": 1.0,
+	"nivel": {
+		"segundos": 1.4,
+		"texto_y": 96,
+		"letra_cada": 0.04,
+		"letra_cae": 0.18,
+		"texto_hasta": 1.15,
+		"punto_desde": 0.7,
+		"punto_vuelo": 0.5,
+		"sonido": "fanfare_level"
+	},
+	"pedazo": {
+		"segundos": 2.5,
+		"musica_db": -14,
+		"alzar": 0.25,
+		"alto": 30,
+		"corazon_desde": 0.95,
+		"corazon_y": 92,
+		"vuelo": 0.45,
+		"encaje_destello": 0.4,
+		"salida": 0.4,
+		"sonido": "fanfare_piece"
+	},
+	"corazon": {
+		"segundos": 5.0,
+		"musica_db": -40,
+		"alzar": 0.25,
+		"oscuro": 0.62,
+		"oscuro_entra": 0.45,
+		"oscuro_radio": 40,
+		"zoom": 2.0,
+		"zoom_segundos": 0.7,
+		"juntar_desde": 0.55,
+		"juntar": 0.75,
+		"destello": 0.35,
+		"latidos": [1.65, 2.0],
+		"vuelo_desde": 2.45,
+		"vuelo": 0.55,
+		"lugar": 0.3,
+		"llenar_cada": 0.16,
+		"llenar_max": 1.4,
+		"salida": 0.45,
+		"sonido": "fanfare_heart"
+	}
+}
