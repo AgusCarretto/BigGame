@@ -199,11 +199,18 @@ GAME_MENU_TITLE,Back to title,Volver al título
 GAME_MENU_SAVED,Game saved,Partida guardada
 GAME_MENU_VERSION,Version %s,Versión %s
 SKIP,Skip,Saltar
-PROLOGUE_1,"Three hundred years ago, ten travelers sealed away something that devours light.","Hace trescientos años, diez viajeros encerraron a algo que se come la luz."
-PROLOGUE_2,They founded a village above it and swore that no one would ever let it out.,Fundaron una aldea encima y prometieron que nadie lo dejaría salir.
-PROLOGUE_3,People say the evil will return.,La gente dice que el mal va a volver.
-PROLOGUE_4,"And that when the first seal breaks, someone will be born to save the world.","Y que cuando se rompa el primer sello, va a nacer alguien que va a salvar al mundo."
-PROLOGUE_5,"Seventeen years ago, there was a night without light.","Hace diecisiete años, hubo una noche sin luz."
+PROLOGUE_1_1,"Three hundred years ago, the Ten went down into this cave.","Hace trescientos años, los Diez bajaron a esta cueva."
+PROLOGUE_1_2,Down there was something that eats the light.,Abajo había algo que se come la luz.
+PROLOGUE_2_1,They locked it under seals of stone,Lo encerraron con sellos de piedra
+PROLOGUE_2_2,and swore it would never get out.,y juraron que nunca saldría.
+PROLOGUE_2_3,They built the village on top.,Encima fundaron la aldea.
+PROLOGUE_3_1,The village grew.,La aldea creció.
+PROLOGUE_3_2,"Of the Ten, only a story was left, told by the fire.",De los Diez quedó una historia para contar junto al fuego.
+PROLOGUE_4_1,"Seventeen years ago, on the night without light,","Hace diecisiete años, en la noche sin luz,"
+PROLOGUE_4_2,the stone seal cracked.,el sello de piedra se partió.
+PROLOGUE_5_1,You were born that night.,Esa noche naciste vos.
+PROLOGUE_5_2,"And down below, something is waking up.","Y allá abajo, algo se está despertando."
+PROLOGUE_TAP,Tap to continue,Tocá para seguir
 NPC_SIMON,Simón,Simón
 WAKE_1_BOY,%s! Sleepyhead. I've been throwing pebbles at your window for ten minutes.,¡%s! Dormilón. Te estoy tirando piedritas hace diez minutos.
 WAKE_1_GIRL,%s! Sleepyhead. I've been throwing pebbles at your window for ten minutes.,¡%s! Dormilona. Te estoy tirando piedritas hace diez minutos.

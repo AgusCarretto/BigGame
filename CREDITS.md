@@ -602,11 +602,11 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: ilustración provisoria; se reemplaza antes de una versión final
   - Archivos: 1
 
-- **provisoria_voz_prologo_en**: sin registrar (provisoria)
+- **provisoria_voz_prologo_en**: voz sintética (Piper, en_US-ljspeech-high; provisoria)
   - Fuente: voz en off provisoria del prólogo
   - Archivos: 1
 
-- **provisoria_voz_prologo_es**: sin registrar (provisoria)
+- **provisoria_voz_prologo_es**: voz sintética (Piper, es_MX-ald-medium; provisoria)
   - Fuente: voz en off provisoria del prólogo
   - Archivos: 1
 
