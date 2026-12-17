@@ -702,7 +702,7 @@ func _draw_info(c: Control) -> void:
 	if not _blessings.is_empty():
 		var bx: float = x + 6.0 + 5.0
 		for id: String in _blessings:
-			Blessings.draw_icon(_draw, Vector2(bx, gy - 5), id, 9.0)
+			Blessings.draw_icon(c, Vector2(bx, gy - 5), id, 9.0)
 			bx += 11.0
 		x += _blessings_width()
 	# Oro: moneda, guardado y (si hay) lo de esta bajada en verde. Salta un poco al sumar.
