@@ -79,6 +79,11 @@ static func drop_prefetch() -> void:
 	_requested.clear()
 
 
+## Si la voz de este audio ya está cargada (de un prólogo anterior en esta sesión).
+static func has_voice(p: String) -> bool:
+	return _voices.has(p)
+
+
 ## Lo pedido y todavía no usado (tests).
 static func requested() -> Array[String]:
 	return _requested.duplicate()
