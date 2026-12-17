@@ -348,6 +348,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - **Memoria:** el título carga solo su ilustración; el prólogo, de a dos planos (`Prologue.AHEAD`, `prefetch`, `drop_prefetch`); la música, al sonar y nunca se suelta (Godot 4.7.2 no libera los samples de la web: no recargar un sonido); `Lighting.release()` en cada cambio de lugar.
   - Los botones de piso del menú de desarrollo bajan de verdad (`floor_requested` → `Main._new_incursion`).
   - Ícono: `tools/arte/icono.js`. Test: `web_iphone_test`.
+- **R3.9a, pantalla de personaje y HUD (v0.21.0):** decisiones en `docs/decisiones-r3.9.md`.
+  - HUD: retrato `HudPortrait` (abre Personaje; "+N" con puntos; área de toque de 48 px), corazones ×2 (`HEART_SCALE`, 10 por fila) y la fila de nivel, oro y hora apagada en el lienzo de la vida. `BossBar` arriba a la derecha; `Toast.TOP` 78.
+  - `CharacterScreen` (`game/ui/character/`, `Main.character`, `Main.open_character(vista)`): vistas `GearView` (Equipo) y `StatsView` (Atributos), `HeroStage`, `DetailCard`. C y Select la abren. El menú (`InventoryPanel`) tiene cinco pestañas y abre en la Bolsa; "equipo", "personaje" y "puntos" van a Personaje.
+  - `HoldButton`: tocar muestra antes → después, mantener 0,5 s gasta. A del mando está en `ui_accept` (`Controls`). Sonido `nota` (`musica.js`).
+  - Tests: `character_screen_test` (toques de verdad). Capturas: `tools/capturas_r3_9.gd -- a <antes|despues> [ronda] [en]`; pulido en `docs/capturas-pulido/personaje/`.
 
 ## Pendiente de decidir
 

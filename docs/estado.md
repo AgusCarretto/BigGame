@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-17, al cerrar el hito iPhone. Versión **0.20.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-17, al cerrar R3.9a. Versión **0.21.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -63,6 +63,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **Ajuste de R3.8 (v0.19.7):** que el once es un chico se descubre recién en el piso 3 (cambian las rayas del piso 1 y los platos del piso 2); el renglón lo raspó uno de los Diez, por culpa, y la zona 2 sigue con "cómo se llamaba el once"; la historia se reparte entre las zonas. El FPS ya estaba apagado por defecto (test); las piedras vuelven a su lugar al salir con el puzzle a medias (test nuevo en las 8 salas, sin arreglo). → `docs/decisiones-r3.8.md` (Ajuste), `docs/capturas-r3/r3-8/d/`.
 - **Último ajuste de textos de la zona 1 (v0.19.8):** las notas de letra apurada y la de la mochila son del aventurero que le enseñó a Ramiro (no de Alma); la nota está clavada en la pared al lado de la mochila, al pie de la pared norte de la sala del Gusano; Elías no acepta que fueran once y apoya la mano en el libro sin abrirlo; los platos, "en la pared, entre los hongos". Arreglo: el cuadro de 3 renglones no crecía si el anterior se cerraba a medio aparecer. → `docs/decisiones-r3.8.md` (Último ajuste), `docs/capturas-r3/r3-8/e/`.
 - **Hito iPhone (v0.20.0):** la causa más probable de que no cargue en iPhone es el iOS: Godot 4.7.2 exige WebAssembly SIMD, que Safari tiene desde iOS 16.4; ahora la página lo detecta y lo dice. Página propia con carga en porcentaje, error en texto (paso, mensaje, navegador, versión y memoria) en vez de girar para siempre, área segura, "Girá el celular" y cartel "Compartir › Agregar a inicio". Menos memoria sin que se note: el título y el prólogo cargan solo lo que muestran, la música al sonar, las normales se sueltan al cambiar de lugar y el audio en iPhone mezcla a 24 kHz. Se baja la mitad (wasm y pck en `.gz`). Versión instalable para GitHub Pages en un repo aparte (`tools/publish_pages.ps1`). → `docs/decisiones-iphone.md`, `docs/capturas-iphone/`.
+- **R3.9a, pantalla de personaje y HUD (v0.21.0):** retrato del personaje en el HUD (abre Personaje; "+N" que late con puntos; también C y Select), corazones al doble en escala entera (20 en dos filas) y nivel, oro y hora en segundo plano; la barra del jefe pasa arriba a la derecha. Personaje es su propia pantalla con Equipo (personaje grande, corazones y pedazos, lo puesto, herramientas, detalle al tocar) y Atributos (nivel, experiencia, puntos, tres filas grandes y totales con desglose); el menú queda con cinco pestañas y abre en la Bolsa. Un punto se gasta manteniendo el "+" 0,5 s (anillo; soltar antes no gasta), con festejo y una nota que sube. A del mando aprieta los botones de los menús. Dos rondas de pulido. → `docs/decisiones-r3.9.md`, `docs/capturas-pulido/personaje/`.
 
 ## Decisiones vigentes más importantes
 
@@ -98,6 +99,8 @@ Resumidas; el detalle está en el doc de cada una.
 8. Los "Pendiente de decidir" de `CLAUDE.md` (iconos de objetos, lanza, bomba y piezas chicas).
 
 ## Próximo paso
+
+**R3.9 en curso** (pedido del 2026-12-17, en `docs/decisiones-r3.9.md`). Hecho: R3.9a (pantalla de personaje y HUD). Sigue R3.9b: los momentos de premio (subir de nivel, pedazo de corazón y corazón entero, con fanfarrias propias). Falta probar a mano en el celular: el retrato con el pulgar y mantener el "+".
 
 **Hito iPhone cerrado (v0.20.0)** (pedido del 2026-12-16, en `docs/decisiones-iphone.md`). Falta lo que no se puede probar acá:
 - que el hermano lo pruebe en su iPhone (lista de pasos en `docs/decisiones-iphone.md` §5; en itch necesita la contraseña de la página);
