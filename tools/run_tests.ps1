@@ -22,6 +22,8 @@
   con -All, todos (antes de un commit de fase); con -Slow, solo los lentos. Un -Filter explícito incluye
   los lentos que coincidan: nombrar un test es pedirlo.
 
+  Un test que necesita más que -TimeoutSeconds lo dice en su encabezado: `## @tiempo 120`.
+
 .EXAMPLE
   powershell -File tools/run_tests.ps1
   powershell -File tools/run_tests.ps1 -Filter "combat*"
@@ -53,6 +55,14 @@ function Test-IsSlow([System.IO.FileInfo]$File) {
     return $false
 }
 
+# Segundos de margen de un test: los de "## @tiempo N" en su encabezado, o -TimeoutSeconds.
+function Get-TestTimeout([System.IO.FileInfo]$File) {
+    foreach ($line in (Get-Content -LiteralPath $File.FullName -Encoding UTF8 -TotalCount 15)) {
+        if ($line -match "^\s*## @tiempo (\d+)") { return [Math]::Max([int]$Matches[1], $TimeoutSeconds) }
+    }
+    return $TimeoutSeconds
+}
+
 $matching = Get-ChildItem (Join-Path $project "tests") -Filter "*_test.gd" |
     Where-Object { $_.BaseName -like $Filter } |
     Sort-Object Name
@@ -74,7 +84,7 @@ if (-not $tests) {
 }
 # Se usa Process (y no `&` con 2>&1) porque en PowerShell 5.1 redirigir el stderr de un
 # ejecutable nativo lo convierte en errores terminantes bajo $ErrorActionPreference = "Stop".
-function Invoke-GodotTest([string]$ScriptName) {
+function Invoke-GodotTest([string]$ScriptName, [int]$Seconds) {
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $Godot
     $psi.Arguments = "--headless --path `"$project`" --script res://tests/$ScriptName"
@@ -86,10 +96,10 @@ function Invoke-GodotTest([string]$ScriptName) {
     $process = [System.Diagnostics.Process]::Start($psi)
     $stdout = $process.StandardOutput.ReadToEndAsync()
     $stderr = $process.StandardError.ReadToEndAsync()
-    $finished = $process.WaitForExit($TimeoutSeconds * 1000)
+    $finished = $process.WaitForExit($Seconds * 1000)
     if (-not $finished) {
         $process.Kill()
-        return [pscustomobject]@{ ExitCode = -1; Output = "TIMEOUT: el test tardó más de $TimeoutSeconds s y se canceló."; TimedOut = $true }
+        return [pscustomobject]@{ ExitCode = -1; Output = "TIMEOUT: el test tardó más de $Seconds s y se canceló."; TimedOut = $true }
     }
     $process.WaitForExit()
     return [pscustomobject]@{ ExitCode = $process.ExitCode; Output = ($stdout.Result + "`n" + $stderr.Result); TimedOut = $false }
@@ -98,7 +108,7 @@ function Invoke-GodotTest([string]$ScriptName) {
 $results = @()
 foreach ($test in $tests) {
     $watch = [System.Diagnostics.Stopwatch]::StartNew()
-    $run = Invoke-GodotTest $test.Name
+    $run = Invoke-GodotTest $test.Name (Get-TestTimeout $test)
     $watch.Stop()
 
     $lines = $run.Output -split "`r?`n"

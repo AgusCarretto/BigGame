@@ -1,5 +1,6 @@
 extends "res://tests/test_base.gd"
 ## @lento
+## @tiempo 150
 ## M5.4a: la reja de la entrada que baja la Encapuchada (piso 4) nunca deja trabado al jugador. Se prueba en los tres
 ## casos en que la pelea queda a medias: cerrar el juego, irse con el pergamino y morir (volver a casa o revivir).
 
