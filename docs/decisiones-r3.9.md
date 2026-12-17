@@ -61,3 +61,51 @@ Cada uno se cierra con estas decisiones, `docs/estado.md`, la suite completa, co
 - `tests/character_screen_test.gd`, con toques de verdad: el retrato abre Personaje (área de 48 px), las dos vistas, el detalle de lo puesto, de una herramienta sin descubrir y de los corazones, tocar afuera cierra, el "+" (tocar muestra, soltar a los 0,25 s no gasta y el anillo se vacía, mantener gasta), el festejo, los totales con su desglose, cerrar y volver a caminar, C, E, Esc, Select y B, mantener A, el aviso de puntos, el menú de cinco pestañas que abre en la Bolsa, Menú enseguida después de cerrar y `restart`.
 - Portados: `menu_touch_test`, `player_menu_test`, `game_menu_test`, `screens_test`, `attributes_test`, `level_test`, `r38a_ui_test` y `hud_layout_test`.
 - Pulido en dos rondas: `docs/capturas-pulido/personaje/ronda-1` (16 defectos) y `ronda-2` (10 más, en castellano y en inglés a 2340 × 1080).
+
+## R3.9b, momentos de premio (v0.21.1)
+
+### 1. Subir de nivel (`LevelUpFx`, 1,4 s, sin pausa)
+
+- Queda la luz dorada (ahora sube en 0,08 s: antes quemaba al héroe), la columna, los dos anillos en el piso y las chispas.
+- **"¡Nivel N!"** arriba (y = 96, fuera del medio de la pelea): las letras caen una a una (0,04 s entre letras) y se asientan; queda hasta 1,15 s. Sin franja detrás, para no tapar más pelea; se lee por el contorno.
+- **El punto vuela** de la cabeza del héroe al retrato del HUD (0,7 a 1,2 s); recién ahí aparece el "+N" y el retrato salta (`Hud.points_lag`, `HudPortrait.pop`), con una nota.
+- **Varios niveles juntos** (o uno mientras dura): un solo festejo; `bump` cambia el número y manda otro punto (`Main.level_fx`).
+- Fanfarria corta (`fanfare_level`, 0,95 s) en vez de `levelup`. El cartel `LEVEL_UP` ya no sale (el retrato y el aviso de puntos alcanzan).
+
+### 2. Pedazo de corazón (`RewardScene`, 2,5 s, en pausa)
+
+- El héroe lo alza (`spellcast`) con un borde claro de un píxel (sin él parecía una banderita), rayos que giran y un resplandor; la música baja 14 dB (`Audio.duck`).
+- Aparece arriba un corazón ×4 con los pedazos que tenías, sobre un disco oscuro suave; el nuevo vuela, encaja con un destello y sale "Pedazo de corazón (2/4)".
+- Fanfarria `fanfare_piece` (1,7 s) y una nota al encajar.
+
+### 3. Corazón nuevo (cuarto pedazo o de un jefe, ~5 s, en pausa)
+
+- La sala se oscurece menos alrededor del héroe (círculo de píxeles con medio tono, en una capa debajo del HUD) y la cámara se acerca al doble (`GameCamera.set_close_up`, procesando en la pausa).
+- Los cuatro pedazos llegan abiertos y se juntan con un destello (el de un jefe: el corazón entero brilla cada vez más); late dos veces y vuela al lugar nuevo del HUD mientras la cámara vuelve.
+- El HUD lo muestra recién ahí (`Hud.hold_hearts`, `reveal_heart`, `fill_heart`, `release_hearts`): aparece el lugar y los corazones se llenan uno a uno con una nota cada uno (pentatónica de una octava; 0,16 s cada uno y 1,4 s como mucho con 20).
+- La música baja del todo y suena la fanfarria completa (`fanfare_heart`, 3,6 s); después vuelve sola (`Audio.unduck`).
+- Los botones táctiles se esconden mientras dura (está en pausa y brillaban sobre la sala oscura).
+
+### 4. Reglas
+
+- **Saltear:** un toque, clic, tecla o botón, desde 1 s (`premios.json` → `saltar_desde`). Antes, el toque no hace nada (ni llega al juego).
+- **Primero se guarda:** `Main.give_heart` y `gain_xp` guardan antes de festejar. Cerrar la app a mitad no pierde nada y no se repite (cada pedazo tiene id y se da una sola vez).
+- **Turnos:** un festejo espera mientras haya remate de jefe (`quiet`), un cartel de victoria, un diálogo, un menú, una escena de habilidad u otro festejo (`Main._reward_busy`). Si se cambia de lugar antes, no se festeja (ya está dado).
+- **El Rey:** el corazón se gana al vencerlo (como antes) y se festeja después del cartel "Zona 1 completada".
+- **Reducir efectos:** sin destello blanco de pantalla ni del corazón (queda un brillo suave), luz más baja y sin destello del héroe al subir de nivel.
+- **Sonidos:** propios, de `musica.js`, en mono a 22 kHz. Un motivo Do–Sol–Mi(–La) que se completa: el nivel lo dice corto, el pedazo le suma la cadencia y el corazón, la respuesta y el acorde largo. No imita a otros juegos.
+
+### 5. Decisiones chicas
+
+- Valores en `data/premios.json` (tiempos en reloj real desde que empieza cada festejo).
+- `HeartArt.quarter(k)`: un pedazo solo, con su contorno.
+- El cartel del corazón nuevo va abajo al centro; el del pedazo, debajo del corazón grande.
+- Menú de desarrollo (F10): **Subir nivel** (sube de verdad), **Pedazo** y **Corazón** (solo para ver: no dan nada y al terminar el HUD vuelve a lo que tenés) (`Main.dev_reward`).
+- Capturas en tiempos exactos (`_at` en `tools/capturas_r3_9.gd`: el número del nombre son centésimas). FPS: `tools/medir_fps_premios.gd`.
+- Arreglado de R3.9a en la suite: los íconos de bendición se dibujaban en otro lienzo (errores en `floor1_extras_test`).
+
+### 6. Verificación
+
+- `tests/rewards_test.gd`, con toques de verdad: pausa, héroe con los brazos en alto, música agachada, guardado antes de festejar; un toque antes de 1 s no saltea y después sí; termina solo; dos premios esperan su turno; el corazón (cámara cerca, el HUD espera y después muestra todos llenos, la cámara vuelve); el de un jefe espera al cartel; cerrar a mitad (no queda la pausa; al volver está una sola vez; dárselo otra vez no festeja); varios niveles en un solo festejo sin pausa y el "+N" al llegar el punto; reducir efectos.
+- `hearts_test` portado (el HUD muestra el corazón recién en el festejo).
+- Pulido: `docs/capturas-pulido/premios/ronda-1` (12 defectos), `ronda-2` (11) y `ronda-3` (final a 2340 × 1080, en castellano y en inglés). Resumen, FPS y memoria en `docs/capturas-pulido/premios/resumen.md`.

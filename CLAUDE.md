@@ -353,6 +353,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - `CharacterScreen` (`game/ui/character/`, `Main.character`, `Main.open_character(vista)`): vistas `GearView` (Equipo) y `StatsView` (Atributos), `HeroStage`, `DetailCard`. C y Select la abren. El menú (`InventoryPanel`) tiene cinco pestañas y abre en la Bolsa; "equipo", "personaje" y "puntos" van a Personaje.
   - `HoldButton`: tocar muestra antes → después, mantener 0,5 s gasta. A del mando está en `ui_accept` (`Controls`). Sonido `nota` (`musica.js`).
   - Tests: `character_screen_test` (toques de verdad). Capturas: `tools/capturas_r3_9.gd -- a <antes|despues> [ronda] [en]`; pulido en `docs/capturas-pulido/personaje/`.
+- **R3.9b, momentos de premio (v0.21.1):** decisiones en `docs/decisiones-r3.9.md`. Valores en `data/premios.json`.
+  - `LevelUpFx` (sin pausa): "¡Nivel N!" y el punto que vuela al retrato (`Hud.points_lag`); varios niveles, un festejo (`Main.level_fx`, `bump`).
+  - `RewardScene` (`game/fx/reward_scene.gd`, en pausa): pedazo y corazón nuevo. `Main.give_heart` guarda y llama a `celebrate_heart`, que espera su turno (`_reward_busy`). El HUD se congela y se llena paso a paso (`Hud.hold_hearts`, `reveal_heart`, `fill_heart`, `release_hearts`); cámara cerca con `GameCamera.set_close_up`; música con `Audio.duck`/`unduck`. Se saltea desde 1 s (`Main.skip_reward`).
+  - Sonidos `nota`, `fanfare_level`, `fanfare_piece`, `fanfare_heart` (`musica.js`). Menú de desarrollo: `Main.dev_reward`.
+  - Tests: `rewards_test`. Capturas: `tools/capturas_r3_9.gd -- b despues [ronda] [en]`; FPS: `tools/medir_fps_premios.gd`; pulido en `docs/capturas-pulido/premios/`.
 
 ## Pendiente de decidir
 
