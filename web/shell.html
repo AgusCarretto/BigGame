@@ -38,8 +38,8 @@ body { font-family: "PixelOp", ui-monospace, Menlo, monospace; -webkit-font-smoo
 #error h1 { font-size: 32px; color: #ff8d7a; margin: 18px 0 8px; font-weight: normal; text-align: center; }
 #error .ayuda { font-size: 16px; max-width: 86vw; text-align: center; line-height: 1.4; margin: 0 0 10px; }
 #error pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.35; background: #241b2a;
-  color: #f3ead6; padding: 10px 14px; border: 2px solid #4a3a52; max-width: 92vw; white-space: pre-wrap; word-break: break-word; margin: 0; }
-.botones { display: flex; gap: 12px; margin: 12px 0 18px; flex-wrap: wrap; justify-content: center; }
+  color: #f3ead6; padding: 10px 14px; border: 2px solid #4a3a52; max-width: 92vw; white-space: pre-wrap; word-break: break-word; margin: 0 0 18px; }
+.botones { display: flex; gap: 12px; margin: 2px 0 12px; flex-wrap: wrap; justify-content: center; }
 button { font-family: inherit; font-size: 16px; color: #f3ead6; background: #3b2c44; border: 2px solid #ffdb73; padding: 10px 18px; border-radius: 0; touch-action: manipulation; }
 button:active { background: #57405f; }
 #girar { z-index: 40; display: none; text-align: center; font-size: 32px; color: #ffdb73; line-height: 1.3; }
@@ -69,12 +69,13 @@ button:active { background: #57405f; }
 <div id="error" class="capa" hidden>
   <h1 id="error-titulo"></h1>
   <p class="ayuda" id="error-ayuda"></p>
-  <pre id="error-texto"></pre>
+  <!-- Los botones antes del informe: en un celular horizontal se ven sin tener que bajar. -->
   <div class="botones">
     <button id="error-esperar" hidden></button>
     <button id="error-reintentar"></button>
     <button id="error-copiar"></button>
   </div>
+  <pre id="error-texto"></pre>
 </div>
 
 <div id="girar" class="capa"><div><div class="tel"></div><span id="girar-texto"></span><small id="girar-sub"></small></div></div>
@@ -205,10 +206,20 @@ button:active { background: #57405f; }
 
   // iOS deja sonar el audio recién después de un toque, y solo si se lo pide dentro del toque. Godot lo pide en el
   // cuadro siguiente; acá se reanuda en el mismo toque. Nada espera al audio: el juego sigue igual sin sonido.
+  // En iPhone, además, el audio mezcla a 24 kHz: Godot 4.7.2 guarda cada sonido decodificado a la frecuencia de mezcla,
+  // en estéreo y en float, y nunca lo suelta. La música y la voz ya son de 22 y 24 kHz (no pierden nada); los efectos
+  // cortos pierden lo que pasa de 12 kHz, que el parlante casi no da. La mitad de memoria de audio. Godot usa la
+  // frecuencia real del contexto, así que si el navegador no la acepta, sigue con la de siempre.
   const AC = window.AudioContext || window.webkitAudioContext;
+  const AUDIO_RATE = IOS ? 24000 : 0;
   if (AC) {
     const ctxs = [];
-    class BgAudioContext extends AC { constructor(o) { super(o); ctxs.push(this); } }
+    class BgAudioContext extends AC {
+      constructor(o) {
+        if (AUDIO_RATE) { try { super(Object.assign({}, o, { sampleRate: AUDIO_RATE })); } catch (e) { super(o); } } else super(o);
+        ctxs.push(this);
+      }
+    }
     window.AudioContext = BgAudioContext;
     if (window.webkitAudioContext) window.webkitAudioContext = BgAudioContext;
     const unlock = () => { for (const c of ctxs) if (c.state !== 'running' && c.state !== 'closed') c.resume().catch(() => {}); };
