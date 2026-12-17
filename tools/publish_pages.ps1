@@ -1,6 +1,7 @@
 ﻿<#
 .SYNOPSIS
-  Publica SOLO el build web de BigGame (no el código) en un repo público aparte, servido por GitHub Pages.
+  Publica SOLO el build web del juego (no el código) en un repo público aparte, servido por GitHub Pages:
+  https://github.com/AgusCarretto/the-ten-seals (R3.10a), en https://aguscarretto.github.io/the-ten-seals/.
 
 .DESCRIPTION
   1. Exporta (tools/export_web.ps1: revisa licencias y créditos) salvo -SkipExport.
@@ -15,15 +16,18 @@
      para quien tenga la página vieja abierta) y lo sube como un solo commit sin historia a la rama main (push
      forzado: cada versión pesa ~57 MB y el repo del build no necesita las viejas).
 
-  El repo de destino sale de -Repo o de tools/pages_target.txt (una línea, la URL .git). El repo BigGame no se toca.
+  El repo de destino sale de -Repo, de tools/pages_target.txt (una línea, la URL .git) o, si no, es the-ten-seals.
+  El repo del código (BigGame) no se toca.
 
 .EXAMPLE
   powershell -File tools/publish_pages.ps1 -DryRun        (arma build/pages/ sin subir nada)
   powershell -File tools/publish_pages.ps1
-  powershell -File tools/publish_pages.ps1 -SkipExport -Repo https://github.com/usuario/biggame-jugar.git
+  powershell -File tools/publish_pages.ps1 -SkipExport -Repo https://github.com/AgusCarretto/the-ten-seals.git
 #>
 param(
     [string]$Repo = "",
+    # El repo del build por defecto (R3.10a). tools/pages_target.txt o -Repo lo cambian.
+    [string]$DefaultRepo = "https://github.com/AgusCarretto/the-ten-seals.git",
     [switch]$SkipExport,
     [switch]$DryRun
 )
@@ -67,28 +71,33 @@ Get-ChildItem -File $web | ForEach-Object {
 foreach ($f in @("icono-180.png", "icono-192.png", "icono-512.png")) {
     Copy-Item (Join-Path $project "web\$f") $site
 }
-$manifest = [ordered]@{
-    name             = "BigGame"
-    short_name       = "BigGame"
-    start_url        = "./"
-    scope            = "./"
-    display          = "fullscreen"
-    orientation      = "landscape"
-    background_color = "#16121b"
-    theme_color      = "#16121b"
-    icons            = @(
-        @{ src = "icono-192.png"; sizes = "192x192"; type = "image/png" },
-        @{ src = "icono-512.png"; sizes = "512x512"; type = "image/png" },
-        @{ src = "icono-512.png"; sizes = "512x512"; type = "image/png"; purpose = "maskable" }
-    )
-}
+# R3.10a: un manifest por idioma, con el nombre de i18n/textos.csv; la página elige el del navegador (id bg-manifest).
+$names = & (Join-Path $PSScriptRoot "nombre_juego.ps1")
 $utf8 = New-Object Text.UTF8Encoding $false
-[IO.File]::WriteAllText((Join-Path $site "manifest.webmanifest"), ($manifest | ConvertTo-Json -Depth 4), $utf8)
+foreach ($lang in "es", "en") {
+    $manifest = [ordered]@{
+        name             = $names["__NOMBRE_$($lang.ToUpper())__"]
+        short_name       = $names["__CORTO_$($lang.ToUpper())__"]
+        lang             = $lang
+        start_url        = "./"
+        scope            = "./"
+        display          = "fullscreen"
+        orientation      = "landscape"
+        background_color = "#16121b"
+        theme_color      = "#16121b"
+        icons            = @(
+            @{ src = "icono-192.png"; sizes = "192x192"; type = "image/png" },
+            @{ src = "icono-512.png"; sizes = "512x512"; type = "image/png" },
+            @{ src = "icono-512.png"; sizes = "512x512"; type = "image/png"; purpose = "maskable" }
+        )
+    }
+    [IO.File]::WriteAllText((Join-Path $site "manifest-$lang.webmanifest"), ($manifest | ConvertTo-Json -Depth 4), $utf8)
+}
 $html = [IO.File]::ReadAllText((Join-Path $site "index.html"), [Text.Encoding]::UTF8)
 foreach ($must in @('<!--BG_PAGINAS-->', '"executable":"index"', '<script src="index.js"></script>')) {
     if (-not $html.Contains($must)) { throw "index.html no tiene $must (¿salió de web/shell.html?)." }
 }
-$html = $html.Replace('<!--BG_PAGINAS-->', '<link rel="manifest" href="manifest.webmanifest">' + "`n" + '<link rel="apple-touch-icon" sizes="180x180" href="icono-180.png">')
+$html = $html.Replace('<!--BG_PAGINAS-->', '<link rel="manifest" id="bg-manifest" href="manifest-es.webmanifest">' + "`n" + '<link rel="apple-touch-icon" sizes="180x180" href="icono-180.png">')
 $html = $html.Replace('"executable":"index"', """executable"":""v$version/index""")
 $html = $html.Replace('<script src="index.js"></script>', "<script src=""v$version/index.js""></script>")
 [IO.File]::WriteAllText((Join-Path $site "index.html"), $html, $utf8)
@@ -104,7 +113,7 @@ if ($DryRun) {
 # --- Subir al repo público del build ---
 $targetFile = Join-Path $PSScriptRoot "pages_target.txt"
 if (-not $Repo -and (Test-Path $targetFile)) { $Repo = (Get-Content -Raw -Encoding UTF8 $targetFile).Trim() }
-if (-not $Repo) { throw "Falta el repo del build: pasalo con -Repo https://github.com/usuario/repo.git o escribilo en tools/pages_target.txt." }
+if (-not $Repo) { $Repo = $DefaultRepo }
 $origin = (& git -C $project remote get-url origin 2>$null)
 if ($origin -and ($origin.Trim().TrimEnd('/') -replace '\.git$', '') -eq ($Repo.Trim().TrimEnd('/') -replace '\.git$', '')) {
     throw "El repo de destino es el mismo del código. El build va en un repo aparte."
@@ -126,7 +135,7 @@ Copy-Item -Force (Join-Path $site ".nojekyll") $clone
 # Un solo commit, sin historia: cada versión pesa ~57 MB y el repo del build no necesita las viejas.
 & git -C $clone checkout -q --orphan publicar 2>&1 | Out-Null
 & git -C $clone add -A
-& git -C $clone commit -q -m "BigGame v$version"
+& git -C $clone commit -q -m "$($names['__NOMBRE_EN__']) v$version"
 if ($LASTEXITCODE -ne 0) { throw "git commit falló (¿falta configurar user.name y user.email?)." }
 & git -C $clone push -q -f origin HEAD:main 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "git push falló." }

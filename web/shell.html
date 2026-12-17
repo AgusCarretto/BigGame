@@ -2,16 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- Página propia de BigGame (hito iPhone). La usa el export web (html/custom_html_shell); docs/decisiones-iphone.md.
-     viewport-fit=cover: el juego se dibuja solo dentro del área segura (notch y barra de inicio afuera). -->
+<!-- Página propia del juego (hito iPhone). La usa el export web (html/custom_html_shell); docs/decisiones-iphone.md.
+     viewport-fit=cover: el juego se dibuja solo dentro del área segura (notch y barra de inicio afuera).
+     R3.10a: el nombre (__NOMBRE_ES__ y los demás) lo pone tools/export_web.ps1 desde i18n/textos.csv (GAME_NAME y
+     GAME_SHORT), el único lugar donde está; "$GODOT_PROJECT_NAME" es el nombre interno (carpeta del guardado). -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BigGame">
+<meta name="apple-mobile-web-app-title" content="__CORTO_ES__" id="titulo-app">
 <meta name="theme-color" content="#16121b">
 <meta name="format-detection" content="telephone=no">
-<title>$GODOT_PROJECT_NAME</title>
+<title>__NOMBRE_ES__</title>
 <!--BG_PAGINAS-->
 $GODOT_HEAD_INCLUDE
 <style>
@@ -28,7 +30,7 @@ body { font-family: "PixelOp", ui-monospace, Menlo, monospace; -webkit-font-smoo
 .capa { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: #16121b; z-index: 10; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
   env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); box-sizing: border-box; }
-#carga .logo { font-size: 48px; color: #ffdb73; text-shadow: 3px 3px 0 #2a160c; letter-spacing: 2px; margin-bottom: 28px; }
+#carga .logo { image-rendering: pixelated; image-rendering: crisp-edges; margin-bottom: 24px; }
 #carga .barra { width: min(60vw, 360px); height: 12px; background: #0d0a10; border: 3px solid #0d0a10; box-shadow: 0 0 0 2px #3a2d40; }
 #carga .lleno { height: 100%; width: 0%; background: #ffdb73; }
 #carga .texto { margin-top: 18px; font-size: 16px; min-height: 20px; }
@@ -55,11 +57,11 @@ button:active { background: #57405f; }
 </style>
 </head>
 <body>
-<div id="juego"><canvas id="canvas" tabindex="-1">BigGame</canvas></div>
-<noscript><div class="capa">BigGame necesita JavaScript.</div></noscript>
+<div id="juego"><canvas id="canvas" tabindex="-1">__NOMBRE_ES__</canvas></div>
+<noscript><div class="capa">__NOMBRE_ES__ necesita JavaScript. / __NOMBRE_EN__ needs JavaScript.</div></noscript>
 
 <div id="carga" class="capa">
-  <div class="logo">BigGame</div>
+  <img class="logo" id="carga-logo" src="logo_es.png" alt="__NOMBRE_ES__" width="292" height="142">
   <div class="barra"><div class="lleno" id="carga-lleno"></div></div>
   <div class="texto" id="carga-texto">&nbsp;</div>
   <div class="aviso" id="carga-aviso" hidden></div>
@@ -88,6 +90,20 @@ button:active { background: #57405f; }
   const VERSION = '__BIGGAME_VERSION__';
   const ES = !/^en/i.test(navigator.language || 'es');
   const T = (es, en) => (ES ? es : en);
+  // R3.10a: el nombre del juego en el idioma del navegador (pestaña, ícono instalado, carga y error).
+  const NOMBRE = T('__NOMBRE_ES__', '__NOMBRE_EN__');
+  const INTERNO = '$GODOT_PROJECT_NAME';
+  document.title = NOMBRE;
+  document.getElementById('titulo-app').setAttribute('content', T('__CORTO_ES__', '__CORTO_EN__'));
+  const manifest = document.getElementById('bg-manifest');
+  if (manifest && !ES) manifest.setAttribute('href', 'manifest-en.webmanifest');
+  // El motor, al arrancar, pone en la pestaña el nombre interno (config/name, que no se cambia para no perder el
+  // guardado) hasta que el juego pone el suyo: acá se cambia en el acto, así nunca se ve.
+  const titleTag = document.querySelector('title');
+  if (titleTag && window.MutationObserver) {
+    new MutationObserver(() => { const s = document.title; if (s === INTERNO || s.indexOf(INTERNO + ' ') === 0) document.title = NOMBRE; })
+      .observe(titleTag, { childList: true, characterData: true, subtree: true });
+  }
   const $ = (id) => document.getElementById(id);
   const UA = navigator.userAgent || '';
   const IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -160,14 +176,23 @@ button:active { background: #57405f; }
   // Lienzo del tamaño del área segura, en píxeles reales (nítido; canvasResizePolicy 0: el tamaño lo pone esta página).
   const box = $('juego');
   const canvas = $('canvas');
+  const logo = $('carga-logo');
+  logo.src = T('logo_es.png', 'logo_en.png');
+  logo.alt = NOMBRE;
   function fit() {
     const r = box.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
+    // El logo de la carga, a escala entera de píxeles reales (nítido): hasta el 60 % del ancho y el 40 % del alto.
+    const lw = logo.naturalWidth || 292, lh = logo.naturalHeight || 142;
+    const k = Math.max(1, Math.floor(Math.min((r.width * dpr * 0.6) / lw, (r.height * dpr * 0.4) / lh)));
+    logo.style.width = (lw * k) / dpr + 'px';
+    logo.style.height = (lh * k) / dpr + 'px';
     const w = Math.max(2, Math.round(r.width * dpr));
     const h = Math.max(2, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
   fit();
+  logo.addEventListener('load', fit);
   addEventListener('resize', fit);
   addEventListener('orientationchange', () => setTimeout(fit, 250));
   if (window.visualViewport) visualViewport.addEventListener('resize', fit);
@@ -229,7 +254,7 @@ button:active { background: #57405f; }
   // --- Pantalla de carga y de error ---------------------------------------------------------------------------------
   $('carga-version').textContent = 'v' + VERSION;
   $('girar-texto').textContent = T('Girá el celular', 'Turn your phone');
-  $('girar-sub').textContent = T('BigGame se juega en horizontal', 'BigGame is played in landscape');
+  $('girar-sub').textContent = T(NOMBRE + ' se juega en horizontal', NOMBRE + ' is played in landscape');
   if (previous) {
     const a = $('carga-aviso');
     a.hidden = false;
@@ -262,7 +287,7 @@ button:active { background: #57405f; }
       T('Paso', 'Step') + ': ' + paso,
       T('Mensaje', 'Message') + ': ' + ((err && (err.message || err)) || '—'),
       T('Navegador', 'Browser') + ': ' + UA,
-      T('Versión del juego', 'Game version') + ': ' + VERSION,
+      T('Juego', 'Game') + ': ' + NOMBRE + ' v' + VERSION,
       T('Pantalla', 'Screen') + ': ' + innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1) + 'x · ' + (STANDALONE ? 'app' : (IN_FRAME ? 'iframe' : 'web')),
       T('Memoria', 'Memory') + ': wasm ' + wasmMB() + ' MB · ' + m,
       T('Tiempo', 'Time') + ': ' + secs() + ' s',

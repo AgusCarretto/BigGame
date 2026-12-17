@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Exporta BigGame a Web en build/web/ (preset "Web") y arma el zip para itch.io.
+  Exporta el juego a Web en build/web/ (preset "Web") y arma el zip para itch.io.
 
 .DESCRIPTION
   Antes de exportar revisa las licencias (node tools/arte/importar.js --check): si algún asset del juego
@@ -70,8 +70,17 @@ $text = [IO.File]::ReadAllText($html, [Text.Encoding]::UTF8)
 if (-not $text.Contains("__BIGGAME_VERSION__")) {
     throw "index.html no salió de web/shell.html (falta __BIGGAME_VERSION__): revisá html/custom_html_shell en export_presets.cfg."
 }
-[IO.File]::WriteAllText($html, $text.Replace("__BIGGAME_VERSION__", $version), (New-Object Text.UTF8Encoding $false))
+# R3.10a: el nombre del juego sale de i18n/textos.csv (GAME_NAME y GAME_SHORT: inglés, español), el único lugar.
+$names = & (Join-Path $PSScriptRoot "nombre_juego.ps1")
+$text = $text.Replace("__BIGGAME_VERSION__", $version)
+foreach ($k in $names.Keys) {
+    if (-not $text.Contains($k)) { throw "index.html no tiene $k (¿salió de web/shell.html?)." }
+    $text = $text.Replace($k, $names[$k])
+}
+[IO.File]::WriteAllText($html, $text, (New-Object Text.UTF8Encoding $false))
 Copy-Item (Join-Path $project "assets\fonts\PixelOperatorHB.ttf") $out
+Copy-Item (Join-Path $project "web\logo_es.png") $out
+Copy-Item (Join-Path $project "web\logo_en.png") $out
 Copy-Item (Join-Path $project "web\icono-180.png") (Join-Path $out "index.apple-touch-icon.png") -Force
 Copy-Item (Join-Path $project "web\icono-192.png") (Join-Path $out "index.icon.png") -Force
 & node (Join-Path $PSScriptRoot "web\comprimir.js") (Join-Path $out "index.wasm") (Join-Path $out "index.pck")

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Exporta BigGame a Web y sube el zip a itch.io con butler (canal html5).
+  Exporta el juego a Web y sube el zip a itch.io con butler (canal html5).
 
 .DESCRIPTION
   1. Corre tools/export_web.ps1 (revisa licencias, exporta en release y arma build/biggame-web-v<versión>.zip).
