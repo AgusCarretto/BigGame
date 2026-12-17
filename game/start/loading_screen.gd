@@ -1,7 +1,7 @@
 class_name LoadingScreen
 extends CanvasLayer
-## Pantalla de carga: la ilustración de carga (provisoria), el nombre provisorio del juego, una barra de progreso y el
-## porcentaje. La ilustración se carga al armarla y se libera con la pantalla (no queda en memoria de video).
+## Pantalla de carga: la ilustración de carga (provisoria), el logo del juego (R3.10a, `GameTitle`), una barra de
+## progreso y el porcentaje. La ilustración se carga al armarla y se libera con la pantalla (no queda en memoria de video).
 
 const BG_PATH: String = "res://assets/prologo/carga.jpg"
 const GOLD: Color = Color(1.0, 0.86, 0.45)
@@ -28,14 +28,7 @@ func _ready() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_root.add_child(bg)
-	var title := UiText.label("BigGame", UiText.BIG, GOLD, 6)
-	title.name = "Logo"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	title.offset_left = -160
-	title.offset_right = 160
-	title.offset_top = 96
-	_root.add_child(title)
+	_root.add_child(GameTitle.logo_rect(52))
 	_text = UiText.label(percent_text(0.0))
 	_text.name = "Percent"
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

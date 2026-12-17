@@ -74,6 +74,7 @@ func toggle(key: StringName) -> void:
 		if now == "":
 			now = TranslationServer.get_locale().substr(0, 2)
 		s.set("language", LANGUAGES[(LANGUAGES.find(now) + 1) % LANGUAGES.size()])
+		GameTitle.apply_window_title()
 	else:
 		s.set(key, not bool(s.get(key)))
 	_refresh()

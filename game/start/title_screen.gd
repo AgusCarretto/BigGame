@@ -1,8 +1,11 @@
 class_name TitleScreen
 extends CanvasLayer
 ## Pantalla de título: la aldea de día o de noche según la hora de la partida guardada (partida nueva: día), con un
-## fundido de entrada y partículas encima (polen de día, luciérnagas de noche). Botones: Nueva partida, Continuar
-## (solo si hay partida) y Opciones. Nueva partida con una partida guardada pide confirmación.
+## fundido de entrada y partículas encima (polen de día, luciérnagas de noche). Arriba, el logo (R3.10a: letras de
+## piedra y la ronda de los diez sellos, en el idioma del juego) sobre una sombra suave. Botones de cuero con ribete de
+## oro viejo y remaches de piedra (assets/propio/titulo_botones.png): Nueva partida, Continuar (solo si hay partida)
+## y Opciones. La acción principal (Continuar si hay partida; si no, Nueva partida) va con el ribete claro. Nueva
+## partida con una partida guardada pide confirmación.
 
 signal new_game
 signal continue_game
@@ -11,6 +14,9 @@ signal continue_game
 const DAY_PATH: String = "res://assets/prologo/titulo_dia.jpg"
 const NIGHT_PATH: String = "res://assets/prologo/titulo_noche.jpg"
 const FADE_IN: float = 1.4
+## Botones del título (tools/arte/logo.js): normal, apretado y principal, de 24×24 con borde de 8.
+const BUTTONS: Texture2D = preload("res://assets/propio/titulo_botones.png")
+const LOGO_TOP: float = 6.0
 
 var night: bool = false
 var can_continue: bool = false
@@ -22,6 +28,7 @@ var _buttons: Dictionary = {}
 ## R3.7a: había una partida de una versión anterior (se descarta): un cartel lo explica arriba de los botones.
 var old_save: bool = false
 var _old_note: Control
+var _logo: TextureRect
 
 
 ## `hour`: la hora de la partida guardada (o la de una partida nueva).
@@ -48,26 +55,22 @@ func _ready() -> void:
 	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_root.add_child(bg)
 	_root.add_child(_particles())
-	var title := UiText.label("BigGame", UiText.BIG, UiKit.GOLD, 6)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	title.offset_left = -200
-	title.offset_right = 200
-	title.offset_top = 40
-	_root.add_child(title)
+	_root.add_child(_shade())
+	_logo = GameTitle.logo_rect(LOGO_TOP)
+	_root.add_child(_logo)
 	_menu = VBoxContainer.new()
 	_menu.name = "Menu"
-	_menu.add_theme_constant_override("separation", 8)
+	_menu.add_theme_constant_override("separation", 6)
 	_menu.set_anchors_preset(Control.PRESET_CENTER)
-	_menu.offset_left = -80
-	_menu.offset_right = 80
-	_menu.offset_top = 10
+	_menu.offset_left = -88
+	_menu.offset_right = 88
+	_menu.offset_top = 0
 	_root.add_child(_menu)
-	_add(&"new", tr("TITLE_NEW"), _on_new)
-	_add(&"continue", tr("TITLE_CONTINUE"), func() -> void: continue_game.emit()).visible = can_continue
+	_add(&"continue", tr("TITLE_CONTINUE"), func() -> void: continue_game.emit(), can_continue).visible = can_continue
+	_add(&"new", tr("TITLE_NEW"), _on_new, not can_continue)
 	_add(&"options", tr("TITLE_OPTIONS"), _open_options)
 	_options = OptionsPanel.new()
-	_options.closed.connect(func() -> void: _menu.visible = true)
+	_options.closed.connect(_on_options_closed)
 	_root.add_child(_options)
 	_confirm = _make_confirm()
 	_root.add_child(_confirm)
@@ -90,15 +93,14 @@ func old_note() -> Control:
 
 ## "Partida de una versión anterior": no se puede seguir; las opciones quedan. Arriba de los botones, sin tapar el título.
 func _make_old_note() -> Control:
-	var box := PanelContainer.new()
+	var box: PanelContainer = MenuArt.panel("marco", 12)
 	box.name = "OldSave"
-	box.add_theme_stylebox_override("panel", UiKit.panel_style())
-	# Debajo del título: abajo chocaba con los botones. Crece hacia abajo según el texto.
+	# R3.10a: debajo de los botones (arriba está el logo). Crece hacia abajo según el texto.
 	box.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	box.offset_left = -240
 	box.offset_right = 240
-	box.offset_top = 76
-	box.offset_bottom = 76
+	box.offset_top = 264
+	box.offset_bottom = 264
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
@@ -126,8 +128,79 @@ func options() -> OptionsPanel:
 	return _options
 
 
-func _add(id: StringName, text: String, action: Callable) -> Button:
-	var b := UiKit.button(text, Vector2(160, 36))
+## Una sombra oscura y suave detrás del logo: se lee sobre cualquier parte de la ilustración.
+func _shade() -> TextureRect:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	g.colors = PackedColorArray([Color(0.03, 0.02, 0.04, 0.62), Color(0.03, 0.02, 0.04, 0.4), Color(0.03, 0.02, 0.04, 0.0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 128
+	tex.height = 64
+	var r := TextureRect.new()
+	r.name = "LogoShade"
+	r.texture = tex
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_SCALE
+	r.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	r.offset_left = -230
+	r.offset_right = 230
+	r.offset_top = LOGO_TOP - 30
+	r.offset_bottom = LOGO_TOP + 172
+	return r
+
+
+## Al volver de Opciones: el idioma puede haber cambiado (el logo, los botones y el título de la ventana).
+func _on_options_closed() -> void:
+	_menu.visible = true
+	_logo.texture = GameTitle.logo()
+	GameTitle.apply_window_title()
+	for id: StringName in _buttons:
+		_buttons[id].text = tr({&"new": "TITLE_NEW", &"continue": "TITLE_CONTINUE", &"options": "TITLE_OPTIONS"}[id])
+
+
+## La pieza de un botón del título como StyleBox (9 cortes, el centro de cuero se repite).
+static func button_style(kind: int) -> StyleBoxTexture:
+	var sb := StyleBoxTexture.new()
+	sb.texture = BUTTONS
+	sb.region_rect = Rect2(kind * 24, 0, 24, 24)
+	for side: int in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+		sb.set_texture_margin(side, 8)
+	sb.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	sb.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	sb.set_content_margin_all(6)
+	return sb
+
+
+## Botón del título: cuero con ribete de oro viejo; el principal, con el ribete claro y la letra dorada.
+static func title_button(text: String, main: bool = false, min_size: Vector2 = Vector2(176, 36)) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = min_size
+	b.focus_mode = Control.FOCUS_ALL
+	var ink: Color = UiKit.GOLD if main else UiKit.TEXT
+	UiText.style(b, UiText.SIZE, ink, 4)
+	b.add_theme_color_override("font_pressed_color", ink)
+	b.add_theme_color_override("font_hover_color", Color(1, 0.95, 0.75) if main else Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color(1, 0.95, 0.75) if main else Color.WHITE)
+	var up: StyleBoxTexture = button_style(2 if main else 0)
+	b.add_theme_stylebox_override("normal", up)
+	b.add_theme_stylebox_override("hover", up)
+	b.add_theme_stylebox_override("focus", MenuArt.focus_style())
+	var down: StyleBoxTexture = button_style(1)
+	down.content_margin_top = 8
+	down.content_margin_bottom = 4
+	b.add_theme_stylebox_override("pressed", down)
+	b.add_theme_stylebox_override("hover_pressed", down)
+	return b
+
+
+func _add(id: StringName, text: String, action: Callable, main: bool = false) -> Button:
+	var b := title_button(text, main)
 	b.name = String(id)
 	b.pressed.connect(action)
 	_menu.add_child(b)
@@ -145,9 +218,8 @@ func _on_new() -> void:
 
 ## Con partida guardada: "¿Empezar de nuevo? Se borra la partida guardada." Empezar de nuevo / Cancelar.
 func _make_confirm() -> Control:
-	var box := PanelContainer.new()
+	var box: PanelContainer = MenuArt.panel("marco", 12)
 	box.name = "Confirm"
-	box.add_theme_stylebox_override("panel", UiKit.panel_style())
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.offset_left = -150
 	box.offset_right = 150
@@ -164,11 +236,11 @@ func _make_confirm() -> Control:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)
-	var yes := UiKit.button(tr("TITLE_YES_NEW"), Vector2(120, 34), UiKit.GOLD)
+	var yes := title_button(tr("TITLE_YES_NEW"), true, Vector2(130, 34))
 	yes.name = "Yes"
 	yes.pressed.connect(func() -> void: new_game.emit())
 	row.add_child(yes)
-	var no := UiKit.button(tr("CANCEL"), Vector2(100, 34))
+	var no := title_button(tr("CANCEL"), false, Vector2(110, 34))
 	no.name = "No"
 	no.pressed.connect(func() -> void:
 		box.visible = false

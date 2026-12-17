@@ -16,6 +16,8 @@ var _t: float = 0.0
 
 
 func _ready() -> void:
+	# R3.10a: el título de la ventana (en la web, el de la pestaña) con el nombre del juego en su idioma.
+	GameTitle.apply_window_title()
 	loading = LoadingScreen.new()
 	add_child(loading)
 	ResourceLoader.load_threaded_request(MAIN_SCENE)
