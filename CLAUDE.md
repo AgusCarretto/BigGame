@@ -1,4 +1,6 @@
-# BigGame (nombre provisorio)
+# Los Diez Sellos (The Ten Seals; repo BigGame)
+
+El nombre del juego está solo en `i18n/textos.csv` (`GAME_NAME`, `GAME_SHORT`); todo lo lee de ahí (`GameTitle`, `tools/nombre_juego.ps1`, `tools/arte/logo.js`). BigGame es el nombre interno (`config/name`: carpeta del guardado y clave del localStorage): no se cambia.
 
 Acción y aventura de aldea y mazmorra (con bajadas; ya no es roguelite), Godot 4.7, celular en horizontal, resolución base 640×360, pixel art nítido (filtro Nearest).
 
@@ -85,7 +87,7 @@ tools/       run_tests.ps1, export_web.ps1, serve_web.mjs, find_godot.ps1, scree
 - Menú de desarrollo: solo con el binario del editor o `-- --dev` (`DevMode`): F10 o 5 toques a la versión al pie del Menú. El menú del jugador es uno solo con pestañas (`InventoryPanel`; ver R3.6b); Volver al título está en Opciones.
 - Web: `powershell -File tools/export_web.ps1` y después `node tools/serve_web.mjs` (imprime la URL para el celular en la misma red).
 - itch.io: `powershell -File tools/publish_itch.ps1` exporta y hace `butler push` del zip al canal `html5` (juego en `tools/itch_target.txt`; `-DryRun` para probar). butler 15.32.0 está en `%LOCALAPPDATA%\butler` (de https://broth.itch.zone/butler/windows-amd64/15.32.0/archive/default, firmado por itch corp.); la sesión se abre una vez a mano con `butler login`.
-- GitHub Pages (versión instalable): `powershell -File tools/publish_pages.ps1` exporta, revisa las licencias y sube solo el build a un repo público aparte (`tools/pages_target.txt`; nunca el repo del código). `-DryRun` arma `build/pages/` sin subir; `-SkipExport` usa el export que ya está.
+- GitHub Pages (versión instalable): `powershell -File tools/publish_pages.ps1` exporta, revisa las licencias y sube solo el build a un repo público aparte (por defecto `the-ten-seals`; `tools/pages_target.txt` o `-Repo` lo cambian; nunca el repo del código). `-DryRun` arma `build/pages/` sin subir; `-SkipExport` usa el export que ya está.
 - Pruebas del build web con Playwright (solo herramientas, `tools/web/`; la primera vez `npm install --prefix tools/web` y `npx --prefix tools/web playwright install webkit`):
   - `node tools/web/probar_iphone.js [build] [salida] [--motor webkit|chromium|chromium-iphone]` recorre carga, título, prólogo, casa, aldea, piso 1 y mapa con toques, con capturas y memoria. Chromium usa el Edge instalado.
   - `node tools/web/comparar.js <build A> <build B> --motor webkit|chromium|escritorio --veces 3` compara tiempo hasta el título, bajada y memoria.
@@ -358,6 +360,13 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - `RewardScene` (`game/fx/reward_scene.gd`, en pausa): pedazo y corazón nuevo. `Main.give_heart` guarda y llama a `celebrate_heart`, que espera su turno (`_reward_busy`). El HUD se congela y se llena paso a paso (`Hud.hold_hearts`, `reveal_heart`, `fill_heart`, `release_hearts`); cámara cerca con `GameCamera.set_close_up`; música con `Audio.duck`/`unduck`. Se saltea desde 1 s (`Main.skip_reward`).
   - Sonidos `nota`, `fanfare_level`, `fanfare_piece`, `fanfare_heart` (`musica.js`). Menú de desarrollo: `Main.dev_reward`.
   - Tests: `rewards_test`. Capturas: `tools/capturas_r3_9.gd -- b despues [ronda] [en]`; FPS: `tools/medir_fps_premios.gd`; pulido en `docs/capturas-pulido/premios/`.
+
+- **R3.10a, nombre y título (v0.22.0):** decisiones en `docs/decisiones-r3.10.md`.
+  - `GameTitle` (`game/start/game_title.gd`): nombre por `tr`, logo del idioma (`logo_rect`), título de la ventana (`apply_window_title`, al arrancar y al cambiar el idioma).
+  - Logo, botones del título y copias para la web: `node tools/arte/logo.js` (lee el nombre del CSV); ícono: `tools/arte/icono.js`.
+  - Título: `TitleScreen.title_button` (cuero y oro viejo; el principal, Continuar o Nueva partida, con el ribete claro).
+  - Web: `export_web.ps1` reemplaza `__NOMBRE_ES__` y los demás en `web/shell.html` y copia `web/logo_*.png`; un manifest por idioma en `publish_pages.ps1`.
+  - Test: `game_name_test`. Capturas: `tools/capturas_r3_10.gd -- a`.
 
 ## Pendiente de decidir
 

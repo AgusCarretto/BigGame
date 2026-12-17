@@ -119,11 +119,10 @@ Mandar: modelo, versión de iOS, hasta dónde llegó y las capturas o el texto c
 
 ## 6. Publicar en GitHub Pages la primera vez
 
-El código sigue privado: solo se sube el build, a un repo público aparte.
+El código sigue privado: solo se sube el build, a un repo público aparte. Desde R3.10a ese repo es **the-ten-seals** y `publish_pages.ps1` lo usa por defecto.
 
-1. En GitHub, con la cuenta de siempre: **New repository**. Nombre, por ejemplo, `biggame-jugar`; **Public**; tildar "Add a README file" (así nace la rama `main`). Create.
+1. En GitHub, con la cuenta AgusCarretto: **New repository**. Nombre: `the-ten-seals`; **Public**; tildar "Add a README file" (así nace la rama `main`). Create.
 2. En ese repo: **Settings › Pages**. En "Build and deployment", Source: **Deploy from a branch**; Branch: **main** y carpeta **/ (root)**. Save.
-3. En la PC, en la raíz de BigGame, crear `tools/pages_target.txt` con una sola línea: la URL del repo, por ejemplo `https://github.com/AgusCarretto/biggame-jugar.git`.
-4. Correr `powershell -File tools/publish_pages.ps1`. Exporta, revisa las licencias, arma el sitio y lo sube como un solo commit (reemplaza el README). La primera vez, git puede pedir la sesión de GitHub en el navegador.
-5. Esperar 1 o 2 minutos y abrir `https://aguscarretto.github.io/biggame-jugar/` (Settings › Pages muestra la dirección exacta).
-6. Cada versión nueva: el mismo comando. La anterior queda una publicación más, para quien la tenga abierta.
+3. En la PC, desde la raíz de BigGame: `powershell -File tools/publish_pages.ps1`. Exporta, revisa las licencias, arma el sitio y lo sube como un solo commit (reemplaza el README). La primera vez, git puede pedir la sesión de GitHub en el navegador. Si el repo estuviera en otra cuenta, su URL va en `tools/pages_target.txt` (una línea) o en `-Repo`.
+4. Esperar 1 o 2 minutos y abrir `https://aguscarretto.github.io/the-ten-seals/` (Settings › Pages muestra la dirección exacta).
+5. Cada versión nueva: el mismo comando. La anterior queda una publicación más, para quien la tenga abierta.

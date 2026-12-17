@@ -1,6 +1,8 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-17, al cerrar R3.9b. Versión **0.21.1** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-17, al cerrar R3.10a. Versión **0.22.0** (`project.godot`). Publicada en itch (canal `html5`).
+
+El juego se llama **Los Diez Sellos** (**The Ten Seals**); BigGame es el nombre del repo y el interno (carpeta del guardado). El nombre está solo en `i18n/textos.csv` (`GAME_NAME`, `GAME_SHORT`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -66,6 +68,8 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.9a, pantalla de personaje y HUD (v0.21.0):** retrato del personaje en el HUD (abre Personaje; "+N" que late con puntos; también C y Select), corazones al doble en escala entera (20 en dos filas) y nivel, oro y hora en segundo plano; la barra del jefe pasa arriba a la derecha. Personaje es su propia pantalla con Equipo (personaje grande, corazones y pedazos, lo puesto, herramientas, detalle al tocar) y Atributos (nivel, experiencia, puntos, tres filas grandes y totales con desglose); el menú queda con cinco pestañas y abre en la Bolsa. Un punto se gasta manteniendo el "+" 0,5 s (anillo; soltar antes no gasta), con festejo y una nota que sube. A del mando aprieta los botones de los menús. Dos rondas de pulido. → `docs/decisiones-r3.9.md`, `docs/capturas-pulido/personaje/`.
 - **R3.9b, momentos de premio (v0.21.1):** subir de nivel (1,4 s, sin pausa) suma "¡Nivel N!" con letras que caen y el punto que vuela al retrato; varios niveles juntos son un solo festejo. Pedazo de corazón (2,5 s, en pausa): el héroe lo alza con rayos, la música baja y encaja en un corazón grande que muestra cuántos llevás. Corazón nuevo (~5 s): la sala se oscurece, la cámara se acerca, los pedazos se juntan con un destello, late y vuela al HUD, aparece el lugar y se llenan uno a uno con una nota cada uno. Fanfarrias propias con un mismo motivo. Se saltean desde 1 s, se guarda antes de festejar, esperan su turno (el del Rey, después del cartel) y respetan "Reducir efectos". Sin baja de FPS; texturas +1,5 MB y sonido +0,6 MB como mucho. Atajos en el menú de desarrollo. → `docs/decisiones-r3.9.md`, `docs/capturas-pulido/premios/`.
 
+- **R3.10a, nombre y título (v0.22.0):** el juego pasa a llamarse Los Diez Sellos / The Ten Seals, con el nombre en un solo lugar (el CSV) y leído desde ahí por el juego, la página, el manifest y los créditos; la carpeta del guardado no cambia. Logo propio en pixel art en los dos idiomas (letras de piedra gastada con oro viejo dentro de una ronda de diez sellos tallados, cada uno con su marca), botones de cuero con ribete de oro viejo, ícono de un sello que brilla y la página de carga con el logo. Pages usa el repo `the-ten-seals`. → `docs/decisiones-r3.10.md`, `docs/capturas-r3/r3-10/a/`.
+
 ## Decisiones vigentes más importantes
 
 Resumidas; el detalle está en el doc de cada una.
@@ -100,6 +104,8 @@ Resumidas; el detalle está en el doc de cada una.
 8. Los "Pendiente de decidir" de `CLAUDE.md` (iconos de objetos, lanza, bomba y piezas chicas).
 
 ## Próximo paso
+
+**R3.10 en curso** (pedido del 2026-12-17, en `docs/decisiones-r3.10.md`): R3.10a (nombre y título) hecho; sigue R3.10b (prólogo: medir trabas en la web, 40 s como máximo, guion nuevo, subtítulos, toques y voz regenerada).
 
 **R3.9 cerrado** (pedido del 2026-12-17, en `docs/decisiones-r3.9.md`): R3.9a (pantalla de personaje y HUD) y R3.9b (momentos de premio). Falta probar a mano en el celular: el retrato con el pulgar, mantener el "+" y cómo suenan las fanfarrias en el parlante del teléfono. Para ver cada festejo: menú de desarrollo (F10) → Subir nivel, Pedazo o Corazón.
 
