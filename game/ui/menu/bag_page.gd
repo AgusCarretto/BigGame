@@ -70,7 +70,16 @@ func refresh() -> void:
 	UiKit.clear(_gold)
 	_gold.add_child(UiText.label("✓ " + tr("BAG_WORN"), UiText.SIZE, UiKit.GOOD))
 	if cells.any(func(c: Dictionary) -> bool: return at_risk(c)) or Progress.run_gold > 0:
-		_gold.add_child(UiText.label("  " + tr("BAG_LEGEND_RISK"), UiText.SIZE, RISK))
+		# R3.9a: una muestra naranja en vez de la palabra (antes la leyenda se cortaba contra el detalle).
+		var swatch := Control.new()
+		swatch.custom_minimum_size = Vector2(14, 0)
+		var sq := ColorRect.new()
+		sq.color = RISK
+		sq.position = Vector2(4, 5)
+		sq.size = Vector2(8, 8)
+		swatch.add_child(sq)
+		_gold.add_child(swatch)
+		_gold.add_child(UiText.label(tr("BAG_LEGEND_RISK"), UiText.SIZE, RISK))
 	if selected >= cells.size():
 		selected = -1
 	_show_detail()

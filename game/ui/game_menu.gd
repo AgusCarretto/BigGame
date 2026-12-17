@@ -1,8 +1,8 @@
 class_name GameMenu
 extends CanvasLayer
-## El botón "Menú" (arriba a la derecha, con "+N" en dorado si hay puntos para repartir) y el contador de FPS. Desde
-## R3.6b el menú es uno solo, el del jugador (`hub`, InventoryPanel): este botón lo abre en Equipo, Esc o Start lo
-## abren y lo cierran, y "Opciones" es una de sus pestañas.
+## El botón "Menú" (arriba a la derecha) y el contador de FPS. Desde R3.6b el menú es uno solo, el del jugador (`hub`,
+## InventoryPanel): este botón lo abre en la Bolsa, Esc o Start lo abren y lo cierran, y "Opciones" es una de sus
+## pestañas. R3.9a: los puntos para repartir ya no se avisan acá: los lleva el retrato del HUD.
 ##
 ## El menú de desarrollo (DebugMenu) no tiene botón propio: con DevMode habilitado se abre con F10 o tocando 5 veces la
 ## versión, al pie de la pestaña Opciones. En el juego exportado no existe.
@@ -30,7 +30,6 @@ var _last_tap: float = -10.0
 func _ready() -> void:
 	layer = 8
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	add_to_group(&"menu_badge")
 	_open_button = Button.new()
 	_open_button.name = "MenuButton"
 	_open_button.add_to_group(&"top_buttons")
@@ -63,17 +62,6 @@ func _ready() -> void:
 	if s:
 		s.connect("changed", _sync_fps)
 	_sync_fps()
-
-
-## "Menú +2" en dorado mientras haya puntos para repartir (lo llama el menú del jugador).
-func set_badge(points: int) -> void:
-	if _open_button == null:
-		return
-	_open_button.text = tr("MENU") + (" +%d" % points if points > 0 else "")
-	_open_button.add_theme_color_override("font_color", UiKit.GOLD if points > 0 else Color.WHITE)
-	# Se agranda hacia la izquierda para que entre el "+N".
-	var w: float = UiText.font().get_string_size(_open_button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x + 16.0
-	_open_button.offset_left = -8.0 - maxf(56.0, w)
 
 
 ## Un botón del menú por nombre ("Close", "Title", "Version", "Tab_opciones"...).

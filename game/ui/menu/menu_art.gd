@@ -19,7 +19,8 @@ const PIECES: Dictionary = {
 	"boton_oro": [Rect2(208, 0, 24, 24), 6],
 }
 const PEDESTAL: Rect2 = Rect2(192, 24, 64, 20)
-const ICONS: Array[String] = ["equipo", "bolsa", "diario", "mapa", "coleccion", "opciones", "cana", "brujula", "accesorio", "arma", "armadura", "corazon", "cerrar", "estrella"]
+## R3.9a: de a 16 por fila (la segunda fila, desde y = 64, tiene los atributos).
+const ICONS: Array[String] = ["equipo", "bolsa", "diario", "mapa", "coleccion", "opciones", "cana", "brujula", "accesorio", "arma", "armadura", "corazon", "cerrar", "estrella", "fuerza", "agilidad", "suerte"]
 ## Contorno dorado de lo que tiene el foco (mando o teclado).
 const FOCUS: Color = Color(1.0, 0.9, 0.5)
 const INK: Color = Color(0.08, 0.04, 0.07)
@@ -81,7 +82,7 @@ static func icon_texture(id: String) -> AtlasTexture:
 		var at := AtlasTexture.new()
 		at.atlas = SHEET
 		var i: int = ICONS.find(id)
-		at.region = Rect2(i * 16, 48, 16, 16)
+		at.region = Rect2((i % 16) * 16, 48 + (i / 16) * 16, 16, 16)
 		_icons[id] = at
 	return _icons[id]
 

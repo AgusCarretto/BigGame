@@ -1,7 +1,8 @@
 extends "res://tests/test_base.gd"
-## R3.6b, el menú del jugador: un solo menú con seis pestañas (Equipo, Bolsa, Diario, Mapa, Colección, Opciones), que
-## abre y cierra con su desliz, se maneja con el dedo, el mando y el teclado, y muestra lo puesto con su tier, las
-## herramientas, el "estás acá", los peces y los trofeos.
+## R3.6b, el menú del jugador: un solo menú que abre y cierra con su desliz, se maneja con el dedo, el mando y el
+## teclado, y muestra el "estás acá", los peces y los trofeos. Desde R3.9a tiene cinco pestañas (Bolsa, Diario, Mapa,
+## Colección, Opciones) y abre en la Bolsa: lo puesto con su tier y las herramientas están en la pantalla de personaje
+## (también se prueban acá, en Equipo).
 
 
 func _initialize() -> void:
@@ -17,21 +18,22 @@ func _initialize() -> void:
 	Progress.rods = []
 	Progress.trophies = []
 	main.player.refresh_stats()
-	inv.update_badge()
+	main.call("_refresh_hud")
 
 	_section("Abrir y cerrar")
 	var menu_b: Button = gm.get_node("MenuButton")
-	_check(menu_b.text.contains("+3"), "el botón Menú avisa los puntos (%s)" % menu_b.text)
+	_check(not menu_b.text.contains("+"), "el botón Menú no avisa los puntos: los dice el retrato (R3.9a)")
+	_check_eq(main.hud.shown_points(), 3, "el retrato dice +3")
 	menu_b.pressed.emit()
 	_check(inv.is_open() and paused, "Menú abre el menú del jugador y pausa")
-	_check_eq(inv.current_tab(), "equipo", "abre en Equipo")
+	_check_eq(inv.current_tab(), "bolsa", "abre en la Bolsa")
 	_check(not menu_b.visible, "los botones de arriba se esconden")
 	var frame: Control = inv.find_child("Frame", true, false)
 	_check(frame.modulate.a < 0.5, "entra desde transparente")
 	await _real(0.35)
 	_check(is_equal_approx(frame.modulate.a, 1.0), "y en un momento está entero")
 	var ids: Array = MenuArt.data()["pestanas"]
-	_check_eq(ids, ["equipo", "bolsa", "diario", "mapa", "coleccion", "opciones"], "las seis pestañas en orden")
+	_check_eq(ids, ["bolsa", "diario", "mapa", "coleccion", "opciones"], "las cinco pestañas en orden")
 	for id: String in ids:
 		var tab: Button = inv.find_child("Tab_" + id, true, false)
 		var l: Label = tab.get_node("Label") if tab else null
@@ -44,60 +46,63 @@ func _initialize() -> void:
 		var txt: String = en.get_message(InventoryPanel.TAB_KEYS[id]) if en else ""
 		var w: float = UiText.font().get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
 		_check(txt != "" and 46.0 + w <= InventoryPanel.RAIL_W - 4.0, "en inglés, %s entra (%d px)" % [txt, w])
-	_check((inv.find_child("Tab_equipo", true, false).get_node("Badge") as Label).text == "+3", "Equipo también avisa los puntos")
 	inv.close()
 	_check(not inv.is_open() and not paused, "cerrar despausa enseguida")
 	_check(menu_b.visible, "y vuelven los botones de arriba")
 	await _real(0.3)
 	_check(not inv.find_child("Root", true, false).visible, "y el menú se termina de ir")
 
-	_section("Equipo: lo puesto con su tier, las herramientas y los puntos")
-	inv.open()
-	var weapon: Button = inv.find_child("Slot_arma", true, false)
+	_section("Personaje > Equipo: lo puesto con su tier y las herramientas")
+	var ch: CharacterScreen = main.character
+	main.open_character("equipo")
+	var weapon: Button = ch.find_child("Slot_arma", true, false)
 	_check(weapon != null and _has_text(weapon, tr("IT_OATH_BLADE") + " +2"), "el arma con su nombre y su mejora")
-	_check(_has_text(weapon, tr("EQUIP_TIER") % 2), "y su tier")
-	_check(_has_text(inv.find_child("Slot_armadura", true, false), tr("IT_BONE_MAIL")), "la coraza")
-	var acc: Button = inv.find_child("Slot_accesorio", true, false)
+	ch.show_detail("arma")
+	_check(ch.detail.body_text().contains(tr("EQUIP_TIER") % 2), "y su tier, en el detalle")
+	ch.close_detail()
+	_check(_has_text(ch.find_child("Slot_armadura", true, false), tr("IT_BONE_MAIL")), "la coraza")
+	var acc: Button = ch.find_child("Slot_accesorio", true, false)
 	_check(acc.find_child("Unknown", true, false) != null and not _has_text(acc, tr("EQUIP_EMPTY")), "la ranura de accesorio sin descubrir: un \"?\" sin nombre (R3.8a)")
 	acc.pressed.emit()
-	_check(_has_text(inv, tr("NOT_DISCOVERED")), "y tocarla dice que todavía no lo descubriste")
-	var rod: Button = inv.find_child("Tool_cana", true, false)
-	_check(rod != null and rod.find_child("Unknown", true, false) != null and rod.find_children("*", "TextureRect", true, false).is_empty(), "sin caña, un \"?\" sin silueta")
+	_check(ch.detail.body_text() == tr("NOT_DISCOVERED"), "y tocarla dice que todavía no lo descubriste")
+	ch.close_detail()
+	var rod: Button = ch.find_child("Tool_cana", true, false)
+	_check(rod != null and rod.find_child("Unknown", true, false) != null, "sin caña, un \"?\"")
 	Progress.rods = ["bambu"]
 	Progress.unlock_bombs()
-	inv.refresh()
-	rod = inv.find_child("Tool_cana", true, false)
-	_check((rod.get_child(0) as Control).modulate.r > 0.9, "con la caña, a color")
+	ch.refresh()
+	rod = ch.find_child("Tool_cana", true, false)
+	_check(rod.find_child("Unknown", true, false) == null, "con la caña, su dibujo")
 	rod.pressed.emit()
-	_check(_has_text(inv, tr("TOOL_ROD_BAMBU")), "tocarla dice cuál es")
-	_check(_has_text(inv.find_child("Tool_bombas", true, false), str(Progress.bombs)), "las bombas con su cantidad")
+	_check(ch.detail.title_text() == tr("TOOL_ROD_BAMBU") or ch.detail.body_text().contains(tr("TOOL_ROD_BAMBU")), "tocarla dice cuál es")
+	ch.close_detail()
+	_check(_has_text(ch.find_child("Tool_bombas", true, false), str(Progress.bombs)), "las bombas con su cantidad")
 	var tools: Array = []
-	for n: Node in inv.find_child("Gear", true, false).find_children("Tool_*", "", true, false):
+	for n: Node in ch.gear.find_children("Tool_*", "", true, false):
 		tools.append(String(n.name))
 	tools.sort()
-	_check_eq(tools, ["Tool_bombas", "Tool_brujula", "Tool_cana"], "Herramientas solo tiene lo exclusivo: caña, bombas y brújula (R3.8a: los pedazos, al lado de los corazones)")
-	_check(inv.find_child("Stat_corazones", true, false).find_child("Pieces", true, false) != null, "los pedazos de corazón van junto a los corazones")
-	(inv.find_child("Tool_bombas", true, false) as Button).pressed.emit()
-	_check(_has_text(inv, tr("TOOL_BOMBS_LINE") % [Progress.bombs, Progress.bomb_bag]), "tocar las bombas dice para qué sirven")
-	var stage: Control = inv.find_child("Stage", true, false)
-	var hero: CharacterVisual = stage.find_children("*", "CharacterVisual", true, false)[0]
+	_check_eq(tools, ["Tool_bombas", "Tool_brujula", "Tool_cana"], "Herramientas solo tiene lo exclusivo: caña, bombas y brújula")
+	_check(ch.find_child("Hearts", true, false).find_child("Pieces", true, false) != null, "los pedazos de corazón van junto a los corazones")
+	(ch.find_child("Tool_bombas", true, false) as Button).pressed.emit()
+	_check(ch.detail.body_text().contains(str(Progress.bombs)), "tocar las bombas dice para qué sirven")
+	ch.close_detail()
+	var hero: CharacterVisual = ch.gear.stage.find_children("*", "CharacterVisual", true, false)[0]
 	var touch := InputEventMouseButton.new()
 	touch.button_index = MOUSE_BUTTON_LEFT
 	touch.pressed = true
-	stage.gui_input.emit(touch)
+	ch.gear.stage.gui_input.emit(touch)
 	_check_eq(hero.anim, "slash", "tocar al personaje prueba la espada")
 	var facing_before: int = hero.facing
 	await _until(func() -> bool: return hero.anim == "idle", 2.0)
 	_check(hero.anim == "idle" and hero.facing != facing_before, "y después gira")
-	(inv.find_child("SpendPoints", true, false) as Button).pressed.emit()
-	(inv.find_child("Plus_fuerza", true, false) as Button).pressed.emit()
-	(inv.find_child("PointsConfirm", true, false) as Button).pressed.emit()
-	_check_eq(int(Progress.spent["fuerza"]), 1, "Repartir lleva a los +, y + y Confirmar reparten")
-	_check(menu_b.text.contains("+2"), "y el botón Menú se actualiza")
-	(inv.find_child("PointsDone", true, false) as Button).pressed.emit()
-	_check(inv.find_child("Slot_arma", true, false).is_visible_in_tree(), "Listo vuelve al equipo")
-	inv.find_child("Slot_arma", true, false).pressed.emit()
-	_check(inv.current_tab() == "bolsa" and inv.detail_visible(), "tocar el arma lleva a la Bolsa con ella elegida")
+	ch.show_view("atributos", false)
+	ch.spend("fuerza")
+	_check_eq(int(Progress.spent["fuerza"]), 1, "en Atributos se reparte")
+	_check_eq(main.hud.shown_points(), 2, "y el retrato se actualiza")
+	ch.show_view("equipo", false)
+	ch.show_detail("arma")
+	ch.detail.bag_requested.emit(int(Progress.equipped["arma"]))
+	_check(not ch.is_open() and inv.current_tab() == "bolsa" and inv.detail_visible(), "Ver en la Bolsa lleva a la Bolsa con el arma elegida")
 
 	_section("Bolsa")
 	var at: int = inv.cells().find({"tipo": "objeto", "indice": 2})
@@ -157,15 +162,14 @@ func _initialize() -> void:
 	_check(not _has_text(inv.find_child("Bosses", true, false), tr("KING_NAME")), "el Rey todavía no")
 
 	_section("Mando y teclado")
-	inv.show_tab("equipo")
+	inv.show_tab("opciones")
 	_press_pad(JOY_BUTTON_RIGHT_SHOULDER)
 	_check_eq(inv.current_tab(), "bolsa", "RB pasa a la pestaña siguiente")
 	_check(root.gui_get_focus_owner() == inv.find_child("Tab_bolsa", true, false), "con el foco en su pestaña")
 	_press_pad(JOY_BUTTON_LEFT_SHOULDER)
-	_press_pad(JOY_BUTTON_LEFT_SHOULDER)
 	_check_eq(inv.current_tab(), "opciones", "LB vuelve y da la vuelta")
 	_press_key(KEY_E)
-	_check_eq(inv.current_tab(), "equipo", "E también avanza")
+	_check_eq(inv.current_tab(), "bolsa", "E también avanza")
 	_press_pad(JOY_BUTTON_B)
 	_check(not inv.is_open() and not paused, "B cierra")
 	_press_pad(JOY_BUTTON_START)

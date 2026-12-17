@@ -46,11 +46,6 @@ func _initialize() -> void:
 					main.inventory.tap(pot)
 					await _wait(0.3)
 					await _shot("bolsa_pocion")
-			if t == "equipo" and main.inventory.find_child("Tool_bombas", true, false):
-				(main.inventory.find_child("Tool_bombas", true, false) as Button).pressed.emit()
-				main.inventory.equip.try_sword()
-				await _wait(0.2)
-				await _shot("equipo_toques")
 			if t == "coleccion":
 				if main.inventory.find_child("Fish_trucha_arcoiris", true, false):
 					(main.inventory.find_child("Fish_trucha_arcoiris", true, false) as Button).pressed.emit()

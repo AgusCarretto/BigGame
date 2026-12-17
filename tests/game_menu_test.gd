@@ -1,5 +1,6 @@
 extends "res://tests/test_base.gd"
-## Menú del jugador (R2.0; desde R3.6b es uno solo, con pestañas): el botón Menú lo abre en Equipo, Cerrar lo cierra,
+## Menú del jugador (R2.0; desde R3.6b es uno solo, con pestañas): el botón Menú lo abre en la Bolsa (R3.9a: Equipo
+## pasó a la pantalla de personaje), Cerrar lo cierra,
 ## la pestaña Opciones (música, efectos, vibración, FPS) y Volver al título con guardado.
 ## El menú de desarrollo no tiene botón y solo se abre con DevMode (nunca en el juego exportado).
 
@@ -16,7 +17,7 @@ func _initialize() -> void:
 	_check(main.menu.find_child("MenuButton", true, false) == null, "el menú de desarrollo ya no tiene botón")
 	(gm.get_node("MenuButton") as Button).pressed.emit()
 	_check(gm.is_open() and paused, "Menú abre el menú del jugador y pausa")
-	_check_eq(main.inventory.current_tab(), "equipo", "abre en Equipo")
+	_check_eq(main.inventory.current_tab(), "bolsa", "abre en la Bolsa")
 	for id: String in ["Close", "Tab_opciones", "Title", "Version"]:
 		_check(gm.button(id) != null, "tiene el botón %s" % id)
 	gm.button("Close").pressed.emit()
@@ -42,7 +43,7 @@ func _initialize() -> void:
 	_check(gm.fps.visible, "Mostrar FPS los prende")
 	gm.options.toggle(&"show_fps")
 	_check(not gm.fps.visible, "y los apaga")
-	gm.button("Tab_equipo").pressed.emit()
+	gm.button("Tab_bolsa").pressed.emit()
 	_check(gm.is_open() and not gm.options.is_visible_in_tree(), "otra pestaña esconde las opciones y el menú sigue abierto")
 	gm.close()
 	gm.open_options()

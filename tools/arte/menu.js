@@ -3,7 +3,8 @@
 //    12); hueco hundido y hueco elegido (24×24, borde 6); tarjeta en relieve y tarjeta elegida (24×24); pestaña y
 //    pestaña elegida (32×32, borde 8); botón, botón apretado y botón dorado (24×24); pedestal de piedra (64×20).
 //  - Fila de íconos (16×16, desde y = 48): equipo, bolsa, diario, mapa, colección, opciones, caña, brújula,
-//    accesorio vacío, arma vacía, armadura vacía, corazón, cerrar y estrella.
+//    accesorio vacío, arma vacía, armadura vacía, corazón, cerrar y estrella; en la segunda fila (y = 64, R3.9a):
+//    fuerza, agilidad y suerte (la cuenta sigue: 14, 15 y 16).
 // Contorno oscuro de 1 px, tres tonos por material y luz arriba a la izquierda (biblia de arte). El centro de cada
 // pieza es ruido parejo, así se puede repetir (la pieza se estira por mosaico, no se agranda).
 // Uso: node tools/arte/menu.js
@@ -50,7 +51,7 @@ function leather(r, base) {
   return v < 0.1 ? base[0] : v < 0.16 ? base[2] : v < 0.2 ? base[0] : base[1];
 }
 
-const c = canvas(256, 64);
+const c = canvas(256, 80);
 
 // --- Marco (48×48, borde 12) ---
 {
@@ -192,13 +193,16 @@ const P = {
   P: hex('#f2e6c6'), p: hex('#d6c296'), n: hex('#a48c64'),
   C: hex('#8ad0f0'), c: hex('#3a7ac0'), z: hex('#23427a'),
   e: hex('#4c3c52'), E: hex('#3a2c40'),
+  V: hex('#a6e070'), v: hex('#5aa83e'), u: hex('#2e6a2e'),
 };
+// R3.9a: los íconos van de a 16 por fila (la segunda, desde y = 64).
+const ix = i => (i % 16) * 16, iy = i => 48 + Math.floor(i / 16) * 16;
 function icon(i, rows) {
-  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') put(c, i * 16 + x, 48 + y, P[ch]); }));
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') put(c, ix(i) + x, iy(i) + y, P[ch]); }));
 }
 function iconFn(i, fn, out = true) {
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const col = fn(x, y); if (col) put(c, i * 16 + x, 48 + y, col); }
-  if (out) outline(c, i * 16, 48, 16, 16, OUT);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const col = fn(x, y); if (col) put(c, ix(i) + x, iy(i) + y, col); }
+  if (out) outline(c, ix(i), iy(i), 16, 16, OUT);
 }
 // 0 equipo: escudo con ribete de oro y un tachón
 icon(0, [
@@ -376,6 +380,57 @@ iconFn(13, (x, y) => {
   const k = Math.cos(a * 5) * 0.5 + 0.5;
   if (rr > 3 + 4.4 * Math.pow(k, 2.2)) return null;
   return -(dx + dy) > 1 ? P.Y : (dx + dy) > 2 ? P.g : P.G;
+});
+
+// --- R3.9a: los atributos de la pantalla de personaje ---
+// 14 fuerza: un brazo que saca músculo (el hombro entra por la izquierda, el puño arriba a la derecha)
+icon(14, [
+  '................',
+  '..........oooo..',
+  '.........oLPLBo.',
+  '.........oLLLBo.',
+  '.........oBLLBo.',
+  '..........oLLBo.',
+  '....oooo..oLLBo.',
+  '...oLPLLo.oLLBo.',
+  '..oLLLLLLooLLBo.',
+  'ooLLLLLLLLLLLBo.',
+  'LLLLLLLLLLLLLBo.',
+  'BBBBLLLLLLLLBko.',
+  'kkkkBBBBBBBBkko.',
+  'ooookkkkkkkkko..',
+  '....ooooooooo...',
+  '................',
+]);
+// 15 agilidad: una bota con un ala en el talón
+icon(15, [
+  '................',
+  '......ooooooo...',
+  '.....oPPPPPpno..',
+  '.oo..okkkkkkko..',
+  'oPwo.oLLLLLLBo..',
+  'owwPooLLLLLLBo..',
+  '.owwPoLLLLLLBo..',
+  '..owwoLLLLLLBo..',
+  '...oooLLLLLLLBo.',
+  '.....oLLLLLLLLBo',
+  '.....oLPLLLLLLBo',
+  '.....oLLLLLLLLBo',
+  '.....okkkkkkkkko',
+  '......ooooooooo.',
+  '................',
+  '................',
+]);
+// 16 suerte: trébol de cuatro hojas con su tallo
+iconFn(16, (x, y) => {
+  const leaves = [[4.6, 4.0], [10.4, 4.0], [4.6, 9.4], [10.4, 9.4]];
+  if ([[8, 12], [8, 13], [9, 14], [10, 15]].some(([sx, sy]) => sx === x && sy === y)) return P.u;
+  let hit = null;
+  for (const [cx, cy] of leaves) if (Math.hypot(x - cx, y - cy) < 3.4) hit = [cx, cy];
+  if (!hit) return null;
+  if (Math.abs(x - 7.5) < 0.6 || Math.abs(y - 6.7) < 0.6) return P.u;
+  const t = -((x - hit[0]) + (y - hit[1]));
+  return t > 1.8 ? P.V : t > -1.5 ? P.v : P.u;
 });
 
 encode(path.join(ROOT, 'assets/propio/menu.png'), c);

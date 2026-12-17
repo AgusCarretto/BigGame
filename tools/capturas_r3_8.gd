@@ -50,13 +50,13 @@ func _initialize() -> void:
 func _part_a() -> void:
 	var inv: InventoryPanel = main.inventory
 	# Equipo con un punto de Fuerza: el daño de verdad (10,3 → con la espada +2, 18,5) y su desglose al tocarlo.
-	inv.open_tab("equipo")
+	main.open_character("atributos")
 	await _wait(0.5)
-	(inv.find_child("Stat_dano", true, false) as Button).pressed.emit()
+	main.character.show_detail("total:dano")
 	await _shot("equipo_dano_real")
-	(inv.find_child("Stat_defensa", true, false) as Button).pressed.emit()
+	main.character.show_detail("total:defensa")
 	await _shot("equipo_defensa")
-	inv.close()
+	main.character.close()
 	await _wait(0.3)
 	# Lo no descubierto: sin caña, sin accesorio y sin peces.
 	var keep: Dictionary = Progress.to_dict()
@@ -65,11 +65,12 @@ func _part_a() -> void:
 	Progress.rods = []
 	Progress.fish_records = {"mojarra": 9}
 	Progress.trophies = []
-	inv.open_tab("equipo")
+	main.open_character("equipo")
 	await _wait(0.5)
-	(inv.find_child("Tool_cana", true, false) as Button).pressed.emit()
+	main.character.show_detail("cana")
 	await _shot("equipo_no_descubierto")
-	inv.show_tab("pesca")
+	main.character.close()
+	inv.open_tab("pesca")
 	await _wait(0.3)
 	(inv.find_child("Fish_lucio", true, false) as Button).pressed.emit()
 	await _shot("coleccion_peces")

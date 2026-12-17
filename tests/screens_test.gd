@@ -80,7 +80,7 @@ func _initialize() -> void:
 	Progress.mats = {"gelatina": 4}
 	Progress.points = 2
 	inv.open()
-	_check_eq(inv.current_tab(), "equipo", "abre en Equipo")
+	_check_eq(inv.current_tab(), "bolsa", "abre en la Bolsa (R3.9a)")
 	var kinds: Array = inv.cells().map(func(c: Dictionary) -> String: return c["tipo"])
 	_check(kinds.count("objeto") == Progress.items.size() and kinds.has("material") and kinds.has("pocion"), "la grilla tiene objetos, materiales y pociones (%s)" % [kinds])
 	var at: int = inv.cells().find({"tipo": "objeto", "indice": bone_sword})
@@ -91,13 +91,13 @@ func _initialize() -> void:
 	eq.pressed.emit()
 	_check(Progress.is_equipped(bone_sword), "y equipa")
 	inv.show_tab("puntos")
-	var plus: Button = inv.find_child("Plus_fuerza", true, false)
-	plus.pressed.emit()
+	_check(not inv.is_open() and main.character.is_open(), "\"puntos\" lleva a la pantalla de personaje")
+	main.character.stats.preview("fuerza")
 	_check_eq(int(Progress.spent["fuerza"]), 0, "R3.7b: + muestra qué cambia, sin gastar")
-	(inv.find_child("PointsConfirm", true, false) as Button).pressed.emit()
-	_check_eq(int(Progress.spent["fuerza"]), 1, "Confirmar reparte un punto")
+	main.character.spend("fuerza")
+	_check_eq(int(Progress.spent["fuerza"]), 1, "mantenerlo reparte un punto")
 	_check_eq(Progress.points, 1, "y queda uno")
-	inv.close()
+	main.character.close()
 
 	main.queue_free()
 	await _real(0.1)

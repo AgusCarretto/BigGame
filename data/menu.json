@@ -1,6 +1,6 @@
 {
-	"_comentario": "R3.6b: el menú del jugador. pestanas: el orden del riel. abrir/cerrar/cambiar: la sensación (segundos con reloj real, escala y desliz en píxeles de la pantalla base). jefes: la vitrina de la Colección (sala del piso que, limpia, cuenta como vencido; ícono de lo que dejó). records: las cifras de abajo de la vitrina.",
-	"pestanas": ["equipo", "bolsa", "diario", "mapa", "coleccion", "opciones"],
+	"_comentario": "R3.6b: el menú del jugador. pestanas: el orden del riel (R3.9a: Equipo pasó a la pantalla de personaje). abrir/cerrar/cambiar: la sensación (segundos con reloj real, escala y desliz en píxeles de la pantalla base). jefes: la vitrina de la Colección (sala del piso que, limpia, cuenta como vencido; ícono de lo que dejó). records: las cifras de abajo de la vitrina.",
+	"pestanas": ["bolsa", "diario", "mapa", "coleccion", "opciones"],
 	"abrir": {"segundos": 0.16, "desde_escala": 0.94, "desde_y": 8},
 	"cerrar": {"segundos": 0.1, "hasta_escala": 0.97},
 	"cambiar": {"segundos": 0.12, "desliz": 10},

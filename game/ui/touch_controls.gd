@@ -78,6 +78,15 @@ func _bubble_hit(pos: Vector2) -> bool:
 	return inter != null and inter.call("bubble_hit", pos)
 
 
+## R3.9a: el retrato del HUD (abre la pantalla de personaje) tampoco mueve el joystick.
+func _portrait_hit(pos: Vector2) -> bool:
+	var hud: Node = get_tree().get_first_node_in_group(&"hud")
+	if hud == null or not ("portrait" in hud):
+		return false
+	var p: Variant = hud.get("portrait")
+	return p is HudPortrait and (p as HudPortrait).is_visible_in_tree() and (p as HudPortrait).touch_rect().has_point(pos)
+
+
 ## El botón de bomba: solo si el jugador puede poner bombas (en la mazmorra y con la bolsa).
 func sync_bomb() -> void:
 	_buttons[&"bomb"].visible = player != null and is_instance_valid(player) and player.bombs_enabled
@@ -107,7 +116,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var t := event as InputEventScreenTouch
 		# Tocar el globito de algo para usar no mueve el joystick (el globito lo atiende solo).
-		var on_bubble: bool = t.pressed and _bubble_hit(t.position)
+		var on_bubble: bool = t.pressed and (_bubble_hit(t.position) or _portrait_hit(t.position))
 		if t.pressed and not on_bubble and _stick_index == -1 and t.position.x < get_viewport().get_visible_rect().size.x * 0.5:
 			_stick_index = t.index
 			_stick_base = t.position

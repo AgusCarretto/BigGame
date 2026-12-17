@@ -1,10 +1,9 @@
 class_name InventoryPanel
 extends CanvasLayer
 ## Menú del jugador (R3.6b), pensado para el celular en horizontal: un marco de cuero con ribete dorado, un riel de
-## seis pestañas grandes a la izquierda (ícono y nombre) y la página a la derecha. Pausa el juego mientras está
-## abierto. Se abre desde el botón "Menú" (GameMenu, con "+N" si hay puntos), desde "Mapa" en la mazmorra, con Esc o
-## con Start.
-## - Equipo (EquipPage): el personaje, lo puesto con su tier, las herramientas y los puntos.
+## cinco pestañas grandes a la izquierda (ícono y nombre) y la página a la derecha. Pausa el juego mientras está
+## abierto. Se abre desde el botón "Menú" (GameMenu), desde "Mapa" en la mazmorra, con Esc o con Start. Abre en la
+## Bolsa. R3.9a: Equipo y los puntos pasaron a la pantalla de personaje (CharacterScreen, el retrato del HUD).
 ## - Bolsa (BagPage): la grilla y el detalle de lo elegido.
 ## - Diario (JournalPage): el "Ahora:", las misiones y el plano con "estás acá".
 ## - Mapa (MapPage): el piso de la mazmorra o, en la superficie, la región.
@@ -12,11 +11,12 @@ extends CanvasLayer
 ## - Opciones: las de siempre (OptionsPanel), Volver al título y la versión (5 toques: menú de desarrollo).
 ## Táctil, mando (LB/RB cambian de pestaña, la cruz mueve el foco, A elige, B cierra) y teclado (Q/E o RePág/AvPág,
 ## flechas, Enter, Esc). Abre y cierra con un desliz corto y su sonido (`data/menu.json`).
-## Mantiene el nombre de la pantalla vieja (InventoryPanel, `main.inventory`): "personaje" y "puntos" llevan a Equipo
-## y "pesca" a Colección.
+## Mantiene el nombre de la pantalla vieja (InventoryPanel, `main.inventory`): "pesca" lleva a Colección; "equipo",
+## "personaje" y "puntos" piden la pantalla de personaje (`character_requested`).
 
 signal equipment_changed
-signal points_spent
+## R3.9a: "equipo", "personaje" o "puntos" ya no son pestañas: los atiende la pantalla de personaje.
+signal character_requested(view: String)
 ## Tocar "Usar" en el pergamino de regreso.
 signal scroll_requested
 signal potion_requested
@@ -25,8 +25,10 @@ signal version_tapped
 
 const GOLD: Color = UiKit.GOLD
 const MUTED: Color = UiKit.MUTED
-const ALIASES: Dictionary = {"personaje": "equipo", "puntos": "equipo", "pesca": "coleccion"}
-const TAB_KEYS: Dictionary = {"equipo": "MENU_TAB_GEAR", "bolsa": "MENU_TAB_BAG", "diario": "MENU_TAB_JOURNAL", "mapa": "MENU_TAB_MAP", "coleccion": "MENU_TAB_COLLECTION", "opciones": "MENU_TAB_OPTIONS"}
+const ALIASES: Dictionary = {"pesca": "coleccion"}
+## Lo que se pide con el nombre viejo y ahora abre la pantalla de personaje, con su vista.
+const TO_CHARACTER: Dictionary = {"equipo": "equipo", "personaje": "equipo", "puntos": "atributos"}
+const TAB_KEYS: Dictionary = {"bolsa": "MENU_TAB_BAG", "diario": "MENU_TAB_JOURNAL", "mapa": "MENU_TAB_MAP", "coleccion": "MENU_TAB_COLLECTION", "opciones": "MENU_TAB_OPTIONS"}
 const FRAME_SIZE: Vector2 = Vector2(624, 348)
 const RAIL_X: float = 12.0
 const RAIL_W: float = 132.0
@@ -36,7 +38,6 @@ const TAB_GAP: float = 4.0
 const PAGE: Rect2 = Rect2(154, 56, 458, 280)
 
 var options: OptionsPanel
-var equip: EquipPage
 var bag: BagPage
 var journal: JournalPage
 var map_page: MapPage
@@ -50,7 +51,7 @@ var _pages: Dictionary = {}
 var _title: Label
 var _title_icon: TextureRect
 var _gold: Label
-var _tab: String = "equipo"
+var _tab: String = "bolsa"
 var _open: bool = false
 var _tween: Tween
 var _page_tween: Tween
@@ -143,7 +144,7 @@ func _build_rail() -> void:
 
 
 func _build_header() -> void:
-	_title_icon = UiKit.icon(MenuArt.icon_texture("equipo"), 2)
+	_title_icon = UiKit.icon(MenuArt.icon_texture("bolsa"), 2)
 	_title_icon.position = Vector2(PAGE.position.x, 12)
 	_title_icon.size = Vector2(32, 32)
 	_frame.add_child(_title_icon)
@@ -166,13 +167,6 @@ func _build_pages() -> void:
 	holder.position = PAGE.position
 	holder.size = PAGE.size
 	_frame.add_child(holder)
-	equip = EquipPage.new(PAGE.size)
-	equip.name = "Equip"
-	equip.item_tapped.connect(func(index: int) -> void:
-		show_tab("bolsa", true)
-		var at: int = bag.cells.find({"tipo": "objeto", "indice": index})
-		bag.tap(at))
-	equip.spend_requested.connect(spend)
 	bag = BagPage.new(PAGE.size)
 	bag.name = "Bag"
 	bag.equip_requested.connect(pick)
@@ -185,7 +179,7 @@ func _build_pages() -> void:
 	collection = CollectionPage.new(PAGE.size)
 	collection.name = "Collection"
 	var opts := _build_options_page()
-	_pages = {"equipo": equip, "bolsa": bag, "diario": journal, "mapa": map_page, "coleccion": collection, "opciones": opts}
+	_pages = {"bolsa": bag, "diario": journal, "mapa": map_page, "coleccion": collection, "opciones": opts}
 	for id: String in _pages:
 		var p: Control = _pages[id]
 		p.visible = false
@@ -235,11 +229,15 @@ func is_open() -> bool:
 
 
 func open() -> void:
-	open_tab("equipo")
+	open_tab("bolsa")
 
 
 ## Abre el menú en una pestaña (si ya estaba abierto, solo cambia de pestaña).
 func open_tab(tab: String) -> void:
+	if TO_CHARACTER.has(tab):
+		close()
+		character_requested.emit(TO_CHARACTER[tab])
+		return
 	if not _open and _dialog_open():
 		# El cartel abierto va encima y manda. Si el aviso de puntos salía justo mientras el dedo estaba en Menú, el menú
 		# quedaba abierto debajo del cartel, y al cerrarlo el cartel despausaba el juego con el menú abierto.
@@ -275,8 +273,6 @@ func close() -> void:
 	if not _open:
 		return
 	_open = false
-	equip.points_view = false
-	equip.pending = ""
 	for b: Control in _hidden_tops:
 		if is_instance_valid(b):
 			b.visible = true
@@ -291,19 +287,16 @@ func close() -> void:
 	_sfx("menu_close")
 
 
-## Muestra una pestaña ("personaje" y "puntos" van a Equipo; "pesca" a Colección).
+## Muestra una pestaña ("pesca" va a Colección; "equipo", "personaje" y "puntos", a la pantalla de personaje).
 func show_tab(tab: String, animate: bool = false) -> void:
+	if TO_CHARACTER.has(tab):
+		open_tab(tab)
+		return
 	var id: String = ALIASES.get(tab, tab)
 	if not _pages.has(id):
 		return
-	match tab:
-		"puntos":
-			equip.points_view = true
-			equip.pending = ""
-		"personaje", "equipo":
-			equip.points_view = false
-		"pesca":
-			collection.sub = "peces"
+	if tab == "pesca":
+		collection.sub = "peces"
 	var before: String = _tab
 	_tab = id
 	for t: String in _tabs:
@@ -336,8 +329,6 @@ func refresh() -> void:
 	_gold.text = str(Progress.banked)
 	var you: Vector2i = _region_cell()
 	match _tab:
-		"equipo":
-			equip.refresh()
 		"bolsa":
 			bag.refresh()
 		"diario":
@@ -375,17 +366,11 @@ func pick(index: int) -> void:
 	refresh()
 
 
-func spend(stat: String) -> void:
-	if Progress.spend(stat):
-		points_spent.emit()
-		refresh()
-
-
-## Avisa en el riel (Equipo) y en el botón del menú que hay puntos para repartir.
+## R3.9a: los puntos ya no se avisan en el Menú (los lleva el retrato del HUD). Queda por si una pestaña necesita su
+## aviso.
 func update_badge() -> void:
-	if _badges.has("equipo"):
-		(_badges["equipo"] as Label).text = "+%d" % Progress.points if Progress.points > 0 else ""
-	get_tree().call_group(&"menu_badge", &"set_badge", Progress.points)
+	for id: String in _badges:
+		(_badges[id] as Label).text = ""
 
 
 ## Lo que hay en cada casilla de la Bolsa, en orden (para los tests).

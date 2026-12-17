@@ -101,26 +101,25 @@ func _part_a() -> void:
 	await _shot("pared_latido")
 
 
-## b: los atributos en Equipo, la vista previa de un punto, el punto confirmado, el cartel de puntos y el crítico.
+## b: los atributos (desde R3.9a, en la pantalla de personaje), la vista previa de un punto, el punto gastado, el
+## cartel de puntos y el crítico.
 func _part_b() -> void:
 	Progress.spent = {"fuerza": 3, "agilidad": 2, "suerte": 1}
 	Progress.points = 3
 	main.player.refresh_stats()
-	main.inventory.open_tab("puntos")
+	main.open_character("atributos")
 	await _wait(0.6)
 	await _shot("equipo_atributos")
-	(main.inventory.find_child("Plus_agilidad", true, false) as Button).pressed.emit()
+	main.character.stats.preview("agilidad")
 	await _wait(0.3)
 	await _shot("vista_previa_agilidad")
-	(main.inventory.find_child("PointsCancel", true, false) as Button).pressed.emit()
-	await _wait(0.1)
-	(main.inventory.find_child("Plus_suerte", true, false) as Button).pressed.emit()
+	main.character.stats.preview("suerte")
 	await _wait(0.3)
 	await _shot("vista_previa_suerte")
-	(main.inventory.find_child("PointsConfirm", true, false) as Button).pressed.emit()
+	main.character.spend("suerte")
 	await _wait(0.3)
 	await _shot("punto_confirmado")
-	main.inventory.close()
+	main.character.close()
 	await _wait(0.5)
 	# El cartel de puntos: la primera vez que hay puntos, en un momento tranquilo (acá, en la plaza).
 	Progress.story.erase("aviso_puntos")

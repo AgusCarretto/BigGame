@@ -3,9 +3,10 @@ extends "res://tests/test_base.gd"
 ## (prueba la espada al apretar); pestañas, Cerrar y los demás botones (que se aprietan al soltar) no hacían nada.
 ##
 ## Todo con toques de verdad: InputEventScreenTouch por Input, que (como en el celular) genera también el clic emulado,
-## a la posición en pantalla de cada botón. Abrir con el botón Menú, recorrer las seis pestañas, el "+" con Cancelar y
-## Confirmar, tomar una poción, cerrar desde cada pestaña y volver a moverse con el joystick. Recién empezada la
-## partida, con puntos sin repartir y después de aprender el dash.
+## a la posición en pantalla de cada botón. Abrir con el botón Menú, recorrer las cinco pestañas (R3.9a), los puntos
+## desde el retrato, tomar una poción, cerrar desde cada pestaña y volver a moverse con el joystick. Recién empezada
+## la partida, con puntos sin repartir y después de aprender el dash. La pantalla de personaje, en
+## character_screen_test.
 ##
 ## En headless la ventana es fija; para verlo en tamaño de celular:
 ##   godot --path . --windowed --resolution 2340x1080 --script res://tests/menu_touch_test.gd
@@ -26,14 +27,12 @@ func _initialize() -> void:
 	inv = main.inventory
 	print("  pantalla %s, escala %s" % [root.size, root.get_final_transform().get_scale()])
 
-	_section("Recién empezada: abrir, las seis pestañas y cerrar")
+	_section("Recién empezada: abrir, las cinco pestañas y cerrar")
 	_check_eq(Progress.points, 0, "sin puntos")
 	_check(not main.player.can_dash(), "sin el dash")
 	await _open_by_touch()
-	_check_eq(inv.current_tab(), "equipo", "abre en Equipo")
+	_check_eq(inv.current_tab(), "bolsa", "abre en la Bolsa")
 	var still: Vector2 = main.player.global_position
-	await _tap(inv.find_child("Stage", true, false), "el personaje")
-	_check(inv.is_open(), "tocar al personaje no cierra ni traba nada")
 	for id: String in MenuArt.data()["pestanas"]:
 		await _tap(inv.find_child("Tab_" + id, true, false), "la pestaña " + id)
 		_check_eq(inv.current_tab(), id, "el toque cambia a " + id)
@@ -49,25 +48,25 @@ func _initialize() -> void:
 		await _close_by_touch()
 	await _walks("después de cerrar desde cada pestaña")
 
-	_section("Con puntos: el \"+\", Cancelar y Confirmar")
+	_section("Con puntos: el retrato, mantener el \"+\" y volver al menú")
 	Progress.points = 2
-	inv.update_badge()
-	await _open_by_touch()
-	await _tap(inv.find_child("SpendPoints", true, false), "Repartir puntos")
-	_check(inv.equip.points_view, "el toque abre la vista de puntos")
-	await _tap(inv.find_child("Plus_fuerza", true, false), "el \"+\" de Fuerza")
-	_check_eq(inv.equip.pending, "fuerza", "el \"+\" abre la vista previa")
-	await _tap(inv.find_child("PointsCancel", true, false), "Cancelar")
-	_check_eq(inv.equip.pending, "", "Cancelar vuelve a las tarjetas")
-	_check_eq(Progress.points, 2, "y no gasta")
-	await _tap(inv.find_child("Plus_fuerza", true, false), "el \"+\" de Fuerza otra vez")
-	await _tap(inv.find_child("PointsConfirm", true, false), "Confirmar")
-	_check_eq(int(Progress.spent["fuerza"]), 1, "Confirmar sube la Fuerza")
+	main.call("_refresh_hud")
+	await _tap(main.hud.portrait, "el retrato")
+	_check(main.character.is_open() and main.character.current_view() == "atributos", "el retrato abre Personaje en Atributos")
+	var plus: Control = main.character.find_child("Plus_fuerza", true, false)
+	var at_plus: Vector2 = _screen_of(plus)
+	_touch(at_plus, true)
+	await _real(0.7)
+	_touch(at_plus, false)
+	await _real(0.1)
+	_check_eq(int(Progress.spent["fuerza"]), 1, "mantener el \"+\" sube la Fuerza")
 	_check_eq(Progress.points, 1, "y gasta un punto")
-	await _tap(inv.find_child("PointsDone", true, false), "Listo")
-	_check(not inv.equip.points_view, "Listo vuelve a lo puesto")
-	await _tap(inv.find_child("Tab_bolsa", true, false), "la Bolsa")
-	_check_eq(inv.current_tab(), "bolsa", "con puntos, las pestañas también andan")
+	await _tap(main.character.find_child("Close", true, false), "Cerrar Personaje")
+	_check(not main.character.is_open() and not paused, "Cerrar vuelve al juego")
+	await _real(0.4)
+	await _open_by_touch()
+	await _tap(inv.find_child("Tab_diario", true, false), "el Diario")
+	_check_eq(inv.current_tab(), "diario", "con puntos, las pestañas también andan")
 	await _close_by_touch()
 	await _walks("con un punto sin repartir")
 
@@ -88,12 +87,14 @@ func _initialize() -> void:
 		if (b as Button).text == tr("POINTS_HINT_GO"):
 			go = b
 	await _tap(go, "Repartir, en el aviso")
-	_check(not main.dialog.is_open() and inv.is_open() and paused, "el aviso lleva al menú, con el juego en pausa")
-	_check(inv.equip.points_view, "directo a los puntos")
+	_check(not main.dialog.is_open() and main.character.is_open() and paused, "el aviso lleva a Personaje, con el juego en pausa")
+	_check_eq(main.character.current_view(), "atributos", "directo a los puntos")
 	await _real(0.4)
-	await _tap(inv.find_child("Tab_diario", true, false), "el Diario")
-	_check_eq(inv.current_tab(), "diario", "las pestañas andan")
-	await _close_by_touch()
+	await _tap(main.character.find_child("View_equipo", true, false), "Equipo")
+	_check_eq(main.character.current_view(), "equipo", "las vistas andan")
+	await _tap(main.character.find_child("Close", true, false), "Cerrar Personaje")
+	_check(not main.character.is_open() and not paused, "y cierra")
+	await _real(0.3)
 	Main.points_hint = false
 	await _walks("después del aviso")
 
