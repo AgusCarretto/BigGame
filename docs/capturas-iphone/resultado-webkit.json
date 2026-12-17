@@ -1,0 +1,98 @@
+{
+  "motor": "webkit",
+  "dispositivo": "iPhone 13 horizontal",
+  "pasos": [
+    {
+      "paso": "pantalla de carga del juego",
+      "s": 4.9
+    },
+    {
+      "paso": "título",
+      "s": 5.7
+    },
+    {
+      "paso": "prólogo",
+      "s": 7.6
+    },
+    {
+      "paso": "casa (creación de personaje)",
+      "s": 13.6
+    },
+    {
+      "paso": "aldea",
+      "s": 38.7
+    },
+    {
+      "paso": "mazmorra (piso 1)",
+      "s": 46.9
+    }
+  ],
+  "memoria": {
+    "titulo": {
+      "wasm_mb": 95.8,
+      "wasm_max_mb": 95.8,
+      "texturas_gl_mb": 44.2,
+      "texturas_gl_max_mb": 52,
+      "audio_mb": 0,
+      "audio_copias_mb": 0,
+      "juego": {
+        "estatica": 0,
+        "texturas": 42.2,
+        "video": 52.4
+      }
+    },
+    "prologo": {
+      "wasm_mb": 95.8,
+      "wasm_max_mb": 95.8,
+      "texturas_gl_mb": 44.2,
+      "texturas_gl_max_mb": 52,
+      "audio_mb": 0,
+      "audio_copias_mb": 0,
+      "juego": {
+        "estatica": 0,
+        "texturas": 42.2,
+        "video": 52.4
+      }
+    },
+    "casa": {
+      "wasm_mb": 95.8,
+      "wasm_max_mb": 95.8,
+      "texturas_gl_mb": 35.6,
+      "texturas_gl_max_mb": 52,
+      "audio_mb": 0,
+      "audio_copias_mb": 0,
+      "juego": {
+        "estatica": 0,
+        "texturas": 16.3,
+        "video": 26.4
+      }
+    },
+    "aldea": {
+      "wasm_mb": 95.8,
+      "wasm_max_mb": 95.8,
+      "texturas_gl_mb": 49.3,
+      "texturas_gl_max_mb": 52,
+      "audio_mb": 0,
+      "audio_copias_mb": 0,
+      "juego": {
+        "estatica": 0,
+        "texturas": 37,
+        "video": 78.2
+      }
+    },
+    "mazmorra": {
+      "wasm_mb": 138,
+      "wasm_max_mb": 138,
+      "texturas_gl_mb": 57.2,
+      "texturas_gl_max_mb": 70.8,
+      "audio_mb": 0,
+      "audio_copias_mb": 0,
+      "juego": {
+        "estatica": 0,
+        "texturas": 68.2,
+        "video": 111.9
+      }
+    }
+  },
+  "segundos_hasta_titulo": 5.7
+}

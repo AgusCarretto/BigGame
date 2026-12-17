@@ -85,6 +85,12 @@ tools/       run_tests.ps1, export_web.ps1, serve_web.mjs, find_godot.ps1, scree
 - Menú de desarrollo: solo con el binario del editor o `-- --dev` (`DevMode`): F10 o 5 toques a la versión al pie del Menú. El menú del jugador es uno solo con pestañas (`InventoryPanel`; ver R3.6b); Volver al título está en Opciones.
 - Web: `powershell -File tools/export_web.ps1` y después `node tools/serve_web.mjs` (imprime la URL para el celular en la misma red).
 - itch.io: `powershell -File tools/publish_itch.ps1` exporta y hace `butler push` del zip al canal `html5` (juego en `tools/itch_target.txt`; `-DryRun` para probar). butler 15.32.0 está en `%LOCALAPPDATA%\butler` (de https://broth.itch.zone/butler/windows-amd64/15.32.0/archive/default, firmado por itch corp.); la sesión se abre una vez a mano con `butler login`.
+- GitHub Pages (versión instalable): `powershell -File tools/publish_pages.ps1` exporta, revisa las licencias y sube solo el build a un repo público aparte (`tools/pages_target.txt`; nunca el repo del código). `-DryRun` arma `build/pages/` sin subir; `-SkipExport` usa el export que ya está.
+- Pruebas del build web con Playwright (solo herramientas, `tools/web/`; la primera vez `npm install --prefix tools/web` y `npx --prefix tools/web playwright install webkit`):
+  - `node tools/web/probar_iphone.js [build] [salida] [--motor webkit|chromium|chromium-iphone]` recorre carga, título, prólogo, casa, aldea, piso 1 y mapa con toques, con capturas y memoria. Chromium usa el Edge instalado.
+  - `node tools/web/comparar.js <build A> <build B> --motor webkit|chromium|escritorio --veces 3` compara tiempo hasta el título, bajada y memoria.
+  - Es una aproximación: WebKit en Windows no tiene el límite de memoria del iPhone ni Web Audio.
+- Memoria en Godot (PC): `godot --headless --path . --script res://tools/medir_memoria.gd -- [salida.json]`.
 
 ## Combate (v0.1)
 
@@ -336,6 +342,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Test: `lore_test`. Capturas: `tools/capturas_r3_8.gd -- c`.
 - **Ajuste de R3.8 (v0.19.7):** el once es un chico recién desde el piso 3; la historia se reparte entre las zonas (`docs/decisiones-r3.8.md`, Ajuste). Las piedras al salir con el puzzle a medias: `tests/block_reset_test.gd`. Capturas: `tools/capturas_r3_8.gd -- d`.
 - **Último ajuste de textos (v0.19.8):** la mochila del aventurero y su nota clavada salen de `"mochila"` en la sala del JSON del piso (`DungeonFloor.pack_spot`; `LoreSpot.readable`). `DialogBox.open` mide los renglones con el texto entero. Capturas: `tools/capturas_r3_8.gd -- e`.
+- **Hito iPhone (v0.20.0):** decisiones y diagnóstico en `docs/decisiones-iphone.md`.
+  - Godot 4.7.2 exige WebAssembly SIMD: Safari desde iOS 16.4. La página lo detecta y lo dice.
+  - **Página propia** `web/shell.html` (preset `custom_html_shell`, `canvas_resize_policy=0`): requisitos, error en texto con el paso (`WebShell.step` en `core/web_shell.gd`), vigilantes de tiempo, área segura, "Girá el celular", cartel de instalar, wasm y pck en `.gz` y audio a 24 kHz en iPhone (`AUDIO_RATE`).
+  - **Memoria:** el título carga solo su ilustración; el prólogo, de a dos planos (`Prologue.AHEAD`, `prefetch`, `drop_prefetch`); la música, al sonar y nunca se suelta (Godot 4.7.2 no libera los samples de la web: no recargar un sonido); `Lighting.release()` en cada cambio de lugar.
+  - Los botones de piso del menú de desarrollo bajan de verdad (`floor_requested` → `Main._new_incursion`).
+  - Ícono: `tools/arte/icono.js`. Test: `web_iphone_test`.
 
 ## Pendiente de decidir
 

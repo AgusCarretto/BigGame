@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-16, al cerrar el último ajuste de textos de la zona 1. Versión **0.19.8** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-17, al cerrar el hito iPhone. Versión **0.20.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo demás se abre cuando hace falta.
 
@@ -62,6 +62,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.8c, historia en la mazmorra (v0.19.6):** el hilo "los Diez eran once": trece lecturas en los cinco pisos (inscripciones de los fundadores, notas de alguien que bajó después y un rayado de Leo), al menos una en el camino y una escondida por piso, dos que delatan una pared secreta; se leen con el botón de acción y nunca en pelea; Diario > Notas por piso con "?" lo que falta; Elías tiene una línea nueva con todo leído y el Rey vencido. El cuadro de diálogo crece con 3 renglones. → `docs/decisiones-r3.8.md`, `docs/capturas-r3/r3-8/c/`.
 - **Ajuste de R3.8 (v0.19.7):** que el once es un chico se descubre recién en el piso 3 (cambian las rayas del piso 1 y los platos del piso 2); el renglón lo raspó uno de los Diez, por culpa, y la zona 2 sigue con "cómo se llamaba el once"; la historia se reparte entre las zonas. El FPS ya estaba apagado por defecto (test); las piedras vuelven a su lugar al salir con el puzzle a medias (test nuevo en las 8 salas, sin arreglo). → `docs/decisiones-r3.8.md` (Ajuste), `docs/capturas-r3/r3-8/d/`.
 - **Último ajuste de textos de la zona 1 (v0.19.8):** las notas de letra apurada y la de la mochila son del aventurero que le enseñó a Ramiro (no de Alma); la nota está clavada en la pared al lado de la mochila, al pie de la pared norte de la sala del Gusano; Elías no acepta que fueran once y apoya la mano en el libro sin abrirlo; los platos, "en la pared, entre los hongos". Arreglo: el cuadro de 3 renglones no crecía si el anterior se cerraba a medio aparecer. → `docs/decisiones-r3.8.md` (Último ajuste), `docs/capturas-r3/r3-8/e/`.
+- **Hito iPhone (v0.20.0):** la causa más probable de que no cargue en iPhone es el iOS: Godot 4.7.2 exige WebAssembly SIMD, que Safari tiene desde iOS 16.4; ahora la página lo detecta y lo dice. Página propia con carga en porcentaje, error en texto (paso, mensaje, navegador, versión y memoria) en vez de girar para siempre, área segura, "Girá el celular" y cartel "Compartir › Agregar a inicio". Menos memoria sin que se note: el título y el prólogo cargan solo lo que muestran, la música al sonar, las normales se sueltan al cambiar de lugar y el audio en iPhone mezcla a 24 kHz. Se baja la mitad (wasm y pck en `.gz`). Versión instalable para GitHub Pages en un repo aparte (`tools/publish_pages.ps1`). → `docs/decisiones-iphone.md`, `docs/capturas-iphone/`.
 
 ## Decisiones vigentes más importantes
 
@@ -83,6 +84,7 @@ Resumidas; el detalle está en el doc de cada una.
 - **Historia:** etapas en `data/historia.json` (`Story`, `StoryDirector`); nada que adelante el giro. La biblia es `docs/diseno/historia.md` (tiene el giro: no mostrar a testers).
 - **Letra:** Pixel Operator HB, solo 16 y 32 px; todo texto por `tr()`. → `CLAUDE.md` (Letra).
 - **Pantalla:** 640×360, escala entera, Nearest; interpolación de física activa. → `CLAUDE.md` (Combate).
+- **Web:** sin hilos, página propia (`web/shell.html`), iPhone con iOS 16.4 o más. Lo grande se carga al usarse y se suelta después; los sonidos, no: en la web nunca se liberan, así que no se recargan. Sin service worker: cada versión en su carpeta. → `docs/decisiones-iphone.md`.
 
 ## Pendientes fuera del código
 
@@ -97,7 +99,10 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**EN CURSO: hito iPhone (v0.20.0), en la rama `hito-iphone`.** Seguir desde `docs/hito-iphone-en-curso.md` (diagnóstico, lo hecho y lo que falta).
+**Hito iPhone cerrado (v0.20.0)** (pedido del 2026-12-16, en `docs/decisiones-iphone.md`). Falta lo que no se puede probar acá:
+- que el hermano lo pruebe en su iPhone (lista de pasos en `docs/decisiones-iphone.md` §5; en itch necesita la contraseña de la página);
+- crear el repo público del build y publicar la primera vez (pasos en el mismo doc, §6).
+- Si en el iPhone sale el cartel de error, el texto que muestra (botón Copiar) dice en qué paso y con cuánta memoria: con eso se sigue.
 
 **R3 en curso** (mejoras grandes antes de la zona 2; pedido completo en `docs/decisiones-r3.md`). Hecho: R3.0, R3.1, R3.2, la muestra de R3.3, R3.4a (luz 2D en la mazmorra), la muestra del camino B (R3.4b), R3.5 (luz, interiores y plaza), R3.6a (ojos nuevos), R3.6b (menú nuevo), R3.6c (el menú en el juego), R3.7a (corazones), R3.7b (atributos), R3.7c (dash aprendido), R3.8a (errores e interfaz), R3.8b (mundo) y R3.8c (historia en la mazmorra).
 
