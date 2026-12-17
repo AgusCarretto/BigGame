@@ -4687,7 +4687,22 @@
 		{
 			"archivo": "assets/propio/icono.png",
 			"pieza": "propio_icono",
-			"descripcion": "ícono del juego (espada delante de la cueva), dibujado por tools/arte/icono.js"
+			"descripcion": "ícono del juego (un sello de piedra con su marca que brilla), dibujado por tools/arte/icono.js"
+		},
+		{
+			"archivo": "assets/propio/logo_es.png",
+			"pieza": "propio_logo",
+			"descripcion": "logo del juego en español (letras de piedra y la ronda de los diez sellos), dibujado por tools/arte/logo.js"
+		},
+		{
+			"archivo": "assets/propio/logo_en.png",
+			"pieza": "propio_logo",
+			"descripcion": "logo del juego en inglés (letras de piedra y la ronda de los diez sellos), dibujado por tools/arte/logo.js"
+		},
+		{
+			"archivo": "assets/propio/titulo_botones.png",
+			"pieza": "propio_titulo_botones",
+			"descripcion": "botones del título (cuero, ribete de oro viejo y remaches de piedra), dibujados por tools/arte/logo.js"
 		}
 	],
 	"externos": [

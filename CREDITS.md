@@ -1,4 +1,4 @@
-# Créditos
+# Créditos de Los Diez Sellos (The Ten Seals)
 
 Generado por `node tools/arte/importar.js`: no editar a mano.
 
@@ -837,12 +837,16 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Archivos: 1
 
 - **propio_icono**: Carretto.Inc
-  - Fuente: ícono del juego (espada delante de la cueva), dibujado por tools/arte/icono.js
+  - Fuente: ícono del juego (un sello de piedra con su marca que brilla), dibujado por tools/arte/icono.js
   - Archivos: 1
 
 - **propio_sonido_lectura**: Carretto.Inc
   - Fuente: sonido de leer el pergamino, sintetizado por tools/arte/musica.js
   - Archivos: 1
+
+- **propio_logo**: Carretto.Inc
+  - Fuente: logo del juego en inglés (letras de piedra y la ronda de los diez sellos), dibujado por tools/arte/logo.js
+  - Archivos: 2
 
 - **propio_sonido_menu_abrir**: Carretto.Inc
   - Fuente: sonido de abrir el menú, sintetizado por tools/arte/musica.js
@@ -987,6 +991,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 - **propio_simbolos**: Carretto.Inc
   - Fuente: flechas, tilde y cruz para la letra del juego, dibujados por tools/arte/simbolos.js
   - Archivos: 2
+
+- **propio_titulo_botones**: Carretto.Inc
+  - Fuente: botones del título (cuero, ribete de oro viejo y remaches de piedra), dibujados por tools/arte/logo.js
+  - Archivos: 1
 
 - **propio_sonido_victoria**: Carretto.Inc
   - Fuente: victoria corta al vencer a un jefe, sintetizada por tools/arte/musica.js

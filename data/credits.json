@@ -4822,7 +4822,7 @@
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
-		"fuentes": "ícono del juego (espada delante de la cueva), dibujado por tools/arte/icono.js"
+		"fuentes": "ícono del juego (un sello de piedra con su marca que brilla), dibujado por tools/arte/icono.js"
 	},
 	{
 		"archivo": "assets/propio/lectura.wav",
@@ -4831,6 +4831,22 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "sonido de leer el pergamino, sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/logo_en.png",
+		"pieza": "propio_logo",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "logo del juego en inglés (letras de piedra y la ronda de los diez sellos), dibujado por tools/arte/logo.js"
+	},
+	{
+		"archivo": "assets/propio/logo_es.png",
+		"pieza": "propio_logo",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "logo del juego en español (letras de piedra y la ronda de los diez sellos), dibujado por tools/arte/logo.js"
 	},
 	{
 		"archivo": "assets/propio/menu_abrir.wav",
@@ -5175,6 +5191,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "suelo de tierra apisonada de las minas (cuatro tiles), dibujado por tools/arte/minas.js"
+	},
+	{
+		"archivo": "assets/propio/titulo_botones.png",
+		"pieza": "propio_titulo_botones",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "botones del título (cuero, ribete de oro viejo y remaches de piedra), dibujados por tools/arte/logo.js"
 	},
 	{
 		"archivo": "assets/propio/vasijas.png",

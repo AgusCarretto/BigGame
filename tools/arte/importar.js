@@ -320,7 +320,10 @@ const byPiece = new Map();
 for (const c of credits) { if (!byPiece.has(c.pieza)) byPiece.set(c.pieza, { ...c, archivos: [] }); byPiece.get(c.pieza).archivos.push(c.archivo); }
 const byLic = {};
 for (const p of byPiece.values()) (byLic[p.licencia] ||= []).push(p);
-let md = '# Créditos\n\nGenerado por `node tools/arte/importar.js`: no editar a mano.\n';
+// R3.10a: el nombre del juego sale de i18n/textos.csv (GAME_NAME: inglés, español), el único lugar donde está.
+const gameName = /^GAME_NAME,([^,\r\n]*),([^\r\n]*)$/m.exec(fs.readFileSync(path.join(ROOT, 'i18n/textos.csv'), 'utf8'));
+if (!gameName) die('falta GAME_NAME en i18n/textos.csv');
+let md = `# Créditos de ${gameName[2]} (${gameName[1]})\n\nGenerado por \`node tools/arte/importar.js\`: no editar a mano.\n`;
 for (const lic of Object.keys(byLic).sort()) {
   md += `\n## ${lic}\n`;
   for (const p of byLic[lic]) md += `\n- **${p.pieza}**: ${p.autores}${p.fuentes ? `\n  - Fuente: ${p.fuentes}` : ''}${/^sin confirmar/i.test(p.verificacion) ? `\n  - Licencia sin confirmar: ${p.verificacion}` : ''}\n  - Archivos: ${p.archivos.length}\n`;

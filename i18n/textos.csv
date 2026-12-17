@@ -175,6 +175,8 @@ BAG_SLOT_ARMOR,Armor,Armadura
 BAG_WORN,Equipped,Puesto
 BAG_EQUIP,Equip,Equipar
 BAG_MAT_DESC,Sell it to Rosa or use it at the smithy.,Vendéselo a Rosa o usalo en la herrería.
+GAME_NAME,The Ten Seals,Los Diez Sellos
+GAME_SHORT,Ten Seals,Diez Sellos
 LOADING,Loading…,Cargando…
 LOADING_PERCENT,Loading… %d%%,Cargando… %d %%
 TITLE_NEW,New game,Nueva partida
