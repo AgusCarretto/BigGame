@@ -6,6 +6,8 @@ extends CanvasLayer
 ## GameMenu), así que nunca aparece en el juego exportado.
 
 signal room_requested(id: String)
+## Bajar al piso n con una incursión nueva, como desde la boca (el piso de salas si existe).
+signal floor_requested(n: int)
 signal reset_dummy_requested
 ## Disparador de prueba de la mazmorra: abre todas las puertas de la sala actual.
 signal open_doors_requested
@@ -38,7 +40,7 @@ func _ready() -> void:
 		b.tooltip_text = tr("MENU_FLOOR_N") % (n + 1)
 		b.custom_minimum_size = Vector2(42, 34)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(_go.bind("piso%d" % (n + 1)))
+		b.pressed.connect(_go_floor.bind(n + 1))
 		floors_row.add_child(b)
 	# De a dos por fila, para que entre en la pantalla.
 	var rooms_row: HBoxContainer = _row(box)
@@ -99,6 +101,11 @@ func close() -> void:
 func toggle_hitboxes() -> void:
 	HitboxDebug.enabled = not HitboxDebug.enabled
 	_refresh()
+
+
+func _go_floor(n: int) -> void:
+	close()
+	floor_requested.emit(n)
 
 
 func _go(id: String) -> void:

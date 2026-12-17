@@ -147,6 +147,7 @@ func _ready() -> void:
 	panel.retry_pressed.connect(_on_retry)
 	panel.next_pressed.connect(func() -> void: go_to("pruebas"))
 	menu.room_requested.connect(go_to)
+	menu.floor_requested.connect(_new_incursion)
 	game_menu = GameMenu.new()
 	game_menu.name = "GameMenu"
 	game_menu.hub = inventory
