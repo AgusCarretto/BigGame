@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Publica SOLO el build web de BigGame (no el código) en un repo público aparte, servido por GitHub Pages.
 
@@ -12,7 +12,8 @@
      vieja aunque el navegador tenga la página guardada (GitHub Pages guarda 10 min). Sin service worker: no queda
      nada cacheado para siempre.
   4. Clona el repo de destino en build/pages-repo, reemplaza su contenido (conserva la carpeta de la versión anterior,
-     para quien tenga la página vieja abierta) y hace commit y push.
+     para quien tenga la página vieja abierta) y lo sube como un solo commit sin historia a la rama main (push
+     forzado: cada versión pesa ~57 MB y el repo del build no necesita las viejas).
 
   El repo de destino sale de -Repo o de tools/pages_target.txt (una línea, la URL .git). El repo BigGame no se toca.
 
@@ -40,11 +41,11 @@ $settings = Get-Content -Raw -Encoding UTF8 (Join-Path $project "project.godot")
 if ($settings -notmatch 'config/version="([^"]+)"') { throw "project.godot no tiene config/version." }
 $version = $Matches[1]
 foreach ($f in @("index.html", "index.js", "index.wasm", "index.pck", "CREDITS.md")) {
-    if (-not (Test-Path (Join-Path $web $f))) { throw "Falta build/web/$f: exportá primero (sin -SkipExport)." }
+    if (-not (Test-Path (Join-Path $web $f))) { throw "Falta build/web/${f}: exportá primero (sin -SkipExport)." }
 }
 
 # --- Licencias: ¿se puede distribuir el build en una web pública? ---
-$packs = Get-Content -Raw -Encoding UTF8 (Join-Path $project "docs\licencias\packs.json") | ConvertFrom-Json
+$packs = (Get-Content -Raw -Encoding UTF8 (Join-Path $project "docs\licencias\packs.json") | ConvertFrom-Json).packs
 foreach ($p in $packs.PSObject.Properties) {
     if (-not $p.Value.distribucion_web) {
         throw "El pack '$($p.Name)' no tiene ""distribucion_web"": true en docs/licencias/packs.json: confirmá en su licencia que permite publicar el build en una web pública antes de subirlo."
@@ -108,15 +109,13 @@ $origin = (& git -C $project remote get-url origin 2>$null)
 if ($origin -and ($origin.Trim().TrimEnd('/') -replace '\.git$', '') -eq ($Repo.Trim().TrimEnd('/') -replace '\.git$', '')) {
     throw "El repo de destino es el mismo del código. El build va en un repo aparte."
 }
+# git escribe avisos por stderr (por ejemplo, al clonar un repo vacío): que no corten el script; se mira el código.
+$ErrorActionPreference = "Continue"
 $clone = Join-Path $project "build\pages-repo"
-if (Test-Path (Join-Path $clone ".git")) {
-    & git -C $clone fetch -q origin
-    & git -C $clone reset -q --hard "@{u}" 2>$null
-} else {
-    if (Test-Path $clone) { Remove-Item -Recurse -Force $clone }
-    & git clone -q $Repo $clone
-    if ($LASTEXITCODE -ne 0) { throw "No pude clonar $Repo (¿existe y tenés permiso?)." }
-}
+if (Test-Path $clone) { Remove-Item -Recurse -Force $clone }
+# Sin autocrlf desde el clon: el build (y la versión anterior que se conserva) se sube byte por byte.
+& git clone -q --depth 1 -c core.autocrlf=false $Repo $clone 2>&1 | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "No pude clonar $Repo (¿existe y tenés permiso?)." }
 # La versión que tenía publicada (para no romperle la página a quien la tenga abierta) se conserva una vuelta más.
 $previous = ""
 $oldIndex = Join-Path $clone "index.html"
@@ -124,9 +123,11 @@ if ((Test-Path $oldIndex) -and ((Get-Content -Raw -Encoding UTF8 $oldIndex) -mat
 Get-ChildItem -Force $clone | Where-Object { $_.Name -ne ".git" -and $_.Name -ne $previous } | Remove-Item -Recurse -Force
 Copy-Item -Recurse -Force (Join-Path $site "*") $clone
 Copy-Item -Force (Join-Path $site ".nojekyll") $clone
+# Un solo commit, sin historia: cada versión pesa ~57 MB y el repo del build no necesita las viejas.
+& git -C $clone checkout -q --orphan publicar 2>&1 | Out-Null
 & git -C $clone add -A
 & git -C $clone commit -q -m "BigGame v$version"
-if ($LASTEXITCODE -ne 0) { Write-Host "No había cambios para subir."; exit 0 }
-& git -C $clone push -q
+if ($LASTEXITCODE -ne 0) { throw "git commit falló (¿falta configurar user.name y user.email?)." }
+& git -C $clone push -q -f origin HEAD:main 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "git push falló." }
-Write-Host "Publicado v$version en $Repo. GitHub Pages tarda 1 o 2 minutos en actualizarse."
+Write-Host "Publicado v$version en $Repo (rama main). GitHub Pages tarda 1 o 2 minutos en actualizarse."
