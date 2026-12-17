@@ -58,7 +58,32 @@ func _title_shots() -> void:
 
 
 func _prologue_shots() -> void:
-	pass
+	for l: String in ["es", "en"]:
+		_lang(l)
+		var s: Node = root.get_node_or_null("Settings")
+		if s:
+			s.call("forget_seen", Prologue.TIP_ID)
+		var p := Prologue.new()
+		root.add_child(p)
+		await process_frame
+		await _shot("prologo_%s_0_cargando" % l)
+		for i: int in p.frame_count():
+			# La última frase del plano, ya con el subtítulo entero (en el plano 1 también se ve "Tocá para seguir").
+			var last: Dictionary = {}
+			for c: Dictionary in p.cues():
+				if int(c["plano"]) == i:
+					last = c
+			p.seek(float(last["desde"]) + 0.3)
+			await _wait(0.6)
+			await _shot("prologo_%s_%d" % [l, i + 1])
+		p.seek(p.length() + 0.8)
+		await _wait(0.4)
+		await _shot("prologo_%s_6_logo" % l)
+		p.next()
+		await process_frame
+		await _shot("prologo_%s_7_cargando_casa" % l)
+		p.queue_free()
+		await _wait(0.2)
 
 
 func _shot(name: String) -> void:
