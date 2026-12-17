@@ -410,3 +410,61 @@ king('assets/propio/musica_rey_furia.wav', 118, true);
   T.note(0, 0.012, 1250, { wave: 'sine', vol: 0.12, a: 0.001, d: 0.02, s: 0.1, r: 0.02 });
   save('assets/propio/menu_pestana.wav', T.buf, 0.4);
 })();
+// --- R3.9: los premios. Un motivo propio (Do, Sol, Mi, La: sube una quinta, baja, y salta a la sexta) que cada
+// premio completa un poco más: el nivel dice las tres primeras notas, el pedazo de corazón las cuatro y una
+// cadencia, el corazón entero el motivo dos veces, armonizado, y un acorde largo. Mono, 22 kHz y cortos (en la web
+// Godot guarda cada sonido descomprimido y nunca lo suelta: docs/decisiones-iphone.md). 'nota' es una campanita
+// que se reusa con otro tono (cada punto de atributo, cada corazón que se llena).
+(function premios() {
+  const bell = (T, t, f, vol, len = 0.5) => {
+    T.note(t, 0.02, f, { wave: 'sine', vol, a: 0.002, d: len, s: 0.0, r: len * 0.6 });
+    T.note(t, 0.02, f * 2, { wave: 'sine', vol: vol * 0.35, a: 0.002, d: len * 0.4, s: 0.0, r: len * 0.3 });
+    T.note(t, 0.02, f * 3.01, { wave: 'sine', vol: vol * 0.12, a: 0.002, d: len * 0.2, s: 0.0, r: len * 0.2 });
+  };
+  const lead = { wave: 'pulse', mix: ['tri', 0.65], a: 0.008, d: 0.1, s: 0.55, r: 0.12 };
+  // La nota (0,4 s): Do5, campana con un brillo arriba.
+  let T = track(0.4);
+  bell(T, 0, freq('C5'), 0.3, 0.32);
+  save('assets/propio/nota.wav', T.buf, 0.5);
+  // Nivel (0,95 s): Do Sol Mi rápidas y Sol arriba con el acorde.
+  T = track(0.95);
+  [['C5', 0], ['G5', 0.09], ['E5', 0.18]].forEach(([n, t]) => T.note(t, 0.08, freq(n), { ...lead, vol: 0.12 }));
+  for (const [n, v] of [['G5', 0.12], ['E5', 0.07], ['C5', 0.07], ['C4', 0.1]])
+    T.note(0.28, 0.35, freq(n), { ...lead, vol: v, d: 0.25, s: 0.4, r: 0.3 });
+  bell(T, 0.28, freq('C6'), 0.08, 0.4);
+  T.echo(0.12, 0.25, 0.2);
+  T.soften(6000);
+  save('assets/propio/fanfarria_nivel.wav', T.buf, 0.55);
+  // Pedazo de corazón (1,7 s): el motivo entero, más despacio, y una cadencia Fa → Do con campana.
+  T = track(1.7);
+  [['C5', 0], ['G5', 0.14], ['E5', 0.28], ['A5', 0.42]].forEach(([n, t]) => T.note(t, 0.12, freq(n), { ...lead, vol: 0.12 }));
+  for (const [n, v] of [['F5', 0.08], ['A4', 0.06], ['F3', 0.09]]) T.note(0.58, 0.22, freq(n), { ...lead, vol: v, d: 0.2, s: 0.5, r: 0.15 });
+  for (const [n, v] of [['G5', 0.11], ['E5', 0.07], ['C5', 0.07], ['C3', 0.1]])
+    T.note(0.82, 0.5, freq(n), { ...lead, vol: v, d: 0.4, s: 0.45, r: 0.4, vib: 0.005 });
+  bell(T, 0.82, freq('C6'), 0.1, 0.7);
+  T.echo(0.15, 0.28, 0.22);
+  T.soften(5500);
+  save('assets/propio/fanfarria_pedazo.wav', T.buf, 0.55);
+  // Corazón entero (3,6 s): el motivo, su respuesta una cuarta arriba (Fa Do La Re), un pasaje que sube y el acorde
+  // largo de Do con la campana arriba. Bajo y armonía debajo de cada frase.
+  T = track(3.6);
+  const step = 0.17;
+  const phrase = (t0, notes, bass) => {
+    notes.forEach((n, i) => T.note(t0 + i * step, step * 0.85, freq(n), { ...lead, vol: 0.12 }));
+    T.note(t0, step * 4, freq(bass), { wave: 'tri', vol: 0.14, a: 0.02, d: 0.3, s: 0.7, r: 0.15 });
+  };
+  phrase(0, ['C5', 'G5', 'E5', 'A5'], 'C3');
+  phrase(step * 4, ['F5', 'C6', 'A5', 'D6'], 'F2');
+  const run = ['G5', 'A5', 'B5', 'D6'];
+  run.forEach((n, i) => T.note(step * 8 + i * 0.09, 0.08, freq(n), { ...lead, vol: 0.1 }));
+  T.note(step * 8, 0.36, freq('G2'), { wave: 'tri', vol: 0.14, a: 0.02, d: 0.3, s: 0.7, r: 0.1 });
+  const end = step * 8 + 0.4;
+  for (const [n, v] of [['E6', 0.1], ['C6', 0.09], ['G5', 0.07], ['E5', 0.06], ['C4', 0.1], ['C3', 0.12]])
+    T.note(end, 1.3, freq(n), { ...lead, vol: v, d: 0.8, s: 0.4, r: 0.8, vib: 0.006 });
+  bell(T, end, freq('C6'), 0.12, 1.2);
+  bell(T, end + 0.3, freq('G6'), 0.06, 0.8);
+  T.note(end, 0.05, freq('C2'), { wave: 'sine', vol: 0.35, a: 0.003, d: 0.3, s: 0.2, r: 0.4 });
+  T.echo(0.17, 0.3, 0.24);
+  T.soften(5200);
+  save('assets/propio/fanfarria_corazon.wav', T.buf, 0.6);
+})();

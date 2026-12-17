@@ -4665,6 +4665,26 @@
 			"descripcion": "sonido de cambiar de pestaña en el menú, sintetizado por tools/arte/musica.js"
 		},
 		{
+			"archivo": "assets/propio/nota.wav",
+			"pieza": "propio_sonido_nota",
+			"descripcion": "campanita de los premios (cada punto de atributo, cada corazón que se llena), sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/fanfarria_nivel.wav",
+			"pieza": "propio_sonido_fanfarria_nivel",
+			"descripcion": "fanfarria corta de subir de nivel, sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/fanfarria_pedazo.wav",
+			"pieza": "propio_sonido_fanfarria_pedazo",
+			"descripcion": "fanfarria del pedazo de corazón, sintetizado por tools/arte/musica.js"
+		},
+		{
+			"archivo": "assets/propio/fanfarria_corazon.wav",
+			"pieza": "propio_sonido_fanfarria_corazon",
+			"descripcion": "fanfarria del corazón entero, sintetizado por tools/arte/musica.js"
+		},
+		{
 			"archivo": "assets/propio/icono.png",
 			"pieza": "propio_icono",
 			"descripcion": "ícono del juego (espada delante de la cueva), dibujado por tools/arte/icono.js"

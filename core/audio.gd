@@ -81,6 +81,9 @@ var _music_tween: Tween
 var waiting_for_gesture: bool = OS.has_feature("web")
 ## Lo último que se pidió mientras se esperaba el gesto: { "stream", "id" } ({} = nada).
 var _pending_music: Dictionary = {}
+## Cuánto está agachada la música ahora (dB, 0 o negativo): ver duck().
+var _duck_db: float = 0.0
+var _duck_tween: Tween
 
 
 func _init() -> void:
@@ -391,11 +394,43 @@ func _kill_music_tween() -> void:
 
 # --- Volúmenes ---------------------------------------------------------------
 
+## Agacha la música `db` decibeles (negativo) en `fade` segundos, encima del volumen que eligió el jugador: para
+## que se oiga una fanfarria. Baja el volumen del bus (anda en la web, donde los efectos de bus no se aplican a la
+## música) y corre aunque el juego esté en pausa. `unduck` la devuelve.
+func duck(db: float, fade: float = 0.25) -> void:
+	_tween_duck(clampf(db, VOLUME_DB_LIMITS.x, 0.0), fade)
+
+
+func unduck(fade: float = 0.6) -> void:
+	_tween_duck(0.0, fade)
+
+
+## Cuánto está agachada la música (dB; 0 = nada).
+func ducked_db() -> float:
+	return _duck_db
+
+
+func _tween_duck(to: float, fade: float) -> void:
+	if _duck_tween != null and _duck_tween.is_valid():
+		_duck_tween.kill()
+	_duck_tween = null
+	if fade <= 0.0 or not is_inside_tree():
+		_set_duck(to)
+		return
+	_duck_tween = create_tween()
+	_duck_tween.tween_method(_set_duck, _duck_db, to, fade)
+
+
+func _set_duck(db: float) -> void:
+	_duck_db = db
+	apply_settings()
+
+
 ## Pasa a los buses los volúmenes y el silencio de Settings. Volumen 0 mutea el bus (en vez de -inf dB).
 func apply_settings() -> void:
 	if settings == null:
 		return
-	_set_bus_volume(MUSIC_BUS, settings.music_volume, _music_gain_db)
+	_set_bus_volume(MUSIC_BUS, settings.music_volume, _music_gain_db + _duck_db)
 	_set_bus_volume(SFX_BUS, settings.sfx_volume)
 	AudioServer.set_bus_mute(AudioServer.get_bus_index(MASTER_BUS), settings.muted)
 

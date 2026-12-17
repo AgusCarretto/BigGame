@@ -4617,6 +4617,30 @@
 		"fuentes": "estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js"
 	},
 	{
+		"archivo": "assets/propio/fanfarria_corazon.wav",
+		"pieza": "propio_sonido_fanfarria_corazon",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "fanfarria del corazón entero, sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/fanfarria_nivel.wav",
+		"pieza": "propio_sonido_fanfarria_nivel",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "fanfarria corta de subir de nivel, sintetizado por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/fanfarria_pedazo.wav",
+		"pieza": "propio_sonido_fanfarria_pedazo",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "fanfarria del pedazo de corazón, sintetizado por tools/arte/musica.js"
+	},
+	{
 		"archivo": "assets/propio/farol_pared.png",
 		"pieza": "propio_farol_pared",
 		"licencia": "propio",
@@ -4927,6 +4951,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "música de la pelea con el Rey Esqueleto (fases 1 y 2), compuesta por tools/arte/musica.js"
+	},
+	{
+		"archivo": "assets/propio/nota.wav",
+		"pieza": "propio_sonido_nota",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "campanita de los premios (cada punto de atributo, cada corazón que se llena), sintetizado por tools/arte/musica.js"
 	},
 	{
 		"archivo": "assets/propio/osario.png",

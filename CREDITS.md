@@ -744,6 +744,18 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: escudo del Rey Esqueleto, dibujado por tools/arte/rey.js
   - Archivos: 1
 
+- **propio_sonido_fanfarria_corazon**: Carretto.Inc
+  - Fuente: fanfarria del corazón entero, sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_fanfarria_nivel**: Carretto.Inc
+  - Fuente: fanfarria corta de subir de nivel, sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_fanfarria_pedazo**: Carretto.Inc
+  - Fuente: fanfarria del pedazo de corazón, sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
 - **propio_gelatina**: Carretto.Inc
   - Fuente: material gelatina, dibujado por tools/arte/iconos.js
   - Archivos: 1
@@ -886,6 +898,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_musica_rey**: Carretto.Inc
   - Fuente: música de la pelea con el Rey Esqueleto (fases 1 y 2), compuesta por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_sonido_nota**: Carretto.Inc
+  - Fuente: campanita de los premios (cada punto de atributo, cada corazón que se llena), sintetizado por tools/arte/musica.js
   - Archivos: 1
 
 - **propio_sonido_paso_madera_1**: Carretto.Inc

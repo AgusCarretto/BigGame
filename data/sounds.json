@@ -343,6 +343,46 @@
 			],
 			"volume_db": -9
 		},
+		"nota": {
+			"files": [
+				"res://assets/propio/nota.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -6
+		},
+		"fanfare_level": {
+			"files": [
+				"res://assets/propio/fanfarria_nivel.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -4
+		},
+		"fanfare_piece": {
+			"files": [
+				"res://assets/propio/fanfarria_pedazo.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -4
+		},
+		"fanfare_heart": {
+			"files": [
+				"res://assets/propio/fanfarria_corazon.wav"
+			],
+			"pitch": [
+				1,
+				1
+			],
+			"volume_db": -3
+		},
 		"menu_tab": {
 			"files": [
 				"res://assets/propio/menu_pestana.wav"
