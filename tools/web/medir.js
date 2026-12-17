@@ -31,7 +31,14 @@
   const AC = window.AudioContext || window.webkitAudioContext;
   if (AC) {
     const oc = AC.prototype.createBuffer;
-    AC.prototype.createBuffer = function (ch, len, rate) { M.audio += ch * len * 4; M.audioN++; return oc.apply(this, arguments); };
+    // audio: lo registrado como sample (queda para siempre en Godot 4.7.2). Godot además copia el buffer entero en
+    // cada reproducción (_duplicateAudioBuffer): esas copias viven mientras suena y se suman aparte (acumulado).
+    AC.prototype.createBuffer = function (ch, len, rate) {
+      const bytes = ch * len * 4;
+      M.audioRate = this.sampleRate;
+      if (/register_stream/.test(new Error().stack || '')) { M.audio += bytes; M.audioN++; } else M.audioCopias = (M.audioCopias || 0) + bytes;
+      return oc.apply(this, arguments);
+    };
   }
   setInterval(() => {
     let w = 0;

@@ -7,7 +7,8 @@
 //
 // Uso (desde la raíz):
 //   npm install --prefix tools/web            (la primera vez; después: npx --prefix tools/web playwright install webkit)
-//   node tools/web/probar_iphone.js [carpeta del build] [carpeta de salida] [--motor webkit|chromium] [--sin-mazmorra]
+//   node tools/web/probar_iphone.js [carpeta del build] [carpeta de salida] [--motor webkit|chromium|chromium-iphone] [--sin-mazmorra]
+// chromium-iphone: Chromium (con audio) que se presenta como iPhone, para ver lo que la página hace distinto en iOS.
 // Por defecto prueba build/web y deja todo en build/prueba-iphone/. La mazmorra se alcanza con el menú de desarrollo,
 // que esta prueba prende solo para sí (le agrega --dev a la configuración de la página que sirve; el build no cambia).
 const path = require('path');
@@ -44,9 +45,10 @@ function serve(root) {
   fs.mkdirSync(OUT, { recursive: true });
   const server = await serve(BUILD);
   const url = `http://127.0.0.1:${server.address().port}/`;
-  const browserType = ENGINE === 'chromium' ? chromium : webkit;
+  const browserType = ENGINE.startsWith('chromium') ? chromium : webkit;
   const device = ENGINE === 'chromium' ? devices['Pixel 7 landscape'] : devices['iPhone 13 landscape'];
-  const browser = await browserType.launch();
+  // Chromium: el Edge instalado (mismo motor que Chrome en Android), sin bajar otro navegador.
+  const browser = await browserType.launch(ENGINE.startsWith('chromium') ? { channel: 'msedge' } : {});
   const ctx = await browser.newContext({ ...device });
   await ctx.addInitScript({ path: path.join(__dirname, 'medir.js') });
   const page = await ctx.newPage();
@@ -93,8 +95,8 @@ function serve(root) {
   async function mem(label) {
     const m = await page.evaluate(() => ({ ...window.__mem, juego: window.bgDiag && window.bgDiag.mem }));
     const mb = (x) => Math.round((x / 1048576) * 10) / 10;
-    results.memoria[label] = { wasm_mb: mb(m.wasm), wasm_max_mb: mb(m.wasmMax), texturas_gl_mb: mb(m.tex), texturas_gl_max_mb: mb(m.texMax), audio_mb: mb(m.audio), juego: m.juego };
-    say(`memoria ${label}: wasm ${mb(m.wasm)} MB, texturas GL ${mb(m.tex)} MB, audio ${mb(m.audio)} MB${m.juego ? `, juego ${JSON.stringify(m.juego)}` : ''}`);
+    results.memoria[label] = { wasm_mb: mb(m.wasm), wasm_max_mb: mb(m.wasmMax), texturas_gl_mb: mb(m.tex), texturas_gl_max_mb: mb(m.texMax), audio_mb: mb(m.audio), audio_copias_mb: mb(m.audioCopias || 0), juego: m.juego };
+    say(`memoria ${label}: wasm ${mb(m.wasm)} MB, texturas GL ${mb(m.tex)} MB, audio ${mb(m.audio)} MB${m.audioRate ? ` a ${m.audioRate} Hz` : ''} (copias al sonar, acumulado: ${mb(m.audioCopias || 0)} MB)${m.juego ? `, juego ${JSON.stringify(m.juego)}` : ''}`);
   }
   async function until(fn, ms, what) {
     const end = Date.now() + ms;
@@ -122,7 +124,7 @@ function serve(root) {
   await shot('03-titulo');
   await mem('titulo');
 
-  await tap(320, 207, 'Nueva partida');
+  await tap((await at(0, 0)).vw / 2, 207, 'Nueva partida');
   await until(step('juego:prologo'), 10000, 'prólogo');
   await page.waitForTimeout(2500);
   await shot('04-prologo');
