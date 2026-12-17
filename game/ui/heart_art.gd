@@ -5,7 +5,8 @@ class_name HeartArt
 ##   abajo a la izquierda: con 2 queda la mitad izquierda, el medio corazón de siempre;
 ## - `flash(i)`: el cuarto i en blanco (se dibuja encima al perderlo);
 ## - `glow()`: un aro de 14×12 para el latido y al completar un corazón;
-## - `piece(n)`: el ícono de los pedazos juntados (n de 4), un corazón partido en cruz.
+## - `piece(n)`: el ícono de los pedazos juntados (n de 4), un corazón partido en cruz;
+## - `quarter(k)`: un solo pedazo (el cuarto k, con su contorno): el que se levanta al encontrarlo (R3.9b).
 ## Todo en enteros: nunca se escala (con escala suelta los píxeles quedan desparejos).
 
 const W: int = 12
@@ -36,6 +37,7 @@ static var _hearts: Array[ImageTexture] = []
 static var _flash: Array[ImageTexture] = []
 static var _glow: ImageTexture
 static var _pieces: Array[ImageTexture] = []
+static var _quarters: Array[ImageTexture] = []
 
 
 ## A qué cuarto (0..3 en el orden de llenado) pertenece un píxel de adentro.
@@ -116,3 +118,24 @@ static func piece(n: int) -> ImageTexture:
 						img.set_pixel(x, y, OUTLINE.lightened(0.15))
 			_pieces.append(ImageTexture.create_from_image(img))
 	return _pieces[clampi(n, 0, 4)]
+
+
+## Un pedazo suelto: el cuarto k relleno, con contorno donde toca el borde del corazón o la cruz de las juntas.
+static func quarter(k: int) -> ImageTexture:
+	if _quarters.is_empty():
+		for q: int in 4:
+			var img := Image.create(W, H, false, Image.FORMAT_RGBA8)
+			for y: int in H:
+				for x: int in W:
+					if inside(x, y) and quarter_of(x, y) == q:
+						var cut: bool = (y == 4 or x == W / 2)
+						img.set_pixel(x, y, OUTLINE if cut else _fill(x, y))
+					elif edge(x, y):
+						for d: Vector2i in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1)]:
+							var nx: int = x + d.x
+							var ny: int = y + d.y
+							if nx >= 0 and ny >= 0 and nx < W and ny < H and inside(nx, ny) and quarter_of(nx, ny) == q:
+								img.set_pixel(x, y, OUTLINE)
+								break
+			_quarters.append(ImageTexture.create_from_image(img))
+	return _quarters[clampi(k, 0, 3)]

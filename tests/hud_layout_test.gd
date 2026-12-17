@@ -9,10 +9,11 @@ func _initialize() -> void:
 	await _frames(3)
 	main.go_to("piso5")
 	await _frames(4)
-	# Los peores casos: vida de 3 cifras, oro y oro de la bajada de 4, nombre largo y un aviso de dos renglones.
+	# Los peores casos: 20 corazones (dos filas, R3.9a), oro y oro de la bajada de 4, nombre largo y un aviso de dos
+	# renglones.
 	main.hud.set_hero_name("Maximiliana")
 	main.hud.set_gold(9999, 9999)
-	main.player.get_health().setup(999)
+	main.player.get_health().setup(Hearts.HEART * 20)
 	main.hud.set_place(tr("FLOOR_N") % 5)
 	main.toast.show_text(tr("LEVEL_UP") % [12, 24])
 	await _frames(2)
@@ -22,6 +23,8 @@ func _initialize() -> void:
 		"aviso": main.toast.screen_rect(),
 		"barra del jefe": main.boss_bar.screen_rect(),
 		"Menú": (main.game_menu.get_node("MenuButton") as Control).get_global_rect(),
+		# El botón Mapa (en la mazmorra): la barra del jefe va debajo de los dos.
+		"Mapa": main.map.button().get_global_rect(),
 	}
 	# Los botones táctiles se anclan abajo a la derecha. En headless la ventana no es de 640×360: se los lleva a
 	# donde quedan en la pantalla base, el peor caso (la menos alta).
@@ -37,6 +40,11 @@ func _initialize() -> void:
 		for j: int in range(i + 1, names.size()):
 			var b: Rect2 = rects[names[j]]
 			_check(not a.intersects(b), "%s no se encima con %s" % [names[i], names[j]])
+	# El retrato es parte del HUD; su área de toque (más grande que el dibujo) no pisa lo demás.
+	var pr: Rect2 = main.hud.portrait.touch_rect()
+	for n: String in names:
+		if n != "HUD":
+			_check(not pr.intersects(rects[n]), "el toque del retrato no pisa %s" % n)
 	_check(main.hud.place_banner_visible(), "el cartel de llegada se ve al llegar")
 
 	_section("los textos del mundo se esconden debajo de los botones")

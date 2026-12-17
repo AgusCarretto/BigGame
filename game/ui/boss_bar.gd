@@ -1,9 +1,15 @@
 class_name BossBar
 extends CanvasLayer
-## Barra de vida del jefe arriba al centro: nombre, relleno rojo con franja clara que baja de a poco y marco dorado.
-## Aparece con un fundido al empezar la pelea y se va al vencerlo.
+## Barra de vida del jefe: nombre, relleno rojo con franja clara que baja de a poco y marco dorado. Aparece con un
+## fundido al empezar la pelea y se va al vencerlo. Desde R3.9a va arriba a la derecha, debajo de Menú y Mapa: los
+## corazones al doble ocupan la mitad izquierda (lo tuyo a la izquierda, lo del jefe a la derecha).
 
 const SIZE: Vector2 = Vector2(232, 8)
+## Margen al borde derecho (el mismo de los botones de arriba).
+const RIGHT: float = 8.0
+## Dónde empieza el nombre (debajo de los botones de arriba) y dónde la barra.
+const TOP: float = 38.0
+const BAR_Y: float = TOP + 20.0
 const FILL: Color = Color(0.78, 0.16, 0.22)
 const RAGE: Color = Color(1.0, 0.35, 0.15)
 const TRAIL: Color = Color(1.0, 0.85, 0.75)
@@ -31,16 +37,16 @@ func _ready() -> void:
 	add_child(_draw)
 	_name = Label.new()
 	_name.text = tr("BOSS_NAME")
-	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_name.add_theme_font_size_override("font_size", UiText.SIZE)
 	_name.add_theme_color_override("font_color", Color(1.0, 0.9, 0.8))
 	_name.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.1))
 	_name.add_theme_constant_override("outline_size", 4)
-	_name.anchor_left = 0.5
-	_name.anchor_right = 0.5
-	_name.offset_left = -SIZE.x / 2.0
-	_name.offset_right = SIZE.x / 2.0
-	_name.offset_top = 6
+	_name.anchor_left = 1.0
+	_name.anchor_right = 1.0
+	_name.offset_left = -RIGHT - SIZE.x
+	_name.offset_right = -RIGHT
+	_name.offset_top = TOP
 	add_child(_name)
 
 
@@ -99,14 +105,15 @@ func _raging() -> bool:
 	return false
 
 
-## Lo que ocupa (nombre arriba y barra debajo), arriba al centro.
+## Lo que ocupa (nombre arriba y barra debajo), arriba a la derecha.
 func screen_rect() -> Rect2:
-	return Rect2(Vector2(320 - SIZE.x / 2.0 - 2, 4), Vector2(SIZE.x + 4, 26 + SIZE.y + 2 - 4))
+	var w: float = _draw.size.x if _draw and _draw.size.x > 0.0 else 640.0
+	return Rect2(Vector2(w - RIGHT - SIZE.x - 2, TOP), Vector2(SIZE.x + 4, BAR_Y - TOP + SIZE.y + 2))
 
 
 func _on_draw() -> void:
 	var w: float = _draw.size.x
-	var r := Rect2(Vector2((w - SIZE.x) / 2.0, 26), SIZE)
+	var r := Rect2(Vector2(w - RIGHT - SIZE.x, BAR_Y), SIZE)
 	var a: float = _alpha
 	_draw.draw_rect(r.grow(2), Color(FRAME, a))
 	_draw.draw_rect(r.grow(1), Color(BACK, a * BACK.a))

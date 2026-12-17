@@ -4,7 +4,7 @@ extends CanvasLayer
 ## breve al cambiar de lugar. Usa reloj real: funciona aunque el juego esté en pausa o en cámara lenta.
 
 const WIDTH: float = 292.0
-const TOP: float = 70.0
+const TOP: float = 78.0
 
 ## Lo que no hay que tapar (por ejemplo la línea "Ahora:" del HUD): si se cruza, el aviso baja debajo.
 var avoid: Callable

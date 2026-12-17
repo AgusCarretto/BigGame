@@ -1,19 +1,31 @@
 class_name Hud
 extends CanvasLayer
 ## Arriba a la izquierda, un bloque chico sobre un fondo oscuro suave (se lee encima de cualquier cosa y no tapa
-## la pelea): los corazones (R3.7a: partidos en cuartos, hasta dos filas de diez; destellan al perder un cuarto,
-## saltan al curar, brillan al completarse, uno nuevo aparece con chispas y con un corazón o menos el último late), el
-## nivel con su barra fina de experiencia y el oro (guardado y, en verde, el de esta bajada). Nada más queda fijo: el nombre
-## del personaje y el lugar aparecen un rato al llegar (arriba al centro) y se van. Los materiales no están en el
-## HUD: se ven en la Bolsa. Todo el texto es de UiText (16 px).
+## la pelea). R3.9a: a la izquierda, el retrato del personaje (HudPortrait: abre la pantalla de personaje y lleva
+## "+N" si hay puntos); a la derecha, los corazones al doble (R3.7a: partidos en cuartos, hasta dos filas de diez;
+## destellan al perder un cuarto, saltan al curar, brillan al completarse, uno nuevo aparece con chispas y con un
+## corazón o menos el último late) y, debajo y en segundo plano (colores apagados), el nivel con su barra fina, el oro
+## (guardado y, en verde, el de esta bajada), las llaves y la hora. Nada más queda fijo: el nombre del personaje y el
+## lugar aparecen un rato al llegar (abajo al centro) y se van. Los materiales no están en el HUD: se ven en la
+## Bolsa. Todo el texto es de UiText (16 px).
 
-const PAD: Vector2 = Vector2(6, 5)
+signal portrait_pressed
+
+const PAD: Vector2 = Vector2(4, 3)
 const ORIGIN: Vector2 = Vector2(6, 6)
-const BAR_SIZE: Vector2 = Vector2(96, 9)
+const BAR_SIZE: Vector2 = Vector2(30, 3)
 const BACK: Color = Color(0.12, 0.08, 0.14, 0.9)
-## R3.7a: corazones de 12×10 con un píxel de aire, diez por fila.
-const HEART_STEP: Vector2i = Vector2i(13, 11)
+## R3.9a: los corazones (12×10) se dibujan al doble, con dos píxeles de aire; diez por fila.
+const HEART_SCALE: int = 2
+const HEART_STEP: Vector2i = Vector2i(26, 22)
 const HEARTS_PER_ROW: int = 10
+## Aire entre el retrato y los corazones, y entre los corazones y la fila de abajo.
+const PORTRAIT_GAP: float = 6.0
+const INFO_GAP: float = 3.0
+## R3.9a: el nivel, el oro, las llaves y la hora van en segundo plano: colores apagados y un poco transparentes.
+const INFO_ALPHA: float = 1.0
+const INFO_LEVEL: Color = Color(0.62, 0.74, 0.88)
+const INFO_GOLD: Color = Color(0.9, 0.79, 0.5)
 ## Duración (s) de cada animación de los corazones.
 const LOST_TIME: float = 0.45
 const GAIN_TIME: float = 0.3
@@ -54,9 +66,17 @@ var _level: int = 1
 var _xp_frac: float = 0.0
 var _xp_shown: float = 0.0
 var _level_pop: float = 0.0
+var _points: int = 0
+## R3.9b: puntos que todavía vienen volando al retrato (el "+N" los muestra recién al llegar).
+var points_lag: int = 0
+## R3.9b: durante el festejo de un corazón el HUD no sigue a la vida: la guarda y la muestra paso a paso.
+var _held: bool = false
+var _pending: Vector2i = Vector2i(-1, -1)
 var _draw: Control
 ## El cartel de llegada va en su propio lienzo: no se vuelve transparente con el HUD.
 var _banner: Control
+## R3.9a: el retrato (botón) a la izquierda del bloque.
+var portrait: HudPortrait
 ## R2.4: monedas que vuelan al contador (posición de pantalla de salida, valor y reloj real de salida). El número
 ## de la bajada (+N) sube recién cuando llegan, de a poco.
 signal coin_landed(value: int)
@@ -119,9 +139,15 @@ func _ready() -> void:
 	_banner.draw.connect(_on_draw_banner)
 	add_child(_banner)
 	_font = UiText.font()
+	portrait = HudPortrait.new()
+	add_child(portrait)
+	portrait.position = portrait_rect().position
+	portrait.pressed.connect(func() -> void: portrait_pressed.emit())
 
 
 func bind(player: Player) -> void:
+	_held = false
+	_pending = Vector2i(-1, -1)
 	player.hp_changed.connect(_on_hp)
 	_bound = false
 	_on_hp(player.get_health().hp, player.get_health().max_hp)
@@ -157,23 +183,74 @@ func beating() -> bool:
 	return _q > 0 and _q <= Hearts.PER_HEART
 
 
-## Dónde se dibuja el corazón i (pantalla).
+## R3.9b: congela los corazones como se ven (el festejo de un corazón nuevo los cambia paso a paso).
+func hold_hearts() -> void:
+	_held = true
+
+
+func hearts_held() -> bool:
+	return _held
+
+
+## El lugar del corazón nuevo aparece (vacío, con su aro).
+func reveal_heart() -> void:
+	while _heart_fx.size() < _hearts + 1:
+		_heart_fx.append({})
+	_heart_fx[_hearts]["nuevo"] = NEW_TIME
+	_hearts += 1
+
+
+## El corazón i se llena (con su brillo).
+func fill_heart(i: int) -> void:
+	if i < 0 or i >= _hearts:
+		return
+	var before: int = heart_quarters(i)
+	_q = maxi(_q, (i + 1) * Hearts.PER_HEART)
+	if before < Hearts.PER_HEART:
+		_heart_fx[i]["curo"] = GAIN_TIME
+	_heart_fx[i]["lleno"] = FULL_TIME
+
+
+## Suelta los corazones: muestra la vida de verdad (hp y max_hp, o la que llegó mientras estaban congelados).
+func release_hearts(hp: int = -1, max_hp: int = -1) -> void:
+	if not _held:
+		return
+	_held = false
+	var p: Vector2i = Vector2i(hp, max_hp) if hp >= 0 else _pending
+	_pending = Vector2i(-1, -1)
+	if p.x >= 0:
+		_on_hp(p.x, p.y)
+
+
+## R3.9a: dónde va el retrato (pantalla), sin el área de toque de más.
+func portrait_rect() -> Rect2:
+	return Rect2(ORIGIN + PAD, Vector2(HudPortrait.SIZE, HudPortrait.SIZE))
+
+
+## Dónde empiezan los corazones (a la derecha del retrato).
+func _hearts_origin() -> Vector2:
+	var pr: Rect2 = portrait_rect()
+	return Vector2(pr.end.x + PORTRAIT_GAP, pr.position.y + 1)
+
+
+## Dónde se dibuja el corazón i (pantalla), ya al doble.
 func heart_rect(i: int) -> Rect2:
-	var p: Vector2 = ORIGIN + PAD
-	return Rect2(p + Vector2((i % HEARTS_PER_ROW) * HEART_STEP.x, (i / HEARTS_PER_ROW) * HEART_STEP.y + 2), Vector2(HeartArt.W, HeartArt.H))
+	var p: Vector2 = _hearts_origin()
+	return Rect2(p + Vector2((i % HEARTS_PER_ROW) * HEART_STEP.x, (i / HEARTS_PER_ROW) * HEART_STEP.y), Vector2(HeartArt.W, HeartArt.H) * HEART_SCALE)
 
 
-## Filas de corazones (1 o 2) y lo que el bloque crece hacia abajo con dos.
+## Filas de corazones (1 o 2).
 func _heart_rows() -> int:
 	return maxi(1, ceili(float(_hearts) / HEARTS_PER_ROW))
 
 
-func _extra_y() -> float:
-	return maxf(0.0, _heart_rows() * HEART_STEP.y - 1 + 4 - LINE)
+## La línea de base del texto de la fila de abajo (nivel, oro y hora).
+func _info_y() -> float:
+	return _hearts_origin().y + _heart_rows() * HEART_STEP.y - (HEART_STEP.y - HeartArt.H * HEART_SCALE) + INFO_GAP + 12.0
 
 
 func _hearts_width() -> float:
-	return mini(maxi(_hearts, 1), HEARTS_PER_ROW) * HEART_STEP.x - 1
+	return mini(maxi(_hearts, 1), HEARTS_PER_ROW) * HEART_STEP.x - (HEART_STEP.x - HeartArt.W * HEART_SCALE)
 
 
 func set_gold(banked: int, run: int) -> void:
@@ -235,16 +312,16 @@ func _draw_run_hint() -> void:
 
 
 ## Bolsita verde al lado del "+N": el oro que llevás encima en esta bajada.
-func _draw_pouch(at: Vector2) -> void:
+func _draw_pouch_on(c: Control, at: Vector2) -> void:
 	var o := Color(0.08, 0.12, 0.06)
 	var g := RUN_GOLD.darkened(0.25)
-	_draw.draw_rect(Rect2(at + Vector2(1, 2), Vector2(6, 6)), o)
-	_draw.draw_rect(Rect2(at + Vector2(0, 4), Vector2(8, 4)), o)
-	_draw.draw_rect(Rect2(at + Vector2(2, 0), Vector2(4, 3)), o)
-	_draw.draw_rect(Rect2(at + Vector2(1, 4), Vector2(6, 3)), g)
-	_draw.draw_rect(Rect2(at + Vector2(2, 3), Vector2(4, 1)), g)
-	_draw.draw_rect(Rect2(at + Vector2(3, 1), Vector2(2, 1)), RUN_GOLD)
-	_draw.draw_rect(Rect2(at + Vector2(2, 4), Vector2(1, 1)), RUN_GOLD)
+	c.draw_rect(Rect2(at + Vector2(1, 2), Vector2(6, 6)), o)
+	c.draw_rect(Rect2(at + Vector2(0, 4), Vector2(8, 4)), o)
+	c.draw_rect(Rect2(at + Vector2(2, 0), Vector2(4, 3)), o)
+	c.draw_rect(Rect2(at + Vector2(1, 4), Vector2(6, 3)), g)
+	c.draw_rect(Rect2(at + Vector2(2, 3), Vector2(4, 1)), g)
+	c.draw_rect(Rect2(at + Vector2(3, 1), Vector2(2, 1)), RUN_GOLD)
+	c.draw_rect(Rect2(at + Vector2(2, 4), Vector2(1, 1)), RUN_GOLD)
 
 
 ## Las llaves del piso actual al lado del oro; keys < 0 las esconde (fuera de la mazmorra).
@@ -355,6 +432,15 @@ func set_xp(level: int, frac: float) -> void:
 	_xp_frac = clampf(frac, 0.0, 1.0)
 
 
+## R3.9a: los puntos para repartir ("+N" en el retrato).
+func set_points(points: int) -> void:
+	_points = points
+
+
+func shown_points() -> int:
+	return _points
+
+
 func shown_level() -> int:
 	return _level
 
@@ -407,15 +493,22 @@ func place_banner_visible() -> bool:
 	return _place_t > 0.0
 
 
-## R3.8a: lo que ocupa cada fila del bloque, sin el relleno: los corazones; el nivel (barra, "Nv" y bendiciones);
-## el oro (guardado, el de la bajada y las llaves) con la hora a la derecha. El marco abarca la más ancha.
+## Lo que ocupa cada fila del bloque desde el borde de adentro del marco (con el retrato y su aire): los corazones;
+## abajo, en una sola fila, el nivel (con su barra y las bendiciones), el oro (guardado, el de la bajada y las llaves)
+## y la hora a la derecha. El marco abarca la más ancha.
 func row_widths() -> Dictionary:
-	var gold: float = 14 + _w(str(_banked)) + (POUCH_W + 6 + _w("+%d" % _run) if _run > 0 else 0.0) + _keys_width()
+	var left: float = _hearts_origin().x - ORIGIN.x - PAD.x
 	return {
-		"corazones": _hearts_width(),
-		"nivel": BAR_SIZE.x + 8 + _w(tr("LEVEL_SHORT") % _level) + _blessings_width(),
-		"oro": gold + (CLOCK_GAP + _w(_clock) if _clock != "" else 0.0),
+		"corazones": left + _hearts_width(),
+		"abajo": left + _info_width(),
 	}
+
+
+## La fila de abajo: "Nv 6", la barra, las bendiciones, la moneda con el oro, el "+N", las llaves y la hora.
+func _info_width() -> float:
+	var w: float = _w(tr("LEVEL_SHORT") % _level) + 4 + BAR_SIZE.x + _blessings_width()
+	w += 10 + 14 + _w(str(_banked)) + (POUCH_W + 6 + _w("+%d" % _run) if _run > 0 else 0.0) + _keys_width()
+	return w + (CLOCK_GAP + _w(_clock) if _clock != "" else 0.0)
 
 
 ## Lo que ocupa el bloque fijo en pantalla (para que nada se le encime). Todo lo de adentro entra en el marco.
@@ -423,15 +516,16 @@ func screen_rect() -> Rect2:
 	var w: float = 0.0
 	for v: float in row_widths().values():
 		w = maxf(w, v)
-	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, LINE * 3 + PAD.y * 2 - 2 + _extra_y()))
+	var bottom: float = maxf(portrait_rect().end.y, _info_y() + 3.0) + PAD.y
+	return Rect2(ORIGIN, Vector2(w + PAD.x * 2, bottom - ORIGIN.y))
 
 
-## R3.8a: dónde va la hora (pantalla): en la fila del oro, contra el borde derecho del marco. Vacío sin hora.
+## R3.8a: dónde va la hora (pantalla): en la fila de abajo, contra el borde derecho del marco. Vacío sin hora.
 func clock_rect() -> Rect2:
 	if _clock == "":
 		return Rect2()
 	var r: Rect2 = screen_rect()
-	var gy: float = ORIGIN.y + PAD.y + LINE * 2 + 12 + _extra_y()
+	var gy: float = _info_y()
 	return Rect2(Vector2(r.end.x - PAD.x - _w(_clock), gy - 12), Vector2(_w(_clock), 14))
 
 
@@ -471,6 +565,9 @@ func banner_rect() -> Rect2:
 
 
 func _on_hp(hp: int, max_hp: int) -> void:
+	if _held:
+		_pending = Vector2i(hp, max_hp)
+		return
 	_hp = hp
 	_max = maxi(1, max_hp)
 	var hearts: int = maxi(1, _max / Hearts.HEART)
@@ -556,6 +653,9 @@ func _fade_over_world(delta: float) -> void:
 	_see_through = move_toward(_see_through, SEE_THROUGH if under else 1.0, delta * 5.0)
 	_draw.modulate.a = _see_through
 	_vital.modulate.a = maxf(VITAL_MIN, _see_through)
+	# R3.9a: el retrato es un botón: como la vida, nunca baja de VITAL_MIN.
+	portrait.modulate.a = _vital.modulate.a
+	portrait.set_state(maxi(0, _points - points_lag))
 	for b: Control in get_tree().get_nodes_in_group(&"top_buttons"):
 		if not b.is_visible_in_tree():
 			continue
@@ -582,60 +682,85 @@ func _banner_text() -> String:
 func _on_draw() -> void:
 	var frame: Rect2 = screen_rect()
 	_draw.draw_rect(frame, PANEL)
-	# R3.8a: un marco fino: corazones, nivel, oro y hora van todos adentro de la misma caja.
+	# R3.8a: un marco fino: retrato, corazones, nivel, oro y hora van todos adentro de la misma caja.
 	_draw.draw_rect(frame.grow(-0.5), FRAME, false, 1.0)
-	var p: Vector2 = ORIGIN + PAD
-	# Nivel: barra fina de experiencia y "Nv 4" (destella al subir).
-	var ex: float = _extra_y()
-	var y2: float = p.y + LINE + ex
-	var xr := Rect2(Vector2(p.x, y2 + 6), Vector2(BAR_SIZE.x, 3))
-	_draw.draw_rect(xr.grow(1), BACK)
-	_draw.draw_rect(Rect2(xr.position, Vector2(xr.size.x * _xp_shown, xr.size.y)), XP_FILL.lerp(Color.WHITE, _level_pop))
-	_text(Vector2(p.x + BAR_SIZE.x + 8, y2 + 12), tr("LEVEL_SHORT") % _level, XP_FILL.lerp(GOLD, _level_pop))
-	var bx: float = p.x + BAR_SIZE.x + 8 + _w(tr("LEVEL_SHORT") % _level) + 6.0 + 5.0
-	for id: String in _blessings:
-		Blessings.draw_icon(_draw, Vector2(bx, y2 + 7), id, 9.0)
-		bx += 11.0
+
+
+## R3.9a: la fila de abajo (nivel, oro, llaves y hora), en segundo plano: apagada, pero en el lienzo de la vida
+## (nunca baja de VITAL_MIN), así se lee también sobre pisos claros.
+func _draw_info(c: Control) -> void:
+	# Nivel: "Nv 4" y la barra fina (destellan al subir).
+	var x: float = _hearts_origin().x
+	var gy: float = _info_y()
+	var lv_text: String = tr("LEVEL_SHORT") % _level
+	_info_text(Vector2(x, gy), lv_text, INFO_LEVEL.lerp(GOLD, _level_pop), c)
+	x += _w(lv_text) + 4
+	var xr := Rect2(Vector2(x, gy - 7), BAR_SIZE)
+	c.draw_rect(xr.grow(1), Color(BACK, BACK.a * INFO_ALPHA))
+	c.draw_rect(Rect2(xr.position, Vector2(floorf(xr.size.x * _xp_shown), xr.size.y)), Color(XP_FILL.lerp(Color.WHITE, _level_pop), INFO_ALPHA))
+	x += BAR_SIZE.x
+	if not _blessings.is_empty():
+		var bx: float = x + 6.0 + 5.0
+		for id: String in _blessings:
+			Blessings.draw_icon(_draw, Vector2(bx, gy - 5), id, 9.0)
+			bx += 11.0
+		x += _blessings_width()
 	# Oro: moneda, guardado y (si hay) lo de esta bajada en verde. Salta un poco al sumar.
-	var gy: float = p.y + LINE * 2 + 12 + ex - _gold_pop * 2.0
-	_draw.draw_texture_rect_region(COIN, Rect2(Vector2(p.x, gy - 10), Vector2(10, 10)), Rect2(0, 0, 10, 10))
-	_coin_at = Vector2(p.x + 5, gy - 5)
+	x += 10
+	var jump: float = _gold_pop * 2.0
+	c.draw_texture_rect_region(COIN, Rect2(Vector2(x, gy - 10 - jump), Vector2(10, 10)), Rect2(0, 0, 10, 10), Color(1, 1, 1, INFO_ALPHA))
+	_coin_at = Vector2(x + 5, gy - 5)
 	var gold_text := str(_banked)
-	_text(Vector2(p.x + 14, gy), gold_text, GOLD)
-	var gx: float = p.x + 14 + _w(gold_text)
+	_info_text(Vector2(x + 14, gy - jump), gold_text, INFO_GOLD.lerp(GOLD, _gold_pop), c)
+	var gx: float = x + 14 + _w(gold_text)
 	if _run > 0 and roundi(_run_shown) > 0:
-		# R2.5: bolsita verde + "+N" (lo que llevás encima en esta bajada).
-		_run_tag_x = p.x + 20 + _w(gold_text)
-		_draw_pouch(Vector2(_run_tag_x, gy - 9))
-		_text(Vector2(_run_tag_x + POUCH_W, gy), "+%d" % roundi(_run_shown), RUN_GOLD)
+		# R2.5: bolsita verde + "+N" (lo que llevás encima en esta bajada). Va brillante: es lo que se arriesga.
+		_run_tag_x = gx + 6
+		_draw_pouch_on(c, Vector2(_run_tag_x, gy - 9 - jump))
+		_text(Vector2(_run_tag_x + POUCH_W, gy - jump), "+%d" % roundi(_run_shown), RUN_GOLD, c)
 		gx = _run_tag_x + POUCH_W + _w("+%d" % _run)
 	if _keys >= 0:
 		gx += 12
-		_draw.draw_texture(DungeonBits.key_texture(false), Vector2(gx, gy - 11 + _gold_pop * 2.0))
-		_text(Vector2(gx + 9, gy + _gold_pop * 2.0), "×%d" % _keys, Color(0.92, 0.92, 0.95))
+		c.draw_texture(DungeonBits.key_texture(false), Vector2(gx, gy - 11))
+		_text(Vector2(gx + 9, gy), "×%d" % _keys, Color(0.92, 0.92, 0.95), c)
 		gx += 9 + _w("×%d" % _keys)
 		if _big_slot:
 			# La grande va aparte, con un separador; sin tenerla, la silueta apagada.
-			_draw.draw_rect(Rect2(gx + 4, gy - 11, 1, 11), Color(1, 1, 1, 0.25))
-			_draw.draw_texture(DungeonBits.key_texture(true), Vector2(gx + 8, gy - 13 + _gold_pop * 2.0), Color.WHITE if _big_key else Color(0.3, 0.3, 0.35, 0.6))
+			c.draw_rect(Rect2(gx + 4, gy - 11, 1, 11), Color(1, 1, 1, 0.25))
+			c.draw_texture(DungeonBits.key_texture(true), Vector2(gx + 8, gy - 13), Color.WHITE if _big_key else Color(0.3, 0.3, 0.35, 0.6))
 			gx += 18
 	if _clock != "":
 		# R3.8a: la hora a la derecha del marco (antes podía salirse del panel).
-		_text(Vector2(clock_rect().position.x, gy + _gold_pop * 2.0), _clock, Color(0.7, 0.78, 1.0) if _clock_night else Color(1.0, 0.93, 0.75))
+		_info_text(Vector2(clock_rect().position.x, gy), _clock, Color(0.66, 0.72, 0.92) if _clock_night else Color(0.88, 0.83, 0.7), c)
+
+
+## Texto de la fila de abajo: apagado y un poco transparente (segundo plano).
+func _info_text(pos: Vector2, s: String, color: Color, c: Control = null) -> void:
+	_text_a(pos, s, color, INFO_ALPHA, c)
 
 
 ## Los corazones y "Ahora:", en su lienzo: nunca bajan de VITAL_MIN (R2.5).
 func _on_draw_vital() -> void:
+	_draw_info(_vital)
 	for i: int in _hearts:
 		_draw_heart(i)
 	_draw_goal()
 
 
-## Un corazón con sus animaciones. Todo en píxeles enteros: el arte nunca se escala.
+## Un corazón con sus animaciones. R3.9a: al doble, en escala entera (los píxeles quedan parejos): se dibuja en el
+## espacio del corazón (12×10) con una transformación ×2.
 func _draw_heart(i: int) -> void:
 	var v: Control = _vital
+	var origin: Vector2 = heart_rect(i).position
+	v.draw_set_transform(origin, 0.0, Vector2(HEART_SCALE, HEART_SCALE))
+	_draw_heart_local(i)
+	v.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _draw_heart_local(i: int) -> void:
+	var v: Control = _vital
 	var fx: Dictionary = _heart_fx[i]
-	var at: Vector2 = heart_rect(i).position
+	var at: Vector2 = Vector2.ZERO
 	var q: int = heart_quarters(i)
 	# Perder: tiembla un píxel de lado a lado. Curar: salta un píxel.
 	if fx.has("perdio") and float(fx["perdio"]) > LOST_TIME * 0.5:
