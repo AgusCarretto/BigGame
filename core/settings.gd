@@ -73,6 +73,26 @@ var language: String = "":
 			changed.emit()
 
 
+## Avisos de una sola vez que el jugador ya vio (por ejemplo "Tocá para seguir" del prólogo): id -> true.
+## Van con las opciones (no con la partida): empezar otra partida no los vuelve a mostrar.
+var seen: Dictionary = {}
+
+
+## Si el aviso `id` ya se vio.
+func has_seen(id: String) -> bool:
+	return seen.has(id)
+
+
+## Anota que el aviso `id` ya se vio (se guarda con las opciones).
+func mark_seen(id: String) -> void:
+	seen[id] = true
+
+
+## Lo olvida (tests y herramientas).
+func forget_seen(id: String) -> void:
+	seen.erase(id)
+
+
 func _ready() -> void:
 	var save: Node = get_node_or_null("/root/Save")
 	if save != null and save.has_method("register_section"):
@@ -89,6 +109,7 @@ func to_dict() -> Dictionary:
 		"language": language,
 		"vibration": vibration,
 		"show_fps": show_fps,
+		"seen": seen.keys(),
 	}
 
 
@@ -113,6 +134,11 @@ func from_dict(data: Dictionary) -> void:
 	var fps: Variant = data.get("show_fps")
 	if fps is bool:
 		show_fps = fps
+	var marks: Variant = data.get("seen")
+	if marks is Array:
+		for id: Variant in marks:
+			if id is String:
+				seen[id] = true
 	var lang: Variant = data.get("language")
 	if lang is String and (lang == "" or TranslationServer.get_loaded_locales().has(lang)):
 		language = lang
