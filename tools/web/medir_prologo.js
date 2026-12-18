@@ -2,7 +2,7 @@
 // un plano y el siguiente, y el cuadro más largo (el tiempo más largo sin que nada se mueva en pantalla).
 // Edge (Chromium) con la pantalla de un iPhone 13 en horizontal, red lenta y CPU frenada (como un celular).
 //
-// Uso (desde la raíz): node tools/web/medir_prologo.js [carpeta del build] [salida.json] [--red kbps] [--cpu N] [--veces N] [--espera s]
+// Uso (desde la raíz): node tools/web/medir_prologo.js [carpeta del build] [salida.json] [--red kbps] [--cpu N] [--veces N] [--espera s] [--despues s]
 //   Por defecto: build/web, build/medir-prologo.json, 4000 kbit/s con 150 ms de latencia, CPU 4 veces más lenta, 1 vez.
 // Los pasos los avisa el juego (core/web_shell.gd → window.bgPaso): "prologo" al tocar Nueva partida y, desde R3.10b,
 // "prologo:N" cuando el plano N empieza a verse. El cuadro más largo sale de requestAnimationFrame (Godot dibuja en él).
@@ -21,6 +21,8 @@ const KBPS = +opt('--red', 4000);
 const CPU = +opt('--cpu', 4);
 const TIMES = +opt('--veces', 1);
 const WAIT = +opt('--espera', 70);
+// R3.11b: segundos que sigue grabando después de llegar a la casa (armar Main, la casa y la creación de personaje).
+const AFTER = +opt('--despues', 0);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.wasm': 'application/wasm', '.png': 'image/png', '.ttf': 'font/ttf', '.gz': 'application/gzip' };
 
 function serve(root) {
@@ -77,6 +79,7 @@ async function once(url, n) {
   await page.touchscreen.tap(at.x, at.y);
   // Hasta que termina el prólogo (Main arranca: paso "lugar:..." o "creacion") o --espera segundos (70).
   await page.waitForFunction(() => window.__pasos.some((p) => /^(lugar|casa|creacion|main)/.test(p[0])), null, { timeout: WAIT * 1000 }).catch(() => {});
+  if (AFTER > 0) await page.waitForTimeout(AFTER * 1000);
   const data = await page.evaluate(() => ({ cuadros: window.__cuadros, pasos: window.__pasos, fin: performance.now() }));
   await page.screenshot({ path: OUT.replace(/\.json$/, `-${n}.png`) });
   await browser.close();

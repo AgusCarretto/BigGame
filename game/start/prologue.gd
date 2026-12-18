@@ -294,6 +294,11 @@ func logo_visible() -> bool:
 	return _logo_layer.visible and _logo_layer.modulate.a > 0.5
 
 
+## R3.11b: el logo ya terminó de aparecer y está quieto (ahí un cuadro largo no se nota).
+func logo_still() -> bool:
+	return _logo_layer.visible and _logo_layer.modulate.a >= 0.99
+
+
 func voice() -> AudioStreamPlayer:
 	return _voice
 

@@ -273,11 +273,18 @@ func start_place() -> String:
 
 
 func _ask_hero() -> void:
+	# R3.11b: dos cuadros después de armar la casa, así no se arma todo en el mismo cuadro (la web se trababa).
+	for i: int in 2:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	if not Progress.has_hero():
 		creation.open()
 
 
 func _on_hero_created() -> void:
+	# R3.11b: lo precargado para la casa ya lo usan la casa y el personaje.
+	EntryPreload.release()
 	player.refresh_look()
 	_refresh_hud()
 	_save()
@@ -606,6 +613,9 @@ func restart() -> void:
 	exits.clear()
 	# Hito iPhone: las normales de la sala que se va no quedan retenidas por la caché.
 	Lighting.release()
+	# R3.11b: lo precargado para otro lugar no se va a usar.
+	if EntryPreload.place() != "" and EntryPreload.place() != room_id:
+		EntryPreload.release()
 	_build()
 	WebShell.step("lugar:" + room_id)
 

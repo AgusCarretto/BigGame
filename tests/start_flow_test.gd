@@ -62,8 +62,15 @@ func _initialize() -> void:
 	var ended: Array = [false]
 	pr.finished.connect(func() -> void: ended[0] = true)
 	pr.skip()
-	await _real(1.2)
+	# R3.11b: con el logo quieto, los shaders de la casa se compilan en una vista que no se ve (ShaderWarmup).
+	await _until(func() -> bool: return not is_instance_valid(boot) or bool(boot.get("_warmed")), 1.1)
+	_check(is_instance_valid(boot) and bool(boot.get("_warmed")), "durante el logo se precalientan los shaders de la casa")
+	_check(is_instance_valid(boot) and boot.find_children("*", "ShaderWarmup", true, false).is_empty(), "y la vista del precalentado se suelta")
+	await _until(func() -> bool: return ended[0], 1.4)
 	_check(ended[0], "Saltar termina el prólogo con un fundido")
+	# R3.11b: desde el último plano (o al saltar), Boot precarga de a poco las texturas de la casa.
+	_check_eq(EntryPreload.place(), "casa", "mientras se ve el logo, la casa se precarga")
+	_check(EntryPreload.held() > 0, "y ya hay texturas cargadas (%d)" % EntryPreload.held())
 
 	_section("creación y despertar")
 	Main.ask_for_hero = true
@@ -78,6 +85,7 @@ func _initialize() -> void:
 	main.creation.confirm()
 	await _until(func() -> bool: return main.dialog.is_open(), 6.0)
 	_check(main.dialog.is_open(), "después de crearla, Simón habla")
+	_check_eq(EntryPreload.held(), 0, "creado el personaje, la precarga se suelta (la casa ya las usa)")
 	_check_eq(main.dialog.speaker(), tr("NPC_SIMON"), "es Simón")
 	_check(main.dialog.has_portrait(), "con su retrato")
 	_check_eq(main.dialog.text(), tr("WAKE_1_GIRL") % "Agus", "Dormilona, con el nombre")

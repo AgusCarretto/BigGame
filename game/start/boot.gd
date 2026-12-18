@@ -12,6 +12,9 @@ var loading: LoadingScreen
 var title: TitleScreen
 var prologue: Prologue
 var _main_scene: PackedScene
+## R3.11b: los shaders de la casa, mientras se ve el logo del final del prólogo.
+var _warmup: ShaderWarmup
+var _warmed: bool = false
 var _t: float = 0.0
 
 
@@ -25,6 +28,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_preload_entry()
 	if loading == null:
 		return
 	_t += delta
@@ -42,6 +46,28 @@ func _process(delta: float) -> void:
 		loading.progress = 1.0
 		if _t >= MIN_LOADING and loading.shown() >= 0.99:
 			show_title()
+
+
+## R3.11b: desde el último plano del prólogo (o al saltarlo), las texturas de la casa se cargan de a poco
+## (EntryPreload) y, con el logo quieto, se compilan los shaders de la casa (ShaderWarmup), así armar Main al final no
+## hace todo en un mismo cuadro.
+func _preload_entry() -> void:
+	if prologue == null or not is_instance_valid(prologue):
+		return
+	if EntryPreload.place() == "" and prologue.time() >= prologue.frame_start(prologue.frame_count() - 1):
+		EntryPreload.start("casa")
+	if EntryPreload.place() != "":
+		EntryPreload.step()
+	# Con las texturas cargadas y el logo entero y quieto, los shaders de la casa (ShaderWarmup), una tanda por cuadro.
+	if _warmed or EntryPreload.place() == "" or EntryPreload.pending() > 0 or not prologue.logo_still():
+		return
+	if _warmup == null:
+		_warmup = ShaderWarmup.new()
+		add_child(_warmup)
+	elif _warmup.step():
+		_warmup.queue_free()
+		_warmup = null
+		_warmed = true
 
 
 ## La partida guardada tal como está en el archivo ({} si no hay).
