@@ -837,7 +837,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Archivos: 1
 
 - **propio_icono**: Carretto.Inc
-  - Fuente: ícono del juego (un sello de piedra con su marca que brilla), dibujado por tools/arte/icono.js
+  - Fuente: ícono del juego (el sello de la estrella del logo, que brilla), dibujado por tools/arte/icono.js con tools/arte/sello.js
   - Archivos: 1
 
 - **propio_sonido_lectura**: Carretto.Inc
@@ -845,7 +845,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Archivos: 1
 
 - **propio_logo**: Carretto.Inc
-  - Fuente: logo del juego en inglés (letras de piedra y la ronda de los diez sellos), dibujado por tools/arte/logo.js
+  - Fuente: logo del juego en inglés (letras de piedra cálida y la fila de los diez sellos en un dintel), dibujado por tools/arte/logo.js
   - Archivos: 2
 
 - **propio_sonido_menu_abrir**: Carretto.Inc

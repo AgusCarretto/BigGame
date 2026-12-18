@@ -1,9 +1,9 @@
 class_name TitleScreen
 extends CanvasLayer
 ## Pantalla de título: la aldea de día o de noche según la hora de la partida guardada (partida nueva: día), con un
-## fundido de entrada y partículas encima (polen de día, luciérnagas de noche). Arriba, el logo (R3.10a: letras de
-## piedra y la ronda de los diez sellos, en el idioma del juego) sobre una sombra suave. Botones de cuero con ribete de
-## oro viejo y remaches de piedra (assets/propio/titulo_botones.png): Nueva partida, Continuar (solo si hay partida)
+## fundido de entrada y partículas encima (polen de día, luciérnagas de noche). Arriba, el logo (R3.11a: letras de
+## piedra cálida y la fila de los diez sellos en un dintel, en el idioma del juego) sobre una sombra suave. Botones de
+## cuero con ribete de oro viejo y remaches de piedra (assets/propio/titulo_botones.png): Nueva partida, Continuar (solo si hay partida)
 ## y Opciones. La acción principal (Continuar si hay partida; si no, Nueva partida) va con el ribete claro. Nueva
 ## partida con una partida guardada pide confirmación.
 
@@ -16,7 +16,7 @@ const NIGHT_PATH: String = "res://assets/prologo/titulo_noche.jpg"
 const FADE_IN: float = 1.4
 ## Botones del título (tools/arte/logo.js): normal, apretado y principal, de 24×24 con borde de 8.
 const BUTTONS: Texture2D = preload("res://assets/propio/titulo_botones.png")
-const LOGO_TOP: float = 6.0
+const LOGO_TOP: float = 16.0
 
 var night: bool = false
 var can_continue: bool = false
@@ -149,8 +149,8 @@ func _shade() -> TextureRect:
 	r.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	r.offset_left = -230
 	r.offset_right = 230
-	r.offset_top = LOGO_TOP - 30
-	r.offset_bottom = LOGO_TOP + 172
+	r.offset_top = LOGO_TOP - 34
+	r.offset_bottom = LOGO_TOP + 142
 	return r
 
 

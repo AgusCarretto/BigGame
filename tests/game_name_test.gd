@@ -51,7 +51,7 @@ func _initialize() -> void:
 	for l: String in ["es", "en"]:
 		var tex: Texture2D = load(GameTitle.logo_path(l))
 		_check(tex != null and tex.get_width() <= 320 and tex.get_height() <= 150, "logo %s entra arriba del título (%s)" % [l, tex.get_size() if tex else "-"])
-		_check(_seals(tex.get_image()) == 10, "logo %s: diez sellos en la ronda, ni uno más (%d)" % [l, _seals(tex.get_image())])
+		_check(_seals(tex.get_image()) == 10, "logo %s: diez sellos en la fila, ni uno más (%d)" % [l, _seals(tex.get_image())])
 
 	_section("título con el dedo")
 	TranslationServer.set_locale("es")
@@ -96,8 +96,8 @@ func _initialize() -> void:
 	_finish()
 
 
-## Cuenta los sellos del logo: manchas de piedra clara de más de 120 px conectadas (las letras se cuentan aparte:
-## son más anchas que altas o más grandes que un sello).
+## Cuenta los sellos del logo: manchas opacas de más de 120 px conectadas, separadas por el contorno oscuro (las letras
+## y el dintel no cuentan: son más altas, más anchas o más grandes que un sello).
 func _seals(img: Image) -> int:
 	var w: int = img.get_width()
 	var h: int = img.get_height()
@@ -111,10 +111,14 @@ func _seals(img: Image) -> int:
 			var stack: Array[Vector2i] = [Vector2i(x, y)]
 			seen[y * w + x] = 1
 			var n: int = 0
+			var gold: int = 0
 			var r := Rect2i(x, y, 1, 1)
 			while not stack.is_empty():
 				var p: Vector2i = stack.pop_back()
 				n += 1
+				var pc: Color = img.get_pixel(p.x, p.y)
+				if pc.s > 0.4 and pc.v > 0.4:
+					gold += 1
 				r = r.expand(p)
 				for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 					var q: Vector2i = p + d
@@ -122,15 +126,17 @@ func _seals(img: Image) -> int:
 						continue
 					seen[q.y * w + q.x] = 1
 					stack.append(q)
-			# Un sello: casi redondo, de unos 22 px de lado.
-			if n > 120 and absi(r.size.x - r.size.y) <= 3 and r.size.x >= 18 and r.size.x <= 28:
+			# Un sello: casi redondo, de 15 a 28 px de lado (R3.11a: los de la fila miden 17 sin el contorno), con su
+			# marca de oro adentro (la piedra de las letras no llega a ese oro).
+			if n > 120 and gold >= 8 and absi(r.size.x - r.size.y) <= 3 and r.size.x >= 15 and r.size.x <= 28:
 				count += 1
 	return count
 
 
-## Piedra del sello: gris (sin el tono del oro) y opaca.
+## Parte de un sello o de una letra: opaca y no del contorno oscuro (R3.11a: la piedra es cálida; el oro de la marca y
+## el canto de las letras también cuentan).
 func _stone(c: Color) -> bool:
-	return c.a > 0.9 and absf(c.r - c.b) < 0.08 and c.v > 0.2
+	return c.a > 0.9 and c.v > 0.15
 
 
 func _files(dir: String, ext: String) -> Array[String]:

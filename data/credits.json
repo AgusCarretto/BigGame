@@ -4822,7 +4822,7 @@
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
-		"fuentes": "ícono del juego (un sello de piedra con su marca que brilla), dibujado por tools/arte/icono.js"
+		"fuentes": "ícono del juego (el sello de la estrella del logo, que brilla), dibujado por tools/arte/icono.js con tools/arte/sello.js"
 	},
 	{
 		"archivo": "assets/propio/lectura.wav",
@@ -4838,7 +4838,7 @@
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
-		"fuentes": "logo del juego en inglés (letras de piedra y la ronda de los diez sellos), dibujado por tools/arte/logo.js"
+		"fuentes": "logo del juego en inglés (letras de piedra cálida y la fila de los diez sellos en un dintel), dibujado por tools/arte/logo.js"
 	},
 	{
 		"archivo": "assets/propio/logo_es.png",
@@ -4846,7 +4846,7 @@
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
-		"fuentes": "logo del juego en español (letras de piedra y la ronda de los diez sellos), dibujado por tools/arte/logo.js"
+		"fuentes": "logo del juego en español (letras de piedra cálida y la fila de los diez sellos en un dintel), dibujado por tools/arte/logo.js"
 	},
 	{
 		"archivo": "assets/propio/menu_abrir.wav",

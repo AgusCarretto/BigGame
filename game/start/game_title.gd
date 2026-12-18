@@ -24,7 +24,7 @@ static func logo_path(lang: String = "") -> String:
 	return LOGOS.get(lang if lang != "" else language(), LOGOS["es"])
 
 
-## El logo del idioma actual (letras de piedra y la ronda de los diez sellos; tools/arte/logo.js).
+## El logo del idioma actual (letras de piedra y la fila de los diez sellos; tools/arte/logo.js).
 static func logo() -> Texture2D:
 	return load(logo_path())
 
