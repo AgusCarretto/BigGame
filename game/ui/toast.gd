@@ -48,7 +48,8 @@ func screen_rect() -> Rect2:
 	return Rect2(Vector2(320 - WIDTH / 2.0, _label.offset_top), Vector2(WIDTH, _label.get_minimum_size().y))
 
 
-func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75), soft: bool = false) -> void:
+## hold: segundos que queda entero antes de apagarse (R3.11b: el "Ahora:" es un aviso breve).
+func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75), soft: bool = false, hold: float = 1.6) -> void:
 	_soft = soft
 	_label.visible = not (soft and get_tree().paused)
 	_label.text = text
@@ -62,7 +63,7 @@ func show_text(text: String, color: Color = Color(1.0, 0.93, 0.75), soft: bool =
 		_tween.kill()
 	_tween = create_tween().set_ignore_time_scale()
 	_tween.tween_property(_label, "modulate:a", 1.0, 0.15)
-	_tween.tween_interval(1.6)
+	_tween.tween_interval(hold)
 	_tween.tween_property(_label, "modulate:a", 0.0, 0.4)
 
 

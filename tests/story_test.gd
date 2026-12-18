@@ -160,7 +160,9 @@ func _initialize() -> void:
 	for k: String in ["RETURN_SAY_1", "RETURN_SAY_2", "RETURN_SAY_3", "RETURN_SAY_4"]:
 		lines.append(tr(k))
 	_check(said.any(func(t: String) -> bool: return t in lines), "al volver, el primer vecino que cruzás comenta (%s)" % [said])
-	_check_eq(main.toast.current_text(), tr("NOW_LABEL") % Story.now_text(), "y el aviso dice qué sigue")
+	# R3.11b: el objetivo no cambió al volver: el del centro no lo repite (queda solo el de arriba a la izquierda).
+	_check(main.toast.current_text() != tr("NOW_LABEL") % Story.now_text(), "al volver sin objetivo nuevo, el centro no repite el \"Ahora:\"")
+	_check_eq(main.hud.shown_goal(), Story.now_text(true), "el objetivo sigue arriba a la izquierda")
 
 	main.queue_free()
 	await _real(0.2)

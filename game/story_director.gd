@@ -8,9 +8,13 @@ extends Node
 ##  - piso1 → volviste: al volver la primera vez, Simón te espera (§11.5);
 ##  - contale: Elías y "las puertas" (§11.6, frase n.º 2); después, el juego abierto (Story.side_open).
 ## También pone al día el HUD ("Ahora:" y la aguja de la brújula) y avisa cuando cambia el objetivo.
+## R3.11b: el objetivo es uno solo, arriba a la izquierda; el del centro es un aviso breve que sale solo cuando el
+## texto cambia (de etapa, de piso o después del Rey), nunca para repetir el mismo.
 ## Los valores están en data/historia.json.
 
 const TICK: float = 0.1
+## Lo que queda entero el aviso "Ahora:" del centro (después se apaga en 0,4 s).
+const NOW_HOLD: float = 1.1
 
 var main: Main
 var simon: Villager
@@ -26,12 +30,17 @@ var _elias_arrived: bool = false
 var _was_below: bool = false
 ## Al volver, el primer vecino que se cruce comenta algo.
 var _pending_return: bool = false
+## El último objetivo avisado: el aviso del centro sale solo si Story.now_text() es otro.
+var _announced: String = ""
+var _announced_locale: String = ""
 
 
 func setup(m: Main) -> void:
 	main = m
 	_cfg = Story.data()
 	_stage = Story.stage()
+	_announced = Story.now_text()
+	_announced_locale = TranslationServer.get_locale()
 
 
 # --- Lo que pide Main ---
@@ -92,7 +101,6 @@ func on_place_built() -> void:
 		"libre", "contale":
 			if came_up:
 				_pending_return = true
-				get_tree().create_timer(1.2, true, false, true).timeout.connect(_now_toast)
 	if simon:
 		simon.speed_scale = float(_cfg["simon"]["velocidad"])
 	_refresh_hud()
@@ -246,19 +254,26 @@ func _on_stage_changed() -> void:
 	if is_instance_valid(main.player):
 		main.player.hp_floor = int(_cfg["murcielago"]["vida_minima"]) if _stage == "murcielago" else 0
 	_refresh_hud()
-	main.hud.flash_goal()
-	# El aviso espera un momento: si en seguida empieza una escena, el diálogo ya dice qué pasa.
-	get_tree().create_timer(0.15, true, false, true).timeout.connect(_now_toast)
 
 
 func _now_toast() -> void:
 	if not is_instance_valid(main) or main.dialog.is_open():
 		return
-	if Story.stage() != "libre" or Story.now_text() != "":
-		main.toast.show_text(tr("NOW_LABEL") % Story.now_text(), Color(1.0, 0.88, 0.5), true)
+	if Story.now_text() != "":
+		main.toast.show_text(tr("NOW_LABEL") % Story.now_text(), Color(1.0, 0.88, 0.5), true, NOW_HOLD)
 
 
 func _refresh_hud() -> void:
+	var now: String = Story.now_text()
+	if TranslationServer.get_locale() != _announced_locale:
+		# Cambiar el idioma no es un objetivo nuevo.
+		_announced_locale = TranslationServer.get_locale()
+		_announced = now
+	if now != _announced:
+		_announced = now
+		main.hud.flash_goal()
+		# El aviso espera un momento: si en seguida empieza una escena, el diálogo ya dice qué pasa.
+		get_tree().create_timer(0.15, true, false, true).timeout.connect(_now_toast)
 	main.hud.set_goal(Story.now_text(true))
 	var show: bool = Story.has_compass() and main.room is Village
 	var to: Vector2 = target_position() if show else Vector2.INF
