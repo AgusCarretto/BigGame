@@ -216,7 +216,7 @@ WAKE_1_BOY,%s! Sleepyhead. I've been throwing pebbles at your window for ten min
 WAKE_1_GIRL,%s! Sleepyhead. I've been throwing pebbles at your window for ten minutes.,¡%s! Dormilona. Te estoy tirando piedritas hace diez minutos.
 WAKE_2,"Old Elías is looking for you. He said to meet him in the square, in front of the statue. He's making the face he makes before saying something important. The eyebrow one.","Don Elías te está buscando. Dijo que lo esperemos en la plaza, frente a la estatua. Puso la cara que pone cuando va a decir algo importante. La de las cejas."
 WAKE_3,"Come on, I'll go with you. If he's going to scold you, I'll say it was my fault. As always.","Dale, te acompaño. Si es para retarte, digo que fue mi culpa. Como siempre."
-WAKE_NEXT,…,…
+WAKE_NEXT,▶,▶
 WAKE_GO,Let's go,Dale
 SIGN_INN,The Lantern Inn,Posada El Farol
 SIGN_CARPENTER,Carpentry,Carpintería

@@ -32,7 +32,7 @@ func _initialize() -> void:
 	for ch: String in missing:
 		_check(false, "la fuente no tiene %s (U+%04X), que usa %s" % [ch, ch.unicode_at(0), ", ".join((missing[ch] as Dictionary).keys())])
 	_check(missing.is_empty(), "la fuente tiene los %d caracteres distintos de los textos del juego" % seen.size())
-	for ch: String in ["→", "✓", "✗", "á", "ñ", "¿", "¡", "…", "·"]:
+	for ch: String in ["→", "✓", "✗", "▶", "á", "ñ", "¿", "¡", "…", "·"]:
 		_check(UiText.has_char(ch.unicode_at(0)), "tiene %s" % ch)
 
 	_section("tamaños")

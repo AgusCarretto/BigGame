@@ -303,7 +303,7 @@ func wake_up() -> void:
 	wake_line(0)
 
 
-## Una frase de Simón; "…" pasa a la siguiente.
+## Una frase de Simón; "▶" pasa a la siguiente.
 func wake_line(i: int) -> void:
 	var key: String = WAKE_LINES[i]
 	if i == 0:

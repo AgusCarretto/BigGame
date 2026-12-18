@@ -1,4 +1,4 @@
-// Símbolos que le faltan a la letra del juego (Pixel Operator HB): flechas, tilde y cruz, dibujados en su misma
+// Símbolos que le faltan a la letra del juego (Pixel Operator HB): flechas, tilde, cruz y ▶ (seguir), dibujados en su misma
 // grilla de 16 px (línea de base en la fila 13, números de 9 px de alto, trazo de 2 px). Salen como una fuente de
 // mapa de bits (BMFont: .fnt de texto + .png) que assets/fonts/ui.tres usa de respaldo, así "Daño 5 → 7" se ve
 // nítido también en la web (donde no hay fuentes del sistema que tapen el hueco).
@@ -64,6 +64,16 @@ const GLIFOS = [
     '.##..##...',
     '..####....',
     '...##.....',
+  ]],
+  [0x25B6, 10, [ // ▶ (seguir, en los diálogos; R3.11b)
+    '', '', '', '', '', '',
+    '##......',
+    '####....',
+    '######..',
+    '########',
+    '######..',
+    '####....',
+    '##......',
   ]],
   [0x2717, 10, [ // ✗
     '', '', '', '', '',
