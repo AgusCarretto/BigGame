@@ -1,15 +1,17 @@
 class_name StorageChest
 extends StaticBody2D
-## El cofre de guardado de la plaza (el de tu casa es el baúl del interior): dibujo propio más grande que un cofre de
-## botín (assets/propio/cofre_aldea.png) y un destello que pasa por la cerradura cada tanto, para que se lea como algo
-## que se usa. Abre la misma pantalla que el de la casa.
+## El cofre de guardado de la plaza: dibujo propio más grande que un cofre de botín y un destello que pasa por la
+## cerradura cada tanto, para que se lea como algo que se usa. Abre la misma pantalla que el de la casa; R3.12b: es el
+## mismo cofre (assets/propio/casa.png), y también se abre de verdad mientras se usa.
 
 signal used
 
-const TEX: Texture2D = preload("res://assets/propio/cofre_aldea.png")
+const TEX: Texture2D = preload("res://assets/propio/casa.png")
+const PIECES_PATH: String = "res://data/art/casa.json"
 const WALL_LAYER: int = 1
 
 var _t: float = 0.0
+var _sprite: Sprite2D
 
 
 func _ready() -> void:
@@ -29,10 +31,12 @@ func _ready() -> void:
 	add_child(sh)
 	var s := Sprite2D.new()
 	s.texture = TEX
+	s.region_enabled = true
 	s.centered = false
-	s.position = Vector2(-24, -38)
 	s.show_behind_parent = true
 	add_child(s)
+	_sprite = s
+	set_open(false)
 	var it := Interactable.new()
 	it.name = "Use"
 	it.verb = Interactable.Verb.OPEN
@@ -41,6 +45,13 @@ func _ready() -> void:
 	it.bubble_offset = Vector2(0, -50)
 	it.used.connect(func() -> void: used.emit())
 	add_child(it)
+
+
+func set_open(open: bool) -> void:
+	var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PIECES_PATH))["casa"]["piezas"]
+	var p: Array = pieces["cofre_abierto" if open else "cofre"]
+	_sprite.region_rect = Rect2(p[0], p[1], p[2], p[3])
+	_sprite.position = Vector2(-float(p[2]) / 2.0, -float(p[3]) + 1.0)
 
 
 func _process(delta: float) -> void:

@@ -6,6 +6,10 @@ extends Node2D
 ## - muebles apoyados en su base, con su sombra, su colisión y luces que titilan (chimenea, fragua);
 ## - el NPC del lugar (la tendera detrás del mostrador, el herrero junto al yunque) y lo que se usa (la cama).
 ## Se sale por la puerta con el botón de acción ("Salir"). Misma forma de uso que Room y Village para Main.
+## R3.12b, tu casa: pared y muebles propios (`atlas_extra`, `pared_dibujo`; tools/arte/casa.js), la ventana muestra la
+## hora (`segun_hora`) y deja su luz en el piso (`luz_ventana`), el cofre se abre de verdad mientras se usa
+## (`abierto`, set_chest_open) y se despierta al lado de la cama (`despertar`). La hora también cambia el ambiente y la
+## fuerza de las luces (`hora`); marco de vigas (`marco`), umbral (`umbral`), velas vivas (`llamas`) y brasas (`brasas`).
 
 signal rest_requested
 signal exit_requested
@@ -21,6 +25,8 @@ const WALL_LAYER: int = 1
 const POTION_TEX: Texture2D = preload("res://assets/propio/pocion.png")
 const WALL_ROWS: int = 3
 const DARK: Color = Color(0.07, 0.05, 0.08)
+## El ancho de la columna de botones de la derecha (espada y poción), con su aire.
+const BUTTONS_WIDE: float = 80.0
 
 var place: String = "casa"
 var cfg: Dictionary
@@ -36,6 +42,16 @@ var _anims: Array = []
 ## Los NPCs de este interior (para el "!" de las misiones).
 var _npc_bodies: Dictionary = {}
 var _mark_t: float = 0.0
+## R3.12b: lo que cambia con la hora ([sprite, recorte, {dia, tarde, noche}]), el momento del día que muestra, la luz de
+## la ventana en el piso y el cofre de guardado ([sprite, recorte, cerrado, abierto]).
+var _by_hour: Array = []
+var _moment: String = ""
+var _sunbeam: Node2D
+var _door_light: Node2D
+var _ambient: CanvasModulate
+## Cuánto alumbran las luces a esta hora (de noche, más).
+var _light_k: float = 1.0
+var _chest: Array = []
 ## R3.5: la luz 2D de los interiores (Lighting.interior(); vacío si está apagada) y cada cuánto se revisan las luces.
 var _l2: Dictionary = {}
 var _lights_t: float = 0.0
@@ -45,6 +61,8 @@ func _ready() -> void:
 	y_sort_enabled = true
 	cfg = (JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH)) as Dictionary)[place]
 	_atlas = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
+	for path: String in cfg.get("atlas_extra", []):
+		_atlas.merge(JSON.parse_string(FileAccess.get_file_as_string(path)))
 	_size = Vector2i(int(cfg["tamano"][0]), int(cfg["tamano"][1]))
 	_rng.seed = hash(place)
 	_l2 = Lighting.interior()
@@ -64,7 +82,8 @@ func _ready() -> void:
 		it.verb = Interactable.Verb.REST
 		it.reach = 34.0
 		it.position = _at(u["en"])
-		it.bubble_offset = Vector2(0, -56)
+		var bubble: Array = u.get("globo", [0, -56])
+		it.bubble_offset = Vector2(bubble[0], bubble[1])
 		it.used.connect(func() -> void: rest_requested.emit())
 		add_child(it)
 	for g: Variant in cfg.get("guardar", []):
@@ -73,7 +92,7 @@ func _ready() -> void:
 		chest.verb = Interactable.Verb.OPEN
 		chest.reach = 30.0
 		chest.position = _at(g)
-		chest.bubble_offset = Vector2(0, -44)
+		chest.bubble_offset = Vector2(0, -50)
 		chest.used.connect(func() -> void: storage_requested.emit())
 		add_child(chest)
 	for s: Dictionary in cfg.get("secretos", []):
@@ -89,11 +108,19 @@ func _ready() -> void:
 	# El gato de la plaza, si ya se mudó (secreto 10), duerme en tu cama.
 	if place == "casa" and str(Progress.secrets.get("gato", "")) == "casa":
 		for m: Dictionary in cfg.get("muebles", []):
-			if str(m.get("recorte", "")) == "camas":
-				var cat := Props.drawing("gato")
+			if bool(m.get("cama", false)):
+				# Enroscado a los pies, sobre la colcha: se ordena justo después de la cama.
+				var cat := Node2D.new()
 				cat.name = "HomeCat"
-				cat.position = _at(m["en"]) + Vector2(0, -30)
-				cat.z_index = 2
+				cat.position = _at(m["en"]) + Vector2(0, 1)
+				var drawn: Sprite2D = _standing("casa", "gato_a")
+				drawn.position += Vector2(6, -24)
+				var frames: Array[Rect2] = []
+				for f: String in ["gato_a", "gato_b"]:
+					var p: Array = _atlas["casa"]["piezas"][f]
+					frames.append(Rect2(p[0], p[1], p[2], p[3]))
+				_anims.append([drawn, frames, 0.9])
+				cat.add_child(drawn)
 				add_child(cat)
 	var door := Interactable.new()
 	door.name = "ExitDoor"
@@ -103,16 +130,18 @@ func _ready() -> void:
 	door.bubble_offset = Vector2(0, -40)
 	door.used.connect(func() -> void: exit_requested.emit())
 	add_child(door)
+	if cfg.has("luz_ventana"):
+		_build_sunbeam(cfg["luz_ventana"])
+	if cfg.has("umbral"):
+		_build_threshold(cfg["umbral"])
 	if cfg.has("polvo"):
 		_dust(cfg["polvo"])
-	var ambient := CanvasModulate.new()
-	ambient.color = Color(cfg.get("ambiente", "#ffffff"))
-	# R3.5: con luz 2D, el ambiente un poco más bajo para que las luces (con relieve) armen los charcos.
+	_ambient = CanvasModulate.new()
 	if not _l2.is_empty():
-		ambient.color = (ambient.color * float(_l2.get("ambiente", 1.0))).clamp()
-		ambient.color.a = 1.0
 		Lighting.dress(self)
-	add_child(ambient)
+	add_child(_ambient)
+	_set_ambient(Color(cfg.get("ambiente", "#ffffff")))
+	_sync_hour()
 
 
 func bounds() -> Rect2:
@@ -123,9 +152,30 @@ func floor_bounds() -> Rect2:
 	return bounds()
 
 
+## R3.12b: por dónde se mueve la cámara en una pantalla de `view`: si la habitación no entra entera entre los bordes y
+## los botones táctiles, con su margen a la derecha y abajo (como en la mazmorra). La que entra queda centrada.
+func camera_area(view: Vector2) -> Rect2:
+	var m: Vector2 = DungeonFloor.button_margin()
+	var b: Rect2 = bounds()
+	return b.grow_individual(0, 0, m.x if b.size.x > view.x - BUTTONS_WIDE * 2.0 else 0.0, m.y if b.size.y > view.y else 0.0)
+
+
 ## Donde aparece el jugador al entrar: adentro, frente a la puerta.
 func player_spawn() -> Vector2:
 	return door_spot() - Vector2(0, 26)
+
+
+## R3.12b: donde aparece el jugador al despertar (al lado de la cama, o en la puerta si no hay).
+func wake_spot() -> Vector2:
+	return _at(cfg["despertar"]) if cfg.has("despertar") else player_spawn()
+
+
+## R3.5: con luz 2D, el ambiente un poco más bajo para que las luces (con relieve) armen los charcos.
+func _set_ambient(c: Color) -> void:
+	if not _l2.is_empty():
+		c = (c * float(_l2.get("ambiente", 1.0))).clamp()
+		c.a = 1.0
+	_ambient.color = c
 
 
 ## El centro de la puerta, en la pared de abajo.
@@ -156,6 +206,7 @@ func _process(delta: float) -> void:
 		_mark_t = 0.5
 		for id: String in _npc_bodies:
 			QuestWorld._mark(_npc_bodies[id], Quests.has_something(id))
+		_sync_hour()
 	for a: Array in _anims:
 		var frames: Array = a[1]
 		(a[0] as Sprite2D).region_rect = frames[int(_t * float(a[2])) % frames.size()]
@@ -165,13 +216,95 @@ func _process(delta: float) -> void:
 			_lights_t = 0.15
 			_show_visible_lights()
 	for f: Array in _flicker:
-		(f[0] as PointLight2D).energy = float(f[1]) * (0.85 + 0.1 * sin(_t * 9.0) + 0.05 * sin(_t * 21.0 + 0.7))
+		(f[0] as PointLight2D).energy = float(f[1]) * _light_k * (0.85 + 0.1 * sin(_t * 9.0) + 0.05 * sin(_t * 21.0 + 0.7))
 
 
 ## R3.5: solo se prenden las luces que tocan lo que muestra la cámara.
 func _show_visible_lights() -> void:
 	var view: Rect2 = get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
 	Lighting.show_lights_near(self, view)
+
+
+## R3.12b: qué se ve por la ventana: de día, al atardecer o de noche (los umbrales, en data/dia.json).
+func _sync_hour() -> void:
+	var now: String = moment_of(Progress.hour)
+	if now == _moment:
+		return
+	_moment = now
+	for h: Array in _by_hour:
+		var p: Array = _atlas[h[1]]["piezas"][h[2][now]]
+		(h[0] as Sprite2D).region_rect = Rect2(p[0], p[1], p[2], p[3])
+	if _sunbeam:
+		_sunbeam.queue_redraw()
+	if _door_light:
+		_door_light.queue_redraw()
+	if cfg.has("hora"):
+		var look: Array = cfg["hora"][now]
+		_set_ambient(Color(look[0]))
+		_light_k = float(look[1])
+
+
+static func moment_of(hour: float) -> String:
+	if Clock.night(hour, Clock.seals()) > 0.5:
+		return "noche"
+	return "tarde" if hour >= 17.5 or hour < 6.0 else "dia"
+
+
+## El umbral de la puerta (a ras del piso) y la luz de afuera que se mete por ella, según la hora.
+func _build_threshold(t: Dictionary) -> void:
+	var stone := _sprite(t["recorte"], t["pieza"])
+	var door: Vector2 = door_spot()
+	stone.position = Vector2(door.x - stone.region_rect.size.x / 2.0, _size.y * _tile - stone.region_rect.size.y)
+	stone.z_index = -16
+	add_child(stone)
+	_door_light = _light_shape("DoorLight")
+	_door_light.position = Vector2(door.x, _size.y * _tile)
+	_door_light.draw.connect(func() -> void:
+		var c := Color(str(t["color"][_moment]))
+		# Se abre hacia adentro y se apaga de a poco.
+		var off := Color(c, 0.0)
+		_door_light.draw_polygon(PackedVector2Array([Vector2(-24, 0), Vector2(24, 0), Vector2(36, -70), Vector2(-36, -70)]), PackedColorArray([c, c, off, off])))
+
+
+## Un dibujo de luz sobre el piso: se suma a lo que hay y no recibe luces.
+func _light_shape(id: String) -> Node2D:
+	var n := Node2D.new()
+	n.name = id
+	n.z_index = -14
+	n.light_mask = 0
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	n.material = mat
+	add_child(n)
+	return n
+
+
+## La luz que entra por la ventana: la forma de los cuatro vidrios, estirada sobre el piso (se suma a lo que hay).
+func _build_sunbeam(b: Dictionary) -> void:
+	_sunbeam = _light_shape("Sunbeam")
+	_sunbeam.position = _at(b["en"])
+	var size := Vector2(float(b["tamano"][0]), float(b["tamano"][1]))
+	var lean: float = float(b.get("sesgo", 14))
+	_sunbeam.draw.connect(func() -> void:
+		var c := Color(str(b["color"][_moment]))
+		for i: int in 2:
+			for j: int in 2:
+				var x0: float = -size.x / 2.0 + i * (size.x / 2.0 + 2.0)
+				var y0: float = j * (size.y / 2.0 + 2.0)
+				var w: float = size.x / 2.0 - 2.0
+				var h: float = size.y / 2.0 - 2.0
+				var a: float = lean * y0 / size.y
+				var z: float = lean * (y0 + h) / size.y
+				_sunbeam.draw_colored_polygon(PackedVector2Array([Vector2(x0 + a, y0), Vector2(x0 + w + a, y0), Vector2(x0 + w + z, y0 + h), Vector2(x0 + z, y0 + h)]), c if j == 0 else Color(c, c.a * 0.7)))
+
+
+## R3.12b: el cofre de guardado se ve abierto mientras se usa.
+func set_chest_open(open: bool) -> void:
+	if _chest.is_empty():
+		return
+	var p: Array = _atlas[_chest[1]]["piezas"][_chest[3 if open else 2]]
+	(_chest[0] as Sprite2D).region_rect = Rect2(p[0], p[1], p[2], p[3])
 
 
 func _at(v: Array) -> Vector2:
@@ -246,37 +379,32 @@ func _build_walls() -> void:
 	var back := Node2D.new()
 	back.name = "BackWall"
 	back.z_index = -19
-	var plaster := Color(cfg.get("pared", "#e6d7bd"))
-	back.draw.connect(func() -> void:
-		var top := Rect2(_tile, 0, w - _tile * 2, (WALL_ROWS - 1) * _tile)
-		back.draw_rect(top, plaster)
-		back.draw_rect(Rect2(top.position, Vector2(top.size.x, 10)), plaster.darkened(0.35))
-		back.draw_rect(Rect2(top.position + Vector2(0, 10), Vector2(top.size.x, 3)), plaster.lightened(0.25))
-		back.draw_rect(Rect2(_tile, WALL_ROWS * _tile, w - _tile * 2, 6), Color(0, 0, 0, 0.22)))
-	add_child(back)
-	var y: float = (WALL_ROWS - 1) * _tile
-	for x: int in range(1, _size.x - 1):
-		var piece: String = "izq" if x == 1 else ("der" if x == _size.x - 2 else "med")
-		var s := _sprite("zocalo", piece)
-		s.position = Vector2(x * _tile, y)
-		s.z_index = -19
-		add_child(s)
+	if cfg.has("pared_dibujo"):
+		var drawn := _sprite(cfg["pared_dibujo"]["recorte"], cfg["pared_dibujo"]["pieza"])
+		drawn.position = Vector2(_tile, 0)
+		back.add_child(drawn)
+		add_child(back)
+	else:
+		_plain_wall(back, w)
 	var frame := Node2D.new()
 	frame.name = "SideWalls"
 	frame.z_index = 40
 	var door: Vector2 = door_spot()
-	frame.draw.connect(func() -> void:
-		var edge := Color(0.36, 0.28, 0.26)
-		frame.draw_rect(Rect2(0, 0, _tile, h), DARK.lightened(0.08))
-		frame.draw_rect(Rect2(w - _tile, 0, _tile, h), DARK.lightened(0.08))
-		frame.draw_rect(Rect2(_tile - 3, WALL_ROWS * _tile - 20, 3, h - WALL_ROWS * _tile + 20), edge)
-		frame.draw_rect(Rect2(w - _tile, WALL_ROWS * _tile - 20, 3, h - WALL_ROWS * _tile + 20), edge)
-		frame.draw_rect(Rect2(0, h - _tile + 12, door.x - 26, _tile - 12), DARK.lightened(0.08))
-		frame.draw_rect(Rect2(door.x + 26, h - _tile + 12, w - door.x - 26, _tile - 12), DARK.lightened(0.08))
-		frame.draw_rect(Rect2(_tile, h - _tile + 12, door.x - 26 - _tile, 3), edge)
-		frame.draw_rect(Rect2(door.x + 26, h - _tile + 12, w - door.x - 26 - _tile, 3), edge)
-		# Felpudo de la puerta, con la luz de afuera.
-		frame.draw_rect(Rect2(door.x - 24, h - _tile + 12, 48, _tile - 12), Color(0.95, 0.85, 0.55, 0.35)))
+	if str(cfg.get("marco", "")) == "vigas":
+		frame.draw.connect(_draw_beams.bind(frame, w, h, door))
+	else:
+		frame.draw.connect(func() -> void:
+			var edge := Color(0.36, 0.28, 0.26)
+			frame.draw_rect(Rect2(0, 0, _tile, h), DARK.lightened(0.08))
+			frame.draw_rect(Rect2(w - _tile, 0, _tile, h), DARK.lightened(0.08))
+			frame.draw_rect(Rect2(_tile - 3, WALL_ROWS * _tile - 20, 3, h - WALL_ROWS * _tile + 20), edge)
+			frame.draw_rect(Rect2(w - _tile, WALL_ROWS * _tile - 20, 3, h - WALL_ROWS * _tile + 20), edge)
+			frame.draw_rect(Rect2(0, h - _tile + 12, door.x - 26, _tile - 12), DARK.lightened(0.08))
+			frame.draw_rect(Rect2(door.x + 26, h - _tile + 12, w - door.x - 26, _tile - 12), DARK.lightened(0.08))
+			frame.draw_rect(Rect2(_tile, h - _tile + 12, door.x - 26 - _tile, 3), edge)
+			frame.draw_rect(Rect2(door.x + 26, h - _tile + 12, w - door.x - 26 - _tile, 3), edge)
+			# Felpudo de la puerta, con la luz de afuera.
+			frame.draw_rect(Rect2(door.x - 24, h - _tile + 12, 48, _tile - 12), Color(0.95, 0.85, 0.55, 0.35)))
 	add_child(frame)
 	var body := StaticBody2D.new()
 	body.name = "Walls"
@@ -296,6 +424,64 @@ func _build_walls() -> void:
 		shape.shape = rect
 		shape.position = r.get_center()
 		body.add_child(shape)
+
+
+## El borde de la habitación en vigas de madera: lo que se ve de las paredes de los costados y de la de abajo (que se
+## corta en la puerta, con sus dos jambas).
+func _draw_beams(n: Node2D, w: float, h: float, door: Vector2) -> void:
+	var dark: Color = DARK.lightened(0.04)
+	var foot: float = h - _tile + 12.0
+	n.draw_rect(Rect2(0, 0, _tile - 8, h), dark)
+	n.draw_rect(Rect2(w - _tile + 8, 0, _tile - 8, h), dark)
+	n.draw_rect(Rect2(0, foot + 8, door.x - 26, _tile - 20), dark)
+	n.draw_rect(Rect2(door.x + 26, foot + 8, w - door.x - 26, _tile - 20), dark)
+	_beam(n, Rect2(_tile - 9, 0, 9, foot + 9), true)
+	_beam(n, Rect2(w - _tile, 0, 9, foot + 9), true)
+	_beam(n, Rect2(_tile - 9, foot, door.x - 26 - _tile + 9, 9), false)
+	_beam(n, Rect2(door.x + 26, foot, w - _tile + 9 - door.x - 26, 9), false)
+	for x: float in [door.x - 33.0, door.x + 26.0]:
+		_beam(n, Rect2(x, foot - 3, 7, h - foot + 3), true)
+
+
+## Una viga: contorno, canto con luz arriba a la izquierda, sombra del otro lado, vetas y clavos.
+func _beam(n: Node2D, r: Rect2, tall: bool) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(r.position)
+	var wood: Array[Color] = [Color("#22121a"), Color("#5c3327"), Color("#7d4a2e"), Color("#a0653a"), Color("#c4864c")]
+	n.draw_rect(r, wood[0])
+	var q: Rect2 = r.grow(-1)
+	n.draw_rect(q, wood[2])
+	var length: float = q.size.y if tall else q.size.x
+	var deep: float = q.size.x if tall else q.size.y
+	var strip := func(at: float, from: float, to: float, c: Color) -> void:
+		n.draw_rect(Rect2(q.position + (Vector2(at, from) if tall else Vector2(from, at)), Vector2(1, to - from) if tall else Vector2(to - from, 1)), c)
+	strip.call(0.0, 0.0, length, wood[4])
+	strip.call(1.0, 0.0, length, wood[3])
+	strip.call(deep - 1.0, 0.0, length, wood[1])
+	var along: float = 4.0
+	while along < length - 8.0:
+		var run: float = rng.randf_range(6, 22)
+		strip.call(float(rng.randi_range(2, int(deep) - 2)), along, minf(along + run, length - 1.0), wood[1] if rng.randf() < 0.6 else wood[3])
+		along += run + rng.randf_range(2, 12)
+
+
+## La pared común: revoque liso con moldura arriba y el zócalo de madera de tiles.
+func _plain_wall(back: Node2D, w: float) -> void:
+	var plaster := Color(cfg.get("pared", "#e6d7bd"))
+	back.draw.connect(func() -> void:
+		var top := Rect2(_tile, 0, w - _tile * 2, (WALL_ROWS - 1) * _tile)
+		back.draw_rect(top, plaster)
+		back.draw_rect(Rect2(top.position, Vector2(top.size.x, 10)), plaster.darkened(0.35))
+		back.draw_rect(Rect2(top.position + Vector2(0, 10), Vector2(top.size.x, 3)), plaster.lightened(0.25))
+		back.draw_rect(Rect2(_tile, WALL_ROWS * _tile, w - _tile * 2, 6), Color(0, 0, 0, 0.22)))
+	add_child(back)
+	var y: float = (WALL_ROWS - 1) * _tile
+	for x: int in range(1, _size.x - 1):
+		var piece: String = "izq" if x == 1 else ("der" if x == _size.x - 2 else "med")
+		var s := _sprite("zocalo", piece)
+		s.position = Vector2(x * _tile, y)
+		s.z_index = -19
+		add_child(s)
 
 
 # --- Muebles y gente ---
@@ -319,7 +505,7 @@ func _furniture(m: Dictionary) -> void:
 		shape.position = Vector2(0, -rect.size.y / 2.0)
 		body.add_child(shape)
 		var sh := GroundShadow.new()
-		sh.size = Vector2(rect.size.x + 4, maxf(6.0, rect.size.x / 3.5))
+		sh.size = Vector2(rect.size.x + 4, minf(float(m.get("sombra", 999)), maxf(6.0, rect.size.x / 3.5)))
 		sh.alpha = 0.3
 		sh.position = Vector2(3, -1)
 		body.add_child(sh)
@@ -341,6 +527,10 @@ func _furniture(m: Dictionary) -> void:
 		var spr := _standing(m["recorte"], m["pieza"])
 		spr.flip_h = bool(m.get("espejo", false))
 		node.add_child(spr)
+		if m.has("segun_hora"):
+			_by_hour.append([spr, m["recorte"], m["segun_hora"]])
+		if m.has("abierto"):
+			_chest = [spr, m["recorte"], m["pieza"], m["abierto"]]
 		if m.has("cuadros"):
 			var frames: Array[Rect2] = []
 			for f: String in m["cuadros"]:
@@ -356,6 +546,13 @@ func _furniture(m: Dictionary) -> void:
 		p.texture = POTION_TEX
 		p.position = Vector2(-30 + i * 24, -34)
 		node.add_child(p)
+	if m.has("llamas"):
+		var flames := CandleFlames.new()
+		for f: Array in m["llamas"]:
+			flames.points.append(Vector2(f[0], f[1]))
+		node.add_child(flames)
+	if m.has("brasas"):
+		node.add_child(_embers(m["brasas"]))
 	if m.has("luz"):
 		var l: Dictionary = m["luz"]
 		var light := PointLight2D.new()
@@ -412,6 +609,31 @@ func _npc(n: Dictionary) -> void:
 	body.add_child(it)
 	add_child(body)
 	_npc_bodies[id] = body
+
+
+## Chispitas que suben del fuego y se apagan adentro de la boca del hogar.
+func _embers(at: Array) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.name = "Embers"
+	p.position = Vector2(at[0], at[1])
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(12, 1)
+	p.amount = 7
+	p.lifetime = 0.9
+	p.preprocess = 1.0
+	p.direction = Vector2(0, -1)
+	p.spread = 22.0
+	p.gravity = Vector2(0, -14)
+	p.initial_velocity_min = 12.0
+	p.initial_velocity_max = 30.0
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	ramp.colors = PackedColorArray([Color(1, 0.95, 0.6, 1), Color(1, 0.55, 0.2, 0.9), Color(0.8, 0.2, 0.1, 0)])
+	p.color_ramp = ramp
+	var mat := CanvasItemMaterial.new()
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	p.material = mat
+	return p
 
 
 ## Motas de polvo que flotan en la luz (dan aire y calidez a la habitación).

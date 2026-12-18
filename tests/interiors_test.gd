@@ -36,6 +36,27 @@ func _initialize() -> void:
 			_check(talk != null, "está %s" % PLACES[place])
 			if talk:
 				_check(_reachable(inside, inside.player_spawn(), talk.global_position + Vector2(0, 30)), "se llega caminando hasta %s" % PLACES[place])
+		# R3.12b: a todo lo que se usa se llega caminando con el cuerpo de verdad (24 px contra paredes y muebles).
+		for n: Node in inside.find_children("*", "", true, false):
+			if n is Interactable:
+				var it := n as Interactable
+				_check(_reachable(inside, inside.player_spawn(), it.global_position, it.reach - 4.0), "se llega hasta %s" % it.name)
+		if place == "casa":
+			_check(_reachable(inside, inside.player_spawn(), inside.wake_spot(), 3.0), "de donde se despierta se puede salir")
+			_check(inside.cfg["muebles"].any(func(m: Dictionary) -> bool: return m.get("pieza", "") == "cofre" and m.has("hit")), "el cofre es sólido")
+			var chest: Sprite2D = inside._chest[0]
+			var shut: Rect2 = chest.region_rect
+			inside.set_chest_open(true)
+			_check(chest.region_rect != shut, "el cofre se abre de verdad")
+			inside.set_chest_open(false)
+			_check_eq(chest.region_rect, shut, "y se cierra")
+			var day: Color = (inside.find_children("*", "CanvasModulate", true, false)[0] as CanvasModulate).color
+			var window: Array = inside._by_hour[0]
+			var by_day: Rect2 = (window[0] as Sprite2D).region_rect
+			Progress.hour = 23.0
+			inside._sync_hour()
+			_check((inside.find_children("*", "CanvasModulate", true, false)[0] as CanvasModulate).color.v < day.v, "de noche la casa está más oscura")
+			_check((window[0] as Sprite2D).region_rect != by_day, "y por la ventana se ve la noche")
 		inside.queue_free()
 		await process_frame
 
@@ -62,6 +83,8 @@ func _check_furniture() -> void:
 	for place: String in data:
 		if place.begins_with("_"):
 			continue
+		for extra: String in data[place].get("atlas_extra", []):
+			atlas.merge(JSON.parse_string(FileAccess.get_file_as_string(extra)), true)
 		for m: Dictionary in data[place].get("muebles", []):
 			if bool(m.get("piso", false)) or bool(m.get("pared", false)):
 				continue
@@ -89,29 +112,31 @@ func _check_furniture() -> void:
 	_check(bad.is_empty(), "muebles bien plantados %s" % [bad])
 
 
-## Si un círculo como el jugador (radio 7) llega de `from` a `to` por el piso libre (búsqueda en grilla de 8 px).
-func _reachable(n: Node2D, from: Vector2, to: Vector2) -> bool:
+## Si el cuerpo del jugador contra paredes (Player/Sides: cápsula acostada de 24 px) llega de `from` a `near` px de `to`
+## por el piso libre (búsqueda en grilla de 4 px).
+func _reachable(n: Node2D, from: Vector2, to: Vector2, near: float = 24.0) -> bool:
 	var space: PhysicsDirectSpaceState2D = n.get_world_2d().direct_space_state
-	var circle := CircleShape2D.new()
-	circle.radius = 7.0
+	var body := CapsuleShape2D.new()
+	body.radius = 6.5
+	body.height = 23.0
 	var q := PhysicsShapeQueryParameters2D.new()
-	q.shape = circle
+	q.shape = body
 	q.collision_mask = 1
-	var step: float = 8.0
+	var step: float = 4.0
 	var start := Vector2i((from / step).round())
 	var goal := Vector2i((to / step).round())
 	var seen: Dictionary = {start: true}
 	var queue: Array[Vector2i] = [start]
 	while not queue.is_empty():
 		var c: Vector2i = queue.pop_front()
-		if (c - goal).length() <= 3.0:
+		if (c - goal).length() * step <= near:
 			return true
 		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 			var nx: Vector2i = c + d
-			if seen.has(nx) or seen.size() > 20000:
+			if seen.has(nx) or seen.size() > 60000:
 				continue
 			seen[nx] = true
-			q.transform = Transform2D(0.0, Vector2(nx) * step + Vector2(0, -3))
+			q.transform = Transform2D(PI / 2.0, Vector2(nx) * step + Vector2(0, -3))
 			if space.intersect_shape(q, 1).is_empty():
 				queue.append(nx)
 	return false

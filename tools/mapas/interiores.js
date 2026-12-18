@@ -24,34 +24,48 @@ const FUEGO = luz('#ff8a3a', 1.2, 2.0, -24);
 const fuego = (x, y, base = 3.3) => m('fuego_hogar', 'f0', x, y, Object.assign({ cuadros: ['f0', 'f1', 'f2'], fps: 9, luz: FUEGO }, sobre(y, base)));
 const ventana = (x, extra = {}) => m('ventanas', 'encendida', x, 2.95, Object.assign({ pared: true }, extra));
 const aplique = (x) => m('antorcha', 'f0', x, 2.55, { pared: true, cuadros: ['f0', 'f1', 'f2'], fps: 8, luz: luz('#ffb060', 0.8, 1.3, -12) });
+// Una pieza de data/art/casa.json, en px de la habitación (x al centro, y en la base; en_piso: al centro).
+const h = (pieza, x, y, extra = {}) => m('casa', pieza, x / 32, y / 32, extra);
+const en_piso = (pieza, x, y) => h(pieza, x, y, { piso: true });
 const madera = { recorte: 'piso_madera', piezas: ['m0', 'm1', 'm2'] };
 
 const I = {
   _comentario: 'Lo genera tools/mapas/interiores.js (no editar a mano). Tamaño en tiles: pared de 3 filas arriba, piso, pared de abajo con la puerta al centro. Cada mueble se apoya en `en` (tiles; x al centro, y en su base): `hit` = choque [ancho, fondo] (sin hit no choca), `piso` = chato debajo de todo, `pared` = colgado en la pared, `cuadros` = animado, `dibujo` = hecho por código.',
+  // R3.12b: tu casa, con muebles propios (tools/arte/casa.js). Medidas en px de la habitación (448 × 320; la pared llega
+  // a y = 96): cada pieza con su centro en x y su base en y.
   casa: {
     tamano: [14, 10], piso: madera, pared: '#e8d9bf', ambiente: '#f4e2c8', polvo: 18,
+    atlas_extra: ['res://data/art/casa.json'], pared_dibujo: { recorte: 'casa', pieza: 'pared' },
     muebles: [
-      m('alfombra', 'alfombra', 7, 6.6, { piso: true }),
-      ventana(3.2), m('cortinas', 'amarillas', 3.2, 2.7, { pared: true }),
-      dib('dibujo_chicos', 5.2, 2.5, { pared: true }),
-      m('cuadros', 'velero', 9.4, 2.2, { pared: true }),
-      m('estante', 'estante', 11.4, 2.1, { pared: true }),
-      m('hogares', 'ladrillo', 7, 3.3, { hit: [70, 12], luz: luz('#ff9a4a', 0.9, 1.7, -20) }), fuego(7, 3.05),
-      m('atizador', 'atizador', 8.5, 3.6),
-      m('camas', 'amarilla', 2.4, 5.9, { hit: [48, 60] }),
-      m('mesita', 'mesita', 4, 4.2, { hit: [24, 10] }), m('velas', 'vela', 4, 3.5, { luz: VELA }),
-      // el baúl de guardado (comparte el contenido con el cofre de la plaza): contra la pared derecha
-      m('baul', 'baul', 12.8, 5.5, { hit: [28, 12] }),
-      m('mesa', 'mesa', 10.5, 6.2, { hit: [92, 20] }),
-      m('mesa', 'banqueta', 9.3, 7.3, { hit: [20, 10] }), m('mesa', 'banqueta', 11.7, 7.3, { hit: [20, 10] }),
-      m('platos', 'cuenco', 10.2, 5.6), m('velas', 'lampara', 11.2, 5.6, { luz: VELA }),
-      m('armarios', 'ropero', 12.8, 3.4, { hit: [30, 12] }),
-      m('barriles', 'barril', 12.6, 8.7, { hit: [22, 18] }),
-      m('macetas_int', 'helecho', 1.6, 9.5),
-      m('canastas', 'canasta', 5.2, 8.8),
+      en_piso('alfombra', 224, 169), en_piso('felpudo', 224, 291),
+      // la pared: la ventana muestra la hora
+      h('ventana_dia', 134, 78, { pared: true, segun_hora: { dia: 'ventana_dia', tarde: 'ventana_tarde', noche: 'ventana_noche' } }),
+      h('estante', 66, 58, { pared: true }), h('perchero', 330, 62, { pared: true }), h('alturas', 283, 92, { pared: true }),
+      // el hogar, con el retrato de mamá en la repisa y la leña al lado
+      h('hogar', 224, 110, { hit: [102, 18], sombra: 14, llamas: [[-28, -86], [28, -86]], brasas: [0, -18], luz: luz('#ff9a4a', 0.9, 1.7, -20) }), fuego(7, 101 / 32, 110 / 32),
+      h('lena', 160, 120, { hit: [40, 20] }),
+      // el rincón de dormir: la cama, la mesita con la vela y el cofre a los pies (comparte el contenido con el de la plaza)
+      h('cama', 66, 176, { hit: [58, 82], cama: true }),
+      h('mesita', 117, 118, { hit: [30, 22] }), h('vela', 117, 96, Object.assign({ luz: VELA, llamas: [[0, -16]] }, sobre(96 / 32, 118 / 32))),
+      h('cofre', 66, 224, { hit: [44, 44], abierto: 'cofre_abierto' }),
+      // la cocina
+      h('aparador', 387, 120, { hit: [54, 26] }), h('comoda', 328, 118, { hit: [60, 24] }),
+      h('tazon', 312, 92, sobre(92 / 32, 118 / 32)),
+      h('mesa', 336, 240, { hit: [90, 26] }), h('jarra', 346, 212, sobre(212 / 32, 240 / 32)),
+      h('pan', 318, 216, sobre(216 / 32, 240 / 32)), h('tazon', 370, 212, sobre(212 / 32, 240 / 32)),
+      h('silla', 274, 236, { hit: [24, 10] }), h('silla_atras', 336, 262, { hit: [26, 10] }),
+      // el sillón de mamá junto al fuego, con sus lanas
+      h('sillon', 140, 186, { hit: [46, 22] }), h('lanas', 106, 186, { hit: [24, 10] }),
+      h('planta', 58, 296, { hit: [26, 12] }), h('planta', 389, 294, { hit: [26, 12] }), h('botas', 180, 298, { hit: [20, 8] }),
     ],
-    usar: [{ verbo: 'dormir', en: [2.4, 6.6] }],
-    guardar: [[12.8, 6.0]],
+    marco: 'vigas',
+    // lo que cambia con la hora: [ambiente, fuerza de las luces], la luz de la ventana en el piso y la de la puerta
+    hora: { dia: ['#fff6e6', 0.62], tarde: ['#f3d2b0', 0.95], noche: ['#b9a2b4', 1.25] },
+    luz_ventana: { en: [186 / 32, 122 / 32], tamano: [54, 58], sesgo: 30, color: { dia: '#ffe2a03c', tarde: '#ff8a4a3c', noche: '#7fa4ff24' } },
+    umbral: { recorte: 'casa', pieza: 'umbral', color: { dia: '#ffe9b03c', tarde: '#ff9a5a38', noche: '#6f90ff22' } },
+    usar: [{ verbo: 'dormir', en: [106 / 32, 158 / 32], globo: [-40, -60] }],
+    despertar: [107 / 32, 156 / 32],
+    guardar: [[66 / 32, 238 / 32]],
   },
   tienda: {
     tamano: [14, 10], piso: { recorte: 'plaza', piezas: ['base'] }, pared: '#dfe8d6', ambiente: '#f2ecd8', polvo: 16,

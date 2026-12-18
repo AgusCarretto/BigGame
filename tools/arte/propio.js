@@ -309,54 +309,6 @@ function pieza(W, H) {
   p.save('assets/propio/escalera_subida.png', '#140f0c');
 })();
 
-// --- Cofre de la aldea (48×40): el cofre de guardado de la plaza. Más grande que un cofre de botín, con tapa
-// abombada, tablas con vetas, zunchos de hierro remachados, cantoneras de bronce, la cerradura con el ojo de la
-// llave y un sol chico (la llama de los Diez) grabado en la tapa. Luz arriba a la izquierda.
-(function cofreAldea() {
-  const W = 48, H = 40, p = pieza(W, H);
-  const wood = ['#3e2414', '#5c3720', '#7a4b2a', '#9a6236', '#b97c48'];
-  const iron = ['#2b2a30', '#45444d', '#63626d', '#8c8b96'];
-  const brass = ['#6b4a12', '#a07322', '#d3a23c', '#f2d27a'];
-  const x0 = 3, x1 = 44, lidTop = 5, lidBot = 17, bodyBot = 36;
-  // tapa abombada: elipse recortada, más clara arriba
-  for (let y = lidTop; y <= lidBot; y++) for (let x = x0; x <= x1; x++) {
-    const nx = (x - (x0 + x1) / 2) / ((x1 - x0) / 2), ny = (lidBot - y) / (lidBot - lidTop + 3);
-    if (nx * nx * 0.35 + ny * ny > 1) continue;
-    const k = 4 - Math.min(3, Math.floor((y - lidTop) / 3.2)) - (x > 36 ? 1 : 0) + (x < 10 ? 0 : 0);
-    const vein = (x * 7 + y * 3) % 11 === 0;
-    p.set(x, y, wood[Math.max(1, Math.min(4, k - (vein ? 1 : 0)))]);
-  }
-  for (let x = x0; x <= x1; x++) p.set(x, lidBot, wood[0]); // junta de la tapa
-  // cuerpo: tres tablas con vetas
-  for (let y = lidBot + 1; y <= bodyBot; y++) for (let x = x0; x <= x1; x++) {
-    const plank = Math.floor((y - lidBot - 1) / 6.4), seam = (y - lidBot - 1) % 6.4 < 1;
-    let k = 3 - (x > 38 ? 1 : 0) - (y > 32 ? 1 : 0);
-    if ((x * 5 + plank * 13 + y) % 13 === 0) k -= 1;
-    p.set(x, y, seam ? wood[0] : wood[Math.max(1, k)]);
-  }
-  // zunchos de hierro con remaches
-  for (const bx of [9, 37]) for (let y = lidTop + 2; y <= bodyBot; y++) {
-    if (!p.has(bx, y)) continue;
-    p.set(bx, y, iron[2]); p.set(bx + 1, y, iron[1]); p.set(bx - 1, y, iron[3]);
-    if (y % 5 === 0) p.set(bx, y, iron[3]);
-  }
-  // cantoneras de bronce
-  for (const [cx, cy, sx, sy] of [[x0, lidBot + 1, 1, 1], [x1, lidBot + 1, -1, 1], [x0, bodyBot, 1, -1], [x1, bodyBot, -1, -1]])
-    for (let i = 0; i < 4; i++) { p.set(cx + sx * i, cy, brass[i < 2 ? 2 : 1]); p.set(cx, cy + sy * i, brass[i < 2 ? 2 : 1]); }
-  // cerradura con el ojo de la llave
-  for (let y = 15; y <= 25; y++) for (let x = 20; x <= 27; x++) {
-    const edge = x === 20 || x === 27 || y === 15 || y === 25;
-    p.set(x, y, edge ? brass[1] : (x < 23 && y < 19 ? brass[3] : brass[2]));
-  }
-  p.set(23, 19, '#1a1008'); p.set(24, 19, '#1a1008'); p.set(23, 20, '#1a1008'); p.set(24, 20, '#1a1008'); p.set(23, 21, '#1a1008');
-  // sol grabado en la tapa (la llama de los Diez)
-  for (const [x, y, c] of [[23, 8, 3], [24, 8, 3], [22, 9, 2], [25, 9, 2], [23, 9, 3], [24, 9, 2], [23, 10, 2], [24, 10, 1], [21, 9, 1], [26, 9, 1], [23, 7, 1], [24, 11, 1]])
-    p.set(x, y, brass[c]);
-  // patas
-  for (const fx of [5, 6, 41, 42]) { p.set(fx, bodyBot + 1, wood[0]); p.set(fx, bodyBot + 2, wood[1]); }
-  p.save('assets/propio/cofre_aldea.png', '#1e140c');
-})();
-
 // --- Escudo del Capitán Esqueleto (18×22): escudo de tablas en forma de blasón, con borde de hierro remachado,
 // campo rojo gastado y una calavera de hueso con dos huesos cruzados. Luz arriba a la izquierda, desgaste en el
 // borde (muescas) y un tajo viejo en la madera.

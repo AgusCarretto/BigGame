@@ -238,6 +238,11 @@ func _ready() -> void:
 	storage = StoragePanel.new()
 	storage.name = "StoragePanel"
 	add_child(storage)
+	storage.closed.connect(func() -> void:
+		# Se ve abierto un momento más: la tapa baja después de que se va la pantalla.
+		await get_tree().create_timer(0.35).timeout
+		if is_inside_tree() and not storage.is_open():
+			_show_chest_open(false))
 	storage.changed.connect(func() -> void:
 		player.potions = Progress.potions
 		_sfx("coin", 0.9)
@@ -739,6 +744,10 @@ func _build() -> void:
 	player = PLAYER_SCENE.instantiate()
 	room.add_child(player)
 	player.global_position = room.player_spawn()
+	# R3.12b: al despertar (partida nueva o después de caer), al lado de la cama.
+	if room is Interior and (awakening or not _woke_after_death.is_empty()):
+		player.global_position = (room as Interior).wake_spot()
+		player.get_visual().facing = CharacterVisual.DOWN
 	if room is Village and _door_back != "":
 		# Saliendo de una casa: frente a su puerta.
 		player.global_position = (room as Village).door_front(_door_back)
@@ -761,11 +770,6 @@ func _build() -> void:
 	if _arrive_at != Vector2.INF:
 		player.global_position = _arrive_at
 		player.get_visual().facing = CharacterVisual.DOWN
-	if room is Interior and not _woke_after_death.is_empty():
-		var bed: Node2D = room.get_node_or_null("Bed")
-		if bed:
-			player.global_position = bed.global_position + Vector2(0, 30)
-		player.get_visual().facing = CharacterVisual.DOWN
 	player.reset_physics_interpolation()
 	if _carry_hp > 0 and Progress.floor_number == 0:
 		player.get_health().set_hp(_carry_hp)
@@ -779,7 +783,7 @@ func _build() -> void:
 	camera.name = "GameCamera"
 	add_child(camera)
 	camera.target = player
-	camera.area = room.bounds()
+	camera.area = room.camera_area(get_viewport().get_visible_rect().size) if room is Village or room is Interior else room.bounds()
 	camera.make_current()
 	camera.snap()
 	if room is DungeonFloor:
@@ -2303,7 +2307,18 @@ func _on_blessing(id: String) -> void:
 
 func open_storage() -> void:
 	_sfx("shop")
+	# R3.12b: el cofre de verdad se abre mientras se mira adentro.
+	_show_chest_open(true)
 	storage.open()
+
+
+func _show_chest_open(open: bool) -> void:
+	if room is Interior:
+		(room as Interior).set_chest_open(open)
+	elif room is Village:
+		var chest: StorageChest = room.get_node_or_null("StorageChest")
+		if chest:
+			chest.set_open(open)
 
 
 # --- Pergamino de regreso ---

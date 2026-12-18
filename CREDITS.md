@@ -628,6 +628,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: candelabro de pared con tres velas (tres cuadros), dibujado por tools/arte/osario.js
   - Archivos: 2
 
+- **propio_casa**: Carretto.Inc
+  - Fuente: tu casa (cama con colcha de retazos, cofre, hogar de piedra, ventana de día, tarde y noche, mesa servida, sillón, estante, alfombra, pared con vigas), dibujada por tools/arte/casa.js
+  - Archivos: 2
+
 - **propio_estalagmitas**: Carretto.Inc
   - Fuente: estalagmitas de la gruta (tres variantes, en lugar de las columnas), dibujadas por tools/arte/gruta.js
   - Archivos: 2
@@ -696,12 +700,12 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: la bomba (dos cuadros: normal y a punto de explotar), dibujada por tools/arte/minas.js
   - Archivos: 1
 
-- **propio_sonido_caer**: Carretto.Inc
-  - Fuente: sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js
+- **propio_botones**: Carretto.Inc
+  - Fuente: botones táctiles (discos con aro de bronce e íconos con volumen), dibujados por tools/arte/botones.js
   - Archivos: 1
 
-- **propio_cofre_aldea**: Carretto.Inc
-  - Fuente: cofre de guardado de la plaza (tapa abombada, zunchos, cerradura y sol grabado), dibujado por tools/arte/propio.js
+- **propio_sonido_caer**: Carretto.Inc
+  - Fuente: sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js
   - Archivos: 1
 
 - **propio_cofre**: Carretto.Inc

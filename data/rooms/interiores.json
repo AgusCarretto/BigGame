@@ -16,70 +16,98 @@
 		"pared": "#e8d9bf",
 		"ambiente": "#f4e2c8",
 		"polvo": 18,
+		"atlas_extra": [
+			"res://data/art/casa.json"
+		],
+		"pared_dibujo": {
+			"recorte": "casa",
+			"pieza": "pared"
+		},
 		"muebles": [
 			{
-				"recorte": "alfombra",
+				"recorte": "casa",
 				"pieza": "alfombra",
 				"en": [
 					7,
-					6.6
+					5.28125
 				],
 				"piso": true
 			},
 			{
-				"recorte": "ventanas",
-				"pieza": "encendida",
-				"en": [
-					3.2,
-					2.95
-				],
-				"pared": true
-			},
-			{
-				"recorte": "cortinas",
-				"pieza": "amarillas",
-				"en": [
-					3.2,
-					2.7
-				],
-				"pared": true
-			},
-			{
-				"dibujo": "dibujo_chicos",
-				"en": [
-					5.2,
-					2.5
-				],
-				"pared": true
-			},
-			{
-				"recorte": "cuadros",
-				"pieza": "velero",
-				"en": [
-					9.4,
-					2.2
-				],
-				"pared": true
-			},
-			{
-				"recorte": "estante",
-				"pieza": "estante",
-				"en": [
-					11.4,
-					2.1
-				],
-				"pared": true
-			},
-			{
-				"recorte": "hogares",
-				"pieza": "ladrillo",
+				"recorte": "casa",
+				"pieza": "felpudo",
 				"en": [
 					7,
-					3.3
+					9.09375
+				],
+				"piso": true
+			},
+			{
+				"recorte": "casa",
+				"pieza": "ventana_dia",
+				"en": [
+					4.1875,
+					2.4375
+				],
+				"pared": true,
+				"segun_hora": {
+					"dia": "ventana_dia",
+					"tarde": "ventana_tarde",
+					"noche": "ventana_noche"
+				}
+			},
+			{
+				"recorte": "casa",
+				"pieza": "estante",
+				"en": [
+					2.0625,
+					1.8125
+				],
+				"pared": true
+			},
+			{
+				"recorte": "casa",
+				"pieza": "perchero",
+				"en": [
+					10.3125,
+					1.9375
+				],
+				"pared": true
+			},
+			{
+				"recorte": "casa",
+				"pieza": "alturas",
+				"en": [
+					8.84375,
+					2.875
+				],
+				"pared": true
+			},
+			{
+				"recorte": "casa",
+				"pieza": "hogar",
+				"en": [
+					7,
+					3.4375
 				],
 				"hit": [
-					70,
-					12
+					102,
+					18
+				],
+				"sombra": 14,
+				"llamas": [
+					[
+						-28,
+						-86
+					],
+					[
+						28,
+						-86
+					]
+				],
+				"brasas": [
+					0,
+					-18
 				],
 				"luz": {
 					"color": "#ff9a4a",
@@ -93,7 +121,7 @@
 				"pieza": "f0",
 				"en": [
 					7,
-					3.05
+					3.15625
 				],
 				"cuadros": [
 					"f0",
@@ -107,34 +135,157 @@
 					"escala": 2,
 					"dy": -24
 				},
-				"alzado": 9
+				"alzado": 10
 			},
 			{
-				"recorte": "atizador",
-				"pieza": "atizador",
+				"recorte": "casa",
+				"pieza": "lena",
 				"en": [
-					8.5,
-					3.6
-				]
-			},
-			{
-				"recorte": "camas",
-				"pieza": "amarilla",
-				"en": [
-					2.4,
-					5.9
+					5,
+					3.75
 				],
 				"hit": [
-					48,
-					60
+					40,
+					20
 				]
 			},
 			{
-				"recorte": "mesita",
+				"recorte": "casa",
+				"pieza": "cama",
+				"en": [
+					2.0625,
+					5.5
+				],
+				"hit": [
+					58,
+					82
+				],
+				"cama": true
+			},
+			{
+				"recorte": "casa",
 				"pieza": "mesita",
 				"en": [
-					4,
-					4.2
+					3.65625,
+					3.6875
+				],
+				"hit": [
+					30,
+					22
+				]
+			},
+			{
+				"recorte": "casa",
+				"pieza": "vela",
+				"en": [
+					3.65625,
+					3
+				],
+				"luz": {
+					"color": "#ffb45a",
+					"energia": 0.75,
+					"escala": 0.9,
+					"dy": -18
+				},
+				"llamas": [
+					[
+						0,
+						-16
+					]
+				],
+				"alzado": 23
+			},
+			{
+				"recorte": "casa",
+				"pieza": "cofre",
+				"en": [
+					2.0625,
+					7
+				],
+				"hit": [
+					44,
+					44
+				],
+				"abierto": "cofre_abierto"
+			},
+			{
+				"recorte": "casa",
+				"pieza": "aparador",
+				"en": [
+					12.09375,
+					3.75
+				],
+				"hit": [
+					54,
+					26
+				]
+			},
+			{
+				"recorte": "casa",
+				"pieza": "comoda",
+				"en": [
+					10.25,
+					3.6875
+				],
+				"hit": [
+					60,
+					24
+				]
+			},
+			{
+				"recorte": "casa",
+				"pieza": "tazon",
+				"en": [
+					9.75,
+					2.875
+				],
+				"alzado": 27
+			},
+			{
+				"recorte": "casa",
+				"pieza": "mesa",
+				"en": [
+					10.5,
+					7.5
+				],
+				"hit": [
+					90,
+					26
+				]
+			},
+			{
+				"recorte": "casa",
+				"pieza": "jarra",
+				"en": [
+					10.8125,
+					6.625
+				],
+				"alzado": 29
+			},
+			{
+				"recorte": "casa",
+				"pieza": "pan",
+				"en": [
+					9.9375,
+					6.75
+				],
+				"alzado": 25
+			},
+			{
+				"recorte": "casa",
+				"pieza": "tazon",
+				"en": [
+					11.5625,
+					6.625
+				],
+				"alzado": 29
+			},
+			{
+				"recorte": "casa",
+				"pieza": "silla",
+				"en": [
+					8.5625,
+					7.375
 				],
 				"hit": [
 					24,
@@ -142,151 +293,139 @@
 				]
 			},
 			{
-				"recorte": "velas",
-				"pieza": "vela",
-				"en": [
-					4,
-					3.5
-				],
-				"luz": {
-					"color": "#ffb45a",
-					"energia": 0.75,
-					"escala": 0.9,
-					"dy": -18
-				}
-			},
-			{
-				"recorte": "baul",
-				"pieza": "baul",
-				"en": [
-					12.8,
-					5.5
-				],
-				"hit": [
-					28,
-					12
-				]
-			},
-			{
-				"recorte": "mesa",
-				"pieza": "mesa",
+				"recorte": "casa",
+				"pieza": "silla_atras",
 				"en": [
 					10.5,
-					6.2
+					8.1875
 				],
 				"hit": [
-					92,
-					20
-				]
-			},
-			{
-				"recorte": "mesa",
-				"pieza": "banqueta",
-				"en": [
-					9.3,
-					7.3
-				],
-				"hit": [
-					20,
+					26,
 					10
 				]
 			},
 			{
-				"recorte": "mesa",
-				"pieza": "banqueta",
+				"recorte": "casa",
+				"pieza": "sillon",
 				"en": [
-					11.7,
-					7.3
+					4.375,
+					5.8125
 				],
 				"hit": [
-					20,
+					46,
+					22
+				]
+			},
+			{
+				"recorte": "casa",
+				"pieza": "lanas",
+				"en": [
+					3.3125,
+					5.8125
+				],
+				"hit": [
+					24,
 					10
 				]
 			},
 			{
-				"recorte": "platos",
-				"pieza": "cuenco",
+				"recorte": "casa",
+				"pieza": "planta",
 				"en": [
-					10.2,
-					5.6
-				]
-			},
-			{
-				"recorte": "velas",
-				"pieza": "lampara",
-				"en": [
-					11.2,
-					5.6
-				],
-				"luz": {
-					"color": "#ffb45a",
-					"energia": 0.75,
-					"escala": 0.9,
-					"dy": -18
-				}
-			},
-			{
-				"recorte": "armarios",
-				"pieza": "ropero",
-				"en": [
-					12.8,
-					3.4
+					1.8125,
+					9.25
 				],
 				"hit": [
-					30,
+					26,
 					12
 				]
 			},
 			{
-				"recorte": "barriles",
-				"pieza": "barril",
+				"recorte": "casa",
+				"pieza": "planta",
 				"en": [
-					12.6,
-					8.7
+					12.15625,
+					9.1875
 				],
 				"hit": [
-					22,
-					18
+					26,
+					12
 				]
 			},
 			{
-				"recorte": "macetas_int",
-				"pieza": "helecho",
+				"recorte": "casa",
+				"pieza": "botas",
 				"en": [
-					1.6,
-					9.5
-				],
-				"hit": [
-					22,
-					10
-				]
-			},
-			{
-				"recorte": "canastas",
-				"pieza": "canasta",
-				"en": [
-					5.2,
-					8.8
+					5.625,
+					9.3125
 				],
 				"hit": [
 					20,
-					10
+					8
 				]
 			}
 		],
+		"marco": "vigas",
+		"hora": {
+			"dia": [
+				"#fff6e6",
+				0.62
+			],
+			"tarde": [
+				"#f3d2b0",
+				0.95
+			],
+			"noche": [
+				"#b9a2b4",
+				1.25
+			]
+		},
+		"luz_ventana": {
+			"en": [
+				5.8125,
+				3.8125
+			],
+			"tamano": [
+				54,
+				58
+			],
+			"sesgo": 30,
+			"color": {
+				"dia": "#ffe2a03c",
+				"tarde": "#ff8a4a3c",
+				"noche": "#7fa4ff24"
+			}
+		},
+		"umbral": {
+			"recorte": "casa",
+			"pieza": "umbral",
+			"color": {
+				"dia": "#ffe9b03c",
+				"tarde": "#ff9a5a38",
+				"noche": "#6f90ff22"
+			}
+		},
 		"usar": [
 			{
 				"verbo": "dormir",
 				"en": [
-					2.4,
-					6.6
+					3.3125,
+					4.9375
+				],
+				"globo": [
+					-40,
+					-60
 				]
 			}
 		],
+		"despertar": [
+			3.34375,
+			4.875
+		],
 		"guardar": [
 			[
-				12.8,
-				6
+				2.0625,
+				7.4375
 			]
 		]
 	},

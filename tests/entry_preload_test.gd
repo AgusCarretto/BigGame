@@ -13,7 +13,7 @@ func _initialize() -> void:
 		if not ResourceLoader.exists(p):
 			missing.append(p)
 	_check_eq(missing, [], "todas existen")
-	_check(list.has("res://assets/lpc/tiles/camas.png"), "con los muebles de la casa (la cama)")
+	_check(list.has("res://assets/normales/propio/casa_n.png"), "con los muebles de la casa")
 	_check(Array(list).any(func(p: String) -> bool: return p.contains("/body/bodies/")), "y las hojas del personaje")
 
 	_section("Carga de a poco")

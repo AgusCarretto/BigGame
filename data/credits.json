@@ -4271,6 +4271,15 @@
 		"derivado": "assets/propio/candelabro.png"
 	},
 	{
+		"archivo": "assets/normales/propio/casa_n.png",
+		"pieza": "propio_casa",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "tu casa (cama con colcha de retazos, cofre, hogar de piedra, ventana de día, tarde y noche, mesa servida, sillón, estante, alfombra, pared con vigas), dibujada por tools/arte/casa.js",
+		"derivado": "assets/propio/casa.png"
+	},
+	{
 		"archivo": "assets/normales/propio/estalagmitas_n.png",
 		"pieza": "propio_estalagmitas",
 		"licencia": "propio",
@@ -4489,6 +4498,14 @@
 		"fuentes": "la bomba (dos cuadros: normal y a punto de explotar), dibujada por tools/arte/minas.js"
 	},
 	{
+		"archivo": "assets/propio/botones.png",
+		"pieza": "propio_botones",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "botones táctiles (discos con aro de bronce e íconos con volumen), dibujados por tools/arte/botones.js"
+	},
+	{
 		"archivo": "assets/propio/brasero_pared.png",
 		"pieza": "propio_brasero_pared",
 		"licencia": "propio",
@@ -4521,12 +4538,12 @@
 		"fuentes": "candelabro de pared con tres velas (tres cuadros), dibujado por tools/arte/osario.js"
 	},
 	{
-		"archivo": "assets/propio/cofre_aldea.png",
-		"pieza": "propio_cofre_aldea",
+		"archivo": "assets/propio/casa.png",
+		"pieza": "propio_casa",
 		"licencia": "propio",
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
-		"fuentes": "cofre de guardado de la plaza (tapa abombada, zunchos, cerradura y sol grabado), dibujado por tools/arte/propio.js"
+		"fuentes": "tu casa (cama con colcha de retazos, cofre, hogar de piedra, ventana de día, tarde y noche, mesa servida, sillón, estante, alfombra, pared con vigas), dibujada por tools/arte/casa.js"
 	},
 	{
 		"archivo": "assets/propio/cofre.png",

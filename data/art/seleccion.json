@@ -2671,7 +2671,7 @@
 					72
 				],
 				"piedra": [
-					16,
+					8,
 					112,
 					80,
 					80
@@ -4400,9 +4400,14 @@
 			"descripcion": "escudo del Capitán Esqueleto (blasón rojo con calavera y borde de hierro), dibujado por tools/arte/propio.js"
 		},
 		{
-			"archivo": "assets/propio/cofre_aldea.png",
-			"pieza": "propio_cofre_aldea",
-			"descripcion": "cofre de guardado de la plaza (tapa abombada, zunchos, cerradura y sol grabado), dibujado por tools/arte/propio.js"
+			"archivo": "assets/propio/casa.png",
+			"pieza": "propio_casa",
+			"descripcion": "tu casa (cama con colcha de retazos, cofre, hogar de piedra, ventana de día, tarde y noche, mesa servida, sillón, estante, alfombra, pared con vigas), dibujada por tools/arte/casa.js"
+		},
+		{
+			"archivo": "assets/propio/botones.png",
+			"pieza": "propio_botones",
+			"descripcion": "botones táctiles (discos con aro de bronce e íconos con volumen), dibujados por tools/arte/botones.js"
 		},
 		{
 			"archivo": "assets/propio/portal.wav",
@@ -5004,7 +5009,8 @@
 		"assets/propio/vasijas.png",
 		"assets/propio/altar.png",
 		"assets/propio/pozo_deseos.png",
-		"assets/propio/rocas.png"
+		"assets/propio/rocas.png",
+		"assets/propio/casa.png"
 	],
 	"normales_fuerza": {
 		"assets/lpc/tiles/columna.png": 0.6
