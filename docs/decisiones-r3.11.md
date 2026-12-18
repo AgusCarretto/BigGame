@@ -76,3 +76,51 @@ Herramienta: `tools/capturas_r3_11.gd -- a` y `-- canon`.
 3. Los sellos del dintel van en relieve (como los del ícono) y no hundidos: se leen mejor a 19 px.
 4. El test cuenta un sello si es una mancha redonda con oro adentro; la piedra cálida de las letras ya no se distinguía del sello por el color.
 5. Las variantes B y C no entran al juego (no suman peso): viven en `docs/`.
+
+## R3.11b: pendientes de "ojos nuevos" (v0.23.1)
+
+### 1. Un solo objetivo
+
+- El "Ahora:" vive arriba a la izquierda (`Hud.set_goal`). El aviso del centro (`Toast`) sale solo cuando el texto cambia, 1,1 s (`StoryDirector.NOW_HOLD`), con el destello del HUD. Ya no sale al volver de la mazmorra ni al cambiar de etapa si el texto es el mismo.
+- Cambiar el idioma no cuenta como cambio (no avisa).
+
+### 2. Joystick y "▶"
+
+- El joystick se ve en reposo abajo a la izquierda, al 45 % (`TouchControls.REST_ALPHA`, `stick_rest`); al tocar se mueve adonde apoyás el dedo, como antes.
+- "▶" en vez de "..." (`WAKE_NEXT`): glifo nuevo en `assets/propio/simbolos.fnt` (`tools/arte/simbolos.js`).
+
+### 3. Botones táctiles
+
+- **Margen de cámara en la mazmorra:** la cámara puede pasarse 88 px a la derecha y 24 px abajo del borde de la sala (`combat.json` → `feel.camera_button_margin`; `DungeonFloor.camera_area`, `GameCamera.clamp_to`). Así la pared este y la fila de abajo quedan a la izquierda y arriba de los botones.
+- **Transparencia:** cada botón baja al 35 % (`TouchControls.SEE_THROUGH`) cuando tiene debajo al jugador, un enemigo, algo con que interactuar o algo golpeable (`Hud.world_rects(tree, true)`). Sigue respondiendo igual al toque.
+- **Revisión de salas:** `tests/buttons_clear_test.gd` recorre los pisos de prueba y 1 a 5, cada palanca, cofre, escalera, portal, fuente, altar, mochila, firma, pozo y puerta, con la cámara apuntando a la pieza, en 640×360, 720×360, 780×360 (celular) y 844×390 (iPhone 13). Cuenta como tapada si un botón pisa el centro de la pieza (dejando 6 px de borde). Resultado: 279 piezas, ninguna tapada; sin el margen, 47 tapadas.
+
+### 4. La traba al entrar a la casa
+
+- Medido en la web (Edge, CPU sin frenar): R3.11a hacía un solo cuadro de **1640 ms** al pasar del logo a la casa. Eran dos cosas: cargar unas 70 texturas chicas (muebles, normales y hojas del personaje) y compilar los shaders de WebGL en el primer dibujo (la web no guarda shaders entre sesiones; la PC sí, por eso allá no se notaba).
+- **Precarga** (`EntryPreload`, lista en `data/precarga.json` hecha por `tools/precarga.gd`): desde el último plano del prólogo (o al saltarlo) se cargan de a poco, 6 ms por cuadro como mucho, y se sueltan cuando Main armó la casa. Sola bajó la traba a 1467 ms: lo que quedaba eran los shaders.
+- **Precalentado** (`ShaderWarmup`): con el logo entero y quieto (`Prologue.logo_still`), una vista fuera de pantalla arma la casa y muestra sus piezas de a una por cuadro, más el personaje, la viñeta y la interfaz. La compilación más grande (~0,95 s, el primer mueble con luz) cae mientras el logo está quieto y no se nota. Después se suelta.
+- Resultado en la web: al entrar a la casa ya no hay cuadros de más de 250 ms. En la PC, el peor cuadro pasó de 83–98 ms a 45 ms.
+- **Memoria:** el heap del wasm (138 MB) y las texturas vivas en WebGL (34,8 MB) en la casa son iguales a los de R3.11a. En la PC, con y sin precarga, la casa queda con las mismas 70 texturas y 27,0 MB. El contador interno de texturas de Godot en la web sí marca +7,5 MB (18,8 → 26,3 MB) con la precarga, pero sin cambio en lo que de verdad pide el navegador: se anota para mirarlo en el iPhone.
+
+### 5. Reglas de muerte (decididas por el usuario)
+
+- Lo de la Bolsa que no es de la bajada (pociones, pergaminos, bombas) **no se pierde**. Se pierde solo lo juntado en esa bajada: los materiales y los objetos levantados abajo (lo que la Bolsa marca en naranja; los equipados no).
+- El oro guardado en la aldea **no se pierde**. Se pierde el 30 % del oro que llevabas encima, el de la bajada (`perdida_oro`, mismo valor); el resto pasa al guardado.
+- `Progress.die()` sin parámetros; `Incursion` ya no anota pociones ni pergaminos en la bolsa.
+- Textos nuevos: cartel de muerte ("Perdés lo de esta bajada (N cosas) y M de su oro." / "Lo demás queda: el oro guardado, las pociones y las bombas."), Doña Inés al despertar, el aviso de lo perdido y la ayuda de la Bolsa.
+
+### Capturas
+
+`docs/capturas-r3/r3-11/b/` (`tools/capturas_r3_11.gd -- b`), a 780×360: objetivo en la aldea (es, en) y el aviso al cambiar, diálogo con "▶" (es, en), palanca en la fila de abajo sin y con margen, botón transparente sobre una vasija, cartel de muerte (es, en) y el despertar con Doña Inés (es, en).
+
+### Decisiones chicas
+
+1. El aviso del objetivo dura 1,1 s y espera 0,15 s después del destello del HUD, para que el ojo vaya primero arriba a la izquierda.
+2. El margen de cámara es 88 px a la derecha (el ancho de la columna de botones) y 24 abajo (alcanza para las palancas de la fila de abajo); el test usa un borde de 6 px porque el roce de las puertas del este con el botón de bomba (2 px) no tapa nada.
+3. Joystick en reposo al 45 % y botones transparentes al 35 %: menos se pierde contra el pasto; más tapa.
+4. El `DeathPanel` pone su título y su subtítulo al abrir (antes quedaban en el idioma de cuando se armó).
+5. Los textos de muerte se acortaron para que el botón Volver entre entero en 640×360; `tests/r311b_ui_test.gd` lo controla en los dos idiomas.
+6. La creación de personaje se abre dos cuadros después de armar Main, así el primer dibujo de la casa no carga además el panel.
+7. La lista de precarga la genera una herramienta (no se escribe a mano) y `tests/entry_preload_test.gd` falla si armar Main carga algo que no está en la lista.
+8. El precalentado espera el logo quieto (no el fundido) para que la compilación grande no frene una animación.

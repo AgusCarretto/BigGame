@@ -4,6 +4,9 @@ extends SceneTree
 ##   a: las tres variantes del logo (node tools/arte/logo.js --variantes) sobre el título real, de día (y de noche la
 ##      que va en el juego), en español y en inglés; el título como queda y la pantalla de carga.
 ##   canon: las frases del canon de los sellos donde se ven (Elías, la piedra de la boca, el plano 4 del prólogo).
+##   b: R3.11b: el objetivo arriba a la izquierda y su aviso al cambiar, el joystick en reposo, "▶" en un diálogo, la
+##      cámara junto a una palanca contra la pared este (sin y con el margen), un botón transparente con un enemigo
+##      debajo y la pantalla de muerte con las reglas nuevas (español e inglés).
 
 const VARIANTS: Array[String] = ["a", "b", "c"]
 const LOGOS_DIR: String = "res://docs/capturas-r3/r3-11/a/logos"
@@ -18,6 +21,8 @@ func _initialize() -> void:
 	Main.ask_for_hero = false
 	if mode == "a":
 		await _logo_shots()
+	elif mode == "b":
+		await _b_shots()
 	elif mode == "canon":
 		out_dir = (args[1] if args.size() > 1 else "docs/capturas-r3/r3-11/a/canon")
 		await _canon_shots()
@@ -98,6 +103,94 @@ func _canon_shots() -> void:
 		await _shot("prologo_plano4_%s" % l)
 		p.queue_free()
 		await _wait(0.2)
+
+
+func _b_shots() -> void:
+	Main.fresh_start = true
+	Main.awakening = false
+	Main.points_hint = false
+	Progress.new_game()
+	Progress.hero = {"cuerpo": "chico", "nombre": "Agus"}
+	Progress.story = {"etapa": "libre"}
+	var main: Main = load("res://game/main.tscn").instantiate()
+	root.add_child(main)
+	await _wait(1.2)
+	Progress.story = {"etapa": "libre"}
+	await _wait(2.5)
+	for l: String in ["es", "en"]:
+		_lang(l)
+		await _wait(0.3)
+		await _shot("aldea_objetivo_%s" % l)
+	_lang("es")
+	await _wait(0.3)
+	Progress.deepest += 1
+	await _wait(0.5)
+	await _shot("aviso_objetivo_al_cambiar_es")
+	await _wait(2.0)
+	for l: String in ["es", "en"]:
+		_lang(l)
+		main.dialog.open(tr("NPC_SIMON"), "simon", tr("RETURN_SAY_1"), [{"text": tr("WAKE_NEXT"), "action": func() -> void: pass}])
+		main.dialog.skip_reveal()
+		await _wait(0.4)
+		await _shot("dialogo_seguir_%s" % l)
+		main.dialog.close()
+	_lang("es")
+	# La mazmorra: la palanca de la sala de las palancas que queda contra la pared este.
+	Progress.learn_skill("dash")
+	main.go_to("zona1_piso1")
+	await _wait(1.0)
+	var df: DungeonFloor = main.room as DungeonFloor
+	var lever := Vector2i(-1, -1)
+	for r: Dictionary in df.plan.rooms:
+		if r["id"] == "palancas":
+			for t: Vector2i in FloorPlan.letters(r, "L"):
+				if t.x > lever.x:
+					lever = t
+	var at := Vector2(lever * FloorPlan.TILE) + Vector2(16, 16)
+	main.player.get_health().make_invulnerable(4.0)
+	main.player.global_position = at + Vector2(-8, 34)
+	main.player.reset_physics_interpolation()
+	await _wait(0.8)
+	var id: String = df.current
+	for e: Enemy in df.enemies_in(id):
+		e.queue_free()
+	main.camera.area = df.room_rect(id)
+	main.camera.snap()
+	await _wait(0.4)
+	await _shot("mazmorra_palanca_sin_margen")
+	main.camera.area = df.camera_rect(id)
+	main.camera.snap()
+	await _wait(0.4)
+	await _shot("mazmorra_palanca_con_margen")
+	# Una vasija debajo del botón de ataque (algo para golpear): el botón se vuelve transparente.
+	var c: TouchControls = main.controls
+	var pot := Pot.new()
+	pot.key = "captura"
+	df.add_child(pot)
+	pot.global_position = main.get_viewport().get_canvas_transform().affine_inverse() * (c.attack_button_center() + Vector2(0, 8))
+	await _wait(0.5)
+	await _shot("boton_transparente")
+	pot.queue_free()
+	await _wait(0.3)
+	for l: String in ["es", "en"]:
+		_lang(l)
+		Progress.banked = 120
+		Progress.run_gold = 50
+		Progress.potions = 2
+		Progress.scrolls = 1
+		Progress.add_run_mat("hueso", 2)
+		main.player.get_health().set("_invuln_left", 0.0)
+		main.player.take_hit(999999, main.player.global_position + Vector2.LEFT)
+		await _wait(2.2)
+		await _shot("muerte_%s" % l)
+		main.death.press_back()
+		await _wait(2.6)
+		await _shot("despertar_%s" % l)
+		main.dialog.close()
+		main.go_to("zona1_piso1")
+		await _wait(1.0)
+	main.queue_free()
+	await _wait(0.2)
 
 
 ## Cambia el logo del título por el PNG de una variante (fuera de assets/: se lee sin importar).

@@ -33,7 +33,7 @@ Se responde en español.
 - Los valores de balance viven en `data/`, no en el código.
 - `core/` (copiado de Pozo Profundo) no depende de nada de `game/`.
 - Todo texto visible usa `tr("CLAVE")`, con la clave en `i18n/textos.csv` (columnas `keys,en,es`). `tests/i18n_test.gd` lo exige.
-- **Letra:** Pixel Operator HB (CC0) por `assets/fonts/ui.tres` (1 px entre letras, aire entre líneas), sin suavizado (`UiText.setup()`). Solo dos tamaños, `UiText.SIZE` (16) y `UiText.BIG` (32): otro tamaño reparte los píxeles desparejos. Las flechas, la tilde y la cruz (→ ← ↑ ↓ ✓ ✗) salen de `assets/propio/simbolos.fnt` (`node tools/arte/simbolos.js`). `tests/glyphs_test.gd` falla si un texto usa un carácter que la letra no tiene o un tamaño suelto; `tests/hud_layout_test.gd`, si algo de la interfaz fija se encima.
+- **Letra:** Pixel Operator HB (CC0) por `assets/fonts/ui.tres` (1 px entre letras, aire entre líneas), sin suavizado (`UiText.setup()`). Solo dos tamaños, `UiText.SIZE` (16) y `UiText.BIG` (32): otro tamaño reparte los píxeles desparejos. Las flechas, la tilde, la cruz y el "seguir" (→ ← ↑ ↓ ✓ ✗ ▶) salen de `assets/propio/simbolos.fnt` (`node tools/arte/simbolos.js`). `tests/glyphs_test.gd` falla si un texto usa un carácter que la letra no tiene o un tamaño suelto; `tests/hud_layout_test.gd`, si algo de la interfaz fija se encima.
 - En los tests (`--script`) los autoloads no existen como identificadores al compilar. Lo que el juego necesita desde scripts usa `class_name` (por ejemplo `Controls`, `CombatData`, `HitFx`), y los autoloads se buscan con `get_node("/root/...")`.
 
 ## Arte, créditos y licencias
@@ -228,7 +228,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
 
 - **Mazmorra, hito M4 (v0.11.0, reglas de bajada):** decisiones en `docs/decisiones-m4.md`.
   - `Incursion` (`game/dungeon/incursion.gd`, clave `incursion`): cada bajada desde la boca tiene su semilla; guarda los enemigos vencidos (por lugar) y los cofres comunes (`"comun"`) abiertos por piso. Lo permanente sigue en `DungeonState`. Tabla `"sorteo"` en el JSON del piso.
-  - Bolsa: `run_mats`, objetos con `"bolsa"` y pociones y pergaminos levantados (`incursion.bolsa`); la Bolsa los marca en naranja. Morir y volver pierde la bolsa y el 30% del oro encima (`perdida_oro`).
+  - Bolsa: `run_mats` y objetos con `"bolsa"`; la Bolsa los marca en naranja. Morir y volver pierde eso y el 30% del oro de la bajada (`perdida_oro`); desde R3.11b, pociones, pergaminos, bombas y el oro guardado quedan.
   - `DeathPanel` (revivir pagando o volver; Doña Inés en tu casa), `StoragePanel` y `Storage` (cofre de la casa y de la plaza, mismo almacén), pergamino (`Main.use_scroll`, `ReturnPortal`, `Progress.portal`), escalera de subida (`RoomExit.Kind.STAIRS_UP`, `Main._go_up`), zonas (`Zones`, `data/zonas.json`) y `Main.start_place` (retomar en la entrada del piso).
   - Valores en `data/economia.json` (`revivir`, `pergamino`, `cofre_comun`).
   - `tests/incursion_test.gd` y `tests/descent_test.gd`; capturas con `tools/capturas_m4.gd` (`docs/capturas-mazmorra/m4/`).
@@ -378,6 +378,13 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Canon de los sellos (`docs/diseno/historia.md` §2): diez sellos abajo; la piedra de la boca es "la piedra" hasta la página arrancada (prefijo de claves `TORN_PAGE_`). Solo `GAME_NAME`, `GAME_SHORT` y `PROLOGUE_2_1` dicen "sello": `tests/canon_test.gd`.
   - Logo: `tools/arte/logo.js` (`VARIANT`: a dintel, b placa rota, c sello grande; `--variantes` las deja en `docs/capturas-r3/r3-11/a/logos/`). El sello es uno solo para el logo y el ícono: `tools/arte/sello.js`. `game_name_test` cuenta diez sellos (manchas redondas con oro).
   - Voz: `generar.js` usa `--noise_w 0` (tiempos reproducibles). Capturas: `tools/capturas_r3_11.gd -- a` y `-- canon`.
+- **R3.11b, pendientes de "ojos nuevos" (v0.23.1):** decisiones en `docs/decisiones-r3.11.md`.
+  - Objetivo: solo arriba a la izquierda; `StoryDirector` avisa en el centro (`Toast.show_text` con `hold`, `NOW_HOLD`) solo cuando el texto cambia.
+  - `TouchControls`: joystick en reposo (`stick_rest`, `REST_ALPHA`), `button_layout(size)` y botones transparentes sobre lo importante (`SEE_THROUGH`, `Hud.world_rects(tree, true)`).
+  - Cámara de la mazmorra con margen para los botones: `combat.json` → `feel.camera_button_margin`, `DungeonFloor.camera_area` / `button_margin`, `GameCamera.clamp_to`. `tests/buttons_clear_test.gd` exige que ninguna pieza importante quede bajo los botones.
+  - Entrada a la casa: `EntryPreload` (`data/precarga.json`, que genera `tools/precarga.gd`) y `ShaderWarmup` (`Prologue.logo_still`), desde `Boot._preload_entry`. Medir: `tools/medir_entrada.gd`, `tools/web/medir_prologo.js --despues s`.
+  - Muerte: `Progress.die()` pierde solo lo de la bajada (`run_mats`, objetos de bolsa) y el 30 % de `run_gold`; pociones, pergaminos, bombas y `banked` quedan.
+  - Tests: `entry_preload_test`, `r311b_ui_test` (toques de verdad), `buttons_clear_test`. Capturas: `tools/capturas_r3_11.gd -- b`.
 
 ## Pendiente de decidir
 
