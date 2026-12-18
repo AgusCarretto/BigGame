@@ -641,8 +641,8 @@ static func world_rects(tree: SceneTree, hittables: bool = false) -> Array[Rect2
 		var it := n as Interactable
 		if it and it.enabled and it.is_visible_in_tree():
 			var o: Vector2 = it.get_global_transform_with_canvas().origin
-			var h: float = maxf(24.0, -it.bubble_offset.y)
-			out.append(Rect2(o + Vector2(-16, -h), Vector2(32, h + 4)))
+			var r: Rect2 = it.drawn_rect()
+			out.append(Rect2(o + r.position, r.size))
 	return out
 
 

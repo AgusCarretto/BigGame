@@ -26,6 +26,9 @@ var reach: float = 36.0
 ## Dónde va el globito, relativo a este nodo (sobre la cabeza o la puerta).
 var bubble_offset: Vector2 = Vector2(0, -62)
 var enabled: bool = true
+## R3.12b: lo que ocupa dibujado, alrededor de su punto (vacío: 32 px de ancho y hasta el globito). Los botones táctiles
+## y el HUD se vuelven transparentes si lo tapan (Hud.world_rects).
+var area: Rect2 = Rect2()
 var tier: Tier = Tier.NORMAL:
 	set(value):
 		tier = value
@@ -37,6 +40,14 @@ var _tap: Button
 var _focused: bool = false
 var _t: float = 0.0
 var _tween: Tween
+
+
+## Lo que ocupa (local): `area` o, si no se puso, una figura de 32 px de ancho hasta el globito.
+func drawn_rect() -> Rect2:
+	if area.has_area():
+		return area
+	var h: float = maxf(24.0, -bubble_offset.y)
+	return Rect2(Vector2(-16, -h), Vector2(32, h + 4))
 
 
 func _ready() -> void:

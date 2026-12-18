@@ -11,6 +11,8 @@ extends Node2D
 
 const SHADER: Shader = preload("res://game/world/ground.gdshader")
 const COBBLE: Texture2D = preload("res://assets/propio/empedrado.png")
+## R3.12b: cuánto sigue el pasto más allá del borde este y del sur (la cámara se corre por los botones táctiles).
+const BEYOND: Vector2 = Vector2(96, 32)
 ## Celdas de tierra arada (campos y huerta): van en el alfa de la máscara.
 var tilled_cells: Dictionary = {}
 
@@ -75,7 +77,7 @@ func setup(ground: Dictionary, size: Vector2i, tile: float, paths: Dictionary, a
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, Vector2(_size) * _tile), Color.WHITE)
+	draw_rect(Rect2(Vector2.ZERO, Vector2(_size) * _tile + BEYOND), Color.WHITE)
 
 
 ## Cuánta tierra en cada celda de camino: en los extremos sin salida (una sola vecina de camino) baja de a poco en las

@@ -171,6 +171,13 @@ func floor_bounds() -> Rect2:
 	return bounds()
 
 
+## R3.12b: por dónde se mueve la cámara: la región y el margen de los botones táctiles a la derecha y abajo, como en la
+## mazmorra (el pasto sigue más allá del borde: Ground.BEYOND).
+func camera_area(_view: Vector2) -> Rect2:
+	var m: Vector2 = DungeonFloor.button_margin()
+	return bounds().grow_individual(0, 0, m.x, m.y)
+
+
 func player_spawn() -> Vector2:
 	return _spawn
 

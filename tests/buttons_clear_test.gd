@@ -5,6 +5,8 @@ extends "res://tests/test_base.gd"
 ## junto a la pieza (dentro del área de la sala con el margen de los botones: DungeonFloor.camera_area) y comprueba que
 ## ningún botón tape la pieza (TouchControls.button_layout, con todos los botones a la vista). Un botón puede rozar el
 ## borde (EDGE px), nunca taparla.
+## R3.12b: lo mismo en la aldea (Village.camera_area) y en cada interior (Interior.camera_area): todo lo que se usa
+## (Interactable.drawn_rect), con el jugador parado al lado, y el propio jugador en los bordes este y sur.
 
 const FLOORS: Array[String] = ["prueba", "piso1", "piso2", "piso3", "piso4", "piso5"]
 ## Letras de lo que se usa: L palanca, C cofre, X escalera, ^ subida, O portal, $ fuente, & altar, m mochila, f firma,
@@ -28,7 +30,68 @@ func _initialize() -> void:
 	_section("Sin el margen, el test lo nota")
 	var without: int = _blocked(Vector2.ZERO).size()
 	_check(without > 0, "sin el margen, %d piezas quedan bajo un botón" % without)
+
+	_section("La aldea")
+	Progress.new_game()
+	Progress.story = {"etapa": "libre"}
+	var v := Village.new()
+	root.add_child(v)
+	await process_frame
+	await process_frame
+	_check_place("aldea", v)
+	_check_edges(v.bounds(), v.camera_area(VIEWS[0]))
+	_check(not _edges_hit(v.bounds(), v.bounds()).is_empty(), "sin el margen, el jugador quedaría tapado en el borde (el test lo nota)")
+	v.queue_free()
+	await process_frame
+	for place: String in ["casa", "tienda", "herreria", "posada", "casa_elias", "carpinteria", "casa_simon", "casa_ines", "cabana", "arbol_hueco"]:
+		_section(place)
+		for hour: float in [10.0, 20.5]:
+			Progress.hour = hour
+			var inside := Interior.new()
+			inside.place = place
+			root.add_child(inside)
+			await process_frame
+			_check_place("%s a las %d" % [place, int(hour)], inside)
+			inside.queue_free()
+			await process_frame
 	_finish()
+
+
+## Todo lo que se usa en un lugar, con el jugador al lado: ningún botón lo tapa.
+func _check_place(id: String, place: Node2D) -> void:
+	var under: Array[String] = []
+	var seen: int = 0
+	for n: Node in get_nodes_in_group(&"interactables"):
+		var it := n as Interactable
+		# El lugar de pesca viaja con el jugador: no tiene un punto fijo.
+		if it == null or not place.is_ancestor_of(it) or it.name == "FishSpot":
+			continue
+		seen += 1
+		var r: Rect2 = it.drawn_rect()
+		r.position += it.global_position
+		for view: Vector2 in VIEWS:
+			var hit: String = _hit_from(r, it.global_position, place.call("camera_area", view), view)
+			if hit != "":
+				under.append("%s con %dx%d: %s" % [it.name, int(view.x), int(view.y), hit])
+				break
+	_check(seen > 0, "%s: %d cosas para usar" % [id, seen])
+	_check_eq(under, [] as Array[String], "%s: ningún botón las tapa" % id)
+
+
+## El jugador parado en los bordes este y sur del mapa tampoco queda debajo de un botón.
+func _check_edges(bounds: Rect2, area: Rect2) -> void:
+	_check_eq(_edges_hit(bounds, area), [] as Array[String], "en los bordes del mapa, los botones no tapan al jugador")
+
+
+func _edges_hit(bounds: Rect2, area: Rect2) -> Array[String]:
+	var out: Array[String] = []
+	for view: Vector2 in VIEWS:
+		for k: int in 13:
+			var at := Vector2(bounds.end.x - 16, lerpf(bounds.position.y + 64, bounds.end.y - 40, k / 12.0)) # la última fila es de árboles
+			var hit: String = _hit_from(Rect2(at + Vector2(-14, -44), Vector2(28, 48)), at, area, view)
+			if hit != "":
+				out.append("%s con %dx%d: %s" % [at, int(view.x), int(view.y), hit])
+	return out
 
 
 ## Las piezas tapadas por un botón con este margen de cámara (texto de cada una).
@@ -64,9 +127,15 @@ func _blocked(margin: Vector2) -> Array[String]:
 
 ## El botón que tapa la pieza `s` (rect del mundo) con la cámara puesta por el jugador al lado, o "".
 func _hit(s: Rect2, area: Rect2, view: Vector2) -> String:
-	var cam: Vector2 = GameCamera.clamp_to(s.get_center() + Vector2(0, -16), area, view)
+	return _hit_from(s, s.get_center(), area, view, true)
+
+
+func _hit_from(s: Rect2, from: Vector2, area: Rect2, view: Vector2, dungeon: bool = false) -> String:
+	var cam: Vector2 = GameCamera.clamp_to(from + Vector2(0, -16), area, view)
 	var on_screen := Rect2(s.position - cam + view / 2.0, s.size).grow(-EDGE)
 	var layout: Dictionary = TouchControls.button_layout(view)
+	if not dungeon:
+		layout.erase(&"bomb") # la bomba se ve solo en la mazmorra
 	for action: StringName in layout:
 		var c: Vector2 = layout[action][0]
 		var r: float = float(layout[action][1])
