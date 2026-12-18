@@ -255,6 +255,13 @@
 				1,
 				5
 			],
+			"palancas": [
+				{
+					"gema": "azul",
+					"modo": "tiempo",
+					"segundos": 8
+				}
+			],
 			"puzzle": {
 				"apagan": 10,
 				"orden": [

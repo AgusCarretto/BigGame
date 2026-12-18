@@ -68,6 +68,11 @@
 					"segundos": 12
 				},
 				{
+					"gema": "azul",
+					"modo": "tiempo",
+					"segundos": 12
+				},
+				{
 					"gema": "rojo",
 					"modo": "fija"
 				}

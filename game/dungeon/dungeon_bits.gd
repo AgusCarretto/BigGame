@@ -61,6 +61,19 @@ static func _from_pattern(rows: Array[String]) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
+## La gema de una palanca o una reja: con luz propia (sin sombrear), para que el color se lea igual junto a una antorcha
+## que en lo oscuro (R3.12a: la azul se veía blanca con la luz cálida).
+static func gem_layer(parent: Node2D, painter: Callable) -> Node2D:
+	var n := Node2D.new()
+	n.name = "Gem"
+	var mat := CanvasItemMaterial.new()
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	n.material = mat
+	n.draw.connect(func() -> void: painter.call(n))
+	parent.add_child(n)
+	return n
+
+
 ## Palanca de un puzzle (docs/diseno/mazmorra-zona1.md, §6): base de piedra, palo y una gema del color de su reja.
 ## Cambia de estado con un golpe de espada. Modos:
 ## - "fija": queda tirada para siempre (abre las rejas de su color);
@@ -81,15 +94,29 @@ class Lever extends Node2D:
 	var sfx: Callable
 	var _p: float = 0.0
 	var _last_hit: int = -100000
+	var _gem: Node2D
 
 	func _ready() -> void:
 		add_to_group(&"golpeables")
 		_p = 1.0 if is_pulled else 0.0
+		_gem = DungeonBits.gem_layer(self, _draw_gem)
 		var sh := GroundShadow.new()
 		sh.size = Vector2(22, 7)
 		sh.alpha = 0.4
 		sh.moves = false
 		add_child(sh)
+		# R3.12a: la base de piedra choca (antes se le podía parar encima).
+		var body := StaticBody2D.new()
+		body.name = "Body"
+		body.collision_layer = Room.WALL_LAYER
+		body.collision_mask = 0
+		var shape := CollisionShape2D.new()
+		var r := RectangleShape2D.new()
+		r.size = Vector2(26, 11)
+		shape.shape = r
+		shape.position = Vector2(0, -5.5)
+		body.add_child(shape)
+		add_child(body)
 
 	func hit_point_for(_from: Vector2) -> Vector2:
 		return global_position + Vector2(0, -14)
@@ -194,14 +221,19 @@ class Lever extends Node2D:
 		var base := Vector2(0, -7)
 		draw_line(base, tip, OUT, 3.0)
 		draw_line(base, tip, Color(0.5, 0.35, 0.2), 1.0)
+		_gem.queue_redraw()
+
+	func _draw_gem(n: Node2D) -> void:
+		var tip := Vector2(lerpf(-10.0, 10.0, _p), -28.0)
 		var gem: Color = Door.GEMS.get(open_color(), Door.GEMS["azul"])
-		draw_rect(Rect2((tip - Vector2(4, 4)).floor(), Vector2(8, 8)), OUT)
-		draw_rect(Rect2((tip - Vector2(3, 3)).floor(), Vector2(6, 6)), gem)
-		draw_rect(Rect2((tip - Vector2(2, 2)).floor(), Vector2(2, 1)), gem.lightened(0.5))
+		n.draw_rect(Rect2((tip - Vector2(4, 4)).floor(), Vector2(8, 8)), OUT)
+		n.draw_rect(Rect2((tip - Vector2(3, 3)).floor(), Vector2(6, 6)), gem.darkened(0.12))
+		n.draw_rect(Rect2((tip - Vector2(3, 3)).floor(), Vector2(5, 4)), gem)
+		n.draw_rect(Rect2((tip - Vector2(2, 2)).floor(), Vector2(2, 1)), gem.lightened(0.5))
 		if mode == "alterna":
 			# La mitad de abajo de la gema, del otro color: se ve que alterna.
 			var other: Color = Door.GEMS.get(str(alt[0] if is_pulled else alt[1]), Door.GEMS["rojo"])
-			draw_rect(Rect2((tip + Vector2(-3, 1)).floor(), Vector2(6, 2)), other.darkened(0.15))
+			n.draw_rect(Rect2((tip + Vector2(-3, 1)).floor(), Vector2(6, 2)), other.darkened(0.15))
 
 
 ## Fuente del descanso (mazmorra-zona1.md, §9): cura toda la vida una vez por entrada al piso. Es la fuente de la plaza

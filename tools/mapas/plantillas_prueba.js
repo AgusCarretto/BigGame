@@ -126,7 +126,7 @@ const T = {
   },
   p_antorchas2: {
     tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'N'], [0, 0, 'W'], [0, 0, 'E']],
-    marcas: [['F', 10, 6], ['A', 4, 4], ['A', 16, 5], ['A', 6, 10], ['C', 13, 9]],
+    marcas: [['F', 10, 6], ['A', 4, 4], ['A', 16, 5], ['A', 6, 10], ['C', 13, 9], ['L', 13, 3]],
     variantes: [{ semilla: 171, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }, { semilla: 172, sin: ['barril', 'barriles', 'caja_a', 'cajita'] }],
   },
   p_luz: {

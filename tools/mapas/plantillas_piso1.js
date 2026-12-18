@@ -59,11 +59,12 @@ const T = {
       desgaste: { manchas: [5, 7], musgo: 0.4, rotas: [1, 2] },
     }),
   },
-  // 3. Las Palancas: partida por una reja azul (fila 5); la azul abre la reja y la puerta norte 8 s; la roja, el
-  // cofre del rincón.
+  // 3. Las Palancas: partida por una reja azul (fila 5); la azul abre la reja y la puerta norte 12 s; la roja, el
+  // cofre del rincón. R3.12a: otra palanca azul del lado de adentro (si la reja y la puerta se cierran con vos ahí, se
+  // vuelven a abrir desde adentro) y, al oeste del cofre, pared (con la columna se pasaba por el costado).
   g1_palancas: {
     tam: [1, 1], etiquetas: ['puzzle'], puertas: [[0, 0, 'W'], [0, 0, 'N']],
-    marcas: [['C', 17, 3], ['P', 15, 3], ...row('R', 4, 16, 18), ...row('R', 5, 1, 18), ['L', 3, 9], ['L', 16, 9]],
+    marcas: [['C', 17, 3], ['#', 15, 3], ...row('R', 4, 16, 18), ...row('R', 5, 1, 18), ['L', 6, 3], ['L', 3, 9], ['L', 16, 9]],
     variantes: vars(221, [...SIN_SOLIDOS, 'huesos', 'calaveras'], {
       con: [R('suciedad', 'cadenas', 'pared_norte', [2, 3])],
       desgaste: { manchas: [2, 3], musgo: 0.1, rotas: [1, 1] },
@@ -93,7 +94,7 @@ const T = {
     tam: [1, 1], etiquetas: ['puzzle', 'secreto'], puertas: [[0, 0, 'S'], [0, 0, 'W'], [0, 0, 'E']],
     marcas: [['N', 5, 8], ['N', 12, 4], ['Z', 18, 7]],
     variantes: vars(251, [...SIN_SOLIDOS, 'huesos', 'calaveras', 'telarana_a'], {
-      con: [R('cajas', 'caja_b', 'junto_pared', [2, 3], { choca: [28, 16] }), R('barriles', 'barril_b', 'junto_pared', [1, 2], { choca: [20, 20] })],
+      con: [R('cajas', 'caja_b', 'junto_pared', [2, 3], { choca: [32, 16] }), R('barriles', 'barril_b', 'junto_pared', [1, 2], { choca: [26, 20] })],
       desgaste: { manchas: [3, 4], musgo: 0.08, rotas: [1, 2] },
     }),
   },

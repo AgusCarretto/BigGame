@@ -213,6 +213,9 @@ func _build_gates(cfg: Dictionary) -> void:
 		var c: Variant = colors[i] if i < colors.size() else "azul"
 		g.color_id = str(c.get("gema", "azul")) if c is Dictionary else str(c)
 		g.locked = c is Dictionary and bool(c.get("cerrojo", false))
+		g.changed.connect(func() -> void:
+			if light:
+				light.trace.call_deferred())
 		g.unlock.connect(func(gate: InnerGate) -> void: unlock_requested.emit(gate, gates.find(gate)))
 		g.tiles = run.size()
 		g.vertical = vertical
@@ -294,6 +297,10 @@ func _on_lever(lever: DungeonBits.Lever) -> void:
 
 
 func _on_lever_released(lever: DungeonBits.Lever) -> void:
+	# R3.12a: con dos palancas de tiempo del mismo color, se cierra cuando se acaba la última.
+	for other: DungeonBits.Lever in levers:
+		if other != lever and other.mode == "tiempo" and other.color_id == lever.color_id and other.is_pulled:
+			return
 	color_changed.emit(lever.color_id, false, false)
 	_on_moved()
 

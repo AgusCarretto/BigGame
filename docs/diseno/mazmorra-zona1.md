@@ -228,7 +228,7 @@ Opcional: el nicho de los barriles (llave de sobra, que abre el cofre extra de 8
 - **Puertas:** este → 1; norte (c1) → 4 (**reja de combate**: se abre al limpiar).
 
 **3. Las Palancas** — S (c3, r3)
-- La sala está partida por una reja con una gema azul. Hay dos palancas: una azul y una roja. La roja abre una reja que encierra un cofre chico (oro).
+- La sala está partida por una reja con una gema azul. Hay tres palancas: una azul y una roja del lado de la entrada y otra azul adentro (R3.12a: si la reja se cierra con vos del otro lado, salís). La roja abre una reja que encierra un cofre chico (oro), cerrado por paredes macizas en los otros lados.
 - La azul abre la reja al norte (→ 6) por 12 s (R2.3; antes 8). Hay que pegarle y correr.
 - **Enseña:** palancas y colores. Desde R2.3 está en el camino principal.
 - **Puertas:** oeste → 1 (cerrojo); norte → 6 (reja de palanca).
