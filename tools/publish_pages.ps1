@@ -137,6 +137,8 @@ Copy-Item -Force (Join-Path $site ".nojekyll") $clone
 & git -C $clone add -A
 & git -C $clone commit -q -m "$($names['__NOMBRE_EN__']) v$version"
 if ($LASTEXITCODE -ne 0) { throw "git commit falló (¿falta configurar user.name y user.email?)." }
-& git -C $clone push -q -f origin HEAD:main 2>&1 | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "git push falló." }
+# El paquete pesa decenas de MB: con el búfer por defecto (1 MB) git no puede reenviarlo si el servidor pide repetir
+# ("unable to rewind rpc post data"). 200 MB alcanzan para las dos versiones.
+$pushLog = & git -C $clone -c http.postBuffer=209715200 push -q -f origin HEAD:main 2>&1
+if ($LASTEXITCODE -ne 0) { throw "git push falló: $($pushLog -join ' ')" }
 Write-Host "Publicado v$version en $Repo (rama main). GitHub Pages tarda 1 o 2 minutos en actualizarse."
