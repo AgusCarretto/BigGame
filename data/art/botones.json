@@ -1,0 +1,203 @@
+{
+	"_comentario": "Lo genera tools/arte/botones.js (no editar a mano): [x, y, ancho, alto] de cada pieza en assets/propio/botones.png.",
+	"piezas": {
+		"espada": [
+			0,
+			78,
+			64,
+			64
+		],
+		"pocion": [
+			150,
+			252,
+			48,
+			48
+		],
+		"dash": [
+			308,
+			144,
+			48,
+			48
+		],
+		"bomba": [
+			208,
+			144,
+			48,
+			48
+		],
+		"hablar": [
+			200,
+			202,
+			48,
+			48
+		],
+		"entrar": [
+			100,
+			202,
+			48,
+			48
+		],
+		"salir": [
+			200,
+			252,
+			48,
+			48
+		],
+		"golpear": [
+			150,
+			202,
+			48,
+			48
+		],
+		"bajar": [
+			158,
+			144,
+			48,
+			48
+		],
+		"subir": [
+			250,
+			252,
+			48,
+			48
+		],
+		"abrir": [
+			58,
+			144,
+			48,
+			48
+		],
+		"mano": [
+			300,
+			202,
+			48,
+			48
+		],
+		"pescar": [
+			100,
+			252,
+			48,
+			48
+		],
+		"carrete": [
+			258,
+			144,
+			48,
+			48
+		],
+		"leer": [
+			250,
+			202,
+			48,
+			48
+		],
+		"mirar": [
+			0,
+			252,
+			48,
+			48
+		],
+		"palanca": [
+			50,
+			252,
+			48,
+			48
+		],
+		"descansar": [
+			0,
+			202,
+			48,
+			48
+		],
+		"empujar": [
+			50,
+			202,
+			48,
+			48
+		],
+		"alimentar": [
+			108,
+			144,
+			48,
+			48
+		],
+		"boton_ataque": [
+			0,
+			0,
+			76,
+			76
+		],
+		"boton_ataque_apretado": [
+			78,
+			0,
+			76,
+			76
+		],
+		"boton_pocion": [
+			298,
+			78,
+			56,
+			56
+		],
+		"boton_pocion_apretado": [
+			0,
+			144,
+			56,
+			56
+		],
+		"boton_dash": [
+			182,
+			78,
+			56,
+			56
+		],
+		"boton_dash_apretado": [
+			240,
+			78,
+			56,
+			56
+		],
+		"boton_bomba": [
+			66,
+			78,
+			56,
+			56
+		],
+		"boton_bomba_apretado": [
+			124,
+			78,
+			56,
+			56
+		],
+		"boton_accion": [
+			230,
+			0,
+			64,
+			64
+		],
+		"boton_accion_apretado": [
+			296,
+			0,
+			64,
+			64
+		],
+		"palanca_base": [
+			156,
+			0,
+			72,
+			72
+		],
+		"palanca_perilla": [
+			300,
+			252,
+			32,
+			32
+		],
+		"chapa": [
+			334,
+			252,
+			20,
+			20
+		]
+	}
+}
