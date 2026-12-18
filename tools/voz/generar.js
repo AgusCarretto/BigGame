@@ -26,6 +26,8 @@ const EXE = path.join(DIR, 'bin', 'piper', 'piper.exe');
 const VOCES = { es: 'es_MX-ald-medium', en: 'en_US-ljspeech-high' };
 // Velocidad de cada voz (length_scale de Piper: más de 1 es más lento). Narración pausada, sin arrastrar.
 const SPEED = { es: 1.08, en: 1.1 };
+// R3.11a: sin ruido en la duración de los fonemas (noise_w de Piper), los tiempos salen iguales en cada corrida.
+const NOISE_W = 0;
 const RATE = 22050;
 const LEAD = 0.5;          // de la entrada del plano a la primera palabra
 const PAUSE_COMMA = 0.22;  // entre dos frases de una misma oración
@@ -109,7 +111,7 @@ for (const [lang, voz] of Object.entries(VOCES)) {
   const audio = [];
   for (const c of cues) {
     const file = path.join(tmp, `${lang}_${c.key}.wav`);
-    const res = spawnSync(EXE, ['--model', model, '--output_file', file, '--length_scale', String(SPEED[lang]), '--sentence_silence', '0'], { input: c.row[col], cwd: path.dirname(EXE) });
+    const res = spawnSync(EXE, ['--model', model, '--output_file', file, '--length_scale', String(SPEED[lang]), '--sentence_silence', '0', '--noise_w', String(NOISE_W)], { input: c.row[col], cwd: path.dirname(EXE) });
     if (res.status !== 0) { console.error(String(res.stderr)); process.exit(1); }
     audio.push(trim(readWav(file)));
   }

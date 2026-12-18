@@ -207,7 +207,7 @@ PROLOGUE_2_3,They built the village on top.,Encima fundaron la aldea.
 PROLOGUE_3_1,The village grew.,La aldea creció.
 PROLOGUE_3_2,"Of the Ten, only a story was left, told by the fire.",De los Diez quedó una historia para contar junto al fuego.
 PROLOGUE_4_1,"Seventeen years ago, on the night without light,","Hace diecisiete años, en la noche sin luz,"
-PROLOGUE_4_2,the stone seal cracked.,el sello de piedra se partió.
+PROLOGUE_4_2,the stone that closed the cave cracked.,la piedra que cerraba la cueva se partió.
 PROLOGUE_5_1,You were born that night.,Esa noche naciste vos.
 PROLOGUE_5_2,"And down below, something is waking up.","Y allá abajo, algo se está despertando."
 PROLOGUE_TAP,Tap to continue,Tocá para seguir
@@ -556,8 +556,8 @@ STORY_Z1_01,"Come, sit on the edge of the fountain. No, not there, it's wet. The
 STORY_Z1_02,"Seventeen years. I saw you being born, did you know? Well, I saw you crying. The being born you did on your own.","Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste solo."
 STORY_Z1_02_GIRL,"Seventeen years. I saw you being born, did you know? Well, I saw you crying. The being born you did on your own.","Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste sola."
 STORY_Z1_03,"See the statue? Those are the Ten. They wrote this book. I look after it, like my grandfather did. It's missing a page. It always was.","¿Ves la estatua? Son los Diez. Este libro lo escribieron ellos. Lo cuido yo, como lo cuidó mi abuelo. Le falta una página. Siempre le faltó."
-STORY_Z1_04,"It says that when the first seal breaks, someone will be born who goes down where nobody goes. And that those who keep watch below will fall by their hand.",Dice que cuando se rompa el primer sello va a nacer quien baje donde nadie baja. Y que los que velan abajo van a caer ante su mano.
-STORY_Z1_05,"The seal broke the night you were born. The creatures coming up from the cave don't stop: you just saw. And the big ones, the ones in charge down there, get stronger every year.","El sello se rompió la noche que naciste. Los bichos que suben de la cueva no paran: ya viste. Y los grandes, los que mandan allá abajo, son cada vez más fuertes."
+STORY_Z1_04,"It says that when the stone at the mouth breaks, someone will be born who goes down where nobody goes. And that those who keep watch below will fall by their hand.",Dice que cuando se parta la piedra de la boca va a nacer quien baje donde nadie baja. Y que los que velan abajo van a caer ante su mano.
+STORY_Z1_05,"The stone cracked the night you were born. The creatures coming up from the cave don't stop: you just saw. And the big ones, the ones in charge down there, get stronger every year.","La piedra se partió la noche que naciste. Los bichos que suben de la cueva no paran: ya viste. Y los grandes, los que mandan allá abajo, son cada vez más fuertes."
 STORY_Z1_06,I'm not going to ask you to go down. I'm going to ask you to think about whether you want to.,No te voy a pedir que bajes. Te voy a pedir que pienses si querés.
 STORY_Z1_07,"(closing the book) A promise doesn't break all at once, you know? It breaks one word at a time. That's how the village forgot the Ten: little by little.","(Cerrando el libro.) Una promesa no se rompe de golpe, ¿sabés? Se rompe de a una palabra. Así se olvidó la aldea de los Diez: de a poquito."
 STORY_ANS_GO,I'll go down.,Voy a bajar.

@@ -37,7 +37,9 @@ Hace trescientos años, diez viajeros llegaron a la Hondonada huyendo de una ciu
 
 La gente lo resume así, y se lo cuenta a los chicos:
 
-> *El mal va a volver. Cuando se rompa el primer sello, va a nacer un elegido que va a salvar al mundo.*
+> *El mal va a volver. Cuando se parta la piedra, va a nacer un elegido que va a salvar al mundo.*
+
+**Canon de los sellos (R3.11a, opción A):** son **diez sellos abajo, uno por fundador**. A la piedra de la boca nadie la llama sello: es "la piedra" (la que cerraba la cueva). Recién la página arrancada (§3, §10) revela que también lo era: **el undécimo, el de Amparo**. Hasta esa página, ningún texto del juego (Elías, la profecía, diálogos, diario, objetivos, carteles, prólogo) llama sello a la piedra ni deja contar once sellos; las lecturas de la mazmorra cuentan once personas, no once sellos. Lo controla `tests/canon_test.gd`.
 
 Hace diecisiete años, en **la noche sin luz**, se apagaron a la vez todos los faroles, el fuego de las casas y hasta las estrellas, durante una hora. A la mañana, la piedra de la boca de la mazmorra estaba partida al medio. Esa noche nació el protagonista y murió su mamá.
 
@@ -48,18 +50,18 @@ Hace diecisiete años, en **la noche sin luz**, se apagaron a la vez todos los f
 ## 3. La verdad (lo que pasó de verdad)
 
 - **Los sellos son los Diez.** No se fueron a descansar: cada fundador bajó a un nivel de la cueva y se ató con un juramento a un sello. Trescientos años después siguen ahí, deformados por el tiempo y la oscuridad: son **los jefes** de cada zona. Atacan a cualquiera que se acerque, porque esa es la promesa: que no pase nadie.
-- **Los Diez eran once.** Amparo, la menor, era casi una nena, y nadie la contó: no está en la estatua de la plaza ni en la cuenta de la leyenda. Ella se ató al **primer sello**, la piedra de la boca, y lo guardaba desde afuera. Solo aparece en dos lugares: en la página arrancada (que nombra a los once) y en el mural de la cascada, como una figura chica fuera de la ronda (§6).
+- **Los Diez eran once.** Amparo, la menor, era casi una nena, y nadie la contó: no está en la estatua de la plaza ni en la cuenta de la leyenda. Ella se ató a **la piedra de la boca**, que también era un sello (el undécimo, aunque nadie la llama así), y la guardaba desde afuera. Solo aparece en dos lugares: en la página arrancada (que nombra a los once) y en el mural de la cascada, como una figura chica fuera de la ronda (§6).
   - En la mazmorra hay indicios, no su nombre (lecturas, `docs/decisiones-r3.8.md`): la zona 1 dice que eran once y, desde el piso 3, que uno era un chico. Su renglón en la lista del piso 1 lo raspó uno de los Diez, por culpa (cuál, sin definir). La zona 2 sigue con otra pregunta: cómo se llamaba. La historia se reparte entre las zonas: ninguna da todo.
 - **La noche sin luz:**
   - La mamá del protagonista, Lucía, tenía un parto muy difícil. Alma, herbolaria y su mejor amiga, bajó a la cueva a buscar una raíz que crece en la oscuridad.
   - Ahí abajo, la voz del Devorador le ofreció salvar a su amiga si rompía la piedra. Alma la rompió.
   - El Devorador se la tragó (su cuerpo y su voz), la luz del valle se apagó una hora y Lucía murió igual, dando a luz.
 - **Quién lo sabe:** solo Fermín sabía que Alma bajó por Lucía. Se lo contó a Simón a los diez años y le hizo prometer que nunca te lo diría, "para que no cargue con eso". Simón cumplió. Es verdad que lo hizo por esa promesa, y también es verdad que le convenía.
-- **Amparo**, al romperse su sello, perdió la voz y quedó atada a la cueva como una sombra encapuchada. Intenta frenar al elegido, pero no puede hablar.
-- **El Devorador** necesita que caigan los once sellos (la piedra de la boca y los diez de abajo), y después que una mano de la Hondonada abra la Puerta del Fondo. No puede hacer nada de eso solo. La profecía es real y no miente: describe lo que va a pasar, no lo que conviene.
+- **Amparo**, al partirse la piedra, perdió la voz y quedó atada a la cueva como una sombra encapuchada. Intenta frenar al elegido, pero no puede hablar.
+- **El Devorador** necesita que caigan los once sellos (los diez de abajo y la piedra de la boca, que nadie sabe que es uno), y después que una mano de la Hondonada abra la Puerta del Fondo. No puede hacer nada de eso solo. La profecía es real y no miente: describe lo que va a pasar, no lo que conviene.
 - **El Libro de los Diez:** Don Elías tiene el único ejemplar, heredado de generaciones. Le falta una página desde siempre, o eso cree él.
   - La arrancó Simón a los doce años, cuando la voz se lo pidió.
-  - La página nombra a los once, dice que los guardianes son los sellos, dibuja la sala de la Puerta del Fondo y cómo se abre, y cuenta **qué le hizo el Devorador a la ciudad de los Diez**: no quedó nadie.
+  - La página nombra a los once, dice que los guardianes son los sellos y que la piedra de la boca también era uno (el undécimo, el de Amparo), dibuja la sala de la Puerta del Fondo y cómo se abre, y cuenta **qué le hizo el Devorador a la ciudad de los Diez**: no quedó nadie.
   - La página es de hace trescientos años: no dice qué fue de Amparo después. Simón no sabe que la Encapuchada es ella.
   - Simón la leyó. Sabe lo que puede pasar.
 
@@ -97,13 +99,13 @@ Hace diecisiete años, en **la noche sin luz**, se apagaron a la vez todos los f
 ### Otros
 | Personaje | Quién es | Para qué está en la historia |
 |---|---|---|
-| **Alma** | mamá de Simón, herbolaria; rompió el primer sello | el origen de todo; su voz es la del Devorador |
+| **Alma** | mamá de Simón, herbolaria; partió la piedra de la boca | el origen de todo; su voz es la del Devorador |
 | **Lucía** | mamá del protagonista; murió en la noche sin luz | la vida que Alma quiso salvar |
 | **Fermín** | carpintero, papá de Simón | ternura; arregla cosas para vos; guarda el secreto de Alma y no sabe nada de lo demás |
 | **Doña Inés** | te crio | el hogar; te reta cuando volvés herido |
 | **Marta** | esposa de Elías, ya fallecida | las frases de Elías sobre el duelo |
 | **Rosa, Bruno, Leo, Clara, Julián, Tomás, Ramiro, Marga** | la aldea | la vida que se pone en juego; Leo (14 años) admira al protagonista y a Simón |
-| **La Encapuchada (Amparo)** | la undécima de los Diez, la que no contaron; guardiana del primer sello, sin voz | pista falsa: aparece antes de cada jefe, levanta barreras y huye; parece la que despierta a los monstruos |
+| **La Encapuchada (Amparo)** | la undécima de los Diez, la que no contaron; guardiana de la piedra de la boca (el undécimo sello, sin que nadie lo sepa), sin voz | pista falsa: aparece antes de cada jefe, levanta barreras y huye; parece la que despierta a los monstruos |
 | **El Devorador de Luz** | lo que está abajo | casi no se ve hasta el final: es una ausencia de luz con voces prestadas |
 
 ## 5. Los Diez y los sellos por zona
@@ -280,7 +282,7 @@ La tablilla de Ciro lo decía: "quien abra la puerta será quien la guarde". Sim
   - La piedra de Alma sigue sin nombre. Fermín mira el lago todas las tardes.
 - **En los dos finales:**
   - Al cerrarse la puerta, la Encapuchada recupera la voz un momento: "Éramos once. A mí no me contaron." Y se deshace.
-  - Elías lee la página arrancada y encuentra once nombres: "Siempre contamos diez." Después abre el Libro y encuentra sus doce frases (§7).
+  - Elías lee la página arrancada y encuentra once nombres, y que la piedra también era un sello: "Siempre contamos diez." Después abre el Libro y encuentra sus doce frases (§7).
     - Candidata para esta escena (de R3.8): "Uno cuenta lo que le enseñaron a contar." En la zona 1 Elías no acepta que fueran once (§11.12); acá, con la página en la mano, lo entiende.
   - Por pedido del protagonista, la estatua de la plaza tiene los once nombres; a Amparo le agregan una figura chica, afuera de la ronda, como en el mural.
   - **Las salas de los diez jefes quedan con un farol prendido**, que el protagonista bajó a dejar. Elías: "Yo te mandé a bajar. Esto lo cargamos los dos." En el final con perdón lo dice abrazándolo; en el otro, mirando la estatua.
@@ -296,14 +298,14 @@ Formato: **Quién:** texto. `{nombre}` es el nombre del jugador; `{o/a}` marca l
 
 ### 11.1 Prólogo (antes de crear el personaje)
 
-Cinco cuadros ilustrados (assets/prologo/, provisorios), de 7 a 8 s cada uno, con voz en off y subtítulos (data/prologo.json; guion en i18n/textos.csv, claves PROLOGUE_<plano>_<frase>). 40 s como máximo con el logo del final. Lo que se sacó del guion anterior (la profecía, "el primer sello", "el mal va a volver", los viajeros de la ciudad sin luz) y dónde se cuenta: docs/decisiones-r3.10.md, R3.10b.
+Cinco cuadros ilustrados (assets/prologo/, provisorios), de 7 a 8 s cada uno, con voz en off y subtítulos (data/prologo.json; guion en i18n/textos.csv, claves PROLOGUE_<plano>_<frase>). 40 s como máximo con el logo del final. Lo que se sacó del guion anterior (la profecía, "el primer sello", "el mal va a volver", los viajeros de la ciudad sin luz) y dónde se cuenta: docs/decisiones-r3.10.md, R3.10b. Desde R3.11a el plano 4 dice "la piedra que cerraba la cueva", no "el sello de piedra" (canon de los sellos, §2).
 
 **Easter egg de Amparo:** en el cuadro 1 hay **once** viajeros, aunque el texto dice "diez". Es a propósito (§3: los Diez eran once) y no se corrige. Quien lo note antes del final tiene la primera pista de que alguien no fue contado.
 
 > *Hace trescientos años, los Diez bajaron a esta cueva. Abajo había algo que se come la luz.*
 > *Lo encerraron con sellos de piedra y juraron que nunca saldría. Encima fundaron la aldea.*
 > *La aldea creció. De los Diez quedó una historia para contar junto al fuego.*
-> *Hace diecisiete años, en la noche sin luz, el sello de piedra se partió.*
+> *Hace diecisiete años, en la noche sin luz, la piedra que cerraba la cueva se partió.*
 > *Esa noche naciste vos. Y allá abajo, algo se está despertando.*
 
 ### 11.2 El despertar (tu casa, día 1)
@@ -318,8 +320,8 @@ Cinco cuadros ilustrados (assets/prologo/, provisorios), de 7 a 8 s cada uno, co
 > **Elías:** Sentate. No, ahí no, que está el gato. Ahí.
 > **Elías:** Diecisiete años. Te vi nacer, ¿sabías? Bueno, te vi llorar. Nacer lo hiciste solo{/a}.
 > **Elías:** Este libro lo escribieron los Diez. Lo cuido yo, como lo cuidó mi abuelo. Le falta una página. Siempre le faltó.
-> **Elías:** Dice que cuando se rompa el primer sello va a nacer quien baje donde nadie baja. Y que **los que velan abajo** van a caer ante su mano.
-> **Elías:** El sello se rompió la noche que naciste. Los bichos que suben de la cueva no paran. Y los grandes, los que mandan allá abajo, son cada vez más fuertes.
+> **Elías:** Dice que cuando se parta la piedra de la boca va a nacer quien baje donde nadie baja. Y que **los que velan abajo** van a caer ante su mano.
+> **Elías:** La piedra se partió la noche que naciste. Los bichos que suben de la cueva no paran. Y los grandes, los que mandan allá abajo, son cada vez más fuertes.
 > **Elías:** No te voy a pedir que bajes. Te voy a pedir que pienses si querés.
 > **Elías:** *(cerrando el libro)* Una promesa no se rompe de golpe, ¿sabés? Se rompe de a una palabra. Así se olvidó la aldea de los Diez: de a poquito.
 > *(Respuesta del jugador: "Voy a bajar." / "¿Y si no soy yo?")*

@@ -3,27 +3,27 @@
 	"idiomas": {
 		"es": {
 			"audio": "res://assets/voz/prologo_es.wav",
-			"duracion": 37.271,
+			"duracion": 37.23,
 			"planos": [
 				{
 					"desde": 0,
-					"hasta": 8.001
+					"hasta": 7.827
 				},
 				{
-					"desde": 8.001,
-					"hasta": 16.189
+					"desde": 7.827,
+					"hasta": 15.793
 				},
 				{
-					"desde": 16.189,
-					"hasta": 23.271
+					"desde": 15.793,
+					"hasta": 22.793
 				},
 				{
-					"desde": 23.271,
-					"hasta": 30.271
+					"desde": 22.793,
+					"hasta": 30.23
 				},
 				{
-					"desde": 30.271,
-					"hasta": 37.271
+					"desde": 30.23,
+					"hasta": 37.23
 				}
 			],
 			"frases": [
@@ -31,93 +31,93 @@
 					"clave": "PROLOGUE_1_1",
 					"plano": 0,
 					"desde": 0.5,
-					"hasta": 3.894
+					"hasta": 3.801
 				},
 				{
 					"clave": "PROLOGUE_1_2",
 					"plano": 0,
-					"desde": 4.394,
-					"hasta": 7.101
+					"desde": 4.301,
+					"hasta": 6.927
 				},
 				{
 					"clave": "PROLOGUE_2_1",
 					"plano": 1,
-					"desde": 8.501,
-					"hasta": 10.533
+					"desde": 8.327,
+					"hasta": 10.394
 				},
 				{
 					"clave": "PROLOGUE_2_2",
 					"plano": 1,
-					"desde": 10.753,
-					"hasta": 12.986
+					"desde": 10.614,
+					"hasta": 12.733
 				},
 				{
 					"clave": "PROLOGUE_2_3",
 					"plano": 1,
-					"desde": 13.486,
-					"hasta": 15.289
+					"desde": 13.233,
+					"hasta": 14.893
 				},
 				{
 					"clave": "PROLOGUE_3_1",
 					"plano": 2,
-					"desde": 16.689,
-					"hasta": 18.066
+					"desde": 16.293,
+					"hasta": 17.656
 				},
 				{
 					"clave": "PROLOGUE_3_2",
 					"plano": 2,
-					"desde": 18.566,
-					"hasta": 22.371
+					"desde": 18.156,
+					"hasta": 21.872
 				},
 				{
 					"clave": "PROLOGUE_4_1",
 					"plano": 3,
-					"desde": 23.771,
-					"hasta": 26.936
+					"desde": 23.293,
+					"hasta": 26.369
 				},
 				{
 					"clave": "PROLOGUE_4_2",
 					"plano": 3,
-					"desde": 27.156,
-					"hasta": 29.049
+					"desde": 26.589,
+					"hasta": 29.33
 				},
 				{
 					"clave": "PROLOGUE_5_1",
 					"plano": 4,
-					"desde": 30.771,
-					"hasta": 32.816
+					"desde": 30.73,
+					"hasta": 32.608
 				},
 				{
 					"clave": "PROLOGUE_5_2",
 					"plano": 4,
-					"desde": 33.316,
-					"hasta": 36.138
+					"desde": 33.108,
+					"hasta": 35.871
 				}
 			]
 		},
 		"en": {
 			"audio": "res://assets/voz/prologo_en.wav",
-			"duracion": 36.84,
+			"duracion": 36.974,
 			"planos": [
 				{
 					"desde": 0,
-					"hasta": 8.233
+					"hasta": 8.139
 				},
 				{
-					"desde": 8.233,
-					"hasta": 15.84
+					"desde": 8.139,
+					"hasta": 15.762
 				},
 				{
-					"desde": 15.84,
-					"hasta": 22.84
+					"desde": 15.762,
+					"hasta": 22.762
 				},
 				{
-					"desde": 22.84,
-					"hasta": 29.84
+					"desde": 22.762,
+					"hasta": 29.974
 				},
 				{
-					"desde": 29.84,
-					"hasta": 36.84
+					"desde": 29.974,
+					"hasta": 36.974
 				}
 			],
 			"frases": [
@@ -125,67 +125,67 @@
 					"clave": "PROLOGUE_1_1",
 					"plano": 0,
 					"desde": 0.5,
-					"hasta": 4.535
+					"hasta": 4.603
 				},
 				{
 					"clave": "PROLOGUE_1_2",
 					"plano": 0,
-					"desde": 5.035,
-					"hasta": 7.333
+					"desde": 5.103,
+					"hasta": 7.239
 				},
 				{
 					"clave": "PROLOGUE_2_1",
 					"plano": 1,
-					"desde": 8.733,
-					"hasta": 10.753
+					"desde": 8.639,
+					"hasta": 10.698
 				},
 				{
 					"clave": "PROLOGUE_2_2",
 					"plano": 1,
-					"desde": 10.973,
-					"hasta": 12.861
+					"desde": 10.918,
+					"hasta": 12.807
 				},
 				{
 					"clave": "PROLOGUE_2_3",
 					"plano": 1,
-					"desde": 13.361,
-					"hasta": 14.94
+					"desde": 13.307,
+					"hasta": 14.862
 				},
 				{
 					"clave": "PROLOGUE_3_1",
 					"plano": 2,
-					"desde": 16.34,
-					"hasta": 17.36
+					"desde": 16.262,
+					"hasta": 17.34
 				},
 				{
 					"clave": "PROLOGUE_3_2",
 					"plano": 2,
-					"desde": 17.86,
-					"hasta": 21.908
+					"desde": 17.84,
+					"hasta": 21.843
 				},
 				{
 					"clave": "PROLOGUE_4_1",
 					"plano": 3,
-					"desde": 23.34,
-					"hasta": 26.333
+					"desde": 23.262,
+					"hasta": 26.429
 				},
 				{
 					"clave": "PROLOGUE_4_2",
 					"plano": 3,
-					"desde": 26.553,
-					"hasta": 28.228
+					"desde": 26.649,
+					"hasta": 29.074
 				},
 				{
 					"clave": "PROLOGUE_5_1",
 					"plano": 4,
-					"desde": 30.34,
-					"hasta": 31.741
+					"desde": 30.474,
+					"hasta": 31.849
 				},
 				{
 					"clave": "PROLOGUE_5_2",
 					"plano": 4,
-					"desde": 32.241,
-					"hasta": 35.446
+					"desde": 32.349,
+					"hasta": 35.68
 				}
 			]
 		}

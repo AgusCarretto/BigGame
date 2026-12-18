@@ -29,7 +29,7 @@ func _initialize() -> void:
 			var a: float = float(tp[i]["desde"])
 			var b: float = float(tp[i]["hasta"])
 			_check(is_equal_approx(a, prev), "%s: plano %d sin hueco" % [lang, i + 1])
-			_check(b - a >= 7.0 and b - a <= 8.5, "%s: plano %d de %.2f s (7 a 8,5)" % [lang, i + 1, b - a])
+			_check(b - a >= 7.0 - 0.001 and b - a <= 8.5 + 0.001, "%s: plano %d de %.2f s (7 a 8,5)" % [lang, i + 1, b - a])
 			prev = b
 		_check(is_equal_approx(prev, float(t["duracion"])), "%s: el último plano termina con la voz" % lang)
 		var per_plane: Dictionary = {}
