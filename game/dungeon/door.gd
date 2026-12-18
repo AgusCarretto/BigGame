@@ -55,6 +55,9 @@ var hits: int = 0
 var _last_from: Vector2
 var _last_hit: int = -100000
 var _wobble: float = 0.0
+## R3.12a: lo que va sobre los topes de pared (Room.ON_TOPS_Z): el marco de la pared de abajo, el umbral de las puertas de
+## los costados y las grietas que caen en un tope. El resto queda detrás del personaje que cruza.
+var _front: Node2D
 
 
 func setup(d: Dictionary, open_now: bool) -> void:
@@ -72,6 +75,12 @@ func setup(d: Dictionary, open_now: bool) -> void:
 
 func _ready() -> void:
 	z_index = -14
+	_front = Node2D.new()
+	_front.name = "Front"
+	_front.z_as_relative = false
+	_front.z_index = Room.ON_TOPS_Z
+	_front.draw.connect(_draw_front)
+	add_child(_front)
 	_body = StaticBody2D.new()
 	_body.collision_layer = Room.WALL_LAYER | Interaction.SIGHT_LAYER
 	_body.collision_mask = 0
@@ -175,7 +184,7 @@ func wobble() -> void:
 	_wobble = 0.2
 	var tw := create_tween()
 	tw.tween_property(self, "_wobble", 0.0, 0.2)
-	tw.parallel().tween_method(func(_v: float) -> void: queue_redraw(), 0.0, 1.0, 0.2)
+	tw.parallel().tween_method(func(_v: float) -> void: _redraw(), 0.0, 1.0, 0.2)
 
 
 func open(animate: bool = true) -> void:
@@ -210,15 +219,21 @@ func _animate(to: float, animate: bool) -> void:
 		_tween.kill()
 	if not animate or not is_inside_tree():
 		_p = to
-		queue_redraw()
+		_redraw()
 		return
 	_tween = create_tween()
 	_tween.tween_method(func(v: float) -> void:
 		_p = v
-		queue_redraw(), _p, to, ANIM).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT if to > 0.5 else Tween.EASE_IN)
+		_redraw(), _p, to, ANIM).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT if to > 0.5 else Tween.EASE_IN)
 
 
 # --- Dibujo ---
+
+func _redraw() -> void:
+	queue_redraw()
+	if _front:
+		_front.queue_redraw()
+
 
 ## Cada sala dibuja su puerta entera en su propia pared (nada cruza al lado de la otra sala, que la cámara no muestra):
 ## al cruzar, se sale por una y se entra por la otra. Las dos muestran el mismo estado (abierta o cerrada).
@@ -232,8 +247,6 @@ func _draw() -> void:
 	if eje == "N":
 		# Sala de abajo: el frente en sus tres filas de cara de pared.
 		_jambs(32.0, 128.0)
-		# Sala de arriba: la puerta entera, más baja, en su fila de pared de abajo.
-		_jambs(-6.0, 32.0)
 		if tipo in ["abierta", "bloqueada"]:
 			return
 		draw_set_transform_matrix(Transform2D(0.0, Vector2(0, 32)))
@@ -249,20 +262,42 @@ func _handle(room_id: String) -> bool:
 	return tipo != "un_lado" or info["cfg"].get("abre_desde", "") == room_id
 
 
+## Lo que va sobre los topes (nodo Front).
+func _draw_front() -> void:
+	if tipo in ["muro_falso", "agrietada"]:
+		_draw_wall(_front)
+		return
+	if eje == "N":
+		# Sala de arriba: la puerta en su fila de pared de abajo; el marco queda delante del que cruza.
+		_jambs(-6.0, 32.0, _front)
+		return
+	for left: bool in [true, false]:
+		_sill(left, 64.0, 7.0, _front)
+
+
 ## Jambas de piedra a los costados del hueco de una puerta de arriba o abajo, de y0 a y1.
-func _jambs(y0: float, y1: float) -> void:
+func _jambs(y0: float, y1: float, on: CanvasItem = self) -> void:
 	for x: float in [-7.0, 64.0]:
-		_block(Rect2(x, y0, 7, y1 - y0))
-		draw_rect(Rect2(x + 1, y0 + 1, 5, 1), STONE_LIGHT)
+		_block(Rect2(x, y0, 7, y1 - y0), on)
+		on.draw_rect(Rect2(x + 1, y0 + 1, 5, 1), STONE_LIGHT)
 		var y: float = y0 + 31.0
 		while y < y1 - 4.0:
-			draw_rect(Rect2(x + 1, y, 5, 1), STONE_DARK)
+			on.draw_rect(Rect2(x + 1, y, 5, 1), STONE_DARK)
 			y += 32.0
 
 
-func _block(r: Rect2) -> void:
-	draw_rect(r, OUT)
-	draw_rect(r.grow(-1), STONE)
+func _block(r: Rect2, on: CanvasItem = self) -> void:
+	on.draw_rect(r, OUT)
+	on.draw_rect(r.grow(-1), STONE)
+
+
+## Dintel (y -9) o umbral (y 64) de una puerta de un costado: un bloque de piedra que asoma 5 px al piso de la sala.
+func _sill(left: bool, y: float, h: float, on: CanvasItem = self) -> void:
+	var room_x: float = -5.0 if left else 32.0
+	_block(Rect2(room_x, y, 37, h), on)
+	on.draw_rect(Rect2(room_x + 1, y + 1, 35, 1), STONE_LIGHT)
+	for x: float in [room_x + 12.0, room_x + 25.0]:
+		on.draw_rect(Rect2(x, y + 2, 1, h - 3), STONE_DARK)
 
 
 ## Puerta de un costado vista desde una sala: dintel y umbral de piedra que asoman un poco al piso, la sombra del
@@ -270,15 +305,9 @@ func _block(r: Rect2) -> void:
 ## (su pared es la columna 0..32 del hueco); si no, la de la derecha (32..64).
 func _side(left: bool) -> void:
 	var x0: float = 0.0 if left else 32.0
-	var room_x: float = -5.0 if left else 32.0 # el marco asoma 5 px al piso de la sala
 	# Hondura del hueco: sombra contra el lado de la otra sala.
 	draw_rect(Rect2(28.0 if left else 32.0, 0, 4, 64), Color(0, 0, 0, 0.35))
-	for y: float in [-9.0, 64.0]:
-		var h: float = 9.0 if y < 0.0 else 7.0
-		_block(Rect2(room_x, y, 37, h))
-		draw_rect(Rect2(room_x + 1, y + 1, 35, 1), STONE_LIGHT)
-		for x: float in [room_x + 12.0, room_x + 25.0]:
-			draw_rect(Rect2(x, y + 2, 1, h - 3), STONE_DARK)
+	_sill(left, -9.0, 9.0) # el umbral de abajo va en el Front
 	if tipo in ["abierta", "bloqueada"]:
 		return
 	draw_set_transform_matrix(Transform2D(0.0, Vector2(x0 + 6.0, 0)))
@@ -386,42 +415,47 @@ func _gem(c: Vector2, color: Color) -> void:
 
 
 ## Muro falso y pared agrietada: se dibujan como la pared (caras de la receta y tope); la agrietada, con grietas.
-## Abiertas: nada (el muro falso) o escombro a los costados (la agrietada).
-func _draw_wall() -> void:
+## Abiertas: nada (el muro falso) o escombro a los costados (la agrietada). `on`: el nodo donde dibuja: las grietas que
+## caen en un tope (los costados y la pared de abajo de la sala de arriba) van en el Front; el resto, en la puerta.
+func _draw_wall(on: CanvasItem = self) -> void:
+	var front: bool = on != self
 	if is_open:
-		if tipo == "agrietada" and _p >= 1.0:
+		if tipo == "agrietada" and _p >= 1.0 and not front:
 			_rubble()
 		return
 	if _wobble > 0.0:
-		draw_set_transform(Vector2(roundf(sin(_wobble * 140.0)), 0))
+		on.draw_set_transform(Vector2(roundf(sin(_wobble * 140.0)), 0))
 	match look:
 		"clara":
 			# La primera obligatoria enseña: grietas grandes y cascote al pie, de los dos lados.
-			if eje == "N":
+			if eje == "N" and front:
+				_cracks(Vector2(30, 16), 1.0, 0.6, on)
+			elif eje == "N":
 				_cracks(Vector2(32, 84), 1.0, 1.3)
-				_cracks(Vector2(30, 16), 1.0, 0.6)
 				_pebbles([Vector2(10, 131), Vector2(50, 133), Vector2(29, 135), Vector2(40, 130)])
+			elif front:
+				_cracks(Vector2(16, 30), 1.0, 1.25, on)
+				_cracks(Vector2(48, 34), 1.0, 1.25, on)
 			else:
-				_cracks(Vector2(16, 30), 1.0, 1.25)
-				_cracks(Vector2(48, 34), 1.0, 1.25)
 				_pebbles([Vector2(-7, 54), Vector2(-11, 40), Vector2(71, 56), Vector2(75, 42)])
 		"visible":
 			# Las demás obligatorias: una grieta discreta pero legible, sin cascote.
-			if eje == "N":
+			if eje == "N" and not front:
 				_cracks(Vector2(32, 90), 1.0, 0.6)
-			else:
-				_cracks(Vector2(16, 34), 1.0, 0.5)
-				_cracks(Vector2(48, 30), 1.0, 0.5)
+			elif eje != "N" and front:
+				_cracks(Vector2(16, 34), 1.0, 0.5, on)
+				_cracks(Vector2(48, 30), 1.0, 0.5, on)
 	if tipo == "muro_falso" and hits > 0:
 		# Cada golpe agranda una rajadura en la cara de quien pega.
 		var s: float = 0.35 * hits
-		if eje == "N":
+		if eje == "N" and front:
+			_cracks(Vector2(34, 16), 1.0, s * 0.6, on)
+		elif eje == "N":
 			_cracks(Vector2(30, 92), 1.0, s)
-			_cracks(Vector2(34, 16), 1.0, s * 0.6)
-		else:
-			_cracks(Vector2(16, 34), 1.0, s * 0.6)
-			_cracks(Vector2(48, 30), 1.0, s * 0.6)
-	draw_set_transform(Vector2.ZERO)
+		elif front:
+			_cracks(Vector2(16, 34), 1.0, s * 0.6, on)
+			_cracks(Vector2(48, 30), 1.0, s * 0.6, on)
+	on.draw_set_transform(Vector2.ZERO)
 
 
 ## R3.8b: una pared secreta solo tiene un detalle fuera de lugar en cada lado que se ve (WallDetail), el mismo tipo en los
@@ -434,10 +468,13 @@ func _add_details() -> void:
 	for i: int in spots.size():
 		var wd := WallDetail.new().setup(kind, spots[i][0], spots[i][1], h + i * 7919)
 		wd.name = "Detail%d" % i
+		if not spots[i][1]:
+			wd.z_as_relative = false
+			wd.z_index = Room.ON_TOPS_Z
 		add_child(wd)
 
 
-func _cracks(c: Vector2, a: float, s: float = 1.0) -> void:
+func _cracks(c: Vector2, a: float, s: float = 1.0, on: CanvasItem = self) -> void:
 	var dark := Color(0.06, 0.04, 0.03, a)
 	var light := Color(0.75, 0.66, 0.55, a * 0.8)
 	var paths: Array = [
@@ -450,9 +487,9 @@ func _cracks(c: Vector2, a: float, s: float = 1.0) -> void:
 		for i: int in path.size() - 1:
 			var p0: Vector2 = (c + (path[i] as Vector2) * s).floor()
 			var p1: Vector2 = (c + (path[i + 1] as Vector2) * s).floor()
-			draw_line(p0 + Vector2(1, 1), p1 + Vector2(1, 1), light, 1.0)
-			draw_line(p0, p1, dark, 1.0)
-	draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), dark)
+			on.draw_line(p0 + Vector2(1, 1), p1 + Vector2(1, 1), light, 1.0)
+			on.draw_line(p0, p1, dark, 1.0)
+	on.draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), dark)
 
 
 ## Cascote chico al pie de la pared "clara".

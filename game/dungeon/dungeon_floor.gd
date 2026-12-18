@@ -757,13 +757,18 @@ func start(player: Node2D, cam: GameCamera) -> void:
 
 
 ## Main avisa de cada enemigo que pone: se anota en su sala y solo se mueve si es la actual.
+## Medio ancho de un enemigo común (px): hasta dónde se arrima a las paredes de los costados.
+const ENEMY_SIDE: float = 13.0
+
 func register_enemy(e: Enemy) -> void:
 	var r: Dictionary = plan.room_at(e.global_position)
 	var rid: String = r.get("id", "")
 	_enemies[e] = rid
 	_alive[rid] = int(_alive.get(rid, 0)) + 1
 	if not r.is_empty():
-		e.home_rect = inner_rect(rid)
+		# R3.12a: el cuerpo entero queda adentro (los topes de pared tapan lo que se pasa del borde).
+		var side: float = maxf(ENEMY_SIDE, float(feet_of(e)[0]) + 8.0)
+		e.home_rect = inner_rect(rid).grow_individual(-side, 0.0, -side, -4.0)
 		e.global_position = e.global_position.clamp(e.home_rect.position, e.home_rect.end)
 		e.path_finder = path_between.bind(rid)
 	e.reset_physics_interpolation()
@@ -1470,7 +1475,7 @@ func _wall_decoys(r: Dictionary) -> void:
 		var s: Array = spots.pop_at(rng.randi_range(0, spots.size() - 1))
 		var wd := WallDetail.new().setup(WallDetail.kind_for(rng.randi()), s[0], s[1], rng.randi())
 		wd.name = "Senuelo%d" % i
-		wd.z_index = -15
+		wd.z_index = -15 if s[1] else Room.ON_TOPS_Z
 		room.add_child(wd)
 
 

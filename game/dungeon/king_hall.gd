@@ -64,6 +64,7 @@ func setup(room_px: Rect2, cfg: Dictionary) -> void:
 
 func _ready() -> void:
 	name = "KingHall"
+	y_sort_enabled = true # R3.12a: el trono se ordena por su base (antes, siempre detrás del jugador)
 	# Detrás del trono, contra la pared: la luz del sello (brillo aditivo y una luz chica que tiñe el piso).
 	_glow = Sprite2D.new()
 	_glow.texture = FirePiece._glow()

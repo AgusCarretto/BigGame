@@ -44,10 +44,7 @@
 	"columna": {
 		"recorte": "columna",
 		"pieza": "columna",
-		"choca": [
-			22,
-			12
-		],
+		"choca": [28, 14],
 		"sombra": [
 			18,
 			8
@@ -149,10 +146,7 @@
 				2,
 				3
 			],
-			"choca": [
-				20,
-				20
-			]
+			"choca": [26, 20]
 		},
 		{
 			"recorte": "barriles",
@@ -175,10 +169,7 @@
 				1,
 				2
 			],
-			"choca": [
-				28,
-				16
-			]
+			"choca": [32, 16]
 		},
 		{
 			"recorte": "cajas",
@@ -188,10 +179,7 @@
 				1,
 				2
 			],
-			"choca": [
-				18,
-				10
-			]
+			"choca": [22, 10]
 		},
 		{
 			"recorte": "huesos",

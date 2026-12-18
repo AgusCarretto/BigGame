@@ -3,10 +3,16 @@ extends Node2D
 ## Sala armada desde un plano de texto (data/rooms/*.txt) y una receta (data/rooms/recetas/*.json).
 ## Plano: # pared, . piso, T antorcha (en una pared), P columna (en el piso: es su base), S jugador, E enemigo.
 ## La receta dice qué tiles, manchas, decoración, luz, polvo y viñeta usa; la misma receta sirve para otras salas.
-## Capas (de abajo hacia arriba): piso, manchas, sombras de pared, caras de pared, topes, cosas colgadas en la
-## pared; después, ordenados por Y con los personajes, columnas, barriles y cajas; arriba de todo, el polvo.
+## Capas (de abajo hacia arriba): piso, manchas, sombras de pared, caras de pared, cosas colgadas en la pared; después,
+## ordenados por Y con los personajes, columnas, barriles y cajas; los topes de pared (TOPS_Z) y lo que cuelga de ellos
+## (ON_TOPS_Z); arriba de todo, el polvo.
 
 const WALL_LAYER: int = 1
+## R3.12a: los topes de pared (los costados y la pared de abajo) van arriba de los personajes: lo que se arrima a una
+## pared nunca queda dibujado encima de ella. Lo que cuelga de un tope (antorchas de costado, marcos de las puertas,
+## detalles de pared) va un paso más arriba.
+const TOPS_Z: int = 4
+const ON_TOPS_Z: int = 5
 const TILES_PATH: String = "res://data/art/tiles.json"
 
 @export_file("*.txt") var layout_path: String = "res://data/rooms/piso2.txt"
@@ -146,6 +152,7 @@ func _process(delta: float) -> void:
 		var k: float = 1.0 + noise.get_noise_1d(t["t"] * 9.0) * float(cfg["titileo"]) * 2.0
 		if t.has("glow"):
 			(t["glow"] as Sprite2D).modulate.a = float(t["base"]) * k * light_level
+			(t["wall_glow"] as Sprite2D).modulate.a = float(t["base"]) * k * light_level
 		if t.has("light"):
 			(t["light"] as PointLight2D).energy = float(t.get("light_base", cfg["energia"])) * k * light_level
 	# Los hongos laten despacio, cada uno a su ritmo.
@@ -154,6 +161,9 @@ func _process(delta: float) -> void:
 		(g["sprite"] as Sprite2D).modulate.a = float(g["base"]) * (0.85 + 0.15 * sin(float(g["t"]) * 1.7)) * light_level
 	if _dark:
 		_dark.color.a = (1.0 - light_level) * float(recipe.get("apagon_sombra", 0.55))
+		# Los topes están arriba de la sombra: se oscurecen igual.
+		var k: float = 1.0 - _dark.color.a
+		(get_node("WallTops") as Node2D).modulate = Color(k, k, k)
 
 
 ## M5.1, sala del apagón: oscurece el piso y las paredes (los personajes y los avisos quedan claros, arriba de la
@@ -347,7 +357,7 @@ func _build_walls() -> void:
 	add_child(faces)
 	var top_node := WallTops.new()
 	top_node.name = "WallTops"
-	top_node.z_index = -16
+	top_node.z_index = TOPS_Z
 	add_child(top_node)
 	var shadows := WallShadows.new()
 	shadows.name = "WallShadows"
@@ -661,7 +671,7 @@ func _build_side_torches(cfg: Dictionary, frames: Array, tex: Texture2D) -> void
 		s.centered = false
 		s.flip_h = dir > 0
 		s.position = Vector2(c * _tile) + Vector2(-float(dir) * float(side.get("adentro", 12)), -10.0)
-		s.z_index = -14
+		s.z_index = ON_TOPS_Z
 		s.name = "SideTorch"
 		add_child(s)
 		# Sin PointLight2D: cada luz 2D vuelve a pintar el piso entero de la sala (con estas, la entrada bajaba de 398
@@ -679,10 +689,24 @@ func _build_side_torches(cfg: Dictionary, frames: Array, tex: Texture2D) -> void
 		var base: float = float(side.get("energia", 0.35))
 		glow.modulate = Color(Color(light_cfg["color"]), base)
 		add_child(glow)
+		# R3.12a: el resplandor va partido en el borde de la pared: la mitad del piso, debajo de los personajes; la de la
+		# pared, arriba de los topes.
+		var wall_glow: Sprite2D = glow.duplicate()
+		wall_glow.name = "SideGlowWall"
+		wall_glow.z_index = ON_TOPS_Z
+		add_child(wall_glow)
+		var edge: float = float((c.x + 1) * _tile) if dir < 0 else float(c.x * _tile)
+		var cut: float = clampf((edge - glow.position.x) / glow.scale.x + tex.get_width() / 2.0, 0.0, tex.get_width())
+		for half: Sprite2D in [glow, wall_glow]:
+			var left: bool = (half == wall_glow) == (dir < 0)
+			half.centered = false
+			half.region_enabled = true
+			half.region_rect = Rect2(0, 0, cut, tex.get_height()) if left else Rect2(cut, 0, tex.get_width() - cut, tex.get_height())
+			half.offset = Vector2(half.region_rect.position.x, 0) - tex.get_size() / 2.0
 		var noise := FastNoiseLite.new()
 		noise.seed = _rng.randi()
 		noise.frequency = 1.5
-		var torch: Dictionary = {"sprite": s, "frames": frames, "t": _rng.randf() * 10.0, "glow": glow, "base": base, "noise": noise}
+		var torch: Dictionary = {"sprite": s, "frames": frames, "t": _rng.randf() * 10.0, "glow": glow, "wall_glow": wall_glow, "base": base, "noise": noise}
 		# R3.4a: con la luz 2D, las de costado también iluminan (solo se prenden las luces de la sala que se ve).
 		var side_light: Dictionary = side.get("luz", {})
 		if bool(recipe.get("_luz2d", false)) and not side_light.is_empty():
@@ -733,7 +757,7 @@ func lean_torch(dir: int) -> Sprite2D:
 	var ramp := Gradient.new()
 	ramp.colors = PackedColorArray([Color(0.75, 0.7, 0.65, 0.5), Color(0.6, 0.58, 0.55, 0.0)])
 	smoke.color_ramp = ramp
-	smoke.z_index = -14
+	smoke.z_index = maxi(-14, s.z_index)
 	add_child(smoke)
 	return s
 

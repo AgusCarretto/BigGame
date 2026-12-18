@@ -45,10 +45,7 @@
 	"columna": {
 		"recorte": "columna",
 		"pieza": "columna",
-		"choca": [
-			22,
-			12
-		],
+		"choca": [28, 14],
 		"sombra": [
 			18,
 			8
@@ -172,10 +169,7 @@
 				0,
 				1
 			],
-			"choca": [
-				16,
-				10
-			]
+			"choca": [18, 10]
 		},
 		{
 			"recorte": "osario",
@@ -185,10 +179,7 @@
 				0,
 				1
 			],
-			"choca": [
-				18,
-				8
-			]
+			"choca": [20, 8]
 		},
 		{
 			"recorte": "osario",

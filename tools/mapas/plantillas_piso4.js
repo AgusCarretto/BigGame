@@ -78,7 +78,7 @@ const T = {
   g4_arquero: {
     tam: [1, 1], etiquetas: ['combate'], puertas: [[0, 0, 'E']],
     marcas: [['a', 4, 7], ['P', 9, 5], ['P', 9, 9], ['C', 3, 4]],
-    variantes: vars(811, null, { con: [VELAS, R('osario', 'lapida', 'junto_pared', [1, 2], { choca: [18, 8] })], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(811, null, { con: [VELAS, R('osario', 'lapida', 'junto_pared', [1, 2], { choca: [20, 8] })], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
   },
   // 3. La Nave: la sala del medio; dos esqueletos y un arquero entre columnas. Al norte, el cerrojo (llave A); al este,
   // los vitrales; al oeste, una pared agrietada (nicho con oro).
@@ -116,7 +116,7 @@ const T = {
   g4_nichos: {
     tam: [1, 1], etiquetas: ['combate'], puertas: [[0, 0, 'S'], [0, 0, 'N']],
     marcas: [['E', 6, 7], ['E', 13, 7], ['P', 5, 9], ['P', 14, 9], ['2', 2, 3], ['2', 7, 3], ['2', 12, 3], ['2', 17, 3]],
-    variantes: vars(861, ['barril', 'caja_a', 'cajita', 'nicho'], { con: [VELAS, R('osario', 'urna', 'junto_pared', [1, 1], { choca: [16, 10] })], desgaste: { manchas: [3, 5], rotas: [1, 1] } }),
+    variantes: vars(861, ['barril', 'caja_a', 'cajita', 'nicho'], { con: [VELAS, R('osario', 'urna', 'junto_pared', [1, 1], { choca: [18, 10] })], desgaste: { manchas: [3, 5], rotas: [1, 1] } }),
   },
   // 8. El Pasillo de las Tumbas: largo (2 x 1), con columnas a los dos lados; emboscadas de murciélagos, esqueletos y un
   // arquero al fondo. Al este, el cerrojo B (los vitrales de arriba); al oeste, un muro falso (el pozo de los deseos).
@@ -124,7 +124,7 @@ const T = {
     tam: [2, 1], etiquetas: ['combate', 'paso'], puertas: [[1, 0, 'S'], [1, 0, 'E'], [0, 0, 'W']],
     marcas: [...[6, 14, 22, 33].flatMap(x => [['P', x, 4], ['P', x, 9]]),
       ['E', 12, 6], ['E', 25, 7], ['M', 18, 8], ['a', 35, 4], ['2', 10, 7], ['2', 20, 6], ['2', 31, 7]],
-    variantes: vars(871, ['barril', 'caja_a'], { con: [VELAS, R('osario', 'lapida', 'junto_pared', [2, 3], { choca: [18, 8] }), R('osario', 'huesera', 'junto_pared', [1, 2])], desgaste: { manchas: [4, 6], rotas: [1, 2] } }),
+    variantes: vars(871, ['barril', 'caja_a'], { con: [VELAS, R('osario', 'lapida', 'junto_pared', [2, 3], { choca: [20, 8] }), R('osario', 'huesera', 'junto_pared', [1, 2])], desgaste: { manchas: [4, 6], rotas: [1, 2] } }),
   },
   // 9. El Segundo Vitral: el haz baja, un cristal lo manda al este por encima de un foso y otro lo sube al ojo. El foso
   // se cruza por arriba (o por el puente de luz). Abre la reja verde del norte.
@@ -146,7 +146,7 @@ const T = {
   g4_orden: {
     tam: [1, 1], etiquetas: ['puzzle', 'tesoro'], puertas: [[0, 0, 'S'], [0, 0, 'W']],
     marcas: [['A', 3, 5], ['A', 7, 9], ['A', 13, 9], ['A', 16, 5], ['F', 10, 5], ['C', 10, 8]],
-    variantes: vars(901, ['barril', 'caja_a', 'nicho'], { con: [VELAS, R('osario', 'urna', 'junto_pared', [1, 2], { choca: [16, 10] })], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
+    variantes: vars(901, ['barril', 'caja_a', 'nicho'], { con: [VELAS, R('osario', 'urna', 'junto_pared', [1, 2], { choca: [18, 10] })], desgaste: { manchas: [2, 3], rotas: [0, 1] } }),
   },
   // 12. Los Capitanes gemelos: sala grande (2 x 2) con columnas donde se aturden al embestir. Cofre de equipo al
   // limpiarla.
@@ -154,7 +154,7 @@ const T = {
     tam: [2, 2], etiquetas: ['elite', 'combate'], puertas: [[1, 0, 'E'], [0, 0, 'W']],
     marcas: [['t', 13, 12], ['t', 26, 12], ['P', 9, 7], ['P', 30, 7], ['P', 9, 18], ['P', 30, 18], ['P', 20, 12], ['C', 20, 5]],
     variantes: vars(911, null, {
-      con: [VELAS, VELAS, R('osario', 'velas', 'libre', [3, 4], { brillo: CANDLE }), R('osario', 'huesera', 'junto_pared', [2, 3]), R('osario', 'lapida', 'junto_pared', [1, 2], { choca: [18, 8] })],
+      con: [VELAS, VELAS, R('osario', 'velas', 'libre', [3, 4], { brillo: CANDLE }), R('osario', 'huesera', 'junto_pared', [2, 3]), R('osario', 'lapida', 'junto_pared', [1, 2], { choca: [20, 8] })],
       desgaste: { manchas: [5, 7], rotas: [1, 2] },
     }),
   },

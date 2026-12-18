@@ -74,7 +74,7 @@ const T = {
     tam: [1, 1], etiquetas: ['combate'], puertas: [[0, 0, 'E']],
     marcas: [['g', 7, 6], ['C', 9, 4]],
     variantes: vars(611, null, {
-      con: [R('minas', 'pico', 'junto_pared', [1, 1]), R('minas', 'carretilla', 'junto_pared', [1, 1], { choca: [22, 12] })],
+      con: [R('minas', 'pico', 'junto_pared', [1, 1]), R('minas', 'carretilla', 'junto_pared', [1, 1], { choca: [30, 12] })],
       desgaste: { manchas: [2, 3], rotas: [0, 1] },
     }),
   },
@@ -133,7 +133,7 @@ const T = {
     tam: [1, 1], etiquetas: ['combate', 'tesoro'], puertas: [[0, 0, 'S'], [0, 0, 'E'], [0, 0, 'N']],
     marcas: [['E', 6, 5], ['E', 13, 5], ['g', 10, 8], ['P', 4, 8], ['P', 15, 8], ['2', 6, 8], ['2', 13, 8], ['2', 10, 4], ['C', 10, 6]],
     variantes: vars(671, null, {
-      con: [R('huesos', 'calaveras', 'junto_pared', [1, 1]), R('minas', 'carretilla', 'junto_pared', [0, 1], { choca: [22, 12] })],
+      con: [R('huesos', 'calaveras', 'junto_pared', [1, 1]), R('minas', 'carretilla', 'junto_pared', [0, 1], { choca: [30, 12] })],
       desgaste: { manchas: [3, 5], rotas: [1, 1] },
     }),
   },
@@ -192,7 +192,7 @@ const T = {
     marcas: [['w', 20, 14], ['P', 9, 7], ['P', 30, 7], ['P', 9, 18], ['P', 30, 18], ['C', 20, 5], ['r', 14, 11], ['r', 27, 16], ['r', 25, 9]],
     variantes: vars(721, null, {
       con: [R('minas', 'vagoneta', 'junto_pared', [1, 2], { choca: [24, 14] }), R('minas', 'vagoneta_carga', 'junto_pared', [1, 1], { choca: [24, 14] }),
-        R('minas', 'mineral', 'libre', [3, 4], { brillo: ORE }), R('minas', 'pico', 'libre', [1, 2]), R('minas', 'carretilla', 'junto_pared', [1, 1], { choca: [22, 12] }),
+        R('minas', 'mineral', 'libre', [3, 4], { brillo: ORE }), R('minas', 'pico', 'libre', [1, 2]), R('minas', 'carretilla', 'junto_pared', [1, 1], { choca: [30, 12] }),
         R('huesos', 'huesos', 'libre', [1, 2])],
       desgaste: { manchas: [5, 7], rotas: [1, 2] },
     }),

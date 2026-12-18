@@ -95,6 +95,8 @@ var _damage_carry: float = 0.0
 var _weapon_light: PointLight2D
 
 @onready var _visual: CharacterVisual = $Visual
+## R3.12a: el cuerpo contra las paredes, del ancho del dibujo (_keep_off_walls).
+@onready var _sides: CharacterBody2D = $Sides
 
 
 func _ready() -> void:
@@ -104,6 +106,9 @@ func _ready() -> void:
 	collision_layer = PLAYER_LAYER
 	collision_mask = WALL_LAYER | ENEMY_LAYER
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	_sides.collision_layer = 0
+	_sides.collision_mask = WALL_LAYER
+	_sides.motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_build_look()
 	_visual.anim_finished.connect(_on_anim_finished)
 	stats = Progress.player_stats()
@@ -235,8 +240,22 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 	velocity += _knock
 	_knock = _knock.move_toward(Vector2.ZERO, KNOCK_FRICTION * delta)
+	_keep_off_walls(delta)
 	move_and_slide()
 	_update_marker()
+
+
+## R3.12a: contra las paredes choca el ancho del dibujo (`Sides`, 24 px), así el personaje nunca queda dibujado encima de
+## una pared, una baranda o un mueble; contra los enemigos, el pie de siempre (`Feet`, 14 px), que es el del combate
+## (a qué distancia se pegan, si te encierran). Primero camina el cuerpo ancho y el jugador va adonde ese llegó.
+func _keep_off_walls(delta: float) -> void:
+	if delta <= 0.0:
+		return # la pausa del golpe (time_scale 0)
+	_sides.position = Vector2.ZERO
+	_sides.velocity = velocity
+	_sides.move_and_slide()
+	velocity = (_sides.global_position - global_position) / delta
+	_sides.position = Vector2.ZERO
 
 
 ## Pescar: el jugador queda quieto mirando al agua; el botón lo usa el minijuego (Fishing).

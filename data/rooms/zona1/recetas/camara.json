@@ -52,10 +52,7 @@
 	"columna": {
 		"recorte": "columna",
 		"pieza": "columna",
-		"choca": [
-			22,
-			12
-		],
+		"choca": [28, 14],
 		"sombra": [
 			18,
 			8
