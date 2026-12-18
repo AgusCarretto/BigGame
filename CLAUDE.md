@@ -26,7 +26,8 @@ Se responde en español.
 - Antes de cambios grandes, proponer el plan en pocas líneas y esperar el OK.
 - Al cerrar cada hito, actualizá `docs/estado.md`.
 - **Decisiones chicas:** las toma Claude y las lista al final de la fase.
-- Commits chicos y descriptivos, uno por funcionalidad. Al cerrar una fase: commit, push, captura, lista de decisiones y **publicar en itch** (`tools/publish_itch.ps1`).
+- Commits chicos y descriptivos, uno por funcionalidad. Al cerrar una fase: commit, push, captura, lista de decisiones y **publicar en itch y en GitHub Pages**.
+- **Publicar es siempre en los dos lados** (regla del usuario, 2026-12-18): cada vez que se sube a itch (`tools/publish_itch.ps1`) se sube también el mismo build al repo `the-ten-seals` (`tools/publish_pages.ps1 -SkipExport`), para que todos puedan jugar la última versión en https://aguscarretto.github.io/the-ten-seals/. Después se comprueba que esa página ya sirva la versión nueva.
 - Después de cada cambio, correr los tests headless que corresponden y revisar errores en la salida.
 - No editar archivos `.import` ni la carpeta `.godot/`. **Excepción:** las imágenes ilustradas grandes (prólogo, título, carga y las que vengan, en `assets/prologo/`) se importan con pérdida (`compress/mode=1`, `compress/lossy_quality=0.8`), después de achicarlas a 1920×1080 como máximo con `tools/achicar_imagenes.gd`. El resto de los `.import` sigue sin tocarse.
 - No agregar dependencias ni plugins sin preguntar.

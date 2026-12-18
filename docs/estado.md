@@ -1,6 +1,12 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-18, al cerrar R3.12c. Versión **0.24.2** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-18, al cerrar R3.12c. Versión **0.24.2** (`project.godot`). Publicada en itch (canal `html5`) y en GitHub Pages (https://aguscarretto.github.io/the-ten-seals/).
+
+**Regla general de publicación:** cada vez que se publica en itch, se publica también el mismo build en el repo `the-ten-seals`, así la última versión queda jugable para todos en esa página:
+
+1. `powershell -File tools/publish_itch.ps1` (exporta y sube a itch).
+2. `powershell -File tools/publish_pages.ps1 -SkipExport` (sube ese mismo build a GitHub Pages; tarda 1 o 2 minutos en verse).
+3. Abrir la página y confirmar que carga la versión nueva.
 
 El juego se llama **Los Diez Sellos** (**The Ten Seals**); BigGame es el nombre del repo y el interno (carpeta del guardado). El nombre está solo en `i18n/textos.csv` (`GAME_NAME`, `GAME_SHORT`).
 
