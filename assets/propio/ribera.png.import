@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgrudp1cqpq0i"
-path="res://.godot/imported/cerca.png-9d4c27eacb0c82611f46780349b84a27.ctex"
+uid="uid://vlpuoc2q0oqo"
+path="res://.godot/imported/ribera.png-f82057810c6c62f8f64473289691e007.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lpc/tiles/cerca.png"
-dest_files=["res://.godot/imported/cerca.png-9d4c27eacb0c82611f46780349b84a27.ctex"]
+source_file="res://assets/propio/ribera.png"
+dest_files=["res://.godot/imported/ribera.png-f82057810c6c62f8f64473289691e007.ctex"]
 
 [params]
 

@@ -944,6 +944,14 @@
 		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair"
 	},
 	{
+		"archivo": "assets/lpc/generator/spritesheets/hair/plain/adult/thrust.png",
+		"pieza": "hair_plain",
+		"licencia": "OGA-BY 3.0",
+		"verificacion": "archivo por archivo contra CREDITS",
+		"autores": "JaidynReiman; Manuel Riecke (MrBeast); Joe White",
+		"fuentes": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair"
+	},
+	{
 		"archivo": "assets/lpc/generator/spritesheets/hair/plain/adult/walk.png",
 		"pieza": "hair_plain",
 		"licencia": "OGA-BY 3.0",
@@ -2656,14 +2664,6 @@
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/Waterfall.png"
 	},
 	{
-		"archivo": "assets/lpc/tiles/cerca.png",
-		"pieza": "lpcr_structure_fences_plain_fence_a",
-		"licencia": "OGA-BY 3.0",
-		"verificacion": "Credits.txt de LPC Revised (entrada \"Plain Fence A\"), commit f07f7f5",
-		"autores": "Eliza Wyatt (DeathsDarling)",
-		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Fences/Plain%20Fence%20A.png"
-	},
-	{
 		"archivo": "assets/lpc/tiles/chimenea.png",
 		"pieza": "lpcr_objects_furniture_fireplace",
 		"licencia": "OGA-BY 3.0",
@@ -3540,15 +3540,6 @@
 		"autores": "Eliza Wyatt (DeathsDarling)",
 		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/Waterfall.png",
 		"derivado": "assets/lpc/tiles/cascada.png"
-	},
-	{
-		"archivo": "assets/normales/lpc/tiles/cerca_n.png",
-		"pieza": "lpcr_structure_fences_plain_fence_a",
-		"licencia": "OGA-BY 3.0",
-		"verificacion": "Credits.txt de LPC Revised (entrada \"Plain Fence A\"), commit f07f7f5",
-		"autores": "Eliza Wyatt (DeathsDarling)",
-		"fuentes": "https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Fences/Plain%20Fence%20A.png",
-		"derivado": "assets/lpc/tiles/cerca.png"
 	},
 	{
 		"archivo": "assets/normales/lpc/tiles/chimenea_n.png",
@@ -4442,6 +4433,14 @@
 		"fuentes": "material ala, dibujado por tools/arte/iconos.js"
 	},
 	{
+		"archivo": "assets/propio/altar_diez.png",
+		"pieza": "propio_altar_diez",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "altar de los Diez en el bosque (retablo con los diez sellos, velas, ofrendas, flores, losas, faroles de piedra y letrero), dibujado por tools/arte/altar.js"
+	},
+	{
 		"archivo": "assets/propio/altar.png",
 		"pieza": "propio_altar",
 		"licencia": "propio",
@@ -4544,6 +4543,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "tu casa (cama con colcha de retazos, cofre, hogar de piedra, ventana de día, tarde y noche, mesa servida, sillón, estante, alfombra, pared con vigas), dibujada por tools/arte/casa.js"
+	},
+	{
+		"archivo": "assets/propio/cercas.png",
+		"pieza": "propio_cercas",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "cercas de madera de la aldea, postes de entrada y tranquera, dibujados por tools/arte/cercas.js"
 	},
 	{
 		"archivo": "assets/propio/cofre.png",
@@ -5160,6 +5167,14 @@
 		"verificacion": "arte propio del proyecto",
 		"autores": "Carretto.Inc",
 		"fuentes": "trono, tumbas y corona de la Sala del Rey, dibujados por tools/arte/rey.js"
+	},
+	{
+		"archivo": "assets/propio/ribera.png",
+		"pieza": "propio_ribera",
+		"licencia": "propio",
+		"verificacion": "arte propio del proyecto",
+		"autores": "Carretto.Inc",
+		"fuentes": "secadero de pescado con su red, dibujado por tools/arte/ribera.js"
 	},
 	{
 		"archivo": "assets/propio/rocas.png",

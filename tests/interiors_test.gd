@@ -67,7 +67,7 @@ func _initialize() -> void:
 	for place: String in ["posada", "casa_elias", "carpinteria", "casa_simon", "casa_ines", "cabana"]:
 		_check(v.find_child("Door_" + place, true, false) is Interactable, "puerta de %s" % place)
 	_check(v.find_child("Awning", true, false) != null, "la tienda tiene su toldo")
-	_check(v.find_child("Stilts", true, false) != null and v.find_child("FishNets", true, false) != null, "la cabaña de Ramiro tiene pilotes y redes")
+	_check(v.find_child("Stilts", true, false) == null and v.find_child("FishRack", true, false) != null, "la cabaña de Ramiro tiene su secadero, con pescados y la red")
 	v.queue_free()
 	await process_frame
 	_finish()

@@ -325,7 +325,6 @@ static func drawing(kind: String) -> Node2D:
 		"dibujo_chicos": return KidsDrawing.new()
 		"hierbas": return HerbBundles.new()
 		"placa_pez": return FishPlaque.new()
-		"pilotes": return Stilts.new()
 		"frascos": return FlaskShelf.new()
 		"tiza": return Chalk.new()
 	return Node2D.new()
@@ -459,38 +458,6 @@ class FishPlaque extends Node2D:
 		draw_rect(Rect2(-18, -20, 36, 10), Color(0.36, 0.24, 0.15))
 		draw_circle(Vector2(-22, -15), 1.5, Color(0.8, 0.75, 0.6))
 		draw_circle(Vector2(22, -15), 1.5, Color(0.8, 0.75, 0.6))
-
-
-## Pilotes de madera debajo de la cabaña de Ramiro.
-class Stilts extends Node2D:
-	var width: float = 150.0
-
-	## Baranda del porche de la cabaña: postes con luz y sombra, capuchón, dos rieles con veta, amarres de soga y la
-	## parte de abajo de los pilotes mojada, con su onda.
-	func _draw() -> void:
-		var out := Color(0.13, 0.08, 0.06)
-		var wood := Color(0.46, 0.31, 0.19)
-		var n: int = 6
-		var left: float = -width / 2.0
-		for rail_y: float in [-22.0, -12.0]:
-			draw_rect(Rect2(left, rail_y - 1, width, 5), out)
-			draw_rect(Rect2(left + 1, rail_y, width - 2, 3), wood)
-			draw_rect(Rect2(left + 1, rail_y, width - 2, 1), wood.lightened(0.22))
-			for gx: int in range(int(left) + 6, int(width / 2.0) - 4, 13):
-				draw_rect(Rect2(gx, rail_y + 1, 4, 1), wood.darkened(0.2))
-		for i: int in n:
-			var x: float = round(left + i * width / (n - 1))
-			draw_rect(Rect2(x - 4, -30, 8, 42), out)
-			draw_rect(Rect2(x - 3, -29, 6, 32), wood)
-			draw_rect(Rect2(x - 3, -29, 2, 32), wood.lightened(0.18))
-			draw_rect(Rect2(x + 2, -29, 1, 32), wood.darkened(0.25))
-			draw_rect(Rect2(x - 4, -32, 8, 3), wood.darkened(0.3))
-			draw_rect(Rect2(x - 3, -32, 6, 1), wood.lightened(0.1))
-			draw_rect(Rect2(x - 3, 3, 6, 8), Color(0.24, 0.2, 0.18))
-			for ry: float in [-21.0, -11.0]:
-				draw_rect(Rect2(x - 4, ry, 8, 1), Color(0.78, 0.68, 0.48))
-				draw_rect(Rect2(x - 4, ry + 1, 8, 1), Color(0.55, 0.46, 0.3))
-			draw_rect(Rect2(x - 7, 11, 14, 1), Color(0.75, 0.9, 1.0, 0.4))
 
 
 ## Toldo a rayas sobre una ventana, con el borde festoneado y una sombra debajo.

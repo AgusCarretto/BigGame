@@ -276,7 +276,6 @@ SECRETS.push({ tipo: 'estanque', en: [44, 13] });
 clearR(84, 13, 2.6); SECRETS.push({ tipo: 'hongos', en: [84, 13] });
 clearR(36, 18, 3.6); SECRETS.push({ tipo: 'entrenamiento', en: [36, 18] });
 clearR(14, 26, 3.6); SECRETS.push({ tipo: 'aserradero', en: [14, 26] });
-SECRETS.push({ tipo: 'estatua', en: [57, 48] });
 SECRETS.push({ tipo: 'baldosa', en: [68, 48] });
 SECRETS.push({ tipo: 'pozo', en: [60, 54] });
 clearR(108, 3, 1.2); SECRETS.push({ tipo: 'grieta', en: [108, 2], frase: 'PROMISE_CRACK', mirar: [108, 3] });
@@ -376,6 +375,61 @@ along([[66.5, 44.5], [67, 41.5], [66, 38.6], [63.5, 36.3]], 2.0, path_, { wobble
 if (get(70, 68) === '.') set(70, 68, 'A');
 if (get(67, 67) === '.') set(67, 67, 'a');
 
+// --- R3.12c: huertas, el altar de los Diez y su sendero (después del sorteo: el resto del mapa no cambia) ---
+// Las huertitas de los vecinos: la tranquera da a un pasillo (lo sembrado choca), con una planta de cada lado.
+for (const h of NEIGHBORS) if (h.garden && h.garden[4] === 'g') {
+  const [gx0, , , gy1] = h.garden;
+  for (let y = gy1 - 2; y <= gy1; y++) if (['g', '_', '.'].includes(get(gx0 + 1, y))) set(gx0 + 1, y, 'c');
+}
+// La huerta de Tomás, un pasillo más larga hacia la calle: la última hilera ya no queda pegada a la cerca.
+const HUERTA = { x0: 44, y0: 46, x1: 52, y1: 53, puerta: 48 };
+for (let y = HUERTA.y0; y <= HUERTA.y1; y++) for (let x = HUERTA.x0; x <= HUERTA.x1; x++) {
+  const edge = x === HUERTA.x0 || x === HUERTA.x1 || y === HUERTA.y0 || y === HUERTA.y1;
+  set(x, y, edge ? (x === HUERTA.puerta && y === HUERTA.y0 ? 'c' : 'f') : (y - HUERTA.y0) % 2 === 1 && x !== HUERTA.puerta ? 'g' : 'c');
+}
+// Ningún árbol pegado a la cerca de un campo: su copa tapaba la esquina.
+for (let y = 69; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (get(x, y) === 'A') {
+  let near_ = false; for (let dy = -2; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) near_ = near_ || get(x + dx, y + dy) === 'f';
+  if (near_) set(x, y, '_');
+}
+// El altar: un claro al oeste del camino del norte. ALTAR es la celda de la base de la mesa; adelante, la ronda de losas.
+const ALTAR = [48, 25];
+const WILD = ['.', ',', '_', 'A', 'a', 'y', 'i', 'v', 'p', 'l', 'u', 'r', 'e'];
+for (let y = 23; y <= 31; y++) for (let x = 40; x <= 57; x++) if (((x + 0.5 - 48.5) / 7.6) ** 2 + ((y + 0.5 - 27.6) / 4.6) ** 2 <= 1 && WILD.includes(get(x, y))) set(x, y, '_');
+// Atrás del retablo, árboles que lo enmarcan (su copa asoma por arriba del arco); a los costados, arbustos.
+for (const [x, y] of [[43, 22], [45, 21], [47, 22], [49, 21], [51, 22], [53, 21], [55, 23], [41, 24]]) if (WILD.includes(get(x, y))) set(x, y, 'A');
+for (const [x, y] of [[43, 25], [54, 25], [41, 27], [55, 27], [44, 24], [53, 24]]) if (WILD.includes(get(x, y))) set(x, y, 'a');
+// Manchones de flores en los bordes del claro.
+for (const [cx, cy, r, color] of [[42.6, 28.6, 1.7, 'blanca'], [54.4, 28.8, 1.6, 'rosa'], [44.5, 30.4, 1.3, 'azul'], [57.2, 27.2, 1.2, 'amarilla'], [53.6, 31.4, 1.1, 'blanca']]) {
+  MANCHONES.push({ en: [cx, cy], r, color });
+  for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) if (Math.hypot(x + 0.5 - cx, (y + 0.5 - cy) / 0.8) <= r && ['_', '.', 'a'].includes(get(x, y))) set(x, y, 'v');
+}
+// El sendero: sale del camino del norte, dobla entre los árboles y entra al claro de frente al altar.
+const SENDERO = [[61.4, 27.6], [58.8, 28.0], [56.4, 29.4], [53.0, 30.2], [50.2, 30.4], [48.6, 29.8], [48.5, 28.4]];
+along(SENDERO, 1.6, (x, y) => { if (WILD.includes(get(x, y))) set(x, y, '-'); }, { wobble: 0.12, phase: 41 });
+for (const [x, y] of spline(SENDERO)) for (let dy = -1; dy <= 3; dy++) for (let dx = -1; dx <= 1; dx++) { const cx = Math.floor(x) + dx, cy = Math.floor(y) + dy; if (get(cx, cy) === 'A') set(cx, cy, dy > 1 && Math.abs(dx) === 1 ? 'a' : '_'); }
+// Las lajas, los faroles de piedra y las matas, medidos a lo largo del sendero (en píxeles: los arma AltarOfTen).
+const trail = { losas: [], faroles: [], matas: [] };
+{
+  let run = 0, prev = null, slab = 3.2, lamp = 3.3, tuft = 2.4, side = 1, n = 0, m = 0;
+  const px = v => Math.round(v * 32);
+  for (const [x, y] of spline(SENDERO)) {
+    if (prev) {
+      const dx = x - prev[0], dy = y - prev[1], d = Math.hypot(dx, dy) || 1e-6; run += d;
+      const [nx, ny] = [-dy / d, dx / d];
+      if (run >= slab) { const k = (n % 2 ? 0.2 : -0.2); trail.losas.push([px(x + nx * k), px(y + ny * k), 'losa_' + 'abcd'[(n * 3) % 4]]); slab = run + 0.86; n++; }
+      if (run >= lamp && run < 14) { trail.faroles.push([px(x + nx * 1.45 * side), px(y + ny * 1.3 * side)]); side = -side; lamp = run + 3.1; }
+      if (run >= tuft && run < 15) { const s = m % 2 ? 1 : -1; trail.matas.push([px(x + nx * 1.35 * s), px(y + ny * 1.25 * s) + 4, m % 3 ? 'mata_a' : 'mata_b']); tuft = run + 1.05; m++; }
+    }
+    prev = [x, y];
+  }
+}
+// Matas en el borde del claro, alrededor de la ronda.
+[[-4.9, 0.6], [5.0, 0.9], [-5.6, 2.2], [5.7, 2.5], [-4.6, 3.8], [4.5, 4.0], [-3.0, 4.9], [-5.2, -0.9], [5.4, -0.8]].forEach(([dx, dy], i) => { const x = ALTAR[0] + 0.5 + dx, y = ALTAR[1] + 1 + dy; if (['_', '.', ',', 'v', 'a'].includes(get(Math.floor(x), Math.floor(y)))) trail.matas.push([Math.round(x * 32), Math.round(y * 32), i % 2 ? 'mata_b' : 'mata_a']); });
+// Ninguna mata delante de un farol: le tapaba el pie.
+trail.matas = trail.matas.filter(([x, y]) => !trail.faroles.some(([fx, fy]) => Math.abs(x - fx) < 34 && y > fy - 12 && y < fy + 24));
+SECRETS.push({ tipo: 'altar', en: ALTAR, letrero: [Math.round(60.1 * 32), Math.round(26.9 * 32)], ...trail });
+
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (get(x, y) === '_') set(x, y, '.');
 const txt = g.map(r => r.join('')).join('\n') + '\n';
 fs.writeFileSync(path.join(ROOT, 'data/rooms/region.txt'), txt);
@@ -394,20 +448,21 @@ recipe.modelos.porche.ventanas = [[34, 80, 38, 22]];
 recipe.modelos.ladrillo.ventanas = [[84, 78, 24, 18], [50, 130, 24, 32]];
 recipe.modelos.grande.ventanas = [[116, 130, 26, 26], [182, 100, 24, 28]];
 recipe.acantilado = { recorte: 'acantilado', cara: ['cara_0', 'cara_1', 'cara_2'], boca: 'boca', hiedra: true,
-  rocas: { grande: [50, 18], alta: [40, 16], redonda: [46, 16], chata: [48, 12], media: [24, 10], baja: [50, 12], baja_b: [46, 12], canto: [24, 10] } };
+  rocas: { grande: [60, 18], alta: [40, 16], redonda: [56, 16], chata: [56, 12], media: [24, 10], baja: [58, 12], baja_b: [46, 12], canto: [24, 10] } };
 // El camino del norte (plaza → boca de la mazmorra) es empedrado: empedrado = lugares importantes (mundo.md §3.1).
 // Solo cambia el material de las celdas de camino de esta franja (Village las pinta como la plaza), no el trazado.
 recipe.empedrado = [{ en: [MOUTH.x - 5, 3, 13, VILLAGE_AT.y - 1], de: "-" }];
 recipe.cascada = { recorte: 'cascada', cuadros: ['c0', 'c1', 'c2', 'c3'], fps: 8 };
 // Campos: rectángulo [x0, y0, ancho, alto] y su cultivo; lo sembrado fuera de ellos (la huerta) rota entre estos.
 recipe.campos = FIELDS.map(([x, y, w, h, cultivo]) => ({ en: [x, y, w, h], cultivo }));
-recipe.cultivos_huerta = ['repollo', 'lechuga', 'zanahoria', 'tomate'];
-recipe.cultivos_orden = ['repollo', 'zapallo', 'maiz', 'trigo', 'zanahoria', 'lino', 'lechuga', 'tomate'];
+// La huerta de Tomás (R3.12c): lo alto atrás (tomates en sus tutores y maíz) y lo bajo adelante, para que se vea todo.
+for (const [x, y, cultivo] of [[45, 47, 'tomate'], [49, 47, 'maiz'], [45, 49, 'zanahoria'], [49, 49, 'lechuga'], [45, 51, 'zapallo'], [49, 51, 'repollo']]) recipe.campos.push({ en: [x, y, 3, 1], cultivo });
+recipe.cultivos_huerta = ['tomate', 'lechuga', 'zapallo', 'zanahoria', 'repollo'];
 // Casas de los vecinos: armadas por HouseGen (gen), con su dueño y, algunas, macetas junto a la puerta.
 NEIGHBORS.forEach((h, i) => {
   const deco = h.deco === 'macetas' ? [
-    { recorte: 'macetas', pieza: i % 2 ? 'flores' : 'helecho', en: [-26, -2], choca: [18, 8] },
-    { recorte: 'macetas', pieza: i % 2 ? 'helecho' : 'flores', en: [26, -2], choca: [18, 8] },
+    { recorte: 'macetas', pieza: i % 2 ? 'flores' : 'helecho', en: [-34, -2], choca: [30, 8] },
+    { recorte: 'macetas', pieza: i % 2 ? 'helecho' : 'flores', en: [34, -2], choca: [30, 8] },
   ] : [];
   recipe.casas[h.ch] = { gen: Object.assign({ semilla: 100 + i }, h.gen), dueno: { nombre: `OWNER_${h.ch}`, frase: `KNOCK_${h.ch}` }, decor: deco };
 });
@@ -423,9 +478,13 @@ recipe.tablero = [67, 60];
 recipe.sueltos = [
   { recorte: 'macetas_int', pieza: 'arbolito', en: [67.15, 52.0], choca: [16, 8] },
   { recorte: 'macetas_int', pieza: 'arbolito', en: [70.0, 52.0], choca: [16, 8] },
-  { recorte: 'macetas', pieza: 'flores', en: [70.6, 47.4], choca: [18, 8] },
-  { recorte: 'macetas', pieza: 'flores', en: [66.1, 60.9], choca: [18, 8] },
-  { recorte: 'macetas', pieza: 'helecho', en: [64.9, 63.95], choca: [18, 8] },
+  { recorte: 'macetas', pieza: 'flores', en: [70.6, 47.4], choca: [30, 8] },
+  // R3.12c: un rincón de macetas donde estaba la estatua (que ahora es el altar del bosque).
+  { recorte: 'macetas_int', pieza: 'arbolito', en: [58.7, 47.9], choca: [16, 8] },
+  { recorte: 'macetas', pieza: 'flores', en: [57.75, 48.2], choca: [30, 8] },
+  { recorte: 'macetas', pieza: 'helecho', en: [59.65, 48.2], choca: [30, 8] },
+  { recorte: 'macetas', pieza: 'flores', en: [66.1, 60.9], choca: [30, 8] },
+  { recorte: 'macetas', pieza: 'helecho', en: [64.9, 63.95], choca: [30, 8] },
   { recorte: 'canastas', pieza: 'canasta', en: [68.55, 62.0], choca: [20, 10] },
   { recorte: 'baldes', pieza: 'balde', en: [79.95, 63.95], choca: [14, 8] },
 ];
@@ -437,7 +496,7 @@ recipe.flora = {
     grandes: ['rojo', 'marron', 'perla', 'azul', 'ocre', 'pizarra', 'chato_naranja', 'chato_marron', 'chato_lila'],
   },
   piedritas: ['piedrita', 'guijarro'],
-  rocas: { grande: [50, 18], alta: [40, 16], redonda: [46, 16], chata: [48, 12], baja: [50, 12], baja_b: [46, 12], media: [24, 10], canto: [24, 10] },
+  rocas: { grande: [60, 18], alta: [40, 16], redonda: [56, 16], chata: [56, 12], baja: [58, 12], baja_b: [46, 12], media: [24, 10], canto: [24, 10] },
 };
 // Rocas en sus tres colores (sufijo _g gris pardo, _a azulada): mismo choque.
 for (const [k, hit] of Object.entries({ ...recipe.flora.rocas })) { recipe.flora.rocas[k + '_g'] = hit; recipe.flora.rocas[k + '_a'] = hit; }

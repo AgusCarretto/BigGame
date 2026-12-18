@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cw5iw56sm2u58"
-path="res://.godot/imported/cerca_n.png-0489f0bf810294c890cacb092a69da38.ctex"
+uid="uid://cpg5rtebypavw"
+path="res://.godot/imported/cercas.png-709f0010c520ed4a16d8432dd9c30443.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/normales/lpc/tiles/cerca_n.png"
-dest_files=["res://.godot/imported/cerca_n.png-0489f0bf810294c890cacb092a69da38.ctex"]
+source_file="res://assets/propio/cercas.png"
+dest_files=["res://.godot/imported/cercas.png-709f0010c520ed4a16d8432dd9c30443.ctex"]
 
 [params]
 

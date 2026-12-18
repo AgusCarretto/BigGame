@@ -1,0 +1,17 @@
+{
+	"_comentario": "Lo genera tools/arte/ribera.js (no editar a mano): [x, y, ancho, alto] de cada pieza; pie: filas por debajo del suelo.",
+	"ribera": {
+		"png": "res://assets/propio/ribera.png",
+		"pie": {
+			"secadero": 6
+		},
+		"piezas": {
+			"secadero": [
+				0,
+				0,
+				108,
+				70
+			]
+		}
+	}
+}

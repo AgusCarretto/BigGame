@@ -1210,43 +1210,6 @@
 		},
 		"pie": {}
 	},
-	"cerca": {
-		"png": "res://assets/lpc/tiles/cerca.png",
-		"tamano": 32,
-		"piezas": {
-			"h_izq": [
-				0,
-				0,
-				32,
-				32
-			],
-			"h_med": [
-				32,
-				0,
-				32,
-				32
-			],
-			"h_der": [
-				64,
-				0,
-				32,
-				32
-			],
-			"v_poste": [
-				96,
-				0,
-				32,
-				32
-			],
-			"v_riel": [
-				128,
-				0,
-				32,
-				32
-			]
-		},
-		"pie": {}
-	},
 	"puente": {
 		"png": "res://assets/lpc/tiles/puente.png",
 		"tamano": 32,

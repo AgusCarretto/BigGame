@@ -26,10 +26,15 @@ signal knock_requested(owner: String, line: String)
 
 const TILES_PATH: String = "res://data/art/tiles.json"
 const NPCS_PATH: String = "res://data/npcs.json"
+## Arte propio de la aldea, con la misma forma que tiles.json (R3.12c).
+const OWN_ART: Array[String] = ["res://data/art/cercas.json", "res://data/art/cultivos.json", "res://data/art/ribera.json"]
 const WALL_LAYER: int = 1
 const PLAYER_LAYER: int = 2
 const ENTRANCE_TEX: Texture2D = preload("res://assets/propio/entrada.png")
 const ANVIL_TEX: Texture2D = preload("res://assets/propio/yunque.png")
+## Dónde apoyan la cerca y la planta dentro de su celda (px debajo del centro).
+const FENCE_BASE: float = 12.0
+const CROP_BASE: float = 10.0
 const WATER: String = "~nbQm"
 ## Acantilado (cara de roca de 3 filas), boca de la mazmorra y cascada: no se pisan.
 const ROCK: String = "#MW"
@@ -100,6 +105,8 @@ var _fall_frames: Array[Rect2] = []
 func _ready() -> void:
 	y_sort_enabled = true
 	_atlas = JSON.parse_string(FileAccess.get_file_as_string(TILES_PATH))
+	for path_: String in OWN_ART:
+		_atlas.merge(JSON.parse_string(FileAccess.get_file_as_string(path_)) as Dictionary)
 	recipe = JSON.parse_string(FileAccess.get_file_as_string(recipe_path))
 	_rows = FileAccess.get_file_as_string(layout_path).strip_edges().split("\n")
 	_size = Vector2i(_rows[0].length(), _rows.size())
@@ -318,6 +325,8 @@ func _classify_ground() -> void:
 				_ground[c] = "plaza"
 			elif DIRT.contains(ch):
 				_ground[c] = "tierra"
+			elif _fences_soil(c):
+				_ground[c] = "tierra"
 			elif THINGS.contains(ch):
 				_ground[c] = "" # se decide por los vecinos
 			else:
@@ -341,6 +350,17 @@ func _classify_ground() -> void:
 		_ground[c] = "plaza" if count["plaza"] >= 2 else ("tierra" if count["tierra"] >= 2 else "pasto")
 
 
+## R3.12c: la cerca de un sembrado se clava en la misma tierra arada (nada sembrado queda del lado del pasto).
+func _fences_soil(c: Vector2i) -> bool:
+	if not _is_fence(c):
+		return false
+	for dy: int in range(-1, 2):
+		for dx: int in range(-1, 2):
+			if "gc".contains(_char(c + Vector2i(dx, dy))):
+				return true
+	return false
+
+
 func _is_dirt(c: Vector2i) -> bool:
 	return _ground.get(c, "pasto") == "tierra"
 
@@ -357,7 +377,7 @@ func _build_ground() -> void:
 			paths[c] = true
 	ground = Ground.new()
 	for c: Vector2i in _ground:
-		if "gc".contains(_char(c)):
+		if "gc".contains(_char(c)) or _fences_soil(c):
 			ground.tilled_cells[c] = true
 	var floor_cfg: Dictionary = (_vida.get("piso", {}) as Dictionary).duplicate()
 	floor_cfg["tilled_tex"] = _texture("tierra_arada")
@@ -674,7 +694,7 @@ func _build_grid() -> void:
 	for y: int in _size.y:
 		for x: int in _size.x:
 			q.transform = Transform2D(0.0, Vector2((x + 0.5) * _tile, (y + 0.5) * _tile + 6.0))
-			# Lo sembrado no choca con el jugador, pero la gente camina por los pasillos (no pisa las plantas).
+			# La gente también camina por los pasillos (no pisa las plantas).
 			var solid: bool = _char(Vector2i(x, y)) == "g" or space.intersect_shape(q, 4).any(func(h: Dictionary) -> bool: return h["collider"] is StaticBody2D)
 			_grid.set_point_solid(Vector2i(x, y), solid)
 
@@ -812,18 +832,14 @@ func _decorate(door: Vector2, cfg: Dictionary) -> void:
 				aw.position = at
 				aw.z_index = 2
 				add_child(aw)
-			"pilotes":
-				var st2 := Props.Stilts.new()
-				st2.name = "Stilts"
-				st2.width = float(e.get("ancho", 150))
-				st2.position = at
-				st2.z_index = 1
-				add_child(st2)
-			"redes":
-				var net := Props.FishNet.new()
-				net.name = "FishNets"
-				net.position = at
-				add_child(net)
+			"secadero":
+				# R3.12c: los pescados y la red de Ramiro, colgados de un palo entre dos caballetes.
+				var rack := _solid("ribera", "secadero", at, Vector2(104, 10), 104.0)
+				rack.name = "FishRack"
+				# Es un marco, no un bulto: su sombra es una franja finita al pie.
+				for sh: Node in rack.get_children():
+					if sh is GroundShadow:
+						(sh as GroundShadow).size = Vector2(112, 9)
 			"torre":
 				var body := StaticBody2D.new()
 				body.name = "Tower"
@@ -1096,55 +1112,41 @@ func _is_fence(c: Vector2i) -> bool:
 	return _char(c) == "f"
 
 
-## Tramo de cerca: horizontal (punta izquierda, medio, punta derecha) o vertical (riel y poste); en las esquinas,
-## solo el poste. Choca como una tabla fina.
-## Cerca: cada celda dibuja medio riel hacia cada vecina con cerca (izquierda, derecha, arriba, abajo) y su poste en
-## las esquinas, puntas y cruces; así las esquinas cierran con su poste y los tramos se unen sin huecos.
+## R3.12c: la entrada de un cercado: un hueco de una celda en un tramo horizontal.
+func _is_gate(c: Vector2i) -> bool:
+	return not _is_fence(c) and _is_fence(c + Vector2i.LEFT) and _is_fence(c + Vector2i.RIGHT) and not _is_fence(c + Vector2i.UP) and not _is_fence(c + Vector2i.DOWN)
+
+
+## Cerca (R3.12c, tools/arte/cercas.js): una pieza por celda según sus vecinas, con su poste, así los rieles siguen de
+## una a otra sin huecos. Se ordena por la base del poste y choca en toda su línea. Los dos postes de la entrada son más
+## altos y la tranquera queda abierta contra la cerca: un hueco siempre se lee como entrada.
 func _fence(c: Vector2i) -> void:
-	var l: bool = _is_fence(c + Vector2i.LEFT)
-	var rt: bool = _is_fence(c + Vector2i.RIGHT)
-	var u: bool = _is_fence(c + Vector2i.UP)
-	var d: bool = _is_fence(c + Vector2i.DOWN)
+	var sides: Dictionary = {"l": _is_fence(c + Vector2i.LEFT), "r": _is_fence(c + Vector2i.RIGHT), "u": _is_fence(c + Vector2i.UP), "d": _is_fence(c + Vector2i.DOWN)}
+	var key: String = ""
+	for k: String in sides:
+		if sides[k]:
+			key += k
 	var node := StaticBody2D.new()
 	node.name = "Fence"
 	node.add_to_group(&"fences")
 	node.collision_layer = WALL_LAYER
-	node.position = _cell_center(c) + Vector2(0, _tile / 2.0 - 4)
+	node.position = _cell_center(c) + Vector2(0, FENCE_BASE)
+	node.add_child(_standing("cercas", "cerca_%s%s" % [key if key != "" else "sola", "_b" if posmod(c.x * 7 + c.y * 3, 3) == 0 else ""]))
 	var half: float = _tile / 2.0
-	var top: float = -_tile + 4
-	var med: Rect2 = _region("cerca", "h_med")
-	var rail: Rect2 = _region("cerca", "v_riel")
-	if l:
-		node.add_child(_part("cerca", Rect2(med.position, Vector2(half, med.size.y)), Vector2(-half, top)))
-	if rt:
-		node.add_child(_part("cerca", Rect2(med.position + Vector2(half, 0), Vector2(half, med.size.y)), Vector2(0, top)))
-	if u:
-		node.add_child(_part("cerca", Rect2(rail.position, Vector2(rail.size.x, half)), Vector2(-half, top)))
-	if d:
-		node.add_child(_part("cerca", Rect2(rail.position + Vector2(0, half), Vector2(rail.size.x, half)), Vector2(-half, top + half)))
-	var straight: bool = (l and rt and not u and not d) or (u and d and not l and not rt)
-	if not straight or (c.x + c.y) % 2 == 0:
-		var s := _sprite("cerca", "v_poste")
-		s.position = Vector2(-half, top)
-		node.add_child(s)
-	if l or rt:
-		_rect_shape_local(node, Rect2(-half if l else -5, -8, (half if l else 5) + (half if rt else 5), 8))
-	if u or d:
-		_rect_shape_local(node, Rect2(-4, -half - 8 if u else -8, 8, (half if u else 0) + (half + 8 if d else 8)))
-	if not (l or rt or u or d):
-		_rect_shape_local(node, Rect2(-5, -8, 10, 8))
+	_rect_shape_local(node, Rect2(-half if sides["l"] else -5.0, -8, (half if sides["l"] else 5.0) + (half if sides["r"] else 6.0), 8))
+	if sides["u"]:
+		_rect_shape_local(node, Rect2(-5, -_tile, 11, _tile))
+	var gate_left: bool = _is_gate(c + Vector2i.LEFT)
+	if gate_left or _is_gate(c + Vector2i.RIGHT):
+		node.add_child(_standing("cercas", "poste_tranquera"))
 	add_child(node)
-
-
-## Un pedazo de un recorte (región en píxeles del atlas) puesto en `at`.
-func _part(recorte: String, region: Rect2, at: Vector2) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.texture = _texture(recorte)
-	s.region_enabled = true
-	s.region_rect = region
-	s.centered = false
-	s.position = at
-	return s
+	if gate_left:
+		var leaf := Node2D.new()
+		leaf.name = "GateLeaf"
+		leaf.add_to_group(&"gate_leaves")
+		leaf.position = node.position + Vector2(_tile / 2.0 + 5, 1)
+		leaf.add_child(_standing("cercas", "hoja"))
+		add_child(leaf)
 
 
 func _rect_shape_local(body: Node2D, r: Rect2) -> void:
@@ -1156,12 +1158,10 @@ func _rect_shape_local(body: Node2D, r: Rect2) -> void:
 	body.add_child(shape)
 
 
-## Huerta: surcos de tierra con plantas en hileras (una celda sí, una no).
-## Cultivo de una celda sembrada: el de su parcela (recipe.campos) o, en la huerta, uno por hilera; corrido, espejado,
-## con su tono y meciéndose apenas. La tierra arada de abajo la dibuja Ground (alfa de la máscara).
-const CROPS: Texture2D = preload("res://assets/propio/cultivos.png")
-
-
+## Cultivo de una celda sembrada (R3.12c, tools/arte/cultivos.js): el camellón de tierra, que sigue de una celda a otra,
+## y encima la planta, con su sombra, metida en la tierra. Qué se siembra: lo de su parcela (recipe.campos) o, en las
+## huertas, una hilera de cada cosa. Las plantas chocan (se camina por los pasillos) y se mecen apenas. La tierra arada
+## de abajo la dibuja Ground.
 func _crop(c: Vector2i) -> void:
 	var r := _cell_rng(c)
 	var kind: String = ""
@@ -1171,22 +1171,27 @@ func _crop(c: Vector2i) -> void:
 			kind = f["cultivo"]
 	if kind == "":
 		var garden: Array = recipe.get("cultivos_huerta", ["repollo"])
-		kind = garden[(c.y / 2) % garden.size()]
-	var order: Array = recipe.get("cultivos_orden", ["repollo"])
-	var s := Sprite2D.new()
-	s.texture = CROPS
-	s.region_enabled = true
-	s.region_rect = Rect2(maxi(0, order.find(kind)) * 32, 0, 32, 32)
-	s.centered = false
-	s.position = Vector2(-16, -30)
-	s.flip_h = r.randf() < 0.5
-	_tone(s, r, 0.6)
-	var node := Node2D.new()
-	node.name = "Crop"
-	node.position = _cell_center(c) + Vector2(r.randi_range(-3, 3), 10)
-	node.add_child(s)
-	add_child(node)
-	_sway(s, 0.35)
+		kind = garden[posmod(c.y / 2 + c.x / 9, garden.size())]
+	var left: bool = _char(c + Vector2i.LEFT) == "g"
+	var right: bool = _char(c + Vector2i.RIGHT) == "g"
+	var ridge: String = ["a", "b", "c"][r.randi() % 3] if left and right else ("der" if left else ("izq" if right else "solo"))
+	var foot: Vector2 = _cell_center(c) + Vector2(0, CROP_BASE)
+	var mound := _sprite("cultivos", "surco_" + ridge)
+	mound.name = "CropMound"
+	mound.add_to_group(&"crop_mounds")
+	mound.position = foot + Vector2(-_tile / 2.0, -8)
+	_floor_deco.add_child(mound)
+	var body := StaticBody2D.new()
+	body.name = "Crop"
+	body.add_to_group(&"crops")
+	body.collision_layer = WALL_LAYER
+	body.position = foot
+	var plant := _standing("cultivos", "%s_%s" % [kind, "a" if posmod(c.x + c.y, 2) == 0 else "b"])
+	_tone(plant, r, 0.5)
+	body.add_child(plant)
+	_rect_shape_local(body, Rect2(-_tile / 2.0 + (0 if left else 4), -9, _tile - (0 if left else 4) - (0 if right else 4), 11))
+	add_child(body)
+	_sway(plant, 0.35)
 
 
 ## Decoración chata del piso (flores, fardos, nenúfares): no choca y queda debajo de todo lo que se para.
@@ -1391,11 +1396,12 @@ func _log(base: Vector2, c: Vector2i) -> void:
 	var s := _sprite("troncos", "tronco")
 	s.centered = true
 	s.rotation = PI / 2.0 if r.randf() < 0.5 else -PI / 2.0
-	s.position = Vector2(0, -s.region_rect.size.x / 2.0)
+	# La pieza tiene 4 px de aire a cada lado: el tronco apoya en su sombra.
+	s.position = Vector2(0, -s.region_rect.size.x / 2.0 + 4.0)
 	body.add_child(s)
 	var len_: float = s.region_rect.size.y
 	_rect_shape_local(body, Rect2(-len_ / 2.0 + 4, -14, len_ - 8, 14))
-	_shadow(body, Vector2(len_, 10), Vector2(3, 0))
+	_shadow(body, Vector2(len_ - 4, 9), Vector2(3, -1))
 	add_child(body)
 
 
@@ -1451,7 +1457,7 @@ func _cliff_rock(base: Vector2, c: Vector2i) -> void:
 
 
 func _stump(base: Vector2, c: Vector2i) -> void:
-	var body := _solid("troncos", "tocon", base, Vector2(30, 12), 40.0)
+	var body := _solid("troncos", "tocon", base, Vector2(38, 12), 40.0)
 	body.name = "Stump"
 	(body.get_child(0) as Sprite2D).flip_h = _cell_rng(c).randf() < 0.5
 

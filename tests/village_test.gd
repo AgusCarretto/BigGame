@@ -44,7 +44,8 @@ func _initialize() -> void:
 		var bottom: float = sh.position.y + (sh.shape as RectangleShape2D).size.y / 2.0
 		if absf(bottom) > 2.0:
 			bad_base.append("%s (%.0f)" % [n.name, bottom])
-		if n.get_children().filter(func(c: Node) -> bool: return c is GroundShadow or c is CharacterVisual).is_empty():
+		# Los cultivos traen su sombra dibujada sobre la tierra (tools/arte/cultivos.js).
+		if not n.is_in_group(&"crops") and n.get_children().filter(func(c: Node) -> bool: return c is GroundShadow or c is CharacterVisual).is_empty():
 			no_shadow.append(String(n.name))
 	_check(solids > 40, "hay muchas cosas sólidas (%d)" % solids)
 	_check_eq(bad_base, [] as Array[String], "cada una choca desde su base (la misma línea que la ordena por profundidad)")

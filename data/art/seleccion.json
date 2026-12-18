@@ -164,7 +164,8 @@
 			"animaciones": [
 				"idle",
 				"walk",
-				"sit"
+				"sit",
+				"thrust"
 			]
 		},
 		"aldeano": {
@@ -1366,34 +1367,6 @@
 					192,
 					64,
 					64,
-					32
-				]
-			}
-		},
-		{
-			"id": "cerca",
-			"archivo": "revised/Structure/Fences/Plain Fence A.png",
-			"pieza": "lpcr_structure_fences_plain_fence_a",
-			"tamano": 32,
-			"piezas": {
-				"h_izq": [
-					0,
-					64
-				],
-				"h_med": [
-					32,
-					64
-				],
-				"h_der": [
-					64,
-					64
-				],
-				"v_poste": [
-					96,
-					64
-				],
-				"v_riel": [
-					96,
 					32
 				]
 			}
@@ -4608,6 +4581,21 @@
 			"archivo": "assets/propio/empedrado.png",
 			"pieza": "propio_empedrado",
 			"descripcion": "empedrado de la plaza, dibujado por tools/arte/empedrado.js"
+		},
+		{
+			"archivo": "assets/propio/altar_diez.png",
+			"pieza": "propio_altar_diez",
+			"descripcion": "altar de los Diez en el bosque (retablo con los diez sellos, velas, ofrendas, flores, losas, faroles de piedra y letrero), dibujado por tools/arte/altar.js"
+		},
+		{
+			"archivo": "assets/propio/cercas.png",
+			"pieza": "propio_cercas",
+			"descripcion": "cercas de madera de la aldea, postes de entrada y tranquera, dibujados por tools/arte/cercas.js"
+		},
+		{
+			"archivo": "assets/propio/ribera.png",
+			"pieza": "propio_ribera",
+			"descripcion": "secadero de pescado con su red, dibujado por tools/arte/ribera.js"
 		},
 		{
 			"archivo": "assets/propio/cultivos.png",

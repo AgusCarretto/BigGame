@@ -118,7 +118,7 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **hair_plain**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
-  - Archivos: 3
+  - Archivos: 4
 
 - **hair_ponytail2**: JaidynReiman; Manuel Riecke (MrBeast); Joe White
   - Fuente: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles https://opengameart.org/content/ponytail-and-plain-hairstyles https://opengameart.org/content/lpc-expanded-hair
@@ -306,10 +306,6 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **lpcr_terrain_waterfall**: Eliza Wyatt (DeathsDarling)
   - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Terrain/Waterfall.png
-  - Archivos: 2
-
-- **lpcr_structure_fences_plain_fence_a**: Eliza Wyatt (DeathsDarling)
-  - Fuente: https://github.com/ElizaWy/LPC/blob/f07f7f5892e67c932c68f70bb04472f2c64e46bc/Structure/Fences/Plain%20Fence%20A.png
   - Archivos: 2
 
 - **lpcr_objects_furniture_fireplace**: Lanea Zimmerman (aka Sharm), Eliza Wyatt (DeathsDarling)
@@ -676,6 +672,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
   - Fuente: material ala, dibujado por tools/arte/iconos.js
   - Archivos: 1
 
+- **propio_altar_diez**: Carretto.Inc
+  - Fuente: altar de los Diez en el bosque (retablo con los diez sellos, velas, ofrendas, flores, losas, faroles de piedra y letrero), dibujado por tools/arte/altar.js
+  - Archivos: 1
+
 - **propio_ambiente_dia**: Carretto.Inc
   - Fuente: pájaros de día (tools/arte/musica.js)
   - Archivos: 1
@@ -706,6 +706,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_sonido_caer**: Carretto.Inc
   - Fuente: sonido de la pantalla de muerte (acorde y latidos), sintetizado por tools/arte/musica.js
+  - Archivos: 1
+
+- **propio_cercas**: Carretto.Inc
+  - Fuente: cercas de madera de la aldea, postes de entrada y tranquera, dibujados por tools/arte/cercas.js
   - Archivos: 1
 
 - **propio_cofre**: Carretto.Inc
@@ -982,6 +986,10 @@ Generado por `node tools/arte/importar.js`: no editar a mano.
 
 - **propio_rey**: Carretto.Inc
   - Fuente: trono, tumbas y corona de la Sala del Rey, dibujados por tools/arte/rey.js
+  - Archivos: 1
+
+- **propio_ribera**: Carretto.Inc
+  - Fuente: secadero de pescado con su red, dibujado por tools/arte/ribera.js
   - Archivos: 1
 
 - **propio_sonido_silbido_1**: Carretto.Inc
