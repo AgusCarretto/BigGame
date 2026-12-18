@@ -22,7 +22,7 @@ const COMBAT_SCHEMA: Dictionary = {
 	"potion": {"count": "num", "corazones": "num", "cooldown": "num"},
 	"feel": {
 		"hurt_hitstop": "num", "shake": "num", "shake_time": "num", "flash_time": "num", "camera_smoothing": "num",
-		"camera_lead": "num", "kick_return": "num", "sparks": "num", "spark_speed": "nums", "spark_color": "color",
+		"camera_lead": "num", "camera_button_margin": "nums", "kick_return": "num", "sparks": "num", "spark_speed": "nums", "spark_color": "color",
 		"trail": {"radius": "num", "width": "num", "alpha": "num", "time": "num", "color": "color"},
 		"marker": {"color": "color", "alpha": "num", "size": "nums", "fade": "num"},
 	},

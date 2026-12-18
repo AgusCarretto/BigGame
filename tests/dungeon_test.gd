@@ -68,13 +68,13 @@ func _initialize() -> void:
 	var df: DungeonFloor = main.room as DungeonFloor
 	_check(df != null and df.rooms.size() == plan.rooms.size(), "una sala por plantilla")
 	_check(df.current == "entrada", "empieza en la entrada")
-	_check(main.camera.area == df.room_rect("entrada"), "la cámara queda dentro de la sala")
+	_check(main.camera.area == df.camera_rect("entrada") and main.camera.area.encloses(df.room_rect("entrada")), "la cámara queda en la sala (con el margen de los botones, R3.11b)")
 	_check(main.map.button().visible, "el botón del mapa está en el HUD")
 	_check_eq(main.hud.shown_keys(), 0, "el HUD muestra las llaves del piso")
 	await _goto_room(main, df, "cruce")
 	_check(df.current == "cruce" and main.camera.is_sliding(), "al cruzar la puerta, la cámara se desliza")
 	await _real(0.4)
-	_check(not main.camera.is_sliding() and main.camera.area == df.room_rect("cruce"), "en 0,3 s queda en la sala nueva")
+	_check(not main.camera.is_sliding() and main.camera.area == df.camera_rect("cruce"), "en 0,3 s queda en la sala nueva")
 	_check(df.room_rect("cruce").grow(1).has_point(main.camera.global_position), "y dentro de ella")
 
 	_section("cerrojo sin llave")

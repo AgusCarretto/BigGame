@@ -5,6 +5,9 @@ extends CanvasLayer
 ## en la mazmorra y con la bolsa (Player.bombs_enabled, M5.2).
 ## R3.2: el botón de acción va aparte del de ataque y aparece solo cuando hay algo para usar (o mientras se pesca), con
 ## un ícono de lo que hace (hablar, entrar, abrir, levantar, pescar...) y el verbo chico debajo.
+## R3.11b: en reposo, el joystick se ve semitransparente abajo a la izquierda (así se sabe dónde se camina); al tocar,
+## aparece donde está el dedo, como antes. Cada botón se vuelve más transparente si queda algo importante debajo (el
+## jugador, un enemigo, algo para usar o para golpear: Hud.world_rects). La disposición es `button_layout`.
 ## Con mouse también andan (project.godot emula toques).
 
 const STICK_RADIUS: float = 34.0
@@ -17,6 +20,12 @@ const LINE: Color = Color(1, 1, 1, 0.55)
 const READY: Color = Color(1.0, 0.85, 0.45, 0.9)
 const POTION_ICON: Texture2D = preload("res://assets/propio/pocion.png")
 const BOMB_ICON: Texture2D = preload("res://assets/propio/bomba.png")
+## R3.11b: el joystick en reposo, con esta opacidad (y el centro, a este aire del borde de abajo a la izquierda).
+const REST_ALPHA: float = 0.45
+const REST_GAP: float = 10.0
+## R3.11b: opacidad de un botón con algo importante debajo, y qué tan rápido cambia (por segundo).
+const SEE_THROUGH: float = 0.35
+const FADE_SPEED: float = 5.0
 
 var player: Player
 
@@ -24,6 +33,8 @@ var _stick_index: int = -1
 var _stick_base: Vector2
 var _stick_pos: Vector2
 var _buttons: Dictionary = {} # acción -> TouchScreenButton
+## Un lienzo por botón (acción -> Node2D), para bajarle la opacidad sin tocar a los otros.
+var _layers: Dictionary = {}
 ## Qué dice el botón de acción ("Hablar", "Entrar"...) y qué ícono lleva; vacío = no hay nada para usar.
 var interact_text: String = ""
 var interact_verb: int = -1
@@ -41,12 +52,37 @@ func _ready() -> void:
 		b.passby_press = false
 		add_child(b)
 		_buttons[spec[0]] = b
+		var layer := Node2D.new()
+		layer.name = "Draw_%s" % spec[0]
+		add_child(layer)
+		layer.draw.connect(_draw_button.bind(spec[0], layer))
+		_layers[spec[0]] = layer
 	_buttons[&"bomb"].visible = false
 	_buttons[&"dodge"].visible = false
 	_buttons[&"action"].visible = false
-	_draw_node.draw.connect(_on_draw)
+	_draw_node.draw.connect(_draw_stick)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+
+
+## R3.11b: dónde va cada botón en una pantalla de `size` (acción -> [centro, radio]). Lo usa `_layout` y el test de
+## que nada para usar quede debajo (tests/buttons_clear_test.gd).
+static func button_layout(size: Vector2) -> Dictionary:
+	var attack: Vector2 = size - Vector2(MARGIN + ATTACK_RADIUS, MARGIN + ATTACK_RADIUS)
+	var dodge: Vector2 = attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 14, 10)
+	return {
+		&"attack": [attack, ATTACK_RADIUS],
+		&"dodge": [dodge, SMALL_RADIUS],
+		&"item": [attack + Vector2(-6, -ATTACK_RADIUS - SMALL_RADIUS - 14), SMALL_RADIUS],
+		&"bomb": [attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 8, -ATTACK_RADIUS - SMALL_RADIUS + 2), SMALL_RADIUS],
+		# A la izquierda del esquive, en la fila de abajo: el pulgar llega sin estirarse y no se confunde con la espada.
+		&"action": [dodge + Vector2(-SMALL_RADIUS - ACTION_RADIUS - 14, -6), ACTION_RADIUS],
+	}
+
+
+## R3.11b: el centro del joystick en reposo (abajo a la izquierda).
+static func stick_rest(size: Vector2) -> Vector2:
+	return Vector2(MARGIN + STICK_RADIUS + REST_GAP, size.y - MARGIN - STICK_RADIUS - REST_GAP)
 
 
 ## Lo que ocupa cada botón en pantalla (acción -> Rect2), para que nada se les encime.
@@ -59,6 +95,20 @@ func button_rects() -> Dictionary:
 		var r: float = (b.shape as CircleShape2D).radius
 		out[action] = Rect2(b.position - Vector2(r, r), Vector2(r, r) * 2.0)
 	return out
+
+
+## R3.11b: la opacidad del botón (1 = normal; SEE_THROUGH con algo importante debajo).
+func button_alpha(action: StringName) -> float:
+	return (_layers[action] as Node2D).modulate.a
+
+
+## R3.11b: dónde se dibuja el joystick ahora (en reposo o donde está el dedo) y si está en reposo.
+func stick_center() -> Vector2:
+	return _stick_base if _stick_index != -1 else stick_rest(get_viewport().get_visible_rect().size)
+
+
+func stick_resting() -> bool:
+	return _stick_index == -1
 
 
 ## El botón de acción: el verbo y el ícono de lo que hay para usar, o nada (se esconde).
@@ -102,14 +152,9 @@ func attack_button_center() -> Vector2:
 
 
 func _layout() -> void:
-	var size: Vector2 = get_viewport().get_visible_rect().size
-	var attack: Vector2 = size - Vector2(MARGIN + ATTACK_RADIUS, MARGIN + ATTACK_RADIUS)
-	_buttons[&"attack"].position = attack
-	_buttons[&"dodge"].position = attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 14, 10)
-	_buttons[&"item"].position = attack + Vector2(-6, -ATTACK_RADIUS - SMALL_RADIUS - 14)
-	_buttons[&"bomb"].position = attack + Vector2(-ATTACK_RADIUS - SMALL_RADIUS - 8, -ATTACK_RADIUS - SMALL_RADIUS + 2)
-	# A la izquierda del esquive, en la fila de abajo: el pulgar llega sin estirarse y no se confunde con la espada.
-	_buttons[&"action"].position = _buttons[&"dodge"].position + Vector2(-SMALL_RADIUS - ACTION_RADIUS - 14, -6)
+	var layout: Dictionary = button_layout(get_viewport().get_visible_rect().size)
+	for action: StringName in layout:
+		_buttons[action].position = layout[action][0]
 
 
 func _input(event: InputEvent) -> void:
@@ -163,55 +208,75 @@ func _process(delta: float) -> void:
 	sync_bomb()
 	sync_dash()
 	sync_action()
+	_fade_over_world(delta)
 	_draw_node.queue_redraw()
+	for action: StringName in _layers:
+		(_layers[action] as Node2D).queue_redraw()
 
 
-func _on_draw() -> void:
-	var n := _draw_node
-	if _stick_index != -1:
-		n.draw_circle(_stick_base, STICK_RADIUS, FILL)
-		n.draw_arc(_stick_base, STICK_RADIUS, 0, TAU, 32, LINE, 1.0)
-		var knob: Vector2 = _stick_base + (_stick_pos - _stick_base).limit_length(STICK_RADIUS)
-		n.draw_circle(knob, 12, Color(1, 1, 1, 0.45))
+## R3.11b: cada botón con algo importante debajo baja a SEE_THROUGH (y vuelve al quedar libre).
+func _fade_over_world(delta: float) -> void:
+	var rects: Array[Rect2] = Hud.world_rects(get_tree(), true)
 	for action: StringName in _buttons:
 		var b: TouchScreenButton = _buttons[action]
-		if not b.visible:
-			continue
 		var r: float = (b.shape as CircleShape2D).radius
-		var c: Vector2 = b.position
-		n.draw_circle(c, r, Color(1, 1, 1, 0.3) if b.is_pressed() else FILL)
-		n.draw_arc(c, r, 0, TAU, 40, LINE, 1.0)
-		if hints.has(action):
-			var pulse: float = 0.5 + 0.5 * sin(_hint_t * 6.0)
-			n.draw_arc(c, r + 3.0 + pulse * 2.0, 0, TAU, 40, Color(1.0, 0.82, 0.3, 0.55 + 0.4 * pulse), 2.0)
-		var progress: float = _cooldown_progress(action)
-		if progress < 1.0:
-			n.draw_arc(c, r - 2, -PI / 2, -PI / 2 + TAU * progress, 40, READY, 2.0)
-		match action:
-			&"attack":
-				_draw_sword(n, c)
-			&"action":
-				n.draw_arc(c, r, 0, TAU, 40, Color(1.0, 0.85, 0.45, 0.8), 1.5)
-				var fishing: bool = player != null and player.state == Player.State.FISH
-				ActionIcon.draw_icon(n, c + Vector2(0, -3), fishing and Fishing.reeling, Interactable.Verb.FISH if fishing else interact_verb)
-				var text: String = interact_text if interact_text != "" and not fishing else tr("VERB_REEL" if Fishing.reeling else "VERB_FISH")
-				var font: Font = UiText.font()
-				var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
-				var at: Vector2 = c + Vector2(-w / 2.0, -r - 6)
-				n.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, UiText.OUTLINE)
-				n.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(1.0, 0.95, 0.8))
-			&"dodge":
-				for dx: float in [-5.0, 3.0]:
-					n.draw_polyline(PackedVector2Array([c + Vector2(dx - 3, -7), c + Vector2(dx + 4, 0), c + Vector2(dx - 3, 7)]), LINE, 2.0)
-			&"item":
-				n.draw_texture_rect(POTION_ICON, Rect2(c - Vector2(16, 16), Vector2(32, 32)), false, Color(1, 1, 1, 0.9 if player == null or player.potions > 0 else 0.3))
-				if player:
-					n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.potions), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color.WHITE)
-			&"bomb":
-				var has: bool = player != null and player.bombs > 0
-				n.draw_texture_rect_region(BOMB_ICON, Rect2(c - Vector2(16, 16), Vector2(32, 32)), Rect2(0, 0, 16, 16), Color(1, 1, 1, 0.9 if has else 0.3))
-				if player:
-					n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.bombs), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color.WHITE)
+		var area := Rect2(b.position - Vector2(r, r), Vector2(r, r) * 2.0)
+		var under: bool = b.visible and rects.any(func(w: Rect2) -> bool: return w.intersects(area))
+		var layer: Node2D = _layers[action]
+		layer.modulate.a = move_toward(layer.modulate.a, SEE_THROUGH if under else 1.0, delta * FADE_SPEED)
+
+
+## El joystick: donde está el dedo o, en reposo, semitransparente abajo a la izquierda.
+func _draw_stick() -> void:
+	var n := _draw_node
+	var resting: bool = _stick_index == -1
+	var base: Vector2 = stick_center()
+	var k: float = REST_ALPHA if resting else 1.0
+	n.draw_circle(base, STICK_RADIUS, Color(FILL, FILL.a * k))
+	n.draw_arc(base, STICK_RADIUS, 0, TAU, 32, Color(LINE, LINE.a * k), 1.0)
+	var knob: Vector2 = base if resting else base + (_stick_pos - _stick_base).limit_length(STICK_RADIUS)
+	n.draw_circle(knob, 12, Color(1, 1, 1, 0.45 * k))
+
+
+func _draw_button(action: StringName, n: Node2D) -> void:
+	var b: TouchScreenButton = _buttons[action]
+	if not b.visible:
+		return
+	var r: float = (b.shape as CircleShape2D).radius
+	var c: Vector2 = b.position
+	n.draw_circle(c, r, Color(1, 1, 1, 0.3) if b.is_pressed() else FILL)
+	n.draw_arc(c, r, 0, TAU, 40, LINE, 1.0)
+	if hints.has(action):
+		var pulse: float = 0.5 + 0.5 * sin(_hint_t * 6.0)
+		n.draw_arc(c, r + 3.0 + pulse * 2.0, 0, TAU, 40, Color(1.0, 0.82, 0.3, 0.55 + 0.4 * pulse), 2.0)
+	var progress: float = _cooldown_progress(action)
+	if progress < 1.0:
+		n.draw_arc(c, r - 2, -PI / 2, -PI / 2 + TAU * progress, 40, READY, 2.0)
+	match action:
+		&"attack":
+			_draw_sword(n, c)
+		&"action":
+			n.draw_arc(c, r, 0, TAU, 40, Color(1.0, 0.85, 0.45, 0.8), 1.5)
+			var fishing: bool = player != null and player.state == Player.State.FISH
+			ActionIcon.draw_icon(n, c + Vector2(0, -3), fishing and Fishing.reeling, Interactable.Verb.FISH if fishing else interact_verb)
+			var text: String = interact_text if interact_text != "" and not fishing else tr("VERB_REEL" if Fishing.reeling else "VERB_FISH")
+			var font: Font = UiText.font()
+			var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE).x
+			var at: Vector2 = c + Vector2(-w / 2.0, -r - 6)
+			n.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, 4, UiText.OUTLINE)
+			n.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color(1.0, 0.95, 0.8))
+		&"dodge":
+			for dx: float in [-5.0, 3.0]:
+				n.draw_polyline(PackedVector2Array([c + Vector2(dx - 3, -7), c + Vector2(dx + 4, 0), c + Vector2(dx - 3, 7)]), LINE, 2.0)
+		&"item":
+			n.draw_texture_rect(POTION_ICON, Rect2(c - Vector2(16, 16), Vector2(32, 32)), false, Color(1, 1, 1, 0.9 if player == null or player.potions > 0 else 0.3))
+			if player:
+				n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.potions), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color.WHITE)
+		&"bomb":
+			var has: bool = player != null and player.bombs > 0
+			n.draw_texture_rect_region(BOMB_ICON, Rect2(c - Vector2(16, 16), Vector2(32, 32)), Rect2(0, 0, 16, 16), Color(1, 1, 1, 0.9 if has else 0.3))
+			if player:
+				n.draw_string(ThemeDB.fallback_font, c + Vector2(r - 10, r - 2), str(player.bombs), HORIZONTAL_ALIGNMENT_LEFT, -1, UiText.SIZE, Color.WHITE)
 
 
 func _draw_sword(n: Node2D, c: Vector2) -> void:

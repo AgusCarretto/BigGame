@@ -120,6 +120,8 @@
 		"hurt_tint_time": 0.28,
 		"camera_smoothing": 9,
 		"camera_lead": 10,
+		"_camera_button_margin": "R3.11b: px de más [a la derecha, abajo] de cada sala de la mazmorra para la cámara: al acercarse al borde este o al sur, la sala se corre y lo que está ahí no queda bajo los botones táctiles (tests/buttons_clear_test.gd).",
+		"camera_button_margin": [88, 24],
 		"kick_return": 14,
 		"sparks": 10,
 		"spark_speed": [

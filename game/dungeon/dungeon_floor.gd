@@ -195,11 +195,22 @@ func room_rect(room_id: String) -> Rect2:
 
 ## R3.0: lo que puede mostrar la cámara en la sala. En la del trono sube THRONE_ROOM_TOP px sobre la pared: arriba de
 ## todo queda la franja del HUD y la barra del jefe, y el trono se ve entero debajo.
+## R3.11b: además, el margen de los botones táctiles a la derecha y abajo (data/combat.json → feel →
+## camera_button_margin), para que lo que está contra la pared este o la sur no quede debajo de ellos cuando el jugador
+## va hacia allá.
 func camera_rect(room_id: String) -> Rect2:
-	var r: Rect2 = room_rect(room_id)
-	if (plan.room(room_id).get("cfg", {}) as Dictionary).has("trono"):
-		r = r.grow_individual(0, THRONE_ROOM_TOP, 0, 0)
-	return r
+	return camera_area(plan.room(room_id), button_margin())
+
+
+static func button_margin() -> Vector2:
+	var m: Array = CombatData.player()["feel"]["camera_button_margin"]
+	return Vector2(float(m[0]), float(m[1]))
+
+
+## Lo mismo, sin un piso armado (para tests/buttons_clear_test.gd): la sala r de FloorPlan y el margen (derecha, abajo).
+static func camera_area(r: Dictionary, margin: Vector2) -> Rect2:
+	var top: float = THRONE_ROOM_TOP if (r.get("cfg", {}) as Dictionary).has("trono") else 0.0
+	return FloorPlan.px_rect(r).grow_individual(0, top, margin.x, margin.y)
 
 
 const THRONE_ROOM_TOP: float = 72.0

@@ -621,12 +621,23 @@ func _process(delta: float) -> void:
 ## Lo importante del mundo, en rectángulos de pantalla: el jugador, los enemigos y lo que se usa (con su altura,
 ## hasta el globito: la estatua entera, un NPC con la cabeza).
 func important_rects() -> Array[Rect2]:
+	return world_rects(get_tree())
+
+
+## Lo que ocupan en pantalla el jugador, los enemigos y lo que se puede usar; con hittables, también lo que se golpea
+## (barriles, vasijas, rocas, cristales: grupo golpeables). R3.11b: lo usan también los botones táctiles.
+static func world_rects(tree: SceneTree, hittables: bool = false) -> Array[Rect2]:
 	var out: Array[Rect2] = []
-	for n: Node in get_tree().get_nodes_in_group(&"player") + get_tree().get_nodes_in_group(&"enemies"):
+	if hittables:
+		for n: Node in tree.get_nodes_in_group(&"golpeables"):
+			if n is Node2D and (n as Node2D).is_visible_in_tree():
+				var o: Vector2 = (n as Node2D).get_global_transform_with_canvas().origin
+				out.append(Rect2(o + Vector2(-16, -24), Vector2(32, 32)))
+	for n: Node in tree.get_nodes_in_group(&"player") + tree.get_nodes_in_group(&"enemies"):
 		if n is Node2D and (n as Node2D).is_visible_in_tree():
 			var o: Vector2 = (n as Node2D).get_global_transform_with_canvas().origin
 			out.append(Rect2(o + Vector2(-14, -44), Vector2(28, 48)))
-	for n: Node in get_tree().get_nodes_in_group(&"interactables"):
+	for n: Node in tree.get_nodes_in_group(&"interactables"):
 		var it := n as Interactable
 		if it and it.enabled and it.is_visible_in_tree():
 			var o: Vector2 = it.get_global_transform_with_canvas().origin

@@ -164,7 +164,12 @@ func _apply(p: Vector2) -> void:
 
 
 func _clamped(p: Vector2) -> Vector2:
-	var half: Vector2 = get_viewport_rect().size / 2.0 / zoom
+	return clamp_to(p, area, get_viewport_rect().size / zoom)
+
+
+## Dónde queda el centro de una vista de tamaño view que quiere ir a p sin salirse de area (centrada si no entra).
+static func clamp_to(p: Vector2, area: Rect2, view: Vector2) -> Vector2:
+	var half: Vector2 = view / 2.0
 	var lo: Vector2 = area.position + half
 	var hi: Vector2 = area.end - half
 	var x: float = area.get_center().x if lo.x > hi.x else clampf(p.x, lo.x, hi.x)
