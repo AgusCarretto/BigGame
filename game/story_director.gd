@@ -2,8 +2,8 @@ class_name StoryDirector
 extends Node
 ## Arma el primer día y el primer regreso (historia.md §11.2 a §11.6) sobre las etapas de Story:
 ##  - plaza: Simón te espera en la puerta y camina con vos hasta la plaza;
-##  - murcielago: cerca de la estatua baja un murciélago (primera pelea: atacar y esquivar, con Simón gritando);
-##  - leyenda: Elías llega a la estatua; hablarle cuenta la leyenda (§11.3, con la frase n.º 1);
+##  - murcielago: cerca de la fuente baja un murciélago (primera pelea: atacar y esquivar, con Simón gritando);
+##  - leyenda: Elías llega a la fuente; hablarle cuenta la leyenda (§11.3, con la frase n.º 1);
 ##  - a_la_boca / brujula: Simón te lleva por el camino del norte y en la boca te da la Brújula de Alma (§11.4);
 ##  - piso1 → volviste: al volver la primera vez, Simón te espera (§11.5);
 ##  - contale: Elías y "las puertas" (§11.6, frase n.º 2); después, el juego abierto (Story.side_open).
@@ -25,6 +25,7 @@ var _t: float = 0.0
 var _busy: bool = false
 var _stage: String = ""
 var _walk_line_said: bool = false
+var _altar_line_said: bool = false
 var _elias_arrived: bool = false
 ## Si el último lugar armado fue un piso de la mazmorra (para reaccionar al volver).
 var _was_below: bool = false
@@ -86,9 +87,9 @@ func on_place_built() -> void:
 			simon = _spawn("simon", p + Vector2(-30, 8))
 			_start_bat()
 		"leyenda":
-			simon = _spawn("simon", _statue_front() + Vector2(-40, 6))
+			simon = _spawn("simon", meeting_point() + Vector2(-40, 6))
 			simon.stop(Vector2.RIGHT)
-			elias = _spawn("anciano", _statue_front())
+			elias = _spawn("anciano", meeting_point())
 			elias.stop(Vector2.DOWN)
 			_elias_arrived = true
 		"a_la_boca":
@@ -187,7 +188,7 @@ func target_position() -> Vector2:
 	var t: String = Story.target()
 	match t:
 		"plaza":
-			return _statue_front() + Vector2(0, 40)
+			return meeting_point() + Vector2(0, 40)
 		"boca":
 			return _mouth_front()
 		"murcielago":
@@ -229,7 +230,7 @@ func _process(delta: float) -> void:
 	match Story.stage():
 		"plaza":
 			_follow(p)
-			if p.distance_to(_statue_front()) < float(_cfg["murcielago"]["radio"]):
+			if p.distance_to(meeting_point()) < float(_cfg["murcielago"]["radio"]):
 				_advance("murcielago")
 				_start_bat()
 		"murcielago":
@@ -321,9 +322,14 @@ func _lead(p: Vector2) -> void:
 		return
 	if not simon.is_traveling():
 		_walk_to(simon, mouth)
-	if not _walk_line_said and simon.global_position.distance_to(_mouth_front()) < simon.global_position.distance_to(_statue_front()):
+	if not _walk_line_said and simon.global_position.distance_to(_mouth_front()) < simon.global_position.distance_to(meeting_point()):
 		_walk_line_said = true
 		simon.bubble().say(tr(str(_cfg["simon"]["frase_camino"])), 4.0)
+	# R3.12c: al pasar por el letrero, cuenta del altar.
+	var trail: Node2D = (main.room as Village).find_child("AltarSign", true, false)
+	if not _altar_line_said and trail != null and simon.global_position.distance_to(trail.global_position) < 120.0:
+		_altar_line_said = true
+		simon.bubble().say(tr("STORY_ALTAR_SIMON"), 4.5)
 
 
 func _walk_to(who: Villager, to: Vector2) -> void:
@@ -364,8 +370,8 @@ func _bat_done() -> void:
 	if is_instance_valid(simon):
 		simon.bubble().say(tr("STORY_BAT_SIMON_3"), 2.5)
 	_advance("leyenda")
-	# Elías llega a la estatua.
-	var front: Vector2 = _statue_front()
+	# Elías llega a la fuente.
+	var front: Vector2 = meeting_point()
 	var e: Dictionary = _cfg["elias"]
 	elias = _spawn("anciano", front + Vector2(e["desde"][0], e["desde"][1]))
 	elias.speed_scale = 2.0
@@ -400,7 +406,7 @@ func _scene(lines: Array, done: Callable, i: int = 0) -> void:
 	main.dialog.open(tr(str(npc.get("nombre", who))), str(npc.get("personaje", "")), text, [{"text": next_text, "action": _scene.bind(lines, done, i + 1)}])
 
 
-## §11.3: la leyenda, frente a la estatua, con la respuesta del jugador.
+## §11.3: la leyenda, junto a la fuente, con la respuesta del jugador.
 func _legend() -> void:
 	if is_instance_valid(simon):
 		simon.stop((main.player.global_position - simon.global_position).normalized())
@@ -503,13 +509,13 @@ func _advance(id: String) -> void:
 
 # --- Lugares ---
 
-func _statue_front() -> Vector2:
+## Dónde es el encuentro del primer día: junto a la fuente (R3.12c: la estatua pasó a ser el altar del bosque).
+func meeting_point() -> Vector2:
 	var v: Village = main.room as Village
-	var s: Node2D = v.find_child("LookStatue", true, false) if v else null
-	if s == null:
-		return v.plaza_spawn() if v else Vector2.ZERO
+	if v == null:
+		return Vector2.ZERO
 	var f: Dictionary = _cfg["elias"]
-	return s.global_position + Vector2(f["frente"][0], f["frente"][1])
+	return v.plaza_spawn() + Vector2(f["frente"][0], f["frente"][1])
 
 
 func _mouth_front() -> Vector2:

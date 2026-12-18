@@ -50,7 +50,7 @@ Hace diecisiete años, en **la noche sin luz**, se apagaron a la vez todos los f
 ## 3. La verdad (lo que pasó de verdad)
 
 - **Los sellos son los Diez.** No se fueron a descansar: cada fundador bajó a un nivel de la cueva y se ató con un juramento a un sello. Trescientos años después siguen ahí, deformados por el tiempo y la oscuridad: son **los jefes** de cada zona. Atacan a cualquiera que se acerque, porque esa es la promesa: que no pase nadie.
-- **Los Diez eran once.** Amparo, la menor, era casi una nena, y nadie la contó: no está en la estatua de la plaza ni en la cuenta de la leyenda. Ella se ató a **la piedra de la boca**, que también era un sello (el undécimo, aunque nadie la llama así), y la guardaba desde afuera. Solo aparece en dos lugares: en la página arrancada (que nombra a los once) y en el mural de la cascada, como una figura chica fuera de la ronda (§6).
+- **Los Diez eran once.** Amparo, la menor, era casi una nena, y nadie la contó: no está en el altar del bosque ni en la cuenta de la leyenda. Ella se ató a **la piedra de la boca**, que también era un sello (el undécimo, aunque nadie la llama así), y la guardaba desde afuera. Solo aparece en dos lugares: en la página arrancada (que nombra a los once) y en el mural de la cascada, como una figura chica fuera de la ronda (§6).
   - En la mazmorra hay indicios, no su nombre (lecturas, `docs/decisiones-r3.8.md`): la zona 1 dice que eran once y, desde el piso 3, que uno era un chico. Su renglón en la lista del piso 1 lo raspó uno de los Diez, por culpa (cuál, sin definir). La zona 2 sigue con otra pregunta: cómo se llamaba. La historia se reparte entre las zonas: ninguna da todo.
 - **La noche sin luz:**
   - La mamá del protagonista, Lucía, tenía un parto muy difícil. Alma, herbolaria y su mejor amiga, bajó a la cueva a buscar una raíz que crece en la oscuridad.
@@ -284,8 +284,8 @@ La tablilla de Ciro lo decía: "quien abra la puerta será quien la guarde". Sim
   - Al cerrarse la puerta, la Encapuchada recupera la voz un momento: "Éramos once. A mí no me contaron." Y se deshace.
   - Elías lee la página arrancada y encuentra once nombres, y que la piedra también era un sello: "Siempre contamos diez." Después abre el Libro y encuentra sus doce frases (§7).
     - Candidata para esta escena (de R3.8): "Uno cuenta lo que le enseñaron a contar." En la zona 1 Elías no acepta que fueran once (§11.12); acá, con la página en la mano, lo entiende.
-  - Por pedido del protagonista, la estatua de la plaza tiene los once nombres; a Amparo le agregan una figura chica, afuera de la ronda, como en el mural.
-  - **Las salas de los diez jefes quedan con un farol prendido**, que el protagonista bajó a dejar. Elías: "Yo te mandé a bajar. Esto lo cargamos los dos." En el final con perdón lo dice abrazándolo; en el otro, mirando la estatua.
+  - Por pedido del protagonista, el altar del bosque suma los once nombres y, para Amparo, una vela chica aparte, afuera de la ronda, como en el mural.
+  - **Las salas de los diez jefes quedan con un farol prendido**, que el protagonista bajó a dejar. Elías: "Yo te mandé a bajar. Esto lo cargamos los dos." En el final con perdón lo dice abrazándolo; en el otro, mirando las velas del altar.
 - El modo "después del final" del GDD sale de cualquiera de los dos. Las noches largas del final sin perdón son solo ambiente: la dificultad no cambia (decidido el 2026-11-30).
 
 ### Lanzamiento con las zonas 1 a 3

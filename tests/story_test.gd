@@ -1,7 +1,7 @@
 extends "res://tests/test_base.gd"
 ## @lento
 ## El primer día guiado (R2.1, historia.md §11.2 a §11.6): Simón acompaña, el murciélago de la plaza, la leyenda
-## frente a la estatua, la brújula en la boca, la primera bajada, el regreso y las puertas. Además: "Ahora:" en el
+## junto a la fuente, la brújula en la boca, la primera bajada, el regreso y las puertas. Además: "Ahora:" en el
 ## HUD y el diario, la aguja, la presentación gradual (misiones, tablero y pesca después de la primera vuelta),
 ## los "!" de la historia y los textos según el cuerpo.
 
@@ -53,7 +53,7 @@ func _initialize() -> void:
 	_check(now_label != null and now_label.text == tr("NOW_LABEL") % tr("NOW_PLAZA"), "el diario arranca con \"Ahora:\"")
 	main.inventory.close()
 	# Caminar hacia la plaza: Simón sigue.
-	var front: Vector2 = main.story._statue_front()
+	var front: Vector2 = main.story.meeting_point()
 	_place(main, front + Vector2(0, 420))
 	var gap: float = simon.global_position.distance_to(main.player.global_position)
 	await _real(2.0)
@@ -63,7 +63,7 @@ func _initialize() -> void:
 	_section("Murciélago")
 	_place(main, front + Vector2(0, 200))
 	await _real(0.5)
-	_check_eq(Story.stage(), "murcielago", "cerca de la estatua baja el murciélago")
+	_check_eq(Story.stage(), "murcielago", "cerca de la fuente baja el murciélago")
 	var bat: Enemy = main.story.bat
 	_check(bat != null and is_instance_valid(bat), "hay un murciélago en la plaza")
 	_check(main.controls.hints.has(&"attack") and not main.controls.hints.has(&"dodge"), "late el botón de atacar (R3.7c: el dash todavía no existe)")

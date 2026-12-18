@@ -4,7 +4,7 @@ extends Node2D
 ## una pista que se ve sin guía; el estado se guarda en Progress.secrets. Lo arma Village desde recipe["secretos"]
 ## (lo genera tools/mapas/region.js). Todo dibujado de a píxel, con contorno oscuro y la luz del estilo LPC.
 ## - árbol hueco (2): una raíz grande con un hueco oscuro; se entra al escondite de Simón y vos de chicos;
-## - piedras rúnicas (3): cinco piedras con un símbolo; tocadas en el orden de la base de la estatua, abren el
+## - piedras rúnicas (3): cinco piedras con un símbolo; tocadas en el orden de la losa del altar, abren el
 ##   estanque escondido (el cerco de arbustos se abre);
 ## - círculo de hongos (7): de noche brillan; quieto en el medio unos segundos, bendición para la próxima bajada;
 ## - baldosa suelta (10): una baldosa levantada de la plaza; a los golpes suena hueco y aparece un gato; alimentado tres
@@ -13,7 +13,8 @@ extends Node2D
 ## - aserradero de Julián: troncos apilados, caballete, aserrín y el tocón donde corta;
 ## - promesas (bloqueadas): la grieta detrás de la cascada, la pared agrietada de la bodega de Elías, el poste de la
 ##   isla y el pozo de la plaza, cada una con una frase que sugiere qué hace falta;
-## - estatua de los Diez: diez figuras de piedra en ronda alrededor de una llama, con el orden de las runas en la base.
+## - altar de los Diez (R3.12c; antes era una estatua en la plaza): en un claro del bosque, con el orden de las runas en
+##   la losa de adelante (AltarOfTen).
 
 const OUT: Color = Color(0.13, 0.09, 0.08)
 const STONE: Color = Color(0.6, 0.6, 0.6)
@@ -52,6 +53,7 @@ var _sparkle: CPUParticles2D
 ## R3.7a: el pedazo de corazón del estanque (una sola vez: data/progresion.json → corazones.pedazos).
 const POND_PIECE: String = "z1_estanque"
 var pond_piece: HeartPickup
+var altar: AltarOfTen
 
 
 func setup(v: Village, list: Array) -> void:
@@ -71,7 +73,7 @@ func _ready() -> void:
 			"hongos": _mushrooms(c)
 			"entrenamiento": _training(c)
 			"aserradero": _sawmill(c)
-			"estatua": _statue(c)
+			"altar": _altar(c, e)
 			"baldosa": _loose_tile(c)
 			"pozo": _well(c)
 			"grieta": _crack(c, e)
@@ -194,7 +196,7 @@ func _set_rune_lit(i: int, on: bool) -> void:
 	(r[2] as PointLight2D).energy = 0.7 if on else 0.0
 
 
-## Toca una piedra: si es la que sigue en el orden de la estatua se prende; si no, se apagan todas.
+## Toca una piedra: si es la que sigue en el orden del altar se prende; si no, se apagan todas.
 func touch_rune(id: int) -> void:
 	if bool(Progress.secrets.get("runas", false)):
 		_say("RUNE_DONE")
@@ -475,7 +477,7 @@ func _sawmill(c: Vector2i) -> void:
 	village.add_child(planks)
 	village._deco("aserrin", "aserrin", center + Vector2(26, 10), -14)
 	village._deco("aserrin", "aserrin", center + Vector2(62, -8), -14)
-	var stump: StaticBody2D = village._solid("troncos", "tocon", center + Vector2(30, 4), Vector2(30, 12), 40.0)
+	var stump: StaticBody2D = village._solid("troncos", "tocon", center + Vector2(30, 4), Vector2(38, 12), 40.0)
 	stump.name = "ChoppingStump"
 	for k: int in 2:
 		var log := StaticBody2D.new()
@@ -491,77 +493,12 @@ func _sawmill(c: Vector2i) -> void:
 		village.add_child(log)
 
 
-# --- Estatua de los Diez ---
+# --- Altar de los Diez (R3.12c) ---
 
-func _statue(c: Vector2i) -> void:
-	var at: Vector2 = _base(c) + Vector2(16, 0)
-	var body := StaticBody2D.new()
-	body.name = "StatueOfTen"
-	body.collision_layer = Village.WALL_LAYER
-	body.position = at
-	village._rect_shape_local(body, Rect2(-38, -18, 76, 18))
-	village._shadow(body, Vector2(84, 14), Vector2(4, -1))
-	var art := Drawn.new()
-	art.animated = true
-	var order: Array = cfg["runas_orden"]
-	art.painter = func(n: Node2D) -> void:
-		# Base de piedra con el orden de las runas grabado.
-		n.draw_rect(Rect2(-39, -19, 78, 19), OUT)
-		n.draw_rect(Rect2(-38, -18, 76, 17), STONE.darkened(0.1))
-		n.draw_rect(Rect2(-38, -18, 76, 2), STONE.lightened(0.2))
-		for i: int in order.size():
-			var rows: Array = GLYPHS[int(order[i])]
-			for y: int in rows.size():
-				for x: int in 5:
-					if str(rows[y])[x] == "1":
-						n.draw_rect(Rect2(-32 + i * 14 + x, -14 + y, 1, 1), Color(0.25, 0.25, 0.27))
-		# Diez figuras en ronda alrededor de una llama (las de atrás primero).
-		var figs: Array = []
-		for i: int in 10:
-			var a: float = TAU * float(i) / 10.0
-			figs.append(Vector2(cos(a) * 26.0, -34.0 + sin(a) * 8.0))
-		figs.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.y < b.y)
-		# Las manos unidas: un aro de piedra a la altura de los brazos.
-		for k: int in 64:
-			var a2: float = TAU * float(k) / 64.0
-			n.draw_rect(Rect2(Vector2(cos(a2) * 26.0, -42.0 + sin(a2) * 8.0).round(), Vector2(1, 1)), Color(0.42, 0.41, 0.4))
-		var flame_drawn: bool = false
-		for f: Vector2 in figs:
-			if not flame_drawn and f.y > -34.0:
-				_flame(n, Vector2(0, -36))
-				flame_drawn = true
-			# Piedra gris: las de adelante más claras, las de atrás en sombra.
-			var shade: float = 0.62 + (f.y + 42.0) / 55.0
-			var col := Color(0.62 * shade, 0.61 * shade, 0.6 * shade)
-			var p: Vector2 = f.round()
-			n.draw_rect(Rect2(p + Vector2(-4, -13), Vector2(8, 14)), OUT)
-			n.draw_rect(Rect2(p + Vector2(-3, -12), Vector2(6, 12)), col)
-			n.draw_rect(Rect2(p + Vector2(-3, -4), Vector2(6, 4)), col.darkened(0.2))
-			n.draw_rect(Rect2(p + Vector2(-3, -18), Vector2(6, 6)), OUT)
-			n.draw_rect(Rect2(p + Vector2(-2, -17), Vector2(4, 4)), col.lightened(0.08))
-			n.draw_rect(Rect2(p + Vector2(-3, -12), Vector2(1, 8)), col.lightened(0.18))
-		if not flame_drawn:
-			_flame(n, Vector2(0, -36))
-	body.add_child(art)
-	var light := PointLight2D.new()
-	light.texture = village._light_texture()
-	light.color = Color(1.0, 0.7, 0.35)
-	light.energy = 0.6
-	light.texture_scale = 0.7
-	light.position = Vector2(0, -40)
-	body.add_child(light)
-	village.add_child(body)
-	_interact(at + Vector2(0, 10), Interactable.Verb.LOOK, func() -> void: _say("STATUE_LOOK"), 36.0, -76.0).name = "LookStatue"
-
-
-func _flame(n: Node2D, at: Vector2) -> void:
-	var t: float = Time.get_ticks_msec() * 0.001
-	var h: int = 7 + int(round(sin(t * 9.0) * 1.5))
-	n.draw_rect(Rect2(at + Vector2(-3, -2), Vector2(6, 3)), Color(0.35, 0.33, 0.33))
-	for y: int in h:
-		var w: int = maxi(1, 4 - int(y * 4 / h))
-		var col: Color = Color(1.0, 0.85, 0.4) if y < h / 2 else Color(1.0, 0.5, 0.2)
-		n.draw_rect(Rect2(at + Vector2(-w / 2.0 + round(sin(t * 7.0 + y) * 0.6), -3 - y), Vector2(w, 1)), col)
+func _altar(c: Vector2i, e: Dictionary) -> void:
+	altar = AltarOfTen.new()
+	altar.build(village, _base(c), e, cfg["runas_orden"])
+	altar.look.used.connect(func() -> void: _say("ALTAR_LOOK"))
 
 
 # --- Promesas: pozo, grietas, poste ---

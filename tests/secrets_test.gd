@@ -17,7 +17,7 @@ func _initialize() -> void:
 	var cfg: Dictionary = Progress.secrets_cfg()
 
 	_section("están en el mapa")
-	for n: String in ["HollowTree", "HollowRoot", "StatueOfTen", "LooseTile", "PlazaWell", "IslandPost", "TrainingDummy", "ChoppingStump", "SawLogs", "Door_arbol_hueco", "LookStatue", "LookWell"]:
+	for n: String in ["HollowTree", "HollowRoot", "AltarOfTen", "LooseTile", "PlazaWell", "IslandPost", "TrainingDummy", "ChoppingStump", "SawLogs", "Door_arbol_hueco", "LookAltar", "LookWell"]:
 		_check(v.find_child(n, false, false) != null, n)
 	_check_eq(s.runes.size(), 5, "cinco piedras rúnicas")
 	_check(v.find_children("Crack", "", false, false).size() + v.find_children("Crack*", "", false, false).size() >= 2, "las dos grietas (cascada y bodega)")
@@ -33,7 +33,7 @@ func _initialize() -> void:
 	main.dialog.close()
 	for id: Variant in order:
 		s.touch_rune(int(id))
-	_check(bool(Progress.secrets.get("runas", false)) and s.runes_lit() == 5, "en el orden de la estatua: resuelto")
+	_check(bool(Progress.secrets.get("runas", false)) and s.runes_lit() == 5, "en el orden del altar: resuelto")
 	_check(main.dialog.is_open() and main.dialog.text() == tr("RUNE_SOLVED"), "y lo cuenta")
 	main.dialog.close()
 	await _real(0.8)

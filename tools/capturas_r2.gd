@@ -66,7 +66,7 @@ func _first_day() -> void:
 	main.go_to("aldea")
 	await _wait(1.2)
 	await _shot("01_salida_simon")
-	var front: Vector2 = main.story._statue_front()
+	var front: Vector2 = main.story.meeting_point()
 	_place(front + Vector2(0, 260))
 	await _wait(1.5)
 	await _shot("02_plaza")
@@ -109,7 +109,7 @@ func _first_day() -> void:
 	while main.dialog.is_open():
 		main.dialog.press(0)
 		await _wait(0.1)
-	_place(main.story._statue_front() + Vector2(60, 80))
+	_place(main.story.meeting_point() + Vector2(60, 80))
 	await _wait(1.0)
 	await _shot("10_aguja_hud")
 	main.call("_on_entrance")
@@ -125,7 +125,7 @@ func _first_day() -> void:
 		main.dialog.press(0)
 		await _wait(0.1)
 	await _wait(1.0)
-	_place(main.story._statue_front() + Vector2(0, 120))
+	_place(main.story.meeting_point() + Vector2(0, 120))
 	await _wait(1.0)
 	await _shot("12_libre_marcas")
 	main.inventory.open()
@@ -139,10 +139,10 @@ func _first_day() -> void:
 func _screen_and_map() -> void:
 	Progress.hour = 10.0
 	var v: Village = main.room as Village
-	var statue: Node2D = v.find_child("LookStatue", true, false)
+	var statue: Node2D = v.find_child("LookAltar", true, false)
 	_place(statue.global_position + Vector2(250, 150))
 	await _wait(1.5)
-	await _shot("01_estatua_bajo_hud")
+	await _shot("01_altar_bajo_hud")
 	main.go_to("aldea")
 	await _wait(0.5)
 	await _shot("02_cartel_de_llegada")
@@ -252,12 +252,12 @@ func _feel() -> void:
 
 
 func _details() -> void:
-	# 1. El "!" de la historia (Elías frente a la estatua, como en el recorrido 14 y 40).
+	# 1. El "!" de la historia (Elías junto a la fuente, como en el recorrido 14 y 40).
 	Progress.hour = 12.0
 	Progress.story = {"etapa": "leyenda"}
 	main.go_to("aldea")
 	await _wait(1.5)
-	var front: Vector2 = main.story._statue_front()
+	var front: Vector2 = main.story.meeting_point()
 	_place(front + Vector2(40, 70))
 	await _wait(1.2)
 	await _shot("01_marca_historia")
@@ -285,7 +285,7 @@ func _details() -> void:
 	main.go_to("aldea")
 	await _wait(1.2)
 	v = main.room as Village
-	var statue: Node2D = v.find_child("LookStatue", true, false)
+	var statue: Node2D = v.find_child("LookAltar", true, false)
 	_place(statue.global_position + Vector2(220, 120))
 	await _wait(0.4)
 	var xf: Transform2D = main.get_viewport().get_canvas_transform()

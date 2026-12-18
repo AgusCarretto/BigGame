@@ -4,9 +4,10 @@ extends "res://tests/test_base.gd"
 ## undécimo, el de Amparo). Ningún texto visible antes de esa página llama sello a la piedra ni deja contar once sellos.
 ## Las lecturas de la mazmorra cuentan once personas, no sellos: quedan como estaban.
 
-## Los únicos textos que pueden decir "sello" o "seal": el nombre del juego y los diez sellos de abajo del prólogo.
+## Los únicos textos que pueden decir "sello" o "seal": el nombre del juego, los diez sellos de abajo del prólogo y el
+## altar del bosque (R3.12c), que los tiene tallados: son diez.
 ## Uno nuevo tiene que sumarse acá a conciencia (y no puede ser la piedra).
-const SEAL_OK: Array[String] = ["GAME_NAME", "GAME_SHORT", "PROLOGUE_2_1"]
+const SEAL_OK: Array[String] = ["GAME_NAME", "GAME_SHORT", "PROLOGUE_2_1", "ALTAR_LOOK"]
 ## Las claves de la página arrancada (zona 10; todavía no existen) son las únicas que pueden revelar el undécimo.
 const AFTER_PAGE_PREFIX: String = "TORN_PAGE_"
 ## Los textos que hablan de la piedra de la boca (y tienen que llamarla "piedra").

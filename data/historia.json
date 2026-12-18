@@ -81,7 +81,7 @@
 		"frase_camino": "STORY_WALK_SIMON"
 	},
 	"murcielago": {
-		"_doc": "El murciélago de la plaza: sale cuando el jugador está a 'radio' px de la estatua, desde 'desde' px arriba de él. Pega 'dano' (menos que en la mazmorra) y no puede bajar la vida de 'vida_minima'.",
+		"_doc": "El murciélago de la plaza: sale cuando el jugador está a 'radio' px del encuentro (junto a la fuente), desde 'desde' px arriba de él. Pega 'dano' (menos que en la mazmorra) y no puede bajar la vida de 'vida_minima'.",
 		"radio": 300,
 		"desde": [
 			40,
@@ -91,14 +91,14 @@
 		"vida_minima": 30
 	},
 	"elias": {
-		"_doc": "Elías llega a la estatua después del murciélago, desde 'desde' px de ella.",
+		"_doc": "Elías llega a la fuente después del murciélago, desde 'desde' px de ella. 'frente': dónde se para, desde el lugar donde se aparece en la plaza.",
 		"desde": [
 			190,
 			30
 		],
 		"frente": [
-			0,
-			42
+			-30,
+			-4
 		]
 	},
 	"boca": {

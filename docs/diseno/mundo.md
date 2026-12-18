@@ -59,7 +59,7 @@ Esquema sin escala exacta (norte arriba).
 
 ### 3.1 La aldea
 
-- **Plaza de la fuente:** corazón de la aldea. Fuente con agua animada, bancos, faroles, tablero de pedidos, el **cofre de la aldea** (cofre de guardado, mazmorra-zona1.md §9) y la estatua de los Diez Fundadores (diez figuras de piedra en ronda, con las manos juntas sobre una llama). Los portales de vuelta (del jefe o del pergamino) dejan al jugador acá.
+- **Plaza de la fuente:** corazón de la aldea. Fuente con agua animada, bancos, faroles, tablero de pedidos, el **cofre de la aldea** (cofre de guardado, mazmorra-zona1.md §9). Los portales de vuelta (del jefe o del pergamino) dejan al jugador acá.
 - **Calle principal** este-oeste, empedrada; calles de tierra hacia las casas. Los caminos guían: empedrado = lugares importantes, tierra = casas, sendero de pasto pisado = secretos y atajos.
 - **Edificios** (detalle en §5): tu casa, la casa de Simón y Fermín (carpintería), la tienda de Rosa, la herrería de Bruno, la posada El Farol, la casa de Doña Inés, la de Clara (con tendedero) y dos casas de aldeanos.
 - **Huerta de Tomás:** zapallos, coles, maíz y un espantapájaros. Gallinas sueltas.
@@ -92,7 +92,8 @@ Esquema sin escala exacta (norte arriba).
 ### 3.4 La boca de la mazmorra
 
 - Una abertura en el acantilado norte, con columnas de piedra talladas a medio enterrar, raíces que cuelgan y dos braseros.
-- La piedra de la boca, partida al medio desde la noche sin luz, con el mismo dibujo de la estatua de la plaza (diez figuras en ronda).
+- La piedra de la boca, partida al medio desde la noche sin luz, con el mismo dibujo del altar del bosque (diez marcas alrededor de una llama).
+- **Altar de los Diez** (R3.12c; reemplaza a la estatua de la plaza): en un claro al oeste del camino del norte. Un sendero de lajas con faroles de piedra y flores lleva a un retablo con los diez sellos tallados en arco, la llama en el medio, diez velas encendidas, pan, frutas y recuerdos. Doña Inés prende las velas a la mañana. En la losa de adelante está el orden de las piedras rúnicas. Son diez de todo: nada sugiere otro.
 - Escalones que bajan a la oscuridad, con una luz cálida al fondo: luminoso aunque sea una cueva.
 - Interactuar: el `ChoicePanel` ofrece bajar al comienzo de cada zona ya alcanzada (piso 1, piso 6, piso 11…; mazmorra-zona1.md §9).
 
@@ -188,7 +189,7 @@ Cada secreto tiene una **pista visible** (una grieta, un sendero de pasto pisado
 |---|---|---|---|---|
 | 1 | **Cueva tras la cascada** | noreste | **bombas** (zona 1): roca agrietada detrás del agua | cofre con un amuleto y un mural de diez figuras en ronda alrededor de una luz, más una figura chica afuera de la ronda, de espaldas (historia.md §6) |
 | 2 | **El árbol hueco** | bosque oeste | nada; hay que ver la raíz por donde se entra | escondite de Simón y vos de chicos: una caja con chucherías, 100 de oro y dibujos de tiza (dos chicos, un lago, un pez enorme) con letra de nene: "S y {nombre} estuvieron acá. Algún día vamos a pescar al Viejo Bigotes." Momento lindo, sin diálogo |
-| 3 | **Las piedras rúnicas** | cinco por el bosque | tocarlas en el orden que dibuja la estatua de la plaza | se abre un **estanque escondido** con peces raros |
+| 3 | **Las piedras rúnicas** | cinco por el bosque | tocarlas en el orden que dibuja la losa del altar del bosque | se abre un **estanque escondido** con peces raros |
 | 4 | **La isla del lago** | lago | **gancho** (zona 2): poste en la isla | cofre con una nota de Alma, la mamá de Simón ("Para Simón, cuando aprenda a nadar") y una caña mejor. Al abrirlo salta la escena con Simón (historia.md §8, zona 2) |
 | 5 | **El pozo de la plaza** | aldea | **farol** (zona 3): el fondo está oscuro | túnel que baja a **la Cisterna**, un piso secreto (6 a 8 salas, su propio puzzle y un cofre grande). Su escalera lleva al piso 18, a mitad de la zona 4, y se abre desde abajo la primera vez que llegás al piso 18 por el camino normal: desde ahí es un atajo de verdad. Un tiro del túnel sigue bajando, más hondo de lo que se puede explorar (historia.md §10) |
 | 6 | **La bodega de Don Elías** | colina | **bombas**: pared agrietada al costado de la casa | vino viejo y una página del diario de Elías (historia) |

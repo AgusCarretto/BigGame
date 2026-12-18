@@ -151,7 +151,7 @@ static func clean(d: Variant, deepest: int, has_hero: bool) -> Dictionary:
 	return {"etapa": "leyenda"}
 
 
-## Si StoryDirector maneja a este NPC ahora (Simón acompañando o esperando, Elías en la estatua): su rutina de
+## Si StoryDirector maneja a este NPC ahora (Simón acompañando o esperando, Elías en la fuente): su rutina de
 ## data/rutinas.json queda en pausa y no aparece adentro de ningún lugar.
 static func directed(id: String) -> bool:
 	var s: String = stage()

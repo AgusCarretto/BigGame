@@ -99,7 +99,7 @@ var _compass_on: bool = false
 var _compass_angle: float = 0.0
 var _needle: float = 0.0
 var _needle_t: float = 0.0
-## R2.2: si algo importante del mundo (el jugador, un enemigo, algo que se usa, la estatua) queda debajo del HUD o
+## R2.2: si algo importante del mundo (el jugador, un enemigo, algo que se usa, el altar) queda debajo del HUD o
 ## de los botones de arriba, se vuelven casi transparentes para que se lea lo de abajo.
 ## R3.6a: 0,3 dejaba el nivel, el oro, las llaves y la hora ilegibles (ojos nuevos R3): ahora 0,6.
 const SEE_THROUGH: float = 0.6
@@ -619,7 +619,7 @@ func _process(delta: float) -> void:
 
 
 ## Lo importante del mundo, en rectángulos de pantalla: el jugador, los enemigos y lo que se usa (con su altura,
-## hasta el globito: la estatua entera, un NPC con la cabeza).
+## hasta el globito: el altar entero, un NPC con la cabeza).
 func important_rects() -> Array[Rect2]:
 	return world_rects(get_tree())
 

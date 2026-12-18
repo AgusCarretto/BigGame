@@ -72,7 +72,7 @@ func _init(page_size: Vector2) -> void:
 	_region_legend.position = Vector2(_region.custom_minimum_size.x + 14, 30)
 	_region_legend.add_theme_constant_override("separation", 6)
 	add_child(_region_legend)
-	for item: Array in [["jugador", "MAP_YOU_ARE_HERE"], ["mision", "MAP_QUEST"]]:
+	for item: Array in [["jugador", "MAP_YOU_ARE_HERE"], ["altar", "MAP_ALTAR"], ["mision", "MAP_QUEST"]]:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
 		var icon := Control.new()
@@ -261,6 +261,8 @@ func _mark(on: CanvasItem, p: Vector2, kind: String) -> void:
 			var r := Rect2(p - Vector2(7, 5), Vector2(14, 10))
 			on.draw_rect(r, Door.OUT)
 			on.draw_rect(r.grow(-2), DOOR_COLORS[kind.trim_prefix("puerta_")])
+		"altar":
+			RegionMap.draw_altar(on, p)
 		"mision":
 			on.draw_rect(Rect2(p - Vector2(6, 8), Vector2(12, 16)), Color(0.13, 0.09, 0.08))
 			on.draw_rect(Rect2(p - Vector2(5, 7), Vector2(10, 14)), QuestIcon.SIDE)
