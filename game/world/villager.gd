@@ -33,12 +33,17 @@ var partner: Villager
 ## Lo que hace al llegar (guiado): quieto, sentado, trabajar, pasear, y los trabajos con herramienta (WorkTool.KINDS).
 var activity: String = "quieto"
 var work_every: float = WORK_EVERY
+## R3.12c: carpir: azadazos por lugar, y el respiro antes de pasar al siguiente.
+const HOE_STROKES: int = 4
+const HOE_REST: float = 1.4
+var _strokes: int = 0
+var _hoe_frame: int = -1
 ## Veces la velocidad de caminar (Simón acompañando camina al paso del jugador).
 var speed_scale: float = 1.0
 
 var _path: PackedVector2Array = PackedVector2Array()
 var _visual: CharacterVisual
-## La herramienta en la mano mientras trabaja (martillar, cortar, regar, barrer, pescar, leer, tejer).
+## La herramienta en la mano mientras trabaja (martillar, cortar, carpir, barrer, pescar, leer, tejer).
 var _tool: WorkTool
 var _bubble: SpeechBubble
 var _talk: Interactable
@@ -68,6 +73,7 @@ func _ready() -> void:
 	_tool = WorkTool.new()
 	_tool.name = "WorkTool"
 	_tool.visible = false
+	_tool.body = _visual
 	add_child(_tool)
 	_tool.ripple_requested.connect(func(at: Vector2) -> void:
 		var v: Node = get_parent()
@@ -204,12 +210,42 @@ func _guided(delta: float) -> void:
 		"pasear":
 			if not points.is_empty():
 				_walk(delta)
+		"carpir":
+			_hoe(delta)
 		"trabajar", "martillar", "cortar":
 			if work_every > 0.0:
 				_work_t += delta
 				if _work_t >= work_every:
 					_work_t = 0.0
 					swing()
+
+
+## R3.12c: carpir: en cada punto da unos azadazos (la azada sigue a las manos, WorkTool), descansa apoyado en ella y pasa
+## al siguiente con la azada al hombro.
+func _hoe(delta: float) -> void:
+	if _wait > 0.0:
+		_wait -= delta
+		if _wait <= 0.0 and not points.is_empty():
+			_target = (_target + 1) % points.size()
+		return
+	if not points.is_empty() and points[_target].distance_to(global_position) >= 2.0:
+		_step(points[_target] - global_position, delta)
+		_strokes = 0
+		return
+	if _visual.anim != "hoe":
+		_visual.play("hoe", Vector2.DOWN)
+		_hoe_frame = -1
+	var f: int = _visual.frame
+	if f == _hoe_frame:
+		return
+	if f == 5:
+		_tool.strike()
+		_strokes += 1
+	elif f == 2 and _strokes >= HOE_STROKES:
+		_strokes = 0
+		_wait = HOE_REST
+		_visual.play("idle", Vector2.DOWN)
+	_hoe_frame = f
 
 
 func _step(to: Vector2, delta: float) -> void:

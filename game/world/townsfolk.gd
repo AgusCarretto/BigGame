@@ -165,9 +165,14 @@ func _look(e: Dictionary) -> Vector2:
 	return Vector2(e["mira"][0], e["mira"][1]) if e.has("mira") else Vector2.DOWN
 
 
-## Para "pasear": tres o cuatro puntos libres alrededor de su punto.
+## Para "pasear": tres o cuatro puntos libres alrededor de su punto. Con "puntos" en la rutina (en celdas), esos: los
+## lugares por donde va carpiendo el granjero (R3.12c).
 func _wander(e: Dictionary) -> Array[Vector2]:
 	var out: Array[Vector2] = []
+	for p: Array in e.get("puntos", []):
+		out.append(Vector2(p[0], p[1]) * 32.0)
+	if not out.is_empty():
+		return out
 	if str(e.get("hace", "")) != "pasear" or not e.has("punto"):
 		return out
 	var center: Vector2 = spot(e)

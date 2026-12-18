@@ -1,0 +1,158 @@
+{
+	"_comentario": "Lo genera tools/arte/cultivos.js (no editar a mano): [x, y, ancho, alto] de cada pieza de assets/propio/cultivos.png; pie: filas de la planta por debajo del suelo.",
+	"cultivos": {
+		"png": "res://assets/propio/cultivos.png",
+		"pie": {
+			"repollo_a": 8,
+			"repollo_b": 8,
+			"lechuga_a": 8,
+			"lechuga_b": 8,
+			"zapallo_a": 8,
+			"zapallo_b": 8,
+			"tomate_a": 8,
+			"tomate_b": 8,
+			"maiz_a": 8,
+			"maiz_b": 8,
+			"trigo_a": 8,
+			"trigo_b": 8,
+			"zanahoria_a": 8,
+			"zanahoria_b": 8,
+			"lino_a": 8,
+			"lino_b": 8
+		},
+		"piezas": {
+			"surco_a": [
+				68,
+				100,
+				32,
+				16
+			],
+			"surco_b": [
+				102,
+				100,
+				32,
+				16
+			],
+			"surco_c": [
+				136,
+				100,
+				32,
+				16
+			],
+			"surco_izq": [
+				204,
+				100,
+				32,
+				16
+			],
+			"surco_der": [
+				170,
+				100,
+				32,
+				16
+			],
+			"surco_solo": [
+				0,
+				150,
+				32,
+				16
+			],
+			"repollo_a": [
+				204,
+				0,
+				32,
+				48
+			],
+			"repollo_b": [
+				0,
+				50,
+				32,
+				48
+			],
+			"lechuga_a": [
+				0,
+				0,
+				32,
+				48
+			],
+			"lechuga_b": [
+				34,
+				0,
+				32,
+				48
+			],
+			"zapallo_a": [
+				0,
+				100,
+				32,
+				48
+			],
+			"zapallo_b": [
+				34,
+				100,
+				32,
+				48
+			],
+			"tomate_a": [
+				34,
+				50,
+				32,
+				48
+			],
+			"tomate_b": [
+				68,
+				50,
+				32,
+				48
+			],
+			"maiz_a": [
+				136,
+				0,
+				32,
+				48
+			],
+			"maiz_b": [
+				170,
+				0,
+				32,
+				48
+			],
+			"trigo_a": [
+				102,
+				50,
+				32,
+				48
+			],
+			"trigo_b": [
+				136,
+				50,
+				32,
+				48
+			],
+			"zanahoria_a": [
+				170,
+				50,
+				32,
+				48
+			],
+			"zanahoria_b": [
+				204,
+				50,
+				32,
+				48
+			],
+			"lino_a": [
+				68,
+				0,
+				32,
+				48
+			],
+			"lino_b": [
+				102,
+				0,
+				32,
+				48
+			]
+		}
+	}
+}

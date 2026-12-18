@@ -1,5 +1,5 @@
 {
-	"_comentario": "Rutinas de los 12 NPCs (docs/diseno/mundo.md, sección 4). Cada tramo empieza a la hora 'desde' y dura hasta el siguiente (el último sigue hasta el primero del día siguiente). 'lugar': 'aldea' (afuera, en 'punto', en tiles de la región), el id de un interior (data/rooms/salas.json) o 'puerta:<letra>' (una casa sin interior: entra y desaparece). 'hace': quieto, sentado, trabajar (golpe), pasear (camina cerca de su punto) y los trabajos con herramienta en la mano (game/world/work_tool.gd): martillar, cortar, regar, barrer, pescar, leer, tejer. 'mira': hacia dónde mira cuando está quieto. Los ids son los de data/npcs.json. R3.5: la mañana del mozo y de la aldeana y la tarde del aldeano pasan a la plazoleta del sur (en la plaza quedan Elías, Bruno al atardecer y el mozo a la tarde).",
+	"_comentario": "Rutinas de los 12 NPCs (docs/diseno/mundo.md, sección 4). Cada tramo empieza a la hora 'desde' y dura hasta el siguiente (el último sigue hasta el primero del día siguiente). 'lugar': 'aldea' (afuera, en 'punto', en tiles de la región), el id de un interior (data/rooms/salas.json) o 'puerta:<letra>' (una casa sin interior: entra y desaparece). 'hace': quieto, sentado, trabajar (golpe), pasear (camina cerca de su punto) y los trabajos con herramienta en la mano (game/world/work_tool.gd): martillar, cortar, carpir (con 'puntos': los lugares, en tiles, por donde va), barrer, pescar, leer, tejer. 'mira': hacia dónde mira cuando está quieto. Los ids son los de data/npcs.json. R3.5: la mañana del mozo y de la aldeana y la tarde del aldeano pasan a la plazoleta del sur (en la plaza quedan Elías, Bruno al atardecer y el mozo a la tarde).",
 	"anciano": [
 		{"desde": 6, "lugar": "casa_elias"},
 		{"desde": 12, "lugar": "aldea", "punto": [61, 52], "hace": "quieto", "mira": [0, 1]},
@@ -28,8 +28,9 @@
 		{"desde": 23, "lugar": "herreria"}
 	],
 	"granjero": [
-		{"desde": 6, "lugar": "aldea", "punto": [48, 49], "hace": "regar", "mira": [0, 1]},
-		{"desde": 10, "lugar": "aldea", "punto": [48, 49], "hace": "pasear"},
+		{"desde": 6, "lugar": "aldea", "punto": [46, 48], "puntos": [[45.7, 48.75], [46.9, 48.75], [49.9, 48.75], [51.1, 48.75]], "hace": "carpir", "mira": [0, 1]},
+		{"desde": 12, "lugar": "aldea", "punto": [47, 45], "hace": "pasear"},
+		{"desde": 14, "lugar": "aldea", "punto": [46, 50], "puntos": [[45.7, 50.75], [46.9, 50.75], [49.9, 50.75], [51.1, 50.75]], "hace": "carpir", "mira": [0, 1]},
 		{"desde": 19, "lugar": "puerta:C"}
 	],
 	"mozo": [
@@ -39,7 +40,8 @@
 		{"desde": 20, "lugar": "puerta:C"}
 	],
 	"vecina": [
-		{"desde": 6, "lugar": "aldea", "punto": [52, 54], "hace": "quieto", "mira": [0, -1]},
+		{"desde": 6, "lugar": "aldea", "punto": [46, 27.6], "hace": "quieto", "mira": [0, -1]},
+		{"desde": 9, "lugar": "aldea", "punto": [54, 51], "hace": "quieto", "mira": [-1, 0]},
 		{"desde": 12, "lugar": "aldea", "punto": [82, 53], "hace": "tejer", "mira": [0, 1]},
 		{"desde": 19, "lugar": "casa_ines"}
 	],

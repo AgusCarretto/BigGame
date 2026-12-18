@@ -5120,6 +5120,12 @@
 						"frame": 64,
 						"frames": 3,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/shadow/adult/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": null
@@ -5144,6 +5150,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/body/bodies/male/sit.png",
 						"frame": 64,
 						"frames": 3,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/body/bodies/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -5236,6 +5248,12 @@
 						"frame": 64,
 						"frames": 3,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/legs/pants/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -5326,6 +5344,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/feet/boots/basic/male/sit.png",
 						"frame": 64,
 						"frames": 3,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/feet/boots/basic/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -5418,6 +5442,12 @@
 						"frame": 64,
 						"frames": 3,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/torso/clothes/longsleeve/longsleeve2/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -5508,6 +5538,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/head/heads/human/male/sit.png",
 						"frame": 64,
 						"frames": 3,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/head/heads/human/male/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},
@@ -5600,6 +5636,12 @@
 						"frame": 64,
 						"frames": 3,
 						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/head/faces/male/neutral/thrust.png",
+						"frame": 64,
+						"frames": 8,
+						"filas": 4
 					}
 				},
 				"rampa": {
@@ -5690,6 +5732,12 @@
 						"png": "res://assets/lpc/generator/spritesheets/hair/plain/adult/sit.png",
 						"frame": 64,
 						"frames": 3,
+						"filas": 4
+					},
+					"thrust": {
+						"png": "res://assets/lpc/generator/spritesheets/hair/plain/adult/thrust.png",
+						"frame": 64,
+						"frames": 8,
 						"filas": 4
 					}
 				},

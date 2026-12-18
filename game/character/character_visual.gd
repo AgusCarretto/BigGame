@@ -19,12 +19,17 @@ const FPS: Dictionary = {
 	"halfslash": 14.0, "jump": 14.0, "hurt": 9.0, "spellcast": 9.0, "shoot": 13.0,
 	# "sit" no es una animación: sus cuadros son poses distintas (en el piso, de rodillas, en una silla). Se queda fija.
 	"sit": 0.0,
-	"thrust": 12.0, "push": 5.0,
+	"thrust": 12.0, "push": 5.0, "hoe": 9.0,
 }
 
 ## R3.8b: animaciones armadas con cuadros de otra hoja. "push" (empujar una piedra): la estocada del generador, con el
 ## cuerpo inclinado y los brazos adelante (cuadros 3 a 5), sin la espada (el jugador la esconde).
-const BORROWED: Dictionary = {"push": {"hoja": "thrust", "cuadros": [3, 4, 5, 4]}}
+## R3.12c: "hoe" (carpir, de frente): levanta la azada, la clava adelante y la arrastra hacia los pies. WorkTool dibuja la
+## azada en las dos manos de cada cuadro.
+const BORROWED: Dictionary = {
+	"push": {"hoja": "thrust", "cuadros": [3, 4, 5, 4]},
+	"hoe": {"hoja": "thrust", "cuadros": [2, 2, 2, 5, 5, 4, 4, 3, 3, 3]},
+}
 
 ## Animaciones de estar quieto: una capa que no las tiene (el delantal de la tendera) muestra el primer cuadro de
 ## caminar, que es la pose de pie, en vez de desaparecer.
@@ -98,6 +103,16 @@ func apply_look(look: Dictionary) -> void:
 
 func layers() -> Array[Sprite2D]:
 	return _layers
+
+
+## El tono de la piel (para lo que se dibuja encima del cuerpo, como una mano que agarra una herramienta).
+func skin_color() -> Color:
+	for s: Sprite2D in _layers:
+		if str(s.name).begins_with("body"):
+			var ramp: Variant = (s.material as ShaderMaterial).get_shader_parameter("ramp_to")
+			if ramp is PackedColorArray and (ramp as PackedColorArray).size() > 4:
+				return (ramp as PackedColorArray)[4]
+	return Color8(249, 213, 186)
 
 
 func has_anim(name_: String) -> bool:
