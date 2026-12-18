@@ -166,10 +166,7 @@ func at_risk(cell: Dictionary) -> bool:
 			return Progress.is_bag_item(i) and not Progress.is_equipped(i)
 		"material":
 			return bool(cell.get("bolsa", false))
-		"pocion":
-			return Incursion.bag_count("pocion") > 0
-		"pergamino":
-			return Incursion.bag_count("pergamino") > 0
+	# R3.11b: las pociones, los pergaminos y las bombas no se pierden.
 	return false
 
 

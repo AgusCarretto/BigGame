@@ -455,17 +455,17 @@ DEATH_YOU_HAVE,(you have %d),(llevás %d)
 DEATH_REVIVE,Revive,Revivir
 DEATH_MISSING,You need %d more,Te faltan %d
 DEATH_BACK_TITLE,Back to the village,Volver a la aldea
-DEATH_BACK_LOSE,You lose the bag (%d things) and %d gold.,Perdés la bolsa (%d cosas) y %d de oro.
-DEATH_BACK_SAFE,Your gear and your chest are safe.,Tu equipo y tu cofre quedan a salvo.
+DEATH_BACK_LOSE,You lose this trip's finds (%d) and %d of its gold.,Perdés lo de esta bajada (%d cosas) y %d de su oro.
+DEATH_BACK_SAFE,"Everything else stays: saved gold, potions and bombs.","Lo demás queda: el oro guardado, las pociones y las bombas."
 DEATH_CONFIRM,Pay %d gold to get up here?,¿Pagar %d de oro para levantarte acá?
 DEATH_LEFT,You will have %d left.,Te van a quedar %d.
 REVIVED,Back on your feet!,¡De pie otra vez!
 DEATH_INES_0,You finally open your eyes! Julián found you unconscious at the mouth of the dungeon and brought you home in his cart.,¡Por fin abrís los ojos! Julián te encontró sin sentido en la boca de la mazmorra y te trajo en la carretilla.
-DEATH_INES_1,"You left your bag down there, and a good handful of coins. What matters is that you came back.","Te dejaste la bolsa allá abajo, y unas cuantas monedas. Lo que importa es que volviste."
+DEATH_INES_1,"You left down there everything you had found, and a handful of coins. What matters is that you came back.","Te dejaste allá abajo lo que habías juntado, y unas cuantas monedas. Lo que importa es que volviste."
 DEATH_INES_2,"Look at those bruises. Tomorrow I will make you broth. Today you rest, and no arguing.","Mirá esos moretones. Mañana te hago caldo. Hoy descansás, y sin discutir."
 DEATH_INES_3,"Your mother would have scolded you too. Next time, come back before it gets ugly.","Tu mamá también te habría retado. La próxima, volvé antes de que se ponga feo."
 DEATH_INES_OK,"Sorry, Doña Inés","Perdón, Doña Inés"
-DEATH_LOST,You lost %d gold and %d things from the bag,Perdiste %d de oro y %d cosas de la bolsa
+DEATH_LOST,You lost %d gold and %d things from this trip,Perdiste %d de oro y %d cosas de esta bajada
 ITEM_SCROLL,Return scroll,Pergamino de regreso
 SCROLL_SHORT,Opens a portal back to the village.,Abre un portal de vuelta a la aldea.
 SCROLL_DESC,Opens a portal to the village square. It stays open: going through it again takes you back to the same spot of the same descent. A hit interrupts the reading.,Abre un portal a la plaza de la aldea. Queda abierto: al cruzarlo de nuevo volvés al mismo lugar de la misma bajada. Un golpe corta la lectura.
@@ -476,7 +476,7 @@ SCROLL_BOSS,Not in the middle of this fight!,¡No en medio de esta pelea!
 SCROLL_BUSY,Stand still to read it,No te muevas para leerlo
 SCROLL_BROKEN,The hit broke the reading,El golpe cortó la lectura
 SHOP_ASK_SCROLL,Buy a return scroll for %d gold?,¿Comprar un pergamino de regreso por %d de oro?
-BAG_AT_RISK,From the bag: you lose it if you fall.,De la bolsa: se pierde si caés.
+BAG_AT_RISK,Found on this trip: you lose it if you fall.,Juntado en esta bajada: se pierde si caés.
 STORAGE_TITLE,Storage chest,Cofre de guardado
 STORAGE_CARRIED,You carry,Llevás encima
 STORAGE_CHEST,In the chest,En el cofre

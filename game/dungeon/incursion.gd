@@ -150,22 +150,8 @@ static func chest_loot(p: String, cid: String, base_gold: int, floor_n: int) -> 
 
 # --- Bolsa ---
 
-static func bag() -> Dictionary:
-	if not Progress.incursion.get("bolsa") is Dictionary:
-		Progress.incursion["bolsa"] = {}
-	return Progress.incursion["bolsa"]
-
-
-## Una poción o un pergamino levantado en la mazmorra: queda en la bolsa hasta volver.
-static func add_to_bag(kind: String, n: int = 1) -> void:
-	bag()[kind] = int(bag().get(kind, 0)) + n
-
-
-static func bag_count(kind: String) -> int:
-	return int(bag().get(kind, 0)) if active() else 0
-
-
-## Cuántas cosas están en riesgo (para la pantalla de muerte).
+## Cuántas cosas están en riesgo (para la pantalla de muerte): lo juntado en esta bajada (materiales y objetos sin
+## poner). R3.11b: las pociones, los pergaminos y las bombas no se pierden.
 static func bag_size() -> int:
 	var n: int = 0
 	for id: String in Progress.run_mats:
@@ -173,7 +159,6 @@ static func bag_size() -> int:
 	for i: int in Progress.items.size():
 		if Progress.is_bag_item(i) and not Progress.is_equipped(i):
 			n += 1
-	n += mini(bag_count("pocion"), Progress.potions) + mini(bag_count("pergamino"), Progress.scrolls)
 	return n
 
 
@@ -194,9 +179,10 @@ static func finish_safe() -> int:
 	return got
 
 
-## Morir y volver a la aldea: se pierde la bolsa y una parte del oro que llevás encima. La incursión termina.
+## Morir y volver a la aldea: se pierde lo juntado en esta bajada y una parte del oro que llevabas encima
+## (Progress.die). La incursión termina.
 static func lose() -> Dictionary:
-	var lost: Dictionary = Progress.die(bag_count("pocion"), bag_count("pergamino"))
+	var lost: Dictionary = Progress.die()
 	end()
 	return lost
 

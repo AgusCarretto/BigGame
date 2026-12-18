@@ -164,14 +164,14 @@ func _initialize() -> void:
 	_check_eq(main.room_id, "zona1_piso1", "vuelve a bajar")
 	_check(not paused, "al bajar sigue el juego")
 	Progress.run_gold = 30
-	var carried: int = Progress.total_gold()
+	var saved: int = Progress.banked
 	main.player.take_hit(999999, main.player.global_position + Vector2.LEFT)
 	await _real(1.8)
 	_check(main.death.is_open(), "pantalla de muerte")
 	_check(paused, "el momento queda congelado detrás")
 	main.death.press_back()
 	await _real(1.4)
-	_check_eq(Progress.banked, carried - floori(carried * float(Progress.econ()["perdida_oro"])), "pierde una parte del oro que llevaba encima")
+	_check_eq(Progress.banked, saved + 30 - floori(30 * float(Progress.econ()["perdida_oro"])), "pierde solo una parte del oro de la bajada (R3.11b)")
 	_check_eq(Progress.run_gold, 0, "bajada en cero")
 	_check_eq(main.room_id, "casa", "despierta en su casa")
 	_check(main.player.get_health().is_full(), "con la vida llena")

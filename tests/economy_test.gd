@@ -20,9 +20,10 @@ func _initialize() -> void:
 	_section("morir")
 	Progress.run_gold = 30
 	var lost: Dictionary = Progress.die()
-	var expected_loss: int = floori(170 * float(e["perdida_oro"]))
-	_check_eq(lost["oro"], expected_loss, "pierde una parte de todo el oro que lleva encima (%d de 170)" % expected_loss)
-	_check_eq(Progress.banked, 170 - expected_loss, "queda el resto")
+	# R3.11b: solo se arriesga el oro de la bajada; el guardado (140) no se toca.
+	var expected_loss: int = floori(30 * float(e["perdida_oro"]))
+	_check_eq(lost["oro"], expected_loss, "pierde una parte del oro de la bajada (%d de 30)" % expected_loss)
+	_check_eq(Progress.banked, 140 + 30 - expected_loss, "el oro guardado queda entero y el resto de la bajada pasa a ser suyo")
 	_check_eq(Progress.run_gold, 0, "bajada en cero")
 
 	_section("tienda")

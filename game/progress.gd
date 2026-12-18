@@ -172,14 +172,13 @@ static func bank_run() -> int:
 	return got
 
 
-## Al morir y volver a la aldea: se pierde la bolsa (los materiales juntados, los objetos levantados que no tenés
-## puestos y las pociones y pergaminos levantados: `bag_potions` y `bag_scrolls`) y una parte del oro que llevás
-## encima. El equipo puesto y el cofre de guardado no se tocan. Devuelve lo perdido:
-## {"oro", "materiales", "objetos", "pociones", "pergaminos"}.
-static func die(bag_potions: int = 0, bag_scrolls: int = 0) -> Dictionary:
-	var carried: int = banked + run_gold
-	var lost_gold: int = floori(carried * float(econ()["perdida_oro"]))
-	banked = carried - lost_gold
+## Al morir y volver a la aldea (R3.11b, decisión del usuario): se pierde solo lo juntado en esa bajada: los
+## materiales, los objetos levantados que no tenés puestos y una parte (perdida_oro) del oro que llevabas encima
+## (run_gold; el resto pasa a ser tuyo). El oro guardado en la aldea, las pociones, los pergaminos, las bombas, el
+## equipo puesto y el cofre de guardado no se pierden nunca. Devuelve lo perdido: {"oro", "materiales", "objetos"}.
+static func die() -> Dictionary:
+	var lost_gold: int = floori(run_gold * float(econ()["perdida_oro"]))
+	banked += run_gold - lost_gold
 	run_gold = 0
 	var lost_mats: int = 0
 	for id: String in run_mats:
@@ -188,11 +187,7 @@ static func die(bag_potions: int = 0, bag_scrolls: int = 0) -> Dictionary:
 	var lost_items: int = remove_items(func(i: int) -> bool: return is_bag_item(i) and not is_equipped(i))
 	for it: Dictionary in items:
 		it.erase("bolsa")
-	var lp: int = mini(bag_potions, potions)
-	var ls: int = mini(bag_scrolls, scrolls)
-	potions -= lp
-	scrolls -= ls
-	return {"oro": lost_gold, "materiales": lost_mats, "objetos": lost_items, "pociones": lp, "pergaminos": ls}
+	return {"oro": lost_gold, "materiales": lost_mats, "objetos": lost_items}
 
 
 static func reach(floor_n: int) -> void:

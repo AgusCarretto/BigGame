@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Pantalla de muerte en la mazmorra (docs/decisiones-m4.md). Mientras corre la cámara lenta, un velo vino oscuro se
 ## cierra desde los bordes y deja al personaje en el centro. Después baja el título y suben dos tarjetas:
 ## - Revivir acá: el costo en oro (en rojo si no alcanza) y, al tocarla, una confirmación con lo que queda.
-## - Volver a la aldea: lo que se pierde (la bolsa y una parte del oro) y lo que queda a salvo.
+## - Volver a la aldea: lo que se pierde (lo juntado en esa bajada y una parte de su oro; R3.11b) y lo que queda a salvo.
 ## Todo con reloj real: funciona con el juego en pausa.
 
 signal revive_confirmed
@@ -100,6 +100,9 @@ func open(info: Dictionary) -> void:
 	create_tween().set_ignore_time_scale().tween_property(_veil, "modulate:a", 1.0, 0.3)
 	_root.visible = true
 	_confirm.visible = false
+	# En el idioma de ahora (se pudo cambiar en Opciones después de armar el panel).
+	_title.text = tr("DEATH_TITLE")
+	_sub.text = tr("DEATH_SUB")
 	_fill_cards()
 	_cards.visible = true
 	# El título baja y aparece; el subtítulo y las tarjetas suben de a una.

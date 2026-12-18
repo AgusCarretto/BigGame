@@ -36,7 +36,6 @@ func _initialize() -> void:
 	Progress.mats = {"gelatina": 4}
 	Progress.add_item("espada_osea", true)
 	Progress.scrolls = 2
-	Incursion.add_to_bag("pergamino", 1)
 	main.inventory.open()
 	await _wait(0.4)
 	await _shot("02_bolsa_en_riesgo")

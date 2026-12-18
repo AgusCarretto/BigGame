@@ -64,22 +64,23 @@ func _initialize() -> void:
 	Progress.equip(bag_armor)
 	var worn_weapon: Dictionary = Progress.equipped_item("arma")
 	Progress.potions = 3
-	Incursion.add_to_bag("pocion", 2)
 	Progress.scrolls = 1
-	Incursion.add_to_bag("pergamino", 1)
-	_check_eq(Incursion.bag_size(), 3 + 1 + 2 + 1, "en riesgo: 3 huesos, la espada sin poner, 2 pociones y el pergamino")
+	Progress.bombs = 4
+	# R3.11b: en riesgo solo lo juntado en esta bajada (las pociones, los pergaminos y las bombas no se pierden).
+	_check_eq(Incursion.bag_size(), 3 + 1, "en riesgo: 3 huesos y la espada sin poner")
 	_check(Progress.is_bag_item(bag_sword), "lo levantado en la incursión es de la bolsa")
 	var lost: Dictionary = Incursion.lose()
-	var expect: int = floori(300 * float(e["perdida_oro"]))
-	_check_eq(lost["oro"], expect, "pierde el %d%% del oro que lleva encima (%d de 300)" % [roundi(float(e["perdida_oro"]) * 100), expect])
-	_check_eq(Progress.banked, 300 - expect, "queda el resto")
+	var expect: int = floori(100 * float(e["perdida_oro"]))
+	_check_eq(lost["oro"], expect, "pierde el %d%% del oro de la bajada (%d de 100)" % [roundi(float(e["perdida_oro"]) * 100), expect])
+	_check_eq(Progress.banked, 200 + 100 - expect, "el oro guardado en la aldea queda entero")
 	_check_eq(Progress.run_mats.size(), 0, "pierde los materiales de la bolsa")
 	_check_eq(Progress.mat_count("hueso"), 4, "los materiales de antes quedan")
 	_check(not Progress.items.any(func(it: Dictionary) -> bool: return it["id"] == "espada_osea"), "pierde el objeto que no tenía puesto")
 	_check(Progress.items.any(func(it: Dictionary) -> bool: return it["id"] == "jubon"), "el objeto que se puso no se pierde")
 	_check_eq(Progress.equipped_item("arma"), worn_weapon, "el arma puesta sigue puesta")
 	_check_eq(Progress.equipped_item("armadura")["id"], "jubon", "y la armadura también")
-	_check(Progress.potions == 1 and Progress.scrolls == 0, "pierde las pociones y pergaminos levantados")
+	_check(Progress.potions == 3 and Progress.scrolls == 1 and Progress.bombs == 4, "las pociones, el pergamino y las bombas no se pierden")
+	_check(not lost.has("pociones") and not lost.has("pergaminos"), "y no figuran entre lo perdido")
 	_check(Storage.gold() == 500 and Storage.mat("ala") == 2, "el cofre de guardado no se toca")
 	_check(not Incursion.active(), "la incursión termina")
 
@@ -89,7 +90,6 @@ func _initialize() -> void:
 	Progress.run_gold = 40
 	Progress.add_run_mat("ala", 2)
 	var it_i: int = Progress.add_item("espada_osea", true)
-	Incursion.add_to_bag("pocion", 1)
 	_check_eq(Incursion.finish_safe(), 40, "suma el oro de la bajada")
 	_check(not Progress.is_bag_item(it_i) and Progress.mat_count("ala") == 2, "objetos y materiales quedan")
 	_check_eq(Incursion.bag_size(), 0, "nada en riesgo")

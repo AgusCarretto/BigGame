@@ -2141,7 +2141,8 @@ func death_info() -> Dictionary:
 		"costo": Incursion.revive_cost(Progress.floor_number),
 		"puede": Incursion.can_revive(Progress.floor_number),
 		"encima": carried,
-		"perdida": floori(carried * float(Progress.econ()["perdida_oro"])),
+		# R3.11b: se pierde solo una parte del oro de esta bajada (el guardado no).
+		"perdida": floori(Progress.run_gold * float(Progress.econ()["perdida_oro"])),
 		"bolsa": Incursion.bag_size(),
 		"corazones": int(Progress.econ()["revivir"]["corazones"]),
 	}
@@ -2165,7 +2166,8 @@ func _revive() -> void:
 	_save()
 
 
-## Volver a la aldea después de morir: se pierde la bolsa y una parte del oro; despertás en tu casa.
+## Volver a la aldea después de morir: se pierde lo juntado en la bajada y una parte del oro de la bajada; despertás en
+## tu casa.
 func _die_home() -> void:
 	var lost: Dictionary = Incursion.lose()
 	run_hp = 0
@@ -2182,7 +2184,7 @@ func _die_home() -> void:
 func _wake_after_death(lost: Dictionary) -> void:
 	await get_tree().create_timer(0.6).timeout
 	var tail: String = "DEATH_INES_%d" % (1 + Progress.day % 3)
-	var n: int = int(lost.get("materiales", 0)) + int(lost.get("objetos", 0)) + int(lost.get("pociones", 0)) + int(lost.get("pergaminos", 0))
+	var n: int = int(lost.get("materiales", 0)) + int(lost.get("objetos", 0))
 	var summary: String = tr("DEATH_LOST") % [int(lost.get("oro", 0)), n]
 	_sfx("talk")
 	dialog.open(tr("NPC_NEIGHBOR"), "vecina", tr("DEATH_INES_0"), [{"text": tr("WAKE_NEXT"), "action": func() -> void:
@@ -2245,11 +2247,9 @@ func _on_loot(loot: Dictionary) -> void:
 	if bool(loot.get("pocion", false)) and Progress.potions < int(Progress.econ()["pociones_max"]):
 		Progress.potions += 1
 		player.potions = Progress.potions
-		Incursion.add_to_bag("pocion")
 		got.append(tr("ITEM_POTION"))
 	if bool(loot.get("pergamino", false)) and Progress.scrolls < int(Progress.econ()["pergamino"]["max"]):
 		Progress.scrolls += 1
-		Incursion.add_to_bag("pergamino")
 		got.append(tr("ITEM_SCROLL"))
 	var nb: int = Progress.add_bombs(int(loot.get("bombas", 0)))
 	if nb > 0:
@@ -2275,7 +2275,6 @@ func _drop_scroll(pos: Vector2) -> void:
 	c.collected.connect(func(_v: int) -> void:
 		if Progress.scrolls < int(Progress.econ()["pergamino"]["max"]):
 			Progress.scrolls += 1
-			Incursion.add_to_bag("pergamino")
 			toast.show_text("+ " + tr("ITEM_SCROLL"), HUD_GOLD)
 		_sfx("coin", 0.7))
 
@@ -2382,9 +2381,6 @@ func use_scroll() -> void:
 		player.channel_broken.disconnect(on_break)
 	_channeling = false
 	Progress.scrolls -= 1
-	var bag: Dictionary = Incursion.bag()
-	if int(bag.get("pergamino", 0)) > Progress.scrolls:
-		bag["pergamino"] = Progress.scrolls
 	_sfx("portal_open")
 	camera.shake(1.5, 0.3)
 	await p.open()
