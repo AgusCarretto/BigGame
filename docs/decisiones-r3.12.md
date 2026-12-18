@@ -48,3 +48,36 @@ Todo cofre choca, cerrado y abierto (24 × 14 px). Si uno aparece encima del jug
 - Los números de choque de cada mueble están en las recetas (`data/rooms/zona1/recetas/`).
 
 Capturas (antes y después, 1560 × 720): `docs/capturas-r3/r3-12/a/`.
+
+## R3.12b: casa y botones (v0.24.1)
+
+### La casa del protagonista
+
+Rehecha entera con un atlas propio (`tools/arte/casa.js`, 33 piezas), para que todo comparta luz, contorno y madera.
+
+- **Cama:** de madera tallada, con colcha de retazos, sábana con puntilla, almohada y un gato que respira.
+- **Cofre:** completo, a los pies de la cama, sólido. Se abre al usarlo y se cierra al salir del panel. El de la plaza es ahora el mismo: es el mismo almacén.
+- **Que sea un hogar:** hogar de piedra con fuego y brasas, el retrato de tu mamá entre dos velas, mesa servida, sillón con manta, aparador con loza, ropa colgada, tus marcas de altura en la pared, botas en la puerta.
+- **Nada cortado:** los bordes son un marco de vigas; la puerta tiene umbral de piedra y entra luz de afuera.
+- **La hora se nota:** la ventana, el ambiente y la fuerza de las luces cambian de día, al atardecer y de noche.
+- Al empezar, te despertás al lado de la cama.
+
+### Los botones
+
+- **Dibujo nuevo** (`tools/arte/botones.js`, `ButtonArt`): disco con aro de bronce biselado (luz arriba, sombra abajo), que se hunde al apretarlo, e íconos con volumen y contorno para la espada, la poción, el dash, la bomba y los 17 verbos del botón de acción.
+- Se dibujan a 1:1 sobre la base de 640 × 360: con la escala entera quedan nítidos en el celular.
+- La cantidad va en una chapita propia; sin pociones o sin bombas se apaga todo el botón; la recarga es una sombra que gira adentro del aro. El joystick usa el mismo estilo.
+
+### Nada importante debajo de los botones, también en la aldea
+
+- La cámara de la aldea y de los interiores suma el mismo margen que la de la mazmorra. Donde el mapa termina, el pasto sigue (`Ground.BEYOND`).
+- En los interiores que entran enteros en la pantalla no hace falta: la habitación queda centrada.
+- `tests/buttons_clear_test.gd` ahora recorre también la aldea, los bordes del mapa y los diez interiores, a la mañana y a la noche.
+
+### Decisiones chicas
+
+- Los objetos grandes pueden declarar lo que ocupan (`Interactable.area`): el HUD y los botones se vuelven transparentes por lo que se ve, no por un punto.
+- Se sacaron el dibujo viejo del cofre de la plaza (`cofre_aldea.png`) y `ActionIcon`.
+- La precarga de la casa bajó de unas 70 texturas a 35.
+
+Capturas (antes y después, 1560 × 720): `docs/capturas-r3/r3-12/b/`. Pulido: `docs/capturas-pulido/casa/`.

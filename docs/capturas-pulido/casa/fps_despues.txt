@@ -1,0 +1,9 @@
+casa	sin luz 2D 514 fps	con luz 2D 447 fps	caída 13 %
+tienda	sin luz 2D 662 fps	con luz 2D 621 fps	caída 6 %
+herreria	sin luz 2D 548 fps	con luz 2D 492 fps	caída 10 %
+posada	sin luz 2D 241 fps	con luz 2D 223 fps	caída 7 %
+casa_elias	sin luz 2D 414 fps	con luz 2D 372 fps	caída 10 %
+carpinteria	sin luz 2D 599 fps	con luz 2D 547 fps	caída 9 %
+casa_simon	sin luz 2D 483 fps	con luz 2D 442 fps	caída 8 %
+casa_ines	sin luz 2D 529 fps	con luz 2D 479 fps	caída 10 %
+cabana	sin luz 2D 655 fps	con luz 2D 635 fps	caída 3 %

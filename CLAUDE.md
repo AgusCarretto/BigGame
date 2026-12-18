@@ -390,6 +390,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - El jugador tiene dos cuerpos: los pies (círculo de 14 px, contra enemigos) y `Sides` (cápsula de 24 px, solo contra paredes; `Player._keep_off_walls`). Todo choque mide lo que se dibuja.
   - Reja abierta: se hunde en su ranura (`InnerGate`) y no se cierra con alguien encima. Gemas con luz propia: `DungeonBits.gem_layer`.
   - Tests: `edges_test` (bordes de todas las salas) y `push_stuck_test` (palancas, rejas, placas y bloques). Capturas: `tools/capturas_r3_12.gd -- a <antes|despues>`.
+- **R3.12b, casa y botones (v0.24.1):** decisiones en `docs/decisiones-r3.12.md`.
+  - Arte propio por código con volumen: `tools/arte/pincel.js` (piezas comunes: madera, hierro, sombreado, contorno), `casa.js` → `casa.png` + `data/art/casa.json`, `botones.js` → `botones.png` + `data/art/botones.json`.
+  - Botones: `ButtonArt` (cuerpo, ícono por verbo, recarga, cantidad, joystick). Un verbo nuevo de `Interactable.Verb` necesita su ícono (`buttons_art_test`).
+  - Interiores: `atlas_extra`, `pared_dibujo`, `segun_hora`, `marco`, `llamas` (`CandleFlames`) y `brasas` en `tools/mapas/interiores.js`; `Interior.wake_spot`, `set_chest_open`.
+  - Margen de los botones: `Village.camera_area(view)` e `Interior.camera_area(view)`; `Interactable.area` = lo que ocupa dibujado.
+  - Capturas: `tools/capturas_r3_12.gd -- b`; pulido en `docs/capturas-pulido/casa/`.
 
 ## Pendiente de decidir
 

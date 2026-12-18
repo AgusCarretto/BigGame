@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-18, al cerrar R3.12a. Versión **0.24.0** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-18, al cerrar R3.12b. Versión **0.24.1** (`project.godot`). Publicada en itch (canal `html5`).
 
 El juego se llama **Los Diez Sellos** (**The Ten Seals**); BigGame es el nombre del repo y el interno (carpeta del guardado). El nombre está solo en `i18n/textos.csv` (`GAME_NAME`, `GAME_SHORT`).
 
@@ -73,6 +73,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.11a, canon y logo (v0.23.0):** canon de los sellos (opción A): diez sellos abajo, uno por fundador; a la piedra de la boca nadie la llama sello, y recién la página arrancada revela que era el undécimo, el de Amparo. Cambiaron el plano 4 del prólogo (con la voz regenerada, ahora con tiempos que no cambian entre corridas) y las dos frases de Elías con la profecía; un test cuida que nada más diga "sello". Logo nuevo (de tres variantes comparadas sobre el título): letras de piedra cálida con contorno oscuro, canto y sombra, y un dintel con los diez sellos en fila; el ícono es el sello de la estrella del logo. → `docs/decisiones-r3.11.md`, `docs/capturas-r3/r3-11/a/`.
 - **R3.11b, pendientes de "ojos nuevos" (v0.23.1):** un solo objetivo arriba a la izquierda (el del centro, solo 1,1 s cuando cambia); joystick visible en reposo; "▶" en los diálogos; margen de cámara en la mazmorra para que nada importante quede bajo los botones (un test recorre las 279 piezas de los pisos en cuatro tamaños de pantalla) y botones transparentes sobre lo importante; la casa ya no traba al entrar (precarga de texturas y shaders precalentados con el logo quieto: de 1,6 s a ningún cuadro de más de 250 ms en la web); reglas de muerte nuevas. → `docs/decisiones-r3.11.md`, `docs/capturas-r3/r3-11/b/`.
 - **R3.12a, errores de mazmorra (v0.24.0):** el personaje frena antes de las paredes y nunca queda dibujado encima (cuerpo ancho solo contra paredes, topes arriba de los personajes); todo lo que tiene altura choca por lo que se dibuja; la reja abierta se hunde en el piso; el cofre de las dos palancas quedó encerrado entre paredes; todo cofre es sólido; ninguna combinación de palancas, rejas, placas y bloques encierra (palanca azul de los dos lados); la gema de las palancas se lee con cualquier luz. Tests: `edges_test` (bordes de todas las salas) y `push_stuck_test` (30 salas). → `docs/decisiones-r3.12.md`, `docs/capturas-r3/r3-12/a/`.
+- **R3.12b, casa y botones (v0.24.1):** la casa del protagonista, rehecha entera con arte propio (cama con colcha, cofre completo que se abre, hogar, mesa servida; la luz sigue la hora); botones táctiles con volumen e íconos nítidos, y nada importante debajo de ellos tampoco en la aldea y los interiores. Decisiones en `docs/decisiones-r3.12.md`.
 
 ## Decisiones vigentes más importantes
 
@@ -110,7 +111,7 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3.12 en curso** (pedido del 2026-12-18, en `docs/decisiones-r3.12.md`): hecho R3.12a (errores de mazmorra, v0.24.0); sigue R3.12b (casa y botones) y R3.12c (aldea).
+**R3.12 en curso** (pedido del 2026-12-18, en `docs/decisiones-r3.12.md`): hechos R3.12a (errores de mazmorra, v0.24.0) y R3.12b (casa y botones, v0.24.1); sigue R3.12c (aldea).
 
 **R3.11 cerrado** (pedido del 2026-12-18, en `docs/decisiones-r3.11.md`): R3.11a (canon y logo, v0.23.0) y R3.11b (pendientes de "ojos nuevos", v0.23.1). Falta a mano: cambiar la portada de itch por el logo nuevo, y en el celular probar el joystick en reposo, los botones transparentes y la entrada a la casa en el iPhone (mirar ahí la memoria de texturas: en la web de la PC el contador de Godot marca +7,5 MB aunque el navegador pide lo mismo).
 

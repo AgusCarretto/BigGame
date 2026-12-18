@@ -100,6 +100,14 @@ func _part_b() -> void:
 	await _shot("casa_cofre_abierto")
 	main.storage.close()
 	await _wait(0.3)
+	# Con el gato mudado (secreto de la plaza).
+	Progress.secrets["gato"] = "casa"
+	Progress.hour = 22.5
+	main.go_to("casa")
+	await _wait(1.6)
+	main.toast.clear()
+	await _shot("casa_gato")
+	Progress.secrets.erase("gato")
 	# Los botones, en la mazmorra (todos a la vista).
 	Progress.learn_skill("dash")
 	Progress.bomb_bag = 1
@@ -109,16 +117,19 @@ func _part_b() -> void:
 	main.player.bombs = 5
 	await _room(df, "palancas", Vector2(10, 8.5))
 	await _shot("botones")
-	for a: StringName in [&"attack", &"dodge", &"item", &"bomb"]:
-		(main.controls._buttons[a] as TouchScreenButton).modulate.a = 1.0
-	main.player.move_input = Vector2.LEFT
-	await _wait(0.2)
-	Input.action_press("dodge")
-	await process_frame
-	Input.action_release("dodge")
-	await _wait(0.3)
-	main.player.move_input = Vector2.ZERO
+	# El dash a media recarga, la poción recién tomada y el de atacar apretado con un dedo de verdad.
+	main.player.dodge_cooldown().start(1.0)
+	main.player.potion_cooldown().start(2.0)
+	var touch := InputEventScreenTouch.new()
+	touch.index = 3
+	touch.position = main.controls.attack_button_center() * root.get_final_transform().get_scale() + root.get_final_transform().origin
+	touch.pressed = true
+	Input.parse_input_event(touch)
+	await _wait(0.4)
 	await _shot("botones_recarga")
+	touch = touch.duplicate()
+	touch.pressed = false
+	Input.parse_input_event(touch)
 	main.player.potions = 0
 	main.player.bombs = 0
 	await _wait(1.5)

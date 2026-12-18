@@ -159,7 +159,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Portal del pergamino (anillo de runas, grieta de luz, cierre) | EN JUEGO (CÓDIGO) | `game/fx/return_portal.gd` (M4) |
 | Escalera | EN JUEGO | `assets/propio/escalera.png` |
 | Escalera de subida (hueco con arco en la pared, luz de afuera) | EN JUEGO (CÓDIGO) | `assets/propio/escalera_subida.png` (M4) |
-| Cofre de guardado de la plaza | EN JUEGO (CÓDIGO) | `assets/propio/cofre_aldea.png` (M4.5): 48 × 40, zunchos, bronce y el sol de los Diez |
+| Cofre de guardado de la plaza | EN JUEGO (CÓDIGO) | `assets/propio/casa.png`, piezas `cofre` y `cofre_abierto` (R3.12b): el mismo de la casa, con tapa que se abre |
 | Altar de bendiciones | EN JUEGO (CÓDIGO) | `assets/propio/altar.png` + luz y motas por código (M4.5) |
 | Charco y hongos del eco | EN JUEGO (CÓDIGO) | `game/dungeon/eco_egg.gd` (M4.5) |
 | Piedra de la boca (partida) y dibujos de los Diez | CÓDIGO | |
