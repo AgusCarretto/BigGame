@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-17, al cerrar R3.10b. Versión **0.22.1** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-18, al cerrar R3.11a. Versión **0.23.0** (`project.godot`). Publicada en itch (canal `html5`).
 
 El juego se llama **Los Diez Sellos** (**The Ten Seals**); BigGame es el nombre del repo y el interno (carpeta del guardado). El nombre está solo en `i18n/textos.csv` (`GAME_NAME`, `GAME_SHORT`).
 
@@ -70,6 +70,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 
 - **R3.10a, nombre y título (v0.22.0):** el juego pasa a llamarse Los Diez Sellos / The Ten Seals, con el nombre en un solo lugar (el CSV) y leído desde ahí por el juego, la página, el manifest y los créditos; la carpeta del guardado no cambia. Logo propio en pixel art en los dos idiomas (letras de piedra gastada con oro viejo dentro de una ronda de diez sellos tallados, cada uno con su marca), botones de cuero con ribete de oro viejo, ícono de un sello que brilla y la página de carga con el logo. Pages usa el repo `the-ten-seals`. → `docs/decisiones-r3.10.md`, `docs/capturas-r3/r3-10/a/`.
 - **R3.10b, prólogo (v0.22.1):** medido en la web con red lenta: no había cuelgue, pero sí 1 s en negro al empezar y casi 3 s quietos al final. Ahora dura 40 s (cinco planos de 7 a 8 s y el logo), con un guion nuevo de una o dos frases por plano (solo "los Diez"), subtítulos grandes sobre una franja oscura, zoom y paneo fluidos (sin el temblor del pegado al píxel), partículas, puntitos, "Saltar" desde el primer cuadro, un toque pasa de plano, "Tocá para seguir" la primera vez, voz regenerada con Piper (PROVISORIA) que sigue al reloj (avanza igual sin sonido o con el audio bloqueado) y el logo con "Cargando…" mientras se arma la casa. → `docs/decisiones-r3.10.md`, `docs/capturas-r3/r3-10/b/`.
+- **R3.11a, canon y logo (v0.23.0):** canon de los sellos (opción A): diez sellos abajo, uno por fundador; a la piedra de la boca nadie la llama sello, y recién la página arrancada revela que era el undécimo, el de Amparo. Cambiaron el plano 4 del prólogo (con la voz regenerada, ahora con tiempos que no cambian entre corridas) y las dos frases de Elías con la profecía; un test cuida que nada más diga "sello". Logo nuevo (de tres variantes comparadas sobre el título): letras de piedra cálida con contorno oscuro, canto y sombra, y un dintel con los diez sellos en fila; el ícono es el sello de la estrella del logo. → `docs/decisiones-r3.11.md`, `docs/capturas-r3/r3-11/a/`.
 
 ## Decisiones vigentes más importantes
 
@@ -89,6 +90,7 @@ Resumidas; el detalle está en el doc de cada una.
 - **HUD:** se vuelve transparente sobre lo importante, pero la vida y "Ahora:" nunca bajan del 80 %. → `docs/decisiones-r2.md` (R2.2 y R2.5).
 - **Oro:** el "+N" verde es solo el de la bajada (en la superficie el oro va al guardado) y se explica la primera vez. → `docs/decisiones-r2.md` (R2.5).
 - **Historia:** etapas en `data/historia.json` (`Story`, `StoryDirector`); nada que adelante el giro. La biblia es `docs/diseno/historia.md` (tiene el giro: no mostrar a testers).
+- **Canon de los sellos (R3.11a):** diez sellos abajo, uno por fundador. La piedra de la boca es "la piedra", nunca "sello", hasta la página arrancada (el undécimo, el de Amparo). Solo el nombre del juego y el plano 2 del prólogo dicen "sello" (`tests/canon_test.gd`). → `docs/diseno/historia.md` §2.
 - **Letra:** Pixel Operator HB, solo 16 y 32 px; todo texto por `tr()`. → `CLAUDE.md` (Letra).
 - **Pantalla:** 640×360, escala entera, Nearest; interpolación de física activa. → `CLAUDE.md` (Combate).
 - **Web:** sin hilos, página propia (`web/shell.html`), iPhone con iOS 16.4 o más. Lo grande se carga al usarse y se suelta después; los sonidos, no: en la web nunca se liberan, así que no se recargan. Sin service worker: cada versión en su carpeta. → `docs/decisiones-iphone.md`.
@@ -105,6 +107,8 @@ Resumidas; el detalle está en el doc de cada una.
 8. Los "Pendiente de decidir" de `CLAUDE.md` (iconos de objetos, lanza, bomba y piezas chicas).
 
 ## Próximo paso
+
+**R3.11 en curso** (pedido del 2026-12-18, en `docs/decisiones-r3.11.md`): R3.11a (canon y logo) hecho; sigue R3.11b (pendientes de "ojos nuevos": un solo objetivo, joystick visible y "▶" en los diálogos, botones táctiles que no tapen la sala, la traba al entrar a la casa y las reglas de muerte que decidió el usuario). Falta a mano: cambiar la portada de itch por el logo nuevo.
 
 **R3.10 cerrado** (pedido del 2026-12-17, en `docs/decisiones-r3.10.md`): R3.10a (nombre y título) y R3.10b (prólogo). Falta a mano: cambiar el título, la portada y el texto de la página de itch (sin tocar su dirección), crear el repo `the-ten-seals` y publicar en Pages la primera vez (`docs/decisiones-iphone.md` §6), y ver el prólogo en el iPhone (que la voz arranque con el primer toque y el zoom se vea suave).
 
@@ -170,13 +174,13 @@ Las cortas entran en el HUD (unas 24 letras).
 | 2, La Gruta | Cruzar la gruta de los hongos | Seguir la brújula entre los hongos | La brújula de Alma "siempre señala lo importante" (§11.4); B la vuelve a poner en juego |
 | 3, Las Minas | Atravesar las minas viejas | Seguir las vías hasta el fondo | Las vías guían de verdad hacia la puerta grande; nadie de la aldea sabe quién cavó las minas |
 | 4, El Osario | Atravesar el osario | Seguir la luz de los vitrales | B nombra lo que el jugador ve (los vitrales), no a la Encapuchada: ella tiene que sorprender |
-| 5, La Cámara | Llegar al fondo de las Cuevas | Encontrar el primer sello | "El primer sello" es de la leyenda que todos repiten (§2); no dice que los jefes sean los Diez |
+| 5, La Cámara | Llegar al fondo de las Cuevas | ~~Encontrar el primer sello~~ (descartada: desde R3.11a nadie llama sello a la piedra) | — |
 
 Mi recomendación: la **B** en los pisos 2 a 4 (dan una pista de juego) y la **A** en el 5 (la B del 5 anticipa demasiado justo antes del jefe).
 
 ## Dónde está cada cosa
 
-- Decisiones por hito: `docs/decisiones-*.md` (la última, `docs/decisiones-r3.8.md`).
+- Decisiones por hito: `docs/decisiones-*.md` (la última, `docs/decisiones-r3.11.md`).
 - Revisiones de jugador nuevo: `docs/revision/` (R1 y R2).
 - Capturas: `docs/capturas-r2/<sub-hito>/`, `docs/capturas-mazmorra/`, `docs/capturas-pulido/`.
 - Diseño: `docs/gdd-roguelite.md`, `docs/diseno/` (mundo, mazmorra, historia, biblia de arte, assets que faltan).

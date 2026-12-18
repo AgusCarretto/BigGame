@@ -374,6 +374,10 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Voz: `node tools/voz/generar.js` (Piper en `%LOCALAPPDATA%\piper`; cada plano de 7 a 8,5 s o falla) → `assets/voz/prologo_{es,en}.wav` y `data/prologo_tiempos.json`.
   - Medir en la web: `node tools/web/medir_prologo.js [build] [salida] [--red kbps] [--cpu N] [--espera s]`.
   - Test: `prologue_test` (toques, saltar, sin sonido, audio bloqueado). Capturas: `tools/capturas_r3_10.gd -- b`.
+- **R3.11a, canon y logo (v0.23.0):** decisiones en `docs/decisiones-r3.11.md`.
+  - Canon de los sellos (`docs/diseno/historia.md` §2): diez sellos abajo; la piedra de la boca es "la piedra" hasta la página arrancada (prefijo de claves `TORN_PAGE_`). Solo `GAME_NAME`, `GAME_SHORT` y `PROLOGUE_2_1` dicen "sello": `tests/canon_test.gd`.
+  - Logo: `tools/arte/logo.js` (`VARIANT`: a dintel, b placa rota, c sello grande; `--variantes` las deja en `docs/capturas-r3/r3-11/a/logos/`). El sello es uno solo para el logo y el ícono: `tools/arte/sello.js`. `game_name_test` cuenta diez sellos (manchas redondas con oro).
+  - Voz: `generar.js` usa `--noise_w 0` (tiempos reproducibles). Capturas: `tools/capturas_r3_11.gd -- a` y `-- canon`.
 
 ## Pendiente de decidir
 
