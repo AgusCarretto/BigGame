@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 2026-12-18, al cerrar R3.12b. Versión **0.24.1** (`project.godot`). Publicada en itch (canal `html5`).
+Actualizado: 2026-12-18, al cerrar R3.12c. Versión **0.24.2** (`project.godot`). Publicada en itch (canal `html5`).
 
 El juego se llama **Los Diez Sellos** (**The Ten Seals**); BigGame es el nombre del repo y el interno (carpeta del guardado). El nombre está solo en `i18n/textos.csv` (`GAME_NAME`, `GAME_SHORT`).
 
@@ -74,6 +74,7 @@ Para arrancar una sesión nueva alcanza con leer `CLAUDE.md` y este archivo. Lo 
 - **R3.11b, pendientes de "ojos nuevos" (v0.23.1):** un solo objetivo arriba a la izquierda (el del centro, solo 1,1 s cuando cambia); joystick visible en reposo; "▶" en los diálogos; margen de cámara en la mazmorra para que nada importante quede bajo los botones (un test recorre las 279 piezas de los pisos en cuatro tamaños de pantalla) y botones transparentes sobre lo importante; la casa ya no traba al entrar (precarga de texturas y shaders precalentados con el logo quieto: de 1,6 s a ningún cuadro de más de 250 ms en la web); reglas de muerte nuevas. → `docs/decisiones-r3.11.md`, `docs/capturas-r3/r3-11/b/`.
 - **R3.12a, errores de mazmorra (v0.24.0):** el personaje frena antes de las paredes y nunca queda dibujado encima (cuerpo ancho solo contra paredes, topes arriba de los personajes); todo lo que tiene altura choca por lo que se dibuja; la reja abierta se hunde en el piso; el cofre de las dos palancas quedó encerrado entre paredes; todo cofre es sólido; ninguna combinación de palancas, rejas, placas y bloques encierra (palanca azul de los dos lados); la gema de las palancas se lee con cualquier luz. Tests: `edges_test` (bordes de todas las salas) y `push_stuck_test` (30 salas). → `docs/decisiones-r3.12.md`, `docs/capturas-r3/r3-12/a/`.
 - **R3.12b, casa y botones (v0.24.1):** la casa del protagonista, rehecha entera con arte propio (cama con colcha, cofre completo que se abre, hogar, mesa servida; la luz sigue la hora); botones táctiles con volumen e íconos nítidos, y nada importante debajo de ellos tampoco en la aldea y los interiores. Decisiones en `docs/decisiones-r3.12.md`.
+- **R3.12c, la aldea (v0.24.2):** cercas nuevas sin huecos que no se cruzan ni se pisan, con tranquera en cada entrada; todo lo duro choca lo que mide; el secadero de Ramiro en lugar de los pilotes que no se entendían; el **altar de los Diez** en un claro del bosque, con su sendero (la estatua salió de la plaza; historia, secreto de las runas y mapa al día); la huerta con plantas en camellones, seis cultivos que chocan y Tomás carpiendo de verdad. → `docs/decisiones-r3.12.md`, `docs/capturas-r3/r3-12/c/`, `docs/capturas-pulido/aldea-altar/`.
 
 ## Decisiones vigentes más importantes
 
@@ -111,7 +112,7 @@ Resumidas; el detalle está en el doc de cada una.
 
 ## Próximo paso
 
-**R3.12 en curso** (pedido del 2026-12-18, en `docs/decisiones-r3.12.md`): hechos R3.12a (errores de mazmorra, v0.24.0) y R3.12b (casa y botones, v0.24.1); sigue R3.12c (aldea).
+**R3.12 está completo** (pedido del 2026-12-18, en `docs/decisiones-r3.12.md`): errores de mazmorra (v0.24.0), casa y botones (v0.24.1) y la aldea (v0.24.2). Falta que el usuario lo pruebe en su celular.
 
 **R3.11 cerrado** (pedido del 2026-12-18, en `docs/decisiones-r3.11.md`): R3.11a (canon y logo, v0.23.0) y R3.11b (pendientes de "ojos nuevos", v0.23.1). Falta a mano: cambiar la portada de itch por el logo nuevo, y en el celular probar el joystick en reposo, los botones transparentes y la entrada a la casa en el iPhone (mirar ahí la memoria de texturas: en la web de la PC el contador de Godot marca +7,5 MB aunque el navegador pide lo mismo).
 

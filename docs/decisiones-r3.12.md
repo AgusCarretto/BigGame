@@ -81,3 +81,47 @@ Rehecha entera con un atlas propio (`tools/arte/casa.js`, 33 piezas), para que t
 - La precarga de la casa bajó de unas 70 texturas a 35.
 
 Capturas (antes y después, 1560 × 720): `docs/capturas-r3/r3-12/b/`. Pulido: `docs/capturas-pulido/casa/`.
+
+## R3.12c: la aldea (v0.24.2)
+
+### Cercas y maderas
+
+- **Cercas nuevas** (`tools/arte/cercas.js`): una pieza por cada combinación de vecinas, así los rieles siguen de una celda a otra. Chocan en toda su línea y se ordenan por la base del poste.
+- **Un hueco es siempre una entrada:** dos postes altos y la tranquera abierta contra la cerca. No quedan postes sueltos ni tramos que terminen en el aire.
+- **Todo lo duro choca lo que mide:** rocas, tocones, macetas y el estante de Rosa chocaban hasta 13 px menos que el dibujo. Árboles y arbustos siguen chocando por el tronco: las hojas ceden.
+- El tronco caído flotaba sobre su sombra en toda la región; ahora apoya.
+
+### El muelle
+
+La madera de arriba del muelle eran los pilotes de la cabaña de Ramiro, dibujados sobre el pasto: no sostenían nada. Salen, y en su lugar hay un **secadero**: un palo entre dos caballetes, con pescados colgados y la red con sus boyas, al costado de la cabaña.
+
+### El altar de los Diez
+
+- **Lugar:** un claro al oeste del camino del norte, de paso a la cueva. Lo marcan un letrero, un sendero de lajas con faroles de piedra y matas de flores, y una llamita en el mapa.
+- **Altar** (`tools/arte/altar.js`, `AltarOfTen`): un retablo con los diez sellos tallados en arco (cada uno con su símbolo) y la llama en el medio; la mesa con mantel, brasero, pan, frutas y flores; al pie, diez velas, un canasto, un cuenco con granos y un barquito de madera. De día entran rayos de sol y caen pétalos; de noche, las velas bañan la piedra y hay luciérnagas.
+- **Diez de todo:** sellos, rayos y velas. `tests/altar_test.gd` los cuenta y revisa que ningún texto sugiera otro.
+- **Las piedras rúnicas:** el orden, que estaba en la base de la estatua, está en la losa de adelante.
+- **La historia:** el encuentro del primer día pasa a ser junto a la fuente. Simón señala el sendero al pasar y Elías manda a verlo al contar la leyenda. Doña Inés va todas las mañanas a prender las velas.
+- "Sello" sigue reservado: se suma solo el texto del altar (`ALTAR_LOOK`) a la lista de `canon_test`. En el final del juego, donde la estatua sumaba los once nombres, ahora los suma el altar (`docs/diseno/historia.md`).
+
+### La huerta
+
+- **Tomás carpe de verdad:** levanta la azada, la clava y la arrastra, con las dos manos en el mango en todos los cuadros; saltan terrones. Después de cuatro azadazos descansa, se la echa al hombro y sigue en otro lugar.
+- La azada del generador LPC es CC-BY-SA, así que la dibuja el juego (`WorkTool`).
+- **Plantas plantadas:** cada una sale de un camellón de tierra, con su sombra. En la huerta hay tomates en tutores, maíz, zanahorias, lechugas, zapallos con flor y repollos verdes y violetas.
+- **Chocan:** se camina por los pasillos, también en los campos y las huertitas de los vecinos (que ahora tienen el suyo).
+- **Las zanahorias de afuera:** la tierra arada llega hasta abajo de la cerca, así que nada sembrado queda del lado del pasto.
+- La huerta creció una fila hacia la calle: la última hilera ya no queda tapada por la cerca.
+
+### Decisiones chicas
+
+- En el lugar de la estatua hay un rincón de macetas.
+- Al acercarse al altar, la cámara sube para que entre entero.
+- Se sacaron el recorte de cerca de LPC, los pilotes y la estatua.
+
+### Tests
+
+- **`tests/village_edges_test.gd`** (nuevo): cercas sin huecos, que no se crucen ni se pisen, que todo lo duro choque lo que mide, cultivos plantados y el granjero.
+- **`tests/altar_test.gd`** (nuevo): diez de todo, se llega caminando desde la plaza, se ve entero, se mira con el botón de acción y el mapa lo marca.
+
+Capturas (antes y después, 1560 × 720): `docs/capturas-r3/r3-12/c/`. Pulido: `docs/capturas-pulido/aldea-altar/`.

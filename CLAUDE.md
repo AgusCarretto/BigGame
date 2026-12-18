@@ -196,7 +196,7 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
     - FPS: `tools/medir_fps.gd`.
   - **Secretos (hito 5):**
     - `Secrets` (`game/world/secrets.gd`), con los lugares en `recipe.secretos` (`region.js`), los valores en `data/secretos.json` y el estado en `Progress.secrets`;
-    - árbol hueco (interior `arbol_hueco`), runas y estanque, hongos y bendición, baldosa y gato, entrenamiento, aserradero, estatua y promesas.
+    - árbol hueco (interior `arbol_hueco`), runas y estanque, hongos y bendición, baldosa y gato, entrenamiento, aserradero, altar y promesas.
     - `tests/secrets_test.gd`.
   - **Pesca (hito 6):**
     - `Fishing` (`game/world/fishing.gd`), con los valores en `data/pesca.json`, los peces en `tools/arte/peces.js` y los datos en `Progress.fish`, `fish_records` y `rods`;
@@ -396,6 +396,12 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Interiores: `atlas_extra`, `pared_dibujo`, `segun_hora`, `marco`, `llamas` (`CandleFlames`) y `brasas` en `tools/mapas/interiores.js`; `Interior.wake_spot`, `set_chest_open`.
   - Margen de los botones: `Village.camera_area(view)` e `Interior.camera_area(view)`; `Interactable.area` = lo que ocupa dibujado.
   - Capturas: `tools/capturas_r3_12.gd -- b`; pulido en `docs/capturas-pulido/casa/`.
+- **R3.12c, la aldea (v0.24.2):** decisiones en `docs/decisiones-r3.12.md`.
+  - Arte propio de la aldea: `tools/arte/cercas.js`, `cultivos.js` y `ribera.js` (secadero) escriben su PNG y su `data/art/*.json` con la forma de `tiles.json`; `Village.OWN_ART` los suma al atlas (`_standing`, `_solid`).
+  - Cercas (letra `f`): una pieza por vecinas (`Village._fence`); un hueco de una celda en un tramo horizontal es una entrada (`_is_gate`: dos postes altos y la tranquera). Cultivos (letra `g`): `_crop`, camellón y planta que choca, grupo `crops`; los pasillos van con `c`; qué se siembra, en `recipe.campos`.
+  - Altar: `AltarOfTen` (`game/world/altar_of_ten.gd`, arte de `tools/arte/altar.js`), secreto `altar` de `region.js` con su sendero. Diez sellos, diez rayos y diez velas: `altar_test` los cuenta. En el mapa, `RegionMap.altar_cell()`. El encuentro del primer día es en `StoryDirector.meeting_point()`, junto a la fuente.
+  - Carpir: animación `hoe` (`CharacterVisual.BORROWED`), `WorkTool.HOE_HANDS` (las manos de cada cuadro) y `"puntos"` en `data/rutinas.json`.
+  - Tests: `village_edges_test` (cercas, choques, cultivos, granjero) y `altar_test`. Capturas: `tools/capturas_r3_12.gd -- c`; pulido en `docs/capturas-pulido/aldea-altar/`.
 
 ## Pendiente de decidir
 

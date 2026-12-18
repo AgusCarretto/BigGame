@@ -5,6 +5,7 @@ extends SceneTree
 ##    cofre y la sala de las dos palancas).
 ## b: la casa (a cuatro momentos, la cama, el cofre abierto), los botones (en reposo, apretados, en recarga, vacíos y el
 ##    de acción con cada verbo) y lo que tapaban en la aldea.
+## c: la aldea: las cercas, la cabaña de Ramiro y su muelle, la plaza, el claro del altar y su sendero, la huerta y el mapa.
 ## Al personaje se lo empuja de verdad contra cada cosa (move_input), así se ve dónde frena.
 
 var main: Main
@@ -140,7 +141,7 @@ func _part_b() -> void:
 	Progress.hour = 11.0
 	main.go_to("aldea")
 	await _wait(1.6)
-	for w: String in ["DungeonEntrance", "StorageChest", "LookStatue", "LookWell", "ShopDoor", "Door_cabana"]:
+	for w: String in ["DungeonEntrance", "StorageChest", "LookAltar", "LookWell", "ShopDoor", "Door_cabana"]:
 		var n: Node2D = main.room.find_child(w, true, false)
 		if n == null:
 			print("falta ", w)
@@ -151,6 +152,68 @@ func _part_b() -> void:
 		main.toast.clear()
 		await _wait(0.2)
 		await _shot("aldea_" + w.to_lower())
+
+
+# --- c: la aldea ---
+
+func _part_c() -> void:
+	Progress.hour = 8.0
+	Progress.rods = ["bambu"]
+	main.go_to("aldea")
+	await _wait(1.6)
+	main.toast.clear()
+	# Las cercas: contra la de arriba, contra el costado y por la entrada.
+	await _against(Vector2(46.2, 44.8), Vector2.DOWN)
+	await _shot("cerca_de_atras")
+	await _against(Vector2(43.0, 49.6), Vector2.RIGHT)
+	await _shot("cerca_de_costado")
+	await _against(Vector2(114.6, 41.8), Vector2.UP)
+	await _shot("cerca_del_cementerio")
+	await _view(Vector2(48.5, 45.4))
+	await _shot("huerta_entrada")
+	await _view(Vector2(48.5, 48.9))
+	await _wait(3.0)
+	await _shot("huerta_manana")
+	Progress.hour = 15.0
+	await _view(Vector2(48.5, 54.4))
+	await _wait(2.0)
+	await _shot("huerta_tarde")
+	for p: Array in [["campos", Vector2(62, 74.5)], ["cabana", Vector2(23.5, 43.6)], ["muelle", Vector2(23, 47.5)], ["plaza", Vector2(57.5, 50.2)], ["plaza_fuente", Vector2(60.5, 49.0)]]:
+		await _view(p[1])
+		await _shot(p[0])
+	Progress.hour = 11.0
+	for p: Array in [["letrero", Vector2(61.5, 28.2)], ["sendero", Vector2(55.5, 30.6)], ["altar", Vector2(48.5, 28.4)]]:
+		await _view(p[1])
+		await _shot(p[0])
+	Progress.hour = 22.0
+	await _view(Vector2(48.5, 28.4))
+	await _wait(1.0)
+	await _shot("altar_noche")
+	await _view(Vector2(55.5, 30.6))
+	await _shot("sendero_noche")
+	Progress.hour = 11.0
+	main.inventory.open_tab("mapa")
+	await _wait(0.5)
+	await _shot("mapa")
+	main.inventory.close()
+	await _wait(0.2)
+
+
+## Lo pone en ese lugar de la aldea (en tiles), mirando al norte, sin carteles.
+func _view(tile: Vector2) -> void:
+	_place(tile * 32.0)
+	main.player.get_visual().facing = CharacterVisual.UP
+	await _wait(0.8)
+	main.toast.clear()
+	await _wait(0.2)
+
+
+func _against(tile: Vector2, dir: Vector2) -> void:
+	await _view(tile)
+	main.player.move_input = dir
+	await _wait(0.9)
+	main.player.move_input = Vector2.ZERO
+	await _wait(0.35)
 
 
 # --- Ayudas ---
@@ -198,7 +261,7 @@ func _place(at: Vector2) -> void:
 
 func _shot(name_: String) -> void:
 	_n += 1
-	if only != "" and not name_.contains(only):
+	if only != "" and not Array(only.split(",")).any(func(o: String) -> bool: return name_.contains(o)):
 		return
 	await process_frame
 	await process_frame

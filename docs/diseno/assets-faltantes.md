@@ -70,7 +70,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 | Puente colgante roto (salida X) | EXISTE | LR `Bridges/Rope Bridge A - Rails.png` + roto CÓDIGO |
 | Pozo de la plaza | CÓDIGO | anillo de piedra con techito |
 | Fuente de la plaza | EN JUEGO | LR `Misc/Fountain A.png` |
-| Estatua de los Diez | CÓDIGO | diez personajes del GEN en pose quieta con shader de piedra |
+| Altar de los Diez | HECHO (R3.12c) | `tools/arte/altar.js`: retablo con los diez sellos, velas, ofrendas, flores, losas, faroles y letrero |
 | Lápidas | CÓDIGO | 3 variantes |
 | Telescopio de Elías | CÓDIGO | |
 | Molino (quieto, le falta una pieza) | COMPRAR o CÓDIGO | no hay en LR; es grande y llamativo |
@@ -272,7 +272,7 @@ Todo lo que piden [mundo.md](mundo.md), [mazmorra-zona1.md](mazmorra-zona1.md) e
 2. Iconos: llaves, mapa, brújula, bomba y caña.
 3. Pesca: caña, corcho, 12 peces e interfaz.
 4. Efectos: humo, chispas, vapor, luciérnagas, espada en llamas y sombra de copas.
-5. Región: juncos, pozo, lápidas, estatua de los Diez, tendedero, bote y pilotes.
+5. Región: juncos, pozo, lápidas, altar de los Diez, tendedero, bote y secadero.
 6. Enemigos nuevos: gusano de roca y élites.
 
 **A verificar antes de dibujar nada:** bordes de agua en `terrain_summer`, herramientas, escudos, arcos y túnica con capucha en el GEN, y animales CC0/OGA-BY.

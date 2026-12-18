@@ -1,0 +1,7 @@
+FPS plaza      257 fps   p95  4.81 ms   (1027 cuadros)
+FPS bosque     237 fps   p95  5.49 ms   (950 cuadros)
+FPS lago       258 fps   p95  4.82 ms   (1034 cuadros)
+FPS prado      262 fps   p95  4.61 ms   (1049 cuadros)
+FPS huerta     252 fps   p95  4.84 ms   (1007 cuadros)
+FPS altar      221 fps   p95  6.13 ms   (883 cuadros)
+FPS promedio    248
