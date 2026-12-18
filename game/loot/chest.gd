@@ -2,11 +2,15 @@ class_name Chest
 extends Area2D
 ## Cofre que deja el jefe: cae con un rebote y un brillo. Al tocarlo se abre, sale el premio flotando hacia arriba
 ## con destellos y avisa `opened`. Una sola vez.
+## R3.12a: cerrado o abierto, choca (cuerpo "Body", del ancho del dibujo). Si cae donde está parado el jugador, se vuelve
+## sólido recién cuando sale de ahí.
 
 signal opened
 
 const TEXTURE: Texture2D = preload("res://assets/propio/cofre.png")
 const PLAYER_LAYER: int = 2
+## Lo que choca: el ancho del cofre y el fondo de su base.
+const SOLID: Vector2 = Vector2(24, 14)
 
 ## Ícono de lo que hay adentro (sube al abrirlo).
 var prize_icon: Texture2D
@@ -21,6 +25,8 @@ var _sprite: Sprite2D
 var _light: PointLight2D
 var _hint: Sprite2D
 var _t: float = 0.0
+var _body: StaticBody2D
+var _solid_in: float = 0.0
 
 
 func _ready() -> void:
@@ -33,6 +39,21 @@ func _ready() -> void:
 	shape.shape = rect
 	shape.position = Vector2(0, -6)
 	add_child(shape)
+	_body = StaticBody2D.new()
+	_body.name = "Body"
+	_body.collision_layer = 0
+	_body.collision_mask = 0
+	var solid := CollisionShape2D.new()
+	var box := RectangleShape2D.new()
+	box.size = SOLID
+	solid.shape = box
+	solid.position = Vector2(0, 1.0 - SOLID.y / 2.0)
+	_body.add_child(solid)
+	add_child(_body)
+	if drop and not is_open:
+		_solid_in = 0.5 # mientras cae
+	else:
+		_body.collision_layer = Room.WALL_LAYER
 	var sh := GroundShadow.new()
 	sh.size = Vector2(26, 7)
 	sh.alpha = 0.4
@@ -59,6 +80,7 @@ func _ready() -> void:
 	_light.position = Vector2(0, -10)
 	add_child(_light)
 	# Cae desde arriba con un rebote.
+	set_physics_process(not is_solid())
 	if drop and not is_open:
 		_drop()
 	if is_open:
@@ -80,6 +102,23 @@ func _ready() -> void:
 		_hint.position = Vector2(0, -30)
 		_hint.z_index = 20
 		add_child(_hint)
+
+
+func is_solid() -> bool:
+	return _body.collision_layer != 0
+
+
+func _physics_process(delta: float) -> void:
+	_solid_in -= delta
+	if _solid_in > 0.0:
+		return
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = (_body.get_child(0) as CollisionShape2D).shape
+	q.transform = (_body.get_child(0) as CollisionShape2D).global_transform
+	q.collision_mask = PLAYER_LAYER
+	if get_world_2d().direct_space_state.intersect_shape(q, 1).is_empty():
+		_body.collision_layer = Room.WALL_LAYER
+		set_physics_process(false)
 
 
 func _process(delta: float) -> void:
