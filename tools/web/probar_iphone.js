@@ -86,7 +86,7 @@ function serve(root) {
     await tap(-36, 21, 'botón Menú');
     await page.waitForTimeout(1200);
     const v = await at(0, 0);
-    await tap(v.vw / 2 - 237, 291, 'pestaña Opciones');
+    await tap(v.vw / 2 - 237, 240, 'pestaña Opciones');
     await page.waitForTimeout(800);
     for (let i = 0; i < 5; i++) { await tap(v.vw / 2 + 237, 329, 'versión'); await page.waitForTimeout(150); }
     await page.waitForTimeout(900);
@@ -145,27 +145,27 @@ function serve(root) {
   await page.waitForTimeout(1500);
   await shot('08-menu');
   await mem('casa');
-  await tap(vw / 2 - 237, 291, 'pestaña Opciones');
+  await tap(vw / 2 - 237, 240, 'pestaña Opciones');
   await page.waitForTimeout(900);
   await shot('09-opciones');
   if (DUNGEON) {
     for (let i = 0; i < 5; i++) { await tap(vw / 2 + 237, 329, 'versión (gesto oculto)'); await page.waitForTimeout(150); }
     await page.waitForTimeout(900);
     await shot('10-desarrollo');
-    await tap(vw / 2, 66, 'Aldea');
+    await tap(vw / 2, 46, 'Aldea');
     await until(step('juego:lugar:aldea'), 30000, 'aldea');
     await page.waitForTimeout(3000);
     await shot('11-aldea');
     await mem('aldea');
     await devMenu();
-    await tap(vw / 2 - 147, 106, 'Piso 1');
+    await tap(vw / 2 - 147, 86, 'Piso 1');
     await until(step('juego:lugar:zona1_piso1'), 30000, 'mazmorra (piso 1)');
     await page.waitForTimeout(3000);
     await shot('12-mazmorra');
     await mem('mazmorra');
     await tap(-36, 21, 'botón Menú');
     await page.waitForTimeout(1200);
-    await tap(vw / 2 - 237, 191, 'pestaña Mapa');
+    await tap(vw / 2 - 237, 140, 'pestaña Mapa');
     await page.waitForTimeout(900);
     await shot('13-menu-mapa');
     await tap(vw / 2 + 283, 34, 'cerrar menú');
