@@ -385,6 +385,11 @@ La prioridad 1 del juego es que los gráficos y la fluidez de animación y movim
   - Entrada a la casa: `EntryPreload` (`data/precarga.json`, que genera `tools/precarga.gd`) y `ShaderWarmup` (`Prologue.logo_still`), desde `Boot._preload_entry`. Medir: `tools/medir_entrada.gd`, `tools/web/medir_prologo.js --despues s`.
   - Muerte: `Progress.die()` pierde solo lo de la bajada (`run_mats`, objetos de bolsa) y el 30 % de `run_gold`; pociones, pergaminos, bombas y `banked` quedan.
   - Tests: `entry_preload_test`, `r311b_ui_test` (toques de verdad), `buttons_clear_test`. Capturas: `tools/capturas_r3_11.gd -- b`.
+- **R3.12a, errores de mazmorra (v0.24.0):** decisiones en `docs/decisiones-r3.12.md`.
+  - Orden de dibujo: los topes de pared van arriba de los personajes (`Room.TOPS_Z`) y lo que cuelga de ellos, en `Room.ON_TOPS_Z`. Lo que se para en el piso se ordena por Y.
+  - El jugador tiene dos cuerpos: los pies (círculo de 14 px, contra enemigos) y `Sides` (cápsula de 24 px, solo contra paredes; `Player._keep_off_walls`). Todo choque mide lo que se dibuja.
+  - Reja abierta: se hunde en su ranura (`InnerGate`) y no se cierra con alguien encima. Gemas con luz propia: `DungeonBits.gem_layer`.
+  - Tests: `edges_test` (bordes de todas las salas) y `push_stuck_test` (palancas, rejas, placas y bloques). Capturas: `tools/capturas_r3_12.gd -- a <antes|despues>`.
 
 ## Pendiente de decidir
 
